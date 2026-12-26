@@ -460,9 +460,12 @@ def as_fins(case: dict) -> Fins:
 
 
 def against_airflow() -> dict[str, dict[str, float]]:
-    """W/m2K from the quick formulas and from the runs, for every collar-like case."""
+    """W/m2K from the quick formulas and from the runs, for every collar-like case.
+
+    The long blades are ``spine.against_airflow``'s.
+    """
     return {name: {"formula": as_fins(r["case"]).convection(r["case"]["rise"]), "airflow": r["h"]}
-            for name, r in runs().items() if not name.startswith(("published", "air at"))}
+            for name, r in runs().items() if not (name.startswith(("published", "air at")) or "blades" in name)}
 
 
 def published(rise: float = 50.0) -> dict[str, dict[str, float]]:

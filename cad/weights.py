@@ -18,17 +18,17 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from sim import balance, thermal, trades
+from sim import balance, spine, thermal, trades
 
 from . import fasteners
 from .assembly import dims
-from .parts import MATERIALS, PARTS
+from .parts import BY_NAME, MATERIALS, PARTS
 
 ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "docs" / "bom.csv"
 MANIFEST = ROOT / "cad" / "manifest.json"
 PAGES = tuple(ROOT / "docs" / n for n in ("BOM_AND_WEIGHTS.md", "ARCHITECTURE.md", "DRAWINGS.md",
-                                       "LEGLESS_STAFF.md"))
+                                       "LEGLESS_STAFF.md", "THERMAL_SPINE.md"))
 
 VARIANTS = ("light", "balanced", "heavy")
 NAMES = {"light": "Lightweight Handheld", "balanced": "Balanced Everyday", "heavy": "Heavy-Duty Long-Runtime"}
@@ -163,20 +163,20 @@ def sections(variant: str = "balanced") -> dict[str, tuple[float, float]]:
 
 # --- balance and handling --------------------------------------------------------------
 
-def grip_height(radiator: bool = False) -> float:
+def grip_height(option: str = "") -> float:
     """Middle of the grip wrap, metres. It stays just below the emergency stop."""
     today = next(1e-3 * r["height_mm"] for r in bom() if r["id"] == "grip_wrap")
-    return today + 1e-3 * (dims(radiator)["stop_z"] - dims()["stop_z"])
+    return today + 1e-3 * (dims(option)["stop_z"] - dims()["stop_z"])
 
 
-def handling(parts: dict[str, tuple[float, float]], radiator: bool = False) -> dict[str, float]:
+def handling(parts: dict[str, tuple[float, float]], option: str = "") -> dict[str, float]:
     """How it carries and stands. One hand holds the grip when it is carried."""
-    return trades.tip_over(parts, 1e-3 * dims()["leg_reach"], FEET, PUSH_HEIGHT) | carrying(parts, radiator)
+    return trades.tip_over(parts, 1e-3 * dims()["leg_reach"], FEET, PUSH_HEIGHT) | carrying(parts, option)
 
 
-def carrying(parts: dict[str, tuple[float, float]], radiator: bool = False) -> dict[str, float]:
+def carrying(parts: dict[str, tuple[float, float]], option: str = "") -> dict[str, float]:
     """The part of ``handling`` that needs no feet."""
-    grip = grip_height(radiator)
+    grip = grip_height(option)
     kg = sum(m for m, _ in parts.values())
     cg = sum(m * z for m, z in parts.values()) / kg
     return {
@@ -205,21 +205,26 @@ def with_tube(variant: str, tube: Tube) -> dict[str, tuple[float, float]]:
 
 
 # How the parts list marks the rows that the three builds do not count.
-OPTION, LEGLESS, DOCK = "Option: ", "Legless: ", "Dock: "
-MARKS = {"radiator": OPTION, "legless": LEGLESS, "dock": DOCK}  # by ``Part.option``
+OPTION, LEGLESS, DOCK, SPINE = "Option: ", "Legless: ", "Dock: ", "Spine: "
+MARKS = {"radiator": OPTION, "legless": LEGLESS, "dock": DOCK, "spine": SPINE}  # by ``Part.option``
 
 
 def marked(mark: str) -> list[dict]:
     return [r for r in bom() if r["item"].startswith(mark)]
 
 
+def pieces(row: dict) -> int:
+    """How many of an option's part one staff needs. A bought row is the whole set."""
+    return BY_NAME[row["id"]].qty if row["id"] in BY_NAME else 1
+
+
 def weighed(mark: str) -> dict[str, tuple[float, float]]:
-    return {r["id"]: (1e-3 * r["mass_g"], 1e-3 * r["height_mm"]) for r in marked(mark)}
+    return {r["id"]: (1e-3 * r["mass_g"] * pieces(r), 1e-3 * r["height_mm"]) for r in marked(mark)}
 
 
-def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float, float]]:
-    """The variant's weights with the finned top section and another tube below it."""
-    old, new = dims(), dims(radiator=True)
+def with_moves(variant: str, option: str) -> dict[str, tuple[float, float]]:
+    """The variant's weights without its shaft tube, and with everything where the option puts it."""
+    old, new = dims(), dims(option)
     lift = 1e-3 * (new["compute_z"] - old["compute_z"])
     parts = {}
     for r in used(variant):
@@ -231,8 +236,15 @@ def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float,
         elif r["id"] in ("stop_button", "switch_saddle", "grip_wrap"):
             share = 0.5 if r["id"] == "switch_saddle" else 1.0  # the other saddle stays at the key
             z += share * 1e-3 * (new["stop_z"] - old["stop_z"])
+        if r["id"] in ("key_switch", "switch_saddle"):
+            z += (0.5 if r["id"] == "switch_saddle" else 1.0) * 1e-3 * (new["key_z"] - old["key_z"])
         parts[r["id"]] = (kg, z)
-    parts |= weighed(OPTION)
+    return parts
+
+
+def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float, float]]:
+    """The variant's weights with the finned top section and another tube below it."""
+    parts = with_moves(variant, "radiator") | weighed(OPTION)
     parts["lower_tube"] = (1e-3 * TUBES[lower].g_per_m * LOWER_LENGTH, parts["lower_tube"][1])
     return parts
 
@@ -243,6 +255,18 @@ def radiator_cost(variant: str, lower: str = "carbon") -> float:
     return cost(variant) - TUBES[SHAFT[variant]].price + extra + TUBES[lower].price
 
 
+def with_spine(variant: str = "balanced") -> dict[str, tuple[float, float]]:
+    """The variant's weights with the slotted shaft, its collars, blades and heat pipes."""
+    return {k: v for k, v in with_moves(variant, "spine").items() if k != "heat_shoe"} | weighed(SPINE)
+
+
+def spine_cost(variant: str = "balanced") -> float:
+    """Dollars for the whole staff with the thermal spine."""
+    shoe = next(r["price_usd"] for r in bom() if r["id"] == "heat_shoe")
+    new = sum(r["price_usd"] * pieces(r) for r in marked(SPINE))
+    return cost(variant) - TUBES[SHAFT[variant]].price - shoe + new
+
+
 # --- without legs -------------------------------------------------------------------------
 
 def is_foot(row: dict) -> bool:
@@ -250,9 +274,15 @@ def is_foot(row: dict) -> bool:
     return row["subsystem"] == "Foot" or row["id"] in ("service_endcap", "charge_socket")
 
 
+def off_its_legs(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
+    """The same staff with a ferrule for a foot."""
+    feet = {r["id"] for r in bom() if is_foot(r)}
+    return {k: v for k, v in parts.items() if k not in feet} | weighed(LEGLESS)
+
+
 def legless(variant: str = "balanced") -> dict[str, tuple[float, float]]:
     """The staff that is carried: no legs, hub, ballast or plug, but a ferrule."""
-    return {r["id"]: masses(variant)[r["id"]] for r in used(variant) if not is_foot(r)} | weighed(LEGLESS)
+    return off_its_legs(masses(variant))
 
 
 def legless_cost(variant: str = "balanced") -> tuple[float, float]:
@@ -322,7 +352,7 @@ SHELLS = {
 
 
 def shell_grams(shell: Shell) -> float:
-    from .parts import BY_NAME, grams, solid
+    from .parts import grams, solid
     part, mesh = BY_NAME["crown_shell"], solid("crown_shell").mesh()
     if shell.density:
         return mesh.volume() / 1000.0 * shell.density
@@ -434,12 +464,12 @@ def radiator_table() -> str:
     for v in VARIANTS:
         key = SHAFT[v]
         tube = TUBES[key]
-        choices = [("as it is", masses(v), False, 1e-3 * tube.g_per_m * TUBE_LENGTH, cost(v), f"bare_{key[2:]}")]
+        choices = [("as it is", masses(v), "", 1e-3 * tube.g_per_m * TUBE_LENGTH, cost(v), f"bare_{key[2:]}")]
         for name, lower in (("collar, carbon below", "carbon"), ("collar, aluminium below", key)):
             parts = with_radiator(v, lower)
             shaft = parts["radiator_collar"][0] + parts["lower_tube"][0]
             model = f"along_{lower.removeprefix('al')}"
-            choices.append((name, parts, True, shaft, radiator_cost(v, lower), model))
+            choices.append((name, parts, "radiator", shaft, radiator_cost(v, lower), model))
         for n, (name, parts, finned, shaft, dollars, model) in enumerate(choices):
             h = handling(parts, finned)
             touch = thermal.temperatures(heat[model], thermal.COMPUTE_W)["touch_K"]
@@ -547,6 +577,39 @@ def legless_table() -> str:
                   "Swing inertia, kg·m²", "With dock, kg", "Tips past", "Push at 1.5 m, N", "Parts, $"], rows)
 
 
+def spine_table() -> str:
+    """The legless Balanced staff on three shafts: today's, the radiator's, and the slotted one."""
+    v, heat, rows = "balanced", thermal.shafts(), []
+    feet = cost(v) - legless_cost(v)[0]
+    for name, parts, option, items, dollars, touch in (
+            ("Bare aluminium, as it is", masses(v), "", ("shaft_tube", "heat_shoe"), cost(v),
+             thermal.temperatures(heat["bare_065"], thermal.COMPUTE_W)["touch_K"]),
+            ("[Finned radiator](THERMAL_RADIATOR.md), carbon below", with_radiator(v), "radiator",
+             ("lower_tube", "radiator_collar", "bond", "heat_shoe"), radiator_cost(v),
+             thermal.temperatures(heat["along_carbon"], thermal.COMPUTE_W)["touch_K"]),
+            ("**Thermal spine**", with_spine(v), "spine", tuple(weighed(SPINE)), spine_cost(v),
+             spine.gen1(thermal.COMPUTE_W)["touch_K"])):
+        h = carrying(off_its_legs(parts), option)
+        shaft = 1000 * sum(parts[i][0] for i in items)
+        rows.append([name, money(shaft), f"{h['mass_kg']:.2f}", f"{h['cg_m']:.2f}",
+                     f"{h['grip_to_cg_m']:.2f}", f"{h['lean_torque_Nm']:.0f}", f"{h['swing_inertia_kgm2']:.2f}",
+                     f"{thermal.ROOM + touch:.0f}", money(dollars - feet)])
+    return table(["Shaft", "Shaft and cooling, g", "Staff, kg", "CG, m", "CG below the grip, m",
+                  f"Wrist torque at {LEAN:.0f}°, N·m", "Swing inertia, kg·m²", "Hottest metal at 13 W, °C",
+                  "Parts, $"], rows)
+
+
+def spine_parts_table() -> str:
+    """The spine's rows of the parts list, for one staff."""
+    rows, dollars, grams = [], 0.0, 0.0
+    for r, cells in zip(marked(SPINE), marked_rows(SPINE)):
+        n = pieces(r)
+        dollars, grams = dollars + n * r["price_usd"], grams + n * r["mass_g"]
+        rows.append([cells[0], str(n), *cells[1:]])
+    return table(["Item", "Qty", "Source", "$ each", "g each", "Size, mm", "Notes"],
+                 [*rows, ["**Total**", "", "", f"**{dollars:,.0f}**", f"**{grams:,.0f}**", "", ""]])
+
+
 def option_table() -> str:
     """What the finned radiator adds to the parts list, and what it replaces."""
     rows = marked_rows(OPTION)
@@ -632,8 +695,11 @@ def tables() -> dict[str, str]:
             "phase 1": phase1_table(), "fasteners": fasteners.table(), "radiator": radiator_table(),
             "option": option_table(), "radiator fasteners": fasteners.table(fasteners.RADIATOR_SCREWS),
             "legless": legless_table(), "ferrule": ferrule_table(LEGLESS), "dock": ferrule_table(DOCK),
-            "legless fasteners": fasteners.table(fasteners.LEGLESS_SCREWS)} | {
-                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdefgh"}
+            "legless fasteners": fasteners.table(fasteners.LEGLESS_SCREWS),
+            "spine": spine_table(), "spine parts": spine_parts_table(),
+            "spine fasteners": fasteners.table(fasteners.SPINE_SCREWS)} | {
+                f"parts: {n}": parts_table(n) for n in names} | {
+                f"drawn: {g}": drawn_table(g) for g in "abcdefghi"}
 
 
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)

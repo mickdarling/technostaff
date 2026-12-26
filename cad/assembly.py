@@ -30,6 +30,12 @@ ITEMS = TILT + PAN + FIXED
 # The finned top section replaces the one-piece shaft; the computer, stop and grip move with it.
 RADIATOR = ("lower_tube", "radiator_collar")
 MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddles", "stop_button")
+# Blades through a carbon shaft, on two bonded collars. The computer goes below them, the key between them.
+SPINE = ("spine_tube", "spine_collars", "spine_blades", "heat_pipes", "spine_shoe")
+SPINE_MOVED = ("compute_sled", "processor", "accelerator", "switch_saddles", "key_switch")
+# option -> (items it takes out, items it brings, items it moves)
+OPTIONS = {"radiator": (("shaft_tube",), RADIATOR, MOVED),
+           "spine": (("shaft_tube", "heat_shoe"), SPINE, SPINE_MOVED)}
 
 
 # The staff to build has no legs: a ferrule closes the shaft, and a dock holds it up at home.
@@ -39,9 +45,16 @@ DOCK = ("dock_base", "dock_socket", "dock_contacts", "dock_mat")
 LEGLESS = tuple(i for i in ITEMS if i not in LEGS) + FERRULE
 
 
-def fixed(radiator: bool = False) -> tuple[str, ...]:
+def fixed(option: str = "") -> tuple[str, ...]:
     """Everything below the pan bearing."""
-    return tuple(i for i in FIXED if i != "shaft_tube") + RADIATOR if radiator else FIXED
+    out, new, _ = OPTIONS.get(option, ((), (), ()))
+    return tuple(i for i in FIXED if i not in out) + new
+
+
+def legless(option: str = "") -> tuple[str, ...]:
+    """The staff without its legs, and with an option fitted."""
+    out, new, _ = OPTIONS.get(option, ((), (), ()))
+    return tuple(i for i in LEGLESS if i not in out) + new
 
 
 # Overlaps below this are facets of nominally touching round faces, not collisions.
@@ -49,23 +62,23 @@ TOUCH_MM3 = 6.0
 
 
 @lru_cache(maxsize=None)
-def program(name: str = "assembly", radiator: bool = False) -> Program:
-    return Program(SCAD / f"{name}.scad", {"radiator": 1.0} if radiator else None)
+def program(name: str = "assembly", option: str = "") -> Program:
+    return Program(SCAD / f"{name}.scad", {option: 1.0} if option else None)
 
 
 @lru_cache(maxsize=None)
-def dims(radiator: bool = False) -> dict:
+def dims(option: str = "") -> dict:
     """Every number in params.scad."""
-    return program("params", radiator).values()
+    return program("params", option).values()
 
 
 @lru_cache(maxsize=256)
-def place(item: str, el: float | None = None, radiator: bool = False) -> Solid:
+def place(item: str, el: float | None = None, option: str = "") -> Solid:
     """One item where it sits in the staff, with the head at pan 0."""
-    if radiator and item not in MOVED:
+    if option and item not in OPTIONS[option][2]:
         return place(item, el)
-    if radiator:
-        return program(radiator=True).solid(f"at_{item}")
+    if option:
+        return program(option=option).solid(f"at_{item}")
     if item in TILT and el:
         # The mirror turns by half the beam's angle about the tilt axis.
         half, z = math.radians(0.5 * el), dims()["tilt_z"]

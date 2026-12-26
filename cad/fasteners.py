@@ -129,6 +129,13 @@ RADIATOR_SCREWS = (
            lambda d: around(d["body_r"], (60, 180, 300), d["collar_z"] + 14), OUT, FINNED),
 )
 
+# The thermal spine keeps the ordinary screws, at the shoe's new height and through carbon.
+SPINE_SCREWS = (
+    Screws("Spine shoe, through the carbon", "M4 × 12", "countersunk", "tapped 6061",
+           lambda d: [(d["tube_od"] / 2, 0.0, d["compute_z"] + 13 + h) for h in (12, d["shoe_len"] - 12)], OUT,
+           ("spine_tube", "spine_shoe", "spine_blades")),
+)
+
 # Instead of the foot hub, lid and service cap.
 LEGLESS_SCREWS = (
     Screws("Ferrule to the shaft", "M3 × 8", "countersunk", "tapped 6061",
@@ -163,13 +170,13 @@ def driver(at: tuple, toward: tuple | None, d: float, length: float) -> Solid:
 def blocked(screws: Screws) -> dict[str, float]:
     """Parts in the driver's way, with the shared volume in mm3."""
     found: dict[str, float] = {}
-    radiator = screws in RADIATOR_SCREWS
+    option = "radiator" if screws in RADIATOR_SCREWS else "spine" if screws in SPINE_SCREWS else ""
     # A socket head is narrower than a countersunk one, and its key narrower still.
     wide = 7.0 if screws.kind == "socket head" and screws.thread == "M4" else HEAD_MM[screws.thread]
-    for at in screws.heads(asm.dims(radiator)):
+    for at in screws.heads(asm.dims(option)):
         rod = driver(at, screws.toward, wide, screws.reach)
         for item in screws.fitted:
-            shared = asm.overlap(rod, asm.place(item, None, radiator))
+            shared = asm.overlap(rod, asm.place(item, None, option))
             if shared > 0.5:
                 found[item] = found.get(item, 0.0) + round(shared, 1)
     return found

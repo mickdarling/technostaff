@@ -443,6 +443,68 @@
   "mass_g": 413.0,
   "height_mm": 554.5
  },
+ "spine_tube": {
+  "title": "Slotted carbon shaft",
+  "material": "carbon",
+  "process": "stock",
+  "quantity": 1,
+  "size_mm": [
+   50.8,
+   50.8,
+   1318.0
+  ],
+  "volume_cm3": 312.79,
+  "mass_g": 491.1,
+  "height_mm": 669.0
+ },
+ "thermal_spine_collar": {
+  "title": "Thermal spine collar",
+  "material": "al6061",
+  "process": "cnc",
+  "quantity": 2,
+  "stl": "stl/thermal_spine_collar.stl",
+  "triangles": 1640,
+  "size_mm": [
+   47.27,
+   47.27,
+   200.0
+  ],
+  "volume_cm3": 66.01,
+  "mass_g": 178.2,
+  "height_mm": 905.0
+ },
+ "spine_blade": {
+  "title": "Spine blade",
+  "material": "al6061",
+  "process": "cut",
+  "quantity": 16,
+  "stl": "stl/spine_blade.stl",
+  "triangles": 412,
+  "size_mm": [
+   16.24,
+   2.0,
+   160.0
+  ],
+  "volume_cm3": 5.08,
+  "mass_g": 13.7,
+  "height_mm": 905.0
+ },
+ "spine_shoe": {
+  "title": "Spine heat shoe",
+  "material": "al6061",
+  "process": "cnc",
+  "quantity": 1,
+  "stl": "stl/spine_shoe.stl",
+  "triangles": 792,
+  "size_mm": [
+   12.55,
+   41.64,
+   60.0
+  ],
+  "volume_cm3": 18.57,
+  "mass_g": 50.1,
+  "height_mm": 525.0
+ },
  "ferrule": {
   "title": "Ferrule",
   "material": "al6061",

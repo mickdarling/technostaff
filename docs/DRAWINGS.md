@@ -1,6 +1,6 @@
 # Technostaff: drawings and how to make the parts
 
-Thirty-one custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other seven are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), and two a [finned radiator](#g-finned-radiator-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
+Thirty-five custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other eleven are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), two a [finned radiator](#g-finned-radiator-an-option), and four a [thermal spine](#i-thermal-spine-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
 
 ![General arrangement](../cad/drawings/assembly.svg)
 
@@ -15,7 +15,7 @@ Contents: [1 Change it and rebuild](#1-change-it-and-rebuild) · [2 The look](#2
 Every shared dimension is in [`cad/scad/params.scad`](../cad/scad/params.scad). Change a number there, then:
 
 ```
-python3 cad/generate_parts.py           # all parts, about 30 s
+python3 cad/generate_parts.py           # all parts, about 40 s
 python3 cad/generate_parts.py spindle   # just one
 python3 -m cad.weights --write          # refresh the tables in these documents
 ```
@@ -26,7 +26,7 @@ This needs Python only. The generator reads the `.scad` files itself, builds the
 
 For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resize themselves to the thinner tube. The number of battery sleds and ballast rings is set at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
-For the finned radiator, set `radiator = 1`. The computer, grip and emergency stop move to suit. It is off in everything drawn below except group g.
+For the finned radiator, set `radiator = 1`, and for the thermal spine `spine = 1`. The computer, grip and emergency stop move to suit. Fit one or the other. Both are off in everything drawn below except groups g and i.
 
 The staff is drawn without legs, in its home dock. For the foot with folding legs, set `legless = 0` at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
@@ -174,6 +174,28 @@ The charging socket is underneath on purpose. The staff has to lie down to charg
 
 What they weigh, how they charge the battery and how steady the dock is: [LEGLESS_STAFF.md](LEGLESS_STAFF.md).
 
+### i. Thermal spine, an option
+
+<!-- table: drawn: i -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Slotted carbon shaft | [drawing](../cad/drawings/spine_tube.svg) · [scad](../cad/scad/spine_tube.scad) | 1 | Carbon tube, roll-wrapped | cut and drill | 50.8 × 50.8 × 1318 | 491 | Slots +0.1/0, in line within 0.2 | — |
+| Thermal spine collar | [drawing](../cad/drawings/thermal_spine_collar.svg) · [stl](../cad/stl/thermal_spine_collar.stl) · [scad](../cad/scad/thermal_spine_collar.scad) | 2 | 6061-T6 aluminium | CNC | 47.27 × 47.27 × 200 | 178 | Outside Ø47.3 +0/-0.05 | An extrusion, if several are wanted |
+| Spine blade | [drawing](../cad/drawings/spine_blade.svg) · [stl](../cad/stl/spine_blade.stl) · [scad](../cad/scad/spine_blade.scad) | 16 | 6061-T6 aluminium | laser or waterjet | 16.24 × 2 × 160 | 13.7 | Foot 2.0 +0/-0.05 | — |
+| Spine heat shoe | [drawing](../cad/drawings/spine_shoe.svg) · [stl](../cad/stl/spine_shoe.stl) · [scad](../cad/scad/spine_shoe.scad) | 1 | 6061-T6 aluminium | CNC | 12.55 × 41.64 × 60 | 50.1 | Round face ±0.05 | — |
+<!-- end -->
+
+![The spine: whole, cut open, and without its carbon](../cad/renders/thermal_spine.png)
+
+[General arrangement of the spine](../cad/drawings/thermal_spine.svg)
+
+- **Collar:** wire cut from 2 in 6061 bar, 200 mm long. Eight grooves hold the blades, and the glue between it and the carbon carries the strength that the slots took away. Two are needed.
+- **Blade:** 2 mm sheet, 160 mm long. It goes in from outside, through its slot, once the collar is glued.
+- **Shoe:** the heat shoe with two bores for the heat pipes.
+- **Tube:** the full-length carbon shaft with sixteen slots. It has to be ordered with fibre round it as well as along it.
+
+Why the parts are this shape, how carbon and aluminium are kept apart, and the order of assembly: [THERMAL_SPINE.md](THERMAL_SPINE.md#9-the-parts).
+
 ---
 
 ## 4. Printing
@@ -222,7 +244,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Seven parts are machined from 6061-T6, and an eighth if you fit the radiator. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
 
 | | |
 |---|---|
@@ -252,6 +274,8 @@ Seven parts are machined from 6061-T6, and an eighth if you fit the radiator. Se
 **Cut parts for the foot.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
 
 **Lower tube, carbon.** Cut to 1075 mm and drill it wet, with a diamond or carbide tool, a wooden plug inside and a dust mask on. Seal every cut edge with thin epoxy.
+
+**Thermal spine.** Order the collars wire cut: the grooves are 2.2 mm wide with square corners, which no end mill makes. Slots in the carbon are 2.4 × 160 mm with round ends, cut wet before anything is glued. Have collars, blades and shoe hard anodised, 50 µm, with the shoe's flat face and bores masked. Have the bores nickel plated, because solder does not take to aluminium.
 
 **Shaft tube.** Cut to 1318 mm, square within 0.2 mm. Wrap a paper template round it to mark the holes. Deburr the bore thoroughly, because battery sleeves slide past every hole.
 
@@ -302,6 +326,8 @@ With the radiator, two of these change and the foot hub's screws are replaced by
 | 2 | Camera ring to the radiator | M4 × 12 countersunk | 3 | tapped 6061 |
 <!-- end -->
 
+The thermal spine keeps the staff's own screws, except that the shoe's two pass through [plastic sleeves in the carbon](THERMAL_SPINE.md#8-carbon-eats-aluminium).
+
 Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 on the video board, 4 × M2.5 from the mirror carrier to the tilt motor (use a short hex key, before the mirror goes in), one M3 through the carrier into the trunnion pin, the M3 battery tie rod, and five 6 × 40 mm pivot pins with M5 grub screws. Use blue threadlocker only where metal meets metal: the spindle, head base and heat shoe. **Keep it off ASA, which it can crack**, and away from the mirror. For screws that pass through plastic, use nylon-patch screws or a dab of nail varnish on the head.
 
 ---
@@ -334,6 +360,8 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 **With the radiator,** glue the lower tube into the collar and the foot hub first, on a straight edge, and leave it a week at room temperature. Use a toughened epoxy with glass beads or a thin glass scrim, so that carbon never touches aluminium. The computer then goes in from below, before the switches and the battery stack, because the collar's neck is narrower than the sled.
 
+**With the thermal spine,** follow [its own seven steps](THERMAL_SPINE.md#assembly).
+
 **Do not fit the projector's supply until the safety controller passes its wire-pull test** in [section 8 of the architecture](ARCHITECTURE.md#8-build-plan-and-bom).
 
 ---
@@ -344,7 +372,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 | Check | Result |
 |---|---|
-| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 29 |
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 32 |
 | Every printed part fits a 220 × 220 × 220 mm printer | Yes |
 | Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
 | No two parts occupy the same space, with the mirror and head at several angles | Yes |
@@ -353,6 +381,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 | A driver reaches every screw at the moment it is fitted | Yes. The first version of the pan housing failed this |
 | With the finned radiator fitted, nothing collides and a driver still reaches every screw | Yes |
 | The same for the ferrule, alone and standing in the dock | Yes |
+| The same with the thermal spine: blades pass through their slots without touching the carbon | Yes |
 | The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
 | The four ring cameras see past the staff | Clear to ±71.9° |
 | Sizes agree with the simulator, the architecture and the parts list | Yes |
@@ -362,4 +391,4 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 - Nothing has been printed, machined or assembled. The bought parts are stand-ins drawn from data sheets, and some of their sizes are estimates.
 - Cables are not modelled. The channels for them are sized by eye.
 - The motor drivers are not modelled. One goes on the head base behind the projector, the other in the camera ring under the hub board.
-- Strength was estimated for two parts only. The [radiator and its glued joint](THERMAL_RADIATOR.md#is-it-strong-enough) have a wide margin. The foot lid was done by hand: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.
+- Strength was estimated for three parts only. The [radiator and its glued joint](THERMAL_RADIATOR.md#is-it-strong-enough) have a wide margin. The [slotted carbon](THERMAL_SPINE.md#7-slots-and-strength) has one only with its collar glued in. The foot lid was done by hand: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.

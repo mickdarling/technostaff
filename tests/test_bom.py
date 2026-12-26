@@ -184,9 +184,9 @@ def test_quoted_numbers_about_the_radiator():
     """In the guide's last section and in the heat study."""
     study = (ROOT / "docs" / "THERMAL_RADIATOR.md").read_text(encoding="utf-8").replace("**", "")
     before = {v: weights.handling(weights.masses(v)) for v in weights.VARIANTS}
-    after = {v: weights.handling(weights.with_radiator(v), True) for v in weights.VARIANTS}
+    after = {v: weights.handling(weights.with_radiator(v), "radiator") for v in weights.VARIANTS}
     gain = {v: after[v]["mass_kg"] - before[v]["mass_kg"] for v in weights.VARIANTS}
-    old, new = weights.grip_height(), weights.grip_height(radiator=True)
+    old, new = weights.grip_height(), weights.grip_height(option="radiator")
     extra = weights.radiator_cost("balanced") - weights.cost("balanced")
     collar = ROWS["radiator_collar"]
     cheaper = weights.radiator_cost("balanced") - weights.radiator_cost("balanced", "al065")

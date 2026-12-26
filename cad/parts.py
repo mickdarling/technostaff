@@ -79,7 +79,7 @@ class Sheet:
 @dataclass(frozen=True)
 class Part:
     name: str
-    group: str  # a to g, as in docs/DRAWINGS.md
+    group: str  # a to i, as in docs/DRAWINGS.md
     title: str
     material: str
     process: str  # print, cnc, cut or stock
@@ -655,6 +655,84 @@ def _lower_tube(p):
                "Seal the cut ends and holes with thin epoxy: bare carbon must not touch aluminium."))
 
 
+# --- i. thermal spine, an option ----------------------------------------------------------------------
+
+def _thermal_spine_collar(p):
+    r, g, top = p.ring_out, p.groove / 2, p.collar_l
+    pipe = p.sp_pipe_d + p.sp_pipe_fit
+    return Sheet(
+        views=(("front", "top", "iso"),),
+        marks=(
+            Dim("front", at(r, -80, 0), at(r, -80, top), "v", "left"),
+            Hole("top", (0, 0, top), 2 * r, (30, 30), f"Ø{2 * r:.1f} +0/-0.05"),
+            Hole("top", (0, 0, top), 2 * (r - p.sp_wall), (-32, 34), f"Ø{2 * (r - p.sp_wall):.1f} between ribs"),
+            Hole("top", at(p.sp_pipe_r, p.sp_pipe_a, top), pipe, (22, 12), f"2 × Ø{pipe:g} on R{p.sp_pipe_r:g}"),
+            Dim("top", (p.seat_r, -g, top), (p.seat_r, g, top), "v", "right", "8 × {}"),
+            Dim("top", (p.seat_r, -g, top), (math.sqrt(r * r - g * g), -g, top), "h", "bottom", "{} deep"),
+        ),
+        notes=("One section all the way along, wire cut from Ø2 in 6061-T6 bar.",
+               f"Eight grooves, 45° apart. The pipe bores lie {p.sp_pipe_a:g}° either side of the front groove.",
+               "Hard anodise, type III, 50 µm, and seal. Leave the two pipe bores bare.",
+               "Bonded into the carbon tube with toughened epoxy and 0.1 mm glass beads. Not one bare spot may "
+               "touch the carbon."))
+
+
+def _spine_blade(p):
+    h, t, c = p.sp_len, p.sp_t / 2, p.sp_corner
+    slant = math.sqrt(0.5)
+    return Sheet(
+        views=(("front", "right", "top", "iso"),),
+        marks=(
+            Dim("front", (p.foot_x + 4, 0, 0), (p.foot_x + 4, 0, h), "v", "left"),
+            Dim("front", (p.foot_x, -t, h / 2), (p.tip_x, 0, h / 2), "h", "bottom"),
+            Note("front", (p.tip_x - c + c * slant, 0, h - c + c * slant), (14, 8), f"R{c:g}, both corners"),
+            Dim("top", (p.foot_x, -t, h - 2 * t), (p.foot_x, t, h - 2 * t), "v", "left"),
+            Note("right", (p.tip_x, 0, h / 2), (16, 12), f"R{t:g}, every edge a hand can reach"),
+        ),
+        notes=("Cut from 2 mm 6061-T6 sheet, then round the edges with a bull-nose cutter or a radius file.",
+               "Hard anodise, type III, 50 µm, dyed black and sealed. Round the edges first: the coat is thin on "
+               "sharp ones.",
+               "Epoxy in the collar's groove. Soft silicone, not epoxy, where the blade passes the carbon."))
+
+
+def _spine_shoe(p):
+    pipe = p.sp_pipe_d + p.sp_pipe_fit
+    sheet = _heat_shoe(p)
+    return Sheet(views=sheet.views, marks=(*sheet.marks[:-1], Hole(
+        "top", at(p.sp_pipe_r, p.sp_pipe_a, p.shoe_len), pipe, (18, 12), f"2 × Ø{pipe:g} on R{p.sp_pipe_r:g}")),
+        notes=(f"The ordinary heat shoe, with bores for two pipes {p.sp_pipe_a:g}° either side of its middle.",
+               "Nickel plate the bores and soft solder the pipes in below 140 °C, or use thermal epoxy.",
+               "Hard anodise the round face and put glass tape between it and the carbon.",
+               "Glass-filled sleeves round both M4 screws."))
+
+
+def _spine_tube(p):
+    r, top = p.tube_od / 2, p.tube_top_z - p.tube_z
+    low, high = (z + p.sp_over - p.tube_z for z in p.sp_z)
+    gap = p.sp_slot / 2 - 1.0  # room past each end of a blade
+    back = math.sqrt(r * r - 8.1**2)
+    return Sheet(
+        views=(("right", "left", "top"),),
+        marks=(
+            Dim("right", (0, r, 0), (0, r, top), "v", "right"),
+            Dim("right", (r, 0, low - gap), (r, 0, low + p.sp_len + gap), "v", "left"),
+            Dim("right", (r, 0, high - gap), (r, 0, high + p.sp_len + gap), "v", "left"),
+            Dim("left", (-r, 0, 0), (-back, 8.1, p.stop_z - p.tube_z), "v", "left"),
+            Dim("left", (-r, 0, 0), (-back, -8.1, p.sp_key_z - p.tube_z), "v", "right"),
+            Hole("left", (-r, 0, p.sp_key_z - p.tube_z), p.switch_d, (30, 8), "2 × Ø16.2, stop and key"),
+            Dim("top", (0, -r, top), (0, r, top), "v", "left", "Ø{}"),
+            Hole("top", (0, 0, top), p.carbon_id, (16, 12), f"Ø{p.carbon_id:.1f} bore"),
+        ),
+        notes=(f"16 slots {p.sp_slot:g} wide and {p.sp_len + 2 * gap:g} long, 45° apart, from {low - gap:g} and "
+               f"{high - gap:g} above the lower end. Every slot ends in a full round.",
+               "Stock roll-wrapped tube. Cut the slots wet with a diamond cutter, on a mandrel. Then bond the "
+               "collars in, lined up by a blade at each end.",
+               f"3 × Ø4.3, 14 from the top at 60, 180 and 300°, over bonded M4 nut plates. 3 × Ø3.4, "
+               f"{p.ferrule_screw_z - p.tube_z:g} from the lower end, for the ferrule.",
+               "Wind three turns of carbon or glass tow round the tube just past each end of each row of slots.",
+               "Seal every cut edge with two coats of thin epoxy and test it: over 1 MΩ to every blade."))
+
+
 # --- h. ferrule and home dock ------------------------------------------------------------------------
 
 def _ferrule(p):
@@ -772,6 +850,14 @@ PARTS = [
          instead="An extruded finned tube, if several are wanted"),
     Part("lower_tube", "g", "Lower shaft tube", "carbon", "stock", _lower_tube, fit="Ends square within 0.2",
          option="radiator", instead="2 × 0.065 in 6061 tube, with rivet nuts at the foot"),
+    Part("spine_tube", "i", "Slotted carbon shaft", "carbon", "stock", _spine_tube, option="spine",
+         fit="Slots +0.1/0, in line within 0.2"),
+    Part("thermal_spine_collar", "i", "Thermal spine collar", "al6061", "cnc", _thermal_spine_collar, qty=2,
+         fit="Outside Ø47.3 +0/-0.05", option="spine", instead="An extrusion, if several are wanted"),
+    Part("spine_blade", "i", "Spine blade", "al6061", "cut", _spine_blade, qty=16, fit="Foot 2.0 +0/-0.05",
+         option="spine"),
+    Part("spine_shoe", "i", "Spine heat shoe", "al6061", "cnc", _spine_shoe, fit="Round face ±0.05",
+         option="spine"),
     Part("ferrule", "h", "Ferrule", "al6061", "cnc", _ferrule, fit="Plug Ø47.3 +0/-0.1", option="legless",
          instead="brass, 180 g heavier"),
     Part("dock_base", "h", "Dock base", "steel", "cut", _dock_base, fit="±0.5", option="dock",

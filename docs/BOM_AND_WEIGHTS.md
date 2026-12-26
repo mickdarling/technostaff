@@ -353,7 +353,7 @@ The largest single saving is the machined parts, about $460 as a one-off service
 
 ## 9. The finned radiator, an option
 
-A finned aluminium section under the camera ring takes over from the shaft wall as the computer's heat sink. The computer moves up inside it, the grip moves down below it, and the tube underneath can be carbon. [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md) has the study, and [DRAWINGS.md](DRAWINGS.md#g-finned-radiator-an-option) the parts. Nothing above this section includes it.
+A finned aluminium section under the camera ring takes over from the shaft wall as the computer's heat sink. The computer moves up inside it, the grip moves down below it, and the tube underneath can be carbon. [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md) has the study, and [DRAWINGS.md](DRAWINGS.md#g-finned-radiator-an-option) the parts. Nothing above this section includes it. The alternative, [heat pipes inside a slotted carbon shaft](THERMAL_SPINE.md), runs 3 °C cooler, and is heavier and dearer still.
 
 <!-- table: radiator -->
 | Build | Shaft | Shaft, g | Staff, kg | CG, m | Push to topple, N | Grip above CG, m | Wrist torque, N·m | Hottest metal, K above room | Parts, $ |

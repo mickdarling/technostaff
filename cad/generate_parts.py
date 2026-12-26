@@ -9,6 +9,7 @@ Writes, with the Python standard library only:
     cad/stl/<part>.stl         binary STL in millimetres, lying ready to print
     cad/drawings/<part>.svg    dimensioned drawing on an A3 sheet
     cad/drawings/assembly.svg  the whole staff with its parts named
+    cad/drawings/thermal_spine.svg  the slotted shaft with its blades and heat pipes
     cad/renders/*.png          shaded pictures
     cad/manifest.json          size, volume, weight and height of every part
 
@@ -44,7 +45,8 @@ OUTPUTS = ("stl", "drawings", "renders")
 
 # Assembly item that holds a part, where the names differ.
 ITEM = {"module_clamp": "module_clamps", "battery_sled": "battery_sleds", "foot_leg": "foot_legs",
-        "ballast_ring": "ballast", "switch_saddle": "switch_saddles"}
+        "ballast_ring": "ballast", "switch_saddle": "switch_saddles", "spine_blade": "spine_blades",
+        "thermal_spine_collar": "spine_collars"}
 
 
 def laid_down(part: Part) -> Solid:
@@ -83,7 +85,7 @@ def build(name: str, out: Path) -> dict:
     if wrong:
         raise CadError(f"{name}: " + "; ".join(wrong))
     (out / "drawings" / f"{name}.svg").write_text(draw(part), encoding="utf-8")
-    placed = asm.place(ITEM.get(name, name), None, part.option == "radiator").mesh()
+    placed = asm.place(ITEM.get(name, name), None, part.option if part.option in asm.OPTIONS else "").mesh()
     return entry | {
         "size_mm": [round(v, 2) for v in mesh.size],
         "volume_cm3": round(mesh.volume() / 1000.0, 2),
@@ -122,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
 
         with ProcessPoolExecutor(max_workers=workers) as pool:
             (args.out / "drawings" / "assembly.svg").write_text(pictures.arrangement(pool), encoding="utf-8")
+            (args.out / "drawings" / "thermal_spine.svg").write_text(pictures.spine_sheet(pool), encoding="utf-8")
             pictures.render_all(pool, args.out / "renders")
             (args.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     print(f"{len(names)} parts, all closed, in {time.perf_counter() - begun:.0f} s: {args.out}")

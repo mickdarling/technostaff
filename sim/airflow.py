@@ -23,6 +23,9 @@ AS_DRAWN = {"n": 16, "t": 2, "root": 26, "tip": 38, "len": 200, "gap": 13, "cap"
 PUBLISHED = {"t": 1, "root": 30, "tip": 60, "len": 50, "gap": 20, "cap": 30, "low": 30, "below": 60, "dz": 1,
              "dt": 1.2, "seconds": 4, "rise": 50}
 THIN = {"dz": 1, "dt": 1.2, "seconds": 7}
+# Blades through a carbon tube: fewer, and in rows far longer than the collar. Gen 2's tube is 3 in.
+BLADES = {"n": 8, "t": 2, "root": 25.4, "tip": 38.1, "gap": 40, "cap": 25.4, "low": 25.4, "rise": 20}
+WIDE_BLADES = {"n": 16, "t": 2, "root": 38.1, "tip": 50.8, "gap": 40, "cap": 38.1, "low": 38.1, "rise": 20}
 
 
 def cases() -> dict[str, dict]:
@@ -43,6 +46,9 @@ def cases() -> dict[str, dict]:
         out[f"smooth at the {name}"] = rings | {"kind": "bare", "root": r, "tip": r, "cap": r, "low": r}
     # One angle for every cell, fine enough that a 1 mm fin is one or two cells thick all the way out.
     out |= {f"published {n}": {"kind": "along"} | PUBLISHED | {"n": n, "cells": 324 // n} for n in (9, 18, 36)}
+    for name, blades in (("blades", BLADES), ("wide blades", WIDE_BLADES)):
+        for mm, seconds, dt in ((160, 5, 1.2), (400, 7, 0.9), (1000, 12, 0.6)):
+            out[f"{name} {mm}"] = {"kind": "along"} | blades | {"len": mm, "seconds": seconds, "dt": dt}
     # Warm air at the height of the crown's underside, from the collar and from today's bare shaft.
     out["air at the crown"] = along | {"above": 233, "wide": 90, "seconds": 7}
     out["air at the crown, bare shaft"] = rings | {"kind": "bare", "root": 25.4, "tip": 25.4, "low": 25.4,

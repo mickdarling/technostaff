@@ -6,6 +6,7 @@ studies  print repeated-trial results for calibration and the interlock
 holodeck compare high-resolution crowns and test the eye-tracking mask; writes figures
 eyetap   camera and projector through one shared viewpoint: parallax, light, stray light; writes figures
 thermal  finned radiator below the crown against a bare shaft: heat, touch temperature, weight; writes figures
+spine    blades through a carbon shaft, fed by metal, heat pipes or water; writes a figure
 turret   sensors round a turning diverter: smear, light, timing, fit; writes a figure
 balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
@@ -40,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     heat.add_argument("--out", default="out", help="output directory (default: out)")
     heat.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
     for name, words, quick in (("turret", "sensors round a turning diverter (about 1 s)", False),
+                               ("spine", "the thermal spine (about 1 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True)):
         study = commands.add_parser(name, help=words)
@@ -69,6 +71,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "turret":
         from .turret_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "spine":
+        from .spine_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "balance":

@@ -18,6 +18,7 @@ fit_press = 0.00;   // reamed or test-fitted seats
 
 // ---- options -----------------------------------------------------------------
 radiator = 0;       // 1 fits the finned top section and moves the computer and stop to suit
+spine = 0;          // 1 fits blades through a carbon shaft and moves the computer and key to suit
 
 // ---- optics: docs/ARCHITECTURE.md section 4 ---------------------------------
 tilt_z = 1650;          // tilt axis, eye level
@@ -110,7 +111,8 @@ tube_screw_d = 4.3;     // M4, into rivet nuts in the tube
 switch_d = 16.2;        // emergency stop and arming key, both 16 mm panel switches
 rad_stop_z = 1030;      // with the radiator the grip is below it
 stop_z = radiator ? rad_stop_z : 1283;   // top of the grip, at the back
-key_z = 850;            // clear of the battery and compute bays in every variant
+sp_key_z = 905;         // with the thermal spine it sits between the two rows of blades
+key_z = spine ? sp_key_z : 850;   // clear of the battery and compute bays in every variant
 saddle_od = 24;
 saddle_min = 1.2;       // thinnest point of a switch saddle
 
@@ -127,7 +129,8 @@ safety_len = 130;
 safety_z = 348;         // on top of two battery sleds
 compute_len = 200;
 rad_compute_z = 1100;   // inside the radiator
-compute_z = radiator ? rad_compute_z : 950;
+sp_compute_z = 482;     // below the blades, so that heat has only to rise
+compute_z = radiator ? rad_compute_z : spine ? sp_compute_z : 950;
 shoe_len = 60;
 shoe_flat = 11;         // x of the face that touches the processor's thermal pad
 shoe_r = tube_id / 2 - 0.2;  // closes on the tube wall when its screws pull
@@ -148,6 +151,28 @@ rad_spigot_id = 43.5;   // thicker wall for tapped holes; the cables pass
 carbon_id = 47.625;     // 1.875 in bore of the stock carbon tube
 socket_h = tube_top_z - collar_z;        // depth of the camera ring's socket
 rad_z = collar_z - rad_neck - fin_len - rad_band;
+
+// ---- thermal spine, an option: docs/THERMAL_SPINE.md ---------------------------------------------
+sp_n = 8;               // blades round the shaft; one points along the beam
+sp_t = 2.0;             // sheet; edges are full half-rounds, R1.0
+sp_od = body_od;        // over the tips, flush with the camera ring
+sp_len = 160;           // one blade, and one row
+sp_corner = 6;
+sp_slot = 2.4;          // slot in the carbon: 0.2 of insulating glue on each side of the blade
+sp_over = 20;           // the collar goes on this far past each end of the slots
+sp_z = [690, 920];      // lower rims of the two collars
+sp_fit = 0.15;          // on the radius, for glue with 0.1 mm glass beads
+sp_glue = 0.1;          // each side of a blade's foot
+sp_wall = 1.8;          // the ring between the ribs
+sp_seat = 2.0;          // how deep a foot goes into the ring
+sp_rib = 1.5;           // metal under the foot
+sp_rib_w = 5.0;
+sp_pipe_d = 6;          // heat pipes, copper and water, sintered wick
+sp_pipe_len = 620;
+sp_pipe_fit = 0.15;     // on the diameter: solder in the shoe, grease in the collars
+sp_pipe_wall = 1.2;
+sp_pipe_a = 22.5;       // degrees either side of the front, half way between two blades
+sp_pipe_r = 19.0;
 
 // ---- foot --------------------------------------------------------------------------------------
 hub_z = 6;
@@ -210,3 +235,6 @@ assert(tube_id / 2 - sled_r > 0.4, "sleds need clearance in the tube");
 assert(ballast_id > column_od, "ballast has to pass over the column");
 assert(ferrule_top_z < battery_z, "the ferrule would push the battery up");
 assert(rad_compute_z + compute_len < collar_z - 2, "the compute sled has to end below the spigot");
+assert(sp_compute_z + compute_len < sp_z[0], "the compute sled has to end below the first spine collar");
+assert(sp_z[0] + sp_len + 2 * sp_over < sp_key_z - switch_d / 2, "the key's hole would cut into the lower collar");
+assert(sp_key_z + saddle_od / 2 < sp_z[1] + sp_over, "the key's saddle would cover a slot");

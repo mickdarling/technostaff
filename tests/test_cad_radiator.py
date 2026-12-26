@@ -16,7 +16,7 @@ from sim.thermal import COLLAR
 CAD = Path(__file__).resolve().parent.parent / "cad"
 MANIFEST = json.loads((CAD / "manifest.json").read_text(encoding="utf-8"))
 D = asm.dims()
-FINNED = asm.dims(radiator=True)
+FINNED = asm.dims("radiator")
 CUTTER = 8.0  # mm, a stock end mill
 MOVING = (*asm.RADIATOR, *asm.MOVED)
 
@@ -102,12 +102,12 @@ def test_it_can_be_turned_from_stock_tube(points):
 
 def _clash(pair):
     a, b = pair
-    return pair, asm.overlap(asm.place(a, radiator=True), asm.place(b, radiator=True))
+    return pair, asm.overlap(asm.place(a, option="radiator"), asm.place(b, option="radiator"))
 
 
 def test_nothing_collides_with_the_radiator_fitted(pool):
     """Everything the option adds or moves, against everything it could meet."""
-    near = [*asm.fixed(radiator=True), "pan_housing"]
+    near = [*asm.fixed("radiator"), "pan_housing"]
     jobs = [(a, b) for a, b in combinations(near, 2) if a in MOVING or b in MOVING]
     assert len(jobs) > 100
     hits = {pair: round(v, 1) for pair, v in pool.map(_clash, jobs, chunksize=4) if v > asm.TOUCH_MM3}

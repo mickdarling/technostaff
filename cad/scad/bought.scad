@@ -93,6 +93,13 @@ module key_switch() {
 // ---- ferrule and dock ----
 
 // Rubber ring, 60 Shore A, glued under the ferrule.
+// Copper heat pipe, closed ends rounded.
+module heat_pipe() {
+    translate([0, 0, 2]) cylinder(h = sp_pipe_len - 4, d = sp_pipe_d, $fn = fn_hole);
+    for (z = [0, sp_pipe_len - 2]) translate([0, 0, z])
+        cylinder(h = 2, d1 = z ? sp_pipe_d : 3, d2 = z ? 3 : sp_pipe_d, $fn = fn_hole);
+}
+
 module tip_ring() {
     difference() {
         cylinder(h = tip_t, d = tip_od, $fn = fn_big);

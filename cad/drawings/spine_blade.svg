@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 891" width="420mm" height="297mm" role="img" font-family="Helvetica,Arial,sans-serif">
+<title>Technostaff: Spine blade</title><desc>Dimensioned drawing of spine_blade, scale 1:1, millimetres</desc>
+<rect width="1260" height="891" fill="#ffffff"/><g transform="scale(3)">
+<rect x="8.00" y="8.00" width="404.00" height="281.00" fill="none" stroke="#191919" stroke-width="0.5"/>
+<path d="M61.71 201.12L61.71 41.12L71.95 41.12L73.50 41.33L74.95 41.93L76.19 42.88L77.15 44.12L77.75 45.57L77.95 47.12L77.95 195.12L77.75 196.67L77.15 198.12L76.19 199.36L74.95 200.32L73.50 200.92L71.95 201.12L61.71 201.12" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64.71 41.12L53.51 41.12M64.71 201.12L53.51 201.12" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.71 41.12L54.71 201.12" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.71 41.12L55.25 43.02L54.18 43.02Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.71 201.12L54.18 199.22L55.25 199.22Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53.71" y="121.12" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" transform="rotate(-90 53.71 121.12)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">160</text>
+<path d="M61.71 122.12L61.71 209.32M77.95 122.12L77.95 209.32" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.71 208.12L77.95 208.12" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.71 208.12L63.61 207.59L63.61 208.65Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77.95 208.12L76.05 208.65L76.05 207.59Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="69.83" y="207.12" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">16.24</text>
+<path d="M76.19 42.88L90.19 34.88L92.19 34.88" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76.19 42.88L77.58 41.47L78.11 42.40Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.19" y="35.93" font-size="3.1" fill="#1d5fa8" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">R6, both corners</text>
+<text x="69.83" y="217.12" font-size="3.1" fill="#8a8f96" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">From -y</text>
+<path d="M164.70 200.12L164.70 42.12L164.74 41.86L164.83 41.62L164.99 41.41L165.20 41.26L165.44 41.16L165.70 41.12L165.96 41.16L166.20 41.26L166.41 41.41L166.57 41.62L166.67 41.86L166.70 42.12L166.70 200.12L166.67 200.38L166.57 200.62L166.41 200.83L166.20 200.99L165.96 201.09L165.70 201.12L165.44 201.09L165.20 200.99L164.99 200.83L164.83 200.62L164.74 200.38L164.70 200.12" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165.70 121.12L181.70 109.12L183.70 109.12" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165.70 121.12L166.90 119.56L167.54 120.41Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184.70" y="110.17" font-size="3.1" fill="#1d5fa8" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">R1, every edge a hand can reach</text>
+<text x="165.70" y="209.12" font-size="3.1" fill="#8a8f96" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">From +x, the beam side</text>
+<path d="M288.39 122.12L288.39 120.12L303.62 120.12L303.88 120.16L304.12 120.26L304.33 120.41L304.49 120.62L304.59 120.86L304.62 121.12L304.59 121.38L304.49 121.62L304.33 121.83L304.12 121.99L303.88 122.09L303.62 122.12L288.39 122.12" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.39 120.12L280.19 120.12M287.39 122.12L280.19 122.12" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.39 116.12L281.39 126.12" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.39 120.12L280.86 118.22L281.92 118.22Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.39 122.12L281.92 124.02L280.86 124.02Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280.39" y="127.93" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" transform="rotate(-90 280.39 127.93)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">2</text>
+<text x="296.51" y="130.12" font-size="3.1" fill="#8a8f96" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">From above</text>
+<path d="M353.34 190.29L353.34 49.23L353.36 48.99L353.43 48.74L353.54 48.50L353.68 48.29L353.84 48.12L354.01 48.00L354.19 47.95L354.35 47.96L361.92 51.06L362.06 51.13L363.16 51.75L364.17 52.68L365.05 53.85L365.72 55.18L366.14 56.58L366.29 57.95L366.29 190.09L366.14 191.35L366.12 191.50L365.68 192.59L365.58 192.74L364.88 193.56L364.73 193.67L363.81 194.15L363.62 194.20L362.56 194.30L362.37 194.28L361.25 194.00L353.68 190.90L353.54 190.83L353.43 190.69L353.36 190.51L353.34 190.29" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.00 243.00L412.00 243.00M240.00 243.00L240.00 289.00" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="13.00" y="251.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Fit that matters: Foot 2.0 +0/-0.05.</text>
+<text x="13.00" y="256.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Cut from 2 mm 6061-T6 sheet, then round the edges with a bull-nose cutter or a radius file.</text>
+<text x="13.00" y="261.80" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Hard anodise, type III, 50 µm, dyed black and sealed. Round the edges first: the coat is thin on sharp ones.</text>
+<text x="13.00" y="267.20" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Epoxy in the collar&#x27;s groove. Soft silicone, not epoxy, where the blade passes the carbon.</text>
+<text x="13.00" y="272.60" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.1 machined, ±0.2 cut. Break sharp edges 0.2 to 0.4.</text>
+<text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Spine blade</text>
+<text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
+<text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/spine_blade.scad</text>
+<text x="245.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Material</text>
+<text x="245.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">6061-T6 aluminium</text>
+<text x="301.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Made by</text>
+<text x="301.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">laser or waterjet cut</text>
+<text x="357.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Quantity</text>
+<text x="357.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">16</text>
+<text x="245.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Weight each</text>
+<text x="245.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">14 g</text>
+<text x="301.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Overall</text>
+<text x="301.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">16.2 × 2 × 160 mm</text>
+<text x="357.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Scale on A3</text>
+<text x="357.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">1:1</text>
+</g></svg>

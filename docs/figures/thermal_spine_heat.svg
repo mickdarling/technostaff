@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Thermal spine: what heat pipes and blades can do</title><desc>Left, watts one 8 mm heat pipe carries downward against the drop. Right, watts shed by a metre of blades with and without a fan, against the 355 watts of the second build.</desc>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Heat pipes work upward only, and a metre of blades is a quarter of what Gen 2 needs</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Calculated from makers&#x27; heat-pipe measurements and from fin sums checked against airflow runs</text>
+<text x="76.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Heat brought down from the crown</text>
+<text x="76.0" y="105.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">watts for one upright 8 mm pipe, heated at the top</text>
+<line x1="76.0" y1="378.0" x2="426.0" y2="378.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="382.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="76.0" y1="328.0" x2="426.0" y2="328.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="332.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">10</text>
+<line x1="76.0" y1="278.0" x2="426.0" y2="278.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="282.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<line x1="76.0" y1="228.0" x2="426.0" y2="228.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="232.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">30</text>
+<line x1="76.0" y1="178.0" x2="426.0" y2="178.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="182.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">40</text>
+<line x1="76.0" y1="128.0" x2="426.0" y2="128.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="68.0" y="132.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">50</text>
+<text x="76.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="134.3" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.1</text>
+<text x="192.7" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.2</text>
+<text x="251.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.3</text>
+<text x="309.3" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.4</text>
+<text x="367.7" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.5</text>
+<text x="426.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.6</text>
+<line x1="76.0" y1="378.0" x2="426.0" y2="378.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="251.0" y="416.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">metres down from the hot end</text>
+<line x1="251.0" y1="128.0" x2="251.0" y2="378.0" stroke="#666666" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="258.0" y="142.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">first blade below</text>
+<text x="258.0" y="157.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">the projectors</text>
+<path d="M163.5 149.6L166.4 178.5L169.3 203.8L172.2 226.1L175.2 245.9L178.1 263.7L181.0 279.6L183.9 294.1L186.8 307.2L189.8 319.2L192.7 330.2L195.6 340.3L198.5 349.7L201.4 358.3L204.3 366.3L207.2 373.8L210.2 378.0L213.1 378.0L216.0 378.0L218.9 378.0L221.8 378.0L224.8 378.0L227.7 378.0L230.6 378.0L233.5 378.0L236.4 378.0L239.3 378.0L242.3 378.0L245.2 378.0L248.1 378.0L251.0 378.0L253.9 378.0L256.8 378.0L259.8 378.0L262.7 378.0L265.6 378.0L268.5 378.0L271.4 378.0L274.3 378.0L277.2 378.0L280.2 378.0L283.1 378.0L286.0 378.0L288.9 378.0L291.8 378.0L294.8 378.0L297.7 378.0L300.6 378.0L303.5 378.0L306.4 378.0L309.3 378.0L312.2 378.0L315.2 378.0L318.1 378.0L321.0 378.0L323.9 378.0L326.8 378.0L329.8 378.0L332.7 378.0L335.6 378.0L338.5 378.0L341.4 378.0L344.3 378.0L347.2 378.0L350.2 378.0L353.1 378.0L356.0 378.0L358.9 378.0L361.8 378.0L364.8 378.0L367.7 378.0L370.6 378.0L373.5 378.0L376.4 378.0L379.3 378.0L382.3 378.0L385.2 378.0L388.1 378.0L391.0 378.0L393.9 378.0L396.8 378.0L399.8 378.0L402.7 378.0L405.6 378.0L408.5 378.0L411.4 378.0L414.3 378.0L417.2 378.0L420.2 378.0L423.1 378.0L426.0 378.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
+<text x="87.7" y="248.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">ordinary wick</text>
+<path d="M163.5 128.0L166.4 128.0L169.3 138.2L172.2 155.3L175.2 170.4L178.1 184.0L181.0 196.2L183.9 207.2L186.8 217.2L189.8 226.4L192.7 234.8L195.6 242.5L198.5 249.6L201.4 256.2L204.3 262.4L207.2 268.1L210.2 273.4L213.1 278.4L216.0 283.0L218.9 287.4L221.8 291.6L224.8 295.5L227.7 299.1L230.6 302.6L233.5 305.9L236.4 309.0L239.3 312.0L242.3 314.8L245.2 317.5L248.1 320.1L251.0 322.5L253.9 324.9L256.8 327.1L259.8 329.3L262.7 331.3L265.6 333.3L268.5 335.2L271.4 337.0L274.3 338.7L277.2 340.4L280.2 342.0L283.1 343.6L286.0 345.1L288.9 346.5L291.8 348.0L294.8 349.3L297.7 350.6L300.6 351.9L303.5 353.1L306.4 354.3L309.3 355.4L312.2 356.6L315.2 357.6L318.1 358.7L321.0 359.7L323.9 360.7L326.8 361.6L329.8 362.6L332.7 363.5L335.6 364.4L338.5 365.2L341.4 366.1L344.3 366.9L347.2 367.7L350.2 368.4L353.1 369.2L356.0 369.9L358.9 370.6L361.8 371.3L364.8 372.0L367.7 372.7L370.6 373.3L373.5 374.0L376.4 374.6L379.3 375.2L382.3 375.8L385.2 376.4L388.1 376.9L391.0 377.5L393.9 378.0L396.8 378.0L399.8 378.0L402.7 378.0L405.6 378.0L408.5 378.0L411.4 378.0L414.3 378.0L417.2 378.0L420.2 378.0L423.1 378.0L426.0 378.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
+<text x="271.4" y="313.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">wick made for lifting</text>
+<text x="478.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Heat shed by 1 m of sixteen blades on a 3 in shaft</text>
+<text x="478.0" y="105.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">watts, with the metal at 48 °C (dark) and at 60 °C (pale)</text>
+<text x="640.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="712.5" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">100</text>
+<text x="785.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">200</text>
+<text x="857.5" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">300</text>
+<text x="930.0" y="396.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">400</text>
+<line x1="640.0" y1="378.0" x2="930.0" y2="378.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="785.0" y="416.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">watts</text>
+<line x1="781.4" y1="126.0" x2="781.4" y2="378.0" stroke="#9a9a9a" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="781.4" y="121.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">195 W, head</text>
+<line x1="897.4" y1="126.0" x2="897.4" y2="378.0" stroke="#dc3c3d" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="897.4" y="121.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">355 W, head + PC</text>
+<text x="628.0" y="168.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">No fan, silent</text>
+<rect x="640.0" y="150.0" width="63.9" height="12.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="708.9" y="160.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">88</text>
+<rect x="640.0" y="164.0" width="101.4" height="12.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="746.4" y="174.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">140</text>
+<text x="628.0" y="222.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Fan, 1 m/s in the slots</text>
+<rect x="640.0" y="204.0" width="71.3" height="12.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="716.3" y="214.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">98</text>
+<rect x="640.0" y="218.0" width="107.4" height="12.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="752.4" y="228.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">148</text>
+<text x="628.0" y="276.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Fan, 2 m/s in the slots</text>
+<rect x="640.0" y="258.0" width="90.2" height="12.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="735.2" y="268.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">124</text>
+<rect x="640.0" y="272.0" width="135.1" height="12.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="780.1" y="282.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">186</text>
+<text x="628.0" y="330.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Fan, 3 m/s in the slots</text>
+<rect x="640.0" y="312.0" width="104.9" height="12.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="749.9" y="322.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">145</text>
+<rect x="640.0" y="326.0" width="156.6" height="12.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="801.6" y="336.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">216</text>
+<text x="76.0" y="446.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Room 22 °C. 48 °C is the limit for metal that is held, 60 °C for a touch of ten seconds.</text>
+</svg>

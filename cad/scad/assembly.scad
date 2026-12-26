@@ -31,6 +31,10 @@ use <service_endcap.scad>
 use <shaft_tube.scad>
 use <lower_tube.scad>
 use <radiator_collar.scad>
+use <spine_tube.scad>
+use <thermal_spine_collar.scad>
+use <spine_blade.scad>
+use <spine_shoe.scad>
 use <switch_saddle.scad>
 use <ferrule.scad>
 use <dock_base.scad>
@@ -92,6 +96,17 @@ module at_camera_board() { translate([0, 0, tube_top_z + 5]) four_camera_board()
 module at_shaft_tube() { translate([0, 0, tube_z]) shaft_tube(); }
 module at_lower_tube() { translate([0, 0, tube_z]) lower_tube(); }
 module at_radiator_collar() { translate([0, 0, rad_z]) radiator_collar(); }
+// ---- the thermal spine, an option ----
+module at_spine_tube() { translate([0, 0, tube_z]) spine_tube(); }
+module at_spine_collars() { for (z = sp_z) translate([0, 0, z]) thermal_spine_collar(); }
+module at_spine_blades() {
+    for (z = sp_z, k = [0:sp_n - 1]) translate([0, 0, z + sp_over]) rotate(k * 360 / sp_n) spine_blade();
+}
+module at_heat_pipes() {
+    for (s = [-1, 1]) rotate(s * sp_pipe_a) translate([sp_pipe_r, 0, sp_compute_z + 14]) heat_pipe();
+}
+module at_spine_shoe() { translate([0, 0, sp_compute_z + 13]) spine_shoe(); }
+
 module on_back(z, r) { translate([-r, 0, z]) rotate([0, -90, 0]) children(); }
 module at_switch_saddles() {
     for (z = [stop_z, key_z]) on_back(z, sqrt(pow(tube_od / 2, 2) - pow(saddle_od / 2, 2))) switch_saddle();
@@ -145,10 +160,13 @@ module head() {
 }
 
 module body() {
-    color("#c9ccd0") { at_pan_housing(); at_camera_ring(); if (!radiator) at_shaft_tube(); }
+    color("#c9ccd0") { at_pan_housing(); at_camera_ring(); if (!radiator && !spine) at_shaft_tube(); }
     if (radiator) color("#26282c") { at_lower_tube(); at_radiator_collar(); }
+    if (spine) color("#26282c") { at_spine_tube(); at_spine_blades(); }
+    if (spine) color("#b87333") at_heat_pipes();
+    if (spine) color("#a9acb0") { at_spine_collars(); at_spine_shoe(); }
     color("#7a7d82") { at_low_bearing(); at_top_bearing(); at_pan_motor(); at_relay(); if (!legless) at_ballast(); }
-    color("#a9acb0") { at_bearing_cap(); at_heat_shoe(); if (legless) at_ferrule(); }
+    color("#a9acb0") { at_bearing_cap(); if (!spine) at_heat_shoe(); if (legless) at_ferrule(); }
     if (legless) color("#1b1e22") { at_tip_ring(); at_contact_board(); }
     color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); if (!legless) { at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); } }
     color("#2f6b45") { at_tof_boards(); at_ring_cameras(); at_camera_board(); at_processor(); at_accelerator(); }

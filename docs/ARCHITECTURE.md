@@ -368,7 +368,7 @@ That is the shaft wall alone, by conduction round and along the tube, natural co
 
 The compute section makes about 13 W, so the shaft in front of it runs about 27 K above the room: 49 °C in a 22 °C room. Metal that is held should stay under 48 °C, so that part of the shaft needs a wrap, and the grip goes above it. Earlier versions of this page said 17–21 K. Clamp the boards to the tube with a thermal pad. A quiet 30 mm fan is cheap insurance; a 40 mm one does not fit beside the boards.
 
-**An optional finned radiator** below the camera ring brings the hottest metal down to 43 °C and leaves the grip at room temperature. It weighs as much as the shaft it replaces, even with carbon below it: [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md).
+**An optional finned radiator** below the camera ring brings the hottest metal down to 43 °C and leaves the grip at room temperature. It weighs as much as the shaft it replaces, even with carbon below it: [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md). A [thermal spine](THERMAL_SPINE.md), with heat pipes inside a carbon shaft and fins through slots in it, reaches 40 °C and weighs 293 g more than the radiator.
 
 **The projector is the tighter thermal problem.** It makes up to 5.5 W inside a rotating head that cannot conduct into the shaft, and its manual gives 0–35 °C as the operating environment. The first version of this study asked for a finned aluminium shell. A closer look, with the parts drawn, says a printed shell is not the obstacle: it is thin and large enough to pass the heat. The air inside runs about 6 K above the room. The metal cradle holding the projector runs about 25 K above it, and that gap is set by still air inside the head.
 

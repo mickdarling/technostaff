@@ -70,9 +70,9 @@ def bodies(mesh):
 def test_every_part_has_its_files():
     on_disk = {p.stem for p in (CAD / "stl").glob("*.stl")}
     assert on_disk == set(MESHED)
-    assert {p.stem for p in (CAD / "drawings").glob("*.svg")} == {*MANIFEST, "assembly"}
+    assert {p.stem for p in (CAD / "drawings").glob("*.svg")} == {*MANIFEST, "assembly", "thermal_spine"}
     assert all((CAD / "scad" / f"{name}.scad").exists() for name in MANIFEST)
-    assert set(MANIFEST) - set(MESHED) == {"shaft_tube", "lower_tube"}  # bought tubes, cut and drilled
+    assert set(MANIFEST) - set(MESHED) == {"shaft_tube", "lower_tube", "spine_tube"}  # bought, then cut
 
 
 @pytest.mark.parametrize("name", MESHED)
