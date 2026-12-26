@@ -450,10 +450,12 @@ A white wall sends back every kind of light, also the kind you did not want. LED
 |---|---|
 | Every wall picture, frame by frame, from the tracked eye, then put on the wall as a flat picture | No delay and no tracking error. Real ones would be those of section 4 |
 | Which part of the walls the projectors can reach from where the staff stands | The staff has the Gen 1 crown, because no other is drawn. Shots 1 and 2 need Gen 2's three projectors, shot 3 needs them aimed one by one |
-| The dark patch behind each head, and the shadow of the body | The beams and the dark cones are made visible. In clean air you would not see them |
+| Where the people stand: each beside the light for their own wall, so both pictures stay whole | The beams and the dark cones are made visible. In clean air you would not see them |
 | The staff: the shapes are the CAD model's | The brightness is chosen to look right on a screen. The room would have to be darker |
 
 In the first two shots the picture is drawn for the film's own camera, so it is Creator mode that you see. In the third it is drawn for the two people. From above, their windows look bent, and the small pictures show what each of them sees.
+
+A dark cone marks where the projectors may never send light, whether or not a picture is there. In the film no head is in front of a picture, so you see no dark patch on a wall. [Section 6.4](#64-every-eye-in-the-room-stays-dark) has what happens when someone does step into the light.
 
 ---
 

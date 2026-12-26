@@ -16,7 +16,7 @@ import pytest
 from cad import render_walkthrough as film
 from sim import split_room
 from sim.parallax import Wall, off_axis, through
-from sim.vec import add, cross, dot, norm, scale, sub, unit
+from sim.vec import add, cross, dot, norm, sub, unit
 
 RENDERS = Path(__file__).resolve().parent.parent / "cad" / "renders"
 EVERY = range(0, film.FRAMES, 6)
@@ -76,7 +76,7 @@ def test_the_projectors_reach_every_picture():
     """Three in a fan for the wide window. One each, aimed on its own, for the two people."""
     fan = split_room.fan(film.SOURCE, (0.18, 3.0, 1.30), 3)
     one_a = split_room.fan(film.SOURCE, (0.0, 3.0, 1.40), 1, portrait=False)
-    one_b = split_room.fan(film.SOURCE, (-2.25, -0.70, 1.40), 1, portrait=False)
+    one_b = split_room.fan(film.SOURCE, (-2.25, -0.30, 1.35), 1, portrait=False)
     for w, tiles in ((film.WIDE, fan), (film.FOR_A, one_a), (film.FOR_B, one_b)):
         assert all(split_room.lights(tiles, w.point(i / 12, j / 12)) for i in range(13) for j in range(13))
 
@@ -85,10 +85,11 @@ def test_each_window_belongs_to_the_person_facing_it():
     """The split of ``sim.split_room`` gives each their own window, for the whole shot."""
     for f in range(CUTS[2], CUTS[3], 12):
         who = film.people(f)
-        faces = {"A": (0.0, 3.0, 0.0), "B": (-3.0, 0.0, 0.0)}
+        faces = {"A": (0.0, 1.0, 0.0), "B": (-1.0, 0.0, 0.0)}
         viewers = [split_room.Viewer(k, p["eye"], film.windows(f)[k][0].point(0.5, 0.5)) for k, p in who.items()]
         for k, (w, _) in film.windows(f).items():
-            assert math.cos(who[k]["faces"]) * faces[k][1] - math.sin(who[k]["faces"]) * faces[k][0] > 2.9
+            nose = film.turned((0.0, 1.0, 0.0), who[k]["faces"])
+            assert dot(nose, faces[k]) > math.cos(math.radians(25))  # they look at its middle from beside it
             for i in range(11):
                 got = split_room.split(viewers, w.point(i / 10, 0.5), w.wall)
                 assert got.owner == k or got.owner is None
@@ -111,27 +112,96 @@ def test_the_walk_is_a_walk():
 # --- eyes ------------------------------------------------------------------------------------------------------
 
 def test_the_dark_cone_follows_both_heads():
-    """Every line of the cone passes the eyes at the mask's radius and ends on a wall."""
+    """Every line of the cone passes the eyes at the mask's radius. Behind the head it fades out in the air."""
     assert film.HEAD == split_room.HEAD
     for f in (CUTS[2], CUTS[2] + 60, CUTS[3] - 1):
         for p in film.people(f).values():
-            verts, faces = film.cone_to(p["eye"])
-            assert verts[0] == film.SOURCE and len(faces) == len(verts) - 1
-            for x in verts[1:]:
+            verts, faces, gone = film.cone_to(p["eye"])
+            far = [norm(sub(x, film.SOURCE)) for x in verts]
+            long = norm(sub(p["eye"], film.SOURCE))
+            for x in verts:
                 way = unit(sub(x, film.SOURCE))
                 assert norm(cross(sub(p["eye"], film.SOURCE), way)) == pytest.approx(film.HEAD, abs=1e-6)
-                assert min(abs(abs(x[1]) - film.HALF_LONG), abs(x[0] + film.HALF_WIDE)) < 0.02
+                assert abs(x[0]) < film.HALF_WIDE and abs(x[1]) < film.HALF_LONG and 0 < x[2] < film.CEILING
+            assert all(g == 0.0 for g, d in zip(gone, far) if d < long + 0.1)  # full strength past the head
+            assert all(g == 1.0 for g, d in zip(gone, far) if d == max(far)) and max(gone) == 1.0  # then nothing
+            assert all(len(face) == 4 for face in faces)  # an open tube: no disc closes its end
 
 
-def test_one_person_does_walk_into_the_light():
-    """Otherwise the film would not show that the mask does anything."""
-    dark = []
-    for f in (CUTS[2], CUTS[3] - 1):
-        eye = film.people(f)["B"]["eye"]
-        way = sub(eye, film.SOURCE)
-        behind = add(film.SOURCE, scale(way, (-2.25 - film.SOURCE[0]) / way[0]))
-        dark.append(-2.4 < behind[1] < 0.4 and 0.6 < behind[2] < 2.2)
-    assert dark == [False, True]
+def beside(w, x):
+    """Metres from ``x`` to the light on its way to a window, seen from above. Negative inside it."""
+    source = film.SOURCE[:2]
+    gaps = []
+    for u in (0.0, 1.0):
+        way = [a - b for a, b in zip(w.point(u, 0.5), source)]
+        to = [a - b for a, b in zip(x, source)]
+        gaps.append((to[0] * way[1] - to[1] * way[0]) / math.hypot(*way))
+    return min(map(abs, gaps)) * (-1 if gaps[0] * gaps[1] < 0 else 1)
+
+
+def test_nobody_stands_in_any_light():
+    """Not the head's mask, the body or the hand that points: so both windows stay whole for the whole shot."""
+    for f in range(CUTS[2], CUTS[3]):
+        who = film.people(f)
+        for w, _ in film.windows(f).values():
+            for p in who.values():
+                assert beside(w, p["eye"]) > max(film.HEAD, film.BODY) + 0.05
+                assert beside(w, film.hand(p)) > 0.10
+
+
+def test_both_people_face_their_own_window():
+    """Nose, toes and the arm that points: all toward the middle of the window, and hair on the far side."""
+    for f in range(CUTS[2], CUTS[3], 7):
+        for name, p in film.people(f).items():
+            middle = film.windows(f)[name][0].point(0.5, 0.5)
+            way = unit((middle[0] - p["eye"][0], middle[1] - p["eye"][1], 0.0))
+            rods = film.limbs(p)
+
+            def along(part, pick, p=p, rods=rods, way=way):
+                """How far a part's rod reaches toward the window, from its start to its end."""
+                angle, a, b, *_ = pick(rods[part])
+                return dot(unit(sub(film.turned(b, angle), film.turned(a, angle))), way)
+
+            nose = max(rods["skin"], key=lambda r: r[1][1] if r[1][2] > 1.6 else -1)
+            assert dot(unit(film.turned((nose[2][0], nose[2][1], 0.0), nose[0])), way) > 0.999
+            assert all(along("shoes", lambda r, k=k: r[k]) > 0.85 for k in (0, 1))
+            reach = sub(film.hand(p), p["eye"])
+            assert dot(unit((reach[0], reach[1], 0.0)), way) > 0.75  # an arm starts at the shoulder
+            back = min(rods["hair"], key=lambda r: r[1][1])
+            assert dot(film.turned((0.0, back[1][1], 0.0), back[0]), way) < -0.02
+
+
+def test_the_feet_stay_put_while_they_carry_weight():
+    """A sidestep moves one foot at a time. The other must not slide."""
+    for name in "AB":
+        spots = []
+        for f in range(CUTS[2], CUTS[3]):
+            p = film.people(f)[name]
+            spots.append([add(p["eye"], film.turned(r[1], p["body"])) for r in film.limbs(p)["shoes"]])
+        for old, new in zip(spots, spots[1:]):
+            slid = [math.dist(a[:2], b[:2]) for a, b in zip(old, new)]
+            assert min(slid) < 0.004
+
+
+def test_each_small_picture_shows_the_whole_window_and_nobody_else():
+    for f in range(CUTS[2], CUTS[3], 7):
+        who = film.people(f)
+        for name, other in (("A", "B"), ("B", "A")):
+            w, eye = film.windows(f)[name]
+            half = math.atan(18.0 / film.INSET_LENS[name])
+            ahead = sub(w.point(0.5, 0.5), eye)
+
+            def aside(x, eye=eye, ahead=ahead):
+                to = sub(x, eye)
+                return math.atan2(ahead[0] * to[1] - ahead[1] * to[0], ahead[0] * to[0] + ahead[1] * to[1])
+
+            assert all(abs(aside(w.point(u, v))) < 0.93 * half for u in (0, 1) for v in (0, 1))
+            there = who[other]["eye"]
+            assert abs(aside(there)) - math.atan(0.28 / math.dist(there[:2], eye[:2])) > half
+
+
+def test_the_first_words_are_there_from_the_first_frame():
+    assert film.ARRIVES[0] == 0.0 and len(film.ARRIVES) == len(film.CAPTIONS)
 
 
 # --- the files ---------------------------------------------------------------------------------------------------

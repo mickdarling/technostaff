@@ -10,13 +10,14 @@ Every frame is drawn the way the staff would do it:
 
 1. outside  the world behind the wall, drawn from the tracked eye through the edges of the picture.
             ``through_window`` works out that lens. A test holds it against ``sim.parallax.off_axis``
-2. room     that flat picture as light on the wall, filmed by the camera. People stand in the room, and
-            the light leaves them out
+2. room     that flat picture as light on the wall, filmed by the camera. Anyone who stood in the light
+            would shade it. The two people stand beside it, so both windows stay whole
 
 So the depth in the film is not staged. If the first pass were drawn for the wrong eye, the window
 would look bent. Paths, sizes and places are plain functions, which ``tests/test_walkthrough.py`` checks.
 
-The light beams and the dark cones are drawn in to be seen. In clean air both are invisible.
+The light beams and the dark cones are drawn in to be seen. In clean air both are invisible. A dark
+cone shows where the projectors may send nothing: it follows a head, whether or not a picture is there.
 """
 
 from __future__ import annotations
@@ -43,6 +44,7 @@ FRAMES = sum(SECONDS) * FPS
 FILM = "volume_in_a_stick_demo.mp4"
 STILLS = {"walkthrough_frame_01_room": 30, "walkthrough_frame_02_parallax_pov": 168,
           "walkthrough_frame_03_two_viewers": 342}
+ARRIVES = 0.0, 0.5, 0.5  # s each caption takes to fade in. The first is there from frame 0, the film's thumbnail
 CAPTIONS = (
     ("One staff turns a plain wall into a window",
      "Every frame is drawn for this camera. Three small 4K projectors, side by side"),
@@ -91,7 +93,7 @@ class Window:
 
 WIDE = Window("north", -2.0, 2.0, 0.5, 2.3)  # three projectors side by side
 FOR_A = Window("north", -1.8, 0.8, 0.7, 2.1)  # one projector
-FOR_B = Window("west", -2.4, 0.4, 0.6, 2.2)  # one projector
+FOR_B = Window("west", -1.9, 0.7, 0.6, 2.1)  # one projector
 
 
 def through_window(w: Window, eye: Vec) -> dict[str, float]:
@@ -158,14 +160,91 @@ def camera(frame: int) -> tuple[Vec, Vec, float]:
 
 
 def people(frame: int) -> dict[str, dict]:
-    """Who is in the room: eye point, the way the head faces, and how far they have walked. Radians from north."""
+    """Who is in the room. Angles are from north, to the left, in radians.
+
+    Both face their window, point at it, and sidestep to their left beside their own light, never in it.
+    """
     n, t = shot(frame)
     if n != 2:
         return {}
     k = ease(t / SECONDS[2])
-    return {"A": {"eye": (0.30 - 0.95 * k, 0.90, EYE), "faces": 0.0, "body": 0.45, "walked": 0.95 * k},
-            "B": {"eye": (-0.20, -1.72 + 0.80 * k, EYE), "faces": math.pi / 2, "body": math.pi / 2 - 0.45,
-                  "walked": 0.80 * k}}
+    out = {}
+    for name, w, start, way, long, body, points, lifts in (
+            ("A", FOR_A, (-0.25, 0.80, EYE), (-1.0, 0.0), 0.60, 0.0, 1, 1.17),
+            ("B", FOR_B, (0.40, -1.17, EYE), (0.0, -1.0), 0.60, math.pi / 2, -1, 1.375)):
+        eye = (start[0] + way[0] * long * k, start[1] + way[1] * long * k, EYE)
+        x, y, _ = w.point(0.5, 0.5)
+        out[name] = {"eye": eye, "faces": math.atan2(eye[0] - x, y - eye[1]), "body": body, "points": points,
+                     "lifts": lifts, "steps": STEPS * k, "stride": long / STEPS}
+    return out
+
+
+STEPS = 3  # sidesteps in the last shot
+
+
+def turned(p: Vec, angle: float) -> Vec:
+    c, s = math.cos(angle), math.sin(angle)
+    return (c * p[0] - s * p[1], s * p[0] + c * p[1], p[2])
+
+
+def limbs(who: dict) -> dict[str, list[tuple]]:
+    """A plain figure without a face: part -> rods ``(angle, from, to, radius, radius, flat)``, front along +y.
+
+    Its back must not look like its front, because the film sees both people from behind. So it has hair on the
+    back of the head, a nose, shoes with toes, and an arm held out to the window.
+    """
+    head, body, side, high = who["faces"], who["body"], who["points"], who["lifts"]
+    out = {"shirt": [], "trousers": [], "skin": [], "hair": [], "shoes": []}
+
+    def add(part, angle, a, b, ra, rb, flat=1.0):
+        out[part].append((angle, a, b, ra, rb, flat))
+
+    # Heights add up to an eye at 1.62 m.
+    add("skin", head, (0, 0.012, 1.605), (0, 0.022, 1.685), 0.068, 0.080)
+    add("skin", head, (0, 0.040, 1.575), (0, 0.045, 1.60), 0.050, 0.055)
+    add("skin", head, (0, 0.092, 1.648), (0, 0.112, 1.622), 0.012, 0.016)
+    for s in (-1, 1):
+        add("skin", head, (s * 0.080, 0.010, 1.655), (s * 0.080, 0.006, 1.625), 0.017, 0.013)
+    add("hair", head, (0, -0.026, 1.615), (0, -0.002, 1.700), 0.066, 0.086)
+    if side < 0:  # one of them ties it back
+        add("hair", head, (0, -0.096, 1.665), (0, -0.128, 1.630), 0.030, 0.034)
+        add("hair", head, (0, -0.128, 1.630), (0, -0.120, 1.470), 0.034, 0.014)
+    add("skin", body, (0, -0.010, 1.42), (0, 0.004, 1.56), 0.054, 0.050)
+    add("shirt", body, (0, 0.0, 1.03), (0, 0.0, 1.27), 0.143, 0.165, 0.66)
+    add("shirt", body, (0, 0.0, 0.925), (0, 0.0, 1.03), 0.166, 0.145, 0.74)
+    add("shirt", body, (-0.135, -0.005, 1.375), (0.135, -0.005, 1.375), 0.066, 0.066)
+    add("trousers", body, (0, 0.0, 0.87), (0, 0.0, 0.91), 0.140, 0.138, 0.72)
+    # A sidestep to the left: the left foot goes out in the first half, the right one follows in the second.
+    n = who["steps"] % 1.0
+    for s, part in ((-1, min(1.0, 2.0 * n)), (1, max(0.0, 2.0 * n - 1.0))):
+        x = s * 0.090 - who["stride"] * (ease(part) - n)
+        lift = 0.045 * math.sin(math.pi * part)
+        hip, knee, ankle = (s * 0.072, 0.0, 0.88), (0.5 * (s * 0.080 + x), 0.030 + lift, 0.49 + 0.5 * lift), (
+            x, -0.020, 0.095 + lift)
+        add("trousers", body, hip, knee, 0.078, 0.059)
+        add("trousers", body, knee, ankle, 0.057, 0.045)
+        add("shoes", body, (x, -0.035, 0.042 + lift), (x + s * 0.012, 0.150, 0.036 + lift), 0.044, 0.038)
+        if s == side:
+            shoulder, elbow, wrist, tip = (s * 0.190, -0.005, 1.375), (s * 0.225, 0.190, 0.5 * high + 0.547), (
+                s * 0.175, 0.440, high - 0.045), hand(who, turn=False)
+        else:
+            shoulder, elbow, wrist, tip = (s * 0.190, -0.005, 1.375), (s * 0.228, -0.030, 1.115), (
+                s * 0.215, 0.055, 0.885), (s * 0.208, 0.080, 0.805)
+        middle = tuple(a + 0.72 * (b - a) for a, b in zip(shoulder, elbow))
+        add("shirt", body, shoulder, middle, 0.056, 0.050)
+        add("skin", body, shoulder, elbow, 0.040, 0.038)
+        add("skin", body, elbow, wrist, 0.038, 0.027)
+        add("skin", body, wrist, tip, 0.032, 0.018)
+    return out
+
+
+def hand(who: dict, turn: bool = True) -> Vec:
+    """The end of the arm that points, in the room or, without ``turn``, on the figure."""
+    tip = (who["points"] * 0.150, 0.560, who["lifts"])
+    if not turn:
+        return tip
+    x, y, z = turned(tip, who["body"])
+    return (who["eye"][0] + x, who["eye"][1] + y, z)
 
 
 def windows(frame: int) -> dict[str, tuple[Window, Vec]]:
@@ -691,81 +770,65 @@ OUTSIDE_BY = "eevee"
 # --- the room, inside Blender ----------------------------------------------------------------------------
 
 class Person:
-    """A plain figure without a face. Rebuilt for each step, since it walks."""
+    """One of the two figures of ``limbs``. Rebuilt for each frame, since it walks."""
 
-    def __init__(self, name: str, colour):
+    def __init__(self, name: str, colour, hair):
         import bpy
 
-        self.mesh = bpy.data.meshes.new(name)
-        self.mesh.materials.append(studio.paint(name, colour, 0.75))
-        self.thing = bpy.data.objects.new(name, self.mesh)
-        bpy.context.scene.collection.objects.link(self.thing)
-        joined = self.thing.modifiers.new("one skin", "REMESH")
-        joined.mode, joined.voxel_size, joined.use_smooth_shade = "VOXEL", 0.011, True
-        soft = self.thing.modifiers.new("soft", "SMOOTH")
-        soft.factor, soft.iterations = 0.5, 7
+        looks = {"shirt": (colour, 0.8), "trousers": (tuple(0.30 * c + 0.012 for c in colour), 0.85),
+                 "skin": ((0.60, 0.47, 0.38), 0.55), "hair": (hair, 0.5),
+                 "shoes": ((0.66, 0.65, 0.63), 0.6)}
+        self.things = {}
+        for part, (paint, rough) in looks.items():
+            mesh = bpy.data.meshes.new(f"{name} {part}")
+            mesh.materials.append(studio.paint(f"{name} {part}", paint, rough))
+            thing = self.things[part] = bpy.data.objects.new(f"{name} {part}", mesh)
+            bpy.context.scene.collection.objects.link(thing)
+            joined = thing.modifiers.new("one skin", "REMESH")
+            joined.mode, joined.use_smooth_shade = "VOXEL", True
+            joined.voxel_size = 0.007 if part in ("skin", "hair") else 0.010
+            soft = thing.modifiers.new("soft", "SMOOTH")
+            soft.factor, soft.iterations = 0.5, 3 if part in ("skin", "hair") else 6
 
-    def pose(self, eye: Vec, faces: float, body: float, walked: float) -> None:
-        verts, polygons = [], []
+    def hide(self, hidden: bool) -> None:
+        for thing in self.things.values():
+            thing.hide_render = hidden
 
-        def limb(a, b, ra, rb, flat=1.0, steps=10, round_=14):
-            """A rounded, tapered rod from ``a`` to ``b``. ``flat`` thins it front to back."""
-            from mathutils import Vector
+    def pose(self, who: dict) -> None:
+        for part, rods in limbs(who).items():
+            verts, polygons = [], []
+            for rod in rods:
+                self._rod(verts, polygons, *rod)
+            mesh = self.things[part].data
+            mesh.clear_geometry()
+            mesh.from_pydata(verts, [], polygons)
+            self.things[part].location = (*who["eye"][:2], 0.0)
 
-            a, b = Vector(a), Vector(b)
-            way = (b - a).normalized() if (b - a).length > 1e-6 else Vector((0, 0, 1))
-            side = way.cross(Vector((0, 1, 0)))
-            side = side.normalized() if side.length > 1e-3 else Vector((1, 0, 0))
-            front = way.cross(side)
-            first, rings = len(verts), []
-            for k in range(steps + 1):
-                up = -math.pi / 2 + math.pi * k / steps
-                centre, r = (a, ra) if up < 0 else (b, rb)
-                rings.append((centre + way * r * math.sin(up), r * max(1e-4, math.cos(up))))
-            for c, r in rings:
-                for j in range(round_):
-                    t = 2 * math.pi * j / round_
-                    verts.append(tuple(c + side * r * math.cos(t) + front * r * flat * math.sin(t)))
-            for k in range(len(rings) - 1):
-                for j in range(round_):
-                    p, q = first + k * round_ + j, first + k * round_ + (j + 1) % round_
-                    polygons.append((p, q, q + round_, p + round_))
-            polygons.append(tuple(first + j for j in reversed(range(round_))))
-            polygons.append(tuple(first + (len(rings) - 1) * round_ + j for j in range(round_)))
+    @staticmethod
+    def _rod(verts, polygons, angle, a, b, ra, rb, flat, steps=10, round_=14) -> None:
+        """A rounded, tapered rod from ``a`` to ``b``, thinned front to back by ``flat``, then turned."""
+        from mathutils import Vector
 
-        def turn(p, angle):
-            c, s = math.cos(angle), math.sin(angle)
-            return (c * p[0] - s * p[1], s * p[0] + c * p[1], p[2])
-
-        def add(angle, a, b, *more, **k):
-            limb(turn(a, angle), turn(b, angle), *more, **k)
-
-        # Heights add up to an eye at 1.62 m. The body's front is +y before turning.
-        add(faces, (0, 0.010, 1.605), (0, 0.022, 1.685), 0.070, 0.082)
-        add(faces, (0, 0.040, 1.575), (0, 0.045, 1.60), 0.050, 0.055)
-        add(body, (0, -0.012, 1.42), (0, 0.004, 1.56), 0.056, 0.050)
-        add(body, (0, 0.0, 1.05), (0, 0.0, 1.27), 0.135, 0.165, 0.66)
-        add(body, (0, 0.0, 0.93), (0, 0.0, 1.05), 0.150, 0.138, 0.74)
-        add(body, (-0.135, -0.005, 1.375), (0.135, -0.005, 1.375), 0.066, 0.066)
-        stride = 2 * math.pi * walked / 0.62
-        for s in (-1, 1):
-            phase = stride + (0.0 if s < 0 else math.pi)
-            swing = 0.13 * math.cos(phase) if walked else 0.0
-            lift = 0.05 * max(0.0, math.sin(phase)) if walked else 0.0
-            hip, ankle = (s * 0.085, 0.0, 0.90), (s * 0.090, swing - 0.02, 0.085 + lift)
-            knee = (s * 0.090, 0.5 * swing + 0.030 + 0.5 * lift, 0.49 + 0.4 * lift)
-            add(body, hip, knee, 0.086, 0.057)
-            add(body, knee, ankle, 0.055, 0.038)
-            heel, toe = (s * 0.090, swing - 0.02, 0.040 + lift), (s * 0.095, swing + 0.13, 0.034 + lift)
-            add(body, heel, toe, 0.040, 0.034)
-            elbow = (s * 0.225, -0.030 - 0.30 * swing, 1.115)
-            hand = (s * 0.215, 0.055 - 0.75 * swing, 0.885)
-            add(body, (s * 0.190, -0.005, 1.375), elbow, 0.052, 0.040)
-            add(body, elbow, hand, 0.039, 0.028)
-            add(body, hand, (s * 0.210, 0.075 - 0.85 * swing, 0.805), 0.034, 0.026)
-        self.mesh.clear_geometry()
-        self.mesh.from_pydata(verts, [], polygons)
-        self.thing.location = (eye[0], eye[1], 0.0)
+        a, b = Vector(a), Vector(b)
+        way = (b - a).normalized() if (b - a).length > 1e-6 else Vector((0, 0, 1))
+        side = way.cross(Vector((0, 1, 0)))
+        side = side.normalized() if side.length > 1e-3 else Vector((1, 0, 0))
+        front = way.cross(side)
+        first, rings = len(verts), []
+        for k in range(steps + 1):
+            up = -math.pi / 2 + math.pi * k / steps
+            centre, r = (a, ra) if up < 0 else (b, rb)
+            rings.append((centre + way * r * math.sin(up), r * max(1e-4, math.cos(up))))
+        for c, r in rings:
+            for j in range(round_):
+                t = 2 * math.pi * j / round_
+                verts.append(turned(c + side * r * math.cos(t) + front * r * flat * math.sin(t), angle))
+        for k in range(len(rings) - 1):
+            for j in range(round_):
+                p, q = first + k * round_ + j, first + k * round_ + (j + 1) % round_
+                polygons.append((p, q, q + round_, p + round_))
+        polygons.append(tuple(first + j for j in reversed(range(round_))))
+        polygons.append(tuple(first + (len(rings) - 1) * round_ + j for j in range(round_)))
 
 
 class Picture:
@@ -835,8 +898,11 @@ PICTURE = 1.9  # brightness of the light on the wall
 BLUE, ORANGE = (0.13, 0.33, 0.62), (0.72, 0.29, 0.10)  # the two people, as in the plans of sim/volume_figures.py
 
 
-def _glass(name: str, tint: float, glow, strength: float):
-    """See-through: takes ``tint`` off what is behind it and adds a little light of its own, most at its edges."""
+def _glass(name: str, tint: float, glow, strength: float, fades: bool = False):
+    """See-through: takes ``tint`` off what is behind it and adds a little light of its own, most at its edges.
+
+    With ``fades`` the glow is even, and thins out along the way as a spreading beam does.
+    """
     import bpy
 
     made = bpy.data.materials.new(name)
@@ -849,11 +915,33 @@ def _glass(name: str, tint: float, glow, strength: float):
     light.inputs["Color"].default_value = (*glow, 1.0)
     edge = n.add("LayerWeight")
     edge.inputs["Blend"].default_value = 0.35
-    n.put(light.inputs["Strength"], n.math("MULTIPLY", n.math("ADD", n.math("POWER", edge.outputs["Facing"], 2.5),
-                                                              0.12), strength))
+    rim = n.math("MULTIPLY", n.math("POWER", edge.outputs["Facing"], 2.5), 0.25 if fades else 1.0)
+    bright = n.math("MULTIPLY", n.math("ADD", rim, 0.30 if fades else 0.12), strength)
+    if fades:
+        spot = n.add("NewGeometry").outputs["Position"]
+        far = n.vector("LENGTH", n.vector("SUBTRACT", spot, SOURCE), scalar=True)
+        bright = n.math("MULTIPLY", bright, n.math("ADD", 0.55, n.math("DIVIDE", 0.9, n.math("ADD", far, 0.35))))
+    n.put(light.inputs["Strength"], bright)
     n.put(both.inputs[0], clear.outputs[0])
     n.put(both.inputs[1], light.outputs[0])
     n.put(n.add("OutputMaterial").inputs["Surface"], both.outputs[0])
+    return made
+
+
+def _shade(name: str, tint: float):
+    """Pure shadow: takes light away and adds none. It fades out as the second flat coordinate goes to 1."""
+    import bpy
+
+    made = bpy.data.materials.new(name)
+    made.use_nodes = True
+    n = Nodes(made.node_tree)
+    for old in list(n.tree.nodes):
+        n.tree.nodes.remove(old)
+    split = n.add("SeparateXYZ")
+    n.put(split.inputs[0], n.add("UVMap", uv_map="along").outputs[0])
+    clear = n.add("BsdfTransparent")
+    n.put(clear.inputs["Color"], n.mix(n.ramp(split.outputs[1], 0.0, 1.0), (tint,) * 3, (1.0,) * 3))
+    n.put(n.add("OutputMaterial").inputs["Surface"], clear.outputs[0])
     return made
 
 
@@ -872,23 +960,52 @@ def beam(w: Window, material):
     return thing
 
 
-def cone_to(eye: Vec, round_: int = 96) -> tuple[list[Vec], list[tuple]]:
-    """The dark cone round one person's eyes, from the staff to the wall behind them."""
+PAST = 0.12, 0.75  # m behind the head where the drawn cone starts to fade, and where nothing is left of it
+
+
+def cone_to(eye: Vec, round_: int = 96) -> tuple[list[Vec], list[tuple], list[float]]:
+    """The dark cone round one person's eyes: corners, faces, and how far each corner has faded, 0 to 1.
+
+    It runs from the staff, round the head, and fades out behind it. It has no end to be seen.
+    """
     to = [e - s for e, s in zip(eye, SOURCE)]
     long = math.sqrt(sum(c * c for c in to))
     way = [c / long for c in to]
-    side = (way[1] / math.hypot(way[0], way[1]), -way[0] / math.hypot(way[0], way[1]), 0.0)
+    flat = math.hypot(way[0], way[1])
+    side = (way[1] / flat, -way[0] / flat, 0.0)
     up = (side[1] * way[2], -side[0] * way[2], side[0] * way[1] - side[1] * way[0])
     half = math.asin(HEAD / long)
-    verts = [SOURCE]
-    for j in range(round_):
-        t = 2 * math.pi * j / round_
-        d = [math.cos(half) * a + math.sin(half) * (math.cos(t) * b + math.sin(t) * c)
-             for a, b, c in zip(way, side, up)]
-        reach = min(((HALF_LONG if d[1] > 0 else -HALF_LONG) - SOURCE[1]) / d[1] if abs(d[1]) > 1e-9 else math.inf,
-                    (-HALF_WIDE - SOURCE[0]) / d[0] if d[0] < 0 else math.inf) - 0.01
-        verts.append(tuple(s + reach * c for s, c in zip(SOURCE, d)))
-    return verts, [(0, 1 + j, 1 + (j + 1) % round_) for j in range(round_)]
+    verts, gone = [], []
+    for reach, faded in ((0.02, 0.0), (long + PAST[0], 0.0), (long + PAST[1], 1.0)):
+        for j in range(round_):
+            t = 2 * math.pi * j / round_
+            aside = [math.cos(t) * b + math.sin(t) * c for b, c in zip(side, up)]
+            verts.append(tuple(s + reach * (math.cos(half) * a + math.sin(half) * d)
+                               for s, a, d in zip(SOURCE, way, aside)))
+            gone.append(faded)
+    faces = []
+    for r in (0, round_):
+        for j in range(round_):
+            k = (j + 1) % round_
+            faces.append((r + j, r + k, r + round_ + k, r + round_ + j))
+    return verts, faces, gone
+
+
+class Cone:
+    """That cone in the room. It moves with the head."""
+
+    def __init__(self, name: str, material):
+        verts, faces, gone = cone_to((0.0, 1.0, EYE))
+        self.thing = _mesh(f"dark cone {name}", verts, faces, material)
+        layer = self.thing.data.uv_layers.new(name="along")
+        for loop, spot in zip(self.thing.data.loops, layer.data):
+            spot.uv = (0.0, gone[loop.vertex_index])
+        _only_seen(self.thing)
+
+    def follow(self, eye: Vec) -> None:
+        mesh = self.thing.data
+        mesh.vertices.foreach_set("co", [c for v in cone_to(eye)[0] for c in v])
+        mesh.update()
 
 
 def build_room(scene) -> dict:
@@ -975,17 +1092,17 @@ def draw_room(folder: Path, out: Path, frames: list[int], share: float, eyes: bo
     scene.view_settings.view_transform = "Khronos PBR Neutral"
     walls = build_room(scene)
     build_staff(folder / "staff")
-    glow = _glass("beam", 1.0, (0.75, 0.86, 1.0), 0.035)
-    dark = _glass("dark cone", 0.80, (1.0, 0.72, 0.40), 0.085)
     last = {shot(f)[0] == 2 for f in frames}
     assert len(last) == 1, "one process draws either the first two shots or the last"
     two = last.pop()
-    who = {"A": Person("person A", BLUE), "B": Person("person B", ORANGE)} if two else {}
+    cool, strong = ((0.50, 0.74, 1.0), 0.095) if two else ((0.75, 0.86, 1.0), 0.035)
+    glow = _glass("beam", 1.0, cool, strong, two)
+    who = {"A": Person("person A", BLUE, (0.33, 0.19, 0.085)),
+           "B": Person("person B", ORANGE, (0.045, 0.028, 0.020))} if two else {}
     shown = {name: Picture(name, w, len(who)) for name, (w, _) in windows(frames[0]).items()}
     marks = [beam(p.w, glow) for p in shown.values()]
-    cones = {name: _mesh(f"cone {name}", *cone_to((0.0, 1.0, EYE)), dark) for name in who}
-    for thing in cones.values():
-        _only_seen(thing)
+    dark = _shade("dark cone", 0.55)
+    cones = {name: Cone(name, dark) for name in who}
     # Seen from above, the near walls would hide the room. They still bounce light.
     for name in ("east", "east_skirting", "south", "ceiling"):
         walls[name].visible_camera = eyes or (name != "south" and not two)
@@ -993,7 +1110,7 @@ def draw_room(folder: Path, out: Path, frames: list[int], share: float, eyes: bo
     view.data.clip_start = 0.05
     view.data.sensor_width = 36.0
     if eyes:
-        for thing in (*marks, *cones.values()):
+        for thing in (*marks, *(c.thing for c in cones.values())):
             thing.hide_render = True
     size = INSET if eyes else SIZE
     scene.render.resolution_x, scene.render.resolution_y = size
@@ -1009,11 +1126,8 @@ def draw_room(folder: Path, out: Path, frames: list[int], share: float, eyes: bo
     for f in frames:
         there = people(f)
         for name, p in there.items():
-            who[name].pose(**p)
-            mesh = cones[name].data
-            mesh.clear_geometry()
-            mesh.from_pydata(*[list(c) for c in cone_to(p["eye"])[:1]], [], cone_to(p["eye"])[1])
-            mesh.shade_smooth()
+            who[name].pose(p)
+            cones[name].follow(p["eye"])
         for p in shown.values():
             p.show(folder, f, [v["eye"] for v in there.values()])
         if not eyes:
@@ -1029,14 +1143,15 @@ def draw_room(folder: Path, out: Path, frames: list[int], share: float, eyes: bo
         for name, p in there.items():
             w = windows(f)[name][0]
             studio.aim(view, p["eye"], w.point(0.5, 0.5))
-            view.data.lens = 20.0
-            who[name].thing.hide_render = True
+            view.data.lens = INSET_LENS[name]
+            who[name].hide(True)
             scene.render.filepath = str(out / f"sees{name}_{f:04d}.png")
             bpy.ops.render.render(write_still=True)
-            who[name].thing.hide_render = False
+            who[name].hide(False)
 
 
 INSET = 448, 252
+INSET_LENS = {"A": 22.0, "B": 28.0}  # mm: each shows that person's whole window, and not the other person
 INSET_AT = {"A": (62, 62), "B": (62, 372)}  # px from the top left of a full-size frame
 
 
@@ -1057,6 +1172,8 @@ def draw_words(out: Path, share: float) -> None:
                 colour = {"A": "blue", "B": "orange"}[name]
                 under = x / 1000, 1.080 - (y + INSET[1] + 32) / 1000
                 lines.append((f"What the {colour} person sees", 0.0225, under, 0.95))
+        if n == 2:
+            _scrim(scene)
         for text, size, at, bright in lines:
             for dx, z, colour, alpha in ((0.0, 0.1, (bright,) * 3, 1.0), (0.0016, 0.0, (0.0, 0.0, 0.0), 0.75)):
                 made = bpy.data.curves.new("words", "FONT")
@@ -1085,6 +1202,28 @@ def draw_words(out: Path, share: float) -> None:
         scene.render.image_settings.color_mode = "RGBA"
         scene.render.filepath = str(out / f"words_{n}.png")
         bpy.ops.render.render(write_still=True)
+
+
+def _scrim(scene) -> None:
+    """Shade along the bottom of the picture, so that white words stand out from a sunlit floor."""
+    import bpy
+
+    tall = 0.30
+    thing = _mesh("scrim", [(0, 0, -0.1), (1.92, 0, -0.1), (1.92, tall, -0.1), (0, tall, -0.1)], [(0, 1, 2, 3)],
+                  bpy.data.materials.new("scrim"), False)
+    look = thing.data.materials[0]
+    look.use_nodes = True
+    n = Nodes(look.node_tree)
+    for old in list(n.tree.nodes):
+        n.tree.nodes.remove(old)
+    split = n.add("SeparateXYZ")
+    n.put(split.inputs[0], n.add("NewGeometry").outputs["Position"])
+    clear, black, both = n.add("BsdfTransparent"), n.add("Emission"), n.add("MixShader")
+    black.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    share = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.ramp(split.outputs[1], 0.03, tall)), 0.74)
+    for socket, value in zip(both.inputs, (share, clear.outputs[0], black.outputs[0])):
+        n.put(socket, value)
+    n.put(n.add("OutputMaterial").inputs["Surface"], both.outputs[0])
 
 
 # --- plain Python: run it all ------------------------------------------------------------------------------
@@ -1130,7 +1269,8 @@ def encode(folder: Path, out: Path, share: float) -> None:
         now = f"v{name}"
     start = 0.0
     for n, long in enumerate(SECONDS):
-        steps.append(f"[{3 + n}:v]format=rgba,fade=in:st={start + 0.25}:d=0.5:alpha=1,"
+        arrive = f"fade=in:st={start + 0.25}:d={ARRIVES[n]}:alpha=1," if ARRIVES[n] else ""
+        steps.append(f"[{3 + n}:v]format=rgba,{arrive}"
                      f"fade=out:st={start + long - 0.4}:d=0.35:alpha=1[t{n}]")
         steps.append(f"[{now}][t{n}]overlay=enable='between(t,{start},{start + long - 0.03})'[w{n}]")
         now, start = f"w{n}", start + long
