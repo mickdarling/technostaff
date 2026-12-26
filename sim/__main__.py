@@ -5,6 +5,8 @@ trades   print every derived trade-study number as JSON
 studies  print repeated-trial results for calibration and the interlock
 holodeck compare high-resolution crowns and test the eye-tracking mask; writes figures
 eyetap   camera and projector through one shared viewpoint: parallax, light, stray light; writes figures
+thermal  finned radiator below the crown against a bare shaft: heat, touch temperature, weight; writes figures
+airflow  rerun the air movement cases behind ``thermal`` (needs a C compiler; about ten minutes)
 """
 
 from __future__ import annotations
@@ -31,6 +33,11 @@ def main(argv: list[str] | None = None) -> int:
     shared.add_argument("--out", default="out", help="output directory (default: out)")
     shared.add_argument("--fast", action="store_true", help="fewer trials (about 2 s)")
     shared.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
+    heat = commands.add_parser("thermal", help="the finned radiator (about 10 s)")
+    heat.add_argument("--out", default="out", help="output directory (default: out)")
+    heat.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
+    air = commands.add_parser("airflow", help="rerun the airflow cases (about ten minutes)")
+    air.add_argument("--only", nargs="+", metavar="CASE", help="just these cases, by name")
     args = parser.parse_args(argv)
 
     if args.command == "demo":
@@ -45,6 +52,14 @@ def main(argv: list[str] | None = None) -> int:
         from .eyetap_figures import run
 
         return run(args.out, fast=args.fast, tables=args.tables)
+    if args.command == "thermal":
+        from .thermal_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "airflow":
+        from .airflow import run
+
+        return run(args.only)
     if args.command == "trades":
         from .trades import report
     else:

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Finned radiator: section and temperatures</title><desc>Left, a section through the collar at the heat shoe. Right, the collar beside temperature curves.</desc>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The heat stays at the top of the shaft, and the grip stays cool</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">13 W from the computer through the heat shoe. The staff is drawn with the radiator fitted</text>
+<text x="24.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Section at the heat shoe, from above</text>
+<path d="M313.3 332.8L314.0 327.2L314.5 321.6L314.6 316.0L314.5 310.4L314.0 304.8L313.3 299.2L357.6 290.4L359.1 289.8L360.2 288.7L360.8 287.2L360.8 285.6L360.2 284.1L359.1 283.0L357.6 282.4L356.0 282.4L311.7 291.2L310.2 285.8L308.5 280.4L306.5 275.2L304.2 270.1L301.7 265.1L298.8 260.2L336.4 235.1L337.5 234.0L338.2 232.5L338.2 230.9L337.5 229.4L336.4 228.3L334.9 227.7L333.3 227.7L331.9 228.3L294.3 253.4L290.9 249.0L287.2 244.7L283.4 240.6L279.3 236.8L275.0 233.1L270.6 229.7L295.7 192.1L296.3 190.7L296.3 189.1L295.7 187.6L294.6 186.5L293.1 185.8L291.5 185.8L290.0 186.5L288.9 187.6L263.8 225.2L258.9 222.3L253.9 219.8L248.8 217.5L243.6 215.5L238.2 213.8L232.8 212.3L241.6 168.0L241.6 166.4L241.0 164.9L239.9 163.8L238.4 163.2L236.8 163.2L235.3 163.8L234.2 164.9L233.6 166.4L224.8 210.7L219.2 210.0L213.6 209.5L208.0 209.4L202.4 209.5L196.8 210.0L191.2 210.7L182.4 166.4L181.8 164.9L180.7 163.8L179.2 163.2L177.6 163.2L176.1 163.8L175.0 164.9L174.4 166.4L174.4 168.0L183.2 212.3L177.8 213.8L172.4 215.5L167.2 217.5L162.1 219.8L157.1 222.3L152.2 225.2L127.1 187.6L126.0 186.5L124.5 185.8L122.9 185.8L121.4 186.5L120.3 187.6L119.7 189.1L119.7 190.7L120.3 192.1L145.4 229.7L141.0 233.1L136.7 236.8L132.6 240.6L128.8 244.7L125.1 249.0L121.7 253.4L84.1 228.3L82.7 227.7L81.1 227.7L79.6 228.3L78.5 229.4L77.8 230.9L77.8 232.5L78.5 234.0L79.6 235.1L117.2 260.2L114.3 265.1L111.8 270.1L109.5 275.2L107.5 280.4L105.8 285.8L104.3 291.2L60.0 282.4L58.4 282.4L56.9 283.0L55.8 284.1L55.2 285.6L55.2 287.2L55.8 288.7L56.9 289.8L58.4 290.4L102.7 299.2L102.0 304.8L101.5 310.4L101.4 316.0L101.5 321.6L102.0 327.2L102.7 332.8L58.4 341.6L56.9 342.2L55.8 343.3L55.2 344.8L55.2 346.4L55.8 347.9L56.9 349.0L58.4 349.6L60.0 349.6L104.3 340.8L105.8 346.2L107.5 351.6L109.5 356.8L111.8 361.9L114.3 366.9L117.2 371.8L79.6 396.9L78.5 398.0L77.8 399.5L77.8 401.1L78.5 402.6L79.6 403.7L81.1 404.3L82.7 404.3L84.1 403.7L121.7 378.6L125.1 383.0L128.8 387.3L132.6 391.4L136.7 395.2L141.0 398.9L145.4 402.3L120.3 439.9L119.7 441.3L119.7 442.9L120.3 444.4L121.4 445.5L122.9 446.2L124.5 446.2L126.0 445.5L127.1 444.4L152.2 406.8L157.1 409.7L162.1 412.2L167.2 414.5L172.4 416.5L177.8 418.2L183.2 419.7L174.4 464.0L174.4 465.6L175.0 467.1L176.1 468.2L177.6 468.8L179.2 468.8L180.7 468.2L181.8 467.1L182.4 465.6L191.2 421.3L196.8 422.0L202.4 422.5L208.0 422.6L213.6 422.5L219.2 422.0L224.8 421.3L233.6 465.6L234.2 467.1L235.3 468.2L236.8 468.8L238.4 468.8L239.9 468.2L241.0 467.1L241.6 465.6L241.6 464.0L232.8 419.7L238.2 418.2L243.6 416.5L248.8 414.5L253.9 412.2L258.9 409.7L263.8 406.8L288.9 444.4L290.0 445.5L291.5 446.2L293.1 446.2L294.6 445.5L295.7 444.4L296.3 442.9L296.3 441.3L295.7 439.9L270.6 402.3L275.0 398.9L279.3 395.2L283.4 391.4L287.2 387.3L290.9 383.0L294.3 378.6L331.9 403.7L333.3 404.3L334.9 404.3L336.4 403.7L337.5 402.6L338.2 401.1L338.2 399.5L337.5 398.0L336.4 396.9L298.8 371.8L301.7 366.9L304.2 361.9L306.5 356.8L308.5 351.6L310.2 346.2L311.7 340.8L356.0 349.6L357.6 349.6L359.1 349.0L360.2 347.9L360.8 346.4L360.8 344.8L360.2 343.3L359.1 342.2L357.6 341.6Z" fill="#c9ced6" stroke="#191919" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="208.0" cy="316.0" r="97.4" fill="#ffffff" stroke="#191919" stroke-width="1.2" opacity="1.0"/>
+<path d="M253.1 401.4L260.6 397.0L267.7 391.9L274.3 386.2L280.4 379.9L285.9 373.1L290.7 365.8L294.9 358.2L298.3 350.2L301.0 341.9L303.0 333.4L304.2 324.7L304.6 316.0L304.2 307.3L303.0 298.6L301.0 290.1L298.3 281.8L294.9 273.8L290.7 266.2L285.9 258.9L280.4 252.1L274.3 245.8L267.7 240.1L260.6 235.0L253.1 230.6Z" fill="#e2b9a4" stroke="#191919" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<rect x="248.2" y="281.1" width="4.9" height="69.7" rx="0.0" fill="#8a8f98" stroke="#9a9a9a" stroke-width="0.8" opacity="1.0"/>
+<rect x="241.6" y="234.0" width="6.6" height="164.0" rx="0.0" fill="#ececec" stroke="#9a9a9a" stroke-width="0.8" opacity="1.0"/>
+<rect x="216.2" y="231.9" width="6.6" height="168.1" rx="0.0" fill="#ececec" stroke="#9a9a9a" stroke-width="0.8" opacity="1.0"/>
+<rect x="191.6" y="225.8" width="12.3" height="180.4" rx="0.0" fill="#dfe6ee" stroke="#9a9a9a" stroke-width="0.8" opacity="1.0"/>
+<rect x="168.6" y="243.2" width="6.6" height="145.5" rx="0.0" fill="#ececec" stroke="#9a9a9a" stroke-width="0.8" opacity="1.0"/>
+<path d="M249.5 409.3L240.8 412.7L231.8 415.3L222.6 417.0L213.3 418.0L204.0 418.0L194.7 417.2L185.5 415.6L176.5 413.1L167.7 409.8L159.3 405.7L151.3 400.9L143.8 395.3L136.8 389.1L130.4 382.3L124.6 374.9L119.6 367.0" fill="none" stroke="#f47230" stroke-width="2.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M115.8 361.1L123.7 366.5L117.3 370.6Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M249.5 222.7L240.8 219.3L231.8 216.7L222.6 215.0L213.3 214.0L204.0 214.0L194.7 214.8L185.5 216.4L176.5 218.9L167.7 222.2L159.3 226.3L151.3 231.1L143.8 236.7L136.8 242.9L130.4 249.7L124.6 257.1L119.6 265.0" fill="none" stroke="#f47230" stroke-width="2.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M115.8 270.9L117.3 261.4L123.7 265.5Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M320.6 293.6L344.7 288.8" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M351.6 287.4L343.8 292.9L342.3 285.4Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M303.5 252.2L323.9 238.6" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M329.7 234.7L324.6 242.7L320.3 236.3Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M271.8 220.5L285.4 200.1" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M289.3 194.3L287.7 203.7L281.3 199.4Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M230.4 203.4L235.2 179.3" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M236.6 172.4L238.6 181.7L231.1 180.2Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M185.6 203.4L180.8 179.3" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M179.4 172.4L184.9 180.2L177.4 181.7Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M144.2 220.5L130.6 200.1" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M126.7 194.3L134.7 199.4L128.3 203.7Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M112.5 252.2L92.1 238.6" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M86.3 234.7L95.7 236.3L91.4 242.7Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M95.4 293.6L71.3 288.8" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M64.4 287.4L73.7 285.4L72.2 292.9Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M95.4 338.4L71.3 343.2" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M64.4 344.6L72.2 339.1L73.7 346.6Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M112.5 379.8L92.1 393.4" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M86.3 397.3L91.4 389.3L95.7 395.7Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M144.2 411.5L130.6 431.9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M126.7 437.7L128.3 428.3L134.7 432.6Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M185.6 428.6L180.8 452.7" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M179.4 459.6L177.4 450.3L184.9 451.8Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M230.4 428.6L235.2 452.7" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M236.6 459.6L231.1 451.8L238.6 450.3Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M271.8 411.5L285.4 431.9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M289.3 437.7L281.3 432.6L287.7 428.3Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M303.5 379.8L323.9 393.4" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M329.7 397.3L320.3 395.7L324.6 389.3Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M320.6 338.4L344.7 343.2" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M351.6 344.6L342.3 346.6L343.8 339.1Z" fill="#f47230" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<line x1="277.7" y1="340.6" x2="388.4" y2="381.6" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="277.7" cy="340.6" r="2.0" fill="#666666" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="392.4" y="385.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Heat shoe, 6061,</text>
+<text x="392.4" y="399.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">covers 62° each side</text>
+<line x1="250.6" y1="307.8" x2="388.4" y2="283.2" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="250.6" cy="307.8" r="2.0" fill="#666666" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="392.4" y="287.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Processor and</text>
+<text x="392.4" y="301.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">thermal pad</text>
+<line x1="330.7" y1="234.0" x2="388.4" y2="205.3" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="330.7" cy="234.0" r="2.0" fill="#666666" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="392.4" y="209.3" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">16 fins, 2 mm thick,</text>
+<text x="392.4" y="223.3" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">every edge a full half-round</text>
+<line x1="297.9" y1="405.9" x2="359.7" y2="455.4" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="297.9" cy="405.9" r="2.0" fill="#666666" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="363.7" y="459.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Slot 8.2 mm wide, 12 mm deep:</text>
+<text x="363.7" y="473.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">air rises through it</text>
+<text x="24.0" y="131.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Heat runs round the wall,</text>
+<text x="24.0" y="145.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">then out along each fin</text>
+<line x1="86.0" y1="151.5" x2="160.8" y2="225.0" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="160.8" cy="225.0" r="2.0" fill="#666666" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="208.0" y="525.1" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Ø76 over the fins, flush with the camera ring</text>
+<text x="604.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Warmest side of the shaft at each height</text>
+<line x1="680.0" y1="112.0" x2="680.0" y2="502.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="680.0" y="520.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="763.3" y1="112.0" x2="763.3" y2="502.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="763.3" y="520.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<line x1="846.7" y1="112.0" x2="846.7" y2="502.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="846.7" y="520.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="930.0" y1="112.0" x2="930.0" y2="502.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="930.0" y="520.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">30</text>
+<text x="805.0" y="540.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">K above the room</text>
+<text x="604.0" y="506.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0.6 m</text>
+<text x="604.0" y="410.9" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0.8 m</text>
+<text x="604.0" y="315.8" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">1.0 m</text>
+<text x="604.0" y="220.6" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">1.2 m</text>
+<text x="604.0" y="125.5" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">1.4 m</text>
+<rect x="629.9" y="285.6" width="24.2" height="216.4" rx="0.0" fill="#6b6f76" stroke="#191919" stroke-width="1" opacity="1.0"/>
+<rect x="628.2" y="308.0" width="27.6" height="51.4" rx="3" fill="#b98a5e" stroke="#191919" stroke-width="1" opacity="1.0"/>
+<rect x="629.6" y="165.3" width="24.7" height="102.3" rx="0.0" fill="#c9ced6" stroke="#191919" stroke-width="1" opacity="1.0"/>
+<rect x="628.4" y="266.6" width="27.2" height="19.0" rx="0.0" fill="#c9ced6" stroke="#191919" stroke-width="1" opacity="1.0"/>
+<rect x="658.7" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="656.0" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="651.0" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="644.5" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="637.5" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="631.0" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="626.0" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="623.3" y="171.5" width="2.0" height="95.1" rx="0.0" fill="#8d949e" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="623.9" y="121.5" width="36.1" height="43.8" rx="2" fill="#ececec" stroke="#191919" stroke-width="1" opacity="1.0"/>
+<text x="642.0" y="337.6" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="normal">grip</text>
+<line x1="896.7" y1="112.0" x2="896.7" y2="502.0" stroke="#dc3c3d" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="910.7" y="106.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">48 °C limit</text>
+<path d="M708.8 494.7L713.6 480.9L719.1 467.0L725.6 453.1L733.2 439.3L742.2 425.4L752.7 411.6L765.3 397.7L780.1 383.8L792.0 374.5L798.6 369.8L805.6 365.0L813.2 360.3L821.4 355.5L830.4 350.8L840.5 346.0L851.8 341.2L864.8 336.5L880.1 331.7L898.1 327.0L903.3 322.2L904.7 317.5L904.8 312.7L903.4 308.0L898.3 303.2L881.0 298.4L866.4 293.7L853.9 288.9L843.1 284.2L833.6 279.4L825.2 274.7L817.5 269.9L810.5 265.1L804.1 260.4L798.2 255.6L788.2 246.9L776.4 234.3L766.8 221.6L759.1 208.9L753.2 196.3L748.9 183.6L746.1 170.9L744.7 158.3" fill="none" stroke="#f47230" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M680.0 493.5L680.0 479.6L680.0 465.6L680.0 451.7L680.0 437.8L680.0 423.9L680.1 410.0L680.2 396.0L680.4 382.1L680.9 368.2L682.0 354.3L684.4 340.4L690.2 326.5L704.0 312.5L725.7 303.6L738.7 299.6L756.1 295.6L779.4 291.6L810.5 287.6L833.4 283.3L834.7 278.8L836.8 274.3L839.6 269.8L841.8 267.0L843.5 264.4L847.1 260.2L851.8 255.6L854.0 250.9L854.7 246.1L854.4 241.4L852.9 236.6L849.3 231.9L841.6 227.1L834.9 222.3L829.3 217.6L824.5 212.8L820.5 208.1L817.1 203.3L814.2 198.6L811.9 193.8L810.0 189.0L808.6 184.3L806.8 176.7L806.1 168.4L806.0 158.6" fill="none" stroke="#257de0" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<text x="708.3" y="333.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Finned collar,</text>
+<text x="708.3" y="347.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">carbon below</text>
+<text x="801.7" y="454.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Bare aluminium</text>
+<text x="801.7" y="468.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">shaft today</text>
+<text x="688.3" y="133.4" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Peaks: 27 K bare, 21 K with fins</text>
+</svg>
