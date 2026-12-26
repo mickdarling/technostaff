@@ -8,7 +8,7 @@ Every number below is worked out from [`bom.csv`](bom.csv), which has one row pe
 python3 -m cad.weights --write
 ```
 
-Contents: [1 Recommendation](#1-recommendation) · [2 Three builds](#2-three-builds) · [3 Shaft materials](#3-shaft-materials) · [4 Crown materials](#4-crown-materials) · [5 Parts list](#5-parts-list) · [6 Considered and left out](#6-considered-and-left-out) · [7 Cost](#7-cost) · [8 How the numbers were made](#8-how-the-numbers-were-made)
+Contents: [1 Recommendation](#1-recommendation) · [2 Three builds](#2-three-builds) · [3 Shaft materials](#3-shaft-materials) · [4 Crown materials](#4-crown-materials) · [5 Parts list](#5-parts-list) · [6 Considered and left out](#6-considered-and-left-out) · [7 Cost](#7-cost) · [8 How the numbers were made](#8-how-the-numbers-were-made) · [9 The finned radiator, an option](#9-the-finned-radiator-an-option)
 
 > **Status:** nothing here has been bought, weighed or built. Prices were looked up on 26 December 2026.
 
@@ -20,7 +20,7 @@ Contents: [1 Recommendation](#1-recommendation) · [2 Three builds](#2-three-bui
 
 Four findings shape that choice:
 
-1. **The shaft has to be aluminium, because it is the computer's heat sink.** Carbon, wood and printed shafts insulate. With the computer running, the heat shoe inside them would pass 60 K above the room, against 21 K in aluminium.
+1. **The shaft has to be aluminium, because it is the computer's heat sink.** Carbon, wood and printed shafts insulate. With the computer running, the heat shoe inside them would pass 60 K above the room, against 27 K in aluminium. A finned radiator at the top gets round that, but the pair weighs no less ([section 9](#9-the-finned-radiator-an-option)).
 2. **Shaft material hardly changes the weight.** Carbon saves 400 g of 6.7 kg. The batteries, legs and ballast decide how heavy the staff is and where it balances.
 3. **One staff cannot be both light in the hand and hard to knock over.** Every kilogram that steadies it on the floor sits a metre below the hand that has to lift it. That is why there are three builds and not one.
 4. **Most of the money is in the cameras and electronics.** The three builds differ by only $220.
@@ -51,7 +51,7 @@ All three share the same head, cameras, computer and safety system. Only the sha
 | Swing inertia about the grip | 2.2 kg·m² | 5.5 kg·m² | 6.8 kg·m² |
 | First sway mode, rigid foot | 7.0 Hz | 7.8 Hz | 7.8 Hz |
 | **Runtime** | **2.2 h** | **4.4 h** | **8.7 h** |
-| Heat shoe above room temperature | 23 K | 21 K | 21 K |
+| Heat shoe above room temperature | 30 K | 27 K | 27 K |
 | **Parts cost, USD** | **2,816** | **2,856** | **3,039** |
 <!-- end -->
 
@@ -70,17 +70,17 @@ None of them is safe to bump into. The best takes 12 N at shoulder height to top
 <!-- table: shafts -->
 | Shaft, 1318 mm | g | Sway, Balanced load | Heat shoe above room | $ | Verdict |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 6061-T6, 2 × 0.065 in | 907 | 7.8 Hz | 21 K | 30 | **Balanced and Heavy.** Cheapest, and the wall is the heat sink |
-| 6061-T6, 2 × 0.049 in | 689 | 7.0 Hz | 23 K | 106 | **Light.** Saves 217 g; dents more easily |
-| Carbon, roll-wrapped, 2 × 1/16 in | 507 | 8.0 Hz | over 60 K | 263 | Lightest and stiff, but it insulates the computer. Only with a vented, fan-cooled bay |
-| Titanium grade 2, 2 × 0.035 in | 824 | 7.4 Hz | 53 K | 385 | Tough, handsome and warm to hold. Conducts too little to cool the computer |
+| 6061-T6, 2 × 0.065 in | 907 | 7.8 Hz | 27 K | 30 | **Balanced and Heavy.** Cheapest, and the wall is the heat sink |
+| 6061-T6, 2 × 0.049 in | 689 | 7.0 Hz | 30 K | 106 | **Light.** Saves 217 g; dents more easily |
+| Carbon, roll-wrapped, 2 × 1/16 in | 507 | 8.0 Hz | over 60 K | 263 | Lightest and stiff, but it insulates the computer. Only below a finned radiator (section 9) |
+| Titanium grade 2, 2 × 0.035 in | 824 | 7.4 Hz | over 60 K | 385 | Tough, handsome and warm to hold. Conducts too little to cool the computer |
 | Walnut, bored or staved | 1,091 | 8.4 Hz | over 60 K | 90 | Beautiful, fat, moves with humidity, and insulates. Use it for a grip sleeve instead |
 | Ash, bored or staved | 1,199 | 8.5 Hz | over 60 K | 80 | As walnut, a little stiffer and heavier |
 | PA12-CF, seven printed sections | 724 | 2.8 Hz | over 60 K | 130 | A wobbly mast with six joints. Good for the sleds and yoke, wrong for the shaft |
 | ASA, seven printed sections | 731 | 2.0 Hz | over 60 K | 20 | Mock-ups only |
 <!-- end -->
 
-The heat shoe column is the temperature at the point where the computer presses on the shaft wall, by conduction alone. The processor itself runs hotter. Sway is the first bending mode with the foot held rigid, so the real one will be lower.
+The heat shoe column is how warm the shoe gets where it presses on the shaft wall, with all 13 W going through it. Earlier versions of this page gave 21 K for the Balanced shaft, by spreading the heat evenly round the tube. The shoe touches only one side, so it runs warmer: about 49 °C in a 22 °C room, just over the [48 °C limit for metal that is held](THERMAL_RADIATOR.md#2-what-has-to-be-cooled). **Wrap the shaft beside the computer, or fit the radiator.** The processor itself runs hotter than the shoe. Sway is the first bending mode with the foot held rigid, so the real one will be lower.
 
 **Every material in every build.** Each cell gives total weight, centre of gravity above the floor, wrist torque at a 30° lean, push at 1.5 m that topples it, and parts cost. The builds as specified are in bold.
 
@@ -99,7 +99,7 @@ The heat shoe column is the temperature at the point where the computer presses 
 
 Three notes on that table:
 
-- **Carbon is the tempting one.** It would need vents and a fan that must not stop, and it costs $160 more than the thin aluminium tube to save 180 g. If you want it anyway, the bay needs redesigning first.
+- **Carbon is the tempting one.** It costs $160 more than the thin aluminium tube to save 180 g, and the computer cannot shed its heat through it. [Section 9](#9-the-finned-radiator-an-option) puts an aluminium radiator above it. That solves the heat and uses up the 180 g.
 - **The wooden shafts are 63.5 mm across.** They need their own foot column and camera collar, which are not drawn.
 - **A 2 × 0.125 in aluminium tube looks like the obvious heavy-duty choice, but the cells do not fit.** Its bore is 44.5 mm.
 
@@ -341,8 +341,49 @@ The largest single saving is the machined parts, about $460 as a one-off service
 
 **Balance.** Heights come from the CAD assembly. "Tips at" uses the shortest distance from the centre to the line between two feet, 227 mm on a 280 mm foot circle. The push is slow and steady at 1.5 m; a sudden bump needs less.
 
-**Heat.** The compute bay makes 12.8 W, including 10% lost in the regulators. The shaft loses it by conduction along the tube, natural convection and radiation from a painted surface. Contact resistance at the grease joint is left out, so add a few kelvin. The head model has two bodies, the metal around the projector and the air in the head, with 7 W going in.
+**Heat.** The compute bay makes 12.8 W, including 10% lost in the regulators. [`sim/thermal.py`](../sim/thermal.py) spreads it from the shoe round and along the tube wall, through a film of grease, and sheds it by natural convection and radiation from a black anodised surface. The head model has two bodies, the metal around the projector and the air in the head, with 7 W going in.
 
 **Material properties** are ordinary handbook figures, not a maker's data for that tube. Carbon tube varies most: 5 W/mK along the tube suits ordinary fibre, while special pitch fibre [can conduct as well as aluminium](https://www.physics.purdue.edu/jung/tc-data/index.html) at many times the price.
 
 **Runtime** uses 85% of the cells' 18 Wh and 90% conversion, at a steady 25.2 W. The load has risen since the first estimate of 22.1 W. The eight distance sensors draw [216 to 313 mW each](https://community.st.com/t5/imaging-sensors/vl53l5cx-power-consumption/m-p/613585) in continuous mode, and the [safety relay's coil](https://www.datasheets.com/panasonic/sf2d-dc5v) takes half a watt.
+
+---
+
+## 9. The finned radiator, an option
+
+A finned aluminium section under the camera ring takes over from the shaft wall as the computer's heat sink. The computer moves up inside it, the grip moves down below it, and the tube underneath can be carbon. [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md) has the study, and [DRAWINGS.md](DRAWINGS.md#g-finned-radiator-an-option) the parts. Nothing above this section includes it.
+
+<!-- table: radiator -->
+| Build | Shaft | Shaft, g | Staff, kg | CG, m | Push to topple, N | Grip above CG, m | Wrist torque, N·m | Hottest metal, K above room | Parts, $ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Lightweight Handheld** | as it is | 689 | 4.07 | 0.83 | 6.0 | 0.38 | 8 | 30 | 2,816 |
+|  | collar, carbon below | 917 | 4.31 | 0.87 | 6.4 | 0.08 | 2 | 21 | 3,359 |
+|  | collar, aluminium below | 1,066 | 4.46 | 0.86 | 6.6 | 0.09 | 2 | 18 | 3,202 |
+| **Balanced Everyday** | as it is | 907 | 6.72 | 0.55 | 10.0 | 0.66 | 22 | 27 | 2,856 |
+|  | collar, carbon below | 917 | 6.74 | 0.58 | 10.0 | 0.37 | 12 | 21 | 3,474 |
+|  | collar, aluminium below | 1,244 | 7.07 | 0.58 | 10.5 | 0.37 | 13 | 18 | 3,241 |
+| **Heavy-Duty Long-Runtime** | as it is | 907 | 8.18 | 0.50 | 12.1 | 0.71 | 28 | 27 | 3,039 |
+|  | collar, carbon below | 917 | 8.21 | 0.53 | 12.2 | 0.43 | 17 | 21 | 3,658 |
+|  | collar, aluminium below | 1,244 | 8.53 | 0.53 | 12.6 | 0.42 | 18 | 18 | 3,424 |
+<!-- end -->
+
+The last temperature column is for 13 W, the same heat in every row.
+
+- **It saves no weight.** The collar uses up everything the carbon gives back. The Light build gains 240 g.
+- **It is much easier to hold at an angle.** The grip drops from 1.21 to 0.95 m, closer to the balance point. The Light build then nearly balances in the hand.
+- **It runs cooler**, and the part you hold is at room temperature.
+- **In the Balanced build, aluminium below is $233 cheaper than carbon**, 3 K cooler and 327 g heavier, and it warms the grip a little.
+
+What it adds to the parts list:
+
+<!-- table: option -->
+| Item | Source | $ | g | Size, mm | Notes |
+| --- | --- | ---: | ---: | --- | --- |
+| Finned radiator collar | CNC service | 360.00 ᵉ | 503.6 | dia 76 x 281 | Turned, sixteen slots on a rotary axis, blasted and anodised, one off. Get quotes: 250 to 550 |
+| Lower shaft, carbon, cut to 1075 | [DragonPlate](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-1875-id-x-72-gloss-finish) | 263.26 | 413 | dia 50.8 x 1075 | Price for 72 in |
+| Toughened epoxy for both ends of the lower shaft | any | 25.00 ᵉ | 10 | — | Replaces three rivet nuts and their screws at the foot |
+| Instead of the Balanced Everyday shaft, 6061-T6, 2 × 0.065 in |  | −29.86 | −907 |  |  |
+| Instead of the Lightweight Handheld shaft, 6061-T6, 2 × 0.049 in |  | −105.60 | −689 |  |  |
+<!-- end -->
+
+The collar's price is an estimate for a single piece. Ask three shops, and send them the drawing: an unusual setup can double it.

@@ -27,25 +27,38 @@ FIXED = ("low_bearing", "top_bearing", "pan_motor", "bearing_cap", "pan_housing"
          "accelerator", "heat_shoe", "safety_sled", "relay", "battery_sleds", "cells", "foot_hub", "foot_lid",
          "foot_legs", "ballast", "service_endcap", "switch_saddles", "stop_button", "key_switch")
 ITEMS = TILT + PAN + FIXED
+# The finned top section replaces the one-piece shaft; the computer, stop and grip move with it.
+RADIATOR = ("lower_tube", "radiator_collar")
+MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddles", "stop_button")
+
+
+def fixed(radiator: bool = False) -> tuple[str, ...]:
+    """Everything below the pan bearing."""
+    return tuple(i for i in FIXED if i != "shaft_tube") + RADIATOR if radiator else FIXED
+
 
 # Overlaps below this are facets of nominally touching round faces, not collisions.
 TOUCH_MM3 = 6.0
 
 
 @lru_cache(maxsize=None)
-def program(name: str = "assembly") -> Program:
-    return Program(SCAD / f"{name}.scad")
+def program(name: str = "assembly", radiator: bool = False) -> Program:
+    return Program(SCAD / f"{name}.scad", {"radiator": 1.0} if radiator else None)
 
 
 @lru_cache(maxsize=None)
-def dims() -> dict:
+def dims(radiator: bool = False) -> dict:
     """Every number in params.scad."""
-    return program("params").values()
+    return program("params", radiator).values()
 
 
 @lru_cache(maxsize=256)
-def place(item: str, el: float | None = None) -> Solid:
+def place(item: str, el: float | None = None, radiator: bool = False) -> Solid:
     """One item where it sits in the staff, with the head at pan 0."""
+    if radiator and item not in MOVED:
+        return place(item, el)
+    if radiator:
+        return program(radiator=True).solid(f"at_{item}")
     if item in TILT and el:
         # The mirror turns by half the beam's angle about the tilt axis.
         half, z = math.radians(0.5 * el), dims()["tilt_z"]

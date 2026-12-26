@@ -24,11 +24,12 @@ COLOURS = {
     "#1b1e22": "ring_cameras beam_camera window_glass",
     "#5c6670": "projector", "#dfe9f2": "mirror", "#54506b": "filter_glass", "#3f7fbf": "cells",
     "#b3261e": "stop_button",
+    "#5d6168": "radiator_collar", "#3f4248": "lower_tube",
 }
 COLOUR = {item: linear(c) for c, items in COLOURS.items() for item in items.split()}
 
 MACHINED = {"head_base", "spindle", "projector_cradle", "trunnion_pin", "heat_shoe", "shaft_tube", "foot_legs",
-            "ballast"}
+            "ballast", "radiator_collar"}
 PRINTED = {"crown_shell", "pan_housing", "camera_ring", "module_clamps", "filter_holder", "camera_bracket",
            "yoke_motor_arm", "yoke_bearing_arm", "mirror_carrier", "camera_core", "bearing_cap", "compute_sled",
            "safety_sled", "battery_sleds", "foot_hub", "foot_lid", "service_endcap", "switch_saddles"}
@@ -36,8 +37,8 @@ PRINTED = {"crown_shell", "pan_housing", "camera_ring", "module_clamps", "filter
 
 def piece(job) -> Mesh | None:
     """Mesh of one item, trimmed to a box ``(lo, hi)`` if one is given."""
-    item, trim = job
-    body = asm.place(item)
+    item, trim, radiator = job
+    body = asm.place(item, None, radiator)
     if trim:
         lo, hi = trim
         if any(body.hi[i] <= lo[i] or body.lo[i] >= hi[i] for i in range(3)):
@@ -58,11 +59,16 @@ INSIDE = ("battery_sleds", "cells", "safety_sled", "relay")
 COMPUTE = ("compute_sled", "processor", "accelerator", "heat_shoe")
 OPEN = tuple(i for i in asm.ITEMS if i not in ("crown_shell", "window_glass"))
 
-# name -> panels side by side: (items, trim, view, mm per pixel)
+FINNED = asm.TILT + asm.PAN + asm.fixed(radiator=True)
+COLLAR = heights(985.0, 1480.0)
+
+# name -> panels side by side: (items, trim, view, mm per pixel, with the radiator)
 RENDERS = {
-    "overview": [(asm.ITEMS, None, "iso", 1.45), (asm.ITEMS, HEAD, "iso", 0.40), (OPEN, HEAD, "iso", 0.40)],
-    "shaft_inside": [(INSIDE, None, "lying", 0.42), (COMPUTE, None, "lying", 0.42)],
-    "foot": [(asm.ITEMS, FOOT, "iso", 0.62), (asm.ITEMS, FOOT, "iso_low", 0.62)],
+    "overview": [(asm.ITEMS, None, "iso", 1.45, False), (asm.ITEMS, HEAD, "iso", 0.40, False),
+                 (OPEN, HEAD, "iso", 0.40, False)],
+    "shaft_inside": [(INSIDE, None, "lying", 0.42, False), (COMPUTE, None, "lying", 0.42, False)],
+    "foot": [(asm.ITEMS, FOOT, "iso", 0.62, False), (asm.ITEMS, FOOT, "iso_low", 0.62, False)],
+    "radiator": [(FINNED, None, "iso", 1.45, True), (FINNED, COLLAR, "iso", 0.42, True)],
 }
 # Staff on its side, foot to the left, seen from the front and a little above.
 EXTRA_VIEWS = {"lying": looking((0.8, -0.55, 0.0), up=(0.55, 0.8, 0.0))}
@@ -102,16 +108,17 @@ def beside(panels, gap: int = 40):
 def render_all(pool: Executor, out: Path) -> list[str]:
     jobs = {}
     for panels in RENDERS.values():
-        for items, trim, _, _ in panels:
+        for items, trim, _, _, radiator in panels:
             for i in items:
-                jobs.setdefault((i, trim), None)
+                jobs.setdefault((i, trim, radiator), None)
     keys = list(jobs)
     for key, mesh in zip(keys, pool.map(piece, keys)):
         jobs[key] = mesh
     tasks, owner = [], []
     for name, panels in RENDERS.items():
-        for items, trim, view, pixel in panels:
-            tasks.append(([(i, jobs[i, trim]) for i in items if jobs[i, trim]], view, pixel))
+        for items, trim, view, pixel, radiator in panels:
+            meshes = [(i, jobs[i, trim, radiator]) for i in items]
+            tasks.append(([(i, m) for i, m in meshes if m], view, pixel))
             owner.append(name)
     done = {}
     for name, picture in zip(owner, pool.map(_panel, tasks)):
@@ -145,8 +152,8 @@ def arrangement(pool: Executor) -> str:
                   "Whole staff at 1:10 with heights, and a section through the head at 1:2 with its parts named")
     paper.rect(EDGE, EDGE, WIDTH - 2 * EDGE, HEIGHT - 2 * EDGE, width=0.5)
 
-    whole = [m for m in pool.map(piece, [(i, None) for i in asm.ITEMS if i not in INSIDE + COMPUTE]) if m]
-    cut = [(i, m) for i, m in zip(asm.ITEMS, pool.map(piece, [(i, BACK_HALF) for i in asm.ITEMS])) if m]
+    whole = [m for m in pool.map(piece, [(i, None, False) for i in asm.ITEMS if i not in INSIDE + COMPUTE]) if m]
+    cut = [(i, m) for i, m in zip(asm.ITEMS, pool.map(piece, [(i, BACK_HALF, False) for i in asm.ITEMS])) if m]
 
     # Whole staff, seen from the beam side so the window shows.
     ox, floor = 92.0, HEIGHT - EDGE - 34.0

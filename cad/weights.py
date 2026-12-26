@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from sim import trades
+from sim import thermal, trades
 
 from . import fasteners
 from .assembly import dims
@@ -72,7 +72,7 @@ TUBES = {
     "al049": Tube("6061-T6, 2 × 0.049 in", 50.8, 48.311, pipe(50.8, 48.311, 2.70), 69, 167, 167, 105.60,
                   "**Light.** Saves 217 g; dents more easily"),
     "carbon": Tube("Carbon, roll-wrapped, 2 × 1/16 in", 50.8, 47.625, 385, 70, 5, 0.7, 263.26,
-                   "Lightest and stiff, but it insulates the computer. Only with a vented, fan-cooled bay"),
+                   "Lightest and stiff, but it insulates the computer. Only below a finned radiator (section 9)"),
     "titanium": Tube("Titanium grade 2, 2 × 0.035 in", 50.8, 49.0, 625, 105, 16, 16, 385,
                      "Tough, handsome and warm to hold. Conducts too little to cool the computer"),
     "walnut": Tube("Walnut, bored or staved", 63.5, 48.0, pipe(63.5, 48.0, 0.61), 11.6, 0.15, 0.15, 90,
@@ -85,7 +85,7 @@ TUBES = {
                 "Mock-ups only"),
 }
 SHAFT = {"light": "al049", "balanced": "al065", "heavy": "al065"}
-TUBE_LENGTH = 1.318  # m
+TUBE_LENGTH, LOWER_LENGTH = 1.318, 1.075  # m, whole and below the radiator
 
 
 # --- the parts list -----------------------------------------------------------------
@@ -162,14 +162,15 @@ def sections(variant: str = "balanced") -> dict[str, tuple[float, float]]:
 
 # --- balance and handling --------------------------------------------------------------
 
-def grip_height() -> float:
-    """Middle of the grip wrap, metres."""
-    return next(1e-3 * r["height_mm"] for r in bom() if r["id"] == "grip_wrap")
+def grip_height(radiator: bool = False) -> float:
+    """Middle of the grip wrap, metres. It stays just below the emergency stop."""
+    today = next(1e-3 * r["height_mm"] for r in bom() if r["id"] == "grip_wrap")
+    return today + 1e-3 * (dims(radiator)["stop_z"] - dims()["stop_z"])
 
 
-def handling(parts: dict[str, tuple[float, float]]) -> dict[str, float]:
+def handling(parts: dict[str, tuple[float, float]], radiator: bool = False) -> dict[str, float]:
     """How it carries and stands. One hand holds the grip when it is carried."""
-    d, grip = dims(), grip_height()
+    d, grip = dims(), grip_height(radiator)
     standing = trades.tip_over(parts, 1e-3 * d["leg_reach"], FEET, PUSH_HEIGHT)
     kg, cg = standing["mass_kg"], standing["cg_m"]
     return standing | {
@@ -196,6 +197,37 @@ def with_tube(variant: str, tube: Tube) -> dict[str, tuple[float, float]]:
     return parts | {"shaft_tube": (1e-3 * tube.g_per_m * TUBE_LENGTH, 1e-3 * (d["tube_z"] + d["tube_top_z"]) / 2)}
 
 
+OPTION = "Option: "  # how the parts list marks a part that no standard build has
+
+
+def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float, float]]:
+    """The variant's weights with the finned top section and another tube below it."""
+    old, new = dims(), dims(radiator=True)
+    lift = 1e-3 * (new["compute_z"] - old["compute_z"])
+    parts = {}
+    for r in used(variant):
+        kg, z = masses(variant)[r["id"]]
+        if r["id"].startswith("shaft_tube"):
+            continue
+        if r["subsystem"] == "Compute":
+            z += lift
+        elif r["id"] in ("stop_button", "switch_saddle", "grip_wrap"):
+            share = 0.5 if r["id"] == "switch_saddle" else 1.0  # the other saddle stays at the key
+            z += share * 1e-3 * (new["stop_z"] - old["stop_z"])
+        parts[r["id"]] = (kg, z)
+    for r in bom():
+        if r["item"].startswith(OPTION):
+            parts[r["id"]] = (1e-3 * r["mass_g"], 1e-3 * r["height_mm"])
+    parts["lower_tube"] = (1e-3 * TUBES[lower].g_per_m * LOWER_LENGTH, parts["lower_tube"][1])
+    return parts
+
+
+def radiator_cost(variant: str, lower: str = "carbon") -> float:
+    """Dollars for the whole staff with the radiator."""
+    extra = sum(r["price_usd"] for r in bom() if r["item"].startswith(OPTION) and r["id"] != "lower_tube")
+    return cost(variant) - TUBES[SHAFT[variant]].price + extra + TUBES[lower].price
+
+
 # --- heat --------------------------------------------------------------------------------
 
 STILL_AIR = 9.0  # W/m2K, natural convection plus radiation from a painted surface
@@ -208,12 +240,13 @@ def compute_watts(variant: str = "balanced") -> float:
     return boards + 0.1 * load(variant)
 
 
+@lru_cache(maxsize=None)
 def bay_rise(tube: Tube, watts: float) -> float:
-    """Heat shoe temperature above the room, K, by conduction through the shaft alone."""
+    """Heat shoe temperature above the room, K, with all the heat going through the shaft wall there."""
     d = dims()
-    contact = 1e-6 * d["shoe_len"] * 2 * d["shoe_r"] * math.asin(20.82 / d["shoe_r"])
-    outside = trades.shaft_rise(watts, 1e-3 * tube.od, 1e-3 * tube.wall, tube.along, 1e-3 * d["shoe_len"])
-    return outside + watts * 1e-3 * tube.wall / (tube.through * contact)
+    wall = thermal.Piece(TUBE_LENGTH, 1e-3 * tube.od, 1e-3 * tube.bore, tube.along, tube.through)
+    middle = 1e-3 * (d["compute_z"] + 13 + 0.5 * d["shoe_len"] - d["tube_z"])
+    return thermal.temperatures(thermal.Shaft(tube.name, (wall,), middle), watts)["shoe_K"]
 
 
 @dataclass(frozen=True)
@@ -273,7 +306,8 @@ def head_rise(shell: Shell, watts: float = 7.0) -> tuple[float, float]:
 
 WORDS = {"Item", "Part number", "Source", "Size, mm", "Verdict", "Why not", "Subsystem", "Considered",
          "Crown shroud",
-         "Shaft", "Shaft, 1318 mm", "", "Part", "Files", "Material", "How", "Fit that matters", "Or"}
+         "Shaft", "Shaft, 1318 mm", "", "Build", "Notes", "Part", "Files", "Material", "How",
+         "Fit that matters", "Or"}
 
 
 def table(head: list[str], rows: list[list[str]]) -> str:
@@ -346,6 +380,29 @@ def matrix_table() -> str:
     return table(["Shaft", *(NAMES[v] for v in VARIANTS)], rows)
 
 
+def radiator_table() -> str:
+    """Each build as it is, and with the finned top section over a carbon or an aluminium tube."""
+    heat = thermal.shafts()
+    rows = []
+    for v in VARIANTS:
+        key = SHAFT[v]
+        tube = TUBES[key]
+        choices = [("as it is", masses(v), False, 1e-3 * tube.g_per_m * TUBE_LENGTH, cost(v), f"bare_{key[2:]}")]
+        for name, lower in (("collar, carbon below", "carbon"), ("collar, aluminium below", key)):
+            parts = with_radiator(v, lower)
+            shaft = parts["radiator_collar"][0] + parts["lower_tube"][0]
+            model = f"along_{lower.removeprefix('al')}"
+            choices.append((name, parts, True, shaft, radiator_cost(v, lower), model))
+        for n, (name, parts, finned, shaft, dollars, model) in enumerate(choices):
+            h = handling(parts, finned)
+            touch = thermal.temperatures(heat[model], thermal.COMPUTE_W)["touch_K"]
+            rows.append([f"**{NAMES[v]}**" if not n else "", name, money(1000 * shaft), f"{h['mass_kg']:.2f}",
+                         f"{h['cg_m']:.2f}", f"{h['push_to_tip_N']:.1f}", f"{h['grip_to_cg_m']:.2f}",
+                         f"{h['lean_torque_Nm']:.0f}", f"{touch:.0f}", money(dollars)])
+    return table(["Build", "Shaft", "Shaft, g", "Staff, kg", "CG, m", "Push to topple, N", "Grip above CG, m",
+                  "Wrist torque, N·m", "Hottest metal, K above room", "Parts, $"], rows)
+
+
 def shell_table() -> str:
     rows = []
     base = next(r["mass_g"] for r in bom() if r["id"] == "crown_shell")
@@ -397,7 +454,7 @@ def parts_table(subsystem: str) -> str:
 def alternatives_table() -> str:
     rows = []
     for r in bom():
-        if any(r[v] for v in VARIANTS):
+        if any(r[v] for v in VARIANTS) or r["item"].startswith(OPTION):
             continue
         name = r["item"].replace("Alternative: ", "")
         name = name[0].upper() + name[1:]
@@ -405,6 +462,23 @@ def alternatives_table() -> str:
         price = "—" if r["price_usd"] is None else money(r["price_usd"])
         rows.append([r["subsystem"], name, price, "—" if r["mass_g"] is None else f"{r['mass_g']:g}", r["notes"]])
     return table(["Subsystem", "Considered", "$", "g", "Why not"], rows)
+
+
+def option_table() -> str:
+    """What the finned radiator adds to the parts list, and what it replaces."""
+    rows = []
+    for r in bom():
+        if r["item"].startswith(OPTION):
+            name = r["item"].removeprefix(OPTION)
+            source = f"[{r['vendor']}]({r['url']})" if r["url"] else r["vendor"]
+            mark = " ᵉ" if r["price_basis"] == "estimate" else ""
+            rows.append([name[0].upper() + name[1:], source, f"{r['price_usd']:.2f}{mark}", f"{r['mass_g']:g}",
+                         r["dims_mm"] or "—", r["notes"]])
+    for v in ("balanced", "light"):
+        tube = TUBES[SHAFT[v]]
+        rows.append([f"Instead of the {NAMES[v]} shaft, {tube.name}", "", f"−{tube.price:.2f}",
+                     f"−{tube.g_per_m * TUBE_LENGTH:.0f}", "", ""])
+    return table(["Item", "Source", "$", "g", "Size, mm", "Notes"], rows)
 
 
 MADE = {"print": "3D print", "cnc": "CNC", "cut": "laser or waterjet", "stock": "cut and drill"}
@@ -478,8 +552,9 @@ def tables() -> dict[str, str]:
     return {"variants": variants_table(), "shafts": shaft_table(), "matrix": matrix_table(),
             "shells": shell_table(),
             "costs": cost_table(), "alternatives": alternatives_table(), "phase 0": phase0_table(),
-            "phase 1": phase1_table(), "fasteners": fasteners.table()} | {
-                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdef"}
+            "phase 1": phase1_table(), "fasteners": fasteners.table(), "radiator": radiator_table(),
+            "option": option_table(), "radiator fasteners": fasteners.table(fasteners.RADIATOR_SCREWS)} | {
+                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdefg"}
 
 
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)

@@ -29,6 +29,8 @@ use <foot_leg.scad>
 use <ballast_ring.scad>
 use <service_endcap.scad>
 use <shaft_tube.scad>
+use <lower_tube.scad>
+use <radiator_collar.scad>
 use <switch_saddle.scad>
 
 el = 0;
@@ -84,6 +86,8 @@ module at_ring_cameras() {
 }
 module at_camera_board() { translate([0, 0, tube_top_z + 5]) four_camera_board(); }
 module at_shaft_tube() { translate([0, 0, tube_z]) shaft_tube(); }
+module at_lower_tube() { translate([0, 0, tube_z]) lower_tube(); }
+module at_radiator_collar() { translate([0, 0, rad_z]) radiator_collar(); }
 module on_back(z, r) { translate([-r, 0, z]) rotate([0, -90, 0]) children(); }
 module at_switch_saddles() {
     for (z = [stop_z, key_z]) on_back(z, sqrt(pow(tube_od / 2, 2) - pow(saddle_od / 2, 2))) switch_saddle();
@@ -128,7 +132,8 @@ module head() {
 }
 
 module body() {
-    color("#c9ccd0") { at_pan_housing(); at_camera_ring(); at_shaft_tube(); }
+    color("#c9ccd0") { at_pan_housing(); at_camera_ring(); if (!radiator) at_shaft_tube(); }
+    if (radiator) color("#26282c") { at_lower_tube(); at_radiator_collar(); }
     color("#7a7d82") { at_low_bearing(); at_top_bearing(); at_pan_motor(); at_ballast(); at_relay(); }
     color("#a9acb0") { at_bearing_cap(); at_heat_shoe(); }
     color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); }

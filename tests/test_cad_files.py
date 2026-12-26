@@ -72,7 +72,7 @@ def test_every_part_has_its_files():
     assert on_disk == set(MESHED)
     assert {p.stem for p in (CAD / "drawings").glob("*.svg")} == {*MANIFEST, "assembly"}
     assert all((CAD / "scad" / f"{name}.scad").exists() for name in MANIFEST)
-    assert set(MANIFEST) - set(MESHED) == {"shaft_tube"}  # bought tube, cut and drilled
+    assert set(MANIFEST) - set(MESHED) == {"shaft_tube", "lower_tube"}  # bought tubes, cut and drilled
 
 
 @pytest.mark.parametrize("name", MESHED)
@@ -107,8 +107,8 @@ def test_mesh_fits_the_printer_and_stands_on_the_bed(name):
     assert lo[2] == pytest.approx(0.0, abs=1e-3)
     if entry["process"] == "print":
         assert max(size) <= PRINTER
-    else:  # the leg is cut from plate and is the only part longer than a printer bed
-        assert max(size) <= PRINTER or name == "foot_leg"
+    else:  # cut from plate and turned from bar: the only two longer than a printer bed
+        assert max(size) <= PRINTER or name in ("foot_leg", "radiator_collar")
 
 
 @pytest.mark.parametrize("name", MESHED)

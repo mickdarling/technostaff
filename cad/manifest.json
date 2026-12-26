@@ -412,5 +412,35 @@
   "volume_cm3": 334.84,
   "mass_g": 904.1,
   "height_mm": 676.1
+ },
+ "radiator_collar": {
+  "title": "Finned radiator collar",
+  "material": "al6061",
+  "process": "cnc",
+  "quantity": 1,
+  "stl": "stl/radiator_collar.stl",
+  "triangles": 11484,
+  "size_mm": [
+   74.57,
+   74.57,
+   281.0
+  ],
+  "volume_cm3": 186.5,
+  "mass_g": 503.6,
+  "height_mm": 1194.2
+ },
+ "lower_tube": {
+  "title": "Lower shaft tube",
+  "material": "carbon",
+  "process": "stock",
+  "quantity": 1,
+  "size_mm": [
+   50.8,
+   50.8,
+   1075.0
+  ],
+  "volume_cm3": 263.08,
+  "mass_g": 413.0,
+  "height_mm": 554.5
  }
 }

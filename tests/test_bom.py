@@ -53,11 +53,13 @@ def test_every_requested_subsystem_has_a_real_part():
 
 @pytest.mark.parametrize("name", MANIFEST)
 def test_fabricated_parts_have_their_cad_weight_and_height(name):
-    row, part = ROWS[name], MANIFEST[name]
+    row, part, sheet = ROWS[name], MANIFEST[name], BY_NAME[name]
     assert row["mass_g"] == pytest.approx(part["mass_g"], rel=0.005, abs=0.06)
     assert row["height_mm"] == pytest.approx(part["height_mm"], abs=0.6)
     assert row["mass_basis"] == "CAD"
-    assert row["balanced"] == part["quantity"] == BY_NAME[name].qty
+    assert part["quantity"] == sheet.qty
+    assert row["balanced"] == (0 if sheet.option else sheet.qty)
+    assert row["item"].startswith(weights.OPTION) == bool(sheet.option)
 
 
 @pytest.mark.parametrize("row, item", [
@@ -130,8 +132,8 @@ def test_variants_trade_the_way_the_guide_says():
 def test_only_metal_shafts_cool_the_computer():
     watts = weights.compute_watts()
     rise = {k: weights.bay_rise(t, watts) for k, t in weights.TUBES.items()}
-    assert rise["al065"] < rise["al049"] < 30 < rise["titanium"]
-    assert min(v for k, v in rise.items() if not k.startswith(("al", "ti"))) > 60
+    assert rise["al065"] < rise["al049"] < 32
+    assert min(v for k, v in rise.items() if not k.startswith("al")) > 60
 
 
 def test_cells_fit_the_bore_except_in_the_thick_tube():
@@ -175,6 +177,33 @@ def test_quoted_numbers_in_the_guide():
         f"to save {round((thin.g_per_m - carbon.g_per_m) * 1.318, -1):.0f} g",
     ):
         assert quote in PLAIN, quote
+
+
+def test_quoted_numbers_about_the_radiator():
+    """In the guide's last section and in the heat study."""
+    study = (ROOT / "docs" / "THERMAL_RADIATOR.md").read_text(encoding="utf-8").replace("**", "")
+    before = {v: weights.handling(weights.masses(v)) for v in weights.VARIANTS}
+    after = {v: weights.handling(weights.with_radiator(v), True) for v in weights.VARIANTS}
+    gain = {v: after[v]["mass_kg"] - before[v]["mass_kg"] for v in weights.VARIANTS}
+    old, new = weights.grip_height(), weights.grip_height(radiator=True)
+    extra = weights.radiator_cost("balanced") - weights.cost("balanced")
+    collar = ROWS["radiator_collar"]
+    cheaper = weights.radiator_cost("balanced") - weights.radiator_cost("balanced", "al065")
+    assert max(gain["balanced"], gain["heavy"]) < 0.04
+    for page, quote in (
+        (PLAIN, f"The Light build gains {round(1000 * gain['light'], -1):.0f} g"),
+        (PLAIN, f"The grip drops from {old:.2f} to {new:.2f} m"),
+        (PLAIN, f"aluminium below is ${cheaper:.0f} cheaper than carbon"),
+        (study, f"gains {gain['light']:.2f} kg in the Light build"),
+        (study, f"at {old:.2f} m, because the shaft beside it is warm"),
+        (study, f"the grip moves to {new:.2f} m"),
+        (study, f"the grip can go {round(1000 * (old - new), -1):.0f} mm lower"),
+        (study, f"takes {after['balanced']['lean_torque_Nm']:.0f} N·m instead of "
+                f"{before['balanced']['lean_torque_Nm']:.0f}"),
+        (study, f"adds about ${round(extra, -1):.0f} to the Balanced build"),
+        (study, f"{collar['mass_g']:.0f} g; estimated at ${collar['price_usd']:.0f}"),
+    ):
+        assert quote in page, quote
 
 
 def test_quoted_stability_in_the_architecture():

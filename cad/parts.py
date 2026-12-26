@@ -31,6 +31,7 @@ MATERIALS = {
     "pa12cf": Material("PA12-CF nylon", 1.06, True),
     "al6061": Material("6061-T6 aluminium", 2.70),
     "steel": Material("A36 mild steel plate", 7.85),
+    "carbon": Material("Carbon tube, roll-wrapped", 1.57),
 }
 
 
@@ -78,7 +79,7 @@ class Sheet:
 @dataclass(frozen=True)
 class Part:
     name: str
-    group: str  # a to f, as in docs/DRAWINGS.md
+    group: str  # a to g, as in docs/DRAWINGS.md
     title: str
     material: str
     process: str  # print, cnc, cut or stock
@@ -90,6 +91,7 @@ class Part:
     supports: str = "none"
     fit: str = ""  # the tolerance that matters
     instead: str = ""  # another way to make it
+    option: str = ""  # not in the standard staff: the option it belongs to
 
 
 @lru_cache(maxsize=None)
@@ -593,6 +595,64 @@ def _shaft_tube(p):
                "Stock 2 × 0.065 in 6061-T6, ends square within 0.2."))
 
 
+# --- g. finned radiator, an option ---------------------------------------------------------------------
+
+def _radiator_collar(p):
+    tip, root, band, spigot = p.fin_od / 2, p.fin_root / 2, p.rad_band_od / 2, p.tube_od / 2
+    low, high, shoe = p.fins_z, p.fins_top, p.shoe_z + 12
+    mid = 0.5 * (low + high)
+    half = 180 / p.fin_n
+    rim = math.sqrt(root**2 - 3.8**2)  # where the flats for the screw heads leave the slot's floor
+    tap = math.sqrt(spigot**2 - 1.65**2)
+    side = 90 - half  # the fin nearest the edge of the front view
+    floor = 2 * math.pi * root / p.fin_n - p.fin_t
+    return Sheet(
+        views=(("right", "A", "B", "iso"),), cuts={"A": ("y", 0), "B": ("z", mid)},
+        marks=(
+            Dim("right", (0, band - 1, 0), (0, spigot - 1, p.collar_len), "v", "left"),
+            Hole("right", (rim, 0, shoe), 7.6, (30, -8), "2 × Ø7.6 flat, Ø4.3 through"),
+            Dim("right", (rim, 3.8, shoe), (rim, 3.8, shoe + p.shoe_len - 24), "v", "right"),
+            Note("right", at(tip, side, high - p.fin_corner), (10, 14), f"R{p.fin_corner:g}, all fin corners"),
+            Dim("A", (-p.socket_r, 0, p.rad_lap), (p.socket_r, 0, p.rad_lap), "h", "bottom", "socket Ø{}"),
+            Dim("A", (-p.bore_r, 0, p.rad_lap), (p.bore_r, 0, p.rad_lap), "h", "bottom", "bore Ø{}"),
+            Dim("A", (p.socket_r, 0, p.rad_lap), (band - 1, 0, 0), "v", "right"),
+            Dim("A", (band, 0, low), (band - 1, 0, 0), "v", "right"),
+            Dim("A", (-p.rad_spigot_id / 2, 0, p.collar_len), (p.rad_spigot_id / 2, 0, p.collar_len), "h",
+                "top", "Ø{}"),
+            Dim("A", (-spigot, 0, p.collar_len - 1), (spigot, 0, p.collar_len - 1), "h", "top", "spigot Ø{}"),
+            Dim("A", (spigot, 0, p.neck_top - 0.2), (spigot - 1, 0, p.collar_len), "v", "right"),
+            Note("A", (-tap, 0, p.neck_top + 14 + 1.65), (-10, 16), "3 × M4 at 60, 180, 300°"),
+            Hole("B", (0, 0, mid), p.fin_od, (24, 24), f"Ø{p.fin_od:g} over the fins"),
+            Hole("B", (0, 0, mid), p.fin_root, (24, -24), f"Ø{p.fin_root:g} slot floor"),
+            Hole("B", (0, 0, mid), 2 * p.bore_r, (-10, -30), f"wall {root - p.bore_r:.2f}"),
+        ),
+        notes=(f"{p.fin_n:g} fins, {p.fin_t:.1f} thick and {tip - root:g} tall, {high - low:g} long. Every edge "
+               f"is a full half-round, R{p.fin_t / 2:.1f}.",
+               f"Slots are {floor:.1f} wide at the floor and {tip - root:g} deep: Ø8 end mill. The neck above the "
+               f"fins, {p.rad_neck:g} tall, stays open.",
+               "From 3 in OD × 0.75 in wall 6061-T6 tube, 12 in long. Turn on a mandrel, slot on a rotary axis, "
+               "then round the fins.",
+               "Bead blast, then black anodise, type II. Mask only the three tapped holes."))
+
+
+def _lower_tube(p):
+    top, r = p.lower_len, p.tube_od / 2
+    back = math.sqrt(r * r - 8.1**2)
+    return Sheet(
+        views=(("right", "left", "top"),),
+        marks=(
+            Dim("right", (0, r, 0), (0, r, top), "v", "right"),
+            Dim("left", (-r, 0, 0), (-back, 8.1, p.rad_stop_z - p.tube_z), "v", "left"),
+            Dim("left", (-r, 0, 0), (-back, -8.1, p.key_z - p.tube_z), "v", "right"),
+            Hole("left", (-r, 0, p.key_z - p.tube_z), p.switch_d, (30, 8), "2 × Ø16.2, stop and key"),
+            Dim("top", (0, -r, top), (0, r, top), "v", "left", "Ø{}"),
+            Hole("top", (0, 0, top), p.carbon_id, (16, 12), "Ø47.6 bore"),
+        ),
+        notes=("Stock roll-wrapped carbon tube, 1.875 in bore. Cut and drill wet, with a backing plug and a mask.",
+               "Bond both ends with toughened epoxy: 38 into the radiator, 76 into the foot hub.",
+               "Seal the cut ends and holes with thin epoxy: bare carbon must not touch aluminium."))
+
+
 PARTS = [
     Part("crown_shell", "a", "Crown head shroud", "asa", "print", _crown_shell, lay=(180, 0), infill=0.25,
          fit="Window opening ±0.3", instead="5.5 × 0.125 in 6061 tube with a bonded 4 mm roof disc",
@@ -646,6 +706,11 @@ PARTS = [
          infill=1.0, fit="Bore ±0.2", bed="seat down"),
     Part("shaft_tube", "e", "Shaft tube", "al6061", "stock", _shaft_tube, fit="Holes ±0.2",
          instead="2 × 0.049 in tube for the light staff"),
+    Part("radiator_collar", "g", "Finned radiator collar", "al6061", "cnc", _radiator_collar,
+         fit="Bore +0.05/0, socket +0.1/0", option="radiator",
+         instead="An extruded finned tube, if several are wanted"),
+    Part("lower_tube", "g", "Lower shaft tube", "carbon", "stock", _lower_tube, fit="Ends square within 0.2",
+         option="radiator", instead="2 × 0.065 in 6061 tube, with rivet nuts at the foot"),
 ]
 BY_NAME = {p.name: p for p in PARTS}
 

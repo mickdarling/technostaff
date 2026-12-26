@@ -119,6 +119,17 @@ SCREWS = (
 )
 
 
+# What changes with the finned radiator. Its lower tube is bonded at both ends.
+FINNED = ("radiator_collar", "lower_tube", "camera_ring", "pan_housing", "foot_hub")
+RADIATOR_SCREWS = (
+    Screws("Heat shoe, between two fins", "M4 × 12", "socket head", "tapped 6061",
+           lambda d: [(0.5 * d["fin_root"] - 0.4, 0.0, d["compute_z"] + 13 + h) for h in (12, d["shoe_len"] - 12)],
+           OUT, (*FINNED, "heat_shoe")),
+    Screws("Camera ring to the radiator", "M4 × 12", "countersunk", "tapped 6061",
+           lambda d: around(d["body_r"], (60, 180, 300), d["collar_z"] + 14), OUT, FINNED),
+)
+
+
 @lru_cache(maxsize=None)
 def _disc(d: float) -> tuple:
     return tuple((0.5 * d * math.cos(2 * math.pi * k / 16),
@@ -142,21 +153,23 @@ def driver(at: tuple, toward: tuple | None, d: float, length: float) -> Solid:
 def blocked(screws: Screws) -> dict[str, float]:
     """Parts in the driver's way, with the shared volume in mm3."""
     found: dict[str, float] = {}
-    heads = screws.heads(asm.dims())
-    for at in heads:
-        rod = driver(at, screws.toward, HEAD_MM[screws.thread], screws.reach)
+    radiator = screws in RADIATOR_SCREWS
+    # A socket head is narrower than a countersunk one, and its key narrower still.
+    wide = 7.0 if screws.kind == "socket head" and screws.thread == "M4" else HEAD_MM[screws.thread]
+    for at in screws.heads(asm.dims(radiator)):
+        rod = driver(at, screws.toward, wide, screws.reach)
         for item in screws.fitted:
-            shared = asm.overlap(rod, asm.place(item))
+            shared = asm.overlap(rod, asm.place(item, None, radiator))
             if shared > 0.5:
                 found[item] = found.get(item, 0.0) + round(shared, 1)
     return found
 
 
-def table() -> str:
+def table(screws: tuple[Screws, ...] = SCREWS, first: int = 1) -> str:
     """The fastener list, in assembly order."""
     rows = ["| Step | Joint | Screw | Qty | Into |", "|---:|---|---|---:|---|"]
     d = asm.dims()
-    for n, s in enumerate(SCREWS, 1):
+    for n, s in enumerate(screws, first):
         count = len(s.heads(d)) * (4 if s.heads is _camera_boards else 1)
         rows.append(f"| {n} | {s.step} | {s.size} {s.kind} | {count} | {s.into} |")
     return "\n".join(rows)

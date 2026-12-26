@@ -83,7 +83,7 @@ def build(name: str, out: Path) -> dict:
     if wrong:
         raise CadError(f"{name}: " + "; ".join(wrong))
     (out / "drawings" / f"{name}.svg").write_text(draw(part), encoding="utf-8")
-    placed = asm.place(ITEM.get(name, name)).mesh()
+    placed = asm.place(ITEM.get(name, name), None, bool(part.option)).mesh()
     return entry | {
         "size_mm": [round(v, 2) for v in mesh.size],
         "volume_cm3": round(mesh.volume() / 1000.0, 2),

@@ -1,6 +1,6 @@
 # Technostaff: drawings and how to make the parts
 
-Twenty-six custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the shaft tube, an STL that is already lying the way it should be printed.
+Twenty-six custom parts, and two more for an optional radiator, turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
 
 ![General arrangement](../cad/drawings/assembly.svg)
 
@@ -15,7 +15,7 @@ Contents: [1 Change it and rebuild](#1-change-it-and-rebuild) · [2 The look](#2
 Every shared dimension is in [`cad/scad/params.scad`](../cad/scad/params.scad). Change a number there, then:
 
 ```
-python3 cad/generate_parts.py           # all parts, about 25 s
+python3 cad/generate_parts.py           # all parts, about 30 s
 python3 cad/generate_parts.py spindle   # just one
 python3 -m cad.weights --write          # refresh the tables in these documents
 ```
@@ -25,6 +25,8 @@ This needs Python only. The generator reads the `.scad` files itself, builds the
 **The files have not been opened in OpenSCAD, because it is not installed here.** They use only ordinary OpenSCAD features, and the generator reads the same text, so they should open as they are. If OpenSCAD ever shows a different shape, trust neither until you know why.
 
 For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resize themselves to the thinner tube. The number of battery sleds and ballast rings is set at the top of [`assembly.scad`](../cad/scad/assembly.scad).
+
+For the finned radiator, set `radiator = 1`. The computer, grip and emergency stop move to suit. It is off in everything drawn below except group g.
 
 ---
 
@@ -134,6 +136,20 @@ The four cameras are fitted to the core on the bench, so their positions can be 
 
 The charging socket is underneath on purpose. The staff has to lie down to charge, and the plug breaks the laser's enable loop.
 
+### g. Finned radiator, an option
+
+<!-- table: drawn: g -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Finned radiator collar | [drawing](../cad/drawings/radiator_collar.svg) · [stl](../cad/stl/radiator_collar.stl) · [scad](../cad/scad/radiator_collar.scad) | 1 | 6061-T6 aluminium | CNC | 74.57 × 74.57 × 281 | 504 | Bore +0.05/0, socket +0.1/0 | An extruded finned tube, if several are wanted |
+| Lower shaft tube | [drawing](../cad/drawings/lower_tube.svg) · [scad](../cad/scad/lower_tube.scad) | 1 | Carbon tube, roll-wrapped | cut and drill | 50.8 × 50.8 × 1075 | 413 | Ends square within 0.2 | 2 × 0.065 in 6061 tube, with rivet nuts at the foot |
+<!-- end -->
+
+![The finned radiator under the camera ring](../cad/renders/radiator.png)
+
+- **Collar:** one piece of 6061 that replaces the top 281 mm of the shaft and holds the computer. Sixteen fins, Ø76 across and flush with the camera ring, every edge a full half-round. No two fins face each other squarely, so the box in the table is a little smaller. [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md) explains the sizes.
+- **Lower tube:** stock carbon tube, glued at both ends, with only the two switch holes in it.
+
 ---
 
 ## 4. Printing
@@ -182,7 +198,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Five parts are machined from 6061-T6. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+Five parts are machined from 6061-T6, and a sixth if you fit the radiator. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
 
 | | |
 |---|---|
@@ -205,7 +221,11 @@ Five parts are machined from 6061-T6. Send the shop the drawing with an STL for 
 | M4 | 3.3 | Heat shoe | through |
 | M5 | 4.2 | Leg tips, for the rubber feet | 10 |
 
+**Radiator collar.** Bore and turn it from 3 in tube with a 0.75 in wall, then cut sixteen slots 12 mm deep with an 8 mm end mill on a rotary axis. The slot floor is 8.2 mm wide, so one pass a slot will do, with a light second one for the finish. Run a 1 mm corner-rounding cutter along every fin edge, or tumble and blast until no edge can be felt. Leave the anodising in the socket: it helps to keep the carbon off the metal.
+
 **Cut parts.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
+
+**Lower tube, carbon.** Cut to 1075 mm and drill it wet, with a diamond or carbide tool, a wooden plug inside and a dust mask on. Seal every cut edge with thin epoxy.
 
 **Shaft tube.** Cut to 1318 mm, square within 0.2 mm. Wrap a paper template round it to mark the holes. Deburr the bore thoroughly, because battery sleeves slide past every hole.
 
@@ -238,6 +258,15 @@ In the order they go in. The tests slide a driver as wide as each screw's head a
 | 18 | Service cap | M3 × 10 self-tapping, countersunk | 3 | plastic |
 <!-- end -->
 
+With the radiator, two of these change and the foot hub's screws are replaced by glue:
+
+<!-- table: radiator fasteners -->
+| Step | Joint | Screw | Qty | Into |
+|---:|---|---|---:|---|
+| 1 | Heat shoe, between two fins | M4 × 12 socket head | 2 | tapped 6061 |
+| 2 | Camera ring to the radiator | M4 × 12 countersunk | 3 | tapped 6061 |
+<!-- end -->
+
 Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 on the video board, 4 × M2.5 from the mirror carrier to the tilt motor (use a short hex key, before the mirror goes in), one M3 through the carrier into the trunnion pin, the M3 battery tie rod, and five 6 × 40 mm pivot pins with M5 grub screws. Use blue threadlocker only where metal meets metal: the spindle, head base and heat shoe. **Keep it off ASA, which it can crack**, and away from the mirror. For screws that pass through plastic, use nylon-patch screws or a dab of nail varnish on the head.
 
 ---
@@ -265,6 +294,8 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 11. Fit the key switch and emergency stop on their saddles. Join the pan stage to the shaft.
 12. Fit the foot hub, ballast, legs and lid. Slide the battery and safety stack in from below, **with the main fuse out**, and close the service cap.
 
+**With the radiator,** glue the lower tube into the collar and the foot hub first, on a straight edge, and leave it a week at room temperature. Use a toughened epoxy with glass beads or a thin glass scrim, so that carbon never touches aluminium. The computer then goes in from below, before the switches and the battery stack, because the collar's neck is narrower than the sled.
+
 **Do not fit the projector's supply until the safety controller passes its wire-pull test** in [section 8 of the architecture](ARCHITECTURE.md#8-build-plan-and-bom).
 
 ---
@@ -275,12 +306,14 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 | Check | Result |
 |---|---|
-| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 25 |
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 26 |
 | Every printed part fits a 220 × 220 × 220 mm printer | Yes |
 | Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
 | No two parts occupy the same space, with the mirror and head at several angles | Yes |
 | The mirror meets a hard stop just past ±55° of beam elevation | Yes |
+| Every point of a radiator fin is on a 1 mm radius, and an 8 mm cutter fits every slot | Yes |
 | A driver reaches every screw at the moment it is fitted | Yes. The first version of the pan housing failed this |
+| With the finned radiator fitted, nothing collides and a driver still reaches every screw | Yes |
 | The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
 | The four ring cameras see past the staff | Clear to ±71.9° |
 | Sizes agree with the simulator, the architecture and the parts list | Yes |
@@ -290,4 +323,4 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 - Nothing has been printed, machined or assembled. The bought parts are stand-ins drawn from data sheets, and some of their sizes are estimates.
 - Cables are not modelled. The channels for them are sized by eye.
 - The motor drivers are not modelled. One goes on the head base behind the projector, the other in the camera ring under the hub board.
-- Strength was estimated by hand for the foot lid only: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.
+- Strength was estimated for two parts only. The [radiator and its glued joint](THERMAL_RADIATOR.md#is-it-strong-enough) have a wide margin. The foot lid was done by hand: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.
