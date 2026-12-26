@@ -15,6 +15,18 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
 - No fantasy spikes, fake runes, LED decoration or surface clutter.
 - Easy to make: desktop 3D prints up to 220 × 220 × 220 mm with little support, plus a few simple CNC parts.
 
+## The Volume in a Stick (Mick, 2026-12-26)
+Film studios have **the volume**: a hall with curved LED walls that are redrawn for the camera as it moves, like ILM's StageCraft. **This is a volume in a stick.** One staff without legs throws the picture onto the walls that are already there, drawn for the place of the tracked eye or lens, and leaves every eye it can see dark.
+
+[Watch the 16-second film](cad/renders/volume_in_a_stick_demo.mp4), an animation of what the study predicts. The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
+
+| | Personal mode | Creator mode |
+|---|---|---|
+| Locked to | A person's eyes | The lens of a film camera |
+| For | Being in the room | Turning a small dark room into a film stage |
+| Needs | An eye camera on each wall that is used | A tracker on the camera, a 1/60 s shutter and a lamp for the actor |
+| Shares the wall into | Where the eyes point, and the rest | What the lens frames, and the rest |
+
 ## The Goal: a Portable Holodeck (Mick, 2026-12-26)
 > "I want as high resolution as possible. I also think we can use eye tracking to 'anti-projection map' the laser so it never projects into eyes. Either multiple projectors with some level of complicated beam pathing or a very high resolution projector. A lower res projector would be fine for a first pass but the goal is very high res images because it can effectively be a portable holodeck."
 
@@ -53,6 +65,14 @@ It is drawn, as an option: a 281 mm aluminium section under the camera ring with
 - **Hand:** the computer moves up into it, so the grip moves down, stays cool, and sits nearer the balance point.
 - **Gen 2:** it can carry 17 W of 268 W. The head still needs moving air.
 
+## A Metal Spine Through a Carbon Shaft (Mick, 2026-12-26)
+Mick's next idea: run metal along the inside of the carbon shaft, and bring aluminium blades out through slots in it. It is drawn, as a second option. The study is in [`docs/THERMAL_SPINE.md`](docs/THERMAL_SPINE.md).
+
+- **It works for Gen 1 with heat pipes.** Two of them lift the computer's 13 W to sixteen blades, and the hottest metal is 40 °C. A solid aluminium bar would let the computer reach 123 °C.
+- **The slots are safe only with a metal collar glued in behind them.** Without it, the strips of carbon between them bow out and fail.
+- **Carbon and aluminium must never touch.** Glass beads in the glue and plastic sleeves on the screws keep them apart, and an ohmmeter proves it.
+- **Gen 2:** heat pipes cannot carry the crown's heat downward. Pumped water can, but a metre of blades sheds only 88 of 355 W in silence.
+
 ## Several Sensors at One Viewpoint (Mick, 2026-12-26)
 > "If we spin the diverter we can have several cameras around the staff looking at the splitter with the same light path length... I was thinking multi-sensor."
 
@@ -79,7 +99,8 @@ The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
 
 - **It works for one person.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks.
 - **It needs one more camera,** below the picture. The staff's own eye camera sees people who look at the staff, and this viewer looks at the wall.
-- **With company** the view fades to one that suits everybody, with less depth.
+- **Two people at different walls each get an exact view of their own,** at the same time and without glasses. That takes a projector for each person, aimed on its own, which neither generation has yet.
+- **Two people at the same picture** share it. The view fades to one that suits everybody, with less depth.
 
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
@@ -125,6 +146,17 @@ The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
 14. **Head-Coupled Parallax (`docs/HOLODECK_PARALLAX.md`, `sim/parallax.py`):**
    - Off-centre projection through a real wall, warped into one or three projectors, with prediction and a last shift before each frame.
    - Swim, slanted walls, corners, several viewers, and the computer it needs.
+15. **Split Room (`docs/HOLODECK_PARALLAX.md` section 6, `sim/split_room.py`):**
+   - Walls shared out by where people look, with an exact view for each, and three ways to settle it when their gazes meet.
+   - Masks for every tracked eye from every projector, and which projectors can reach two walls at once.
+16. **Two Modes (`docs/HOLODECK_PARALLAX.md` sections 8 and 9, `sim/volume.py`):**
+   - An inner and an outer picture, locked to eyes or to a lens, and what that saves.
+   - Shutter, exposure, colour, moiré, stray light and shadows for a film camera.
+17. **Thermal Spine (`docs/THERMAL_SPINE.md`, `sim/spine.py`, `cad/scad/thermal_spine_collar.scad`):**
+   - Solid bars, heat pipes and pumped water compared for both generations, with the angles and heights at which a pipe runs dry.
+   - Strength of slotted carbon, corrosion against aluminium, and parts, drawings and assembly.
+18. **Animated Walkthrough (`cad/render_walkthrough.py`):**
+   - A film of the staff in a room, made from the CAD shapes and the same projection mathematics as the simulator.
 
 ## Where the Design Settled
 The studies above changed parts of the first idea. The current Gen 1 design is:
@@ -135,7 +167,7 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | Co-linear camera through a beam-splitter or dichroic | Two cameras. For the picture: a small one 22 mm beside the scanner, sharing the tilt mirror. For eyes: an infrared one behind a hot mirror, at exactly the scanner's viewpoint (planned, not yet in the drawings) | Stray light swamps a visible camera that shares the path. In infrared the projector is dark |
 | Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
 | Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
-| Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer, with carbon below | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
+| Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer with carbon below, or carbon from end to end with heat pipes inside | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
 | One staff for carrying and standing | A staff without legs, and a dock at home | What steadies it on the floor is what makes it heavy in the hand |
 
 **Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 3.8 kg, balances 0.94 m above the floor, and runs 4.4 hours. The two have about $3,100 of parts in them. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

@@ -13,9 +13,11 @@ from sim import (
     eyetap_tables,
     holodeck_tables,
     parallax_figures,
+    spine_figures,
     thermal_tables,
     trades,
     turret_figures,
+    volume_figures,
 )
 from sim.demo import rounded
 
@@ -27,7 +29,7 @@ REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
          "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
          "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
-         "docs/HOLODECK_PARALLAX.md"]
+         "docs/HOLODECK_PARALLAX.md", "docs/THERMAL_SPINE.md"]
 
 
 def anchors(text):
@@ -291,15 +293,18 @@ def numbers(name):
 
 
 TURRET, BALANCE, WINDOW = numbers("turret.json"), numbers("balance.json"), numbers("parallax.json")
+SPINE, VOLUME = numbers("spine.json"), numbers("volume.json")
 STUDIES = (("MULTISENSOR_TURRET.md", "turret", turret_figures, TURRET),
            ("LEGLESS_STAFF.md", "balance", balance_figures, BALANCE),
-           ("HOLODECK_PARALLAX.md", "parallax", parallax_figures, WINDOW))
+           ("HOLODECK_PARALLAX.md", "parallax", parallax_figures, WINDOW),
+           ("HOLODECK_PARALLAX.md", "volume", volume_figures, VOLUME),
+           ("THERMAL_SPINE.md", "spine", spine_figures, SPINE))
 
 
 @pytest.mark.parametrize("name, command, make, data", [
     pytest.param(name, command, make, data, id=f"{command}: {make.__name__}")
     for name, command, module, data in STUDIES for make in module.TABLES])
-def test_tables_of_the_last_three_studies(name, command, make, data):
+def test_tables_of_the_later_studies(name, command, make, data):
     text = (ROOT / "docs" / name).read_text()
     assert "\n".join(make(data)) in text, f"paste the output of: python3 -m sim {command} --tables"
 
@@ -426,7 +431,6 @@ def test_parallax_prose_matches_the_model():
     quotes = (
         f"with {late:.0f} ms of delay, an object 1 m behind the wall is up to {eye['as seen']:.1f} mm "
         f"out of place. Drawn for where the eye will be, it is {eye['predicted']:.1f} mm out",
-        f"sees things 1 m behind the wall {model['guest_deg']['1']['1']:.0f}° out of place",
         f"The worst error was {worst:.3f} mm", f"feels like {late * eye['predicted'] / eye['as seen']:.0f}.",
         f"Gen 1's {slow:.0f} ms feels like {slow * ring['predicted'] / ring['as seen']:.0f}",
         f"those 3 m deep are {warp['3']:.1f} mm out, and the horizon {warp['inf']:.1f} mm",
@@ -450,6 +454,130 @@ def test_parallax_prose_matches_the_model():
     assert eye["predicted"] / eye["as seen"] < 0.12 and "removes nine tenths" in text
     assert ring["predicted"] / eye["predicted"] > 5.5 and "brings the error down six times" in text
     assert fast["predicted"] < 1.0
+
+
+def test_split_room_prose_matches_the_model():
+    text = page("HOLODECK_PARALLAX.md")
+    split = VOLUME["split"]
+    cases, meet, flip, wide = split["cases"], split["meeting"], split["flip"], split["one_projector_m"]
+    apart = [c for name, c in cases.items() if "side by side" not in name]
+    assert len(apart) == 4 and all(min(v["exact"] for v in c["viewers"].values()) == 1.0 for c in apart)
+    each = min(c["served"]["Three, each aimed on its own"] for c in apart)
+    near = [v["others"]["from_deg"] for v in cases["Adjacent walls"]["viewers"].values()]
+    quotes = (
+        f"within {split['core_deg'] + 10:.0f}° of where they look",
+        f"begins {min(near):.0f}° from where you look",
+        f"stop again inside the {flip['gap_ms']:.2f} ms between two frames. "
+        f"That takes {flip['torque_Nm']:.0f} N·m, {flip['times_motor']:.0f} times what the motor has",
+        f"every person has at least {100 * each:.0f}% of their view lit, by one projector "
+        f"{wide[0]:.1f} × {wide[1]:.1f} m wide at 3 m",
+        f"depth fades away, over {split['seam_deg']:.0f}° of gaze",
+        f"sees things up to {max(m['lock']['B']['worst_deg'] for m in meet.values()):.1f}° out of place",
+        f"lines that jump by {max(m['lock']['jump_deg'] for m in meet.values()):.1f}° at the border",
+        f"never more than {split['limit_deg']:.0f}° wrong",
+    )
+    assert [q for q in quotes if q not in text] == []
+    changes = {name: d["changes"] for name, d in split["director"].items()}
+    assert changes == {"jitters about the limit": 0, "a one-second glance": 0, "comes over and stays": 1}
+
+
+def test_film_stage_prose_matches_the_model():
+    text = page("HOLODECK_PARALLAX.md")
+    modes, ppd, moire = VOLUME["modes"], VOLUME["ppd"], VOLUME["moire"]
+    gen2, gen1 = VOLUME["exposure"]["Gen 2, one projector"], VOLUME["exposure"]["Gen 1"]
+    ms = {n: m["ms"] for n, m in VOLUME["margins"].items()}
+    quick, large = ms["Gen 2, 4K at 60 Hz, late warp"], ms["A large LED stage, 8 film frames"]
+    pan = VOLUME["margins"]["Gen 2, 4K at 60 Hz, late warp"]["margin_deg"]
+    quotes = (
+        f"ISO {gen2['iso']:.0f} to {gen2['iso_60']:.0f} at T2.8",
+        f"ISO {gen1['iso']:,.0f} is a setting for filming by moonlight",
+        f"They get {gen2['set']['gives_lux']:.0f} lux from it and need {gen2['set']['needs_lux']:.0f}",
+        f"| White | Up to 1,500 cd/m² | {gen2['nits']:.0f} cd/m² from 3 m, with one Gen 2 projector |",
+        f"covers {VOLUME['head_turn_margin_deg']:.1f}°, less than the 10° allowed",
+        f"panning at 20° a second covers {pan:.1f}° of its 2°",
+        f"Gen 1 shows {ppd['gen1']:.1f} pixels for each degree and Gen 2 {ppd['gen2']:.1f}",
+        f"shows {ppd['led']:.1f}. To put more pixels",
+        f"{ppd['gen2_zoomed']:.1f} pixels a degree at double zoom",
+        f"once every {VOLUME['drift']['minutes_between_lines']:.1f} minutes",
+    )
+    plain = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", text)
+    assert [q for q in quotes if q not in plain] == []
+    gain = {name: m["Gen 2, three 4K at 60 Hz"]["work"]["times_richer"] for name, m in modes.items()}
+    assert gain["A person, whole view"] == pytest.approx(1.0, abs=0.01)  # "there is nothing to save"
+    assert gain["A camera, 35 mm lens"] == pytest.approx(2, abs=0.15)  # "twice as rich"
+    assert gain["A camera, 85 mm lens"] == pytest.approx(7, abs=0.3)  # "seven times"
+    assert large / quick == pytest.approx(9, abs=0.3)  # "nine times quicker"
+    assert VOLUME["brighter_led_stops"] == pytest.approx(5, abs=0.3)  # "five stops brighter"
+    assert all(s["gen1"] == s["gen2_60"] == s["gen2_240"] == 0
+               for name, s in VOLUME["shutters"].items() if "1/60 s" in name)  # "clean on everything here"
+    assert moire["on the wall"]["led"]["share"] > 10 * moire["on the wall"]["projector"]["share"]
+
+
+def spine_against_radiator():
+    """How many grams heavier, and dollars dearer, the spine makes the legless Balanced staff."""
+    spine, fins = (sum(m for m, _ in weights.off_its_legs(parts).values())
+                   for parts in (weights.with_spine(), weights.with_radiator("balanced")))
+    return 1000 * (spine - fins), weights.spine_cost() - weights.radiator_cost("balanced")
+
+
+def test_spine_prose_matches_the_model():
+    text = page("THERMAL_SPINE.md")
+    one, bars, two, strong = SPINE["gen1"]["13"], SPINE["bars"], SPINE["gen2"], SPINE["strength"]
+    rust, grip, lift = SPINE["corrosion"], SPINE["grip"]["left_after_mm"], SPINE["pipes"]
+    heavier, dearer = spine_against_radiator()
+    over = [a["airflow"] / a["formula"] - 1 for a in SPINE["airflow"].values()]
+    drop = two["pipes_W"]["8 mm pipe made for lifting"]
+    quotes = (
+        f"reaches {22 + one['touch_K']:.0f} °C in a 22 °C room",
+        f"within {1000 * bars['6061 bar']['reach_m']:.0f} mm of a 6061 bar",
+        f"would sit at {22 + bars['6061 bar']['as_drawn_K']:.0f} °C",
+        f"carry up to {one['limit_W']:.0f} W upright and {one['level_W']:.0f} W lying level",
+        f"saves half a degree and costs {100 * SPINE['gen1_loop']['runtime_lost']:.0f}% of the runtime",
+        f"the shaft is {strong['with_collar']:.1f} times as stiff",
+        f"sheds {two['even_W']['held']:.0f} of {two['need_W']:.0f} W in silence",
+        f"it is {SPINE['others']['radiator']['13'] - one['touch_K']:.0f} °C cooler, "
+        f"{heavier:.0f} g heavier and ${dearer:.0f} dearer",
+        f"the bare aluminium shaft reaches {22 + SPINE['others']['bare']['13']:.0f} °C",
+        f"All {two['need_W']:.0f} W need {two['loop']['flow_L_min']:.2f} litres of water a minute, "
+        f"warmed by {two['loop']['all_warms_K']:.0f} K. In a loop of 6 mm bore that takes "
+        f"{two['loop']['loss_kPa']:.0f} kPa",
+        f"it would need {two['metres_needed']['held']:.1f} m of blades",
+        f"still {two['metres_needed']['brushed']:.1f} m",
+        f"falls to {100 * two['head_air_left']:.0f}% of the",
+        f"an 8 mm pipe carries about {two['pc_pipe_W']:.0f} W up 0.9 m",
+        f"warm {two['duct']['L_s']:.0f} litres of air a second",
+        f"that is {two['duct']['speed']:.1f} m/s and {two['duct']['loss_Pa']:.0f} Pa",
+        "30 mm past the last collar a third of the warmth is left, "
+        f"at 60 mm {100 * grip['60']:.0f}%, and at 90 mm {100 * grip['90']:.0f}%",
+        f"Losing {100 * strong['lost']:.0f}% of the wall",
+        f"a strip of carbon {strong['strip_mm']:.0f} mm wide",
+        f"should stay under {strong['longest_unbacked_mm']:.0f} mm",
+        f"{rust['slot_edges_cm2']:.0f} cm² of them here",
+        f"Air took {100 * min(over):.0f} to {100 * max(over):.0f}% more heat than the quick formula",
+        f"reaches the upper blades with {drop['0.3']:.0f} W",
+    )
+    plain = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", text)
+    assert [q for q in quotes if q not in plain] == []
+    assert lift["Ordinary 8 mm pipe"]["lift_mm"] < 250 < lift["8 mm pipe made for lifting"]["lift_mm"]
+    assert strong["buckles_MPa"] / strong["at_row_MPa"] == pytest.approx(2 / 3, abs=0.04)  # "two thirds"
+    assert strong["buckles_MPa"] < strong["at_row_MPa"] < strong["buckles_backed_MPa"]
+
+
+def test_other_pages_quote_the_volume_and_the_spine():
+    readme, concept = ((ROOT / n).read_text() for n in ("README.md", "CONCEPT.md"))
+    hot = f"{22 + SPINE['gen1']['13']['touch_K']:.0f} °C"
+    bar = f"{22 + SPINE['bars']['6061 bar']['as_drawn_K']:.0f} °C"
+    shed = f"sheds only {SPINE['gen2']['even_W']['held']:.0f} of {SPINE['gen2']['need_W']:.0f} W in silence"
+    for text in (readme, concept):
+        assert "Volume in a Stick" in text and hot in text and bar in text and shed in text
+        assert "volume_in_a_stick_demo.mp4" in text and "StageCraft" in text
+    iso = VOLUME["exposure"]["Gen 2, one projector"]["iso_60"]
+    assert f"Gen 2 needs ISO {iso:.0f} at T2.8 with a 1/60 s shutter" in readme
+    assert f"reaches {hot} and weighs {spine_against_radiator()[0]:.0f} g more than the radiator" in page(
+        "ARCHITECTURE.md")
+    air = f"{100 * SPINE['gen2']['head_air_left']:.0f}%"
+    assert f"sheds [{SPINE['gen2']['even_W']['held']:.0f} W in silence]" in page("HOLODECK_HIRES.md")
+    assert f"cuts the head's air to {air}" in page("HOLODECK_HIRES.md")
 
 
 def test_other_pages_quote_the_last_three_studies():

@@ -12,8 +12,14 @@ Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-con
 
 See [CONCEPT.md](CONCEPT.md) for the full design brief and initial engineering workstreams.
 
-## Where it is going: a portable holodeck
-**Gen 1** is the staff drawn here: one small laser scanner that proves the mapping, the steadying and the eye masking. **Gen 2** is the goal: three 4K laser projectors stacked in the head, filling a wall from floor to ceiling at close to the limit of eyesight, and leaving a dark keyhole over every eye in the beam.
+## Where it is going: the Volume in a Stick
+Film studios put actors inside a **volume**: a hall of curved LED walls, redrawn for the camera as it moves, like ILM's StageCraft. The Volume in a Stick is a design to do that from one staff without legs, on the walls you already have. A wall turns into a window that follows your eyes, or the lens of a camera. No glasses, and every eye it can see is left dark.
+
+[![Someone walks past the projected window](cad/renders/walkthrough_frame_02_parallax_pov.png)](cad/renders/volume_in_a_stick_demo.mp4)
+
+**[Watch the 16-second film](cad/renders/volume_in_a_stick_demo.mp4).** It is a computer animation of what the study predicts, not a recording. [What is real in it](docs/HOLODECK_PARALLAX.md#93-the-film).
+
+**Gen 1** is the staff drawn here: one small laser scanner that proves the mapping, the steadying and the eye masking. **Gen 2** is the goal, a portable holodeck: three 4K laser projectors stacked in the head, filling a wall from floor to ceiling at close to the limit of eyesight, and leaving a dark keyhole over every eye in the beam.
 
 ![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
 
@@ -26,14 +32,15 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Trade study, eye safety, mathematics, build plan |
 | [docs/BOM_AND_WEIGHTS.md](docs/BOM_AND_WEIGHTS.md) | What to buy, what it weighs, and the material choices |
-| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 24 custom parts of the staff and its dock, and 7 optional ones: drawings, STL files, tolerances, assembly |
+| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 24 custom parts of the staff and its dock, and 11 optional ones: drawings, STL files, tolerances, assembly |
 | [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
 | [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
 | [docs/EYETAP_COAXIAL.md](docs/EYETAP_COAXIAL.md) | Camera and projector looking out through one point, after Steve Mann's EyeTap |
 | [docs/THERMAL_RADIATOR.md](docs/THERMAL_RADIATOR.md) | A finned aluminium radiator below the crown: which fins, how cool, what it weighs |
 | [docs/MULTISENSOR_TURRET.md](docs/MULTISENSOR_TURRET.md) | Several sensors round one turning mirror: what works and what the spin spoils |
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
-| [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | Turning a wall into a window that follows the viewer's eyes |
+| [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
+| [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
@@ -73,15 +80,27 @@ And from the study of a finned radiator below the crown:
 - **It cannot cool Gen 2.** At a temperature a hand can hold it sheds 17 W of 268.
 - **It corrected an earlier figure.** The bare shaft runs about 27 K above the room beside the computer, not 21. That is just over the limit for metal that is held, so it needs a wrap there.
 
-And from the last three studies:
+And from the studies of the turret, the legless staff and the window:
 
 ![Three views of one wall, the plan, and the error while walking](docs/figures/holodeck_parallax_view.svg)
 
-- **A wall can be a window, for one person at a time.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks past. That takes a small eye camera below the picture. The staff's own cameras alone give 9 mm.
+- **A wall can be a window that follows your eyes.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks past. That takes a small eye camera below the picture. The staff's own cameras alone give 9 mm.
 - **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror, and a flash short enough to freeze it is too dim to find an eye. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
 - **The staff cannot usefully balance itself.** A 5° lean and a small knock take about 10 kg of gyroscopes. A heavy rim on the mirror's spindle removes less than 0.002% of the sway; the same weight on a soft spring works far better.
 
 ![The staff in its dock, the dock, and the ferrule from below](cad/renders/legless.png)
+
+And from the latest ones, on two people, film cameras and a thermal spine:
+
+![Two people, two walls, and what happens when they look at one](docs/figures/volume_split_room.svg)
+
+- **Two people can each have an exact window at once, without glasses,** as long as they look at different walls, or at different ends of one long wall. Where they look at the same patch, somebody gives way.
+- **That takes a projector for each person, aimed on its own.** Gen 1 has one beam. Gen 2's three projectors stand in a fixed fan 73° wide, so they reach one long wall and never two opposite ones.
+- **It can be a small film stage.** Gen 2 needs ISO 731 at T2.8 with a 1/60 s shutter, on a dark set. At 20 lux of stray light the picture is gone, and the actor needs a lamp of their own.
+- **A thermal spine works for Gen 1, with heat pipes.** Two of them lift the computer's 13 W to sixteen fins through the carbon, and hold it to 40 °C in silence. A solid aluminium bar would let it reach 123 °C.
+- **It does not cool Gen 2.** Ordinary heat pipes run dry 0.25 m below the crown. Pumped water gets further, but a metre of fins sheds only 88 of 355 W in silence.
+
+![The spine: whole, cut open, and without its carbon](cad/renders/thermal_spine.png)
 
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
@@ -96,6 +115,8 @@ python3 -m sim thermal    # about 10 s; the finned radiator, figures to out/
 python3 -m sim turret     # about 1 s; several sensors round one mirror
 python3 -m sim balance    # about 2 s; the legless staff, balancing and flywheels
 python3 -m sim parallax   # about 3 s; the wall as a window
+python3 -m sim volume     # about 2 s; several viewers, and a film camera
+python3 -m sim spine      # under a second; heat pipes and fins through carbon
 python3 -m pytest         # the tests, about 3 minutes
 ```
 
@@ -115,7 +136,10 @@ python3 -m pytest         # the tests, about 3 minutes
 | `thermal_figures.py`, `thermal_tables.py` | The pictures and tables of the radiator document |
 | `turret.py`, `turret_figures.py` | Sensors round a turning diverter: paths, smear, stepping, thermal windows |
 | `balance.py`, `balance_figures.py` | The legless staff: falling, catching, gyroscopes, flywheel rims, bending |
-| `parallax.py`, `parallax_figures.py` | Drawing for a moving eye: projection, warp, delay, corners, several viewers |
+| `parallax.py`, `parallax_figures.py` | Drawing for a moving eye: projection, warp, delay, corners, one shared view |
+| `split_room.py` | Which wall belongs to whose eyes, what happens when gazes meet, and a mask for every eye |
+| `volume.py`, `volume_figures.py` | Eyes or a lens: inner and outer picture, shutter, exposure, moiré, shadows |
+| `spine.py`, `spine_figures.py` | Bars, heat pipes and pumped water in the shaft; slotted carbon; corrosion |
 | `airflow.c`, `airflow.py` | Solved airflow past fins, which the heat formulas are fitted to. `python3 -m sim airflow` reruns it, with a C compiler, in about ten minutes |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 
@@ -123,8 +147,15 @@ python3 -m pytest         # the tests, about 3 minutes
 Dimensions live in [`cad/scad/params.scad`](cad/scad/params.scad), prices and weights in [`docs/bom.csv`](docs/bom.csv). Also plain Python, nothing to install:
 
 ```
-python3 cad/generate_parts.py     # about 30 s; every STL, drawing and render
+python3 cad/generate_parts.py     # about 40 s; every STL, drawing and render
 python3 -m cad.weights --write    # recompute the weight, cost and part tables in docs/
+```
+
+The film and the picture of the spine need [Blender](https://www.blender.org) as well, and the film needs ffmpeg:
+
+```
+python3 cad/render_spine.py        # about 20 s
+python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --share 0.4 for a small draft in half that
 ```
 
 | Module | What it does |
@@ -135,3 +166,4 @@ python3 -m cad.weights --write    # recompute the weight, cost and part tables i
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
+| `render_walkthrough.py`, `render_spine.py`, `studio.py` | The film and the spine's picture, drawn in Blender from the same parts |
