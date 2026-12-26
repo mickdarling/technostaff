@@ -567,10 +567,11 @@ def fair_view(viewers: Sequence[Vec]) -> Vec:
     return (x, y, height)
 
 
-def shared_depth(viewers: Sequence[Vec], drawn_for: Vec, depth: float = 1.0, limit: float = LIMIT) -> float:
+def shared_depth(viewers: Sequence[Vec], drawn_for: Vec, depth: float = 1.0, limit: float = LIMIT,
+                 wall: Wall = FRONT) -> float:
     """Share of the scene's depth that keeps every viewer within ``limit``."""
     def worst(k: float) -> float:
-        return max(misplaced(v, drawn_for, k * depth) for v in viewers)
+        return max(misplaced(v, drawn_for, k * depth, wall) for v in viewers)
 
     if worst(1.0) <= limit:
         return 1.0

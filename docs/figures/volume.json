@@ -1,0 +1,1105 @@
+{
+  "modes": {
+    "A person, whole view": {
+      "Gen 1, 720p at 60 Hz": {
+        "on_wall": 1.0,
+        "inner": 1.0,
+        "outer": 0.0,
+        "work": {
+          "of_full": 1.0,
+          "gflops": 71.88,
+          "gb_per_s": 3.34,
+          "times_richer": 1.0
+        }
+      },
+      "Gen 2, three 4K at 60 Hz": {
+        "on_wall": 0.7609,
+        "inner": 0.7604,
+        "outer": 0.0005556,
+        "work": {
+          "of_full": 0.9993,
+          "gflops": 1476.0,
+          "gb_per_s": 77.16,
+          "times_richer": 1.001
+        }
+      }
+    },
+    "A person, only where the eyes point": {
+      "Gen 1, 720p at 60 Hz": {
+        "on_wall": 1.0,
+        "inner": 0.8717,
+        "outer": 0.1283,
+        "work": {
+          "of_full": 0.8797,
+          "gflops": 63.24,
+          "gb_per_s": 3.098,
+          "times_richer": 1.137
+        }
+      },
+      "Gen 2, three 4K at 60 Hz": {
+        "on_wall": 0.7609,
+        "inner": 0.5488,
+        "outer": 0.2121,
+        "work": {
+          "of_full": 0.7386,
+          "gflops": 1091.0,
+          "gb_per_s": 66.38,
+          "times_richer": 1.354
+        }
+      }
+    },
+    "A camera, 35 mm lens": {
+      "Gen 1, 720p at 60 Hz": {
+        "on_wall": 1.0,
+        "inner": 0.8036,
+        "outer": 0.1964,
+        "work": {
+          "of_full": 0.8159,
+          "gflops": 58.65,
+          "gb_per_s": 2.969,
+          "times_richer": 1.226
+        }
+      },
+      "Gen 2, three 4K at 60 Hz": {
+        "on_wall": 0.7609,
+        "inner": 0.3446,
+        "outer": 0.4163,
+        "work": {
+          "of_full": 0.4871,
+          "gflops": 719.4,
+          "gb_per_s": 55.97,
+          "times_richer": 2.053
+        }
+      }
+    },
+    "A camera, 85 mm lens": {
+      "Gen 1, 720p at 60 Hz": {
+        "on_wall": 1.0,
+        "inner": 0.2594,
+        "outer": 0.7406,
+        "work": {
+          "of_full": 0.3057,
+          "gflops": 21.98,
+          "gb_per_s": 1.942,
+          "times_richer": 3.271
+        }
+      },
+      "Gen 2, three 4K at 60 Hz": {
+        "on_wall": 0.7609,
+        "inner": 0.0625,
+        "outer": 0.6984,
+        "work": {
+          "of_full": 0.1395,
+          "gflops": 206.0,
+          "gb_per_s": 41.6,
+          "times_richer": 7.168
+        }
+      }
+    }
+  },
+  "throw_m": 2.848,
+  "head_turn_margin_deg": 7.2,
+  "fade_deg": 10.0,
+  "cm5_ops": {
+    "flat": 321.3,
+    "split": 365.3
+  },
+  "ppd": {
+    "gen1": 32.82,
+    "gen2": 55.8,
+    "led": 18.44,
+    "camera": 98.05,
+    "gen2_zoomed": 107.5
+  },
+  "frame_m": [
+    2.134,
+    1.2
+  ],
+  "field_deg": [
+    39.16,
+    22.62
+  ],
+  "margins": {
+    "Gen 1 as designed, ring cameras": {
+      "ms": 72.3,
+      "margin_deg": 1.446,
+      "slide_mm": 18.07
+    },
+    "Gen 1 with an eye camera, late warp": {
+      "ms": 36.0,
+      "margin_deg": 0.72,
+      "slide_mm": 9.0
+    },
+    "Gen 2, 4K at 60 Hz, late warp": {
+      "ms": 36.0,
+      "margin_deg": 0.72,
+      "slide_mm": 9.0
+    },
+    "Gen 2, 1080p at 240 Hz, late warp": {
+      "ms": 11.55,
+      "margin_deg": 0.231,
+      "slide_mm": 2.888
+    },
+    "A large LED stage, 8 film frames": {
+      "ms": 333.3,
+      "margin_deg": 6.667,
+      "slide_mm": 83.33
+    }
+  },
+  "exposure": {
+    "Gen 1": {
+      "nits": 1.142,
+      "iso": 20600.0,
+      "iso_60": 25750.0,
+      "set": {
+        "gives_lux": 0.6223,
+        "needs_lux": 3.986,
+        "stops_short": 2.679
+      }
+    },
+    "Gen 2, one projector": {
+      "nits": 40.2,
+      "iso": 585.0,
+      "iso_60": 731.3,
+      "set": {
+        "gives_lux": 21.91,
+        "needs_lux": 140.3,
+        "stops_short": 2.679
+      }
+    },
+    "Gen 2, three on one patch": {
+      "nits": 120.6,
+      "iso": 195.0,
+      "iso_60": 243.8,
+      "set": {
+        "gives_lux": 65.73,
+        "needs_lux": 421.0,
+        "stops_short": 2.679
+      }
+    },
+    "LED stage": {
+      "nits": 1500.0,
+      "iso": 15.68,
+      "iso_60": 19.6,
+      "set": {
+        "gives_lux": 817.5,
+        "needs_lux": 5236.0,
+        "stops_short": 2.679
+      }
+    }
+  },
+  "contrast": {
+    "0": {
+      "gen1": null,
+      "gen2": 1500.0,
+      "led": 5000.0
+    },
+    "1": {
+      "gen1": 5.484,
+      "gen2": 143.8,
+      "led": 4748.0
+    },
+    "5": {
+      "gen1": 1.897,
+      "gen2": 31.91,
+      "led": 3952.0
+    },
+    "20": {
+      "gen1": 1.224,
+      "gen2": 8.848,
+      "led": 2426.0
+    },
+    "100": {
+      "gen1": 1.045,
+      "gen2": 2.576,
+      "led": 793.8
+    }
+  },
+  "shutters": {
+    "24 fps, 1/48 s (180\u00b0)": {
+      "gen1": 0.8,
+      "gen2_60": 0.0,
+      "gen2_240": 0.0,
+      "frames_60": 1.25,
+      "frames_240": 5.0
+    },
+    "24 fps, 1/60 s (144\u00b0)": {
+      "gen1": 0.0,
+      "gen2_60": 0.0,
+      "gen2_240": 0.0,
+      "frames_60": 1.0,
+      "frames_240": 4.0
+    },
+    "24 fps, 1/50 s (173\u00b0)": {
+      "gen1": 0.8333,
+      "gen2_60": 0.125,
+      "gen2_240": 0.125,
+      "frames_60": 1.2,
+      "frames_240": 4.8
+    },
+    "30 fps, 1/60 s (180\u00b0)": {
+      "gen1": 0.0,
+      "gen2_60": 0.0,
+      "gen2_240": 0.0,
+      "frames_60": 1.0,
+      "frames_240": 4.0
+    },
+    "60 fps, 1/60 s (360\u00b0)": {
+      "gen1": 0.0,
+      "gen2_60": 0.0,
+      "gen2_240": 0.0,
+      "frames_60": 1.0,
+      "frames_240": 4.0
+    },
+    "24 fps, 1/96 s (90\u00b0)": {
+      "gen1": 1.6,
+      "gen2_60": 0.4,
+      "gen2_240": 0.4,
+      "frames_60": 0.625,
+      "frames_240": 2.5
+    }
+  },
+  "drift": {
+    "minutes_between_lines": 5.556,
+    "line_share": 5e-05,
+    "genlock_window_ms": 3.082
+  },
+  "moire": {
+    "on the wall": {
+      "projector": {
+        "share": 0.02635,
+        "cycles": 0.4504,
+        "beat_px": 2.22,
+        "blur_mm": 0.0
+      },
+      "led": {
+        "share": 1.52,
+        "cycles": 0.1957,
+        "beat_px": 5.11,
+        "blur_mm": 0.0
+      }
+    },
+    "on the actor": {
+      "projector": {
+        "share": 8.422e-05,
+        "cycles": 0.4504,
+        "beat_px": 2.22,
+        "blur_mm": 12.5
+      },
+      "led": {
+        "share": 0.02276,
+        "cycles": 0.1957,
+        "beat_px": 5.11,
+        "blur_mm": 12.5
+      }
+    }
+  },
+  "lamps": {
+    "Beside the camera, 0.6 m to the right": {
+      "shadow_m": 0.6513,
+      "throw_m": 3.662,
+      "slant_deg": 10.56,
+      "actor_off_beam_deg": 8.973,
+      "actor_lit": true
+    },
+    "Off to one side, level with the actor": {
+      "shadow_m": 0.0,
+      "throw_m": 2.704,
+      "slant_deg": 45.35,
+      "actor_off_beam_deg": 41.99,
+      "actor_lit": false
+    },
+    "Off to one side, ahead of the actor": {
+      "shadow_m": 0.0,
+      "throw_m": 2.502,
+      "slant_deg": 50.25,
+      "actor_off_beam_deg": 46.11,
+      "actor_lit": false
+    },
+    "On the lens axis, through a half mirror": {
+      "shadow_m": 0.0,
+      "throw_m": 3.603,
+      "slant_deg": 2.386,
+      "actor_off_beam_deg": 0.0,
+      "actor_lit": true
+    }
+  },
+  "brighter_led_stops": 5.221,
+  "split": {
+    "limit_deg": 2.0,
+    "core_deg": 30.0,
+    "seam_deg": 25.0,
+    "cases": {
+      "Opposite walls": {
+        "exact_mm": 1.093e-12,
+        "viewers": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.788e-15,
+            "mean_deg": 1.829e-15,
+            "depth": 1.0,
+            "zone_m2": 5.73,
+            "others": {
+              "share": 0.0,
+              "from_deg": null
+            },
+            "azimuth_deg": 127.9,
+            "wide_deg": 29.0,
+            "tall_deg": 36.39,
+            "distance_m": 3.973
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.556e-15,
+            "mean_deg": 1.89e-15,
+            "depth": 1.0,
+            "zone_m2": 5.73,
+            "others": {
+              "share": 0.0,
+              "from_deg": null
+            },
+            "azimuth_deg": -127.9,
+            "wide_deg": 29.0,
+            "tall_deg": 36.39,
+            "distance_m": 3.973
+          }
+        },
+        "served": {
+          "Gen 1: one window": 0.0,
+          "Gen 2: three, in one fan": 0.0,
+          "Three, each aimed on its own": 0.9302,
+          "Six, two or three for each person": 1.0
+        },
+        "between_deg": 98.08,
+        "fan_deg": 73.21,
+        "masked": {
+          "head": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "eyes": {
+            "A": 0.0,
+            "B": 0.0
+          }
+        }
+      },
+      "Adjacent walls": {
+        "exact_mm": 9.93e-13,
+        "viewers": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 3.862e-15,
+            "mean_deg": 1.99e-15,
+            "depth": 1.0,
+            "zone_m2": 4.68,
+            "others": {
+              "share": 0.01236,
+              "from_deg": 86.06
+            },
+            "azimuth_deg": 115.3,
+            "wide_deg": 35.43,
+            "tall_deg": 38.39,
+            "distance_m": 3.403
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 3.742e-15,
+            "mean_deg": 1.748e-15,
+            "depth": 1.0,
+            "zone_m2": 4.46,
+            "others": {
+              "share": 0.1008,
+              "from_deg": 72.7
+            },
+            "azimuth_deg": -172.5,
+            "wide_deg": 29.75,
+            "tall_deg": 28.93,
+            "distance_m": 4.295
+          }
+        },
+        "served": {
+          "Gen 1: one window": 0.0,
+          "Gen 2: three, in one fan": 0.5516,
+          "Three, each aimed on its own": 0.859,
+          "Six, two or three for each person": 1.0
+        },
+        "between_deg": 69.9,
+        "fan_deg": 73.21,
+        "masked": {
+          "head": {
+            "A": 0.0,
+            "B": 0.07848
+          },
+          "eyes": {
+            "A": 0.0,
+            "B": 0.002242
+          }
+        }
+      },
+      "One long wall, 3.6 m apart": {
+        "exact_mm": 9.93e-13,
+        "viewers": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.607e-15,
+            "mean_deg": 2.005e-15,
+            "depth": 1.0,
+            "zone_m2": 2.72,
+            "others": {
+              "share": 0.2457,
+              "from_deg": 54.18
+            },
+            "azimuth_deg": -157.7,
+            "wide_deg": 19.34,
+            "tall_deg": 21.37,
+            "distance_m": 4.62
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 5.246e-15,
+            "mean_deg": 2.269e-15,
+            "depth": 1.0,
+            "zone_m2": 2.72,
+            "others": {
+              "share": 0.2457,
+              "from_deg": 54.18
+            },
+            "azimuth_deg": 157.7,
+            "wide_deg": 19.34,
+            "tall_deg": 21.37,
+            "distance_m": 4.62
+          }
+        },
+        "served": {
+          "Gen 1: one window": 0.0,
+          "Gen 2: three, in one fan": 1.0,
+          "Three, each aimed on its own": 1.0,
+          "Six, two or three for each person": 1.0
+        },
+        "between_deg": 45.86,
+        "fan_deg": 73.21,
+        "masked": {
+          "head": {
+            "A": 0.01471,
+            "B": 0.01471
+          },
+          "eyes": {
+            "A": 0.0,
+            "B": 0.0
+          }
+        }
+      },
+      "The same picture, side by side": {
+        "exact_mm": 9.93e-13,
+        "viewers": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.098,
+            "mean_deg": 0.1726,
+            "depth": 0.06216,
+            "zone_m2": 3.46,
+            "others": {
+              "share": 0.227,
+              "from_deg": 1.216
+            },
+            "azimuth_deg": 170.3,
+            "wide_deg": 20.71,
+            "tall_deg": 31.39,
+            "distance_m": 4.255
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.098,
+            "mean_deg": 0.1726,
+            "depth": 0.06216,
+            "zone_m2": 3.46,
+            "others": {
+              "share": 0.227,
+              "from_deg": 1.216
+            },
+            "azimuth_deg": -170.3,
+            "wide_deg": 20.71,
+            "tall_deg": 31.39,
+            "distance_m": 4.255
+          }
+        },
+        "served": {
+          "Gen 1: one window": 0.7474,
+          "Gen 2: three, in one fan": 1.0,
+          "Three, each aimed on its own": 0.8711,
+          "Six, two or three for each person": 1.0
+        },
+        "between_deg": 0.0,
+        "fan_deg": 73.21,
+        "masked": {
+          "head": {
+            "A": 0.09622,
+            "B": 0.09622
+          },
+          "eyes": {
+            "A": 0.001718,
+            "B": 0.001718
+          }
+        }
+      },
+      "Three people, three walls": {
+        "exact_mm": 9.93e-13,
+        "viewers": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 3.726e-15,
+            "mean_deg": 6.935e-16,
+            "depth": 1.0,
+            "zone_m2": 4.23,
+            "others": {
+              "share": 0.01825,
+              "from_deg": 83.02
+            },
+            "azimuth_deg": 121.3,
+            "wide_deg": 29.24,
+            "tall_deg": 35.29,
+            "distance_m": 3.609
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 3.726e-15,
+            "mean_deg": 6.935e-16,
+            "depth": 1.0,
+            "zone_m2": 4.23,
+            "others": {
+              "share": 0.01825,
+              "from_deg": 83.02
+            },
+            "azimuth_deg": -121.3,
+            "wide_deg": 29.24,
+            "tall_deg": 35.29,
+            "distance_m": 3.609
+          },
+          "C": {
+            "exact": 1.0,
+            "worst_deg": 5.297e-15,
+            "mean_deg": 2.248e-15,
+            "depth": 1.0,
+            "zone_m2": 2.56,
+            "others": {
+              "share": 0.1821,
+              "from_deg": 72.76
+            },
+            "azimuth_deg": 180.0,
+            "wide_deg": 22.62,
+            "tall_deg": 22.59,
+            "distance_m": 4.253
+          }
+        },
+        "served": {
+          "Gen 1: one window": 0.0,
+          "Gen 2: three, in one fan": 0.0,
+          "Three, each aimed on its own": 0.922,
+          "Six, two or three for each person": 1.0
+        },
+        "between_deg": 112.5,
+        "fan_deg": 73.21,
+        "masked": {
+          "head": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.09375
+          },
+          "eyes": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0
+          }
+        }
+      }
+    },
+    "meeting": {
+      "4": {
+        "overlap": 0.0,
+        "seam": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.97e-15,
+            "mean_deg": 1.755e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.906e-15,
+            "mean_deg": 1.901e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.97e-15,
+            "mean_deg": 1.755e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.906e-15,
+            "mean_deg": 1.901e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 0.0
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.907,
+            "mean_deg": 1.4,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.907,
+            "mean_deg": 1.4,
+            "depth": 0.3231
+          }
+        }
+      },
+      "3.5": {
+        "overlap": 0.0,
+        "seam": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.956e-15,
+            "mean_deg": 1.708e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.88e-15,
+            "mean_deg": 1.852e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.956e-15,
+            "mean_deg": 1.708e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.88e-15,
+            "mean_deg": 1.852e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 0.0
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.953,
+            "mean_deg": 1.438,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.953,
+            "mean_deg": 1.438,
+            "depth": 0.3231
+          }
+        }
+      },
+      "3": {
+        "overlap": 0.0,
+        "seam": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.956e-15,
+            "mean_deg": 1.656e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.88e-15,
+            "mean_deg": 1.806e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.956e-15,
+            "mean_deg": 1.656e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 1.0,
+            "worst_deg": 4.88e-15,
+            "mean_deg": 1.806e-15,
+            "depth": 1.0
+          },
+          "jump_deg": 8.507
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.973,
+            "mean_deg": 1.481,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.973,
+            "mean_deg": 1.481,
+            "depth": 0.3231
+          }
+        }
+      },
+      "2.5": {
+        "overlap": 0.0,
+        "seam": {
+          "A": {
+            "exact": 0.9576,
+            "worst_deg": 5.026e-15,
+            "mean_deg": 1.512e-15,
+            "depth": 0.9745
+          },
+          "B": {
+            "exact": 0.9576,
+            "worst_deg": 4.906e-15,
+            "mean_deg": 1.677e-15,
+            "depth": 0.9745
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 5.026e-15,
+            "mean_deg": 1.496e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.9576,
+            "worst_deg": 5.608e-15,
+            "mean_deg": 0.4054,
+            "depth": 1.0
+          },
+          "jump_deg": 8.144
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.974,
+            "mean_deg": 1.575,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.974,
+            "mean_deg": 1.575,
+            "depth": 0.3231
+          }
+        }
+      },
+      "2": {
+        "overlap": 0.06618,
+        "seam": {
+          "A": {
+            "exact": 0.7886,
+            "worst_deg": 5.412e-15,
+            "mean_deg": 0.03195,
+            "depth": 0.871
+          },
+          "B": {
+            "exact": 0.7886,
+            "worst_deg": 5.445e-15,
+            "mean_deg": 0.03195,
+            "depth": 0.871
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 5.144e-15,
+            "mean_deg": 1.504e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.7702,
+            "worst_deg": 9.607,
+            "mean_deg": 2.151,
+            "depth": 1.0
+          },
+          "jump_deg": 7.594
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.975,
+            "mean_deg": 1.696,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.975,
+            "mean_deg": 1.696,
+            "depth": 0.3231
+          }
+        }
+      },
+      "1.5": {
+        "overlap": 0.2708,
+        "seam": {
+          "A": {
+            "exact": 0.5455,
+            "worst_deg": 4.038,
+            "mean_deg": 0.4097,
+            "depth": 0.7377
+          },
+          "B": {
+            "exact": 0.5455,
+            "worst_deg": 4.038,
+            "mean_deg": 0.4097,
+            "depth": 0.7377
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.97e-15,
+            "mean_deg": 1.48e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.47,
+            "worst_deg": 9.628,
+            "mean_deg": 4.832,
+            "depth": 1.0
+          },
+          "jump_deg": 6.798
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.978,
+            "mean_deg": 1.767,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.978,
+            "mean_deg": 1.767,
+            "depth": 0.3231
+          }
+        }
+      },
+      "1": {
+        "overlap": 0.5558,
+        "seam": {
+          "A": {
+            "exact": 0.1037,
+            "worst_deg": 6.818,
+            "mean_deg": 0.9773,
+            "depth": 0.5096
+          },
+          "B": {
+            "exact": 0.1037,
+            "worst_deg": 6.818,
+            "mean_deg": 0.9773,
+            "depth": 0.5096
+          },
+          "jump_deg": 0.0
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 3.775e-15,
+            "mean_deg": 1.481e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.1037,
+            "worst_deg": 9.628,
+            "mean_deg": 7.89,
+            "depth": 1.0
+          },
+          "jump_deg": 5.832
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.978,
+            "mean_deg": 1.782,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.978,
+            "mean_deg": 1.782,
+            "depth": 0.3231
+          }
+        }
+      },
+      "0.5": {
+        "overlap": 0.8868,
+        "seam": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 2.965,
+            "mean_deg": 0.5953,
+            "depth": 0.1283
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 2.965,
+            "mean_deg": 0.5953,
+            "depth": 0.1283
+          },
+          "jump_deg": 1.074e-08
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 5.026e-15,
+            "mean_deg": 1.551e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 9.627,
+            "mean_deg": 8.559,
+            "depth": 1.0
+          },
+          "jump_deg": 4.666
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.976,
+            "mean_deg": 1.731,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.976,
+            "mean_deg": 1.731,
+            "depth": 0.3231
+          }
+        }
+      },
+      "0": {
+        "overlap": 0.811,
+        "seam": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.098,
+            "mean_deg": 0.1726,
+            "depth": 0.06216
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.098,
+            "mean_deg": 0.1726,
+            "depth": 0.06216
+          },
+          "jump_deg": 1.864e-08
+        },
+        "lock": {
+          "A": {
+            "exact": 1.0,
+            "worst_deg": 4.92e-15,
+            "mean_deg": 1.574e-15,
+            "depth": 1.0
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 9.607,
+            "mean_deg": 8.144,
+            "depth": 1.0
+          },
+          "jump_deg": 5.302
+        },
+        "shared": {
+          "A": {
+            "exact": 0.0,
+            "worst_deg": 1.974,
+            "mean_deg": 1.628,
+            "depth": 0.3231
+          },
+          "B": {
+            "exact": 0.0,
+            "worst_deg": 1.974,
+            "mean_deg": 1.628,
+            "depth": 0.3231
+          }
+        }
+      }
+    },
+    "director": {
+      "jitters about the limit": {
+        "changes": 0,
+        "at_s": []
+      },
+      "a one-second glance": {
+        "changes": 0,
+        "at_s": []
+      },
+      "comes over and stays": {
+        "changes": 1,
+        "at_s": [
+          4.017
+        ]
+      }
+    },
+    "places": {
+      "Between them, in the middle of the room": {
+        "A": {
+          "facing_deg": 180.0,
+          "shadow_m": 2.5,
+          "masked": 0.4293
+        },
+        "B": {
+          "facing_deg": 180.0,
+          "shadow_m": 2.5,
+          "masked": 0.4293
+        }
+      },
+      "By the side wall, level with them": {
+        "A": {
+          "facing_deg": 103.0,
+          "shadow_m": 0,
+          "masked": 0.0
+        },
+        "B": {
+          "facing_deg": 103.0,
+          "shadow_m": 0,
+          "masked": 0.0
+        }
+      },
+      "Behind one of them": {
+        "A": {
+          "facing_deg": 177.9,
+          "shadow_m": 3.0,
+          "masked": 0.2548
+        },
+        "B": {
+          "facing_deg": 4.295,
+          "shadow_m": 0,
+          "masked": 0.0
+        }
+      }
+    },
+    "one_projector_m": [
+      2.501,
+      1.407
+    ],
+    "flip": {
+      "torque_Nm": 13.02,
+      "gap_ms": 3.082,
+      "times_motor": 325.6
+    }
+  }
+}

@@ -10,6 +10,7 @@ spine    blades through a carbon shaft, fed by metal, heat pipes or water; write
 turret   sensors round a turning diverter: smear, light, timing, fit; writes a figure
 balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
+volume   a window for eyes or for a film camera, and one for each of several viewers; writes two figures
 airflow  rerun the air movement cases behind ``thermal`` (needs a C compiler; about ten minutes)
 """
 
@@ -43,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, words, quick in (("turret", "sensors round a turning diverter (about 1 s)", False),
                                ("spine", "the thermal spine (about 1 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
+                               ("volume", "two modes and several viewers (about 3 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True)):
         study = commands.add_parser(name, help=words)
         study.add_argument("--out", default="out", help="output directory (default: out)")
@@ -79,6 +81,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "balance":
         from .balance_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "volume":
+        from .volume_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "parallax":
