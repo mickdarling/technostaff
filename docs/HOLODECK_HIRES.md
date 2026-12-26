@@ -27,7 +27,7 @@ Contents: [1 Recommendation](#1-recommendation) · [2 What sharp means](#2-what-
 | Black | Truly black | A faint grey glow |
 | Power | 25 W, inside the staff | 268 W; 1.7 hours from a 600 Wh floor battery |
 | Head | 140 mm across | 209 mm across, 264 mm tall |
-| Whole staff | 6.7 kg, about $3,000 | About 16 kg, about $8,000 |
+| Whole staff | 3.8 kg without legs, about $3,000 | About 16 kg, about $8,000 |
 | What it proves | Calibration, mapping, sway correction, eye masking | The picture |
 
 **Build Gen 1 as designed, then buy one 4K laser projector and test it on the bench before designing the Gen 2 head around three of them.**
@@ -250,11 +250,13 @@ Three things hold it back as the main design:
 So Gen 2 needs:
 
 - **A stiffer shaft.** The heavier head on today's 50.8 mm tube would sway at 3.9 Hz instead of 7.9. A 76 mm tube with a 3.2 mm wall brings it to 9.4 Hz.
-- **Rigid feet**, on spikes or hard pads, and a head that is locked while a scene is held.
+- **A rigid base**, on spikes or hard pads, and a head that is locked while a scene is held.
+
+**No legs here either.** Mick wants the staff without them. Gen 2 can follow Gen 1's [ferrule and dock](LEGLESS_STAFF.md#how-steady-is-the-dock), with the battery in the dock. But it projects only while it stands in that base, and the base has to be wider: in Gen 1's it would tip at 12°. The table below is for the first plan, with feet.
 
 **Weight and balance.** Three projectors, a shell and a stage weigh about 6 kg at head height. A 600 Wh battery in the foot helps to balance them. The figures include the thicker shaft.
 
-| | Gen 1 Balanced staff | Gen 2 |
+| | Gen 1 Balanced staff, on legs | Gen 2, on feet |
 |---|---|---|
 | Total | 6.7 kg | 15.6 kg |
 | Balance point above the floor | 0.55 m | 0.80 m |
@@ -267,7 +269,7 @@ It is harder to push over, and it recovers from less of a lean.
 
 **Heat.** 195 W leaves through the head. Keeping it within 10 °C of the room takes 16 litres of air per second, through about 80 cm² of vents: a 13 mm slot round the head. LG says light output may drop once the surroundings pass 35 °C. Unlike Gen 1, it will be heard. Fins on the upper shaft cannot replace that air: at a temperature a hand can hold they shed [17 W of the 268](THERMAL_RADIATOR.md#7-gen-2-268-w). They can keep the computer's own fan slow.
 
-**Video.** Three 4K pictures a frame, each warped to the wall and masked for eyes. No single small board was confirmed to drive three 4K outputs, so the plan allows 60 W and $900 for a small PC in the base.
+**Video.** Three 4K pictures a frame, each warped to the wall and masked for eyes. No single small board was confirmed to drive three 4K outputs, so the plan allows 60 W and $900 for a small PC in the base. That is enough to warp and mask finished pictures. Drawing a scene that [follows the viewer](HOLODECK_PARALLAX.md#7-the-computer) in 4K takes about 160 W, and shortens the 1.7 hours to 1.2.
 
 ## 8. Roadmap
 

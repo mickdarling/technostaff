@@ -27,7 +27,7 @@ The staff therefore comes in two generations. The studies are in [`docs/HOLODECK
 | Picture at 3 m | 2.1 × 1.2 m at 33 pixels per degree | 4.5 × 2.5 m at 56 pixels per degree. 20/20 sight is 60 |
 | Light on the wall | 4 lux, dark room only | 158 lux, about cinema brightness |
 | Focus | None needed at any distance | Set for each wall from the room map |
-| Staff | 6.7 kg, 25 W, carried anywhere | About 16 kg, 268 W, carried to a room and stood on the floor |
+| Staff | 3.8 kg, 25 W, carried anywhere, no legs | About 16 kg, 268 W, carried to a room and stood in a base |
 | Cost | About $950 for the bench, then $3,000 | About $8,000 |
 
 **What the goal costs.** "Sharp at any distance with no focusing" and "as sharp as the eye can see" cannot both be had: no fixed lens can hold more than about 54 pixels per degree from 1.5 to 5 m. Gen 1 keeps the first. Gen 2 takes the second.
@@ -52,6 +52,34 @@ It is drawn, as an option: a 281 mm aluminium section under the camera ring with
 - **Weight:** it lets the shaft below be carbon, but the two together weigh the same as today's aluminium tube.
 - **Hand:** the computer moves up into it, so the grip moves down, stays cool, and sits nearer the balance point.
 - **Gen 2:** it can carry 17 W of 268 W. The head still needs moving air.
+
+## Several Sensors at One Viewpoint (Mick, 2026-12-26)
+> "If we spin the diverter we can have several cameras around the staff looking at the splitter with the same light path length... I was thinking multi-sensor."
+
+The study is in [`docs/MULTISENSOR_TURRET.md`](docs/MULTISENSOR_TURRET.md).
+
+- **The geometry works.** Four stations round one 45° plate all see the room from the projector's own viewpoint, at the same 23.6 mm.
+- **Spinning does not.** The view turns with the plate. A flash short enough to freeze it leaves too little light to find an eye.
+- **What stays:** a fixed plate for the eyes, a photodiode in the light trap to check the beam at start-up, and heat and range sensors in the camera collar with holes of their own.
+- **What also stays:** Mick's timing idea. The shutter and the infrared flash lock to the laser's dark gap.
+
+## No Legs (Mick, 2026-12-26)
+> "We will not have the legs at all unless for home storage and a charging stand."
+
+The study is in [`docs/LEGLESS_STAFF.md`](docs/LEGLESS_STAFF.md), with the parts drawn.
+
+- **The staff ends in a plain ferrule** with a rubber tip. It weighs 3.8 kg instead of 6.7, and balances 0.27 m below the hand instead of 0.66.
+- **It stands in a separate steel dock at home,** which charges it through spring contacts.
+- **It should not balance itself.** That would take about 10 kg of gyroscopes. A flywheel on the diverter would remove less than 0.002% of the sway.
+
+## The Wall as a Window (Mick, 2026-12-26)
+> "We can use that eye tracking to give a parallax view as the person moves when the projection mapping is projected on, say, an interior wall. So as the person moves around, like a holodeck, they get the change in perspective that they would need."
+
+The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
+
+- **It works for one person.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks.
+- **It needs one more camera,** below the picture. The staff's own eye camera sees people who look at the staff, and this viewer looks at the wall.
+- **With company** the view fades to one that suits everybody, with less depth.
 
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
@@ -88,6 +116,15 @@ It is drawn, as an option: a 281 mm aluminium section under the camera ring with
 11. **Finned Radiator (`docs/THERMAL_RADIATOR.md`, `sim/thermal.py`, `cad/scad/radiator_collar.scad`):**
    - Vertical fins, ring fins and bare tube compared by solved airflow, with radiation, fin efficiency and touch temperature.
    - What it does for Gen 1, for a carbon lower shaft, for the projector and for Gen 2, with a machinable part, its drawing and its joint.
+12. **Multi-Sensor Turret (`docs/MULTISENSOR_TURRET.md`, `sim/turret.py`, `cad/turret.py`):**
+   - Four sensors round one turning diverter: path lengths, waste light, smear against spin and flash, stepping times, and which windows pass body heat.
+   - The fit in the Gen 1 crown and between the Gen 2 projectors.
+13. **Legless Staff, Dock and Balance (`docs/LEGLESS_STAFF.md`, `sim/balance.py`, `cad/scad/ferrule.scad`, `cad/scad/dock_base.scad`, `cad/scad/dock_socket.scad`):**
+   - Weight, balance and feel without legs, and a dock that stands and charges the staff.
+   - What balancing itself would take, what a flywheel rim does, and how the staff falls.
+14. **Head-Coupled Parallax (`docs/HOLODECK_PARALLAX.md`, `sim/parallax.py`):**
+   - Off-centre projection through a real wall, warped into one or three projectors, with prediction and a last shift before each frame.
+   - Swim, slanted walls, corners, several viewers, and the computer it needs.
 
 ## Where the Design Settled
 The studies above changed parts of the first idea. The current Gen 1 design is:
@@ -99,6 +136,6 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
 | Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
 | Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer, with carbon below | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
-| One staff for carrying and standing | Three builds from the same parts | What steadies it on the floor is what makes it heavy in the hand |
+| One staff for carrying and standing | A staff without legs, and a dock at home | What steadies it on the floor is what makes it heavy in the hand |
 
-**Build first:** the Balanced staff. It is 1.74 m tall and 6.7 kg, balances 0.55 m above the floor, runs 4.4 hours, and has about $2,900 of parts in it. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.
+**Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 3.8 kg, balances 0.94 m above the floor, and runs 4.4 hours. The two have about $3,100 of parts in them. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

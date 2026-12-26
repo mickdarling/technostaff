@@ -26,6 +26,8 @@ Contents: [1 Summary](#1-summary) · [2 The principle](#2-the-principle) · [3 T
 4. **Finding the eyes is the weak link.** Published eye detectors get several percent wrong. That is far more than timing costs, so the default is always the whole head. Keyholes have to be earned.
 5. **Gen 1 can start this work but not finish it.** Its wide ring cameras see a pupil at 3 m as less than one pixel. It needs infrared cameras at the lens: the pair described here, or one camera looking out *through* the lens's own position, as in [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md).
 
+The same prediction has a second use: redrawing the wall as a window for whoever is looking at it, in [HOLODECK_PARALLAX.md](HOLODECK_PARALLAX.md).
+
 ## 2. The principle
 
 **If the lens can light an eye, a camera at the lens can see that eye.** Light travels the same path in both directions. Three useful things follow:

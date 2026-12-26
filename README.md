@@ -5,7 +5,7 @@ Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-con
 > **Status:** Personal R&D & prototyping (isolated from Dollhouse business work).
 
 ## Core Concept
-- **Techno-Mage staff form factor:** Batteries and onboard computer(s) packaged inside the staff shaft (able to stand freely or be carried/positioned anywhere in a room).
+- **Techno-Mage staff form factor:** Batteries and onboard computer(s) packaged inside the staff shaft (carried anywhere in a room; it stands and charges in a separate dock at home).
 - **Focus-free laser-scanning projector (LBS / MEMS):** Laser beam scanner rather than an LED/LCD optical engine so projected illusions stay razor-sharp at *any* throw distance without mechanical focus.
 - **Eye-level crown mirror / optical head:** An actuated pan-tilt mirror mounted at the top of the staff at eye level so the beam can sweep 360° around the room and paint surrounding surfaces naturally.
 - **Co-linear + 360° closed-loop vision:** A camera looking as co-linearly as possible along the projection axis paired with a 360° camera and lenses so the staff sees both the full room geometry and its own projected imagery in real time for automatic 3D projection mapping.
@@ -26,11 +26,14 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Trade study, eye safety, mathematics, build plan |
 | [docs/BOM_AND_WEIGHTS.md](docs/BOM_AND_WEIGHTS.md) | What to buy, what it weighs, and the material choices |
-| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 26 custom parts and 2 optional ones: drawings, STL files, tolerances, assembly |
+| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 24 custom parts of the staff and its dock, and 7 optional ones: drawings, STL files, tolerances, assembly |
 | [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
 | [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
 | [docs/EYETAP_COAXIAL.md](docs/EYETAP_COAXIAL.md) | Camera and projector looking out through one point, after Steve Mann's EyeTap |
 | [docs/THERMAL_RADIATOR.md](docs/THERMAL_RADIATOR.md) | A finned aluminium radiator below the crown: which fins, how cool, what it weighs |
+| [docs/MULTISENSOR_TURRET.md](docs/MULTISENSOR_TURRET.md) | Several sensors round one turning mirror: what works and what the spin spoils |
+| [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
+| [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | Turning a wall into a window that follows the viewer's eyes |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
@@ -38,7 +41,7 @@ The findings that change the concept:
 
 - **It is buildable** with parts on sale today: about $950 for a bench rig, then about $3,000 more for a freestanding staff, spares and contingency included.
 - **The shaft has to be aluminium where the computer is.** It is the heat sink. Carbon, wood or plastic would trap the heat.
-- **One staff cannot be both light and steady.** So there are three builds: 4.1, 6.7 and 8.2 kg. Build the middle one first.
+- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 3.8 kg in the hand instead of 6.7, and stands in a weighted dock at home.
 - **The laser module needs a dark filter.** By the scanned-beam safety rules it is Class 3R as sold. A fixed filter is estimated to bring it inside Class 2, leaving 11 lumens, so the staff needs a dark room.
 - **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. Letting it turn with the mirror halves the mirror size.
 - **Depth comes from the 360° cameras.** A perfectly co-linear camera sees no parallax, so it cannot measure distance. It is still the best way to check where the light lands.
@@ -70,6 +73,16 @@ And from the study of a finned radiator below the crown:
 - **It cannot cool Gen 2.** At a temperature a hand can hold it sheds 17 W of 268.
 - **It corrected an earlier figure.** The bare shaft runs about 27 K above the room beside the computer, not 21. That is just over the limit for metal that is held, so it needs a wrap there.
 
+And from the last three studies:
+
+![Three views of one wall, the plan, and the error while walking](docs/figures/holodeck_parallax_view.svg)
+
+- **A wall can be a window, for one person at a time.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks past. That takes a small eye camera below the picture. The staff's own cameras alone give 9 mm.
+- **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror, and a flash short enough to freeze it is too dim to find an eye. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
+- **The staff cannot usefully balance itself.** A 5° lean and a small knock take about 10 kg of gyroscopes. A heavy rim on the mirror's spindle removes less than 0.002% of the sway; the same weight on a soft spring works far better.
+
+![The staff in its dock, the dock, and the ferrule from below](cad/renders/legless.png)
+
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
 
@@ -80,6 +93,9 @@ python3 -m sim studies    # repeated trials of calibration and the safety interl
 python3 -m sim holodeck   # about 10 s; Gen 2 optics and eye masking, figures to out/
 python3 -m sim eyetap     # about 10 s; shared-viewpoint optics, figures to out/
 python3 -m sim thermal    # about 10 s; the finned radiator, figures to out/
+python3 -m sim turret     # about 1 s; several sensors round one mirror
+python3 -m sim balance    # about 2 s; the legless staff, balancing and flywheels
+python3 -m sim parallax   # about 3 s; the wall as a window
 python3 -m pytest         # the tests, about 3 minutes
 ```
 
@@ -97,6 +113,9 @@ python3 -m pytest         # the tests, about 3 minutes
 | `eyetap_figures.py`, `eyetap_tables.py` | The pictures and tables of the EyeTap document |
 | `thermal.py` | Heat from the computer to the room: fins, shaft, touch temperature, joint strength |
 | `thermal_figures.py`, `thermal_tables.py` | The pictures and tables of the radiator document |
+| `turret.py`, `turret_figures.py` | Sensors round a turning diverter: paths, smear, stepping, thermal windows |
+| `balance.py`, `balance_figures.py` | The legless staff: falling, catching, gyroscopes, flywheel rims, bending |
+| `parallax.py`, `parallax_figures.py` | Drawing for a moving eye: projection, warp, delay, corners, several viewers |
 | `airflow.c`, `airflow.py` | Solved airflow past fins, which the heat formulas are fitted to. `python3 -m sim airflow` reruns it, with a C compiler, in about ten minutes |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 
@@ -114,5 +133,5 @@ python3 -m cad.weights --write    # recompute the weight, cost and part tables i
 | `scad.py`, `kernel.py` | Read those files and turn them into closed solids |
 | `parts.py`, `drawings.py`, `views.py`, `pictures.py` | Materials, dimensioned sheets and renders |
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
-| `eyetap.py` | Block shapes that test whether the EyeTap parts fit the finished head |
+| `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |

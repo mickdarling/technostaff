@@ -1,12 +1,22 @@
 """The architecture document must agree with the code and with its own arithmetic."""
 
 import json
+import math
 import re
 from pathlib import Path
 
 import pytest
 
-from sim import eyetap_tables, holodeck_tables, thermal_tables, trades
+from cad import weights
+from sim import (
+    balance_figures,
+    eyetap_tables,
+    holodeck_tables,
+    parallax_figures,
+    thermal_tables,
+    trades,
+    turret_figures,
+)
 from sim.demo import rounded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +26,8 @@ REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 
 PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
          "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
-         "docs/THERMAL_RADIATOR.md"]
+         "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
+         "docs/HOLODECK_PARALLAX.md"]
 
 
 def anchors(text):
@@ -267,3 +278,204 @@ def test_radiator_prose_matches_the_model():
         assert name == "docs/ARCHITECTURE.md" or f"{marks['48']:.0f} W of 268" in text, name
     front = " | ".join(f"{HEAT['bare_front_K'][w]:.0f} K" for w in ("8", "11", "15", "25"))
     assert f"touches one side | {front} |" in DOC.replace("**", "")
+
+
+# --- several sensors, no legs, and the wall as a window ---------------------------------------------
+
+def page(name):
+    return (ROOT / "docs" / name).read_text().replace("*", "")
+
+
+def numbers(name):
+    return json.loads((ROOT / "docs" / "figures" / name).read_text())
+
+
+TURRET, BALANCE, WINDOW = numbers("turret.json"), numbers("balance.json"), numbers("parallax.json")
+STUDIES = (("MULTISENSOR_TURRET.md", "turret", turret_figures, TURRET),
+           ("LEGLESS_STAFF.md", "balance", balance_figures, BALANCE),
+           ("HOLODECK_PARALLAX.md", "parallax", parallax_figures, WINDOW))
+
+
+@pytest.mark.parametrize("name, command, make, data", [
+    pytest.param(name, command, make, data, id=f"{command}: {make.__name__}")
+    for name, command, module, data in STUDIES for make in module.TABLES])
+def test_tables_of_the_last_three_studies(name, command, make, data):
+    text = (ROOT / "docs" / name).read_text()
+    assert "\n".join(make(data)) in text, f"paste the output of: python3 -m sim {command} --tables"
+
+
+def test_turret_prose_matches_the_model():
+    text = page("MULTISENSOR_TURRET.md")
+    lock, flash, index = TURRET["lock"], TURRET["flash"], TURRET["index"]
+    pale, dark = TURRET["colour"]["pale"], TURRET["colour"]["dark"]
+    eye, warm = TURRET["sensors"]["Eye camera, 850 nm, today's flash"], TURRET["thermal"]
+    paths, power, swept = TURRET["thermal_paths"], TURRET["power"], TURRET["swept_mm"]
+    limit = {rpm: f"{lock[rpm]['longest_flash_us']:g}" for rpm in ("1800", "3600")}
+    dim = {rpm: next(v for k, v in flash.items() if abs(float(k) - lock[rpm]["longest_flash_us"]) < 0.01)
+           for rpm in limit}
+    wheel = TURRET["disc_wheel"]
+    turning = [row for row in TURRET["bom"][2:]]
+    quotes = (
+        f"In Gen 1 that is {TURRET['stations'][0]['camera_to_plate_mm']:.1f} mm",
+        f"slides the viewpoint by {TURRET['misaim']['1']['viewpoint']:.3f} mm",
+        f"{swept['slope']:.0f} mm square, against {TURRET['fixed_plate_mm']['slope']:.0f} × "
+        f"{TURRET['fixed_plate_mm']['width']:.0f} mm",
+        f"{power['trap_mw']:.1f} mW of {power['beam_mw']:.1f} mW",
+        f"| {TURRET['waste_clearance_deg']['3']:.0f}° clear |",
+        f"overlaps by {-TURRET['waste_clearance_deg']['5']:.0f}°",
+        f"That gap is {TURRET['gap_ms']:.2f} ms",
+        f"An eye-camera pixel is {TURRET['eye_pixel_mrad']:.2f} mrad wide",
+        f"smears the view across {TURRET['sweep_deg']['1800']['2000']:.0f}°",
+        f"the dark gap alone is {lock['3600']['gap_deg']:.0f}° of turn",
+        f"may last {float(limit['1800']):.1f} µs at 1,800 rpm and {float(limit['3600']):.1f} µs at 3,600 rpm",
+        f"signal-to-noise ratio of {flash['2000']['1']['snr']:.1f} with today's 2 ms flash. "
+        f"At 10 µs it gives {flash['10']['1']['snr']:.2f}",
+        f"would be {flash['10']['5']['snr']:.1f} at 10 µs and {dim['3600']['5']['snr']:.2f} at 3,600 rpm",
+        f"{round(1 / dim['3600']['5']['light'], -1):.0f} times less light",
+        f"only {100 * warm['in_gap']:.0f}% of the way",
+        f"needs {warm['settled_99_ms']:.0f} ms to come within 1%",
+        f"a quarter of a pixel is {lock['3600']['quarter_pixel_us']:.1f} µs",
+        f"steps of {index['encoder_px']:.1f} pixel",
+        f"cost {TURRET['spin_w']['1800']:.0f} W at 1,800 rpm and {TURRET['spin_w']['3600']:.0f} W at 3,600",
+        f"a {1e3 * wheel['20']['diameter']:.0f} mm disc is clean for {100 * wheel['20']['clean_share']:.0f}% of "
+        f"the time, and a {1e3 * wheel['40']['diameter']:.0f} mm disc for {100 * wheel['40']['clean_share']:.0f}%",
+        f"1 mrad moves the view {wheel['20']['wobble_px_per_mrad']:.1f} pixels",
+        f"left over for speed | {index['quarter_ms']:.0f} ms |",
+        f"one check picture | {index['switch_ms']:.0f} ms |", f"moving only | {index['half_ms']:.0f} ms |",
+        f"{index['detent_mrad']:.2f} mrad: {index['detent_px']:.1f} pixel, or {index['detent_mm_at_3m']:.2f} mm",
+        f"blind for {eye['excursion_ms']:.0f} ms", f"moves {eye['drift_m']:.2f} m in that time",
+        f"a ratio of 20 after {pale['pbs']['frames']:.0f} frames, or {pale['pbs']['frames'] / 60:.1f} seconds",
+        f"needs {pale['both']['frames']:.0f} frames", f"It reaches 20 in {pale['side']['frames']:.0f} frames",
+        f"closest too: {dark['side']['best']:.0f}, against {dark['pbs']['best']:.1f}",
+        f"costs {100 * (1 - pale['both']['to_wall'] / pale['pbs']['to_wall']):.0f}% of the picture",
+        f"see about {power['current_ua']:.0f} µA", f"jumps {power['filter_missing_times']:.1f} times",
+        f"notice anything, {power['line_us']:.0f} µs", f"limit in {power['stalled_limit_us']:.1f} µs",
+        f"{100 * paths['off a gold facet, zinc sulphide front window']:.0f}% with a window of",
+        f"sees {warm['pixel_mm']:.0f} mm to a pixel at 3 m. A head is {warm['head_px']:.0f} pixels wide",
+        f"Gen 1, full camera boards at opposite stations | {TURRET['ring_mm']['gen1']:.0f} mm",
+        f"Gen 2, the same | {TURRET['ring_mm']['gen2']:.0f} mm, where the projectors stack every "
+        f"{TURRET['ring_mm']['gen2_pitch']:.0f} mm",
+        f"about ${sum(r[1] for r in turning)} and {sum(r[3] for r in turning)} g",
+    )
+    assert [q for q in quotes if q not in text] == []
+
+
+def test_balance_prose_matches_the_model():
+    text = page("LEGLESS_STAFF.md")
+    staff, old = BALANCE["staff"]["legless"], BALANCE["staff"]["legged"]
+    both, wheel, base = BALANCE["balancer"]["both"], BALANCE["reaction_wheel"], BALANCE["rolling_base"]
+    fall, loaded, rims = BALANCE["fall"]["legless"], BALANCE["fall"]["with_balancer"], BALANCE["rims"]
+    tip, held, parked = BALANCE["diverter_gimbal"], BALANCE["shove_N"]["held"], BALANCE["shove_N"]["parked"]
+    most = max(r["3600"]["less_sway_pct"]["2"] for r in rims.values())
+    tuned, robot, gen2 = BALANCE["tuned"], BALANCE["gyrubot"], BALANCE["gen2_dock"]
+    halve = BALANCE["to_halve"]
+    big = rims["300 g at 50 mm"]
+    small = rims["100 g at 35 mm"]
+    quotes = (
+        f"{staff['torque_5deg']:.1f} N·m at a 5° lean", f"about {both['kg']:.0f} kg of gyroscopes",
+        f"the staff falls in {fall['seconds']:.1f} s", f"cuts the parked staff's ringing to "
+        f"{100 * tuned['shake_left']:.0f}%", f"a factor of 2.7 every {staff['e_fold_s']:.2f} s",
+        f"The old 6.7 kg staff needs {old['torque_5deg']:.1f} N·m at 5° too",
+        f"{staff['hand_N_5deg']:.1f} N at the grip", f"turning at {BALANCE['knock_deg_s']:.0f}° per second",
+        f"have to lean {BALANCE['steady_push_deg']:.0f}° into it",
+        f"stores {robot['momentum']:.1f} N·m·s. That unit would catch this staff from a "
+        f"{robot['lean_deg']:.0f}° lean",
+        f"would take {math.ceil(BALANCE['wheels']['Inside the shaft']['pairs'])} pairs",
+        f"gives a fair push, {tip['torque']:.2f} N·m",
+        f"it needs {base['force_N']:.0f} N and {base['metres']:.2f} m",
+        f"cut-off after {fall['cutoff_after']:.2f} s", f"lands at {fall['head_m_s']:.1f} m/s with "
+        f"{fall['joules']:.0f} J",
+        f"the fall takes {loaded['seconds']:.1f} s and carries {loaded['joules']:.0f} J",
+        f"an inertia of {BALANCE['inertia_cg']:.1f} kg·m². At one sway a second that is "
+        f"{BALANCE['momentum_to_match_1hz']:.0f} N·m·s",
+        f"would take {round(halve['2'], -1):.0f} to {round(halve['1'], -1):.0f} N·m·s",
+        f"a rhythmic push of {held['2']:.1f} N at 2 Hz", f"it takes {parked['8']:.2f} N at 8 Hz",
+        f"gives {small['3600']['momentum']:.2f} to {big['3600']['momentum']:.2f} N·m",
+        f"balance point by {big['cost']['cg_mm']:.0f} mm and adds {100 * big['cost']['topple_share']:.0f}%",
+        f"The largest rim holds {big['3600']['joules']:.0f} J",
+        f"takes about {BALANCE['spin_up_s']:.0f} s with a small motor",
+        f"costs about {TURRET['spin_w']['3600']:.0f} W in bearings",
+        f"Off-centre by {BALANCE['unbalance_um']['held']['while spinning up']:.0f} µm",
+        f"tuned to {tuned['tuned_hz']:.1f} Hz. The staff rings at {tuned['mode_hz']:.1f} Hz",
+        f"weighs {gen2['staff_kg']:.1f} kg and balances {gen2['staff_cg_m']:.2f} m up",
+        f"let it tip at {gen2['tip_angle_deg']:.0f}°",
+        f"Standing up to 30 N at shoulder height would take a {BALANCE['dock']['kg_for_30N']:.0f} kg base",
+        f"{wheel['peak_w'] / 1000:.1f} kW at the peak",
+    )
+    assert [q for q in quotes if q not in text] == []
+    assert most < 0.002 and "less than 0.002% of the sway" in text
+    assert 0.05 * math.tau * 60 < 20 and "its edge moves at 19 m/s" in text
+    assert 1 / BALANCE["wobble_hz"] == pytest.approx(50, rel=0.1)  # "one in 50 seconds"
+
+
+def test_parallax_prose_matches_the_model():
+    text = page("HOLODECK_PARALLAX.md")
+    model, study = WINDOW["report"], WINDOW["study"]
+    delay, walk = model["delay_ms"], "walking, glancing about"
+    ring, eye, fast = (study["delay"][n][walk] for n in (
+        "Gen 1 as designed, ring cameras", "Gen 1 with an eye camera, late warp",
+        "Gen 2, 1080p at 240 Hz, late warp"))
+    felt = {n: d["felt"] for n, d in delay.items()}
+    slow = felt["Gen 1 as designed, ring cameras"]
+    late = felt["Gen 1 with an eye camera, late warp"]
+    worst = max(t["worst_mm"] for group in model["two_pass"].values() for t in group)
+    groups, cm5 = model["groups"], model["boards"]["Raspberry Pi CM5 (in Gen 1)"]["Gen 1, 720p at 60 Hz"]
+    seen, kinks, breaks = model["eyes_disagree_arcmin"], model["fold_kink_deg"], model["fold_break_mrad"]["6"]
+    warp, need = model["late_warp_mm"], model["load"]["Gen 2, three 4K at 60 Hz"]
+    room = model["room_to_move_m"]
+    quotes = (
+        f"with {late:.0f} ms of delay, an object 1 m behind the wall is up to {eye['as seen']:.1f} mm "
+        f"out of place. Drawn for where the eye will be, it is {eye['predicted']:.1f} mm out",
+        f"sees things 1 m behind the wall {model['guest_deg']['1']['1']:.0f}° out of place",
+        f"The worst error was {worst:.3f} mm", f"feels like {late * eye['predicted'] / eye['as seen']:.0f}.",
+        f"Gen 1's {slow:.0f} ms feels like {slow * ring['predicted'] / ring['as seen']:.0f}",
+        f"those 3 m deep are {warp['3']:.1f} mm out, and the horizon {warp['inf']:.1f} mm",
+        f"bends a rail 1 m beyond the corner by {kinks['30']:.1f}°, and 100 mm by {kinks['100']:.1f}°",
+        f"jumps by {breaks['staff ahead']:.1f} mrad",
+        f"they expect {seen['1']:.0f} arcminutes of difference between them and get none; at the horizon, "
+        f"{seen['inf']:.0f}",
+        f"| {room['1']['gen1']:.1f} m / {room['1']['gen2']:.1f} m |",
+        f"| {room['2']['gen1']:.1f} m / {room['2']['gen2']:.1f} m |",
+        f"Two, 1 m apart | the point between them | "
+        f"{round(100 * groups['two, 1 m apart']['depth_share'], -1):.0f}%",
+        f"Two, 2.4 m apart | the point between them | "
+        f"{round(100 * groups['two, 2.4 m apart']['depth_share'], -1):.0f}%",
+        f"that is {round(need['gflops'], -3):,.0f} GFLOPS and {need['gb_per_s']:.0f} GB/s",
+        f"about {round(cm5['full']['ops_per_pixel'], -1):.0f} operations for each pixel",
+        f"Expect visible swim of about {ring['predicted']:.0f} mm",
+    )
+    assert [q for q in quotes if q not in text] == []
+    assert worst < 0.02 and "within 0.02 mm of where it belongs" in text
+    assert model["matrix_against_geometry_mm"] < 1e-9 and "a millionth of a micrometre" in text
+    assert eye["predicted"] / eye["as seen"] < 0.12 and "removes nine tenths" in text
+    assert ring["predicted"] / eye["predicted"] > 5.5 and "brings the error down six times" in text
+    assert fast["predicted"] < 1.0
+
+
+def test_other_pages_quote_the_last_three_studies():
+    walk = WINDOW["study"]["delay"]
+    eye, ring = (walk[n]["walking, glancing about"]["predicted"] for n in (
+        "Gen 2, 4K at 60 Hz, late warp", "Gen 1 as designed, ring cameras"))
+    kg = BALANCE["balancer"]["both"]["kg"]
+    readme, concept = ((ROOT / n).read_text() for n in ("README.md", "CONCEPT.md"))
+    assert f"stays within {eye:.1f} mm of its place" in readme and f"stays within {eye:.1f} mm" in concept
+    assert f"cameras alone give {ring:.0f} mm" in readme
+    for text in (readme, concept):
+        assert f"about {kg:.0f} kg of gyroscopes" in text and "less than 0.002% of the sway" in text
+    assert f"at the same {TURRET['stations'][0]['camera_to_plate_mm']:.1f} mm" in concept
+    old, new = weights.handling(weights.masses("balanced")), weights.carrying(weights.legless())
+    both = sum(weights.legless_cost())
+    assert f"The staff weighs {new['mass_kg']:.1f} kg in the hand instead of {old['mass_kg']:.1f}" in readme
+    for quote in (
+        f"It weighs {new['mass_kg']:.1f} kg instead of {old['mass_kg']:.1f}, and balances "
+        f"{new['grip_to_cg_m']:.2f} m below the hand instead of {old['grip_to_cg_m']:.2f}",
+        f"1.74 m tall and {new['mass_kg']:.1f} kg, balances {new['cg_m']:.2f} m",
+        f"about ${round(both, -2):,.0f} of parts",
+        f"| Staff | {new['mass_kg']:.1f} kg, 25 W",
+    ):
+        assert quote in concept, quote
+    hires = page("HOLODECK_HIRES.md")
+    assert f"it would tip at {BALANCE['gen2_dock']['tip_angle_deg']:.0f}°" in hires
+    assert f"shortens the 1.7 hours to {600 * 0.85 * 0.9 / (268 + 100):.1f}" in hires
+    tall = page("ARCHITECTURE.md")
+    assert f"down in {BALANCE['fall']['legless']['seconds']:.1f} s once it leans 5°" in tall

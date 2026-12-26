@@ -406,6 +406,10 @@ Compare 209 mm for the [head without diverters](HOLODECK_HIRES.md#43-the-recomme
 
 **Cost:** about $280 to $420 a lens, or $840 to $1,250 for three, against about $760 for three Phase 3 pairs.
 
+### One mirror for several sensors?
+
+Mick asked if the diverter could turn, so that several cameras share its viewpoint. The geometry works, and [MULTISENSOR_TURRET.md](MULTISENSOR_TURRET.md) works it out. The result is a fixed mirror, as here, with one addition: **a $15 photodiode in the light trap**. It sees the tenth of the picture that the hot mirror throws away, and tells at start-up whether the filter is in place and the laser is healthy.
+
 ## 9. Build and test
 
 No person stands in a lit beam before the [Phase 3 steps](EYE_SAFE_ANTIMAP.md#10-build-and-test) allow it.
