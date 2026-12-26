@@ -1,7 +1,9 @@
-"""One scanned, calibrated and mapped room, shared by the slower tests."""
+"""Shared by the slower tests: one scanned and mapped room, and a pool of worker processes."""
 
 from __future__ import annotations
 
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
 import pytest
@@ -40,3 +42,10 @@ def twin() -> Twin:
     estimate = calibrate(nominal, ring, matches)
     mesh, grid = reconstruct(matches, estimate, ring, STRIDE)
     return Twin(scene, base, ring, nominal, truth, estimate, matches, mesh, grid)
+
+
+@pytest.fixture(scope="session")
+def pool():
+    """Worker processes for the CAD checks. Started only if a test asks for them."""
+    with ProcessPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as workers:
+        yield workers

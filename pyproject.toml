@@ -9,7 +9,7 @@ dependencies = []  # standard library only, on purpose
 test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["sim"]
+packages = ["sim", "cad"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

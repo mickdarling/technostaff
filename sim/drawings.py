@@ -16,6 +16,9 @@ from .trades import mirror_footprint
 from .vec import Rigid, along, direction
 
 METAL, OUTLINE = "#8c8c8c", "#9a9a9a"
+# The head and body in metres; tests hold them to cad/scad/params.scad.
+HEAD_RADIUS, WINDOW_FACE, BODY_RADIUS = 0.06985, 0.051, 0.038
+HEAD_FLOOR, HEAD_TOP = 1.541, 1.737
 
 
 def draw_crown(staff: Staff, path: Path) -> None:
@@ -31,13 +34,13 @@ def draw_crown(staff: Staff, path: Path) -> None:
         return x_axis + x * k, y_axis - (z - p.mirror_height) * k
 
     launch = p.mirror_height - p.proj_distance
-    r_shroud, top = 0.065, p.mirror_height + 0.075
-    for side in (-1, 1):
-        neck = side * p.neck_radius
-        svg.path([at(neck, p.ring_height - 0.045), at(neck, launch)], METAL, 3)
-        svg.path([at(neck, launch - 0.002), at(side * r_shroud, launch + 0.010), at(side * r_shroud, top)],
-                 OUTLINE, 1.5)
-    svg.path([at(-r_shroud, top), at(r_shroud, top)], OUTLINE, 1.5)
+    # Outline of the head as drawn in cad/scad/params.scad.
+    back, window, body = -HEAD_RADIUS, WINDOW_FACE, BODY_RADIUS
+    for x in (-body, body):
+        svg.path([at(x, p.ring_height - 0.045), at(x, HEAD_FLOOR)], METAL, 3)
+    svg.path([at(window, HEAD_FLOOR), at(back, HEAD_FLOOR), at(back, HEAD_TOP), at(window, HEAD_TOP)], OUTLINE,
+             1.5)
+    svg.path([at(window, HEAD_FLOOR), at(window, HEAD_TOP)], AQUA, 2.5)
 
     for el, colour, fade in ((35, ORANGE, 0.55), (-35, AQUA, 0.65), (0, BLUE, 1.0)):
         optics = staff.at(aim(0.0, math.radians(el)))
@@ -59,12 +62,13 @@ def draw_crown(staff: Staff, path: Path) -> None:
         x, y = at(tip[0], tip[2])
         svg.text(x, y + 4, f"{el:+d}°" if el else "level", 13, INK, "middle", "600", halo=True)
 
-    x0, y0 = at(-0.0065, launch)  # the module seen on its 13 mm face
-    svg.rect(x0, y0, 0.013 * k, 0.0498 * k, "#e9eef5", BLUE, 1.5, 3)
-    cam_x, cam_y = at(0.0185, launch + 0.004)
-    svg.rect(cam_x - 7, cam_y, 14, 20, "#e9f7f3", AQUA, 1.5, 2)
+    x0, y0 = at(-0.0067, launch + 0.0105)  # the module seen edge-on, scanner 10.5 mm below its exit end
+    svg.rect(x0, y0, 0.0152 * k, 0.052 * k, "#e9eef5", BLUE, 1.5, 3)
+    svg.circle(*at(0.0, launch), 3, BLUE)
+    cam_x, cam_y = at(0.0, launch - 0.004)  # in front of the module, 22 mm along the tilt axis
+    svg.rect(cam_x - 8, cam_y, 16, 26, "#e9f7f3", AQUA, 1.5, 2)
     ring_x, ring_y = at(0, p.ring_height)
-    half = (p.ring_radius + 0.012) * k
+    half = body * k
     svg.rect(ring_x - half, ring_y - 0.02 * k, 2 * half, 0.04 * k, "#f3f3f3", METAL, 1.5, 6)
     for side in (-1, 1):
         cx, cy = at(side * p.ring_radius, p.ring_height)
@@ -74,13 +78,14 @@ def draw_crown(staff: Staff, path: Path) -> None:
             svg.line(cx, cy, cx + side * 135 * math.cos(a), cy - 135 * math.sin(a), MUTED, 1, "3 4")
 
     notes = (  # leader points from the part outward, label height, text
-        ([at(-r_shroud, p.mirror_height + 0.05)], 142, "Head cover, 130 mm across",
+        ([at(back, p.mirror_height + 0.05)], 142, "Head, 140 mm across",
          "flat front window; pans with the beam"),
-        ([at(-0.0195, p.mirror_height - 0.019)], 252, "Steering mirror, 72 × 72 mm",
+        ([at(-0.0195, p.mirror_height - 0.019)], 252, "Steering mirror, 75 × 75 mm",
          "tilts here; pans with the stage"),
-        ([at(-0.0065, launch - 0.030)], 384, "HD309 laser module", "turns with the mirror"),
-        ([(cam_x, cam_y + 20), (cam_x, 455)], 459, "Beam-side camera", "18 mm off axis, same mirror"),
-        ([at(-p.ring_radius - 0.012, p.ring_height)], 632, "Camera ring, 230 mm below",
+        ([at(-0.0067, launch - 0.034)], 384, "HD309 laser module", "turns with the mirror"),
+        ([(cam_x - 8, cam_y + 13), (cam_x - 60, cam_y + 13)], 318, "Beam-side camera",
+         "22 mm to one side, same mirror"),
+        ([at(-body, p.ring_height)], 632, "Camera ring, 230 mm below",
          "four wide global-shutter cameras"),
     )
     for leader, y, name, detail in notes:

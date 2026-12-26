@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 891" width="420mm" height="297mm" role="img" font-family="Helvetica,Arial,sans-serif">
+<title>Technostaff: Projector clamp bar</title><desc>Dimensioned drawing of module_clamp, scale 4:1, millimetres</desc>
+<rect width="1260" height="891" fill="#ffffff"/><g transform="scale(3)">
+<rect x="8.00" y="8.00" width="404.00" height="281.00" fill="none" stroke="#191919" stroke-width="0.5"/>
+<path d="M47.37 101.89L47.37 73.89M192.97 101.89L192.97 73.89M28.97 101.89L211.37 101.89L211.37 73.89L28.97 73.89L28.97 101.89M41.18 86.49L41.37 87.89L41.18 89.28L40.64 90.59L39.79 91.70L38.67 92.56L37.37 93.10L35.97 93.29L34.57 93.10L33.27 92.56L32.15 91.70L31.29 90.59L30.75 89.28L30.57 87.89L30.75 86.49L31.29 85.19L32.15 84.07L33.27 83.21L34.57 82.67L35.97 82.49L37.37 82.67L38.67 83.21L39.79 84.07L40.64 85.19L41.18 86.49M209.58 86.49L209.77 87.89L209.58 89.28L209.04 90.59L208.19 91.70L207.07 92.56L205.77 93.10L204.37 93.29L202.97 93.10L201.67 92.56L200.55 91.70L199.69 90.59L199.15 89.28L198.97 87.89L199.15 86.49L199.69 85.19L200.55 84.07L201.67 83.21L202.97 82.67L204.37 82.49L205.77 82.67L207.07 83.21L208.19 84.07L209.04 85.19L209.58 86.49" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.97 102.89L28.97 110.09M211.37 102.89L211.37 110.09" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.97 108.89L211.37 108.89" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.97 108.89L30.87 108.35L30.87 109.42Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211.37 108.89L209.47 109.42L209.47 108.35Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120.17" y="107.89" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">45.6</text>
+<path d="M27.97 73.89L20.77 73.89M27.97 101.89L20.77 101.89" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.97 73.89L21.97 101.89" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.97 73.89L22.50 75.79L21.44 75.79Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.97 101.89L21.44 99.99L22.50 99.99Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20.97" y="87.89" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" transform="rotate(-90 20.97 87.89)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">7</text>
+<path d="M207.61 83.57L216.37 71.89L218.37 71.89" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207.61 83.57L208.32 81.73L209.17 82.36Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219.37" y="72.94" font-size="3.1" fill="#1d5fa8" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">2 × Ø2.7</text>
+<text x="120.17" y="117.89" font-size="3.1" fill="#8a8f96" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">From above</text>
+<path d="M245.23 59.56L258.85 65.14M245.23 59.56L245.23 70.28L380.20 125.54M245.23 59.56L264.07 50.23L277.68 55.80M258.85 65.14L277.68 55.80L277.68 56.88M258.85 65.14L258.85 66.21M366.58 109.25L380.20 114.83M366.58 109.25L366.58 110.32M366.58 109.25L385.42 99.92L399.03 105.50M380.20 114.83L399.03 105.50L399.03 116.21L380.20 125.54L380.20 114.83M265.22 56.90L265.11 57.53L264.63 58.13L263.82 58.65L262.75 59.06L261.47 59.33L260.09 59.45L258.68 59.39L257.35 59.18L256.20 58.82L255.29 58.33L254.69 57.76L254.44 57.13M265.22 56.90L265.22 57.72M265.22 56.90L264.97 56.28L264.37 55.70L263.46 55.22L262.30 54.85L260.98 54.64L259.57 54.59L258.18 54.70L256.91 54.97L255.83 55.38L255.03 55.90L254.55 56.50L254.44 57.13L254.44 57.54M389.83 107.92L389.71 108.56L389.23 109.15L388.43 109.68L387.35 110.09L386.08 110.36L384.69 110.47L383.29 110.42L381.96 110.20L380.80 109.84L379.89 109.36L379.29 108.78L379.04 108.16M389.83 107.92L389.83 108.54M389.83 107.92L389.58 107.30L388.98 106.73L388.07 106.24L386.91 105.88L385.58 105.66L384.18 105.61L382.79 105.72L381.52 105.99L380.44 106.40L379.64 106.93L379.16 107.52L379.04 108.16L379.04 108.77M258.85 66.21L366.58 110.32L366.77 110.23M258.85 66.21L277.68 56.88L384.45 100.59" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.57 195.77L30.57 195.53M30.57 184.02L30.57 183.77M41.37 195.77L41.37 195.53M41.37 184.02L41.37 183.77M198.97 195.77L198.97 195.53M198.97 184.02L198.97 183.77M209.77 195.77L209.77 195.53M209.77 184.02L209.77 183.77M28.97 183.77L47.37 183.77L47.37 184.97L192.97 184.97L192.97 183.77L211.37 183.77L211.37 195.77L28.97 195.77L28.97 183.77" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212.37 183.77L219.57 183.77M212.37 195.77L219.57 195.77" fill="none" stroke="#1d5fa8" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.37 183.77L218.37 195.77" fill="none" stroke="#1d5fa8" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.37 183.77L218.90 185.67L217.84 185.67Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.37 195.77L217.84 193.87L218.90 193.87Z" fill="#1d5fa8" fill-rule="evenodd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="217.37" y="189.77" font-size="3.1" fill="#1d5fa8" text-anchor="middle" font-weight="normal" transform="rotate(-90 217.37 189.77)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">3</text>
+<text x="120.17" y="203.77" font-size="3.1" fill="#8a8f96" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">From -y</text>
+<path d="M8.00 243.00L412.00 243.00M240.00 243.00L240.00 289.00" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="13.00" y="251.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Fit that matters: ±0.2.</text>
+<text x="13.00" y="256.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
+<text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Projector clamp bar</text>
+<text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
+<text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/module_clamp.scad</text>
+<text x="245.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Material</text>
+<text x="245.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">PA12-CF nylon</text>
+<text x="301.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Made by</text>
+<text x="301.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">3D print</text>
+<text x="357.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Quantity</text>
+<text x="357.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">2</text>
+<text x="245.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Weight each</text>
+<text x="245.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">0.9 g</text>
+<text x="301.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Overall</text>
+<text x="301.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">45.6 × 7 × 3 mm</text>
+<text x="357.00" y="279.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Scale on A3</text>
+<text x="357.00" y="283.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">4:1</text>
+</g></svg>

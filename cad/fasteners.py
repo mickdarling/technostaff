@@ -1,0 +1,162 @@
+"""Every screw that holds the staff together, in the order they go in.
+
+A part can fit perfectly and still be impossible to bolt on. Each group of screws
+lists where its heads are, which way the driver comes from and what is already
+fitted at that moment. ``blocked`` slides a screwdriver, as wide as the screw's
+head, along that path and reports anything in the way.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import lru_cache
+
+from . import assembly as asm
+from .kernel import Solid, prism
+from .parts import values
+
+HEAD_MM = {"M2": 4.0, "M2.5": 4.7, "M3": 6.0, "M4": 8.0}
+UP, DOWN, OUT = (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), None  # OUT: straight away from the shaft
+
+
+@dataclass(frozen=True)
+class Screws:
+    step: str
+    size: str
+    kind: str
+    into: str
+    heads: Callable[[dict], list[tuple]]  # positions in the staff, head at pan 0
+    toward: tuple | None  # where the driver is
+    fitted: tuple[str, ...]
+    reach: float = 160.0  # clear length needed, mm
+
+    @property
+    def thread(self) -> str:
+        return self.size.split(" ")[0]
+
+
+def around(r: float, angles, z: float) -> list[tuple]:
+    return [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z) for a in angles]
+
+
+HOUSING = ("pan_motor", "pan_housing")
+COLLAR = ("camera_core", "camera_ring", "ring_cameras")
+STAGE = HOUSING + COLLAR + ("low_bearing", "top_bearing", "spindle", "bearing_cap")
+OPTICS = ("head_base", "projector_cradle", "projector", "module_clamps", "video_board")
+YOKE = ("yoke_motor_arm", "yoke_bearing_arm", "tilt_motor", "trunnion_pin", "trunnion_bearing", "mirror_carrier",
+        "mirror")
+SHAFT = ("shaft_tube", "camera_ring", "pan_housing", "foot_hub")
+
+
+def _camera_boards(d):
+    y, z = d["cam_holes"][0] / 2, d["cam_holes"][1] / 2
+    return [(d["cam_pcb_r"], s * y, d["ring_z"] + t * z) for s in (-1, 1) for t in (-1, 1)]
+
+
+def _cradle(d):
+    c = values("projector_cradle")
+    x, z = c.face + d["mod_thk"] + 3.2, d["deck_z"]
+    return [(x, y, z + h) for y in (c.near - c.side / 2, c.far + c.side / 2) for h in (12.5, 43.5)]
+
+
+def _tilt_motor(d):
+    y = values("yoke_motor_arm").inner + values("yoke_motor_arm").arm_t
+    r = d["motor_bolt_r0"] + 2.0
+    return [(r * math.cos(a), y,
+             d["tilt_z"] + r * math.sin(a)) for a in (math.pi / 4 + k * math.pi / 2 for k in range(4))]
+
+
+SCREWS = (
+    Screws("Ring cameras to the camera core", "M2 × 6", "self-tapping", "plastic", _camera_boards, (1.0, 0.0, 0.0),
+           ("camera_core", "ring_cameras")),
+    Screws("Pan motor to the pan housing", "M3 × 8", "pan head", "motor",
+           lambda d: around(11.0, (45, 135, 225, 315), d["pan_z"]), DOWN, HOUSING),
+    Screws("Pan housing and camera core to the camera ring", "M3 × 16", "countersunk", "heat-set insert",
+           lambda d: around(d["collar_bolt_r"], (45, 135, 225, 315), d["pan_z"] + d["pan_floor"]), UP,
+           (*HOUSING, *COLLAR, "tof_boards")),
+    Screws("Pan spindle to the motor's rotor", "M2.5 × 10", "socket head", "motor",
+           lambda d: around(11.0, (45, 135, 225, 315), d["pan_z"] + d["pan_floor"] + d["motor_h_enc"] + 5.0), UP,
+           (*HOUSING, "low_bearing", "spindle")),
+    Screws("Bearing cap", "M2.5 × 8", "self-tapping", "plastic",
+           lambda d: around(31.3, range(0, 360, 60), d["top_brg_z"] + 10.0), UP, STAGE),
+    Screws("Head base to the spindle", "M3 × 12", "countersunk", "tapped 6061",
+           lambda d: around(d["hub_bolt_r"], d["hub_bolt_a"], d["deck_z"]), UP, (*STAGE, "head_base")),
+    Screws("Projector cradle to the head base", "M3 × 8", "socket head, washer", "tapped 6061",
+           lambda d: [(-22.0, y, d["deck_z"] + 5.0) for y in (-15.5, 15.5, 27.0)], UP,
+           ("head_base", "projector_cradle")),
+    Screws("Clamp bars over the projector", "M2.5 × 10", "pan head", "tapped 6061", _cradle, (1.0, 0.0, 0.0),
+           OPTICS),
+    Screws("Filter holder to the cradle", "M2.5 × 20", "socket head", "tapped 6061",
+           lambda d: [(-d["mod_pivot_base"] - 2.5, y, d["deck_z"] + d["mod_top"] - 0.52 + 13.4) for y in (-10.8,
+                                                                                                          22.0)],
+           UP, (*OPTICS, "filter_holder", "filter_glass")),
+    Screws("Camera bracket to the head base", "M3 × 8", "socket head, washer", "tapped 6061",
+           lambda d: [(27.0, y, d["deck_z"] + 5.0) for y in (-31.0, -17.0)], UP,
+           (*OPTICS, "filter_holder", "camera_bracket", "beam_camera")),
+    Screws("Tilt motor to its yoke arm", "M3 × 6", "pan head", "motor", _tilt_motor, (0.0, 1.0, 0.0),
+           ("yoke_motor_arm", "tilt_motor", "mirror_carrier")),
+    Screws("Yoke arms to the head base", "M3 × 10", "countersunk", "heat-set insert",
+           lambda d: [(x, y, d["head_z"]) for x in (-9.0, 9.0) for y in (51.0, -55.5)], DOWN,
+           (*STAGE, *OPTICS, "filter_holder", "camera_bracket", "beam_camera", *YOKE)),
+    Screws("Crown shroud to the head base", "M3 × 10", "countersunk", "heat-set insert",
+           lambda d: around(d["shell_bolt_r"], d["shell_bolt_a"], d["head_z"]), DOWN,
+           (*STAGE, *OPTICS, *YOKE, "crown_shell", "window_glass")),
+    Screws("Heat shoe, through the shaft", "M4 × 12", "countersunk", "tapped 6061",
+           lambda d: [(d["tube_od"] / 2, 0.0, d["compute_z"] + 13 + h) for h in (12, d["shoe_len"] - 12)], OUT,
+           (*SHAFT, "heat_shoe")),
+    Screws("Camera ring to the shaft", "M4 × 12", "countersunk", "rivet nut",
+           lambda d: around(d["body_r"], (60, 180, 300), d["collar_z"] + 14), OUT, (*SHAFT, "stop_button")),
+    Screws("Foot hub to the shaft", "M4 × 10", "countersunk", "rivet nut",
+           lambda d: around(d["column_od"] / 2, (60, 180, 300), d["hub_z"] + d["column_h"] - 14), OUT,
+           (*SHAFT, "foot_lid", "foot_legs")),
+    Screws("Foot lid", "M3 × 10", "countersunk", "heat-set insert",
+           lambda d: around(70.0, range(18, 360, 72), d["hub_z"] + d["hub_h"] + d["lid_t"]), UP,
+           (*SHAFT, "foot_lid", "foot_legs")),
+    Screws("Service cap", "M3 × 10", "self-tapping, countersunk", "plastic",
+           lambda d: around(28.2, (30, 150, 270), d["hub_z"]), DOWN, ("foot_hub", "service_endcap", "foot_legs")),
+)
+
+
+@lru_cache(maxsize=None)
+def _disc(d: float) -> tuple:
+    return tuple((0.5 * d * math.cos(2 * math.pi * k / 16),
+                  0.5 * d * math.sin(2 * math.pi * k / 16)) for k in range(16))
+
+
+def driver(at: tuple, toward: tuple | None, d: float, length: float) -> Solid:
+    """A rod of diameter ``d`` standing on the screw's head."""
+    if toward is None:
+        n = math.hypot(at[0], at[1])
+        toward = (at[0] / n, at[1] / n, 0.0)
+    w = toward
+    u = (0.0, 0.0, 1.0) if abs(w[2]) < 0.9 else (1.0, 0.0, 0.0)
+    v = (w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0])
+    # Columns v, u' and w make a right-handed frame when u' = w x v.
+    u = (w[1] * v[2] - w[2] * v[1], w[2] * v[0] - w[0] * v[2], w[0] * v[1] - w[1] * v[0])
+    rod = prism(_disc(d), 0.3, length)
+    return rod.transform(tuple((v[i], u[i], w[i], at[i]) for i in range(3)))
+
+
+def blocked(screws: Screws) -> dict[str, float]:
+    """Parts in the driver's way, with the shared volume in mm3."""
+    found: dict[str, float] = {}
+    heads = screws.heads(asm.dims())
+    for at in heads:
+        rod = driver(at, screws.toward, HEAD_MM[screws.thread], screws.reach)
+        for item in screws.fitted:
+            shared = asm.overlap(rod, asm.place(item))
+            if shared > 0.5:
+                found[item] = found.get(item, 0.0) + round(shared, 1)
+    return found
+
+
+def table() -> str:
+    """The fastener list, in assembly order."""
+    rows = ["| Step | Joint | Screw | Qty | Into |", "|---:|---|---|---:|---|"]
+    d = asm.dims()
+    for n, s in enumerate(SCREWS, 1):
+        count = len(s.heads(d)) * (4 if s.heads is _camera_boards else 1)
+        rows.append(f"| {n} | {s.step} | {s.size} {s.kind} | {count} | {s.into} |")
+    return "\n".join(rows)

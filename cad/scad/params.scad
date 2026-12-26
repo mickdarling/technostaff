@@ -1,0 +1,167 @@
+// Technostaff: every shared dimension, in millimetres.
+//
+// Change a number here, run `python3 cad/generate_parts.py`, and the meshes,
+// drawings, weights and fit checks all follow. Any part file also opens in
+// OpenSCAD by itself.
+//
+// Axes: z runs up the staff from the floor. x points out along the beam and y
+// lies along the mirror's tilt axis. Names ending in _z are heights on the staff.
+
+// ---- roundness -------------------------------------------------------------
+fn_big = 128;    // shells, tubes, bearing seats
+fn_hole = 48;    // ports and medium bores
+fn_small = 24;   // screw holes
+
+// ---- fits (added to a radius or a gap, per side) -----------------------------
+fit_slide = 0.25;   // printed parts that slide together
+fit_press = 0.00;   // reamed or test-fitted seats
+
+// ---- optics: docs/ARCHITECTURE.md section 4 ---------------------------------
+tilt_z = 1650;          // tilt axis, eye level
+pivot_drop = 60;        // scanner to tilt axis
+mirror_size = 75;       // square first-surface mirror, stock size; 71 mm clear aperture
+mirror_t = 3;
+mirror_shift = 10;      // reflector centre toward its far edge
+tilt_stop_up = 55;      // hard stops, degrees of beam elevation
+tilt_stop_down = -55;
+
+// ---- Ultimems HD309U2 module, from the HD309D1-H1 and HD309 outline drawings --
+mod_len = 52.0;
+mod_wid = 38.4;
+mod_thk = 15.2;
+mod_head = 1.55;        // screw heads above the label face
+mod_pivot_end = 10.52;  // scanner below the exit end
+mod_pivot_side = 8.80;  // scanner from the near side
+mod_pivot_base = 6.70;  // scanner above the base plate
+mod_pin_end = 13.50;    // locating hole below the exit end
+mod_pin_side = 6.60;    // locating hole from the near side
+mod_pin_pitch = 30.50;  // locating hole to slot
+mod_pin_d = 2.0;
+
+// ---- filter, beam camera ------------------------------------------------------
+filter_d = 25;          // OD 0.5 absorptive glass
+filter_t = 3.0;
+filter_y = 0.9;         // centre of the glass, from the scanner
+filter_h = 8.0;         // and above the end of the cradle
+filter_tilt = 5;        // degrees; sends its reflection off the scanner
+beam_cam_offset = 22;   // lens axis from the scanner, along -y
+beam_cam_board = 25;    // square board
+beam_cam_pcb = 26;      // board height above the head base
+
+// ---- crown head -----------------------------------------------------------------
+head_od = 139.7;        // 5.5 in tube
+head_wall = 3.175;      // 0.125 in tube wall
+head_z = 1541;          // underside of the head base
+head_h = 196;
+roof_t = 4;
+glass_t = 2.0;          // anti-reflection picture glass
+glass_w = 95;
+glass_land = 48.8;      // x of the face the glass is bonded to
+glass_gap = 0.2;        // adhesive
+base_t = 5;
+base_clear = 0.6;       // base to shell, on the radius
+shell_bolt_r = 61;
+shell_bolt_a = [52, -52, 128, -128];
+
+// ---- pan stage ---------------------------------------------------------------------
+body_od = 76;           // pan housing and camera collar
+body_wall = 4;
+pan_z = 1440;
+pan_h = 100;
+pan_floor = 4;
+motor_d = 40;           // iPower GM3506
+motor_h = 17.8;         // bare motor, tilt axis
+motor_h_enc = 25.8;     // with AS5048A encoder, pan axis
+motor_shaft_d = 12;
+motor_bolt_r0 = 8.9;    // slots cover bolt circles from 2*r0 to 2*r1:
+motor_bolt_r1 = 13.0;   // the maker does not publish the pattern, so measure first
+low_brg = [40, 52, 7];  // 6808-2RS
+top_brg = [45, 58, 7];  // 6809-2RS
+low_brg_z = 1472;
+top_brg_z = 1529;
+hub_bolt_r = 18.75;     // head base to spindle
+hub_bolt_a = [35, -35, 90, -90, 128, -128];
+spindle_bore = 30;
+cable_slot = 22;        // width of the flat-cable channel
+
+// ---- camera collar -------------------------------------------------------------------
+collar_z = 1308;
+collar_h = 132;
+ring_z = 1420;          // camera axis height
+ring_r = 35;            // entrance pupil radius
+lens_head_d = 16.5;     // clearance for an M12 fisheye head
+cam_pcb_r = 18;         // front face of each ring camera board
+cam_holes = [21, 12.5]; // Raspberry Pi camera pattern; check against the kit
+hub_board = [55, 65, 1.6];  // Arducam four-camera board: width, height, thickness
+collar_bolt_r = 30.5;
+tof_z = 1452;           // time-of-flight ring
+
+// ---- shaft ----------------------------------------------------------------------------
+tube_od = 50.8;         // 2 in
+tube_wall = 1.651;      // 0.065 in; 1.245 (0.049 in) for the light staff
+tube_id = tube_od - 2 * tube_wall;
+tube_z = 18;
+tube_top_z = 1336;
+sled_r = tube_id / 2 - 0.55;  // everything that slides inside
+tube_screw_d = 4.3;     // M4, into rivet nuts in the tube
+switch_d = 16.2;        // emergency stop and arming key, both 16 mm panel switches
+stop_z = 1283;          // top of the grip, at the back
+key_z = 850;            // clear of the battery and compute bays in every variant
+saddle_od = 24;
+saddle_min = 1.2;       // thinnest point of a switch saddle
+
+// ---- battery -----------------------------------------------------------------------------
+cell_d = 21.55;         // 21700
+cell_l = 70.15;
+cell_gap = 0.35;        // sleeve and clearance, on the diameter
+sled_flat = 16.4;       // flat back: prints without support and leaves an air channel
+battery_len = 152;
+battery_z = 44;
+
+// ---- safety and compute bays -----------------------------------------------------------------
+safety_len = 130;
+safety_z = 348;         // on top of two battery sleds
+compute_len = 200;
+compute_z = 950;
+shoe_len = 60;
+shoe_flat = 11;         // x of the face that touches the processor's thermal pad
+shoe_r = tube_id / 2 - 0.2;  // closes on the tube wall when its screws pull
+
+// ---- foot --------------------------------------------------------------------------------------
+hub_z = 6;
+hub_od = 164;
+hub_floor = 8;
+hub_h = 38;             // up to the underside of the lid
+column_h = 76;
+column_od = 57.2;
+lid_t = 4;
+cap_r = 32;             // service cap: a 45 degree cone, so hub and cap print without support
+cap_lip = 0.6;
+cap_cone = 8;
+legs = 5;
+leg_reach = 280;        // floor contact radius
+leg_pivot_r = 76;
+leg_pivot_h = 26;       // above the hub's underside
+leg_t = 8;
+leg_nose = 16;
+pad_h = 6;              // rubber bumper
+ballast_od = 118;
+ballast_id = 58;
+ballast_t = 9.525;      // 3/8 in plate
+
+// ---- derived ---------------------------------------------------------------------------------------
+head_r = head_od / 2;
+head_ir = head_r - head_wall;
+body_r = body_od / 2;
+body_ir = body_r - body_wall;
+front_x = glass_land + glass_gap + glass_t;   // flush front of the head
+deck_z = head_z + base_t;                      // top of the head base
+pivot_h = tilt_z - pivot_drop - deck_z;        // scanner above the deck
+axis_h = tilt_z - deck_z;                      // tilt axis above the deck
+mod_top = pivot_h + mod_pivot_end;             // exit end of the module above the deck
+cheek_y0 = mirror_size / 2 + 0.25;             // mirror carrier, inside of its cheeks
+cheek_y1 = cheek_y0 + 4.55;                               // and outside, where the motor bolts on
+
+assert(mod_top - mod_len > 1, "the projector would touch the head base");
+assert(tube_id / 2 - sled_r > 0.4, "sleds need clearance in the tube");
+assert(ballast_id > column_od, "ballast has to pass over the column");
