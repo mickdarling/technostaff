@@ -59,7 +59,8 @@ def test_fabricated_parts_have_their_cad_weight_and_height(name):
     assert row["mass_basis"] == "CAD"
     assert part["quantity"] == sheet.qty
     assert row["balanced"] == (0 if sheet.option else sheet.qty)
-    assert row["item"].startswith(weights.OPTION) == bool(sheet.option)
+    marks = [m for m in weights.MARKS.values() if row["item"].startswith(m)]
+    assert marks == ([weights.MARKS[sheet.option]] if sheet.option else [])
 
 
 @pytest.mark.parametrize("row, item", [
@@ -206,16 +207,62 @@ def test_quoted_numbers_about_the_radiator():
         assert quote in page, quote
 
 
+def test_legless_builds():
+    for v in weights.VARIANTS:
+        old, new = weights.handling(weights.masses(v)), weights.carrying(weights.legless(v))
+        feet = sum(weights.masses(v)[r["id"]][0] for r in weights.used(v) if weights.is_foot(r))
+        ferrule = sum(kg for kg, _ in weights.weighed(weights.LEGLESS).values())
+        assert new["mass_kg"] == pytest.approx(old["mass_kg"] - feet + ferrule)
+        assert new["grip_to_cg_m"] < 0.5 * old["grip_to_cg_m"]
+        assert new["lean_torque_Nm"] < 0.5 * old["lean_torque_Nm"]
+        home = weights.docked(v)
+        assert home["mass_kg"] == pytest.approx(new["mass_kg"] + weights.dock()[0])
+        assert home["push_to_tip_N"] > old["push_to_tip_N"] - 1.0
+    # Nothing of the foot is left, and everything else is.
+    gone = {r["id"] for r in weights.used("balanced") if weights.is_foot(r)}
+    assert {"foot_hub", "foot_lid", "ballast_ring", "service_endcap", "charge_socket"} <= gone
+    kept = set(weights.legless())
+    assert not gone & kept and {"ferrule", "tip_ring", "contact_board"} <= kept
+
+
+def test_quoted_numbers_about_the_legless_staff():
+    page = PAGES["LEGLESS_STAFF.md"].replace("**", "")
+    old, new = weights.handling(weights.masses("balanced")), weights.carrying(weights.legless())
+    heavy = weights.carrying(weights.legless("heavy"))
+    home, (staff, base) = weights.docked(), weights.legless_cost()
+    for text, quote in (
+        (page, f"{new['mass_kg']:.1f} kg instead of {old['mass_kg']:.1f} kg, balanced "
+               f"{new['grip_to_cg_m']:.2f} m below the hand instead of {old['grip_to_cg_m']:.2f} m"),
+        (page, f"at a 30° lean takes {new['lean_torque_Nm']:.0f} N·m instead of {old['lean_torque_Nm']:.0f}"),
+        (page, f"it tips at {home['tip_angle_deg']:.0f}° and takes a push of {home['push_to_tip_N']:.0f} N"),
+        (page, f"The base weighs {ROWS['dock_base']['mass_g'] / 1000:.1f} kg"),
+        (page, f"the Heavy build weighs {heavy['mass_kg']:.1f} kg"),
+        (page, f"The staff costs ${weights.cost('balanced') - staff:.0f} less, and the dock ${base:.0f}"),
+        (page, f"The staff's own {new['mass_kg'] * 9.81:.0f} N of weight"),
+        (page, f"with the balance point at {new['cg_m']:.2f} m"),
+        (PLAIN, f"from {old['mass_kg']:.1f} to {new['mass_kg']:.1f} kg, for "
+                f"${staff - weights.cost('balanced') + base:.0f} more with the dock"),
+    ):
+        assert quote in text, quote
+
+
 def test_quoted_stability_in_the_architecture():
     page = PAGES["ARCHITECTURE.md"].replace("**", "")
     three, five = trades.tip_over(trades.MASSES, 0.20, feet=3), trades.tip_over(trades.MASSES, 0.28, feet=5)
     for got in (three, five):
         assert f"| {got['tip_angle_deg']:.0f}° | {got['push_to_tip_N']:.1f} N |" in page
     assert f"about {trades.shaft_mode_hz():.0f} Hz" in page
-    assert f"Total mass is {five['mass_kg']:.1f} kg with the centre of gravity at {five['cg_m']:.2f} m" in page
+    assert f"total mass is {five['mass_kg']:.1f} kg with the centre of gravity at {five['cg_m']:.2f} m" in page
+    home = weights.docked()
+    assert f"home dock | {home['tip_angle_deg']:.0f}° | {home['push_to_tip_N']:.1f} N |" in page
+    assert f"It weighs {weights.carrying(weights.legless())['mass_kg']:.1f} kg, ends in" in page
+    staff, base = weights.legless_cost()
+    assert f"in place of the foot add ${staff - weights.cost('balanced') + base:.0f}" in page
 
 
 def test_fastener_list_covers_the_load_path():
+    legless = " ".join(s.step for s in fasteners.LEGLESS_SCREWS).lower()
+    assert "ferrule" in legless and "dock" in legless
     steps = " ".join(s.step for s in fasteners.SCREWS).lower()
     for joint in ("motor", "housing", "cradle", "lid", "cap", "shroud", "heat shoe"):
         assert joint in steps, joint

@@ -32,6 +32,13 @@ RADIATOR = ("lower_tube", "radiator_collar")
 MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddles", "stop_button")
 
 
+# The staff to build has no legs: a ferrule closes the shaft, and a dock holds it up at home.
+LEGS = ("foot_hub", "foot_lid", "foot_legs", "ballast", "service_endcap")
+FERRULE = ("ferrule", "tip_ring", "contact_board")
+DOCK = ("dock_base", "dock_socket", "dock_contacts", "dock_mat")
+LEGLESS = tuple(i for i in ITEMS if i not in LEGS) + FERRULE
+
+
 def fixed(radiator: bool = False) -> tuple[str, ...]:
     """Everything below the pan bearing."""
     return tuple(i for i in FIXED if i != "shaft_tube") + RADIATOR if radiator else FIXED

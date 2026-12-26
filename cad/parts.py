@@ -592,6 +592,8 @@ def _shaft_tube(p):
             Hole("top", (0, 0, top), p.tube_id, (16, 12), "Ø47.5 bore"),
         ),
         notes=(f"3 × Ø6 at 60, 180 and 300°, {low:g} and {high:g} from the lower end, for M4 rivet nuts.",
+               f"3 × Ø3.4 at the same angles, {p.ferrule_screw_z - p.tube_z:g} from the lower end, countersunk "
+               f"Ø6.3 for the ferrule. Without legs, leave out the Ø6 at {low:g}.",
                "Stock 2 × 0.065 in 6061-T6, ends square within 0.2."))
 
 
@@ -653,6 +655,65 @@ def _lower_tube(p):
                "Seal the cut ends and holes with thin epoxy: bare carbon must not touch aluminium."))
 
 
+# --- h. ferrule and home dock ------------------------------------------------------------------------
+
+def _ferrule(p):
+    r, plug, top = p.tube_od / 2, p.plug_r, p.ferrule_len
+    bore, seat, screw = p.ferrule_bore / 2, (p.contact_d + 0.3) / 2, p.ferrule_screw_z - p.tip_t
+    tap = math.sqrt(plug**2 - 1.25**2)
+    return Sheet(
+        views=(("bottom", "front"), ("A", "iso")), cuts={"A": ("y", 0)},
+        marks=(
+            Dim("bottom", (0, -r, 1), (0, r, 1), "v", "left", "Ø{}"),
+            Hole("bottom", (0, 0, 0), 2 * seat, (34, 20), f"Ø{2 * seat:g} × {p.contact_t:g}, contact board"),
+            Dim("front", (r, 0, p.shoulder), (plug - 1, 0, top), "v", "right"),
+            Note("front", (-tap, 0, screw + 1.25), (-14, 14), "3 × M3 at 60, 180, 300°"),
+            Dim("A", (-plug, 0, top - 1), (plug, 0, top - 1), "h", "top", "plug Ø{}"),
+            Dim("A", (-bore, 0, p.floor_t), (bore, 0, p.floor_t), "h", "bottom", "bore Ø{}"),
+            Dim("A", (r, 0, p.shoulder), (r - 1, 0, 0), "v", "right"),
+            Dim("A", (-bore, 0, p.floor_t), (1 - r, 0, 0), "v", "left", "floor {}"),
+        ),
+        notes=(f"Turned from Ø2 in bar. The rubber ring, Ø{p.tip_od:g} × Ø{p.tip_id:g} × {p.tip_t:g}, is glued to "
+               "the lower face with contact cement and replaced when it wears.",
+               "Deburr, bead blast, then clear or black anodise. Mask the tapped holes."))
+
+
+def _dock_base(p):
+    r = p.dock_od / 2
+    return Sheet(
+        views=(("bottom",), ("front",)),
+        marks=(
+            Dim("bottom", (0, -r, 1.5), (0, r, 1.5), "v", "left", "Ø{}"),
+            Hole("bottom", (0, 0, 0), p.dock_hole, (66, 22), f"Ø{p.dock_hole:g}, contacts and cable"),
+            Hole("bottom", at(p.dock_bolt_r, 45, 0), 10.4, (62, -16), "4 × Ø5.5, countersunk Ø10.4, M5"),
+            Dim("front", (r - 1.5, 0, 0), (r - 1.5, 0, p.dock_t), "v", "right"),
+        ),
+        notes=(f"5/8 in mild steel plate, waterjet or flame cut. Holes on Ø{2 * p.dock_bolt_r:g}, "
+               "countersunk from below.",
+               "Break both edges 1.5 mm. Powder coat matt black.",
+               "Glue a 5 mm rubber ring underneath, with a gap for the cable."))
+
+
+def _dock_socket(p):
+    sleeve, flange, bore, top = p.sleeve_r, p.flange_r, p.bore_r, p.dock_depth
+    return Sheet(
+        views=(("bottom", "front"), ("A", "iso")), cuts={"A": ("y", 0)},
+        marks=(
+            Dim("bottom", (0, -flange, 1), (0, flange, 1), "v", "left", "Ø{}"),
+            Hole("bottom", at(p.dock_bolt_r, 45, 0), 4.2, (30, -18), "4 × M5, on Ø85"),
+            Dim("front", (flange - 1, 0, 0), (sleeve - 1, 0, top), "v", "right"),
+            Dim("front", (-sleeve, 0, top - 1), (sleeve, 0, top - 1), "h", "top", "Ø{}"),
+            Dim("A", (-bore, 0, 0), (bore, 0, 0), "h", "bottom", "bore Ø{}"),
+            Dim("A", (-bore - p.lead, 0, top), (bore + p.lead, 0, top), "h", "top", "mouth Ø{}"),
+            Dim("A", (flange - 1, 0, p.flange_t), (flange - 1, 0, 0), "v", "right"),
+            Note("A", (bore + p.cord_deep, 0, 15), (26, 14),
+                 f"2 grooves {p.cord_w:g} × {p.cord_deep:g}, rubber cord Ø2"),
+        ),
+        notes=("Turned from 6061. The bore is a free fit on a 2 in tube; the two cords take up the play.",
+               "Bead blast, then black anodise.",
+               f"Screwed to the base from below, 4 × M5 × 20. The staff goes in {top:g}."))
+
+
 PARTS = [
     Part("crown_shell", "a", "Crown head shroud", "asa", "print", _crown_shell, lay=(180, 0), infill=0.25,
          fit="Window opening ±0.3", instead="5.5 × 0.125 in 6061 tube with a bonded 4 mm roof disc",
@@ -711,6 +772,12 @@ PARTS = [
          instead="An extruded finned tube, if several are wanted"),
     Part("lower_tube", "g", "Lower shaft tube", "carbon", "stock", _lower_tube, fit="Ends square within 0.2",
          option="radiator", instead="2 × 0.065 in 6061 tube, with rivet nuts at the foot"),
+    Part("ferrule", "h", "Ferrule", "al6061", "cnc", _ferrule, fit="Plug Ø47.3 +0/-0.1", option="legless",
+         instead="brass, 180 g heavier"),
+    Part("dock_base", "h", "Dock base", "steel", "cut", _dock_base, fit="±0.5", option="dock",
+         instead="two 5/16 in discs, if lighter plate is easier to get"),
+    Part("dock_socket", "h", "Dock socket", "al6061", "cnc", _dock_socket, fit="Bore +0.1/0", option="dock",
+         instead="PA12-CF print, solid"),
 ]
 BY_NAME = {p.name: p for p in PARTS}
 

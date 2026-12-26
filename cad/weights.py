@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from sim import thermal, trades
+from sim import balance, thermal, trades
 
 from . import fasteners
 from .assembly import dims
@@ -27,7 +27,8 @@ from .parts import MATERIALS, PARTS
 ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "docs" / "bom.csv"
 MANIFEST = ROOT / "cad" / "manifest.json"
-PAGES = tuple(ROOT / "docs" / n for n in ("BOM_AND_WEIGHTS.md", "ARCHITECTURE.md", "DRAWINGS.md"))
+PAGES = tuple(ROOT / "docs" / n for n in ("BOM_AND_WEIGHTS.md", "ARCHITECTURE.md", "DRAWINGS.md",
+                                       "LEGLESS_STAFF.md"))
 
 VARIANTS = ("light", "balanced", "heavy")
 NAMES = {"light": "Lightweight Handheld", "balanced": "Balanced Everyday", "heavy": "Heavy-Duty Long-Runtime"}
@@ -144,7 +145,7 @@ def sections(variant: str = "balanced") -> dict[str, tuple[float, float]]:
         kg, z = masses(variant)[r["id"]]
         if r["id"].startswith("shaft_tube"):
             key = shaft
-        elif r["subsystem"] == "Foot" or r["id"] in ("service_endcap", "charge_socket"):
+        elif is_foot(r):
             key = foot
         elif r["stack"] or r["id"] == "safety_sled":
             key = battery
@@ -170,10 +171,16 @@ def grip_height(radiator: bool = False) -> float:
 
 def handling(parts: dict[str, tuple[float, float]], radiator: bool = False) -> dict[str, float]:
     """How it carries and stands. One hand holds the grip when it is carried."""
-    d, grip = dims(), grip_height(radiator)
-    standing = trades.tip_over(parts, 1e-3 * d["leg_reach"], FEET, PUSH_HEIGHT)
-    kg, cg = standing["mass_kg"], standing["cg_m"]
-    return standing | {
+    return trades.tip_over(parts, 1e-3 * dims()["leg_reach"], FEET, PUSH_HEIGHT) | carrying(parts, radiator)
+
+
+def carrying(parts: dict[str, tuple[float, float]], radiator: bool = False) -> dict[str, float]:
+    """The part of ``handling`` that needs no feet."""
+    grip = grip_height(radiator)
+    kg = sum(m for m, _ in parts.values())
+    cg = sum(m * z for m, z in parts.values()) / kg
+    return {
+        "mass_kg": kg, "cg_m": cg,
         "grip_to_cg_m": grip - cg,
         "lean_torque_Nm": kg * trades.G * abs(grip - cg) * math.sin(math.radians(LEAN)),
         "swing_inertia_kgm2": sum(m * (z - grip) ** 2 for m, z in parts.values()),
@@ -197,7 +204,17 @@ def with_tube(variant: str, tube: Tube) -> dict[str, tuple[float, float]]:
     return parts | {"shaft_tube": (1e-3 * tube.g_per_m * TUBE_LENGTH, 1e-3 * (d["tube_z"] + d["tube_top_z"]) / 2)}
 
 
-OPTION = "Option: "  # how the parts list marks a part that no standard build has
+# How the parts list marks the rows that the three builds do not count.
+OPTION, LEGLESS, DOCK = "Option: ", "Legless: ", "Dock: "
+MARKS = {"radiator": OPTION, "legless": LEGLESS, "dock": DOCK}  # by ``Part.option``
+
+
+def marked(mark: str) -> list[dict]:
+    return [r for r in bom() if r["item"].startswith(mark)]
+
+
+def weighed(mark: str) -> dict[str, tuple[float, float]]:
+    return {r["id"]: (1e-3 * r["mass_g"], 1e-3 * r["height_mm"]) for r in marked(mark)}
 
 
 def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float, float]]:
@@ -215,17 +232,47 @@ def with_radiator(variant: str, lower: str = "carbon") -> dict[str, tuple[float,
             share = 0.5 if r["id"] == "switch_saddle" else 1.0  # the other saddle stays at the key
             z += share * 1e-3 * (new["stop_z"] - old["stop_z"])
         parts[r["id"]] = (kg, z)
-    for r in bom():
-        if r["item"].startswith(OPTION):
-            parts[r["id"]] = (1e-3 * r["mass_g"], 1e-3 * r["height_mm"])
+    parts |= weighed(OPTION)
     parts["lower_tube"] = (1e-3 * TUBES[lower].g_per_m * LOWER_LENGTH, parts["lower_tube"][1])
     return parts
 
 
 def radiator_cost(variant: str, lower: str = "carbon") -> float:
     """Dollars for the whole staff with the radiator."""
-    extra = sum(r["price_usd"] for r in bom() if r["item"].startswith(OPTION) and r["id"] != "lower_tube")
+    extra = sum(r["price_usd"] for r in marked(OPTION) if r["id"] != "lower_tube")
     return cost(variant) - TUBES[SHAFT[variant]].price + extra + TUBES[lower].price
+
+
+# --- without legs -------------------------------------------------------------------------
+
+def is_foot(row: dict) -> bool:
+    """Everything the ferrule replaces."""
+    return row["subsystem"] == "Foot" or row["id"] in ("service_endcap", "charge_socket")
+
+
+def legless(variant: str = "balanced") -> dict[str, tuple[float, float]]:
+    """The staff that is carried: no legs, hub, ballast or plug, but a ferrule."""
+    return {r["id"]: masses(variant)[r["id"]] for r in used(variant) if not is_foot(r)} | weighed(LEGLESS)
+
+
+def legless_cost(variant: str = "balanced") -> tuple[float, float]:
+    """Dollars for the staff, and for its dock."""
+    feet = sum(r["price_usd"] * r[variant] for r in used(variant) if is_foot(r))
+    return (cost(variant) - feet + sum(r["price_usd"] for r in marked(LEGLESS)),
+            sum(r["price_usd"] for r in marked(DOCK)))
+
+
+def dock() -> tuple[float, float]:
+    """(kg, height above the docked staff's tip) of the whole dock."""
+    parts = weighed(DOCK).values()
+    kg = sum(m for m, _ in parts)
+    return kg, sum(m * z for m, z in parts) / kg
+
+
+def docked(variant: str = "balanced") -> dict[str, float]:
+    d = dims()
+    staff = balance.Body(tuple((m, z, 0.0) for m, z in legless(variant).values()))
+    return balance.docked(staff, dock(), 5e-4 * (d["dock_od"] - 8), 1e-3 * (d["dock_t"] + d["dock_mat"]))
 
 
 # --- heat --------------------------------------------------------------------------------
@@ -454,7 +501,7 @@ def parts_table(subsystem: str) -> str:
 def alternatives_table() -> str:
     rows = []
     for r in bom():
-        if any(r[v] for v in VARIANTS) or r["item"].startswith(OPTION):
+        if any(r[v] for v in VARIANTS) or r["item"].startswith(tuple(MARKS.values())):
             continue
         name = r["item"].replace("Alternative: ", "")
         name = name[0].upper() + name[1:]
@@ -464,16 +511,45 @@ def alternatives_table() -> str:
     return table(["Subsystem", "Considered", "$", "g", "Why not"], rows)
 
 
+def marked_rows(mark: str) -> list[list[str]]:
+    rows = []
+    for r in marked(mark):
+        name = r["item"].removeprefix(mark)
+        source = f"[{r['vendor']}]({r['url']})" if r["url"] else r["vendor"]
+        guess = " ᵉ" if r["price_basis"] == "estimate" else ""
+        rows.append([name[0].upper() + name[1:], source, f"{r['price_usd']:.2f}{guess}", f"{r['mass_g']:g}",
+                     r["dims_mm"] or "—", r["notes"]])
+    return rows
+
+
+def ferrule_table(mark: str) -> str:
+    """The ferrule's rows of the parts list, or the dock's, with their sum."""
+    got = marked(mark)
+    total = ["**Total**", "", f"**{sum(r['price_usd'] for r in got):.2f}**",
+             f"**{sum(r['mass_g'] for r in got):,.0f}**", "", ""]
+    return table(["Item", "Source", "$", "g", "Size, mm", "Notes"], [*marked_rows(mark), total])
+
+
+def legless_table() -> str:
+    """Each build on its legs, and with the ferrule: in the hand, and standing at home."""
+    rows = []
+    for v in VARIANTS:
+        old, new, home = handling(masses(v)), carrying(legless(v)), docked(v)
+        staff, base = legless_cost(v)
+        for name, h, kg, angle, push, dollars in (
+                (f"**{NAMES[v]}**, on legs", old, "—", old["tip_angle_deg"], old["push_to_tip_N"], money(cost(v))),
+                ("legless, with the dock", new, f"{home['mass_kg']:.1f}", home["tip_angle_deg"],
+                 home["push_to_tip_N"], f"{money(staff)} + {money(base)}")):
+            rows.append([name, f"{h['mass_kg']:.2f}", f"{h['cg_m']:.2f}", f"{h['grip_to_cg_m']:.2f}",
+                         f"{h['lean_torque_Nm']:.0f}", f"{h['swing_inertia_kgm2']:.1f}", kg, f"{angle:.0f}°",
+                         f"{push:.1f}", dollars])
+    return table(["Build", "Staff, kg", "CG, m", "CG below the grip, m", f"Wrist torque at {LEAN:.0f}°, N·m",
+                  "Swing inertia, kg·m²", "With dock, kg", "Tips past", "Push at 1.5 m, N", "Parts, $"], rows)
+
+
 def option_table() -> str:
     """What the finned radiator adds to the parts list, and what it replaces."""
-    rows = []
-    for r in bom():
-        if r["item"].startswith(OPTION):
-            name = r["item"].removeprefix(OPTION)
-            source = f"[{r['vendor']}]({r['url']})" if r["url"] else r["vendor"]
-            mark = " ᵉ" if r["price_basis"] == "estimate" else ""
-            rows.append([name[0].upper() + name[1:], source, f"{r['price_usd']:.2f}{mark}", f"{r['mass_g']:g}",
-                         r["dims_mm"] or "—", r["notes"]])
+    rows = marked_rows(OPTION)
     for v in ("balanced", "light"):
         tube = TUBES[SHAFT[v]]
         rows.append([f"Instead of the {NAMES[v]} shaft, {tube.name}", "", f"−{tube.price:.2f}",
@@ -500,8 +576,9 @@ def drawn_table(group: str) -> str:
             how += f", {p.bed}, {100 * p.infill:.0f}% infill"
             extra = {"none": "", "brim only": ", with a brim"}
             how += extra.get(p.supports, f", support {p.supports}")
+        grams = f"{m['mass_g']:,.0f}" if m["mass_g"] >= 1000 else f"{m['mass_g']:.3g}"
         rows.append([p.title, " · ".join(files), str(p.qty), MATERIALS[p.material].title, how,
-                     " × ".join(f"{v:.4g}" for v in m["size_mm"]), f"{m['mass_g']:.3g}", p.fit, p.instead or "—"])
+                     " × ".join(f"{v:.4g}" for v in m["size_mm"]), grams, p.fit, p.instead or "—"])
     return table(["Part", "Files", "Qty", "Material", "How", "Size, mm", "g each", "Fit that matters", "Or"], rows)
 
 
@@ -553,8 +630,10 @@ def tables() -> dict[str, str]:
             "shells": shell_table(),
             "costs": cost_table(), "alternatives": alternatives_table(), "phase 0": phase0_table(),
             "phase 1": phase1_table(), "fasteners": fasteners.table(), "radiator": radiator_table(),
-            "option": option_table(), "radiator fasteners": fasteners.table(fasteners.RADIATOR_SCREWS)} | {
-                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdefg"}
+            "option": option_table(), "radiator fasteners": fasteners.table(fasteners.RADIATOR_SCREWS),
+            "legless": legless_table(), "ferrule": ferrule_table(LEGLESS), "dock": ferrule_table(DOCK),
+            "legless fasteners": fasteners.table(fasteners.LEGLESS_SCREWS)} | {
+                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdefgh"}
 
 
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)

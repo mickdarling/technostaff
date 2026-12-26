@@ -409,9 +409,9 @@
    50.8,
    1318.0
   ],
-  "volume_cm3": 334.84,
-  "mass_g": 904.1,
-  "height_mm": 676.1
+  "volume_cm3": 334.8,
+  "mass_g": 904.0,
+  "height_mm": 676.2
  },
  "radiator_collar": {
   "title": "Finned radiator collar",
@@ -442,5 +442,53 @@
   "volume_cm3": 263.08,
   "mass_g": 413.0,
   "height_mm": 554.5
+ },
+ "ferrule": {
+  "title": "Ferrule",
+  "material": "al6061",
+  "process": "cnc",
+  "quantity": 1,
+  "stl": "stl/ferrule.stl",
+  "triangles": 3300,
+  "size_mm": [
+   50.8,
+   50.8,
+   36.0
+  ],
+  "volume_cm3": 31.83,
+  "mass_g": 85.9,
+  "height_mm": 19.9
+ },
+ "dock_base": {
+  "title": "Dock base",
+  "material": "steel",
+  "process": "cut",
+  "quantity": 1,
+  "stl": "stl/dock_base.stl",
+  "triangles": 1808,
+  "size_mm": [
+   280.0,
+   280.0,
+   15.88
+  ],
+  "volume_cm3": 964.98,
+  "mass_g": 7575.1,
+  "height_mm": -7.9
+ },
+ "dock_socket": {
+  "title": "Dock socket",
+  "material": "al6061",
+  "process": "cnc",
+  "quantity": 1,
+  "stl": "stl/dock_socket.stl",
+  "triangles": 6544,
+  "size_mm": [
+   104.0,
+   104.0,
+   110.0
+  ],
+  "volume_cm3": 170.35,
+  "mass_g": 460.0,
+  "height_mm": 40.6
  }
 }

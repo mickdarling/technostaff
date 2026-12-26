@@ -15,13 +15,14 @@ from .views import VIEWS, View, linear, looking, section_loops, shade, visible_l
 LIGHT, DARK, METAL, STEEL, BOARD = "#d6d7d9", "#3a3d42", "#adb0b4", "#7a7d82", "#2f6b45"
 COLOURS = {
     LIGHT: "crown_shell pan_housing camera_ring shaft_tube",
-    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe",
+    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe ferrule",
     DARK: "module_clamps filter_holder camera_bracket yoke_motor_arm yoke_bearing_arm mirror_carrier camera_core "
           "bearing_cap compute_sled safety_sled battery_sleds switch_saddles foot_hub foot_lid service_endcap "
-          "foot_legs",
+          "foot_legs dock_base dock_socket",
     STEEL: "low_bearing top_bearing pan_motor ballast relay trunnion_bearing tilt_motor key_switch",
     BOARD: "video_board tof_boards camera_board processor accelerator",
-    "#1b1e22": "ring_cameras beam_camera window_glass",
+    "#1b1e22": "ring_cameras beam_camera window_glass tip_ring dock_contacts dock_mat",
+    "#b8913a": "contact_board",
     "#5c6670": "projector", "#dfe9f2": "mirror", "#54506b": "filter_glass", "#3f7fbf": "cells",
     "#b3261e": "stop_button",
     "#5d6168": "radiator_collar", "#3f4248": "lower_tube",
@@ -29,7 +30,7 @@ COLOURS = {
 COLOUR = {item: linear(c) for c, items in COLOURS.items() for item in items.split()}
 
 MACHINED = {"head_base", "spindle", "projector_cradle", "trunnion_pin", "heat_shoe", "shaft_tube", "foot_legs",
-            "ballast", "radiator_collar"}
+            "ballast", "radiator_collar", "ferrule", "dock_base", "dock_socket"}
 PRINTED = {"crown_shell", "pan_housing", "camera_ring", "module_clamps", "filter_holder", "camera_bracket",
            "yoke_motor_arm", "yoke_bearing_arm", "mirror_carrier", "camera_core", "bearing_cap", "compute_sled",
            "safety_sled", "battery_sleds", "foot_hub", "foot_lid", "service_endcap", "switch_saddles"}
@@ -61,14 +62,18 @@ OPEN = tuple(i for i in asm.ITEMS if i not in ("crown_shell", "window_glass"))
 
 FINNED = asm.TILT + asm.PAN + asm.fixed(radiator=True)
 COLLAR = heights(985.0, 1480.0)
+HOME, TIP = heights(-30.0, 330.0), heights(-10.0, 150.0)
 
 # name -> panels side by side: (items, trim, view, mm per pixel, with the radiator)
 RENDERS = {
-    "overview": [(asm.ITEMS, None, "iso", 1.45, False), (asm.ITEMS, HEAD, "iso", 0.40, False),
+    "overview": [(asm.LEGLESS, None, "iso", 1.45, False), (asm.LEGLESS, HEAD, "iso", 0.40, False),
                  (OPEN, HEAD, "iso", 0.40, False)],
     "shaft_inside": [(INSIDE, None, "lying", 0.42, False), (COMPUTE, None, "lying", 0.42, False)],
     "foot": [(asm.ITEMS, FOOT, "iso", 0.62, False), (asm.ITEMS, FOOT, "iso_low", 0.62, False)],
     "radiator": [(FINNED, None, "iso", 1.45, True), (FINNED, COLLAR, "iso", 0.42, True)],
+    "legless": [(asm.LEGLESS + asm.DOCK, None, "iso", 1.45, False),
+                (asm.LEGLESS + asm.DOCK, HOME, "iso", 0.62, False),
+                (asm.LEGLESS, TIP, "iso_low", 0.30, False)],
 }
 # Staff on its side, foot to the left, seen from the front and a little above.
 EXTRA_VIEWS = {"lying": looking((0.8, -0.55, 0.0), up=(0.55, 0.8, 0.0))}
@@ -152,7 +157,7 @@ def arrangement(pool: Executor) -> str:
                   "Whole staff at 1:10 with heights, and a section through the head at 1:2 with its parts named")
     paper.rect(EDGE, EDGE, WIDTH - 2 * EDGE, HEIGHT - 2 * EDGE, width=0.5)
 
-    whole = [m for m in pool.map(piece, [(i, None, False) for i in asm.ITEMS if i not in INSIDE + COMPUTE]) if m]
+    whole = [m for m in pool.map(piece, [(i, None, False) for i in asm.LEGLESS if i not in INSIDE + COMPUTE]) if m]
     cut = [(i, m) for i, m in zip(asm.ITEMS, pool.map(piece, [(i, BACK_HALF, False) for i in asm.ITEMS])) if m]
 
     # Whole staff, seen from the beam side so the window shows.
@@ -175,8 +180,7 @@ def arrangement(pool: Executor) -> str:
         paper.path([[(ox - 9, y), (ox - 18, y), (ox - 22, at), (ox - 24, at)]], stroke=DIM, width=0.13)
         paper.text(ox - 25, at + 1.0, f"{name}  {number(z)}" if name else number(z), size=2.8, fill=DIM,
                    anchor="end")
-    reach = 0.1 * p["leg_reach"]
-    paper.text(ox, floor + 7.5, f"foot circle Ø{number(20 * reach)}", size=2.8, fill=DIM)
+    paper.text(ox, floor + 7.5, f"shaft and ferrule Ø{number(p['tube_od'])}", size=2.8, fill=DIM)
     paper.text(ox, floor + 13, "From the beam side, 1:10", fill=FAINT)
 
     # Section through the head.

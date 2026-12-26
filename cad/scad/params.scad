@@ -171,6 +171,27 @@ ballast_od = 118;
 ballast_id = 58;
 ballast_t = 9.525;      // 3/8 in plate
 
+// ---- ferrule and home dock, instead of the foot: docs/LEGLESS_STAFF.md ---------------------------
+tip_t = 6;              // rubber ring under the ferrule
+tip_od = 48;
+tip_id = 28;
+ferrule_top_z = 42;     // just below the battery
+ferrule_bore = 38;
+ferrule_screw_z = 30;   // M3 countersunk, flush in the tube wall, so the staff slides into its dock
+contact_d = 25;         // board with concentric gold rings
+contact_t = 1.6;
+dock_od = 280;
+dock_t = 15.875;        // 5/8 in plate
+dock_hole = 26;
+dock_mat = 5;           // rubber ring under the base; the cable leaves through a gap in it
+dock_depth = 110;       // how far the staff goes in
+dock_fit = 0.35;        // on the radius
+dock_sleeve_od = 64;
+dock_flange_d = 104;
+dock_bolt_r = 42.5;
+cord_w = 2.6;           // grooves for 2 mm rubber cord
+cord_deep = 1.5;
+
 // ---- derived ---------------------------------------------------------------------------------------
 head_r = head_od / 2;
 head_ir = head_r - head_wall;
@@ -187,4 +208,5 @@ cheek_y1 = cheek_y0 + 4.55;                               // and outside, where 
 assert(mod_top - mod_len > 1, "the projector would touch the head base");
 assert(tube_id / 2 - sled_r > 0.4, "sleds need clearance in the tube");
 assert(ballast_id > column_od, "ballast has to pass over the column");
+assert(ferrule_top_z < battery_z, "the ferrule would push the battery up");
 assert(rad_compute_z + compute_len < collar_z - 2, "the compute sled has to end below the spigot");

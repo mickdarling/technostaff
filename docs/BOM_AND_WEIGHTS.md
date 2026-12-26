@@ -25,6 +25,8 @@ Four findings shape that choice:
 3. **One staff cannot be both light in the hand and hard to knock over.** Every kilogram that steadies it on the floor sits a metre below the hand that has to lift it. That is why there are three builds and not one.
 4. **Most of the money is in the cameras and electronics.** The three builds differ by only $220.
 
+**Carry it without its legs.** Mick has since dropped them: the staff ends in a plain ferrule and stands in a separate dock at home. That takes the Balanced staff from 6.7 to 3.8 kg, for $216 more with the dock. Everything on this page still holds for the staff on its legs, which is now the option. The legless figures are in [LEGLESS_STAFF.md](LEGLESS_STAFF.md#3-in-the-hand).
+
 If a warm grip matters, put a wooden sleeve where the hand goes and keep the aluminium underneath.
 
 ![The staff, its head, and the head with the shroud off](../cad/renders/overview.png)

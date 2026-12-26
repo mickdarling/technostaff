@@ -17,7 +17,7 @@ from . import assembly as asm
 from .kernel import Solid, prism
 from .parts import values
 
-HEAD_MM = {"M2": 4.0, "M2.5": 4.7, "M3": 6.0, "M4": 8.0}
+HEAD_MM = {"M2": 4.0, "M2.5": 4.7, "M3": 6.0, "M4": 8.0, "M5": 10.0}
 UP, DOWN, OUT = (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), None  # OUT: straight away from the shaft
 
 
@@ -127,6 +127,16 @@ RADIATOR_SCREWS = (
            OUT, (*FINNED, "heat_shoe")),
     Screws("Camera ring to the radiator", "M4 × 12", "countersunk", "tapped 6061",
            lambda d: around(d["body_r"], (60, 180, 300), d["collar_z"] + 14), OUT, FINNED),
+)
+
+# Instead of the foot hub, lid and service cap.
+LEGLESS_SCREWS = (
+    Screws("Ferrule to the shaft", "M3 × 8", "countersunk", "tapped 6061",
+           lambda d: around(d["tube_od"] / 2, (60, 180, 300), d["ferrule_screw_z"]), OUT,
+           ("shaft_tube", "ferrule", "tip_ring")),
+    Screws("Dock socket to the base, from below", "M5 × 20", "countersunk", "tapped 6061",
+           lambda d: around(d["dock_bolt_r"], (45, 135, 225, 315), -d["dock_t"]), DOWN,
+           ("dock_base", "dock_socket", "dock_contacts", "dock_mat")),
 )
 
 

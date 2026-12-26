@@ -7,6 +7,7 @@ holodeck compare high-resolution crowns and test the eye-tracking mask; writes f
 eyetap   camera and projector through one shared viewpoint: parallax, light, stray light; writes figures
 thermal  finned radiator below the crown against a bare shaft: heat, touch temperature, weight; writes figures
 turret   sensors round a turning diverter: smear, light, timing, fit; writes a figure
+balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
 airflow  rerun the air movement cases behind ``thermal`` (needs a C compiler; about ten minutes)
 """
@@ -39,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     heat.add_argument("--out", default="out", help="output directory (default: out)")
     heat.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
     for name, words, quick in (("turret", "sensors round a turning diverter (about 1 s)", False),
+                               ("balance", "the staff without legs (about 2 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True)):
         study = commands.add_parser(name, help=words)
         study.add_argument("--out", default="out", help="output directory (default: out)")
@@ -67,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "turret":
         from .turret_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "balance":
+        from .balance_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "parallax":

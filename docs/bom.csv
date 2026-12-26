@@ -93,3 +93,11 @@ foot_leg_light,Foot,"Folding leg, 8 mm 6061",cad/scad/foot_leg.scad,laser cuttin
 ballast_ring,Foot,Ballast ring,cad/scad/ballast_ring.scad,laser cutting service,,30.00,estimate,,619.9,CAD,118 x 118 x 9.52,0,23.5,,0,2,3,0,3/8 in mild steel plate
 foot_hardware,Foot,Five M6 pivot pins and nuts,M6 x 40,any,,6.00,estimate,,45,estimate,,0,32,,1,1,1,0,
 bumpers,Foot,Five screw-in rubber feet,"M5 stud, 6 mm high",any,,5.00,estimate,,15,estimate,,0,3,,1,1,1,0,
+ferrule,Foot,Legless: ferrule,cad/scad/ferrule.scad,CNC service,,70.00,estimate,,85.9,CAD,dia 50.8 x 36,0,19.8,,0,0,0,0,"Turned from bar, one off. Replaces the hub, the legs and the service cap"
+tip_ring,Foot,Legless: rubber tip,"60 Shore A ring, glued on",any,,5.00,estimate,,8.6,CAD,48 x 28 x 6,0,3,,0,0,0,0,Wears instead of the metal; replace it like a cane tip
+contact_board,Foot,"Legless: charging contacts with a switch, 25 mm board",made to order,any board service,,25.00,estimate,,6,estimate,dia 25 x 1.6,0,8,,0,0,0,0,"Concentric gold rings, dead until the dock is recognised. Replaces the plug and socket"
+dock_base,Foot,Dock: base,cad/scad/dock_base.scad,laser or waterjet service,,95.00,estimate,,7575.1,CAD,dia 280 x 15.9,0,-7.9,,0,0,0,0,"5/8 in mild steel, powder coated"
+dock_socket,Foot,Dock: socket,cad/scad/dock_socket.scad,CNC service,,110.00,estimate,,460,CAD,dia 104 x 110,0,40.6,,0,0,0,0,"Turned from bar, anodised. A solid PA12-CF print does the same for about $30"
+dock_contacts,Foot,Dock: spring contacts and presence switch,"spring pins, 5 A class",any board service,,35.00,estimate,,40,estimate,dia 25,0,-6,,0,0,0,0,Takes the lead of the charger already on the list
+dock_mat,Foot,"Dock: rubber ring, 5 mm",cut from sheet,any,,8.00,estimate,,77,CAD,272 x 240 x 5,0,-18.4,,0,0,0,0,Keeps it from sliding and lets the cable out
+dock_hardware,Foot,"Dock: four M5 x 20 screws, two rubber cords, cable gland",M5 x 20 countersunk,any,,6.00,estimate,,35,estimate,,0,5,,0,0,0,0,

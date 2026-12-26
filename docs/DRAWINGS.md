@@ -1,6 +1,6 @@
 # Technostaff: drawings and how to make the parts
 
-Twenty-six custom parts, and two more for an optional radiator, turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
+Thirty-one custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other seven are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), and two a [finned radiator](#g-finned-radiator-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
 
 ![General arrangement](../cad/drawings/assembly.svg)
 
@@ -28,6 +28,8 @@ For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resi
 
 For the finned radiator, set `radiator = 1`. The computer, grip and emergency stop move to suit. It is off in everything drawn below except group g.
 
+The staff is drawn without legs, in its home dock. For the foot with folding legs, set `legless = 0` at the top of [`assembly.scad`](../cad/scad/assembly.scad).
+
 ---
 
 ## 2. The look
@@ -41,7 +43,11 @@ The staff should read as one quiet instrument: a cylinder on a cylinder on a cyl
 - **Nothing decorative.** Every opening on the outside is a lens, a sensor, a light or a screw.
 - **Few visible fasteners.** The shroud's screws are underneath it. The screws that hold the shaft are flush and small.
 
-The five legs fold up against the shaft. The lid that covers the ballast also locks them: lift it, turn it 36°, and they are free.
+The shaft ends in a plain metal ferrule of its own diameter, with a rubber tip. At home it stands in a round dock.
+
+![The staff in its dock, the dock, and the ferrule from below](../cad/renders/legless.png)
+
+**With the optional foot,** five legs fold up against the shaft. The lid that covers the ballast also locks them: lift it, turn it 36°, and they are free.
 
 ![The foot from above and below](../cad/renders/foot.png)
 
@@ -124,6 +130,8 @@ The four cameras are fitted to the core on the bench, so their positions can be 
 
 ### f. Foot, ballast and service cap
 
+An option since the staff lost its legs. The [ferrule](#h-ferrule-and-dock) takes the place of all five parts.
+
 <!-- table: drawn: f -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
@@ -149,6 +157,22 @@ The charging socket is underneath on purpose. The staff has to lie down to charg
 
 - **Collar:** one piece of 6061 that replaces the top 281 mm of the shaft and holds the computer. Sixteen fins, Ø76 across and flush with the camera ring, every edge a full half-round. No two fins face each other squarely, so the box in the table is a little smaller. [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md) explains the sizes.
 - **Lower tube:** stock carbon tube, glued at both ends, with only the two switch holes in it.
+
+### h. Ferrule and dock
+
+<!-- table: drawn: h -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Ferrule | [drawing](../cad/drawings/ferrule.svg) · [stl](../cad/stl/ferrule.stl) · [scad](../cad/scad/ferrule.scad) | 1 | 6061-T6 aluminium | CNC | 50.8 × 50.8 × 36 | 85.9 | Plug Ø47.3 +0/-0.1 | brass, 180 g heavier |
+| Dock base | [drawing](../cad/drawings/dock_base.svg) · [stl](../cad/stl/dock_base.stl) · [scad](../cad/scad/dock_base.scad) | 1 | A36 mild steel plate | laser or waterjet | 280 × 280 × 15.88 | 7,575 | ±0.5 | two 5/16 in discs, if lighter plate is easier to get |
+| Dock socket | [drawing](../cad/drawings/dock_socket.svg) · [stl](../cad/stl/dock_socket.stl) · [scad](../cad/scad/dock_socket.scad) | 1 | 6061-T6 aluminium | CNC | 104 × 104 × 110 | 460 | Bore +0.1/0 | PA12-CF print, solid |
+<!-- end -->
+
+- **Ferrule:** turned from 2 in bar, flush with the shaft. The tube stands on its shoulder, and three M3 screws hold it. Glue the rubber ring to its lower face.
+- **Dock:** a steel disc and a plain sleeve, joined by four screws from below. The spring contacts sit in the middle of the disc.
+- **Shaft:** the ferrule needs three Ø3.4 holes, countersunk, near the bottom of the tube. They are on the shaft's drawing beside the holes for the legs. Leave out the ones you do not need.
+
+What they weigh, how they charge the battery and how steady the dock is: [LEGLESS_STAFF.md](LEGLESS_STAFF.md).
 
 ---
 
@@ -198,7 +222,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Five parts are machined from 6061-T6, and a sixth if you fit the radiator. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+Seven parts are machined from 6061-T6, and an eighth if you fit the radiator. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
 
 | | |
 |---|---|
@@ -217,13 +241,15 @@ Five parts are machined from 6061-T6, and a sixth if you fit the radiator. Send 
 |---|---|---|---|
 | M1.6 | 1.25 | Projector cradle, video board | 4 |
 | M2.5 | 2.05 | Projector cradle, clamps and filter holder | 8 |
-| M3 | 2.5 | Head base, spindle, trunnion pin | through, 8 and 5 |
+| M3 | 2.5 | Head base, spindle, trunnion pin, ferrule | through, 8, 5, through |
 | M4 | 3.3 | Heat shoe | through |
-| M5 | 4.2 | Leg tips, for the rubber feet | 10 |
+| M5 | 4.2 | Dock socket; leg tips, for the rubber feet | through; 10 |
 
 **Radiator collar.** Bore and turn it from 3 in tube with a 0.75 in wall, then cut sixteen slots 12 mm deep with an 8 mm end mill on a rotary axis. The slot floor is 8.2 mm wide, so one pass a slot will do, with a light second one for the finish. Run a 1 mm corner-rounding cutter along every fin edge, or tumble and blast until no edge can be felt. Leave the anodising in the socket: it helps to keep the carbon off the metal.
 
-**Cut parts.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
+**Dock.** The base is a 280 mm disc of 5/8 in mild steel plate, waterjet or flame cut, with both edges broken 1.5 mm. Turn the socket from 4¼ in bar, or print it solid in PA12-CF with inserts.
+
+**Cut parts for the foot.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
 
 **Lower tube, carbon.** Cut to 1075 mm and drill it wet, with a diamond or carbide tool, a wooden plug inside and a dust mask on. Seal every cut edge with thin epoxy.
 
@@ -258,6 +284,15 @@ In the order they go in. The tests slide a driver as wide as each screw's head a
 | 18 | Service cap | M3 × 10 self-tapping, countersunk | 3 | plastic |
 <!-- end -->
 
+Steps 16 to 18 are for the foot with legs. The legless staff has these instead:
+
+<!-- table: legless fasteners -->
+| Step | Joint | Screw | Qty | Into |
+|---:|---|---|---:|---|
+| 1 | Ferrule to the shaft | M3 × 8 countersunk | 3 | tapped 6061 |
+| 2 | Dock socket to the base, from below | M5 × 20 countersunk | 4 | tapped 6061 |
+<!-- end -->
+
 With the radiator, two of these change and the foot hub's screws are replaced by glue:
 
 <!-- table: radiator fasteners -->
@@ -288,11 +323,14 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 8. Slip the bearing arm over the trunnion pin, then screw both arms to the base from below. Check by hand that it moves freely to both stops.
 9. Bond the glass to the shroud and lower the shroud over the head.
 
-**Shaft and foot**
+**Shaft and ferrule**
 
 10. Fit the rivet nuts, then slide the compute sled in from the top. Pull it to the wall with the heat shoe's screws.
 11. Fit the key switch and emergency stop on their saddles. Join the pan stage to the shaft.
-12. Fit the foot hub, ballast, legs and lid. Slide the battery and safety stack in from below, **with the main fuse out**, and close the service cap.
+12. Slide the battery and safety stack in from below, **with the main fuse out**. Plug in the contact board's lead, push the ferrule home and fit its three screws.
+13. Screw the dock's socket to its base from below, fit the spring contacts, and glue the rubber ring underneath with its gap at the cable.
+
+**With the optional foot,** fit the hub, ballast, legs and lid before the battery, and close the bottom with the service cap.
 
 **With the radiator,** glue the lower tube into the collar and the foot hub first, on a straight edge, and leave it a week at room temperature. Use a toughened epoxy with glass beads or a thin glass scrim, so that carbon never touches aluminium. The computer then goes in from below, before the switches and the battery stack, because the collar's neck is narrower than the sled.
 
@@ -306,7 +344,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 | Check | Result |
 |---|---|
-| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 26 |
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 29 |
 | Every printed part fits a 220 × 220 × 220 mm printer | Yes |
 | Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
 | No two parts occupy the same space, with the mirror and head at several angles | Yes |
@@ -314,6 +352,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 | Every point of a radiator fin is on a 1 mm radius, and an 8 mm cutter fits every slot | Yes |
 | A driver reaches every screw at the moment it is fitted | Yes. The first version of the pan housing failed this |
 | With the finned radiator fitted, nothing collides and a driver still reaches every screw | Yes |
+| The same for the ferrule, alone and standing in the dock | Yes |
 | The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
 | The four ring cameras see past the staff | Clear to ±71.9° |
 | Sizes agree with the simulator, the architecture and the parts list | Yes |

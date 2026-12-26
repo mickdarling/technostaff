@@ -32,9 +32,13 @@ use <shaft_tube.scad>
 use <lower_tube.scad>
 use <radiator_collar.scad>
 use <switch_saddle.scad>
+use <ferrule.scad>
+use <dock_base.scad>
+use <dock_socket.scad>
 
 el = 0;
 pan = 0;
+legless = 1;            // 0 stands it on its five legs instead
 battery_sleds = 2;
 ballast_rings = 2;
 
@@ -116,6 +120,15 @@ module at_foot_legs() {
 module at_ballast(n = ballast_rings) {
     for (k = [0:n - 1]) translate([0, 0, hub_z + hub_floor + k * ballast_t]) ballast_ring();
 }
+// ---- instead of the foot. The dock is drawn round a docked staff, so it goes below z = 0 ----
+module at_ferrule() { translate([0, 0, tip_t]) ferrule(); }
+module at_tip_ring() { tip_ring(); }
+module at_contact_board() { translate([0, 0, tip_t]) contact_board(); }
+module at_dock_base() { translate([0, 0, -dock_t]) dock_base(); }
+module at_dock_socket() { dock_socket(); }
+module at_dock_contacts() { translate([0, 0, -dock_t]) dock_contacts(); }
+module at_dock_mat() { translate([0, 0, -dock_t - dock_mat]) dock_mat_ring(); }
+
 module at_service_endcap() { translate([0, 0, hub_z]) service_endcap(); }
 
 module head() {
@@ -134,14 +147,21 @@ module head() {
 module body() {
     color("#c9ccd0") { at_pan_housing(); at_camera_ring(); if (!radiator) at_shaft_tube(); }
     if (radiator) color("#26282c") { at_lower_tube(); at_radiator_collar(); }
-    color("#7a7d82") { at_low_bearing(); at_top_bearing(); at_pan_motor(); at_ballast(); at_relay(); }
-    color("#a9acb0") { at_bearing_cap(); at_heat_shoe(); }
-    color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); }
+    color("#7a7d82") { at_low_bearing(); at_top_bearing(); at_pan_motor(); at_relay(); if (!legless) at_ballast(); }
+    color("#a9acb0") { at_bearing_cap(); at_heat_shoe(); if (legless) at_ferrule(); }
+    if (legless) color("#1b1e22") { at_tip_ring(); at_contact_board(); }
+    color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); if (!legless) { at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); } }
     color("#2f6b45") { at_tof_boards(); at_ring_cameras(); at_camera_board(); at_processor(); at_accelerator(); }
     color("#3f7fbf") at_cells();
     color("#b3261e") at_stop_button();
     color("#7a7d82") at_key_switch();
 }
 
+module dock() {
+    color("#3a3d42") { at_dock_base(); at_dock_socket(); }
+    color("#1b1e22") { at_dock_contacts(); at_dock_mat(); }
+}
+
 rotate(pan) head();
 body();
+if (legless) dock();

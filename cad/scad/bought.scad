@@ -89,3 +89,31 @@ module key_switch() {
     translate([0, 0, -28]) cylinder(h = 28.01, d = 15.8, $fn = fn_hole);
     cylinder(h = 3, d = 18, $fn = fn_hole);
 }
+
+// ---- ferrule and dock ----
+
+// Rubber ring, 60 Shore A, glued under the ferrule.
+module tip_ring() {
+    difference() {
+        cylinder(h = tip_t, d = tip_od, $fn = fn_big);
+        translate([0, 0, -1]) cylinder(h = tip_t + 2, d = tip_id, $fn = fn_big);
+    }
+}
+
+module contact_board() {
+    cylinder(h = contact_t, d = contact_d, $fn = fn_hole);
+}
+
+// Printed block with spring pins on a small board. It fills the base's hole; the pins stand up to the contacts.
+module dock_contacts() {
+    cylinder(h = dock_t + 2.5, d = dock_hole - 1, $fn = fn_hole);
+    for (x = [0, 5, 10]) translate([x, 0, dock_t]) cylinder(h = tip_t, d = 1.5, $fn = fn_small);
+}
+
+module dock_mat_ring() {
+    difference() {
+        cylinder(h = dock_mat, d = dock_od - 8, $fn = fn_big);
+        translate([0, 0, -1]) cylinder(h = dock_mat + 2, d = dock_od - 40, $fn = fn_big);
+        translate([-dock_od, -4, -1]) cube([dock_od, 8, dock_mat + 2]);
+    }
+}

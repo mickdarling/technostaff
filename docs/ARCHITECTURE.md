@@ -312,9 +312,9 @@ The head keeps at least 90% of the picture from **−40° to +36°**. The losses
 | 0.85 m | Arming key | On the back, away from the hand |
 | 0.35–0.48 m | Safety bay | Safety controller, normally-off relay, fuse, battery protection |
 | 0.04–0.35 m | Battery | 8 × 21700 on two sleds. One or four sleds in the other builds |
-| 0–0.05 m | Foot | Five folding legs, 0.28 m radius, ballast rings, charging socket |
+| 0–0.04 m | Ferrule | Rubber tip and charging contacts, flush with the shaft. The dock holds it up at home |
 
-The battery and safety sleds slide out through the foot. The drawings are in [DRAWINGS.md](DRAWINGS.md).
+The battery and safety sleds slide out through the bottom. The drawings are in [DRAWINGS.md](DRAWINGS.md).
 
 The shaft is 6061 aluminium tube, 2 in (50.8 mm) outside with a 0.065 in wall, giving 47.5 mm inside.
 
@@ -328,8 +328,11 @@ The shaft is 6061 aluminium tube, 2 in (50.8 mm) outside with a 0.065 in wall, g
 |---|---|---|
 | Three feet, 0.20 m radius | 10° | 4.4 N |
 | **Five feet, 0.28 m radius** | **22°** | **10.0 N** |
+| **No legs, standing in the home dock** | **23°** | **10.7 N** |
 
-Total mass is 6.7 kg with the centre of gravity at 0.55 m, from the [weighed parts list](BOM_AND_WEIGHTS.md). The first estimate was 5.8 kg and 0.47 m; the drawn head turned out nearly twice as heavy as guessed. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but falls before the sensor trips. For any audience, add a ground spike, a heavier plate or a tether.
+**The staff now has no legs.** It weighs 3.8 kg, ends in a rubber-tipped ferrule, and stands only in a separate weighted dock that also charges it. Away from the dock, someone has to hold it. It cannot usefully balance itself: [LEGLESS_STAFF.md](LEGLESS_STAFF.md) shows why. The rest of this section is about the foot with five folding legs, which stays in the drawings as an option.
+
+On its legs, total mass is 6.7 kg with the centre of gravity at 0.55 m, from the [weighed parts list](BOM_AND_WEIGHTS.md). The first estimate was 5.8 kg and 0.47 m; the drawn head turned out nearly twice as heavy as guessed. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but falls before the sensor trips. For any audience, add a ground spike, a heavier plate or a tether. The same goes for the dock.
 
 The bare shaft rings at about 8 Hz with the head on top. Rubber pads at the foot and gentle motor profiles keep it from being excited.
 
@@ -617,6 +620,8 @@ Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam c
 | **With 20% contingency** |  | **2,980** |
 <!-- end -->
 
+That is the staff on its legs. The ferrule and dock in place of the foot add $216.
+
 **Phase 1 is finished when**
 
 1. The Phase 0 safety measurements are repeated through the finished head and pass.
@@ -650,6 +655,7 @@ Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam c
 | Speckle spoils fine glyphs | Looks cheap up close | Judge in Phase 0; dither, bolder artwork |
 | Module goes out of production | Whole head is built around it | Buy the spare early |
 | Video delay inside the module is longer than one frame | Widens every blanking zone by 2.5 mm per ms | Measure with a photodiode |
-| Staff is knocked over in company | 6.7 kg with glass at the top | Five feet, tether, lean cut-off at 12° |
+| Staff is knocked over or dropped | 3.8 kg with glass at the top, down in 1.3 s once it leans 5° | [Dock](LEGLESS_STAFF.md#how-steady-is-the-dock), tether, lean cut-off at 12° |
+| Charging contacts are touched or get wet | They are bare metal at the tip of a walking stick | A switch that stays off until the dock is recognised; test 4 of [the dock](LEGLESS_STAFF.md#6-build-and-test) |
 
 **Questions for Ultimems before buying:** the beam diameter and divergence at the scanner; how fast the lasers go dark on a scan fault; whether there is a frame-sync output; how much video delay the module adds; whether the 35 °C limit is for the air or the case; and whether they have any objection to an external mirror behind a filter.
