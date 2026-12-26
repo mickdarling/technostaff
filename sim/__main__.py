@@ -6,6 +6,7 @@ studies  print repeated-trial results for calibration and the interlock
 holodeck compare high-resolution crowns and test the eye-tracking mask; writes figures
 eyetap   camera and projector through one shared viewpoint: parallax, light, stray light; writes figures
 thermal  finned radiator below the crown against a bare shaft: heat, touch temperature, weight; writes figures
+turret   sensors round a turning diverter: smear, light, timing, fit; writes a figure
 airflow  rerun the air movement cases behind ``thermal`` (needs a C compiler; about ten minutes)
 """
 
@@ -36,6 +37,10 @@ def main(argv: list[str] | None = None) -> int:
     heat = commands.add_parser("thermal", help="the finned radiator (about 10 s)")
     heat.add_argument("--out", default="out", help="output directory (default: out)")
     heat.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
+    for name, words in (("turret", "sensors round a turning diverter (about 1 s)"),):
+        study = commands.add_parser(name, help=words)
+        study.add_argument("--out", default="out", help="output directory (default: out)")
+        study.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
     air = commands.add_parser("airflow", help="rerun the airflow cases (about ten minutes)")
     air.add_argument("--only", nargs="+", metavar="CASE", help="just these cases, by name")
     args = parser.parse_args(argv)
@@ -54,6 +59,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, fast=args.fast, tables=args.tables)
     if args.command == "thermal":
         from .thermal_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "turret":
+        from .turret_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "airflow":

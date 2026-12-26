@@ -260,6 +260,15 @@ def run(out: str, seed: int = 7, fast: bool = False) -> int:
     return 0 if result["all_checks_pass"] else 1
 
 
+def finite(value):
+    """JSON has no infinity. ``None`` stands for "never" or "without limit"."""
+    if isinstance(value, dict):
+        return {k: finite(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [finite(v) for v in value]
+    return None if isinstance(value, float) and math.isinf(value) else value
+
+
 def rounded(value, digits: int = 4):
     """Trim floats to ``digits`` significant figures so reports diff cleanly."""
     if isinstance(value, dict):

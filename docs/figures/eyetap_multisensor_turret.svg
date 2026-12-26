@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>One diverter with sensors all round it</title><desc>Plan of a 45-degree plate with four stations at the same distance, a chart of smear against exposure for three spin rates, and a timing strip of three laser frames.</desc>
+<rect width="1000" height="800" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Every station shares the projector&#x27;s viewpoint. Spinning between them smears the picture</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Left: looking down the beam, to scale, all four sensors 23.6 mm from the plate. Orange: light from an eye. Pale blue: rejected laser light.</text>
+<circle cx="290.0" cy="330.0" r="148.5" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<path d="M290.0 330.0L165.8 374.0L165.8 286.0Z" fill="#b6d5f8" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.75"/>
+<path d="M345.4 348.9L393.9 348.9L393.9 311.1L345.4 311.1Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M393.9 363.8L412.9 363.8L412.9 296.2L393.9 296.2Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M308.9 274.6L308.9 226.1L271.1 226.1L271.1 274.6Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M323.8 226.1L323.8 207.1L256.2 207.1L256.2 226.1Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M234.7 319.2L223.8 319.2L223.8 340.8L234.7 340.8Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M273.8 385.4L273.8 409.6L306.2 409.6L306.2 385.4Z" fill="#fdeee6" stroke="#f47230" stroke-width="1.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M255.6 378.6L324.4 378.6L324.4 281.4L255.6 281.4Z" fill="#e9eef5" stroke="#00b894" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M290.0 330.0L345.4 330.0" fill="none" stroke="#f47230" stroke-width="2.4" stroke-linejoin="round" opacity="1.0" stroke-dasharray="5 6"/>
+<circle cx="290.0" cy="330.0" r="8.0" fill="#ffffff" stroke="#257de0" stroke-width="2.2" opacity="1.0"/>
+<circle cx="290.0" cy="330.0" r="2.6" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M361.5 292.0L359.4 288.3L357.2 284.7L354.7 281.3L352.0 277.9L349.2 274.8L346.3 271.7L343.1 268.9L339.9 266.2L336.5 263.6L332.9 261.3L329.3 259.2L325.5 257.2" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M318.4 253.5L330.0 255.0L326.3 262.1Z" fill="#666666" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="446.5" y="308.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">0° infrared eyes</text>
+<text x="446.5" y="323.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Works. The plate</text>
+<text x="446.5" y="338.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">stays here</text>
+<text x="290.0" y="143.5" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">90° colour</text>
+<text x="290.0" y="158.5" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Sharp picture, but the camera beside the lens sees colour better</text>
+<text x="133.5" y="308.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">180° photodiode</text>
+<text x="133.5" y="323.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Works. The waste</text>
+<text x="133.5" y="338.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">light lands here</text>
+<text x="290.0" y="498.5" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">270° thermal</text>
+<text x="290.0" y="513.5" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">The front window blocks it: give it its own hole in the collar</text>
+<line x1="284.0" y1="336.0" x2="223.8" y2="400.0" stroke="#666666" stroke-width="1" stroke-opacity="1.0"/>
+<text x="219.8" y="411.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">beam, toward you</text>
+<text x="244.1" y="273.3" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">plate</text>
+<text x="290.0" y="548.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Ring of full cameras: Ø110 mm in Gen 1</text>
+<text x="620.0" y="92.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Smear in the eye camera, pixels</text>
+<line x1="630.0" y1="506.0" x2="966.0" y2="506.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<line x1="630.0" y1="140.0" x2="630.0" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="630.0" y="523.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">1 µs</text>
+<line x1="708.1" y1="140.0" x2="708.1" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="708.1" y="523.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10 µs</text>
+<line x1="786.2" y1="140.0" x2="786.2" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="786.2" y="523.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">100 µs</text>
+<line x1="864.4" y1="140.0" x2="864.4" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="864.4" y="523.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">1 ms</text>
+<line x1="942.5" y1="140.0" x2="942.5" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="942.5" y="523.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10 ms</text>
+<line x1="630.0" y1="506.0" x2="966.0" y2="506.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="623.0" y="510.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0.1</text>
+<line x1="630.0" y1="424.3" x2="966.0" y2="424.3" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="623.0" y="428.3" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">1</text>
+<line x1="630.0" y1="342.5" x2="966.0" y2="342.5" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="623.0" y="346.5" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">10</text>
+<line x1="630.0" y1="260.8" x2="966.0" y2="260.8" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="623.0" y="264.8" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">100</text>
+<line x1="630.0" y1="179.0" x2="966.0" y2="179.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="623.0" y="183.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">1,000</text>
+<text x="798.0" y="541.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">time the sensor collects light</text>
+<path d="M756.0 504.3L760.2 499.9L764.4 495.5L768.6 491.1L772.8 486.7L777.0 482.3L781.2 477.9L785.4 473.5L789.6 469.1L793.8 464.7L798.0 460.3L802.2 455.9L806.4 451.5L810.6 447.1L814.8 442.7L819.0 438.3L823.2 434.0L827.4 429.6L831.6 425.2L835.8 420.8L840.0 416.4L844.2 412.0L848.4 407.6L852.6 403.2L856.8 398.8L861.0 394.4L865.2 390.0L869.4 385.6L873.6 381.2L877.8 376.8L882.0 372.4L886.2 368.0L890.4 363.6L894.6 359.2L898.8 354.8L903.0 350.4L907.2 346.1L911.4 341.7L915.6 337.3L919.8 332.9L924.0 328.5L928.2 324.1L932.4 319.7L936.6 315.3L940.8 310.9L945.0 306.5L949.2 302.1L953.4 297.7L957.6 293.3L961.8 288.9L966.0 284.5" fill="none" stroke="#84b9f3" stroke-width="2.2" stroke-linejoin="round" opacity="1.0"/>
+<text x="908.8" y="336.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">15 rpm</text>
+<path d="M655.2 503.4L659.4 499.0L663.6 494.6L667.8 490.2L672.0 485.8L676.2 481.4L680.4 477.0L684.6 472.6L688.8 468.2L693.0 463.8L697.2 459.4L701.4 455.1L705.6 450.7L709.8 446.3L714.0 441.9L718.2 437.5L722.4 433.1L726.6 428.7L730.8 424.3L735.0 419.9L739.2 415.5L743.4 411.1L747.6 406.7L751.8 402.3L756.0 397.9L760.2 393.5L764.4 389.1L768.6 384.7L772.8 380.3L777.0 375.9L781.2 371.5L785.4 367.1L789.6 362.8L793.8 358.4L798.0 354.0L802.2 349.6L806.4 345.2L810.6 340.8L814.8 336.4L819.0 332.0L823.2 327.6L827.4 323.2L831.6 318.8L835.8 314.4L840.0 310.0L844.2 305.6L848.4 301.2L852.6 296.8L856.8 292.4L861.0 288.0L865.2 283.6L869.4 279.2L873.6 274.9L877.8 270.5L882.0 266.1L886.2 261.7L890.4 257.3L894.6 252.9L898.8 248.5L903.0 244.1L907.2 239.7L911.4 235.3L915.6 230.9L919.8 226.5L924.0 222.1L928.2 217.7L932.4 213.3L936.6 208.9L940.8 204.5L945.0 200.1L949.2 195.7L953.4 191.3L957.6 187.0L961.8 182.6L966.0 178.2" fill="none" stroke="#338ced" stroke-width="2.2" stroke-linejoin="round" opacity="1.0"/>
+<text x="871.5" y="268.7" font-size="11.5" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">300 rpm</text>
+<path d="M630.0 441.5L634.2 437.1L638.4 432.8L642.6 428.4L646.8 424.0L651.0 419.6L655.2 415.2L659.4 410.8L663.6 406.4L667.8 402.0L672.0 397.6L676.2 393.2L680.4 388.8L684.6 384.4L688.8 380.0L693.0 375.6L697.2 371.2L701.4 366.8L705.6 362.4L709.8 358.0L714.0 353.6L718.2 349.2L722.4 344.9L726.6 340.5L730.8 336.1L735.0 331.7L739.2 327.3L743.4 322.9L747.6 318.5L751.8 314.1L756.0 309.7L760.2 305.3L764.4 300.9L768.6 296.5L772.8 292.1L777.0 287.7L781.2 283.3L785.4 278.9L789.6 274.5L793.8 270.1L798.0 265.7L802.2 261.3L806.4 257.0L810.6 252.6L814.8 248.2L819.0 243.8L823.2 239.4L827.4 235.0L831.6 230.6L835.8 226.2L840.0 221.8L844.2 217.4L848.4 213.0L852.6 208.6L856.8 204.2L861.0 199.8L865.2 195.4L869.4 191.0L873.6 186.6L877.8 182.2L882.0 177.8L886.2 173.4L890.4 169.1L894.6 164.7L898.8 160.3L903.0 155.9L907.2 151.5L911.4 147.1L915.6 142.7" fill="none" stroke="#0e3d7e" stroke-width="2.2" stroke-linejoin="round" opacity="1.0"/>
+<text x="849.4" y="203.6" font-size="11.5" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">3,600 rpm</text>
+<line x1="630.0" y1="448.9" x2="966.0" y2="448.9" stroke="#dc3c3d" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="966.0" y="441.9" font-size="12" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">half a pixel: still sharp</text>
+<line x1="887.9" y1="136.0" x2="887.9" y2="506.0" stroke="#666666" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="3 4"/>
+<text x="883.9" y="134.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="normal">today&#x27;s flash</text>
+<line x1="948.7" y1="122.0" x2="948.7" y2="506.0" stroke="#666666" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="3 4"/>
+<text x="944.7" y="120.0" font-size="11.5" fill="#191919" text-anchor="end" font-weight="normal">thermal pixel</text>
+<line x1="24.0" y1="588.0" x2="976.0" y2="588.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="24.0" y="614.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Timing: three frames of the 60 Hz laser</text>
+<text x="210.0" y="647.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Laser picture</text>
+<text x="210.0" y="681.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Infrared flash, plate fixed</text>
+<text x="210.0" y="715.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">View, plate at 3,600 rpm</text>
+<rect x="220.0" y="634.0" width="203.8" height="18.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="431.9" y="668.0" width="30.0" height="18.0" rx="2" fill="#f47230" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<line x1="423.8" y1="630.0" x2="423.8" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<line x1="470.0" y1="630.0" x2="470.0" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<path d="M220.0 722.0L470.0 702.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M423.8 705.7L470.0 702.0" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" opacity="1.0"/>
+<rect x="470.0" y="634.0" width="203.8" height="18.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="681.9" y="668.0" width="30.0" height="18.0" rx="2" fill="#f47230" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<line x1="673.8" y1="630.0" x2="673.8" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<line x1="720.0" y1="630.0" x2="720.0" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<path d="M470.0 722.0L720.0 702.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M673.8 705.7L720.0 702.0" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" opacity="1.0"/>
+<rect x="720.0" y="634.0" width="203.8" height="18.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="931.9" y="668.0" width="30.0" height="18.0" rx="2" fill="#f47230" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<line x1="923.8" y1="630.0" x2="923.8" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<line x1="970.0" y1="630.0" x2="970.0" y2="726.0" stroke="#9a9a9a" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="3 3"/>
+<path d="M720.0 722.0L970.0 702.0" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M923.8 705.7L970.0 702.0" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" opacity="1.0"/>
+<line x1="220.0" y1="722.0" x2="970.0" y2="722.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="220.0" y="742.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">In each 3.1 ms gap a plate at 3,600 rpm sweeps the view through 67° (red). A sharp picture allows 0.8 µs of light, not 2 ms.</text>
+<text x="220.0" y="778.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Stepping to another station and back takes 218 ms. A walking head moves 0.30 m meanwhile, so step only while the picture is dark.</text>
+</svg>
