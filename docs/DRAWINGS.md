@@ -1,0 +1,293 @@
+# Technostaff: drawings and how to make the parts
+
+Twenty-six custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the shaft tube, an STL that is already lying the way it should be printed.
+
+![General arrangement](../cad/drawings/assembly.svg)
+
+Contents: [1 Change it and rebuild](#1-change-it-and-rebuild) · [2 The look](#2-the-look) · [3 The parts](#3-the-parts) · [4 Printing](#4-printing) · [5 Machining and cutting](#5-machining-and-cutting) · [6 Fasteners](#6-fasteners) · [7 Assembly order](#7-assembly-order) · [8 What was checked](#8-what-was-checked)
+
+> **Before cutting any metal:** buy the projector, both motors and the cameras first, and measure them. iFlight does not publish the GM3506's bolt pattern, so the motor mounts have slots for bolt circles from 18 to 26 mm. Drill round holes once you have measured.
+
+---
+
+## 1. Change it and rebuild
+
+Every shared dimension is in [`cad/scad/params.scad`](../cad/scad/params.scad). Change a number there, then:
+
+```
+python3 cad/generate_parts.py           # all parts, about 25 s
+python3 cad/generate_parts.py spindle   # just one
+python3 -m cad.weights --write          # refresh the tables in these documents
+```
+
+This needs Python only. The generator reads the `.scad` files itself, builds the solids, and stops if any part is not one closed body or is too big for a 220 mm printer.
+
+**The files have not been opened in OpenSCAD, because it is not installed here.** They use only ordinary OpenSCAD features, and the generator reads the same text, so they should open as they are. If OpenSCAD ever shows a different shape, trust neither until you know why.
+
+For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resize themselves to the thinner tube. The number of battery sleds and ballast rings is set at the top of [`assembly.scad`](../cad/scad/assembly.scad).
+
+---
+
+## 2. The look
+
+The staff should read as one quiet instrument: a cylinder on a cylinder on a cylinder.
+
+![Whole staff, head, and head with the shroud off](../cad/renders/overview.png)
+
+- **Three diameters only:** 140 mm head, 76 mm body, 51 mm shaft. Each step is square and has a fine edge break.
+- **Two colours:** light grey outside, matt black for whatever moves or touches the floor. The emergency stop is the only red.
+- **Nothing decorative.** Every opening on the outside is a lens, a sensor, a light or a screw.
+- **Few visible fasteners.** The shroud's screws are underneath it. The screws that hold the shaft are flush and small.
+
+The five legs fold up against the shaft. The lid that covers the ballast also locks them: lift it, turn it 36°, and they are free.
+
+![The foot from above and below](../cad/renders/foot.png)
+
+---
+
+## 3. The parts
+
+### a. Crown shroud and pan stage
+
+<!-- table: drawn: a -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Crown head shroud | [drawing](../cad/drawings/crown_shell.svg) · [stl](../cad/stl/crown_shell.stl) · [scad](../cad/scad/crown_shell.scad) | 1 | ASA, light grey | 3D print, upside down, on its roof, 25% infill | 120.8 × 139.7 × 196 | 278 | Window opening ±0.3 | 5.5 × 0.125 in 6061 tube with a bonded 4 mm roof disc |
+| Head base | [drawing](../cad/drawings/head_base.svg) · [stl](../cad/stl/head_base.stl) · [scad](../cad/scad/head_base.scad) | 1 | 6061-T6 aluminium | CNC | 117.1 × 132.2 × 10 | 169 | Bore and boss ±0.05, flat within 0.1 | PA12-CF print for bench tests |
+| Pan spindle | [drawing](../cad/drawings/spindle.svg) · [stl](../cad/stl/spindle.stl) · [scad](../cad/scad/spindle.scad) | 1 | 6061-T6 aluminium | CNC | 48 × 48 × 66 | 113 | Bearing seats g6 | PA12-CF print for bench tests |
+| Bearing cap | [drawing](../cad/drawings/bearing_cap.svg) · [stl](../cad/stl/bearing_cap.stl) · [scad](../cad/scad/bearing_cap.scad) | 1 | ASA, matt black | 3D print, flat, 100% infill | 66 × 66 × 3 | 3.4 | ±0.2 | 3 mm 6061, laser cut |
+| Pan housing | [drawing](../cad/drawings/pan_housing.svg) · [stl](../cad/stl/pan_housing.stl) · [scad](../cad/scad/pan_housing.scad) | 1 | ASA, light grey | 3D print, upright, 40% infill | 76 × 76 × 100 | 125 | Bearing seats +0.05/0 | 6061, turned |
+<!-- end -->
+
+The shroud has one flat face, closed by a single sheet of anti-reflection glass from rim to roof. Nothing crosses the window. It fits a stock tube size, so an aluminium one can be made from 5.5 × 0.125 in tube without redrawing anything else.
+
+### b. Projector, filter and tilt mirror
+
+<!-- table: drawn: b -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Projector cradle | [drawing](../cad/drawings/projector_cradle.svg) · [stl](../cad/stl/projector_cradle.stl) · [scad](../cad/scad/projector_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 38.9 × 53.2 × 54 | 54.8 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
+| Projector clamp bar | [drawing](../cad/drawings/module_clamp.svg) · [stl](../cad/stl/module_clamp.stl) · [scad](../cad/scad/module_clamp.scad) | 2 | PA12-CF nylon | 3D print, flat, 100% infill | 45.6 × 7 × 3 | 0.9 | ±0.2 | — |
+| Filter holder, OD 0.5 | [drawing](../cad/drawings/filter_holder.svg) · [stl](../cad/stl/filter_holder.stl) · [scad](../cad/scad/filter_holder.scad) | 1 | ASA, matt black | 3D print, on the side facing the camera, 100% infill, with a brim | 29.6 × 16.4 × 43.7 | 12.3 | Glass seat +0.2/0 | — |
+| Tilt mirror carrier | [drawing](../cad/drawings/mirror_carrier.svg) · [stl](../cad/stl/mirror_carrier.stl) · [scad](../cad/scad/mirror_carrier.scad) | 1 | PA12-CF nylon | 3D print, on its near edge, tray upright, 40% infill, with a brim | 33 × 88.4 × 78.1 | 24.1 | Mirror pocket +0.2/0, cheeks parallel within 0.2 | — |
+| Trunnion pin | [drawing](../cad/drawings/trunnion_pin.svg) · [stl](../cad/stl/trunnion_pin.stl) · [scad](../cad/scad/trunnion_pin.scad) | 1 | 6061-T6 aluminium | CNC | 12 × 12 × 12.2 | 1.8 | Journal g6, spigot h7 | brass |
+| Yoke arm, motor side | [drawing](../cad/drawings/yoke_motor_arm.svg) · [stl](../cad/stl/yoke_motor_arm.stl) · [scad](../cad/scad/yoke_motor_arm.scad) | 1 | PA12-CF nylon | 3D print, on its outer face, 60% infill | 31.2 × 119.6 × 18.6 | 14.7 | Tilt axis height ±0.1 | 6061 |
+| Yoke arm, bearing and encoder side | [drawing](../cad/drawings/yoke_bearing_arm.svg) · [stl](../cad/stl/yoke_bearing_arm.stl) · [scad](../cad/scad/yoke_bearing_arm.scad) | 1 | PA12-CF nylon | 3D print, on its inner face, 60% infill | 34 × 121 × 18.5 | 21 | Bearing seat +0.03/0 | 6061 |
+<!-- end -->
+
+The projector stands on two pins in its own locating holes, which puts its scanner on the pan axis. The OD 0.5 filter sits 8 mm above the projector's exit, in a holder that overlaps the projector so that no light gets past the glass. The mirror's silvered face lies exactly on the tilt axis. Hard stops at ±55° of beam elevation are moulded into the bearing arm.
+
+**The filter holder is a safety part.** Bond the glass all round, fit both pins, and check in the dark that nothing leaks.
+
+### c. Beam camera mount
+
+<!-- table: drawn: c -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Beam camera bracket | [drawing](../cad/drawings/camera_bracket.svg) · [stl](../cad/stl/camera_bracket.stl) · [scad](../cad/scad/camera_bracket.scad) | 1 | PA12-CF nylon | 3D print, on its side, 60% infill | 49.1 × 25.6 × 27.7 | 6.4 | Lens axis ±0.3 | — |
+<!-- end -->
+
+The camera looks up into the same mirror, 22 mm from the scanner along the tilt axis and level with it. It has no adjusters, because calibration measures the remaining error better than a screw could remove it.
+
+### d. 360° camera and lens ring
+
+<!-- table: drawn: d -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| 360° camera ring and lens mount | [drawing](../cad/drawings/camera_ring.svg) · [stl](../cad/stl/camera_ring.stl) · [scad](../cad/scad/camera_ring.scad) | 1 | ASA, light grey | 3D print, upright, 40% infill | 76 × 76 × 132 | 152 | Tube socket +0.1/0 | — |
+| Camera core | [drawing](../cad/drawings/camera_core.svg) · [stl](../cad/stl/camera_core.stl) · [scad](../cad/scad/camera_core.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its wings, 60% infill | 53.39 × 53.39 × 32 | 10.5 | Board posts coplanar within 0.1 per side | — |
+<!-- end -->
+
+The four cameras are fitted to the core on the bench, so their positions can be checked before anything hides them. The lenses screw in last, from outside.
+
+### e. Shaft: battery, safety switch and compute sleds
+
+<!-- table: drawn: e -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Battery sled, four cells | [drawing](../cad/drawings/battery_sled.svg) · [stl](../cad/stl/battery_sled.stl) · [scad](../cad/scad/battery_sled.scad) | 2 | PA12-CF nylon | 3D print, on its flat back, 40% infill | 152 × 46.4 × 30.4 | 57.6 | Outside Ø46.4 +0/-0.3 | — |
+| Safety switch sled | [drawing](../cad/drawings/safety_sled.svg) · [stl](../cad/stl/safety_sled.stl) · [scad](../cad/scad/safety_sled.scad) | 1 | PA12-CF nylon | 3D print, upright, on its disc, 40% infill, with a brim | 46.4 × 46.4 × 130 | 28.9 | Outside Ø46.4 +0/-0.3 | — |
+| Compute sled | [drawing](../cad/drawings/compute_sled.svg) · [stl](../cad/stl/compute_sled.stl) · [scad](../cad/scad/compute_sled.scad) | 1 | PA12-CF nylon | 3D print, upright, on its disc, 40% infill, with a brim | 46.4 × 46.4 × 200 | 45.5 | Outside Ø46.4 +0/-0.3 | — |
+| Heat shoe | [drawing](../cad/drawings/heat_shoe.svg) · [stl](../cad/stl/heat_shoe.stl) · [scad](../cad/scad/heat_shoe.scad) | 1 | 6061-T6 aluminium | CNC | 12.55 × 41.64 × 60 | 59.7 | Round face ±0.05 | — |
+| Switch saddle | [drawing](../cad/drawings/switch_saddle.svg) · [stl](../cad/stl/switch_saddle.stl) · [scad](../cad/scad/switch_saddle.scad) | 2 | ASA, matt black | 3D print, seat down, 100% infill | 24 × 24 × 4.21 | 0.6 | Bore ±0.2 | — |
+| Shaft tube | [drawing](../cad/drawings/shaft_tube.svg) · [scad](../cad/scad/shaft_tube.scad) | 1 | 6061-T6 aluminium | cut and drill | 50.8 × 50.8 × 1318 | 904 | Holes ±0.2 | 2 × 0.049 in tube for the light staff |
+<!-- end -->
+
+![Battery and safety sleds on the left, compute sled on the right](../cad/renders/shaft_inside.png)
+
+- **Battery:** each sled holds four cells and is tied to the next by an M3 rod. The stack slides out through the foot.
+- **Safety:** the normally-off relay stands in a cut-out that grips it on four sides. The controller, fuse and battery protection share the sled.
+- **Compute:** the heat shoe presses the processor's heat into the shaft wall, and its two screws also hold the sled in place.
+- **Strain relief:** every sled has cable notches with tie slots at its end. Tie the cable there before it reaches a connector.
+
+### f. Foot, ballast and service cap
+
+<!-- table: drawn: f -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Foot hub | [drawing](../cad/drawings/foot_hub.svg) · [stl](../cad/stl/foot_hub.stl) · [scad](../cad/scad/foot_hub.scad) | 1 | ASA, matt black | 3D print, upright, 40% infill | 164 × 164 × 76 | 308 | Tube socket +0.1/0 | — |
+| Foot lid | [drawing](../cad/drawings/foot_lid.svg) · [stl](../cad/stl/foot_lid.stl) · [scad](../cad/scad/foot_lid.scad) | 1 | ASA, matt black | 3D print, flat, countersinks up, 100% infill | 163.7 × 164 × 4 | 71.2 | ±0.2 | 4 mm 6061, laser cut |
+| Folding leg | [drawing](../cad/drawings/foot_leg.svg) · [stl](../cad/stl/foot_leg.stl) · [scad](../cad/scad/foot_leg.scad) | 5 | A36 mild steel plate | laser or waterjet | 222 × 42 × 8 | 252 | Pivot hole +0.1/0 | 8 mm 6061 for the light build |
+| Ballast ring | [drawing](../cad/drawings/ballast_ring.svg) · [stl](../cad/stl/ballast_ring.stl) · [scad](../cad/scad/ballast_ring.scad) | 2 | A36 mild steel plate | laser or waterjet | 118 × 118 × 9.52 | 620 | ±0.2 | — |
+| Service and charging cap | [drawing](../cad/drawings/service_endcap.svg) · [stl](../cad/stl/service_endcap.stl) · [scad](../cad/scad/service_endcap.scad) | 1 | ASA, matt black | 3D print, outer face down, 60% infill, support in the socket well only | 64 × 64 × 26 | 27.6 | Plug Ø46.6 +0/-0.2 | — |
+<!-- end -->
+
+The charging socket is underneath on purpose. The staff has to lie down to charge, and the plug breaks the laser's enable loop.
+
+---
+
+## 4. Printing
+
+### Materials and settings
+
+| | ASA | PA12-CF |
+|---|---|---|
+| Used for | Everything you see | Sleds, yoke, carrier, brackets |
+| Why | Weatherproof and matt; keeps its shape in a hot car | Stiff, and does not creep under the motors |
+| Nozzle | 0.4 mm, 240–260 °C | 0.4 mm **hardened**, 270–300 °C |
+| Bed | 95–105 °C | 40–60 °C |
+| Enclosure | Closed, fan off or low | Closed, fan off |
+| Layer | 0.2 mm; 0.12 mm for the crown roof | 0.2 mm |
+| Walls | 4 lines (1.8 mm) | 4 lines (1.8 mm) |
+| Before printing | Dry it if it strings: 7 h at 70 °C | Dry 12 h at 80 °C, and print from a heated dry box |
+
+Infill and orientation are in the tables above. These settings are the middle of what makers publish, and makers differ, so follow the maker of your filament: Polymaker for [ASA](https://wiki.polymaker.com/the-basics/3d-printing-materials/asa) and [PA12-CF](https://wiki.polymaker.com/polymaker-products/polymaker-filaments/fiberon-tm/fiberon-tm-pa12-cf10), or [Flashforge PA12-CF](https://enterprise.flashforge.com/products/pa12-cf) for drying. PETG will do for a first fit check of everything except the projector parts, which get too warm for it.
+
+Carbon-filled nylon can conduct a little. Leave the cells' sleeves on, and put a fibre ring under each positive end.
+
+Only the service cap needs support, inside its socket well. The tall sleds and the two thin upright parts want a brim. The largest print is the crown shroud at 140 × 121 × 196 mm.
+
+### Tolerances to design and check by
+
+| Process | Expect | Set in `params.scad` |
+|---|---|---|
+| **FDM, tuned desktop printer** | ±0.2 mm up to 100 mm, ±0.3 mm beyond; holes print 0.1–0.3 mm small | As supplied: sliding fits have 0.25 mm a side |
+| **MJF, PA12** | ±0.3 mm up to 100 mm, ±0.4% beyond ([JLC3DP](https://jlc3dp.com/fr/capabilities/3d-printing-service/multi-jet-fusion)) | `fit_slide` 0.30; ream the bearing seats |
+| **SLS, PA12** | about the same as MJF | `fit_slide` 0.35; ream the bearing seats |
+
+For MJF or SLS, order plain PA12 dyed black in place of both materials. No part has a closed cavity, so none needs an escape hole for powder. Ask for the crown shroud to be packed upright, because its large flat face can bow.
+
+**Make these test pieces first.** They cost an evening and can save a week.
+
+1. A 10 mm ring of each bearing seat: 52 and 58 mm in the pan housing, 16 mm in the yoke arm. The bearing should push in by thumb.
+2. The bottom 30 mm of the camera ring, on the real tube.
+3. One battery sled. Cells should drop in with their sleeves on, and the sled should slide through the whole tube.
+4. The filter holder with its glass.
+
+### Inserts
+
+Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Set them with the iron at about the print temperature, straight, and 0.2 mm below the surface.
+
+---
+
+## 5. Machining and cutting
+
+Five parts are machined from 6061-T6. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+
+| | |
+|---|---|
+| General tolerance | [ISO 2768-m](https://hubs.com/knowledge-base/cnc-machining-iso-based-tolerances-and-finishes): ±0.1 mm up to 6 mm, ±0.2 to 30, ±0.3 to 120, ±0.5 to 400 |
+| Bearing seats on the spindle | Ø40 and Ø45 g6 (−0.009 / −0.025), concentric within 0.03 |
+| Trunnion pin | Journal Ø8 g6 (−0.005 / −0.014); spigot Ø8 h7 (0 / −0.015) |
+| Projector locating pins | Holes Ø2.0 H7 (+0.010 / 0), pitch 30.50 ±0.05 |
+| Heat shoe | Round face ±0.05 on radius, then lapped to the tube |
+| Flatness of the head base | 0.1 mm |
+| Finish | Machined, 1.6 µm on seats; black anodise. Mask the bearing seats, or allow 0.01 mm a side for the coating |
+| Edges | Break 0.2 to 0.4 mm |
+
+**Threads** are ISO metric coarse, class 6H. ISO 2768 does not cover threads, so [write the class on the order](https://www.pcbway.com/helpcenter/cnc_engineering_questions/CNC_Thread_Standards__Types__Tap_Drill_Sizes__and_Drawing_Guidelines.html).
+
+| Thread | Tapping drill | Where | Depth |
+|---|---|---|---|
+| M1.6 | 1.25 | Projector cradle, video board | 4 |
+| M2.5 | 2.05 | Projector cradle, clamps and filter holder | 8 |
+| M3 | 2.5 | Head base, spindle, trunnion pin | through, 8 and 5 |
+| M4 | 3.3 | Heat shoe | through |
+| M5 | 4.2 | Leg tips, for the rubber feet | 10 |
+
+**Cut parts.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
+
+**Shaft tube.** Cut to 1318 mm, square within 0.2 mm. Wrap a paper template round it to mark the holes. Deburr the bore thoroughly, because battery sleeves slide past every hole.
+
+---
+
+## 6. Fasteners
+
+In the order they go in. The tests slide a driver as wide as each screw's head along its path, past everything already fitted.
+
+<!-- table: fasteners -->
+| Step | Joint | Screw | Qty | Into |
+|---:|---|---|---:|---|
+| 1 | Ring cameras to the camera core | M2 × 6 self-tapping | 16 | plastic |
+| 2 | Pan motor to the pan housing | M3 × 8 pan head | 4 | motor |
+| 3 | Pan housing and camera core to the camera ring | M3 × 16 countersunk | 4 | heat-set insert |
+| 4 | Pan spindle to the motor's rotor | M2.5 × 10 socket head | 4 | motor |
+| 5 | Bearing cap | M2.5 × 8 self-tapping | 6 | plastic |
+| 6 | Head base to the spindle | M3 × 12 countersunk | 6 | tapped 6061 |
+| 7 | Projector cradle to the head base | M3 × 8 socket head, washer | 3 | tapped 6061 |
+| 8 | Clamp bars over the projector | M2.5 × 10 pan head | 4 | tapped 6061 |
+| 9 | Filter holder to the cradle | M2.5 × 20 socket head | 2 | tapped 6061 |
+| 10 | Camera bracket to the head base | M3 × 8 socket head, washer | 2 | tapped 6061 |
+| 11 | Tilt motor to its yoke arm | M3 × 6 pan head | 4 | motor |
+| 12 | Yoke arms to the head base | M3 × 10 countersunk | 4 | heat-set insert |
+| 13 | Crown shroud to the head base | M3 × 10 countersunk | 4 | heat-set insert |
+| 14 | Heat shoe, through the shaft | M4 × 12 countersunk | 2 | tapped 6061 |
+| 15 | Camera ring to the shaft | M4 × 12 countersunk | 3 | rivet nut |
+| 16 | Foot hub to the shaft | M4 × 10 countersunk | 3 | rivet nut |
+| 17 | Foot lid | M3 × 10 countersunk | 5 | heat-set insert |
+| 18 | Service cap | M3 × 10 self-tapping, countersunk | 3 | plastic |
+<!-- end -->
+
+Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 on the video board, 4 × M2.5 from the mirror carrier to the tilt motor (use a short hex key, before the mirror goes in), one M3 through the carrier into the trunnion pin, the M3 battery tie rod, and five 6 × 40 mm pivot pins with M5 grub screws. Use blue threadlocker only where metal meets metal: the spindle, head base and heat shoe. **Keep it off ASA, which it can crack**, and away from the mirror. For screws that pass through plastic, use nylon-patch screws or a dab of nail varnish on the head.
+
+---
+
+## 7. Assembly order
+
+**Pan stage, on the bench**
+
+1. Fit the four cameras to the core and slide the hub board down its grooves in the camera ring. Drop the core in.
+2. Glue the eight distance sensors behind their cones. Fit the pan motor from below.
+3. Set the pan housing on the camera ring. Drive the four long screws down the channels in its wall.
+4. Fit the lower bearing, the spindle, the upper bearing and its cap. Wind the flat cable into the space between the bearings with the head at the middle of its travel.
+
+**Head**
+
+5. Screw the head base to the spindle. It clamps the upper bearing.
+6. Fit the cradle, projector, video board, filter and beam camera.
+7. Bolt the tilt motor to its yoke arm. Screw the mirror carrier to the motor's rotor, and the trunnion pin to the carrier. Bond the mirror last, silvered face down on a clean lens tissue over a flat plate.
+8. Slip the bearing arm over the trunnion pin, then screw both arms to the base from below. Check by hand that it moves freely to both stops.
+9. Bond the glass to the shroud and lower the shroud over the head.
+
+**Shaft and foot**
+
+10. Fit the rivet nuts, then slide the compute sled in from the top. Pull it to the wall with the heat shoe's screws.
+11. Fit the key switch and emergency stop on their saddles. Join the pan stage to the shaft.
+12. Fit the foot hub, ballast, legs and lid. Slide the battery and safety stack in from below, **with the main fuse out**, and close the service cap.
+
+**Do not fit the projector's supply until the safety controller passes its wire-pull test** in [section 8 of the architecture](ARCHITECTURE.md#8-build-plan-and-bom).
+
+---
+
+## 8. What was checked
+
+Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pytest`.
+
+| Check | Result |
+|---|---|
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 25 |
+| Every printed part fits a 220 × 220 × 220 mm printer | Yes |
+| Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
+| No two parts occupy the same space, with the mirror and head at several angles | Yes |
+| The mirror meets a hard stop just past ±55° of beam elevation | Yes |
+| A driver reaches every screw at the moment it is fitted | Yes. The first version of the pan housing failed this |
+| The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
+| The four ring cameras see past the staff | Clear to ±71.9° |
+| Sizes agree with the simulator, the architecture and the parts list | Yes |
+
+**What no test can say**
+
+- Nothing has been printed, machined or assembled. The bought parts are stand-ins drawn from data sheets, and some of their sizes are estimates.
+- Cables are not modelled. The channels for them are sized by eye.
+- The motor drivers are not modelled. One goes on the head base behind the projector, the other in the camera ring under the hub board.
+- Strength was estimated by hand for the foot lid only: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.

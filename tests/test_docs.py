@@ -14,17 +14,25 @@ DOC = (ROOT / "docs" / "ARCHITECTURE.md").read_text()
 REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 
 
-@pytest.mark.parametrize("name", ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md"])
+PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md"]
+
+
+def anchors(text):
+    return {re.sub(r"[^\w\- ]", "", h.lower()).strip().replace(" ", "-")
+            for h in re.findall(r"^#+ (.+)$", text, re.M)}
+
+
+@pytest.mark.parametrize("name", PAGES)
 def test_relative_links_resolve(name):
     page = ROOT / name
     text = page.read_text()
-    anchors = {re.sub(r"[^\w\- ]", "", h.lower()).strip().replace(" ", "-")
-               for h in re.findall(r"^#+ (.+)$", text, re.M)}
     for target in re.findall(r"\]\(([^)\s]+)\)", text):
         if target.startswith("#"):
-            assert target[1:] in anchors, target
+            assert target[1:] in anchors(text), target
         elif not target.startswith("http"):
-            assert (page.parent / target.split("#")[0]).exists(), target
+            path, _, part = target.partition("#")
+            assert (page.parent / path).exists(), target
+            assert not part or part in anchors((page.parent / path).read_text()), target
 
 
 @pytest.mark.parametrize("phase, contingency", [("Phase 0", 1.15), ("Phase 1", 1.20)])

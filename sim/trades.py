@@ -129,6 +129,13 @@ def bending_mode_hz(od: float, wall: float, length: float, tip_mass: float,
     return math.sqrt(3.0 * modulus * inertia / length**3 / (tip_mass + 0.24 * tube)) / (2 * math.pi)
 
 
+def shaft_mode_hz() -> float:
+    """First mode of the drawn shaft with its own head and camera collar on top."""
+    (head, z_head), (ring, z_ring) = MASSES["head and pan stage"], MASSES["camera collar"]
+    tip = head + ring
+    return bending_mode_hz(0.0508, 1.651e-3, (head * z_head + ring * z_ring) / tip, tip)
+
+
 # --- heat ---------------------------------------------------------------------------
 
 def shaft_rise(watts: float, od: float = 0.0508, wall: float = 1.65e-3,
@@ -167,9 +174,11 @@ LOADS_W = {  # typical, playing content
     "compute module (CM5)": 7.0,
     "neural accelerator (Hailo-8)": 3.0,
     "camera ring (4x OV9281 + hub)": 1.6,
-    "940 nm flood ring (pulsed)": 2.0,
+    "beam-side camera (USB)": 0.5,
+    "850 nm flood ring (pulsed)": 2.0,
     "pan + tilt gimbal drives": 2.0,
-    "safety MCU, IMU, ToF, fan": 1.0,
+    "time-of-flight ring (8, continuous)": 2.5,
+    "safety MCU, relay coil, fan": 1.1,
 }
 
 
@@ -179,13 +188,16 @@ def runtime_hours(cells: int = 8, wh_per_cell: float = 18.0, usable: float = 0.8
     return cells * wh_per_cell * usable * conversion / load
 
 
-MASSES = {  # Phase 1 estimate: part -> (kg, height of its centre)
-    "crown (head, mirror, motors, shroud)": (0.65, 1.62),
-    "camera ring": (0.20, 1.42),
-    "compute + carrier": (0.25, 1.05),
-    "shaft tube": (1.00, 0.80),
-    "battery 4S2P + BMS": (0.72, 0.35),
-    "foot + ballast": (3.00, 0.03),
+# The Balanced staff in docs/bom.csv: section -> (kg, height of its centre).
+# `python3 -m cad.weights` prints these lines; a test compares them.
+MASSES = {
+    "head and pan stage": (1.274, 1.573),
+    "camera collar": (0.266, 1.383),
+    "compute bay": (0.185, 1.016),
+    "shaft tube": (0.904, 0.676),
+    "grip, switches, wiring": (0.281, 0.904),
+    "battery and safety bay": (0.826, 0.220),
+    "foot and ballast": (2.984, 0.024),
 }
 
 
@@ -273,7 +285,7 @@ def report() -> dict:
         "mechanics": {
             "stability_3_feet_0.20m": tip_over(MASSES, 0.20, feet=3),
             "stability_5_feet_0.28m": tip_over(MASSES, 0.28, feet=5),
-            "bending_mode_hz": bending_mode_hz(0.0508, 1.65e-3, 1.55, 0.85),
+            "bending_mode_hz": shaft_mode_hz(),
         },
         "heat": {
             "shaft_rise_K_by_watts": {str(w): shaft_rise(w) for w in (8, 11, 15, 25)},

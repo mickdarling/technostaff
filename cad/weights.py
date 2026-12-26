@@ -1,0 +1,510 @@
+"""Weight, balance, heat, runtime and cost of the staff, from its parts list.
+
+    python3 -m cad.weights            # print every table
+    python3 -m cad.weights --write    # and put them into the documents that quote them
+
+``docs/bom.csv`` holds one row per part with its price, weight, height on the staff
+and how many each variant uses. Everything here is worked out from that file.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+from sim import trades
+
+from . import fasteners
+from .assembly import dims
+from .parts import MATERIALS, PARTS
+
+ROOT = Path(__file__).resolve().parent.parent
+BOM = ROOT / "docs" / "bom.csv"
+MANIFEST = ROOT / "cad" / "manifest.json"
+PAGES = tuple(ROOT / "docs" / n for n in ("BOM_AND_WEIGHTS.md", "ARCHITECTURE.md", "DRAWINGS.md"))
+
+VARIANTS = ("light", "balanced", "heavy")
+NAMES = {"light": "Lightweight Handheld", "balanced": "Balanced Everyday", "heavy": "Heavy-Duty Long-Runtime"}
+CELLS_PER_SLED = 4
+FEET = 5
+PUSH_HEIGHT = 1.5  # m, a shoulder or an outstretched hand
+LEAN = 30.0  # degrees, a natural pointing tilt when carried
+
+
+@dataclass(frozen=True)
+class Tube:
+    """A shaft material. Stiffness in GPa, conductivity in W/mK, sizes in mm."""
+
+    name: str
+    od: float
+    bore: float
+    g_per_m: float
+    modulus: float
+    along: float  # conductivity along the shaft
+    through: float  # and through its wall
+    price: float  # for the length needed
+    verdict: str
+
+    @property
+    def wall(self) -> float:
+        return 0.5 * (self.od - self.bore)
+
+    @property
+    def density(self) -> float:  # kg/m3
+        return self.g_per_m * 1e-3 / (math.pi / 4 * (self.od**2 - self.bore**2) * 1e-6)
+
+
+def pipe(od: float, bore: float, density: float) -> float:
+    """Grams per metre of a tube, density in g/cm3."""
+    return math.pi / 4 * (od**2 - bore**2) * density
+
+
+# Properties are ordinary handbook figures for the material, not a maker's data for that tube.
+TUBES = {
+    "al065": Tube("6061-T6, 2 × 0.065 in", 50.8, 47.498, pipe(50.8, 47.498, 2.70), 69, 167, 167, 29.86,
+                  "**Balanced and Heavy.** Cheapest, and the wall is the heat sink"),
+    "al049": Tube("6061-T6, 2 × 0.049 in", 50.8, 48.311, pipe(50.8, 48.311, 2.70), 69, 167, 167, 105.60,
+                  "**Light.** Saves 217 g; dents more easily"),
+    "carbon": Tube("Carbon, roll-wrapped, 2 × 1/16 in", 50.8, 47.625, 385, 70, 5, 0.7, 263.26,
+                   "Lightest and stiff, but it insulates the computer. Only with a vented, fan-cooled bay"),
+    "titanium": Tube("Titanium grade 2, 2 × 0.035 in", 50.8, 49.0, 625, 105, 16, 16, 385,
+                     "Tough, handsome and warm to hold. Conducts too little to cool the computer"),
+    "walnut": Tube("Walnut, bored or staved", 63.5, 48.0, pipe(63.5, 48.0, 0.61), 11.6, 0.15, 0.15, 90,
+                   "Beautiful, fat, moves with humidity, and insulates. Use it for a grip sleeve instead"),
+    "ash": Tube("Ash, bored or staved", 63.5, 48.0, pipe(63.5, 48.0, 0.67), 12.0, 0.17, 0.17, 80,
+                "As walnut, a little stiffer and heavier"),
+    "pa12cf": Tube("PA12-CF, seven printed sections", 54.0, 47.5, pipe(54.0, 47.5, 1.06), 4.0, 0.5, 0.3, 130,
+                   "A wobbly mast with six joints. Good for the sleds and yoke, wrong for the shaft"),
+    "asa": Tube("ASA, seven printed sections", 54.0, 47.5, pipe(54.0, 47.5, 1.07), 2.0, 0.17, 0.17, 20,
+                "Mock-ups only"),
+}
+SHAFT = {"light": "al049", "balanced": "al065", "heavy": "al065"}
+TUBE_LENGTH = 1.318  # m
+
+
+# --- the parts list -----------------------------------------------------------------
+
+@lru_cache(maxsize=None)
+def bom() -> tuple[dict, ...]:
+    """Rows of ``docs/bom.csv`` with numbers as numbers; blanks become None."""
+    out = []
+    with BOM.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            for key in ("price_usd", "mass_g", "power_w", "height_mm"):
+                row[key] = float(row[key]) if row[key] else None
+            for key in (*VARIANTS, "bench"):
+                row[key] = int(row[key])
+            out.append(row)
+    return tuple(out)
+
+
+def used(variant: str) -> list[dict]:
+    return [r for r in bom() if r[variant]]
+
+
+def sleds(variant: str) -> int:
+    return sum(r[variant] for r in bom() if r["id"] == "cell") // CELLS_PER_SLED
+
+
+def height(row: dict, variant: str) -> float:
+    """Metres above the floor. The battery grows upward and lifts the safety bay."""
+    d, n = dims(), sleds(variant)
+    if row["stack"] == "cells":
+        return 1e-3 * (d["battery_z"] + 0.5 * n * d["battery_len"])
+    z = row["height_mm"]
+    if row["stack"] == "above":
+        z += (n - 2) * d["battery_len"]  # the file gives heights for two sleds
+    return 1e-3 * z
+
+
+def masses(variant: str) -> dict[str, tuple[float, float]]:
+    """Part -> (kg for all pieces, metres above the floor)."""
+    return {r["id"]: (1e-3 * r["mass_g"] * r[variant], height(r, variant)) for r in used(variant)}
+
+
+def cost(variant: str) -> float:
+    return sum(r["price_usd"] * r[variant] for r in used(variant))
+
+
+def load(variant: str = "balanced") -> float:
+    return sum(r["power_w"] * r[variant] for r in used(variant))
+
+
+def sections(variant: str = "balanced") -> dict[str, tuple[float, float]]:
+    """Weights gathered into the rows of ``sim.trades.MASSES``."""
+    head, ring, compute, shaft, loose, battery, foot = trades.MASSES
+    groups: dict[str, list] = {name: [] for name in trades.MASSES}
+    for r in used(variant):
+        kg, z = masses(variant)[r["id"]]
+        if r["id"].startswith("shaft_tube"):
+            key = shaft
+        elif r["subsystem"] == "Foot" or r["id"] in ("service_endcap", "charge_socket"):
+            key = foot
+        elif r["stack"] or r["id"] == "safety_sled":
+            key = battery
+        elif r["subsystem"] in ("Shaft", "Laser safety") and z < 1.45 or r["id"] == "charger":
+            key = loose
+        else:
+            key = head if z > 1.445 else ring if z > 1.3 else compute
+        groups[key].append((kg, z))
+    out = {}
+    for name, got in groups.items():
+        kg = sum(m for m, _ in got)
+        out[name] = (kg, sum(m * z for m, z in got) / kg)
+    return out
+
+
+# --- balance and handling --------------------------------------------------------------
+
+def grip_height() -> float:
+    """Middle of the grip wrap, metres."""
+    return next(1e-3 * r["height_mm"] for r in bom() if r["id"] == "grip_wrap")
+
+
+def handling(parts: dict[str, tuple[float, float]]) -> dict[str, float]:
+    """How it carries and stands. One hand holds the grip when it is carried."""
+    d, grip = dims(), grip_height()
+    standing = trades.tip_over(parts, 1e-3 * d["leg_reach"], FEET, PUSH_HEIGHT)
+    kg, cg = standing["mass_kg"], standing["cg_m"]
+    return standing | {
+        "grip_to_cg_m": grip - cg,
+        "lean_torque_Nm": kg * trades.G * abs(grip - cg) * math.sin(math.radians(LEAN)),
+        "swing_inertia_kgm2": sum(m * (z - grip) ** 2 for m, z in parts.values()),
+        "above_grip_kg": sum(m for m, z in parts.values() if z > grip),
+    }
+
+
+def bending(parts: dict[str, tuple[float, float]], tube: Tube) -> float:
+    """First sway mode in Hz, foot held rigid. Joints make the real one lower."""
+    top = 1e-3 * dims()["collar_z"]
+    head = [(m, z) for m, z in parts.values() if z > top]
+    kg = sum(m for m, _ in head)
+    return trades.bending_mode_hz(1e-3 * tube.od, 1e-3 * tube.wall, sum(m * z for m, z in head) / kg, kg,
+                                  1e9 * tube.modulus, tube.density)
+
+
+def with_tube(variant: str, tube: Tube) -> dict[str, tuple[float, float]]:
+    """The variant's weights with another shaft."""
+    parts = {k: v for k, v in masses(variant).items() if not k.startswith("shaft_tube")}
+    d = dims()
+    return parts | {"shaft_tube": (1e-3 * tube.g_per_m * TUBE_LENGTH, 1e-3 * (d["tube_z"] + d["tube_top_z"]) / 2)}
+
+
+# --- heat --------------------------------------------------------------------------------
+
+STILL_AIR = 9.0  # W/m2K, natural convection plus radiation from a painted surface
+STIRRED_AIR = 25.0  # the same with a small fan running
+
+
+def compute_watts(variant: str = "balanced") -> float:
+    """Heat made in the compute bay: the boards, the fan and 10% lost in regulators."""
+    boards = sum(r["power_w"] * r[variant] for r in used(variant) if r["subsystem"] == "Compute")
+    return boards + 0.1 * load(variant)
+
+
+def bay_rise(tube: Tube, watts: float) -> float:
+    """Heat shoe temperature above the room, K, by conduction through the shaft alone."""
+    d = dims()
+    contact = 1e-6 * d["shoe_len"] * 2 * d["shoe_r"] * math.asin(20.82 / d["shoe_r"])
+    outside = trades.shaft_rise(watts, 1e-3 * tube.od, 1e-3 * tube.wall, tube.along, 1e-3 * d["shoe_len"])
+    return outside + watts * 1e-3 * tube.wall / (tube.through * contact)
+
+
+@dataclass(frozen=True)
+class Shell:
+    """What the crown shroud is made of."""
+
+    name: str
+    density: float
+    conductivity: float
+    price: float
+    verdict: str
+    bonded: bool = False  # metal to metal with the head base, so the shroud is a heat sink
+    stirred: bool = False  # a second small fan moves the air inside the head
+
+
+SHELLS = {
+    "asa": Shell("ASA, printed", 0.0, 0.17, 7, "**Chosen.** Light, one print, no supports, easy to change"),
+    "stirred": Shell("ASA, printed, with a 30 mm fan inside", 0.0, 0.17, 25,
+                     "**First remedy** if the projector runs hot. The fan fits behind the mirror", stirred=True),
+    "pa12cf": Shell("PA12-CF, printed", 0.0, 0.3, 48, "Tougher and matt black; dearer, no cooler"),
+    "al": Shell("6061 tube, 5.5 × 0.125 in, with a bonded roof", 2.70, 167.0, 160,
+                "Second remedy: coolest and silent, 420 g more at the top", bonded=True),
+    "carbon": Shell("Carbon tube, 5.5 in class", 1.55, 0.7, 300,
+                    "Heavier than the hollow-filled print, and forty times the price"),
+}
+
+
+def shell_grams(shell: Shell) -> float:
+    from .parts import BY_NAME, grams, solid
+    part, mesh = BY_NAME["crown_shell"], solid("crown_shell").mesh()
+    if shell.density:
+        return mesh.volume() / 1000.0 * shell.density
+    return grams(part,
+                 mesh) * MATERIALS["pa12cf" if "PA12" in shell.name else "asa"].density / MATERIALS["asa"].density
+
+
+def head_rise(shell: Shell, watts: float = 7.0) -> tuple[float, float]:
+    """(air inside the head, projector cradle) above the room, K.
+
+    Two bodies: the metal around the projector and the air in the head. Areas come
+    from the parts: 300 cm2 of cradle, base and module face the air inside, 90 cm2 of
+    the base is exposed below, and 1000 cm2 of shroud, roof and window face the room.
+    """
+    inside = 0.030 * (STIRRED_AIR if shell.stirred else STILL_AIR)
+    below, outside = 0.009 * STILL_AIR, 0.100 * STILL_AIR
+    wall = 0.100 * shell.conductivity / 3.2e-3
+    out = 1.0 / (1.0 / outside + 1.0 / wall)
+    joint = 1.5 if shell.bonded else 0.0  # W/K, base bolted to a metal shroud over a 5 mm land
+    # Shroud and inside air are close to one temperature: solve metal (a) and air (b).
+    link = inside + joint
+    b = watts * link / (link * out + below * (link + out))
+    a = b * (link + out) / link
+    return b, a
+
+
+# --- tables -----------------------------------------------------------------------------------
+
+WORDS = {"Item", "Part number", "Source", "Size, mm", "Verdict", "Why not", "Subsystem", "Considered",
+         "Crown shroud",
+         "Shaft", "Shaft, 1318 mm", "", "Part", "Files", "Material", "How", "Fit that matters", "Or"}
+
+
+def table(head: list[str], rows: list[list[str]]) -> str:
+    marks = ["---" if h in WORDS else "---:" for h in head]
+    return "\n".join("| " + " | ".join(r) + " |" for r in [head, marks, *rows])
+
+
+def money(x: float) -> str:
+    return f"{x:,.0f}"
+
+
+def variants_table() -> str:
+    cells = {v: summary(v) for v in VARIANTS}
+    rows = [
+        ("Shaft", lambda s: s["tube"].name),
+        ("Cells", lambda s: f"{s['cells']} ({4}S{s['cells'] // 4}P, {18 * s['cells']} Wh)"),
+        ("Legs and ballast", lambda s: s["foot"]),
+        ("**Total weight**", lambda s: f"**{s['mass_kg']:.1f} kg**"),
+        ("**Centre of gravity above the floor**", lambda s: f"**{s['cg_m']:.2f} m**"),
+        ("Tips when leaned past", lambda s: f"{s['tip_angle_deg']:.0f}°"),
+        ("Push at 1.5 m that topples it", lambda s: f"{s['push_to_tip_N']:.1f} N"),
+        ("Weight above the grip", lambda s: f"{s['above_grip_kg']:.1f} kg"),
+        ("Centre of gravity below the grip", lambda s: f"{s['grip_to_cg_m']:.2f} m"),
+        (f"Wrist torque to hold a {LEAN:.0f}° lean", lambda s: f"{s['lean_torque_Nm']:.0f} N·m"),
+        ("Swing inertia about the grip", lambda s: f"{s['swing_inertia_kgm2']:.1f} kg·m²"),
+        ("First sway mode, rigid foot", lambda s: f"{s['bending_hz']:.1f} Hz"),
+        ("**Runtime**", lambda s: f"**{s['runtime_h']:.1f} h**"),
+        ("Heat shoe above room temperature", lambda s: f"{s['bay_K']:.0f} K"),
+        ("**Parts cost, USD**", lambda s: f"**{money(s['cost'])}**"),
+    ]
+    return table(["", *(NAMES[v] for v in VARIANTS)], [[n, *(f(cells[v]) for v in VARIANTS)] for n, f in rows])
+
+
+def summary(variant: str) -> dict:
+    parts, tube = masses(variant), TUBES[SHAFT[variant]]
+    n = sum(r[variant] for r in bom() if r["id"] == "cell")
+    rings = sum(r[variant] for r in bom() if r["id"] == "ballast_ring")
+    legs = "aluminium" if variant == "light" else "steel"
+    return handling(parts) | {
+        "tube": tube, "cells": n, "cost": cost(variant),
+        "foot": f"{legs} legs, " + (f"{rings} rings" if rings else "no ballast"),
+        "bending_hz": bending(parts, tube), "runtime_h": trades.runtime_hours(n, load=load(variant)),
+        "bay_K": bay_rise(tube, compute_watts(variant)),
+    }
+
+
+def shaft_table() -> str:
+    """What each shaft material is like, whatever it carries."""
+    rows, watts = [], compute_watts()
+    for tube in TUBES.values():
+        hot = bay_rise(tube, watts)
+        rows.append([
+            tube.name, money(tube.g_per_m * TUBE_LENGTH), f"{bending(with_tube('balanced', tube), tube):.1f} Hz",
+            f"{hot:.0f} K" if hot < 60 else "over 60 K", money(tube.price), tube.verdict])
+    return table(["Shaft, 1318 mm", "g", "Sway, Balanced load", "Heat shoe above room", "$", "Verdict"], rows)
+
+
+def matrix_table() -> str:
+    """Every shaft material in every variant: weight, balance, feel, stability and cost."""
+    rows = []
+    for key, tube in TUBES.items():
+        row = [tube.name]
+        for v in VARIANTS:
+            h = handling(with_tube(v, tube))
+            price = cost(v) - TUBES[SHAFT[v]].price + tube.price
+            text = (f"{h['mass_kg']:.1f} kg · {h['cg_m']:.2f} m · {h['lean_torque_Nm']:.0f} N·m · "
+                    f"{h['push_to_tip_N']:.1f} N · ${money(price)}")
+            row.append(f"**{text}**" if SHAFT[v] == key else text)
+        rows.append(row)
+    return table(["Shaft", *(NAMES[v] for v in VARIANTS)], rows)
+
+
+def shell_table() -> str:
+    rows = []
+    base = next(r["mass_g"] for r in bom() if r["id"] == "crown_shell")
+    for shell in SHELLS.values():
+        g = shell_grams(shell)
+        parts = dict(masses("balanced"))
+        parts["crown_shell"] = (1e-3 * g, parts["crown_shell"][1])
+        h, (air, metal) = handling(parts), head_rise(shell)
+        rows.append([shell.name, money(g), f"{h['mass_kg']:.2f}", f"{h['cg_m']:.2f}",
+                     f"{h['push_to_tip_N']:.1f} N", f"{air:.0f} K", f"{metal:.0f} K", money(shell.price),
+                     shell.verdict])
+    assert abs(shell_grams(SHELLS["asa"]) - base) < 1.0
+    return table(["Crown shroud", "Shroud, g", "Staff, kg", "CG, m", "Push to topple", "Air in the head",
+                  "Projector cradle", "$", "Verdict"], rows)
+
+
+def cost_table() -> str:
+    names = list(dict.fromkeys(r["subsystem"] for r in bom()))
+    rows = []
+    for name in names:
+        got = [r for r in bom() if r["subsystem"] == name]
+        row = [name]
+        for v in VARIANTS:
+            row += [money(sum(r["price_usd"] * r[v] for r in got if r[v])),
+                    money(sum(r["mass_g"] * r[v] for r in got if r[v]))]
+        rows.append(row)
+    total = ["**Total**"]
+    for v in VARIANTS:
+        total += [f"**{money(cost(v))}**", f"**{money(1000 * sum(m for m, _ in masses(v).values()))}**"]
+    return table(["Subsystem", "Light, $", "g", "Balanced, $", "g", "Heavy, $", "g"], [*rows, total])
+
+
+def parts_table(subsystem: str) -> str:
+    """The rows of one subsystem that go into a staff."""
+    rows = []
+    for r in bom():
+        if r["subsystem"] != subsystem or not any(r[v] for v in VARIANTS):
+            continue
+        source = f"[{r['vendor']}]({r['url']})" if r["url"] else r["vendor"]
+        counts = [str(r[v]) for v in VARIANTS]
+        qty = counts[0] if len(set(counts)) == 1 else " / ".join(counts)
+        price = f"{r['price_usd']:.2f}" + {"listed": "", "converted": " ᶜ", "estimate": " ᵉ"}[r["price_basis"]]
+        mass = f"{r['mass_g']:g}" + (" ᵉ" if r["mass_basis"] == "estimate" else "")
+        rows.append([r["item"], r["part_number"] or "—", source, qty, price, mass, r["dims_mm"] or "—",
+                     f"{r['power_w']:.2g}" if r["power_w"] else "—"])
+    return table(["Item", "Part number", "Source", "Qty", "$ each", "g each", "Size, mm", "W"], rows)
+
+
+def alternatives_table() -> str:
+    rows = []
+    for r in bom():
+        if any(r[v] for v in VARIANTS):
+            continue
+        name = r["item"].replace("Alternative: ", "")
+        name = name[0].upper() + name[1:]
+        name = f"[{name}]({r['url']})" if r["url"] else name
+        price = "—" if r["price_usd"] is None else money(r["price_usd"])
+        rows.append([r["subsystem"], name, price, "—" if r["mass_g"] is None else f"{r['mass_g']:g}", r["notes"]])
+    return table(["Subsystem", "Considered", "$", "g", "Why not"], rows)
+
+
+MADE = {"print": "3D print", "cnc": "CNC", "cut": "laser or waterjet", "stock": "cut and drill"}
+
+
+def drawn_table(group: str) -> str:
+    """The parts of one group with their files and how to make them."""
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    rows = []
+    for p in PARTS:
+        if p.group != group:
+            continue
+        m = manifest[p.name]
+        files = [f"[drawing](../cad/drawings/{p.name}.svg)", f"[scad](../cad/scad/{p.name}.scad)"]
+        if "stl" in m:
+            files.insert(1, f"[stl](../cad/{m['stl']})")
+        how = MADE[p.process]
+        if p.process == "print":
+            how += f", {p.bed}, {100 * p.infill:.0f}% infill"
+            extra = {"none": "", "brim only": ", with a brim"}
+            how += extra.get(p.supports, f", support {p.supports}")
+        rows.append([p.title, " · ".join(files), str(p.qty), MATERIALS[p.material].title, how,
+                     " × ".join(f"{v:.4g}" for v in m["size_mm"]), f"{m['mass_g']:.3g}", p.fit, p.instead or "—"])
+    return table(["Part", "Files", "Qty", "Material", "How", "Size, mm", "g each", "Fit that matters", "Or"], rows)
+
+
+# Needed on the bench but not in the staff: (item, quantity, dollars).
+BENCH_ONLY = (
+    ("[First-surface mirror, 102 × 102 × 3 mm]"
+     "(https://www.edmundoptics.com/p/1016-x-1016mm-enhanced-aluminum-4-6lambda-mirror/46408/)", "1", 64),
+    ("Two more OV9281 USB cameras, standing in for the ring", "2", 52),
+    ("Wide M12 lens, *est.*", "2", 24),
+    ("Extrusion, printed parts, bearings, black enclosure, *est.*", "1 set", 90),
+    ("Any Linux PC (or a [Pi 5](https://www.sjultra.com/low-cost-linux-hardware-options/), about 175)", "1", 0),
+)
+
+
+def phase_table(rows: list[list[str]], extra: list[list[str]], margin: int) -> str:
+    total = sum(int(r[2].replace(",", "")) for r in rows)
+    rows = rows + extra + [["**Total**", "", f"**{money(total)}**"],
+                           [f"**With {margin}% contingency**", "",
+                            f"**{money(5 * round(total * (1 + margin / 100) / 5))}**"]]
+    return table(["Item", "Qty", "Cost"], rows)
+
+
+def phase0_table() -> str:
+    rows = []
+    for r in bom():
+        if r["bench"]:
+            name = f"[{r['item']}]({r['url']})" if r["url"] else f"{r['item']}, *est.*"
+            rows.append([name, str(r["bench"]), money(r["price_usd"] * r["bench"])])
+    rows += [[name, n, money(price)] for name, n, price in BENCH_ONLY]
+    return phase_table(rows, [["Calibrated laser power meter with 7 mm aperture", "1", "borrow or rent"]], 15)
+
+
+def phase1_table() -> str:
+    """The Balanced staff by subsystem, less what the bench rig already bought."""
+    rows = []
+    for name in dict.fromkeys(r["subsystem"] for r in bom()):
+        due = sum(r["price_usd"] * (r["balanced"] - r["bench"]) for r in bom()
+                  if r["subsystem"] == name and r["balanced"])
+        rows.append([name, "1 set", money(due)])
+    spare = next(r for r in bom() if r["id"] == "projector")
+    rows.append(["Spare HD309 (recommended)", "1", money(spare["price_usd"])])
+    return phase_table(rows, [], 20)
+
+
+def tables() -> dict[str, str]:
+    """Every generated block of the documents, by the name in its marker."""
+    names = list(dict.fromkeys(r["subsystem"] for r in bom()))
+    return {"variants": variants_table(), "shafts": shaft_table(), "matrix": matrix_table(),
+            "shells": shell_table(),
+            "costs": cost_table(), "alternatives": alternatives_table(), "phase 0": phase0_table(),
+            "phase 1": phase1_table(), "fasteners": fasteners.table()} | {
+                f"parts: {n}": parts_table(n) for n in names} | {f"drawn: {g}": drawn_table(g) for g in "abcdef"}
+
+
+BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)
+
+
+def filled(text: str) -> str:
+    """The document with each marked table replaced by a fresh one."""
+    fresh = tables()
+    return BLOCK.sub(lambda m: f"{m[1]}{fresh[m[2]]}\n{m[4]}", text)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--write", action="store_true", help="update the tables in docs/")
+    args = parser.parse_args(argv)
+    for name, text in tables().items():
+        print(f"\n## {name}\n\n{text}")
+    print("\nsim.trades.MASSES, from the Balanced staff:")
+    for name, (kg, z) in sections().items():
+        print(f'    "{name}": ({kg:.3f}, {z:.3f}),')
+    if args.write:
+        for page in PAGES:
+            page.write_text(filled(page.read_text(encoding="utf-8")), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -11,7 +11,7 @@ from sim.staff import Projector, Staff, StaffParams
 
 def test_report_is_strict_json():
     text = json.dumps(trades.report(), allow_nan=False)
-    assert json.loads(text)["power"]["total_W"] == pytest.approx(22.1)
+    assert json.loads(text)["power"]["total_W"] == pytest.approx(sum(trades.LOADS_W.values()))
 
 
 def test_level_mirror_footprint_matches_the_law_of_sines():

@@ -1,6 +1,6 @@
 # Technostaff: engineering architecture and trade study
 
-This document sets out how to build the staff described in [CONCEPT.md](../CONCEPT.md), what the physics allows, and where the first concept has to change. Derived numbers come from the simulator in [`sim/`](../sim) and can be reprinted with:
+This document sets out how to build the staff described in [CONCEPT.md](../CONCEPT.md), what the physics allows, and where the first concept has to change. Two companions go further: [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) covers parts, weight and materials, and [DRAWINGS.md](DRAWINGS.md) covers the parts to make. Derived numbers come from the simulator in [`sim/`](../sim) and can be reprinted with:
 
 ```
 python3 -m sim trades     # trade-study numbers
@@ -10,13 +10,13 @@ python3 -m sim demo       # the full digital twin, figures and report.json
 
 Contents: [1 Summary](#1-summary) · [2 Projector](#2-laser-projector) · [3 Eye safety](#3-eye-safety) · [4 Crown optics](#4-crown-optics) · [5 Mechanics, heat, power](#5-mechanics-heat-power-and-electronics) · [6 Mathematics](#6-mathematics) · [7 What the simulator shows](#7-what-the-simulator-shows) · [8 Build plan and BOM](#8-build-plan-and-bom) · [9 Risks and open questions](#9-risks-and-open-questions)
 
-> **Status:** design study. Nothing here has been built or measured. The eye-safety numbers are engineering estimates, not a laser classification. Section 3 lists what must be measured before anyone stands near the beam.
+> **Status:** design study, with every custom part now drawn in 3D. Nothing here has been built or measured. The eye-safety numbers are engineering estimates, not a laser classification. Section 3 lists what must be measured before anyone stands near the beam.
 
 ---
 
 ## 1. Summary
 
-The staff is buildable with parts on sale today, for roughly **$900** as a bench rig and **$2,500** more as a freestanding prototype. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
+The staff is buildable with parts on sale today, for roughly **$950** as a bench rig and **$3,000** more as a freestanding prototype. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
 
 **The recommended design**
 
@@ -28,7 +28,7 @@ The staff is buildable with parts on sale today, for roughly **$900** as a bench
 | Beam-side camera | Small camera beside the projector, sharing the mirror | No beam-splitter, no lost light, no ghosts |
 | Room camera | Ring of four wide global-shutter cameras, 230 mm below the mirror | Provides the baseline that depth needs, and an unblocked 360° view |
 | Face protection | Passive filter first, hardware cut-off second, camera blanking third | Cameras are not safety-rated parts |
-| Power | 8 × 21700 cells low in the shaft | 144 Wh, about 5 hours |
+| Power | 8 × 21700 cells low in the shaft | 144 Wh, about 4.4 hours |
 
 **Where the concept has to change**
 
@@ -36,7 +36,7 @@ The staff is buildable with parts on sale today, for roughly **$900** as a bench
 2. **A truly co-linear camera cannot measure depth.** It looks along the light, so nothing shifts with distance. It is still valuable, because it sees exactly what the beam hits. Depth has to come from the ring camera's vertical offset.
 3. **A dichroic is the wrong splitter for a visible co-linear camera.** It would block the very laser colours the camera needs to see.
 4. **It paints one window at a time, not the whole room.** One footprint covers 2.1% of the sphere around the crown. The room can be revealed by sweeping, not lit all at once.
-5. **Straight up is out of reach.** A single mirror above a vertical beam goes edge-on at the zenith. At least 90% of the picture is available from −56° to +49° elevation.
+5. **Straight up is out of reach.** A single mirror above a vertical beam goes edge-on at the zenith. With ideal parts at least 90% of the picture is available from −56° to +49° elevation. The head as drawn gives −40° to +36°.
 6. **Chimney cooling is a helper, not the cooling system.** Warm air rising through the shaft removes about 1 W. The aluminium shaft wall does the real work.
 
 ---
@@ -52,7 +52,7 @@ The staff is buildable with parts on sale today, for roughly **$900** as a bench
 | Nebra AnyBeam HAT ([review](https://www.tomshardware.com/reviews/nebra-anybeam-raspberry-pi-hat)) | 1280 × 720 | 30 | similar | — | — | About $270, mostly out of stock |
 | Sony MP-CL1A ([archive](https://store.sony.com.au/archived-projector-portable/MPCL1AN.html)) | consumer unit | 32 | — | — | **Class 3R** | Discontinued, used only |
 
-**Choice: HD309.** At 49.8 × 38.4 × 13 mm and 30 g it fits the head of the staff. Two pins matter more than its brightness:
+**Choice: HD309.** The version sold as a kit measures 52.0 × 38.4 × 15.2 mm and weighs 35 g, a little more than the bare module in the datasheet. It fits the head of the staff. Two pins matter more than its brightness:
 
 - `POWER_OFF` (pin 6) turns the module off when driven above 1.15 V, with no software in the path. Left unconnected it means *on*, so it cannot be the only cut-off (see 3.3).
 - `GPIO2` signals a fault. The module has three independent feedback circuits on its scanning mirror.
@@ -214,7 +214,7 @@ No one stands in front of the beam until all five pass:
 
 ![Section through the crown](figures/crown_section.svg)
 
-The module stands upright in the neck and fires upward. A flat first-surface mirror 60 mm above it folds the beam out into the room. A bearing under the module lets projector, mirror, beam-side camera and window turn as one unit.
+The module stands upright in the head and fires upward. A flat first-surface mirror 60 mm above its scanner folds the beam out into the room. Two bearings below the head let projector, mirror, beam-side camera and window turn as one unit. The head is 139.7 mm across, which suits either a printed shroud or 5.5 in aluminium tube.
 
 ### 4.2 Launching the beam
 
@@ -225,7 +225,7 @@ The module stands upright in the neck and fires upward. A flat first-surface mir
 | Fibre up the shaft, scanner in the crown | Same scanner problem. Worth another look only if a commercial fibre-fed scanner appears |
 | **Module directly under the crown** | **Chosen.** 60 mm from scanner to mirror |
 
-The weight argument for a low projector does not apply either: the module weighs 30 g.
+The weight argument for a low projector does not apply either: the module weighs 35 g.
 
 ### 4.3 Which part turns
 
@@ -240,14 +240,14 @@ The fixed projector looks simpler, but it needs a mirror at least twice as long.
 
 **The projector therefore rides the pan stage.** The cost is a cable that has to turn. A loose spiral of flat flex allowing ±200° handles it, and the software unwinds during dark moments. An HDMI slip ring would allow endless rotation, but it is expensive and a likely source of video faults.
 
-This also puts the yoke, wiring and any decorative crown prongs permanently *behind* the beam, so nothing on the crown ever casts a shadow into the picture. The crown turning to follow the magic is a free piece of theatre.
+This also keeps the yoke, wiring and shroud permanently beside or *behind* the beam. Only the steepest tilts lose a corner of the picture to the window's edge (section 4.8). The crown turning to follow the magic is a free piece of theatre.
 
 ### 4.4 Mirror
 
-- **Size:** 72 × 72 mm, offset 10 mm toward its far edge, 3 mm glass, enhanced aluminium on the front face. A rear-surface mirror would add a ghost image.
-- **Range:** at least 90% of the picture from −56° to +49°, and half of it from −85° to +71°.
+- **Size:** 72 × 72 mm of good surface, offset 10 mm toward its far edge. A stock 75 × 75 × 3 mm mirror has a guaranteed 71 mm clear area, so nothing needs cutting. Enhanced aluminium goes on the front face; a rear-surface mirror would add a ghost image.
+- **Range:** the mirror alone gives at least 90% of the picture from −56° to +49°, and half of it from −85° to +71°. The window and hard stops narrow that; see [section 4.8](#48-checked-against-the-finished-parts).
 - **Flatness:** 4–6 waves across 100 mm is enough, because each pixel uses only about 1 mm of the surface. The slow bend that remains acts as a small distortion that calibration absorbs.
-- **Module offset:** the HD309's scanning mirror sits 8.8 mm from one side of the case. Centring the case in the neck puts the beam 10.4 mm off the pan axis. The mirror moves over by the same amount, and the kinematic model already carries this as `decentre`.
+- **Module offset:** the HD309's scanning mirror sits 8.8 mm from one side of the case and 6.7 mm above its base plate. The cradle places the *scanner* on the pan axis and lets the case hang to one side, so the kinematics need no offset. The model still carries one, as `decentre`, for build error.
 - **Zenith:** the light reaches the mirror at 45° + elevation/2, which is edge-on at the zenith. Throughput is 75% at 60°, 50% at 70° and 25% at 80°. The dead disc on a 2.7 m ceiling is directly above the staff, where few people look. A second fixed mirror could cover it later.
 
 ### 4.5 Window
@@ -258,7 +258,7 @@ This also puts the yoke, wiring and any decorative crown prongs permanently *beh
 | Fixed clear cylinder | Bends rays that miss its axis. A 3 mm acrylic wall at 65 mm radius turns a ray 20 mm off-axis by **5.5 mrad**, about 50 times the calibrated pointing error |
 | **Flat window that pans with the head** | **Chosen.** Shifts rays sideways by about a millimetre and does not bend them |
 
-Use anti-reflection-coated glass, tilted about 5° so its reflection misses the scanner. If the look demands a cylinder, put its two radii into the calibration model.
+Use anti-reflection picture glass, flat and upright. Tilting it 5° was considered and dropped: the mirror already turns the beam through every angle, so for some tilt the reflection always comes back. With under 1% reflected twice, the faint ghost is masked in software where it matters. The filter does keep its 5° tilt, because the beam always meets it squarely. If the look demands a cylinder, put its two radii into the calibration model.
 
 ### 4.6 Seeing along the beam
 
@@ -268,20 +268,31 @@ Use anti-reflection-coated glass, tilted about 5° so its reflection misses the 
 | Dichroic | near 100% | near 0% at the laser colours | Blind to the projected picture |
 | Dichroic passing visible, reflecting infrared | near 100% | infrared only | Useful for a camera that watches the *room* along the beam, not the picture |
 | Polarising splitter | near 100% if the lasers are polarised | about 50% | Works, but narrow acceptance angle (±20–25°), ghosts, about 35 mm more path, about $200 |
-| **Small camera beside the scanner, same mirror** | **100%** | **100%** | 18 mm of parallax, known exactly once the room is mapped |
+| **Small camera beside the scanner, same mirror** | **100%** | **100%** | 22 mm of parallax, known exactly once the room is mapped; sees about three quarters of the picture |
 
-**Choice: the adjacent camera.** Sitting 18 mm from the scanner and looking off the same mirror, it sees whatever the beam sees. Its parallax is 18 mm divided by the distance, or 6 mrad at 3 m, and shrinks to a known correction once the map exists. Keep the polarising splitter as a Phase 2 experiment.
+**Choice: the adjacent camera.** It sits 22 mm from the scanner along the tilt axis and looks off the same mirror. Its parallax is 22 mm divided by the distance, or 7 mrad at 3 m, and shrinks to a known correction once the map exists. Traced through the finished parts, it sees 77% of the picture between −34° and +30°, and 67–71% at the steep ends of the scan. The missing strip is always on the far side from the camera, so registration still has the centre and one full edge to work with. Keep the polarising splitter as a Phase 2 experiment.
 
 ### 4.7 The 360° ring
 
 Four cameras sit in a fixed collar 230 mm below the mirror.
 
-- **Why below:** the shaft hides nothing from a camera mounted on its outside, and the head above blocks only the view beyond 72° up.
+- **Why below:** the shaft hides nothing from a camera mounted on its outside, and the head above blocks only the view beyond 72° up. Traced through the finished parts, all four cameras are clear to ±71.9°.
 - **Why 230 mm:** triangulation noise is z² × σ / b. With 0.45 mrad of combined angle noise that is 2 mm at 1 m, 18 mm at 3 m and 31 mm at 4 m for a single point. Fitting planes through thousands of points brings typical walls to 1–6 mm.
 - **Why not a consumer 360° camera:** stitching adds delay that comes straight out of the safety budget, and a rolling shutter smears a scanned picture.
-- **Camera:** OV9281, monochrome, 1280 × 800, global shutter, mounted in portrait behind a 160° lens. That gives 0.125° per pixel with about 10° of overlap between neighbours. Arducam's quad kit (B0267) combines four onto one connector.
+- **Camera:** OV9281, monochrome, 1280 × 800, global shutter, mounted in portrait behind a lens that covers 160° along the sensor's long side, such as the Commonlands CIL216. Most "160°" cameras quote the diagonal and are too narrow. That gives 0.125° per pixel with about 10° of overlap between neighbours. Arducam's quad kit (B0267) combines four onto one connector; whether it runs on a CM5 is not confirmed.
 - **Seeing people in the dark:** an 850 nm flood, strobed in the 3 ms gap between laser frames. The projector is dark in that gap, so the detector sees faces without the picture painted over them. The module has no documented sync output, so a photodiode at the mirror's edge supplies the timing.
 - **Seeing the picture:** the laser draws one spot at a time, so exposures must be whole multiples of 16.7 ms.
+
+### 4.8 Checked against the finished parts
+
+The simulator treats the head as ideal. [`cad/checks.py`](../cad/checks.py) traces the same light through the real 3D parts, corners included, with a 1.5 mm beam.
+
+| Beam elevation | −42° | −38° | −30° | −22° to +18° | +30° | +38° |
+|---|---|---|---|---|---|---|
+| Picture that leaves the head | 85% | 93% | 97% | **100%** | 97% | 84% |
+| Picture the beam camera sees | 71% | 76% | 77% | 77% | 76% | 68% |
+
+The head keeps at least 90% of the picture from **−40° to +36°**. The losses are the outer corners, clipped by the sides of the window or, above +34°, by the end of the mirror. The scan in section 6.6 uses −42° to +38°, so it loses corners at its two extremes and nothing in between. The mirror's hard stops are at ±55° of beam elevation, where 50 to 60% of the picture is left.
 
 ---
 
@@ -291,14 +302,17 @@ Four cameras sit in a fixed collar 230 mm below the mirror.
 
 | Height | Section | Contents |
 |---|---|---|
-| 1.59–1.73 m | Crown head, turns | Mirror and tilt motor, window, beam-side camera; tilt axis at 1.65 m |
-| 1.54–1.59 m | Neck, turns | HD309 and its video board |
-| 1.44–1.54 m | Pan stage | Hollow-shaft motor, bearing, encoder, cable spiral |
-| 1.40–1.44 m | Collar | Four cameras, infrared flood, time-of-flight ring, IMU |
-| 1.15–1.40 m | Grip | Plain tube, wiring only |
-| 0.95–1.15 m | Compute | CM5, accelerator, safety board, regulators, clamped to the wall |
-| 0.20–0.50 m | Battery | 8 × 21700 with protection board |
-| 0–0.10 m | Foot | Five folding legs, 0.28 m radius, 3 kg with ballast |
+| 1.54–1.74 m | Head, turns | HD309 and its video board, filter, mirror and tilt motor, beam-side camera, window; tilt axis at 1.65 m |
+| 1.44–1.54 m | Pan stage | Motor with hollow shaft and encoder, two bearings, cable spiral, time-of-flight ring |
+| 1.31–1.44 m | Camera collar | Four cameras and their hub board, infrared floods, motion sensor, pan motor driver |
+| 1.15–1.31 m | Grip | Plain tube, wiring only. Emergency stop at the top, on the back |
+| 0.95–1.15 m | Compute | CM5, accelerator, regulators and fan on one sled, clamped to the wall |
+| 0.85 m | Arming key | On the back, away from the hand |
+| 0.35–0.48 m | Safety bay | Safety controller, normally-off relay, fuse, battery protection |
+| 0.04–0.35 m | Battery | 8 × 21700 on two sleds. One or four sleds in the other builds |
+| 0–0.05 m | Foot | Five folding legs, 0.28 m radius, ballast rings, charging socket |
+
+The battery and safety sleds slide out through the foot. The drawings are in [DRAWINGS.md](DRAWINGS.md).
 
 The shaft is 6061 aluminium tube, 2 in (50.8 mm) outside with a 0.065 in wall, giving 47.5 mm inside.
 
@@ -310,12 +324,12 @@ The shaft is 6061 aluminium tube, 2 in (50.8 mm) outside with a 0.065 in wall, g
 
 | Base | Tips at | Push at 1.5 m that topples it |
 |---|---|---|
-| Three feet, 0.20 m radius | 12° | 3.8 N |
-| **Five feet, 0.28 m radius** | **26°** | **8.6 N** |
+| Three feet, 0.20 m radius | 10° | 4.4 N |
+| **Five feet, 0.28 m radius** | **22°** | **10.0 N** |
 
-Total mass is 5.8 kg with the centre of gravity at 0.47 m. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but is not safe enough. For any audience, add a ground spike, a heavier plate or a tether.
+Total mass is 6.7 kg with the centre of gravity at 0.55 m, from the [weighed parts list](BOM_AND_WEIGHTS.md). The first estimate was 5.8 kg and 0.47 m; the drawn head turned out nearly twice as heavy as guessed. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but falls before the sensor trips. For any audience, add a ground spike, a heavier plate or a tether.
 
-The bare shaft rings at about 9.9 Hz with the head on top. Rubber pads at the foot and gentle motor profiles keep it from being excited.
+The bare shaft rings at about 8 Hz with the head on top. Rubber pads at the foot and gentle motor profiles keep it from being excited.
 
 ### 5.3 Steering drive
 
@@ -326,9 +340,9 @@ The bare shaft rings at about 9.9 Hz with the head on top. Rubber pads at the fo
 | Galvanometer | Silent | Low | Travel far too small for a 72 mm mirror over ±50° |
 | **Gimbal motor with field-oriented control** | **Silent** | **Low** | **Chosen**, direct drive, no gears |
 
-[iPower GM3506 motors with AS5048A encoders](https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155) cost about $42 each and have a hollow shaft for wiring. The 14-bit encoder resolves 0.38 mrad. Tilt error doubles on reflection, so one count moves the picture 0.77 mrad: 2.3 mm at 3 m, or about 1.4 pixels. That is why the beam-side camera re-checks registration each time the head settles. A 21-bit encoder such as the MT6835 is the upgrade if it proves visible.
+[iPower GM3506 motors](https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155) cost about $42 with an AS5048A encoder and have a hollow shaft for wiring. That 14-bit encoder resolves 0.38 mrad, which is enough for pan. Tilt error doubles on reflection, so the same encoder would move the picture 2.3 mm a step at 3 m, or about 1.4 pixels. The tilt axis therefore uses the bare motor with a 21-bit MT6835 encoder on its other end, which is also thinner and lets the motor fit inside the head. The beam-side camera re-checks registration each time the head settles.
 
-Balance the mirror about its tilt axis. Its 10 mm offset otherwise needs about 4 mN·m of constant torque, which means heat and noise.
+The mirror's 10 mm offset leaves it slightly out of balance: 5 mN·m with the carrier included. That is under a tenth of the motor's rated torque, and heating goes with the square, so it costs well under 1% of the motor's rated heat. A counterweight was drawn and removed again. It added weight at the very top of the staff to solve a problem that is not there.
 
 ### 5.4 Sway
 
@@ -346,9 +360,11 @@ In simulation, 12.4 mm of RMS picture motion on a wall 3.4 m away falls to 1.1 m
 
 That is the shaft wall alone, by conduction along the tube, natural convection and radiation. Air rising through a 6 mm gap inside the shaft would add only 1.0 W at a 15 K rise and 2.8 W at 25 K.
 
-The compute section makes about 13 W, so the shaft there runs some 17–20 K above the room. That is warm to the touch, so the grip needs a wrap. Clamp the boards to the tube with a thermal pad. A 40 mm fan at low speed is cheap insurance.
+The compute section makes about 13 W, so the shaft there runs some 17–21 K above the room. That is warm to the touch, so the grip needs a wrap. Clamp the boards to the tube with a thermal pad. A quiet 30 mm fan is cheap insurance; a 40 mm one does not fit beside the boards.
 
-**The projector is the tighter thermal problem.** It is rated for 0–35 °C and makes up to 5.5 W inside a rotating head that cannot conduct into the shaft. At about 10 W/m²K, 400 cm² of exposed metal would run 14 K over the room, which is out of range on a 25 °C day; 800 cm² brings that to about 7 K. The head's rear shell should therefore be finned aluminium, not printed plastic.
+**The projector is the tighter thermal problem.** It makes up to 5.5 W inside a rotating head that cannot conduct into the shaft, and its manual gives 0–35 °C as the operating environment. The first version of this study asked for a finned aluminium shell. A closer look, with the parts drawn, says a printed shell is not the obstacle: it is thin and large enough to pass the heat. The air inside runs about 6 K above the room. The metal cradle holding the projector runs about 25 K above it, and that gap is set by still air inside the head.
+
+So the printed shroud is the starting point if the 35 °C limit means air. If it means the module's case, a small stirring fan (15 K) or an aluminium shroud (10 K) is needed. Section 4 of [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md#4-crown-materials) compares them. Phase 0 has to measure it.
 
 ### 5.6 Power
 
@@ -358,12 +374,14 @@ The compute section makes about 13 W, so the shaft there runs some 17–20 K abo
 | Compute module | 7.0 |
 | Neural accelerator | 3.0 |
 | Camera ring | 1.6 |
+| Beam-side camera | 0.5 |
 | Infrared flood | 2.0 |
 | Pan and tilt drives | 2.0 |
-| Safety board, IMU, time-of-flight, fan | 1.0 |
-| **Total** | **22.1** |
+| Eight time-of-flight sensors, always on | 2.5 |
+| Safety board, relay coil, fan | 1.1 |
+| **Total** | **25.2** |
 
-Eight cells hold 144 Wh, for **5.0 hours** after 85% usable depth and 90% conversion. Twelve give 7.5 hours. [Molicel P50B](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery) cells are 5 Ah, about 70 g and $10 each. Their 50 A rating is far beyond need; a cheaper 5 Ah cell works too.
+Eight cells hold 144 Wh, for **4.4 hours** after 85% usable depth and 90% conversion. Twelve give 6.6 hours. [Molicel P50B](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery) cells are 5 Ah, 71 g and $10 each. Their 50 A rating is far beyond need; a cheaper 5 Ah cell works too.
 
 LiFePO₄ is the calmer chemistry, but it holds roughly half the energy for the same volume. At under 2 A of total draw, a protected Li-ion pack with a fuse at the first cell, insulated ends and a rigid sleeve is a reasonable choice. Use a finished pack from a battery builder if spot-welding is unfamiliar. Never charge it inside the staff unattended.
 
@@ -530,30 +548,38 @@ The twin builds a staff with random errors at the limits of its tolerances and g
 
 ## 8. Build plan and BOM
 
-Prices are in US dollars, from listings seen in December 2026 where linked and estimates where marked *est.* They exclude shipping, tax and tools.
+Prices are in US dollars, from listings seen in December 2026 where linked and estimates where marked *est.* They exclude shipping, tax and tools. Both tables are generated from [`bom.csv`](bom.csv) by `python3 -m cad.weights --write`; every part, with its source, is in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md#5-parts-list).
 
 ### Phase 0: bench rig
 
 Goal: prove the safety case, the optics and the calibration on a table, inside a closed black box, before building anything that looks like a staff.
 
+<!-- table: phase 0 -->
 | Item | Qty | Cost |
-|---|---|---|
-| Ultimems HD309D1-H1 with HDMI board, Akizuki code 130398 (¥35,750; check the rate) | 1 | 235 |
-| Absorptive filter, OD 0.5, 25 mm, Edmund stock 48-089 | 1 | 52 |
+| --- | ---: | ---: |
+| [Laser projector module with HDMI board, 720p, 34 lm](https://akizukidenshi.com/catalog/g/g130398/) | 1 | 223 |
+| [Absorptive filter, OD 0.5, 25 mm](https://www.edmundoptics.com/p/05-od-25mm-dia-absorptive-nd-filter/8290/) | 1 | 52 |
+| [Gimbal motor with 14-bit encoder, hollow shaft](https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155) | 1 | 42 |
+| [The same motor without an encoder](https://iflight-rc.eu/en/products/ipower-gm3506-gimbal-motor) | 1 | 32 |
+| [21-bit magnetic encoder module with its magnet](https://www.fruugo.ca/mt6835-magnetic-encoder-module-21-bit-high-precision-pwmspi-interface-for-brushless-motor-replace-for-as5048-c/p-428862455) | 1 | 20 |
+| [Field-oriented motor driver](https://octopart.com/part/stmicroelectronics/B-G431B-ESC1) | 2 | 80 |
+| [USB global-shutter camera beside the projector](https://www.waveshare.com/product/modules/cameras-audio-video/usb-cameras/ov9281-1mp-usb-camera-a.htm) | 1 | 26 |
+| [Time-of-flight distance sensor, 8 x 8 zones](https://www.pololu.com/product/3417) | 1 | 23 |
+| [Six-axis motion sensor](https://shop.pimoroni.com/products/adafruit-ism330dhcx-6-dof-imu-accelerometer-and-gyroscope-stemma-qt-qwiic) | 1 | 21 |
+| [Separate safety controller](https://futureelectronics.com/p/development-tools--development-tool-hardware/nucleo-g431kb-stmicroelectronics-5152935) | 1 | 13 |
+| [Safety relay with force-guided contacts, 5 V coil](https://uk.rs-online.com/web/p/force-guided-relays/5284023) | 1 | 33 |
+| [Emergency stop, two normally-closed contacts, 16 mm hole](https://www.digikey.co.uk/en/products/detail/mean-well-usa-inc/E1E19-F620RA-F41/22534783) | 1 | 13 |
+| Arming key switch, 16 mm hole, *est.* | 1 | 10 |
+| Scan photodiodes, cover and filter sensors, thermistors, *est.* | 1 | 12 |
 | [First-surface mirror, 102 × 102 × 3 mm](https://www.edmundoptics.com/p/1016-x-1016mm-enhanced-aluminum-4-6lambda-mirror/46408/) | 1 | 64 |
-| [GM3506 gimbal motor with encoder](https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155) | 2 | 84 |
-| [B-G431B-ESC1 motor driver](https://octopart.com/part/stmicroelectronics/B-G431B-ESC1) | 2 | 80 |
-| OV9281 USB global-shutter camera, Waveshare | 3 | 75 |
-| 160° M12 lens, *est.* | 2 | 24 |
-| IMU breakout, BMI088 or similar, *est.* | 1 | 25 |
-| [VL53L5CX time-of-flight board](https://www.pololu.com/product/3417) | 1 | 20 |
-| Safety microcontroller board, *est.* | 1 | 15 |
-| Emergency stop, key switch, load switch, two fast photodiodes, *est.* | 1 set | 45 |
+| Two more OV9281 USB cameras, standing in for the ring | 2 | 52 |
+| Wide M12 lens, *est.* | 2 | 24 |
 | Extrusion, printed parts, bearings, black enclosure, *est.* | 1 set | 90 |
 | Any Linux PC (or a [Pi 5](https://www.sjultra.com/low-cost-linux-hardware-options/), about 175) | 1 | 0 |
 | Calibrated laser power meter with 7 mm aperture | 1 | borrow or rent |
-| **Total** | | **809** |
-| **With 15% contingency** | | **930** |
+| **Total** |  | **830** |
+| **With 15% contingency** |  | **955** |
+<!-- end -->
 
 **Leave Phase 0 only when**
 
@@ -567,35 +593,24 @@ If test 1 fails, stop and change the projector. Nothing else in the design rescu
 
 ### Phase 1: freestanding staff
 
-Reuses the projector, filter, motors, drivers, IMU and one time-of-flight board from Phase 0.
+Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam camera, motion sensor, safety parts and one time-of-flight board from Phase 0.
 
+<!-- table: phase 1 -->
 | Item | Qty | Cost |
-|---|---|---|
-| Raspberry Pi CM5, 8 GB ([$67–415 across the range](https://raspberry.tips/en/raspberrypi-infos/raspberry-pi-prices-lifecycle)), *est.* | 1 | 150 |
-| Narrow CM5 carrier with M.2 and two camera ports, *est.* | 1 | 45 |
-| Hailo-8 M.2 accelerator, 26 TOPS | 1 | 180 |
-| Arducam quad OV9281 kit, B0267 | 1 | 245 |
-| 160° M12 lens, *est.* | 4 | 48 |
-| OV9281 M12 camera for the beam side | 1 | 36 |
-| First-surface mirror cut to 72 × 72 mm, *est.* | 1 | 60 |
-| Flat AR-coated window, about 100 × 115 mm, *est.* | 1 | 70 |
-| Pan and tilt bearings, flat-flex cable spiral, *est.* | 1 set | 60 |
-| Head frame with finned rear shell, collars, *est.* | 1 set | 180 |
-| [6061 tube, 2 in × 0.065 in, 60 in](https://speedymetals.com/p-4604-2-od-x-065-wall-tube-6061-t6-aluminum.aspx), and inserts | 1 | 45 |
-| [Molicel P50B 21700 cell](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery) | 8 | 80 |
-| 4S protection board with balancing, 20–30 A | 1 | 20 |
-| Pack sleeve, fuse, links, insulation, *est.* | 1 set | 35 |
-| 16.8 V charger, *est.* | 1 | 35 |
-| Regulators and load switches, *est.* | 1 set | 45 |
-| Five-leg folding foot with ballast, *est.* | 1 | 110 |
-| 850 nm flood ring and driver, *est.* | 1 | 40 |
-| VL53L5CX boards, to complete a ring of eight | 7 | 128 |
-| Safety board: two-channel laser enable, watchdog, scan monitor, *est.* | 1 | 120 |
-| Quiet 40 mm fan, *est.* | 1 | 18 |
-| Crown, finish, fasteners, wire, *est.* | 1 set | 100 |
-| Spare HD309 (recommended) | 1 | 235 |
-| **Total** | | **2,085** |
-| **With 20% contingency** | | **2,500** |
+| --- | ---: | ---: |
+| Projector and filter | 1 set | 131 |
+| Mirror, window and crown | 1 set | 99 |
+| Pan and tilt | 1 set | 325 |
+| Cameras and sensors | 1 set | 725 |
+| Compute | 1 set | 552 |
+| Battery and charging | 1 set | 183 |
+| Laser safety | 1 set | 6 |
+| Shaft | 1 set | 102 |
+| Foot | 1 set | 136 |
+| Spare HD309 (recommended) | 1 | 223 |
+| **Total** |  | **2,482** |
+| **With 20% contingency** |  | **2,980** |
+<!-- end -->
 
 **Phase 1 is finished when**
 
@@ -604,7 +619,7 @@ Reuses the projector, filter, motors, drivers, IMU and one time-of-flight board 
 3. The staff maps an unfamiliar room unaided in under five minutes.
 4. A sigil stays within 5 mm on a wall 3 m away while someone taps the shaft.
 5. A mannequin head pushed through the beam at 2.5 m/s stays dark in 100 passes out of 100.
-6. It runs for four hours on a charge, with the projector below 35 °C.
+6. It runs for four hours on a charge, with the air around the projector below 35 °C.
 
 ### Later ideas
 
@@ -622,10 +637,12 @@ Reuses the projector, filter, motors, drivers, IMU and one time-of-flight board 
 | **The module shows a stationary beam during some fault** | Class 3B exposure, faster than any added electronics | Fault tests in 3.6, first week of Phase 0. A bad result stops the project on this module |
 | The real beam is narrower than 0.6 mm | The 0.75 margin shrinks; at 0.45 mm it is gone | Measure the beam; fit OD 0.6 if needed |
 | 11 lm is too dim to enjoy | It is the point of the project | Tape the filter on and look, on day one |
-| Module overheats in the head | Rated only to 35 °C | Thermocouple in Phase 0; finned shell |
+| Module overheats in the head | Rated only for surroundings up to 35 °C | Thermocouple in Phase 0; then a stirring fan or an aluminium shroud |
+| The four-camera kit does not run on a CM5 | The depth map and the face detector both depend on it | Ask Arducam; test it on the bench with a Pi 5 before buying the CM5 |
+| A printed or machined part does not fit | Every size comes from data sheets, not from parts in the hand | Buy the motors, module and cameras first, measure, then make the parts |
 | Speckle spoils fine glyphs | Looks cheap up close | Judge in Phase 0; dither, bolder artwork |
 | Module goes out of production | Whole head is built around it | Buy the spare early |
 | Video delay inside the module is longer than one frame | Widens every blanking zone by 2.5 mm per ms | Measure with a photodiode |
-| Staff is knocked over in company | 5.8 kg with glass at the top | Five feet, tether, lean cut-off at 12° |
+| Staff is knocked over in company | 6.7 kg with glass at the top | Five feet, tether, lean cut-off at 12° |
 
-**Questions for Ultimems before buying:** the beam diameter and divergence at the scanner; how fast the lasers go dark on a scan fault; whether there is a frame-sync output; how much video delay the module adds; and whether they have any objection to an external mirror behind a filter.
+**Questions for Ultimems before buying:** the beam diameter and divergence at the scanner; how fast the lasers go dark on a scan fault; whether there is a frame-sync output; how much video delay the module adds; whether the 35 °C limit is for the air or the case; and whether they have any objection to an external mirror behind a filter.

@@ -255,18 +255,18 @@
     },
     "mechanics": {
       "stability_3_feet_0.20m": {
-        "mass_kg": 5.82,
-        "cg_m": 0.471,
-        "tip_angle_deg": 11.99,
-        "push_to_tip_N": 3.806
+        "mass_kg": 6.72,
+        "cg_m": 0.5474,
+        "tip_angle_deg": 10.35,
+        "push_to_tip_N": 4.395
       },
       "stability_5_feet_0.28m": {
-        "mass_kg": 5.82,
-        "cg_m": 0.471,
-        "tip_angle_deg": 25.68,
-        "push_to_tip_N": 8.622
+        "mass_kg": 6.72,
+        "cg_m": 0.5474,
+        "tip_angle_deg": 22.48,
+        "push_to_tip_N": 9.955
       },
-      "bending_mode_hz": 9.903
+      "bending_mode_hz": 7.851
     },
     "heat": {
       "shaft_rise_K_by_watts": {
@@ -284,13 +284,15 @@
         "compute module (CM5)": 7.0,
         "neural accelerator (Hailo-8)": 3.0,
         "camera ring (4x OV9281 + hub)": 1.6,
-        "940 nm flood ring (pulsed)": 2.0,
+        "beam-side camera (USB)": 0.5,
+        "850 nm flood ring (pulsed)": 2.0,
         "pan + tilt gimbal drives": 2.0,
-        "safety MCU, IMU, ToF, fan": 1.0
+        "time-of-flight ring (8, continuous)": 2.5,
+        "safety MCU, relay coil, fan": 1.1
       },
-      "total_W": 22.1,
-      "runtime_h_8_cells": 4.985,
-      "runtime_h_12_cells": 7.477
+      "total_W": 25.2,
+      "runtime_h_8_cells": 4.371,
+      "runtime_h_12_cells": 6.557
     },
     "latency_ms": {
       "exposure (global shutter)": 4.0,
