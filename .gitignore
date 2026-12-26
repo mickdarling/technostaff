@@ -8,3 +8,6 @@ dist/
 build/
 .env
 *.local
+.pytest_cache/
+.ruff_cache/
+out/
