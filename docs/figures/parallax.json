@@ -1,0 +1,655 @@
+{
+  "report": {
+    "matrix_against_geometry_mm": 1.047e-12,
+    "two_pass": {
+      "gen1": [
+        {
+          "worst_mm": 0.008465,
+          "mean_mm": 0.004137,
+          "share": 1.0
+        }
+      ],
+      "gen2": [
+        {
+          "worst_mm": 0.005554,
+          "mean_mm": 0.003272,
+          "share": 0.6337
+        },
+        {
+          "worst_mm": 0.007689,
+          "mean_mm": 0.00447,
+          "share": 0.9983
+        },
+        {
+          "worst_mm": 0.01113,
+          "mean_mm": 0.00612,
+          "share": 1.0
+        }
+      ]
+    },
+    "slide_gain": {
+      "-1": -0.5,
+      "-0.5": -0.2,
+      "0.5": 0.1429,
+      "1": 0.25,
+      "3": 0.5,
+      "inf": 1.0
+    },
+    "swim_mm": {
+      "1": {
+        "0.5": {
+          "16": 2.0,
+          "30": 3.75,
+          "45": 5.625,
+          "60": 7.5
+        },
+        "1": {
+          "16": 4.0,
+          "30": 7.5,
+          "45": 11.25,
+          "60": 15.0
+        },
+        "2": {
+          "16": 8.0,
+          "30": 15.0,
+          "45": 22.5,
+          "60": 30.0
+        }
+      },
+      "inf": {
+        "0.5": {
+          "16": 8.0,
+          "30": 15.0,
+          "45": 22.5,
+          "60": 30.0
+        },
+        "1": {
+          "16": 16.0,
+          "30": 30.0,
+          "45": 45.0,
+          "60": 60.0
+        },
+        "2": {
+          "16": 32.0,
+          "30": 60.0,
+          "45": 90.0,
+          "60": 120.0
+        }
+      }
+    },
+    "mrad_per_mm": 0.3333,
+    "delay_ms": {
+      "Gen 1 as designed, ring cameras": {
+        "total": 72.3,
+        "felt": 72.3
+      },
+      "Gen 1 with an eye camera, late warp": {
+        "total": 48.0,
+        "felt": 36.0
+      },
+      "Gen 2, 4K at 60 Hz, late warp": {
+        "total": 46.0,
+        "felt": 36.0
+      },
+      "Gen 2, 1080p at 240 Hz, late warp": {
+        "total": 15.05,
+        "felt": 11.55
+      }
+    },
+    "late_warp_mm": {
+      "-1": 7.5,
+      "-0.5": 4.5,
+      "0.5": 1.071,
+      "1": 0.0,
+      "3": 2.5,
+      "inf": 7.5
+    },
+    "arrangements": {
+      "Staff behind the viewer": {
+        "face_deg": 149.0,
+        "distance_m": 1.167,
+        "shows": "no eyes",
+        "off_beam_deg": 22.44,
+        "in_beam": true,
+        "eye_faces_lens": false,
+        "pupil_px": 1.572,
+        "wall_m": 4.0,
+        "shadow_m": 1.483
+      },
+      "Staff beside the viewer": {
+        "face_deg": 90.01,
+        "distance_m": 1.2,
+        "shows": "no eyes",
+        "off_beam_deg": 68.18,
+        "in_beam": false,
+        "eye_faces_lens": false,
+        "pupil_px": 1.527,
+        "wall_m": 3.0,
+        "shadow_m": null
+      },
+      "Staff ahead and to one side": {
+        "face_deg": 53.15,
+        "distance_m": 1.5,
+        "shows": "one side of the face",
+        "off_beam_deg": 97.1,
+        "in_beam": false,
+        "eye_faces_lens": false,
+        "pupil_px": 1.222,
+        "wall_m": 2.1,
+        "shadow_m": null
+      }
+    },
+    "wall_camera": {
+      "face_deg": 20.41,
+      "distance_m": 3.155
+    },
+    "slanted": {
+      "0": {
+        "gen2": {
+          "pixel_mm": 0.617,
+          "stretched_mm": 0.617,
+          "stretch": 1.0,
+          "light": 1.0
+        },
+        "gen1": {
+          "pixel_mm": 1.595,
+          "stretched_mm": 1.595,
+          "stretch": 1.0,
+          "light": 1.0
+        }
+      },
+      "30": {
+        "gen2": {
+          "pixel_mm": 0.617,
+          "stretched_mm": 0.7125,
+          "stretch": 1.155,
+          "light": 0.866
+        },
+        "gen1": {
+          "pixel_mm": 1.595,
+          "stretched_mm": 1.842,
+          "stretch": 1.155,
+          "light": 0.866
+        }
+      },
+      "45": {
+        "gen2": {
+          "pixel_mm": 0.617,
+          "stretched_mm": 0.8726,
+          "stretch": 1.414,
+          "light": 0.7071
+        },
+        "gen1": {
+          "pixel_mm": 1.595,
+          "stretched_mm": 2.256,
+          "stretch": 1.414,
+          "light": 0.7071
+        }
+      },
+      "60": {
+        "gen2": {
+          "pixel_mm": 0.617,
+          "stretched_mm": 1.234,
+          "stretch": 2.0,
+          "light": 0.5
+        },
+        "gen1": {
+          "pixel_mm": 1.595,
+          "stretched_mm": 3.191,
+          "stretch": 2.0,
+          "light": 0.5
+        }
+      },
+      "70": {
+        "gen2": {
+          "pixel_mm": 0.617,
+          "stretched_mm": 1.804,
+          "stretch": 2.924,
+          "light": 0.342
+        },
+        "gen1": {
+          "pixel_mm": 1.595,
+          "stretched_mm": 4.664,
+          "stretch": 2.924,
+          "light": 0.342
+        }
+      }
+    },
+    "fold_kink_deg": {
+      "0": 1.113e-13,
+      "10": 0.03711,
+      "30": 0.1117,
+      "100": 0.3763
+    },
+    "fold_break_mrad": {
+      "2": {
+        "staff ahead": 0.2151,
+        "staff at the viewer": 0.007128
+      },
+      "6": {
+        "staff ahead": 0.6437,
+        "staff at the viewer": 0.02135
+      },
+      "20": {
+        "staff ahead": 2.128,
+        "staff at the viewer": 0.07071
+      }
+    },
+    "eyes_disagree_arcmin": {
+      "-1": -36.1,
+      "-0.5": -14.44,
+      "0.5": 10.31,
+      "1": 18.05,
+      "3": 36.1,
+      "inf": 72.19
+    },
+    "room_to_move_m": {
+      "0.5": {
+        "gen1": 5.25,
+        "gen2": 11.25
+      },
+      "1": {
+        "gen1": 2.1,
+        "gen2": 4.5
+      },
+      "1.5": {
+        "gen1": 1.05,
+        "gen2": 2.25
+      },
+      "2": {
+        "gen1": 0.525,
+        "gen2": 1.125
+      }
+    },
+    "guest_deg": {
+      "0.3": {
+        "0.5": 0.8185,
+        "1": 1.432,
+        "3": 2.862
+      },
+      "0.6": {
+        "0.5": 1.637,
+        "1": 2.862,
+        "3": 5.711
+      },
+      "1": {
+        "0.5": 2.726,
+        "1": 4.764,
+        "3": 9.462
+      },
+      "2": {
+        "0.5": 5.44,
+        "1": 9.462,
+        "3": 18.43
+      }
+    },
+    "groups": {
+      "two, 1 m apart": {
+        "view": [
+          0.0,
+          0.0,
+          1.62
+        ],
+        "depth_share": 0.7952,
+        "worst_full_deg": 2.386
+      },
+      "three": {
+        "view": [
+          0.0,
+          -0.2438,
+          1.62
+        ],
+        "depth_share": 0.8598,
+        "worst_full_deg": 2.249
+      },
+      "two, 2.4 m apart": {
+        "view": [
+          0.0,
+          -0.15,
+          1.62
+        ],
+        "depth_share": 0.3013,
+        "worst_full_deg": 5.505
+      }
+    },
+    "load": {
+      "Gen 1, 720p at 60 Hz": {
+        "pixels_per_s": 55300000.0,
+        "gb_per_s": 3.34,
+        "gflops": 75.2
+      },
+      "Gen 2, three 4K at 60 Hz": {
+        "pixels_per_s": 1493000000.0,
+        "gb_per_s": 90.18,
+        "gflops": 2030.0
+      },
+      "Gen 2, three 1080p at 240 Hz": {
+        "pixels_per_s": 1493000000.0,
+        "gb_per_s": 90.18,
+        "gflops": 2030.0
+      }
+    },
+    "boards": {
+      "Raspberry Pi CM5 (in Gen 1)": {
+        "Gen 1, 720p at 60 Hz": {
+          "full": {
+            "arithmetic": 3.256,
+            "memory": 0.279,
+            "outputs": true,
+            "ops_per_pixel": 321.3,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 0.9216,
+            "memory": 0.1529,
+            "outputs": true,
+            "ops_per_pixel": 1285.0,
+            "ok": true
+          }
+        },
+        "Gen 2, three 4K at 60 Hz": {
+          "full": {
+            "arithmetic": 87.9,
+            "memory": 7.534,
+            "outputs": false,
+            "ops_per_pixel": 11.9,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 24.88,
+            "memory": 4.128,
+            "outputs": false,
+            "ops_per_pixel": 47.61,
+            "ok": false
+          }
+        },
+        "Gen 2, three 1080p at 240 Hz": {
+          "full": {
+            "arithmetic": 87.9,
+            "memory": 7.534,
+            "outputs": false,
+            "ops_per_pixel": 11.9,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 24.88,
+            "memory": 4.128,
+            "outputs": false,
+            "ops_per_pixel": 47.61,
+            "ok": false
+          }
+        }
+      },
+      "Jetson Orin Nano Super": {
+        "Gen 1, 720p at 60 Hz": {
+          "full": {
+            "arithmetic": 0.1199,
+            "memory": 0.04678,
+            "outputs": false,
+            "ops_per_pixel": 8722.0,
+            "ok": true
+          },
+          "half": {
+            "arithmetic": 0.03395,
+            "memory": 0.02563,
+            "outputs": false,
+            "ops_per_pixel": 34890.0,
+            "ok": true
+          }
+        },
+        "Gen 2, three 4K at 60 Hz": {
+          "full": {
+            "arithmetic": 3.238,
+            "memory": 1.263,
+            "outputs": false,
+            "ops_per_pixel": 323.0,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 0.9167,
+            "memory": 0.6921,
+            "outputs": false,
+            "ops_per_pixel": 1292.0,
+            "ok": false
+          }
+        },
+        "Gen 2, three 1080p at 240 Hz": {
+          "full": {
+            "arithmetic": 3.238,
+            "memory": 1.263,
+            "outputs": false,
+            "ops_per_pixel": 323.0,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 0.9167,
+            "memory": 0.6921,
+            "outputs": false,
+            "ops_per_pixel": 1292.0,
+            "ok": false
+          }
+        }
+      },
+      "Jetson Orin NX 16 GB": {
+        "Gen 1, 720p at 60 Hz": {
+          "full": {
+            "arithmetic": 0.1044,
+            "memory": 0.04659,
+            "outputs": true,
+            "ops_per_pixel": 10020.0,
+            "ok": true
+          },
+          "half": {
+            "arithmetic": 0.02957,
+            "memory": 0.02553,
+            "outputs": true,
+            "ops_per_pixel": 40060.0,
+            "ok": true
+          }
+        },
+        "Gen 2, three 4K at 60 Hz": {
+          "full": {
+            "arithmetic": 2.82,
+            "memory": 1.258,
+            "outputs": false,
+            "ops_per_pixel": 371.0,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 0.7983,
+            "memory": 0.6894,
+            "outputs": false,
+            "ops_per_pixel": 1484.0,
+            "ok": false
+          }
+        },
+        "Gen 2, three 1080p at 240 Hz": {
+          "full": {
+            "arithmetic": 2.82,
+            "memory": 1.258,
+            "outputs": false,
+            "ops_per_pixel": 371.0,
+            "ok": false
+          },
+          "half": {
+            "arithmetic": 0.7983,
+            "memory": 0.6894,
+            "outputs": false,
+            "ops_per_pixel": 1484.0,
+            "ok": false
+          }
+        }
+      },
+      "Small PC with a desktop graphics card, 8 GB class": {
+        "Gen 1, 720p at 60 Hz": {
+          "full": {
+            "arithmetic": 0.01671,
+            "memory": 0.01754,
+            "outputs": true,
+            "ops_per_pixel": 62600.0,
+            "ok": true
+          },
+          "half": {
+            "arithmetic": 0.004731,
+            "memory": 0.009613,
+            "outputs": true,
+            "ops_per_pixel": 250400.0,
+            "ok": true
+          }
+        },
+        "Gen 2, three 4K at 60 Hz": {
+          "full": {
+            "arithmetic": 0.4512,
+            "memory": 0.4736,
+            "outputs": true,
+            "ops_per_pixel": 2319.0,
+            "ok": true
+          },
+          "half": {
+            "arithmetic": 0.1277,
+            "memory": 0.2595,
+            "outputs": true,
+            "ops_per_pixel": 9274.0,
+            "ok": true
+          }
+        },
+        "Gen 2, three 1080p at 240 Hz": {
+          "full": {
+            "arithmetic": 0.4512,
+            "memory": 0.4736,
+            "outputs": true,
+            "ops_per_pixel": 2319.0,
+            "ok": true
+          },
+          "half": {
+            "arithmetic": 0.1277,
+            "memory": 0.2595,
+            "outputs": true,
+            "ops_per_pixel": 9274.0,
+            "ok": true
+          }
+        }
+      }
+    }
+  },
+  "study": {
+    "delay": {
+      "Gen 1 as designed, ring cameras": {
+        "standing still": {
+          "as seen": 1.537,
+          "predicted": 3.192
+        },
+        "strolling, looking around": {
+          "as seen": 12.64,
+          "predicted": 8.228
+        },
+        "walking, glancing about": {
+          "as seen": 25.27,
+          "predicted": 9.029
+        },
+        "hurrying": {
+          "as seen": 47.4,
+          "predicted": 10.35
+        }
+      },
+      "Gen 1 with an eye camera, late warp": {
+        "standing still": {
+          "as seen": 0.2195,
+          "predicted": 0.4763
+        },
+        "strolling, looking around": {
+          "as seen": 6.174,
+          "predicted": 1.391
+        },
+        "walking, glancing about": {
+          "as seen": 12.5,
+          "predicted": 1.436
+        },
+        "hurrying": {
+          "as seen": 23.54,
+          "predicted": 1.701
+        }
+      },
+      "Gen 2, 4K at 60 Hz, late warp": {
+        "standing still": {
+          "as seen": 0.2195,
+          "predicted": 0.4763
+        },
+        "strolling, looking around": {
+          "as seen": 6.174,
+          "predicted": 1.391
+        },
+        "walking, glancing about": {
+          "as seen": 12.5,
+          "predicted": 1.436
+        },
+        "hurrying": {
+          "as seen": 23.54,
+          "predicted": 1.701
+        }
+      },
+      "Gen 2, 1080p at 240 Hz, late warp": {
+        "standing still": {
+          "as seen": 0.2195,
+          "predicted": 0.2696
+        },
+        "strolling, looking around": {
+          "as seen": 2.032,
+          "predicted": 0.5141
+        },
+        "walking, glancing about": {
+          "as seen": 4.03,
+          "predicted": 0.5122
+        },
+        "hurrying": {
+          "as seen": 7.592,
+          "predicted": 0.5839
+        }
+      }
+    },
+    "watcher": {
+      "Eye camera pair at the wall": {
+        "standing still": {
+          "predicted": 0.4763
+        },
+        "strolling, looking around": {
+          "predicted": 1.391
+        },
+        "walking, glancing about": {
+          "predicted": 1.436
+        },
+        "hurrying": {
+          "predicted": 1.701
+        }
+      },
+      "Ring cameras and range sensors, seeing the face": {
+        "standing still": {
+          "predicted": 2.114
+        },
+        "strolling, looking around": {
+          "predicted": 4.416
+        },
+        "walking, glancing about": {
+          "predicted": 4.573
+        },
+        "hurrying": {
+          "predicted": 4.787
+        }
+      },
+      "Ring cameras and range sensors, from behind": {
+        "standing still": {
+          "predicted": 2.114
+        },
+        "strolling, looking around": {
+          "predicted": 12.74
+        },
+        "walking, glancing about": {
+          "predicted": 14.1
+        },
+        "hurrying": {
+          "predicted": 14.42
+        }
+      }
+    }
+  }
+}
