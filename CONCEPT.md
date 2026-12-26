@@ -15,6 +15,25 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
 - No fantasy spikes, fake runes, LED decoration or surface clutter.
 - Easy to make: desktop 3D prints up to 220 × 220 × 220 mm with little support, plus a few simple CNC parts.
 
+## The Goal: a Portable Holodeck (Mick, 2026-12-26)
+> "I want as high resolution as possible. I also think we can use eye tracking to 'anti-projection map' the laser so it never projects into eyes. Either multiple projectors with some level of complicated beam pathing or a very high resolution projector. A lower res projector would be fine for a first pass but the goal is very high res images because it can effectively be a portable holodeck."
+
+The staff therefore comes in two generations. The studies are in [`docs/HOLODECK_HIRES.md`](docs/HOLODECK_HIRES.md) and [`docs/EYE_SAFE_ANTIMAP.md`](docs/EYE_SAFE_ANTIMAP.md).
+
+| | Gen 1: first pass | Gen 2: portable holodeck |
+|---|---|---|
+| Purpose | Prove calibration, room mapping, sway correction and eye masking | The picture |
+| Engine | One 720p laser scanner | Three sealed 4K laser projectors, stacked and fanned, no mirrors |
+| Picture at 3 m | 2.1 × 1.2 m at 33 pixels per degree | 4.5 × 2.5 m at 56 pixels per degree. 20/20 sight is 60 |
+| Light on the wall | 4 lux, dark room only | 158 lux, about cinema brightness |
+| Focus | None needed at any distance | Set for each wall from the room map |
+| Staff | 6.7 kg, 25 W, carried anywhere | About 16 kg, 268 W, carried to a room and stood on the floor |
+| Cost | About $950 for the bench, then $3,000 | About $8,000 |
+
+**What the goal costs.** "Sharp at any distance with no focusing" and "as sharp as the eye can see" cannot both be had: no fixed lens can hold more than about 54 pixels per degree from 1.5 to 5 m. Gen 1 keeps the first. Gen 2 takes the second.
+
+**Anti-projection mapping.** Infrared cameras beside each lens find every eye, predict where it will be when the light lands, and leave those pixels dark. A person can stand in the picture without being dazzled. It is comfort and a second line of defence. The staff has to be safe with it switched off.
+
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
    - Survey real-world MEMS LBS / laser-scanning projector engines & dev modules (resolution, lumens, throw ratio, speckle mitigation, hackability).
@@ -37,8 +56,15 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
    - Editable `.scad` source for every fabricated part, a pure-Python generator, closed STL meshes and dimensioned drawings.
    - Tests that hold the meshes, the fit, the light path and the documents to one set of dimensions.
 
+8. **High-Resolution Optical Roadmap (`docs/HOLODECK_HIRES.md`, `sim/holodeck.py`):**
+   - Tiled engines, one 4K engine and a steered high-resolution inset compared on visible sharpness, light, power, heat, size, cost and risk.
+   - A two-generation plan with a test at each step that can stop it cheaply.
+9. **Eye-Tracking Anti-Projection Mapping (`docs/EYE_SAFE_ANTIMAP.md`, `sim/antimap.py`):**
+   - Pupil finding, prediction, per-line keyhole masks, a closed-form safety margin and measured loop budgets.
+   - A fault tree that shows why eye tracking adds comfort and margin but cannot be what makes the beam safe.
+
 ## Where the Design Settled
-The studies above changed parts of the first idea. The current design is:
+The studies above changed parts of the first idea. The current Gen 1 design is:
 
 | First idea | Now | Why |
 |---|---|---|
@@ -49,4 +75,4 @@ The studies above changed parts of the first idea. The current design is:
 | Shaft in any material | 6061 aluminium | The shaft wall is the computer's heat sink. Carbon, wood and plastic would trap the heat |
 | One staff for carrying and standing | Three builds from the same parts | What steadies it on the floor is what makes it heavy in the hand |
 
-**Build first:** the Balanced staff. It is 1.74 m tall and 6.7 kg, balances 0.55 m above the floor, runs 4.4 hours, and has about $2,900 of parts in it. None of this has been built or measured yet.
+**Build first:** the Balanced staff. It is 1.74 m tall and 6.7 kg, balances 0.55 m above the floor, runs 4.4 hours, and has about $2,900 of parts in it. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

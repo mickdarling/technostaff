@@ -12,8 +12,13 @@ Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-con
 
 See [CONCEPT.md](CONCEPT.md) for the full design brief and initial engineering workstreams.
 
+## Where it is going: a portable holodeck
+**Gen 1** is the staff drawn here: one small laser scanner that proves the mapping, the steadying and the eye masking. **Gen 2** is the goal: three 4K laser projectors stacked in the head, filling a wall from floor to ceiling at close to the limit of eyesight, and leaving a dark keyhole over every eye in the beam.
+
+![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
+
 ## Where it stands
-A design study, a simulator, a sourced parts list and a full set of part drawings. No hardware has been built, and no laser has been measured.
+A design study, a simulator, a sourced parts list and a full set of part drawings for Gen 1. Gen 2 is a costed roadmap. No hardware has been built, and no laser has been measured.
 
 ![The staff, its head, and the head with the shroud off](cad/renders/overview.png)
 
@@ -22,6 +27,8 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Trade study, eye safety, mathematics, build plan |
 | [docs/BOM_AND_WEIGHTS.md](docs/BOM_AND_WEIGHTS.md) | What to buy, what it weighs, and the material choices |
 | [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 26 custom parts: drawings, STL files, tolerances, assembly |
+| [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
+| [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
@@ -36,6 +43,14 @@ The findings that change the concept:
 - **It paints one 39° × 23° window at a time**, not the whole room at once.
 - **Camera-based face blanking is the third layer of safety, never the first.** In simulation it protects people up to a very fast walk and fails for someone running.
 
+And the findings that shape Gen 2:
+
+- **More laser scanners give a wider picture, not a sharper one.** Nothing finer than 720p was found on sale. Small 4K laser projectors are, for about $1,000 each.
+- **Sharp everywhere or sharp as sight, not both.** The 4K head has to focus on one wall at a time. The room map tells it where the wall is.
+- **It is heavier and hungrier:** about 16 kg and 268 W. It has to stand still too, because 4K blurs if the head turns faster than 0.35° per second.
+- **Eye masking works if it predicts.** With a 120 Hz tracker and 20 ms of delay, a mask placed where the eye was misses half the time. One placed where the eye will be misses less than 0.1% of the time, for eyes the camera has found.
+- **Finding the eyes is the weak link.** The whole head stays dark unless both eyes are tracked cleanly.
+
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
 
@@ -43,6 +58,7 @@ Python 3.10 or newer. No packages needed except pytest for the tests.
 python3 -m sim demo       # about 15 s; writes figures and report.json to out/
 python3 -m sim trades     # every derived number in the trade study
 python3 -m sim studies    # repeated trials of calibration and the safety interlock
+python3 -m sim holodeck   # about 10 s; Gen 2 optics and eye masking, figures to out/
 python3 -m pytest         # the tests, about 2 minutes
 ```
 
@@ -53,6 +69,9 @@ python3 -m pytest         # the tests, about 2 minutes
 | `painting.py`, `stabilize.py` | Warp the picture onto the room and hold it still while the staff sways |
 | `interlock.py`, `eyesafety.py` | Face blanking, fault handling and laser exposure limits |
 | `trades.py`, `studies.py` | Sizing calculations and repeated trials |
+| `holodeck.py` | High-resolution engines: visible sharpness, focus, light, seams, crown size |
+| `antimap.py` | Eye tracking, prediction, keyhole masks, safety margin and fault tree |
+| `holodeck_figures.py`, `holodeck_tables.py` | The pictures and tables of the two Gen 2 documents |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 
 ## Rebuild the parts

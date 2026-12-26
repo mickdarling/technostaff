@@ -1,6 +1,6 @@
 # Technostaff: engineering architecture and trade study
 
-This document sets out how to build the staff described in [CONCEPT.md](../CONCEPT.md), what the physics allows, and where the first concept has to change. Two companions go further: [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) covers parts, weight and materials, and [DRAWINGS.md](DRAWINGS.md) covers the parts to make. Derived numbers come from the simulator in [`sim/`](../sim) and can be reprinted with:
+This document sets out how to build the staff described in [CONCEPT.md](../CONCEPT.md), what the physics allows, and where the first concept has to change. It covers Gen 1. [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) covers its parts, weight and materials, and [DRAWINGS.md](DRAWINGS.md) the parts to make. [HOLODECK_HIRES.md](HOLODECK_HIRES.md) is the road to a high-resolution Gen 2, and [EYE_SAFE_ANTIMAP.md](EYE_SAFE_ANTIMAP.md) shrinks the face blanking of section 3.4 to two keyholes. Derived numbers come from the simulator in [`sim/`](../sim) and can be reprinted with:
 
 ```
 python3 -m sim trades     # trade-study numbers
@@ -623,6 +623,8 @@ Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam c
 
 ### Later ideas
 
+- Gen 2, with three 4K projectors: [HOLODECK_HIRES.md](HOLODECK_HIRES.md).
+- Eye-sized masks in place of head-sized ones: [EYE_SAFE_ANTIMAP.md](EYE_SAFE_ANTIMAP.md).
 - An event camera in place of the scan patterns. [Muglikar et al.](https://arxiv.org/abs/2111.15510) recovered depth from one 16 ms sweep of a Sony laser projector, which would let the staff follow moving surfaces.
 - A second fixed mirror for the zenith.
 - Two or three heads, to hold several windows at once.

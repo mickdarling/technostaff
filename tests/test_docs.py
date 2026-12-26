@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from sim import trades
+from sim import holodeck_tables, trades
 from sim.demo import rounded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,7 +14,8 @@ DOC = (ROOT / "docs" / "ARCHITECTURE.md").read_text()
 REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 
 
-PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md"]
+PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
+         "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md"]
 
 
 def anchors(text):
@@ -45,6 +46,40 @@ def test_bill_of_materials_adds_up(phase, contingency):
     padded = next(int(r[2].replace(",", "")) for r in rows if "contingency" in r[0])
     assert sum(costs) == total
     assert padded == pytest.approx(total * contingency, abs=5)
+
+
+HOLODECK = json.loads((ROOT / "docs" / "figures" / "holodeck.json").read_text())
+
+
+@pytest.mark.parametrize("name, table, lines", [
+    pytest.param(name, table, lines, id=f"{name}: {table}")
+    for name, tables in holodeck_tables.all_tables(HOLODECK).items() for table, lines in tables.items()])
+def test_holodeck_tables_match_the_model(name, table, lines):
+    page = (ROOT / "docs" / name).read_text()
+    assert "\n".join(lines) in page, f"paste the output of: python3 -m sim holodeck --tables ({table})"
+
+
+def test_holodeck_prose_matches_the_model():
+    optics, antimap, study = HOLODECK["optics"], HOLODECK["antimap"], HOLODECK["study"]
+    hires = (ROOT / "docs" / "HOLODECK_HIRES.md").read_text()
+    antimap_page = (ROOT / "docs" / "EYE_SAFE_ANTIMAP.md").read_text()
+    staff = optics["gen2_staff"]["gen2"]
+    best = optics["options"]["a_4k"]
+    longest = antimap["longest_loop_for_separate_keyholes_ms"]
+    for quote in (
+        f"| Total | 6.7 kg | {staff['mass_kg']:.1f} kg |",
+        f"**{best['effective_ppd_3m']:.0f} pixels per degree**",
+        f"**{best['effective_megapixels']:.1f} megapixels**",
+        f"{best['crown_mm']:.0f} mm across",
+    ):
+        assert quote in hires, quote
+    for quote in (
+        f"**{antimap['years_of_testing_for_level_d']:.0f} years**",
+        f"needs a {study['radius_for_99.9_percent_mm']['Bought parts, 4K at 60 Hz']:.0f} mm mask",
+        f"under {longest['1 m/s']:.0f} ms** for someone moving at 1 m/s, {longest['1.4 m/s']:.0f} ms at a walk, "
+        f"{longest['2.5 m/s']:.0f} ms at 2.5 m/s and {longest['6 m/s']:.0f} ms at a run",
+    ):
+        assert quote in antimap_page, quote
 
 
 def test_committed_report_matches_the_code():
