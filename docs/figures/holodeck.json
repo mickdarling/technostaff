@@ -1,0 +1,756 @@
+{
+  "optics": {
+    "options": {
+      "gen1": {
+        "label": "Gen 1: one laser scanner",
+        "engines": 1,
+        "field_deg": [
+          39.0,
+          23.0
+        ],
+        "width_at_3m_m": 2.125,
+        "height_at_3m_m": 1.221,
+        "pixels": [
+          1280,
+          720
+        ],
+        "nominal_ppd": 32.82,
+        "effective_ppd_3m": 32.82,
+        "effective_megapixels": 0.9216,
+        "lumens": 10.75,
+        "lux_3m": 4.484,
+        "black_lux_3m": 0.0,
+        "engine_watts": 5.5,
+        "engine_kg": 0.047,
+        "compute_watts": 7,
+        "crown_mm": 139.7,
+        "usd": 275.4,
+        "air": {
+          "litres_per_s": 0.4633,
+          "cfm": 0.9818,
+          "vent_cm2": 2.317
+        }
+      },
+      "a_scan": {
+        "label": "A: three laser scanners side by side",
+        "engines": 3,
+        "field_deg": [
+          111.0,
+          23.0
+        ],
+        "width_at_3m_m": 8.73,
+        "height_at_3m_m": 1.221,
+        "pixels": [
+          3643,
+          720
+        ],
+        "nominal_ppd": 32.82,
+        "effective_ppd_3m": 32.82,
+        "effective_megapixels": 2.623,
+        "lumens": 32.26,
+        "lux_3m": 4.484,
+        "black_lux_3m": 0.0,
+        "engine_watts": 16.5,
+        "engine_kg": 0.141,
+        "compute_watts": 15,
+        "crown_mm": 158.5,
+        "usd": 1225.0,
+        "air": {
+          "litres_per_s": 1.39,
+          "cfm": 2.945,
+          "vent_cm2": 6.95
+        }
+      },
+      "a_scan_fine": {
+        "label": "A: four laser scanners, squeezed 2x",
+        "engines": 4,
+        "field_deg": [
+          71.33,
+          11.62
+        ],
+        "width_at_3m_m": 4.306,
+        "height_at_3m_m": 0.6104,
+        "pixels": [
+          4546,
+          720
+        ],
+        "nominal_ppd": 63.74,
+        "effective_ppd_3m": 49.4,
+        "effective_megapixels": 1.966,
+        "lumens": 43.01,
+        "lux_3m": 16.93,
+        "black_lux_3m": 0.0,
+        "engine_watts": 22.0,
+        "engine_kg": 0.188,
+        "compute_watts": 15,
+        "crown_mm": 180,
+        "usd": 2050.0,
+        "air": {
+          "litres_per_s": 1.853,
+          "cfm": 3.927,
+          "vent_cm2": 9.266
+        }
+      },
+      "b": {
+        "label": "B: one 4K laser DLP",
+        "engines": 1,
+        "field_deg": [
+          45.25,
+          26.4
+        ],
+        "width_at_3m_m": 2.501,
+        "height_at_3m_m": 1.407,
+        "pixels": [
+          3840,
+          2160
+        ],
+        "nominal_ppd": 84.86,
+        "effective_ppd_3m": 55.8,
+        "effective_megapixels": 3.587,
+        "lumens": 500,
+        "lux_3m": 157.9,
+        "black_lux_3m": 0.1053,
+        "engine_watts": 65,
+        "engine_kg": 1.49,
+        "compute_watts": 15,
+        "crown_mm": 174.9,
+        "usd": 1623,
+        "air": {
+          "litres_per_s": 5.476,
+          "cfm": 11.6,
+          "vent_cm2": 27.38
+        }
+      },
+      "a_4k": {
+        "label": "A + B: three 4K laser DLPs, portrait",
+        "engines": 3,
+        "field_deg": [
+          73.21,
+          45.25
+        ],
+        "width_at_3m_m": 4.456,
+        "height_at_3m_m": 2.501,
+        "pixels": [
+          5989,
+          3840
+        ],
+        "nominal_ppd": 84.86,
+        "effective_ppd_3m": 55.8,
+        "effective_megapixels": 9.946,
+        "lumens": 1500,
+        "lux_3m": 157.9,
+        "black_lux_3m": 0.1053,
+        "engine_watts": 195,
+        "engine_kg": 4.47,
+        "compute_watts": 60,
+        "crown_mm": 208.9,
+        "usd": 5469,
+        "air": {
+          "litres_per_s": 16.43,
+          "cfm": 34.81,
+          "vent_cm2": 82.13
+        }
+      },
+      "c": {
+        "label": "C: 4K wide field plus 4K steered inset",
+        "engines": 2,
+        "field_deg": [
+          79.63,
+          50.27
+        ],
+        "width_at_3m_m": 5.002,
+        "height_at_3m_m": 2.815,
+        "pixels": [
+          3840,
+          2160
+        ],
+        "nominal_ppd": 48.22,
+        "effective_ppd_3m": 31.41,
+        "effective_megapixels": 3.518,
+        "lumens": 1000,
+        "lux_3m": 50.43,
+        "black_lux_3m": 0.03362,
+        "engine_watts": 130,
+        "engine_kg": 2.98,
+        "compute_watts": 40,
+        "crown_mm": 230,
+        "usd": 4846,
+        "air": {
+          "litres_per_s": 10.95,
+          "cfm": 23.21,
+          "vent_cm2": 54.76
+        },
+        "inset": {
+          "field_deg": [
+            31.06,
+            17.78
+          ],
+          "nominal_ppd": 123.6,
+          "effective_ppd_3m": 81.47,
+          "lux_3m": 335.7
+        }
+      }
+    },
+    "engines_at_3m": {
+      "HD309 laser scanner": {
+        "nominal_ppd": 32.82,
+        "effective_ppd": 32.82,
+        "text_ppd": 24.38,
+        "lux": 4.484,
+        "black_lux": 0.0,
+        "speckle_floor": 1.0
+      },
+      "1080p LED DLP (DLP4710 class)": {
+        "nominal_ppd": 42.44,
+        "effective_ppd": 42.44,
+        "text_ppd": 40.12,
+        "lux": 142.2,
+        "black_lux": 0.1422,
+        "speckle_floor": 0.4286
+      },
+      "4K RGB-laser DLP (CineBeam Q)": {
+        "nominal_ppd": 84.86,
+        "effective_ppd": 55.8,
+        "text_ppd": 39.63,
+        "lux": 157.9,
+        "black_lux": 0.1053,
+        "speckle_floor": 0.4839
+      },
+      "Native 4K LCoS (JVC DLA-VS2600)": {
+        "nominal_ppd": 90.54,
+        "effective_ppd": 90.54,
+        "text_ppd": 76.63,
+        "lux": 437.0,
+        "black_lux": 0.01457,
+        "speckle_floor": 0.4286
+      }
+    },
+    "ppd_by_distance": {
+      "scanner": {
+        "1.5": 31.5,
+        "2.0": 32.82,
+        "3.0": 32.82,
+        "4.0": 32.82,
+        "5.0": 32.82
+      },
+      "4k_refocused": {
+        "1.5": 55.8,
+        "2.0": 55.8,
+        "3.0": 55.8,
+        "4.0": 55.8,
+        "5.0": 55.8
+      },
+      "4k_fixed_at_3m": {
+        "1.5": 15.19,
+        "2.0": 28.03,
+        "3.0": 55.8,
+        "4.0": 43.36,
+        "5.0": 33.14
+      }
+    },
+    "focus_free_limit_1.5_to_5m": {
+      "ppd": 53.68,
+      "aperture_mm": 1.778
+    },
+    "slow_lens_4k_1.5_to_5m": {
+      "ppd": 39.44,
+      "aperture_mm": 1.867,
+      "f_number": 6.643,
+      "speckle_floor": 1.0,
+      "thermal_ratio_100mm": 1.744
+    },
+    "assumed_f_number_ppd_at_1.5m": {
+      "f/1.7": 13.04,
+      "f/2.0": 15.19,
+      "f/2.8": 20.53,
+      "f/4.0": 27.16
+    },
+    "side_tile_3m_wall": {
+      "centre_ppd": 55.8,
+      "worst_edge_ppd": 53.69
+    },
+    "sway": {
+      "smear_mrad": 0.6501,
+      "smear_pixels": 3.161,
+      "effective_ppd": 35.04,
+      "steadiness_for_half_pixel_deg_s": 0.3535
+    },
+    "squeezed_scanner": {
+      "nominal_ppd": 63.74,
+      "effective_ppd_3m": 49.4,
+      "class2_lumens": 18.04,
+      "unsqueezed_class2_lumens": 19.22
+    },
+    "whole_sphere_megapixels_at_60ppd": 148.5,
+    "engines_for_whole_sphere": 41.4,
+    "lens_hazard": {
+      "0.1": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.5249,
+        "blue_radiance": 34930.0,
+        "blue_ratio_to_group_1": 3.493,
+        "blue_limit_seconds": 28.63
+      },
+      "0.2": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.2625,
+        "blue_radiance": 34930.0,
+        "blue_ratio_to_group_1": 3.493,
+        "blue_limit_seconds": 28.63
+      },
+      "0.5": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.105,
+        "blue_radiance": 34930.0,
+        "blue_ratio_to_group_1": 3.493,
+        "blue_limit_seconds": 28.63
+      },
+      "1.0": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.02959,
+        "blue_radiance": 11100.0,
+        "blue_ratio_to_group_1": 1.11,
+        "blue_limit_seconds": 90.12
+      },
+      "2.0": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.007397,
+        "blue_radiance": 2774.0,
+        "blue_ratio_to_group_1": 0.2774,
+        "blue_limit_seconds": 360.5
+      },
+      "3.0": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.003288,
+        "blue_radiance": 1233.0,
+        "blue_ratio_to_group_1": 0.1233,
+        "blue_limit_seconds": 811.1
+      }
+    },
+    "seams": {
+      "mount_px_per_K": 0.05737,
+      "mirror_px_per_K": 0.1147,
+      "map_error_px": 0.09292,
+      "map_error_for_half_pixel_mm": 10.76
+    },
+    "crown": {
+      "stack_portrait": {
+        "diameter_mm": 208.9,
+        "height_mm": 264.0,
+        "pupil_gap_mm": 86.0,
+        "tiles_meet_at_m": 0.5889
+      },
+      "stack_landscape": {
+        "diameter_mm": 174.9,
+        "height_mm": 429.0,
+        "pupil_gap_mm": 141.0,
+        "tiles_meet_at_m": 0.992
+      },
+      "shared_mirror_scanners": {
+        "engine_tilt_deg": 20.91,
+        "ring_diameter_mm": 83.1,
+        "lens_to_mirror_mm": 52.37,
+        "mirror_length_mm": 54.21,
+        "mirror_width_mm": 90.83
+      },
+      "shared_mirror_4k": {
+        "engine_tilt_deg": 24.59,
+        "ring_diameter_mm": 291.6,
+        "lens_to_mirror_mm": 189.8,
+        "mirror_length_mm": 315.4,
+        "mirror_width_mm": 581.4
+      },
+      "fold_mirror_4k": {
+        "length_mm": 57.91,
+        "width_mm": 82.43
+      },
+      "stock_mirror_blur_px": 0.2281
+    },
+    "gen2_staff": {
+      "head_kg": 6.336,
+      "shaft_mode_hz": {
+        "today": 7.851,
+        "same 50.8 mm shaft": 3.866,
+        "76.2 mm shaft, 3.2 mm wall": 9.371
+      },
+      "today": {
+        "mass_kg": 6.72,
+        "cg_m": 0.5474,
+        "tip_angle_deg": 22.48,
+        "push_to_tip_N": 9.955
+      },
+      "gen2": {
+        "mass_kg": 15.57,
+        "cg_m": 0.8049,
+        "tip_angle_deg": 15.72,
+        "push_to_tip_N": 23.07
+      },
+      "load_W": 267.7,
+      "runtime_h_600Wh": 1.715,
+      "runtime_h_todays_battery": 0.4115,
+      "head_and_support_usd": 5469,
+      "extras_usd": {
+        "pan stage and slip ring for the heavier head": 450,
+        "crown shell, frame and air path": 300,
+        "computer with enough 4K outputs": 900,
+        "near-infrared stereo cameras, two per engine at $62": 372,
+        "infrared lamps and their driver": 100,
+        "floor battery, 600 Wh": 350
+      }
+    }
+  },
+  "antimap": {
+    "camera": {
+      "1.0": {
+        "pupil_px": 6.519,
+        "lateral_sigma_mm": 0.1534,
+        "range_sigma_mm": 1.808,
+        "sigma_3d_mm": 0.4318
+      },
+      "2.0": {
+        "pupil_px": 3.259,
+        "lateral_sigma_mm": 0.3068,
+        "range_sigma_mm": 7.231,
+        "sigma_3d_mm": 0.8636
+      },
+      "3.0": {
+        "pupil_px": 2.173,
+        "lateral_sigma_mm": 0.4602,
+        "range_sigma_mm": 16.27,
+        "sigma_3d_mm": 1.295
+      },
+      "4.0": {
+        "pupil_px": 1.63,
+        "lateral_sigma_mm": 0.6136,
+        "range_sigma_mm": 28.93,
+        "sigma_3d_mm": 1.727
+      },
+      "5.0": {
+        "pupil_px": 1.304,
+        "lateral_sigma_mm": 0.767,
+        "range_sigma_mm": 45.2,
+        "sigma_3d_mm": 2.159
+      }
+    },
+    "ring_camera_pupil_px_at_3m": 0.6112,
+    "mask_radius_mm": {
+      "5 ms": {
+        "1 m/s": 17.01,
+        "1.4 m/s": 19.01,
+        "2.5 m/s": 24.51,
+        "4 m/s": 32.01,
+        "6 m/s": 42.01,
+        "fastest head turn": 19.07
+      },
+      "10 ms": {
+        "1 m/s": 22.39,
+        "1.4 m/s": 26.39,
+        "2.5 m/s": 37.39,
+        "4 m/s": 52.39,
+        "6 m/s": 72.39,
+        "fastest head turn": 27.0
+      },
+      "16 ms": {
+        "1 m/s": 29.17,
+        "1.4 m/s": 35.57,
+        "2.5 m/s": 53.17,
+        "4 m/s": 77.17,
+        "6 m/s": 109.2,
+        "fastest head turn": 37.51
+      },
+      "33 ms": {
+        "1 m/s": 50.33,
+        "1.4 m/s": 63.53,
+        "2.5 m/s": 99.83,
+        "4 m/s": 149.3,
+        "6 m/s": 215.3,
+        "fastest head turn": 73.15
+      }
+    },
+    "predicted_radius_mm": {
+      "5 ms": {
+        "10 m/s2": 12.29,
+        "30 m/s2": 12.54
+      },
+      "10 ms": {
+        "10 m/s2": 13.41,
+        "30 m/s2": 14.41
+      },
+      "16 ms": {
+        "10 m/s2": 15.46,
+        "30 m/s2": 18.02
+      },
+      "33 ms": {
+        "10 m/s2": 24.08,
+        "30 m/s2": 34.97
+      }
+    },
+    "head_turn_eye_speed_m_s": 1.361,
+    "longest_loop_for_separate_keyholes_ms": {
+      "1 m/s": 17.99,
+      "1.4 m/s": 13.37,
+      "2.5 m/s": 7.726,
+      "4 m/s": 4.874,
+      "6 m/s": 3.26
+    },
+    "loops_ms": {
+      "Gen 1 as designed": {
+        "exposure": 4.0,
+        "wait for camera frame": 16.7,
+        "readout": 8.0,
+        "find heads": 12.0,
+        "track and mask": 3.0,
+        "wait for video frame": 16.7,
+        "projector buffer": 16.7,
+        "mask held": 16.7,
+        "total": 93.8
+      },
+      "Bought parts, 4K at 60 Hz": {
+        "exposure": 1.0,
+        "wait for camera frame": 8.3,
+        "readout": 4.0,
+        "find eyes": 4.0,
+        "track and mask": 0.5,
+        "wait for video frame": 0.0,
+        "projector buffer": 16.7,
+        "mask held": 16.7,
+        "total": 51.2
+      },
+      "Bought parts, 1080p at 240 Hz": {
+        "exposure": 0.5,
+        "wait for camera frame": 4.2,
+        "readout": 2.0,
+        "find eyes": 2.0,
+        "track and mask": 0.3,
+        "wait for video frame": 0.0,
+        "projector buffer": 4.2,
+        "mask held": 4.2,
+        "total": 17.4
+      },
+      "Research-grade fast projector": {
+        "exposure": 0.3,
+        "wait for camera frame": 1.0,
+        "readout": 1.0,
+        "find eyes": 1.0,
+        "track and mask": 0.2,
+        "wait for video frame": 0.0,
+        "projector buffer": 3.0,
+        "mask held": 1.0,
+        "total": 7.5
+      }
+    },
+    "blind_sliver_mm": 30.0,
+    "peak_motion": {
+      "standing, looking around": {
+        "m_s": 0.1921,
+        "m_s2": 0.5364
+      },
+      "walking, glancing about": {
+        "m_s": 1.77,
+        "m_s2": 7.82
+      },
+      "standing, fastest head turns": {
+        "m_s": 1.427,
+        "m_s2": 29.6
+      },
+      "hurrying, sharp glances": {
+        "m_s": 3.217,
+        "m_s2": 17.9
+      },
+      "running": {
+        "m_s": 6.357,
+        "m_s2": 12.26
+      }
+    },
+    "years_of_testing_for_level_d": 342.2,
+    "cut_sets": {
+      "filtered": [
+        [
+          "camera and projector out of alignment",
+          "filter missing or cracked",
+          "filter-present switch fails"
+        ],
+        [
+          "eye not detected (glasses glare, closed lids opening, odd angle)",
+          "filter missing or cracked",
+          "filter-present switch fails"
+        ],
+        [
+          "eye seen by the lens but hidden from the camera",
+          "filter missing or cracked",
+          "filter-present switch fails"
+        ],
+        [
+          "filter missing or cracked",
+          "filter-present switch fails",
+          "mask too late for the motion"
+        ],
+        [
+          "filter missing or cracked",
+          "filter-present switch fails",
+          "tracking software stops or hangs"
+        ],
+        [
+          "module's own scan-fail cut-off fails",
+          "scan mirror stops"
+        ]
+      ],
+      "tracker": [
+        [
+          "camera and projector out of alignment"
+        ],
+        [
+          "eye not detected (glasses glare, closed lids opening, odd angle)"
+        ],
+        [
+          "eye seen by the lens but hidden from the camera"
+        ],
+        [
+          "mask too late for the motion"
+        ],
+        [
+          "module's own scan-fail cut-off fails",
+          "scan mirror stops"
+        ],
+        [
+          "tracking software stops or hangs"
+        ]
+      ],
+      "rated": [
+        [
+          "beam shutter stuck open",
+          "laser supply switch A stuck on",
+          "laser supply switch B stuck on"
+        ],
+        [
+          "module's own scan-fail cut-off fails",
+          "scan mirror stops",
+          "separate scan monitor fails"
+        ],
+        [
+          "rated presence sensor channel A fails unnoticed",
+          "rated presence sensor channel B fails unnoticed"
+        ]
+      ]
+    },
+    "mask_share": {
+      "none": 0.0,
+      "head": 0.08348,
+      "eyes": 0.003306
+    }
+  },
+  "study": {
+    "keyhole_radius_mm": 30.0,
+    "sweep": {
+      "no prediction": {
+        "30 Hz": {
+          "5 ms": 0.3696,
+          "10 ms": 0.4547,
+          "15 ms": 0.5163,
+          "20 ms": 0.558,
+          "25 ms": 0.5776,
+          "30 ms": 0.5896
+        },
+        "60 Hz": {
+          "5 ms": 0.2076,
+          "10 ms": 0.3518,
+          "15 ms": 0.4577,
+          "20 ms": 0.5275,
+          "25 ms": 0.5572,
+          "30 ms": 0.5734
+        },
+        "120 Hz": {
+          "5 ms": 0.06591,
+          "10 ms": 0.2207,
+          "15 ms": 0.3751,
+          "20 ms": 0.4956,
+          "25 ms": 0.5401,
+          "30 ms": 0.5611
+        },
+        "240 Hz": {
+          "5 ms": 0.00379,
+          "10 ms": 0.1661,
+          "15 ms": 0.3044,
+          "20 ms": 0.4678,
+          "25 ms": 0.5295,
+          "30 ms": 0.5541
+        }
+      },
+      "predicted": {
+        "30 Hz": {
+          "5 ms": 0.08314,
+          "10 ms": 0.08606,
+          "15 ms": 0.09052,
+          "20 ms": 0.09695,
+          "25 ms": 0.1057,
+          "30 ms": 0.1175
+        },
+        "60 Hz": {
+          "5 ms": 0.00117,
+          "10 ms": 0.003122,
+          "15 ms": 0.00736,
+          "20 ms": 0.01558,
+          "25 ms": 0.03006,
+          "30 ms": 0.05538
+        },
+        "120 Hz": {
+          "5 ms": 0.0,
+          "10 ms": 2.58e-06,
+          "15 ms": 5.159e-05,
+          "20 ms": 0.0004353,
+          "25 ms": 0.003256,
+          "30 ms": 0.01686
+        },
+        "240 Hz": {
+          "5 ms": 0.0,
+          "10 ms": 0.0,
+          "15 ms": 0.0,
+          "20 ms": 0.0,
+          "25 ms": 0.0004192,
+          "30 ms": 0.005019
+        }
+      }
+    },
+    "scenarios": {
+      "standing, looking around": {
+        "60 Hz, 30 ms": 0.005855,
+        "120 Hz, 15 ms": 0.0,
+        "240 Hz, 5 ms": 0.0
+      },
+      "walking, glancing about": {
+        "60 Hz, 30 ms": 0.03595,
+        "120 Hz, 15 ms": 2.709e-05,
+        "240 Hz, 5 ms": 0.0
+      },
+      "standing, fastest head turns": {
+        "60 Hz, 30 ms": 0.04054,
+        "120 Hz, 15 ms": 4.256e-05,
+        "240 Hz, 5 ms": 0.0
+      },
+      "hurrying, sharp glances": {
+        "60 Hz, 30 ms": 0.1235,
+        "120 Hz, 15 ms": 0.0001509,
+        "240 Hz, 5 ms": 0.0
+      },
+      "running": {
+        "60 Hz, 30 ms": 0.2904,
+        "120 Hz, 15 ms": 0.01896,
+        "240 Hz, 5 ms": 0.0
+      }
+    },
+    "radius_for_99.9_percent_mm": {
+      "Gen 1 as designed": 242.7,
+      "Bought parts, 4K at 60 Hz": 65.99,
+      "Bought parts, 1080p at 240 Hz": 16.8,
+      "Research-grade fast projector": 10.78
+    },
+    "radius_by_projector_lag_mm": {
+      "4.2 ms": 44.37,
+      "16.7 ms": 65.99,
+      "25 ms": 87.09,
+      "35 ms": 120.1,
+      "50 ms": 187.5
+    },
+    "simulated_hours_per_point": 0.06
+  }
+}

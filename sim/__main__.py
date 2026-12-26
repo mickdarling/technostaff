@@ -3,6 +3,7 @@
 demo     build, calibrate, map and paint; writes figures and report.json
 trades   print every derived trade-study number as JSON
 studies  print repeated-trial results for calibration and the interlock
+holodeck compare high-resolution crowns and test the eye-tracking mask; writes figures
 """
 
 from __future__ import annotations
@@ -21,12 +22,20 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--fast", action="store_true", help="coarser scan, smaller pictures (about 5 s)")
     commands.add_parser("trades", help="print trade-study numbers")
     commands.add_parser("studies", help="run repeated trials (under a minute)")
+    hires = commands.add_parser("holodeck", help="high-resolution crowns and the eye mask (about 10 s)")
+    hires.add_argument("--out", default="out", help="output directory (default: out)")
+    hires.add_argument("--fast", action="store_true", help="fewer trials, smaller pictures (about 2 s)")
+    hires.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
     args = parser.parse_args(argv)
 
     if args.command == "demo":
         from .demo import run
 
         return run(args.out, seed=args.seed, fast=args.fast)
+    if args.command == "holodeck":
+        from .holodeck_figures import run
+
+        return run(args.out, fast=args.fast, tables=args.tables)
     if args.command == "trades":
         from .trades import report
     else:

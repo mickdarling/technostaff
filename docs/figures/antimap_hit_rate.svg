@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>How often a tracked eye is lit</title><desc>Share of time light reaches the cornea against loop latency, for four tracker rates.</desc>
+<rect width="1000" height="480" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">How often does light still reach a tracked eye?</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">30 mm keyholes, three kinds of everyday movement. Simulated, and only for eyes the camera has found.</text>
+<line x1="70.0" y1="404.0" x2="400.0" y2="404.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="62.0" y="408.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="304.0" x2="400.0" y2="304.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="62.0" y="308.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<line x1="70.0" y1="204.0" x2="400.0" y2="204.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="62.0" y="208.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">40</text>
+<line x1="70.0" y1="104.0" x2="400.0" y2="104.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="62.0" y="108.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">60</text>
+<text x="70.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="136.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<text x="202.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">15</text>
+<text x="268.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<text x="334.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">25</text>
+<text x="400.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">30</text>
+<line x1="70.0" y1="404.0" x2="400.0" y2="404.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="235.0" y="442.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">loop latency, shutter to light, ms</text>
+<text x="36.0" y="84.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Mask goes where the eye was (% of the time)</text>
+<path d="M70.0 219.2L136.0 176.7L202.0 145.8L268.0 125.0L334.0 115.2L400.0 109.2" fill="none" stroke="#84b9f3" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M70.0 300.2L136.0 228.1L202.0 175.1L268.0 140.3L334.0 125.4L400.0 117.3" fill="none" stroke="#338ced" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M70.0 371.0L136.0 293.6L202.0 216.4L268.0 156.2L334.0 134.0L400.0 123.5" fill="none" stroke="#1b64be" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M70.0 402.1L136.0 321.0L202.0 251.8L268.0 170.1L334.0 139.3L400.0 126.9" fill="none" stroke="#0e3d7e" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<line x1="408.0" y1="109.2" x2="422.0" y2="109.2" stroke="#84b9f3" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="427.0" y="113.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">30 Hz</text>
+<line x1="408.0" y1="124.2" x2="422.0" y2="124.2" stroke="#338ced" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="427.0" y="128.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">60 Hz</text>
+<line x1="408.0" y1="139.2" x2="422.0" y2="139.2" stroke="#1b64be" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="427.0" y="143.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">120 Hz</text>
+<line x1="408.0" y1="154.2" x2="422.0" y2="154.2" stroke="#0e3d7e" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="427.0" y="158.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">240 Hz</text>
+<line x1="560.0" y1="404.0" x2="890.0" y2="404.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="552.0" y="408.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="560.0" y1="304.0" x2="890.0" y2="304.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="552.0" y="308.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<line x1="560.0" y1="204.0" x2="890.0" y2="204.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="552.0" y="208.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">40</text>
+<line x1="560.0" y1="104.0" x2="890.0" y2="104.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="552.0" y="108.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">60</text>
+<text x="560.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="626.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<text x="692.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">15</text>
+<text x="758.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<text x="824.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">25</text>
+<text x="890.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">30</text>
+<line x1="560.0" y1="404.0" x2="890.0" y2="404.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="725.0" y="442.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">loop latency, shutter to light, ms</text>
+<text x="526.0" y="84.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Mask goes where the eye will be (% of the time)</text>
+<path d="M560.0 362.4L626.0 361.0L692.0 358.7L758.0 355.5L824.0 351.2L890.0 345.3" fill="none" stroke="#84b9f3" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M560.0 403.4L626.0 402.4L692.0 400.3L758.0 396.2L824.0 389.0L890.0 376.3" fill="none" stroke="#338ced" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M560.0 404.0L626.0 404.0L692.0 404.0L758.0 403.8L824.0 402.4L890.0 395.6" fill="none" stroke="#1b64be" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M560.0 404.0L626.0 404.0L692.0 404.0L758.0 404.0L824.0 403.8L890.0 401.5" fill="none" stroke="#0e3d7e" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<line x1="898.0" y1="338.7" x2="912.0" y2="338.7" stroke="#84b9f3" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="917.0" y="342.7" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">30 Hz</text>
+<line x1="898.0" y1="369.7" x2="912.0" y2="369.7" stroke="#338ced" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="917.0" y="373.7" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">60 Hz</text>
+<line x1="898.0" y1="389.0" x2="912.0" y2="389.0" stroke="#1b64be" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="917.0" y="393.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">120 Hz</text>
+<line x1="898.0" y1="404.0" x2="912.0" y2="404.0" stroke="#0e3d7e" stroke-width="2.5" stroke-opacity="1.0"/>
+<text x="917.0" y="408.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">240 Hz</text>
+</svg>

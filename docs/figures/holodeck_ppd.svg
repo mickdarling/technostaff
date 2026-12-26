@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Sharpness of the crown options</title><desc>Left: addressed and effective pixels per degree at 3 m. Right: sharpness against distance.</desc>
+<rect width="1000" height="500" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">How sharp is each crown?</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Pixels per degree. Pale: what is sent. Solid: what still shows as detail (25% contrast).</text>
+<line x1="361.5" y1="96.0" x2="361.5" y2="418.0" stroke="#666666" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="4 4"/>
+<text x="361.5" y="90.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">20/20 sight, 60</text>
+<line x1="453.1" y1="96.0" x2="453.1" y2="418.0" stroke="#666666" stroke-width="1" stroke-opacity="1.0" stroke-dasharray="4 4"/>
+<text x="453.1" y="90.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">limit of sight, 94</text>
+<text x="188.0" y="120.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Gen 1: one laser scanner</text>
+<rect x="200.0" y="106.0" width="88.4" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="106.0" width="88.4" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="293.4" y="108.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="296.4" y="121.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">33 of 33</text>
+<text x="188.0" y="166.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">A: three scanners in a row</text>
+<rect x="200.0" y="152.0" width="88.4" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="152.0" width="88.4" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="293.4" y="154.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="296.4" y="167.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">33 of 33</text>
+<text x="188.0" y="212.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">A: four scanners, squeezed</text>
+<rect x="200.0" y="198.0" width="171.6" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="198.0" width="133.0" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="376.6" y="200.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="379.6" y="213.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">49 of 64</text>
+<text x="188.0" y="258.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">B: one 4K laser DLP</text>
+<rect x="200.0" y="244.0" width="228.5" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="244.0" width="150.2" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="433.5" y="246.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="436.5" y="259.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">56 of 85</text>
+<text x="188.0" y="304.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">A + B: three 4K DLPs</text>
+<rect x="200.0" y="290.0" width="228.5" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="290.0" width="150.2" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="433.5" y="292.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="436.5" y="305.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">56 of 85</text>
+<text x="188.0" y="350.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">C: wide field</text>
+<rect x="200.0" y="336.0" width="129.8" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="336.0" width="84.6" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="334.8" y="338.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="337.8" y="351.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">31 of 48</text>
+<text x="188.0" y="396.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">C: steered inset</text>
+<rect x="200.0" y="382.0" width="332.9" height="20.0" rx="4" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="200.0" y="382.0" width="219.3" height="20.0" rx="4" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="537.9" y="384.0" width="62.0" height="17.0" rx="0.0" fill="#ffffff" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="540.9" y="397.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">81 of 124</text>
+<line x1="200.0" y1="100.0" x2="200.0" y2="418.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="200.0" y="438.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Wall 3 m away, in focus, staff standing still</text>
+<line x1="650.0" y1="404.0" x2="865.0" y2="404.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="642.0" y="408.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="650.0" y1="318.3" x2="865.0" y2="318.3" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="642.0" y="322.3" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<line x1="650.0" y1="232.6" x2="865.0" y2="232.6" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="642.0" y="236.6" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">40</text>
+<line x1="650.0" y1="146.9" x2="865.0" y2="146.9" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="642.0" y="150.9" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">60</text>
+<text x="650.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">1</text>
+<text x="703.8" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<text x="757.5" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">3</text>
+<text x="811.2" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<text x="865.0" y="422.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<line x1="650.0" y1="404.0" x2="865.0" y2="404.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="757.5" y="442.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">distance to the wall, m</text>
+<text x="610.0" y="82.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Sharpness by distance</text>
+<path d="M650.0 164.8L655.4 164.8L660.8 164.8L666.1 164.8L671.5 164.8L676.9 164.8L682.2 164.8L687.6 164.8L693.0 164.8L698.4 164.8L703.8 164.8L709.1 164.8L714.5 164.8L719.9 164.8L725.2 164.8L730.6 164.8L736.0 164.8L741.4 164.8L746.8 164.8L752.1 164.8L757.5 164.8L762.9 164.8L768.2 164.8L773.6 164.8L779.0 164.8L784.4 164.8L789.8 164.8L795.1 164.8L800.5 164.8L805.9 164.8L811.2 164.8L816.6 164.8L822.0 164.8L827.4 164.8L832.8 164.8L838.1 164.8L843.5 164.8L848.9 164.8L854.2 164.8L859.6 164.8L865.0 164.8" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M650.0 370.7L655.4 365.5L660.8 359.9L666.1 353.6L671.5 346.6L676.9 338.9L682.2 330.2L687.6 320.6L693.0 309.7L698.4 297.5L703.8 283.9L709.1 268.8L714.5 252.5L719.9 235.3L725.2 218.2L730.6 202.1L736.0 188.3L741.4 177.6L746.8 170.2L752.1 166.1L757.5 164.8L762.9 166.0L768.2 169.0L773.6 173.5L779.0 179.0L784.4 185.3L789.8 191.9L795.1 198.7L800.5 205.4L805.9 211.9L811.2 218.2L816.6 224.0L822.0 229.6L827.4 234.7L832.8 239.5L838.1 244.0L843.5 248.1L848.9 252.0L854.2 255.6L859.6 258.9L865.0 262.0" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M650.0 283.4L655.4 279.4L660.8 276.0L666.1 273.3L671.5 271.0L676.9 269.0L682.2 267.3L687.6 265.9L693.0 264.7L698.4 263.6L703.8 263.3L709.1 263.3L714.5 263.3L719.9 263.3L725.2 263.3L730.6 263.3L736.0 263.3L741.4 263.3L746.8 263.3L752.1 263.3L757.5 263.3L762.9 263.3L768.2 263.3L773.6 263.3L779.0 263.3L784.4 263.3L789.8 263.3L795.1 263.3L800.5 263.3L805.9 263.3L811.2 263.3L816.6 263.3L822.0 263.3L827.4 263.3L832.8 263.3L838.1 263.3L843.5 263.3L848.9 263.3L854.2 263.3L859.6 263.3L865.0 263.3" fill="none" stroke="#00b894" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="872.0" y="168.8" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">4K, refocused</text>
+<text x="872.0" y="256.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">4K, fixed at 3 m</text>
+<text x="872.0" y="277.3" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Gen 1 scanner</text>
+</svg>

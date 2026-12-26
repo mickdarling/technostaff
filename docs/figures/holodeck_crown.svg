@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Gen 2 crown layout</title><desc>Three sealed projectors on their sides, stacked and fanned, beside the present head.</desc>
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The Gen 2 head: three sealed projectors, stacked and fanned, no mirrors</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">To scale. Each box lies on its side so its picture stands upright, floor to ceiling.</text>
+<rect x="60.2" y="196.0" width="139.7" height="196.0" rx="4" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<rect x="104.6" y="392.0" width="50.8" height="60.0" rx="0.0" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<text x="130.0" y="476.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="600">Gen 1 head</text>
+<text x="130.0" y="493.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">140 mm across, 196 mm tall</text>
+<rect x="285.5" y="128.0" width="208.9" height="264.0" rx="6" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<rect x="351.9" y="392.0" width="76.2" height="60.0" rx="0.0" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<rect x="301.2" y="134.0" width="177.5" height="80.0" rx="3" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="363.2" cy="174.0" r="17.0" fill="#ffffff" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="363.2" cy="174.0" r="8.0" fill="#257de0" stroke="none" stroke-width="1.0" opacity="0.5"/>
+<rect x="322.5" y="220.0" width="135.0" height="80.0" rx="3" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="390.0" cy="260.0" r="17.0" fill="#ffffff" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="390.0" cy="260.0" r="8.0" fill="#257de0" stroke="none" stroke-width="1.0" opacity="0.5"/>
+<rect x="301.2" y="306.0" width="177.5" height="80.0" rx="3" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="416.8" cy="346.0" r="17.0" fill="#ffffff" stroke="#257de0" stroke-width="1.5" opacity="1.0"/>
+<circle cx="416.8" cy="346.0" r="8.0" fill="#257de0" stroke="none" stroke-width="1.0" opacity="0.5"/>
+<line x1="510.5" y1="128.0" x2="510.5" y2="392.0" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="516.5" y="264.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">264 mm</text>
+<line x1="285.5" y1="114.0" x2="494.5" y2="114.0" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="390.0" y="108.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">209 mm</text>
+<text x="390.0" y="476.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="600">Gen 2 head, from the front</text>
+<text x="390.0" y="493.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">on a 76 mm shaft</text>
+<circle cx="760.0" cy="312.8" r="104.5" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.5" opacity="1.0"/>
+<path d="M724.9 401.6L848.8 347.9L795.1 224.0L671.2 277.7Z" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<path d="M733.2 250.9L643.8 130.4L706.6 103.2Z" fill="#257de0" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.16"/>
+<path d="M643.8 130.4L733.2 250.9L706.6 103.2" fill="none" stroke="#257de0" stroke-width="1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M692.5 380.3L827.5 380.3L827.5 245.3L692.5 245.3Z" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<path d="M760.0 245.3L725.7 99.3L794.3 99.3Z" fill="#257de0" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.16"/>
+<path d="M725.7 99.3L760.0 245.3L794.3 99.3" fill="none" stroke="#257de0" stroke-width="1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M671.2 347.9L795.1 401.6L848.8 277.7L724.9 224.0Z" fill="#e9eef5" stroke="#257de0" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+<path d="M786.8 250.9L813.4 103.2L876.2 130.4Z" fill="#257de0" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.16"/>
+<path d="M813.4 103.2L786.8 250.9L876.2 130.4" fill="none" stroke="#257de0" stroke-width="1" stroke-linejoin="round" opacity="1.0"/>
+<text x="760.0" y="476.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="600">Gen 2 head, from above</text>
+<text x="760.0" y="493.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">three 26° pictures join into one of 73° from 0.6 m outward</text>
+</svg>
