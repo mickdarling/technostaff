@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 450" width="860" height="450" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Mirror length against beam elevation</title><desc>Letting the projector turn with the mirror cuts the mirror length by about half or more.</desc>
+<rect width="860" height="450" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Turning the projector with the mirror halves the mirror, or better</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Mirror length needed to catch the whole raster, scanner pivot 60 mm below the tilt axis.</text>
+<line x1="74.0" y1="374.0" x2="814.0" y2="374.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="66.0" y="378.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="74.0" y1="305.0" x2="814.0" y2="305.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="66.0" y="309.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">50</text>
+<line x1="74.0" y1="236.0" x2="814.0" y2="236.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="66.0" y="240.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">100</text>
+<line x1="74.0" y1="167.0" x2="814.0" y2="167.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="66.0" y="171.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">150</text>
+<line x1="74.0" y1="98.0" x2="814.0" y2="98.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="66.0" y="102.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">200</text>
+<text x="74.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">-40</text>
+<text x="166.5" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">-30</text>
+<text x="259.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">-20</text>
+<text x="351.5" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">-10</text>
+<text x="444.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="536.5" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<text x="629.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<text x="721.5" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">30</text>
+<text x="814.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">40</text>
+<line x1="74.0" y1="374.0" x2="814.0" y2="374.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="444.0" y="412.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Beam elevation (degrees)</text>
+<text x="34.0" y="88.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Length (mm)</text>
+<path d="M74.0 296.6L83.2 296.1L92.5 295.6L101.8 295.2L111.0 294.7L120.2 294.1L129.5 293.6L138.8 293.1L148.0 292.5L157.2 291.9L166.5 291.3L175.8 290.7L185.0 290.0L194.2 289.4L203.5 288.7L212.8 288.0L222.0 287.3L231.2 286.5L240.5 285.7L249.8 284.9L259.0 284.1L268.2 283.2L277.5 282.3L286.8 281.4L296.0 280.5L305.2 279.5L314.5 278.4L323.8 277.4L333.0 276.3L342.2 275.1L351.5 274.0L360.8 272.7L370.0 271.5L379.2 270.1L388.5 268.8L397.8 267.3L407.0 265.8L416.2 264.3L425.5 262.7L434.8 261.0L444.0 259.2L453.2 257.4L462.5 255.4L471.8 253.4L481.0 251.3L490.2 249.1L499.5 246.7L508.8 244.3L518.0 241.7L527.2 239.0L536.5 236.1L545.8 233.1L555.0 229.9L564.2 226.5L573.5 222.8L582.8 219.0L592.0 214.9L601.2 210.5L610.5 205.8L619.8 200.7L629.0 195.3L638.2 189.4L647.5 183.1L656.8 176.1L666.0 168.6L675.2 160.3L684.5 151.2L693.8 141.1L703.0 129.9L712.2 117.4L721.5 103.3" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M74.0 336.5L83.2 336.3L92.5 336.1L101.8 336.0L111.0 335.8L120.2 335.6L129.5 335.4L138.8 335.2L148.0 335.0L157.2 334.8L166.5 334.6L175.8 334.3L185.0 334.1L194.2 333.9L203.5 333.6L212.8 333.4L222.0 333.1L231.2 332.9L240.5 332.6L249.8 332.3L259.0 332.0L268.2 331.7L277.5 331.4L286.8 331.1L296.0 330.8L305.2 330.5L314.5 330.1L323.8 329.8L333.0 329.4L342.2 329.1L351.5 328.7L360.8 328.3L370.0 327.9L379.2 327.5L388.5 327.1L397.8 326.7L407.0 326.2L416.2 325.8L425.5 325.3L434.8 324.8L444.0 324.3L453.2 323.8L462.5 323.2L471.8 322.7L481.0 322.1L490.2 321.5L499.5 320.9L508.8 320.3L518.0 319.7L527.2 319.0L536.5 318.3L545.8 317.6L555.0 316.9L564.2 316.1L573.5 315.3L582.8 314.5L592.0 313.6L601.2 312.7L610.5 311.8L619.8 310.8L629.0 309.8L638.2 308.8L647.5 307.7L656.8 306.6L666.0 305.4L675.2 304.2L684.5 302.9L693.8 301.5L703.0 300.1L712.2 298.6L721.5 297.1L730.8 295.4L740.0 293.7L749.2 291.9L758.5 289.9L767.8 287.9L777.0 285.7L786.2 283.4L795.5 281.0L804.8 278.3L814.0 275.5" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="83.2" y="236.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Projector fixed in the shaft, worst pan angle</text>
+<text x="83.2" y="357.4" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Projector on the pan stage</text>
+<line x1="74.0" y1="274.6" x2="814.0" y2="274.6" stroke="#666666" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
+<text x="814.0" y="267.6" font-size="12" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">72 mm mirror fitted</text>
+</svg>
