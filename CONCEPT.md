@@ -8,6 +8,13 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
 - **Eye-level crown beam steering:** A mirror mounted on the top of the staff at eye level (2-axis pan-tilt mirror/gimbal inside an open or glass-shrouded Techno-Mage crown/finial) pointing the laser beam in any direction around the room to paint the environment at eye height.
 - **Co-linear + 360° closed-loop vision:** A camera positioned as co-linearly as possible with the projector beam (via beam-splitter/dichroic or tightly coupled optical axis) combined with a 360° room camera and lenses so the staff sees the room and its own projected light simultaneously — enabling automatic 3D geometry recovery, self-calibration, and real-time projection mapping on everything around it.
 
+## Look and Feel (Mick, 2026-12-26)
+**Clean, understated and functional. Not garish, not overwrought.** A precision optical instrument in the spirit of Dieter Rams, on a plain monolithic staff:
+
+- Clean cylinders, flush joints, small chamfers, hidden fasteners.
+- No fantasy spikes, fake runes, LED decoration or surface clutter.
+- Easy to make: desktop 3D prints up to 220 × 220 × 220 mm with little support, plus a few simple CNC parts.
+
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
    - Survey real-world MEMS LBS / laser-scanning projector engines & dev modules (resolution, lumens, throw ratio, speckle mitigation, hackability).
@@ -23,3 +30,23 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
    - Build a clean, self-contained simulator in this repo (`sim/` + `tests/`) modeling a 3D room with furniture/walls, the Technostaff shaft + eye-level 2-axis mirror, focus-free laser ray-casting, co-linear camera + 360° panoramic camera feedback, human face blanking safety interlock, automatic surface recovery, and warp-corrected "Techno-Mage illusion" room painting!
 5. **Phased Build Plan & Realistic BOM:**
    - Phase 0 benchtop rig -> Phase 1 freestanding Technostaff prototype with exact parts, rough costs, and sourcing notes.
+6. **Sourced Parts, Weight and Materials (`docs/BOM_AND_WEIGHTS.md`, `docs/bom.csv`):**
+   - Real parts with part numbers, sellers, prices, weights, sizes and power for every subsystem.
+   - A material and weight matrix for the shaft and crown across three builds: Lightweight Handheld, Balanced Everyday and Heavy-Duty Long-Runtime.
+7. **Parametric CAD and Production Drawings (`cad/`, `docs/DRAWINGS.md`):**
+   - Editable `.scad` source for every fabricated part, a pure-Python generator, closed STL meshes and dimensioned drawings.
+   - Tests that hold the meshes, the fit, the light path and the documents to one set of dimensions.
+
+## Where the Design Settled
+The studies above changed parts of the first idea. The current design is:
+
+| First idea | Now | Why |
+|---|---|---|
+| Laser sent up the staff tube | Projector directly under the crown, turning with the mirror | The picture spreads too fast to travel up a tube, and a turning projector halves the mirror |
+| Co-linear camera through a beam-splitter or dichroic | Small camera 22 mm beside the scanner, sharing the tilt mirror | A dichroic blocks the very colours the camera needs. A polarising splitter costs light and adds ghosts |
+| Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
+| Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
+| Shaft in any material | 6061 aluminium | The shaft wall is the computer's heat sink. Carbon, wood and plastic would trap the heat |
+| One staff for carrying and standing | Three builds from the same parts | What steadies it on the floor is what makes it heavy in the hand |
+
+**Build first:** the Balanced staff. It is 1.74 m tall and 6.7 kg, balances 0.55 m above the floor, runs 4.4 hours, and has about $2,900 of parts in it. None of this has been built or measured yet.
