@@ -26,17 +26,18 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Trade study, eye safety, mathematics, build plan |
 | [docs/BOM_AND_WEIGHTS.md](docs/BOM_AND_WEIGHTS.md) | What to buy, what it weighs, and the material choices |
-| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 26 custom parts: drawings, STL files, tolerances, assembly |
+| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 26 custom parts and 2 optional ones: drawings, STL files, tolerances, assembly |
 | [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
 | [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
 | [docs/EYETAP_COAXIAL.md](docs/EYETAP_COAXIAL.md) | Camera and projector looking out through one point, after Steve Mann's EyeTap |
+| [docs/THERMAL_RADIATOR.md](docs/THERMAL_RADIATOR.md) | A finned aluminium radiator below the crown: which fins, how cool, what it weighs |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
 The findings that change the concept:
 
 - **It is buildable** with parts on sale today: about $950 for a bench rig, then about $3,000 more for a freestanding staff, spares and contingency included.
-- **The shaft has to be aluminium.** It is the computer's heat sink. Carbon, wood or plastic would trap the heat.
+- **The shaft has to be aluminium where the computer is.** It is the heat sink. Carbon, wood or plastic would trap the heat.
 - **One staff cannot be both light and steady.** So there are three builds: 4.1, 6.7 and 8.2 kg. Build the middle one first.
 - **The laser module needs a dark filter.** By the scanned-beam safety rules it is Class 3R as sold. A fixed filter is estimated to bring it inside Class 2, leaving 11 lumens, so the staff needs a dark room.
 - **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. Letting it turn with the mirror halves the mirror size.
@@ -60,6 +61,15 @@ And from the study of a shared viewpoint:
 - **In visible light, stray light spoils it.** Through a half-mirror, light scattered inside the head outshines the picture 21 to 1 even when clean. So a small camera beside the scanner keeps watching the picture.
 - **It fixes aim, not delay.** The mask no longer needs to know how far away someone is to point the right way. How big it must be still depends on the projector's lag.
 
+And from the study of a finned radiator below the crown:
+
+![Hottest metal and weight for seven shafts](docs/figures/radiator_thermal_compare.svg)
+
+- **Fins must run up the shaft.** Sixteen vertical ones hold the computer's 13 W to 43 °C with nothing moving outside. Rings of the same size do no better than bare tube, because the air slides past them.
+- **It allows carbon below, but saves no weight.** The collar uses up what the carbon gives back. What it buys is a cool grip nearer the balance point.
+- **It cannot cool Gen 2.** At a temperature a hand can hold it sheds 17 W of 268.
+- **It corrected an earlier figure.** The bare shaft runs about 27 K above the room beside the computer, not 21. That is just over the limit for metal that is held, so it needs a wrap there.
+
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
 
@@ -69,7 +79,8 @@ python3 -m sim trades     # every derived number in the trade study
 python3 -m sim studies    # repeated trials of calibration and the safety interlock
 python3 -m sim holodeck   # about 10 s; Gen 2 optics and eye masking, figures to out/
 python3 -m sim eyetap     # about 10 s; shared-viewpoint optics, figures to out/
-python3 -m pytest         # the tests, about 2.5 minutes
+python3 -m sim thermal    # about 10 s; the finned radiator, figures to out/
+python3 -m pytest         # the tests, about 3 minutes
 ```
 
 | Module | What it does |
@@ -84,13 +95,16 @@ python3 -m pytest         # the tests, about 2.5 minutes
 | `holodeck_figures.py`, `holodeck_tables.py` | The pictures and tables of the two Gen 2 documents |
 | `eyetap.py` | Shared-viewpoint optics: pupil matching, parallax, diverters, stray light, bright pupils |
 | `eyetap_figures.py`, `eyetap_tables.py` | The pictures and tables of the EyeTap document |
+| `thermal.py` | Heat from the computer to the room: fins, shaft, touch temperature, joint strength |
+| `thermal_figures.py`, `thermal_tables.py` | The pictures and tables of the radiator document |
+| `airflow.c`, `airflow.py` | Solved airflow past fins, which the heat formulas are fitted to. `python3 -m sim airflow` reruns it, with a C compiler, in about ten minutes |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 
 ## Rebuild the parts
 Dimensions live in [`cad/scad/params.scad`](cad/scad/params.scad), prices and weights in [`docs/bom.csv`](docs/bom.csv). Also plain Python, nothing to install:
 
 ```
-python3 cad/generate_parts.py     # about 25 s; every STL, drawing and render
+python3 cad/generate_parts.py     # about 30 s; every STL, drawing and render
 python3 -m cad.weights --write    # recompute the weight, cost and part tables in docs/
 ```
 

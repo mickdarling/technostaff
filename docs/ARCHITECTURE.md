@@ -358,11 +358,14 @@ In simulation, 12.4 mm of RMS picture motion on a wall 3.4 m away falls to 1.1 m
 
 | Heat into the shaft | 8 W | 11 W | 15 W | 25 W |
 |---|---|---|---|---|
-| Surface temperature rise at the source | 11 K | 15 K | 20 K | 32 K |
+| Rise at the source, if the heat were spread evenly round the tube | 11 K | 15 K | 20 K | 32 K |
+| **Rise in front of the heat shoe, which touches one side** | **17 K** | **23 K** | **31 K** | **49 K** |
 
-That is the shaft wall alone, by conduction along the tube, natural convection and radiation. Air rising through a 6 mm gap inside the shaft would add only 1.0 W at a 15 K rise and 2.8 W at 25 K.
+That is the shaft wall alone, by conduction round and along the tube, natural convection and radiation. The second row is from the later [radiator study](THERMAL_RADIATOR.md), and is the one to design by. Air rising through a 6 mm gap inside the shaft would add only 1.0 W at a 15 K rise and 2.8 W at 25 K.
 
-The compute section makes about 13 W, so the shaft there runs some 17–21 K above the room. That is warm to the touch, so the grip needs a wrap. Clamp the boards to the tube with a thermal pad. A quiet 30 mm fan is cheap insurance; a 40 mm one does not fit beside the boards.
+The compute section makes about 13 W, so the shaft in front of it runs about 27 K above the room: 49 °C in a 22 °C room. Metal that is held should stay under 48 °C, so that part of the shaft needs a wrap, and the grip goes above it. Earlier versions of this page said 17–21 K. Clamp the boards to the tube with a thermal pad. A quiet 30 mm fan is cheap insurance; a 40 mm one does not fit beside the boards.
+
+**An optional finned radiator** below the camera ring brings the hottest metal down to 43 °C and leaves the grip at room temperature. It weighs as much as the shaft it replaces, even with carbon below it: [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md).
 
 **The projector is the tighter thermal problem.** It makes up to 5.5 W inside a rotating head that cannot conduct into the shaft, and its manual gives 0–35 °C as the operating environment. The first version of this study asked for a finned aluminium shell. A closer look, with the parts drawn, says a printed shell is not the obstacle: it is thin and large enough to pass the heat. The air inside runs about 6 K above the room. The metal cradle holding the projector runs about 25 K above it, and that gap is set by still air inside the head.
 

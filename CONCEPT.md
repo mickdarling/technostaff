@@ -43,6 +43,16 @@ Steve Mann's EyeTap puts a camera exactly where the wearer's eye is, by way of a
 - **Picture:** the small visible camera beside the scanner stays. Light scattered inside a shared visible path would outshine the wall 20 times or more through an ordinary half-mirror.
 - **Look:** nothing changes outside on Gen 1. It fits the 140 mm crown.
 
+## A Finned Radiator Below the Crown (Mick, 2026-12-26)
+> "Possibly add metal fins around the shaft near the crown for a radiator"
+
+It is drawn, as an option: a 281 mm aluminium section under the camera ring with sixteen vertical fins, flush with the ring and round on every edge. The study is in [`docs/THERMAL_RADIATOR.md`](docs/THERMAL_RADIATOR.md).
+
+- **Heat:** the computer's 13 W leaves with the hottest metal at 43 °C, against 49 °C on the bare shaft. Fins round the shaft, like rings, would do no better than bare tube.
+- **Weight:** it lets the shaft below be carbon, but the two together weigh the same as today's aluminium tube.
+- **Hand:** the computer moves up into it, so the grip moves down, stays cool, and sits nearer the balance point.
+- **Gen 2:** it can carry 17 W of 268 W. The head still needs moving air.
+
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
    - Survey real-world MEMS LBS / laser-scanning projector engines & dev modules (resolution, lumens, throw ratio, speckle mitigation, hackability).
@@ -75,6 +85,9 @@ Steve Mann's EyeTap puts a camera exactly where the wearer's eye is, by way of a
    - Pupil matching through a diverter, and what any remaining offset costs in aim and mask size.
    - Half-mirrors, pellicles, polarising plates and hot mirrors compared on light, stray light and cost, with light traps and baffles.
    - Bright-pupil eye finding, and the fit in the Gen 1 crown and the Gen 2 head.
+11. **Finned Radiator (`docs/THERMAL_RADIATOR.md`, `sim/thermal.py`, `cad/scad/radiator_collar.scad`):**
+   - Vertical fins, ring fins and bare tube compared by solved airflow, with radiation, fin efficiency and touch temperature.
+   - What it does for Gen 1, for a carbon lower shaft, for the projector and for Gen 2, with a machinable part, its drawing and its joint.
 
 ## Where the Design Settled
 The studies above changed parts of the first idea. The current Gen 1 design is:
@@ -85,7 +98,7 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | Co-linear camera through a beam-splitter or dichroic | Two cameras. For the picture: a small one 22 mm beside the scanner, sharing the tilt mirror. For eyes: an infrared one behind a hot mirror, at exactly the scanner's viewpoint (planned, not yet in the drawings) | Stray light swamps a visible camera that shares the path. In infrared the projector is dark |
 | Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
 | Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
-| Shaft in any material | 6061 aluminium | The shaft wall is the computer's heat sink. Carbon, wood and plastic would trap the heat |
+| Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer, with carbon below | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
 | One staff for carrying and standing | Three builds from the same parts | What steadies it on the floor is what makes it heavy in the hand |
 
 **Build first:** the Balanced staff. It is 1.74 m tall and 6.7 kg, balances 0.55 m above the floor, runs 4.4 hours, and has about $2,900 of parts in it. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

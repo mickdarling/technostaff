@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from sim import eyetap_tables, holodeck_tables, trades
+from sim import eyetap_tables, holodeck_tables, thermal_tables, trades
 from sim.demo import rounded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +15,8 @@ REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 
 
 PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
-         "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md"]
+         "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
+         "docs/THERMAL_RADIATOR.md"]
 
 
 def anchors(text):
@@ -192,3 +193,77 @@ def test_quoted_results_match_the_report():
     )
     for quote in quotes:
         assert quote in DOC, quote
+
+
+HEAT = json.loads((ROOT / "docs" / "figures" / "radiator.json").read_text())
+HEAT_PAGE = (ROOT / "docs" / "THERMAL_RADIATOR.md").read_text()
+
+
+@pytest.mark.parametrize("table, lines", thermal_tables.all_tables(HEAT).items(),
+                         ids=thermal_tables.all_tables(HEAT))
+def test_radiator_tables_match_the_model(table, lines):
+    assert "\n".join(lines) in HEAT_PAGE, f"paste the output of: python3 -m sim thermal --tables ({table})"
+
+
+def test_radiator_prose_matches_the_model():
+    options, cases, crown, gen2, joint = (HEAT[k] for k in ("options", "cases", "crown", "gen2", "strength"))
+    ours, bare, thin, solid = (options[k] for k in ("along_carbon", "bare_065", "bare_049", "along_065"))
+    fins, rings, plain = (HEAT["sweep"]["kinds"][k]["W_per_K"] for k in ("along", "rings", "none"))
+    room = 22.0
+    warm, warmer, hot = (room + ours[w]["touch_K"] for w in ("13", "15", "25"))
+    marks = gen2["watts_at_C"]
+    sway = joint["sway_Hz"]
+    plain_top = options["plain_carbon"]
+    page = HEAT_PAGE.replace("**", "")
+    for quote in (
+        f"The hottest metal reaches {warm:.0f} °C in a 22 °C room",
+        f"They shed {fins:.2f} W for each degree. Rings of the same size shed {rings:.2f}, "
+        f"and plain tube {plain:.2f}",
+        f"The computer is: {warm:.0f} °C at 13 W and {warmer:.0f} °C at 15 W. All 25 W is not: it would reach "
+        f"{hot:.0f} °C",
+        f"Radiator and carbon tube weigh {ours['grams']:.0f} g together. Today's aluminium tube weighs "
+        f"{bare['grams']:.0f} g",
+        f"It sheds {marks['48']:.0f} W of 268 W",
+        f"It is about {bare['13']['shoe_K']:.0f} K, or {room + bare['13']['touch_K']:.0f} °C",
+        f"the collar is {ours['13']['touch_K'] - ours['stirred_K']:.0f} K cooler",
+        f"reaches {cases['touch_C_by_room']['25']:.0f} °C in a 25 °C room and "
+        f"{cases['touch_C_by_room']['30']:.0f} °C in a 30 °C room",
+        f"Aluminium below helps by {ours['13']['touch_K'] - solid['13']['touch_K']:.0f} °C, because the lower "
+        f"tube then sheds {solid['13']['below_W']:.0f} W too",
+        f"adds {solid['grams'] - ours['grams']:.0f} g",
+        f"Below a radiator it carries only {ours['13']['below_W']:.1f} W",
+        f"| Light, today: 0.049 in aluminium | {thin['grams']:.0f} g |",
+        f"| Radiator and carbon | {ours['grams']:.0f} g | {ours['grams'] - bare['grams']:.0f} g more than "
+        f"Balanced, {ours['grams'] - thin['grams']:.0f} g more than Light |",
+        f"| Radiator and 0.065 in aluminium | {solid['grams']:,.0f} g | "
+        f"{solid['grams'] - bare['grams']:.0f} g more",
+        f"would weigh {plain_top['grams']:.0f} g and reach {room + plain_top['13']['touch_K']:.0f} °C",
+        f"it could carry only {marks['35']:.0f} W",
+        f"Together they would bring it to {cases['with_projector_C']:.0f} °C",
+        f"passes about {crown['up_the_ring_W']:.2f} W",
+        f"about {crown['air_at_crown_K']:.0f} K warmer than the room",
+        f"by {crown['head_warmer_K']:.1f} K, against {crown['head_warmer_bare_K']:.1f} K above today's bare shaft",
+        f"only at {hot:.0f} to {gen2['touch_C']['45']:.0f} °C",
+        f"would shed {gen2['whole_shaft_W']:.0f} W at 48 °C and weigh {gen2['whole_shaft_g'] / 1000:.1f} kg",
+        f"sheds about {gen2['blown_W']:.0f} W at 48 °C",
+        f"| Collar, at the neck | {joint['collar_MPa']:.0f} MPa | 276 MPa |",
+        f"| Carbon tube, at the collar's rim | {joint['carbon_MPa']:.0f} MPa |",
+        f"| Glue, from bending | {joint['glue_bent_MPa']:.1f} MPa |",
+        f"| Glue, from the joint warming {joint['joint_K']:.0f} °C | {joint['glue_warm_MPa']:.0f} MPa |",
+        f"| Glue, carried in the car at −10 °C | {joint['glue_cold_MPa']:.0f} MPa |",
+        f"by {joint['neck_stiffer_than_tube']:.1f} times at the neck and "
+        f"{joint['stiffer_than_tube']:.0f} times along",
+        f"drops by {sway['bare_065'] - sway['along_carbon']:.1f} Hz, to {sway['along_carbon']:.1f} Hz",
+        f"The model says {bare['13']['touch_K']:.0f} and {cases['bare_behind_shoe_K']:.0f} K above the room",
+    ):
+        assert quote in page, quote
+    assert cases["grip_K"] < 1.0  # "At the middle of the grip the tube is within 1 °C of the room"
+    airflow = json.loads((ROOT / "sim" / "airflow_runs.json").read_text())
+    assert f"for {len(airflow)} cases" in page
+    # The other pages repeat the headline numbers.
+    for name in ("README.md", "CONCEPT.md", "docs/ARCHITECTURE.md"):
+        text = (ROOT / name).read_text().replace("**", "")
+        assert f"{warm:.0f} °C" in text, name
+        assert name == "docs/ARCHITECTURE.md" or f"{marks['48']:.0f} W of 268" in text, name
+    front = " | ".join(f"{HEAT['bare_front_K'][w]:.0f} K" for w in ("8", "11", "15", "25"))
+    assert f"touches one side | {front} |" in DOC.replace("**", "")

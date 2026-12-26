@@ -118,7 +118,7 @@ The [cutaway render](renders/03-technostaff-hires-crown-cutaway.jpg) shows three
 
 With scanners it fits almost inside today's head. With sealed 4K projectors the bodies push the lenses apart, the beams have to travel further to meet, and they spread out on the way. The mirror ends up larger than the staff can carry.
 
-Two other details of the renders differ from the engineering. A clear glass cylinder bends the edge of the picture by up to 5.5 milliradians, which is 27 of the fine 4K pixels, so the design uses flat windows. The carbon shaft would trap the computer's heat; the design uses aluminium.
+Two other details of the renders differ from the engineering. A clear glass cylinder bends the edge of the picture by up to 5.5 milliradians, which is 27 of the fine 4K pixels, so the design uses flat windows. The carbon shaft would trap the computer's heat; the design uses aluminium, or carbon below a [finned radiator](THERMAL_RADIATOR.md).
 
 ### 4.3 The recommended layout: stacked and fanned, no mirrors
 
@@ -265,7 +265,7 @@ It is harder to push over, and it recovers from less of a lean.
 
 **Power.** 268 W in all. Today's battery would last 25 minutes. A 600 Wh floor battery gives 1.7 hours, and a mains supply gives as long as you like. The LG projectors accept [65 W USB-C power](https://www.richersounds.com/content/product_files/LGHU710PBCinebeamQ.pdf), so no mains inverter is needed.
 
-**Heat.** 195 W leaves through the head. Keeping it within 10 °C of the room takes 16 litres of air per second, through about 80 cm² of vents: a 13 mm slot round the head. LG says light output may drop once the surroundings pass 35 °C. Unlike Gen 1, it will be heard.
+**Heat.** 195 W leaves through the head. Keeping it within 10 °C of the room takes 16 litres of air per second, through about 80 cm² of vents: a 13 mm slot round the head. LG says light output may drop once the surroundings pass 35 °C. Unlike Gen 1, it will be heard. Fins on the upper shaft cannot replace that air: at a temperature a hand can hold they shed [17 W of the 268](THERMAL_RADIATOR.md#7-gen-2-268-w). They can keep the computer's own fan slow.
 
 **Video.** Three 4K pictures a frame, each warped to the wall and masked for eyes. No single small board was confirmed to drive three 4K outputs, so the plan allows 60 W and $900 for a small PC in the base.
 
