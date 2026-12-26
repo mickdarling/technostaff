@@ -1,0 +1,1791 @@
+{
+  "optics": {
+    "geometry": {
+      "camera_mm": [
+        -23.56,
+        0.0,
+        23.63
+      ],
+      "glass_moves_pupil_mm": 0.5748,
+      "rays_miss_pupil_mm": 0.06583,
+      "disagreement_mm": {
+        "0.5": 0.04866,
+        "1": 0.03244,
+        "2": 1.119e-13,
+        "5": 0.09733,
+        "50": 1.557
+      },
+      "disagreement_side_35mm": {
+        "0.5": 26.0,
+        "1": 17.33,
+        "2": 1.11e-13,
+        "5": 51.99
+      },
+      "raster_plate_mm": {
+        "slope_low": 5.738,
+        "slope_high": 8.669,
+        "slope": 14.41,
+        "width": 21.34,
+        "near": 19.94,
+        "far": 30.13
+      },
+      "camera_plate_mm": {
+        "slope_low": 7.173,
+        "slope_high": 12.42,
+        "slope": 19.6,
+        "width": 27.16,
+        "near": 18.93,
+        "far": 32.78
+      },
+      "ghost": {
+        "dichroic": {
+          "strength": 0.001,
+          "step_m": 0.0008612,
+          "turn_rad": 0.0
+        },
+        "50/50": {
+          "strength": 0.005,
+          "step_m": 0.0007829,
+          "turn_rad": 0.0
+        },
+        "wedged_30_arcmin_pixels": 59.29
+      },
+      "edge_nm": {
+        "dichroic_800": {
+          "30.0": 839.2,
+          "33.5": 830.8,
+          "45.0": 800.0,
+          "56.5": 768.0
+        },
+        "hot_mirror_725": {
+          "30.0": 760.5,
+          "33.5": 752.9,
+          "45.0": 725.0,
+          "56.5": 696.0
+        }
+      }
+    },
+    "parallax": {
+      "loop_ms": {
+        "Bought parts, 4K at 60 Hz": 51.2,
+        "Bought parts, 1080p at 240 Hz": 17.4
+      },
+      "aim_miss_mm": {
+        "0.5": {
+          "0": {
+            "0": 0.0,
+            "2": 0.0,
+            "5": 0.0,
+            "15": 0.0,
+            "35": 0.0
+          },
+          "50": {
+            "0": 0.0,
+            "2": 0.2222,
+            "5": 0.5556,
+            "15": 1.667,
+            "35": 3.889
+          },
+          "100": {
+            "0": 0.0,
+            "2": 0.5,
+            "5": 1.25,
+            "15": 3.75,
+            "35": 8.75
+          },
+          "200": {
+            "0": 0.0,
+            "2": 1.333,
+            "5": 3.333,
+            "15": 10.0,
+            "35": 23.33
+          }
+        },
+        "1": {
+          "0": {
+            "0": 0.0,
+            "2": 0.0,
+            "5": 0.0,
+            "15": 0.0,
+            "35": 0.0
+          },
+          "50": {
+            "0": 0.0,
+            "2": 0.1053,
+            "5": 0.2632,
+            "15": 0.7895,
+            "35": 1.842
+          },
+          "100": {
+            "0": 0.0,
+            "2": 0.2222,
+            "5": 0.5556,
+            "15": 1.667,
+            "35": 3.889
+          },
+          "200": {
+            "0": 0.0,
+            "2": 0.5,
+            "5": 1.25,
+            "15": 3.75,
+            "35": 8.75
+          }
+        },
+        "2": {
+          "0": {
+            "0": 0.0,
+            "2": 0.0,
+            "5": 0.0,
+            "15": 0.0,
+            "35": 0.0
+          },
+          "50": {
+            "0": 0.0,
+            "2": 0.05128,
+            "5": 0.1282,
+            "15": 0.3846,
+            "35": 0.8974
+          },
+          "100": {
+            "0": 0.0,
+            "2": 0.1053,
+            "5": 0.2632,
+            "15": 0.7895,
+            "35": 1.842
+          },
+          "200": {
+            "0": 0.0,
+            "2": 0.2222,
+            "5": 0.5556,
+            "15": 1.667,
+            "35": 3.889
+          }
+        },
+        "3": {
+          "0": {
+            "0": 0.0,
+            "2": 0.0,
+            "5": 0.0,
+            "15": 0.0,
+            "35": 0.0
+          },
+          "50": {
+            "0": 0.0,
+            "2": 0.0339,
+            "5": 0.08475,
+            "15": 0.2542,
+            "35": 0.5932
+          },
+          "100": {
+            "0": 0.0,
+            "2": 0.06897,
+            "5": 0.1724,
+            "15": 0.5172,
+            "35": 1.207
+          },
+          "200": {
+            "0": 0.0,
+            "2": 0.1429,
+            "5": 0.3571,
+            "15": 1.071,
+            "35": 2.5
+          }
+        },
+        "5": {
+          "0": {
+            "0": 0.0,
+            "2": 0.0,
+            "5": 0.0,
+            "15": 0.0,
+            "35": 0.0
+          },
+          "50": {
+            "0": 0.0,
+            "2": 0.0202,
+            "5": 0.05051,
+            "15": 0.1515,
+            "35": 0.3535
+          },
+          "100": {
+            "0": 0.0,
+            "2": 0.04082,
+            "5": 0.102,
+            "15": 0.3061,
+            "35": 0.7143
+          },
+          "200": {
+            "0": 0.0,
+            "2": 0.08333,
+            "5": 0.2083,
+            "15": 0.625,
+            "35": 1.458
+          }
+        }
+      },
+      "no_range_miss_mm": {
+        "0.5": {
+          "0": 0.0,
+          "2": 1.5,
+          "5": 3.75,
+          "15": 11.25,
+          "35": 26.25
+        },
+        "1": {
+          "0": 0.0,
+          "2": 1.0,
+          "5": 2.5,
+          "15": 7.5,
+          "35": 17.5
+        },
+        "2": {
+          "0": 0.0,
+          "2": 0.0,
+          "5": 0.0,
+          "15": 0.0,
+          "35": 0.0
+        },
+        "3": {
+          "0": 0.0,
+          "2": 1.0,
+          "5": 2.5,
+          "15": 7.5,
+          "35": 17.5
+        },
+        "5": {
+          "0": 0.0,
+          "2": 3.0,
+          "5": 7.5,
+          "15": 22.5,
+          "35": 52.5
+        }
+      },
+      "blind_sliver_mm": {
+        "0": 0.0,
+        "2": 2.0,
+        "5": 5.0,
+        "15": 15.0,
+        "35": 35.0
+      },
+      "mask_mm": {
+        "where it was": {
+          "1": {
+            "0.5": {
+              "0": {
+                "offset": 27.56,
+                "eyetap": 27.56
+              },
+              "50": {
+                "offset": 34.51,
+                "eyetap": 30.62
+              },
+              "100": {
+                "offset": 43.2,
+                "eyetap": 34.45
+              },
+              "200": {
+                "offset": 69.26,
+                "eyetap": 45.93
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 28.2,
+                "eyetap": 28.2
+              },
+              "50": {
+                "offset": 31.53,
+                "eyetap": 29.68
+              },
+              "100": {
+                "offset": 35.22,
+                "eyetap": 31.33
+              },
+              "200": {
+                "offset": 44.0,
+                "eyetap": 35.25
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 29.48,
+                "eyetap": 29.48
+              },
+              "50": {
+                "offset": 31.14,
+                "eyetap": 30.24
+              },
+              "100": {
+                "offset": 32.88,
+                "eyetap": 31.04
+              },
+              "200": {
+                "offset": 36.65,
+                "eyetap": 32.76
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 30.77,
+                "eyetap": 30.77
+              },
+              "50": {
+                "offset": 31.88,
+                "eyetap": 31.29
+              },
+              "100": {
+                "offset": 33.04,
+                "eyetap": 31.83
+              },
+              "200": {
+                "offset": 35.47,
+                "eyetap": 32.97
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 33.34,
+                "eyetap": 33.34
+              },
+              "50": {
+                "offset": 34.03,
+                "eyetap": 33.68
+              },
+              "100": {
+                "offset": 34.73,
+                "eyetap": 34.02
+              },
+              "200": {
+                "offset": 36.19,
+                "eyetap": 34.73
+              }
+            }
+          },
+          "2": {
+            "0.5": {
+              "0": {
+                "offset": 44.96,
+                "eyetap": 44.96
+              },
+              "50": {
+                "offset": 53.84,
+                "eyetap": 49.95
+              },
+              "100": {
+                "offset": 64.95,
+                "eyetap": 56.2
+              },
+              "200": {
+                "offset": 98.26,
+                "eyetap": 74.93
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 45.6,
+                "eyetap": 45.6
+              },
+              "50": {
+                "offset": 49.84,
+                "eyetap": 48.0
+              },
+              "100": {
+                "offset": 54.55,
+                "eyetap": 50.67
+              },
+              "200": {
+                "offset": 65.75,
+                "eyetap": 57.0
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 46.88,
+                "eyetap": 46.88
+              },
+              "50": {
+                "offset": 48.98,
+                "eyetap": 48.09
+              },
+              "100": {
+                "offset": 51.19,
+                "eyetap": 49.35
+              },
+              "200": {
+                "offset": 55.98,
+                "eyetap": 52.09
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 48.17,
+                "eyetap": 48.17
+              },
+              "50": {
+                "offset": 49.58,
+                "eyetap": 48.99
+              },
+              "100": {
+                "offset": 51.04,
+                "eyetap": 49.83
+              },
+              "200": {
+                "offset": 54.11,
+                "eyetap": 51.61
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 50.74,
+                "eyetap": 50.74
+              },
+              "50": {
+                "offset": 51.61,
+                "eyetap": 51.25
+              },
+              "100": {
+                "offset": 52.49,
+                "eyetap": 51.78
+              },
+              "200": {
+                "offset": 54.31,
+                "eyetap": 52.85
+              }
+            }
+          },
+          "4": {
+            "0.5": {
+              "0": {
+                "offset": 79.76,
+                "eyetap": 79.76
+              },
+              "50": {
+                "offset": 92.51,
+                "eyetap": 88.62
+              },
+              "100": {
+                "offset": 108.4,
+                "eyetap": 99.7
+              },
+              "200": {
+                "offset": 156.3,
+                "eyetap": 132.9
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 80.4,
+                "eyetap": 80.4
+              },
+              "50": {
+                "offset": 86.47,
+                "eyetap": 84.63
+              },
+              "100": {
+                "offset": 93.22,
+                "eyetap": 89.33
+              },
+              "200": {
+                "offset": 109.2,
+                "eyetap": 100.5
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 81.68,
+                "eyetap": 81.68
+              },
+              "50": {
+                "offset": 84.68,
+                "eyetap": 83.78
+              },
+              "100": {
+                "offset": 87.83,
+                "eyetap": 85.98
+              },
+              "200": {
+                "offset": 94.65,
+                "eyetap": 90.76
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 82.97,
+                "eyetap": 82.97
+              },
+              "50": {
+                "offset": 84.97,
+                "eyetap": 84.38
+              },
+              "100": {
+                "offset": 87.04,
+                "eyetap": 85.83
+              },
+              "200": {
+                "offset": 91.4,
+                "eyetap": 88.9
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 85.54,
+                "eyetap": 85.54
+              },
+              "50": {
+                "offset": 86.76,
+                "eyetap": 86.4
+              },
+              "100": {
+                "offset": 88.0,
+                "eyetap": 87.29
+              },
+              "200": {
+                "offset": 90.56,
+                "eyetap": 89.1
+              }
+            }
+          },
+          "6": {
+            "0.5": {
+              "0": {
+                "offset": 114.6,
+                "eyetap": 114.6
+              },
+              "50": {
+                "offset": 131.2,
+                "eyetap": 127.3
+              },
+              "100": {
+                "offset": 151.9,
+                "eyetap": 143.2
+              },
+              "200": {
+                "offset": 214.3,
+                "eyetap": 190.9
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 115.2,
+                "eyetap": 115.2
+              },
+              "50": {
+                "offset": 123.1,
+                "eyetap": 121.3
+              },
+              "100": {
+                "offset": 131.9,
+                "eyetap": 128.0
+              },
+              "200": {
+                "offset": 152.7,
+                "eyetap": 144.0
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 116.5,
+                "eyetap": 116.5
+              },
+              "50": {
+                "offset": 120.4,
+                "eyetap": 119.5
+              },
+              "100": {
+                "offset": 124.5,
+                "eyetap": 122.6
+              },
+              "200": {
+                "offset": 133.3,
+                "eyetap": 129.4
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 117.8,
+                "eyetap": 117.8
+              },
+              "50": {
+                "offset": 120.4,
+                "eyetap": 119.8
+              },
+              "100": {
+                "offset": 123.0,
+                "eyetap": 121.8
+              },
+              "200": {
+                "offset": 128.7,
+                "eyetap": 126.2
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 120.3,
+                "eyetap": 120.3
+              },
+              "50": {
+                "offset": 121.9,
+                "eyetap": 121.6
+              },
+              "100": {
+                "offset": 123.5,
+                "eyetap": 122.8
+              },
+              "200": {
+                "offset": 126.8,
+                "eyetap": 125.4
+              }
+            }
+          }
+        },
+        "where it will be": {
+          "1": {
+            "0.5": {
+              "0": {
+                "offset": 14.77,
+                "eyetap": 14.77
+              },
+              "50": {
+                "offset": 20.3,
+                "eyetap": 16.41
+              },
+              "100": {
+                "offset": 27.22,
+                "eyetap": 18.47
+              },
+              "200": {
+                "offset": 47.96,
+                "eyetap": 24.62
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 14.89,
+                "eyetap": 14.89
+              },
+              "50": {
+                "offset": 17.52,
+                "eyetap": 15.67
+              },
+              "100": {
+                "offset": 20.43,
+                "eyetap": 16.54
+              },
+              "200": {
+                "offset": 27.36,
+                "eyetap": 18.61
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 15.33,
+                "eyetap": 15.33
+              },
+              "50": {
+                "offset": 16.62,
+                "eyetap": 15.73
+              },
+              "100": {
+                "offset": 17.98,
+                "eyetap": 16.14
+              },
+              "200": {
+                "offset": 20.92,
+                "eyetap": 17.04
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 16.0,
+                "eyetap": 16.0
+              },
+              "50": {
+                "offset": 16.87,
+                "eyetap": 16.27
+              },
+              "100": {
+                "offset": 17.76,
+                "eyetap": 16.56
+              },
+              "200": {
+                "offset": 19.65,
+                "eyetap": 17.15
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 17.79,
+                "eyetap": 17.79
+              },
+              "50": {
+                "offset": 18.33,
+                "eyetap": 17.97
+              },
+              "100": {
+                "offset": 18.87,
+                "eyetap": 18.16
+              },
+              "200": {
+                "offset": 19.99,
+                "eyetap": 18.53
+              }
+            }
+          },
+          "2": {
+            "0.5": {
+              "0": {
+                "offset": 14.77,
+                "eyetap": 14.77
+              },
+              "50": {
+                "offset": 20.3,
+                "eyetap": 16.41
+              },
+              "100": {
+                "offset": 27.22,
+                "eyetap": 18.47
+              },
+              "200": {
+                "offset": 47.96,
+                "eyetap": 24.62
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 14.89,
+                "eyetap": 14.89
+              },
+              "50": {
+                "offset": 17.52,
+                "eyetap": 15.67
+              },
+              "100": {
+                "offset": 20.43,
+                "eyetap": 16.54
+              },
+              "200": {
+                "offset": 27.36,
+                "eyetap": 18.61
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 15.33,
+                "eyetap": 15.33
+              },
+              "50": {
+                "offset": 16.62,
+                "eyetap": 15.73
+              },
+              "100": {
+                "offset": 17.98,
+                "eyetap": 16.14
+              },
+              "200": {
+                "offset": 20.92,
+                "eyetap": 17.04
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 16.0,
+                "eyetap": 16.0
+              },
+              "50": {
+                "offset": 16.87,
+                "eyetap": 16.27
+              },
+              "100": {
+                "offset": 17.76,
+                "eyetap": 16.56
+              },
+              "200": {
+                "offset": 19.65,
+                "eyetap": 17.15
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 17.79,
+                "eyetap": 17.79
+              },
+              "50": {
+                "offset": 18.33,
+                "eyetap": 17.97
+              },
+              "100": {
+                "offset": 18.87,
+                "eyetap": 18.16
+              },
+              "200": {
+                "offset": 19.99,
+                "eyetap": 18.53
+              }
+            }
+          },
+          "4": {
+            "0.5": {
+              "0": {
+                "offset": 14.77,
+                "eyetap": 14.77
+              },
+              "50": {
+                "offset": 20.3,
+                "eyetap": 16.41
+              },
+              "100": {
+                "offset": 27.22,
+                "eyetap": 18.47
+              },
+              "200": {
+                "offset": 47.96,
+                "eyetap": 24.62
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 14.89,
+                "eyetap": 14.89
+              },
+              "50": {
+                "offset": 17.52,
+                "eyetap": 15.67
+              },
+              "100": {
+                "offset": 20.43,
+                "eyetap": 16.54
+              },
+              "200": {
+                "offset": 27.36,
+                "eyetap": 18.61
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 15.33,
+                "eyetap": 15.33
+              },
+              "50": {
+                "offset": 16.62,
+                "eyetap": 15.73
+              },
+              "100": {
+                "offset": 17.98,
+                "eyetap": 16.14
+              },
+              "200": {
+                "offset": 20.92,
+                "eyetap": 17.04
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 16.0,
+                "eyetap": 16.0
+              },
+              "50": {
+                "offset": 16.87,
+                "eyetap": 16.27
+              },
+              "100": {
+                "offset": 17.76,
+                "eyetap": 16.56
+              },
+              "200": {
+                "offset": 19.65,
+                "eyetap": 17.15
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 17.79,
+                "eyetap": 17.79
+              },
+              "50": {
+                "offset": 18.33,
+                "eyetap": 17.97
+              },
+              "100": {
+                "offset": 18.87,
+                "eyetap": 18.16
+              },
+              "200": {
+                "offset": 19.99,
+                "eyetap": 18.53
+              }
+            }
+          },
+          "6": {
+            "0.5": {
+              "0": {
+                "offset": 14.77,
+                "eyetap": 14.77
+              },
+              "50": {
+                "offset": 20.3,
+                "eyetap": 16.41
+              },
+              "100": {
+                "offset": 27.22,
+                "eyetap": 18.47
+              },
+              "200": {
+                "offset": 47.96,
+                "eyetap": 24.62
+              }
+            },
+            "1": {
+              "0": {
+                "offset": 14.89,
+                "eyetap": 14.89
+              },
+              "50": {
+                "offset": 17.52,
+                "eyetap": 15.67
+              },
+              "100": {
+                "offset": 20.43,
+                "eyetap": 16.54
+              },
+              "200": {
+                "offset": 27.36,
+                "eyetap": 18.61
+              }
+            },
+            "2": {
+              "0": {
+                "offset": 15.33,
+                "eyetap": 15.33
+              },
+              "50": {
+                "offset": 16.62,
+                "eyetap": 15.73
+              },
+              "100": {
+                "offset": 17.98,
+                "eyetap": 16.14
+              },
+              "200": {
+                "offset": 20.92,
+                "eyetap": 17.04
+              }
+            },
+            "3": {
+              "0": {
+                "offset": 16.0,
+                "eyetap": 16.0
+              },
+              "50": {
+                "offset": 16.87,
+                "eyetap": 16.27
+              },
+              "100": {
+                "offset": 17.76,
+                "eyetap": 16.56
+              },
+              "200": {
+                "offset": 19.65,
+                "eyetap": 17.15
+              }
+            },
+            "5": {
+              "0": {
+                "offset": 17.79,
+                "eyetap": 17.79
+              },
+              "50": {
+                "offset": 18.33,
+                "eyetap": 17.97
+              },
+              "100": {
+                "offset": 18.87,
+                "eyetap": 18.16
+              },
+              "200": {
+                "offset": 19.99,
+                "eyetap": 18.53
+              }
+            }
+          }
+        }
+      },
+      "core_mm": {
+        "0.5": 14.77,
+        "1": 14.89,
+        "2": 15.33,
+        "3": 16.0,
+        "5": 17.79
+      },
+      "running_closer_m": {
+        "Bought parts, 4K at 60 Hz": 0.3072,
+        "Bought parts, 1080p at 240 Hz": 0.1044
+      },
+      "running_closer_miss_mm": {
+        "Bought parts, 4K at 60 Hz": 10.75,
+        "Bought parts, 1080p at 240 Hz": 3.654
+      }
+    },
+    "light": {
+      "gen1": {
+        "npbs_50": {
+          "name": "50/50 plate",
+          "out": 0.5,
+          "filter": 0.631,
+          "to_wall": 0.3155,
+          "back": 0.5,
+          "round_trip": 0.25,
+          "glint": 0.5,
+          "lumens": 10.73,
+          "lux_3m": 4.474,
+          "plate_is_safety_part": true,
+          "electrons": 68.76,
+          "stray": {
+            "trap": 1.625,
+            "plate dust": 18.05,
+            "window dust": 0.2188,
+            "mirror dust": 0.722,
+            "total": 20.62
+          },
+          "stray_dusty": 410.8,
+          "stray_velvet_only": 107.1,
+          "snr": 1.662,
+          "snr_ceiling": 4.851
+        },
+        "npbs_70": {
+          "name": "70/30 plate, most to the wall",
+          "out": 0.7,
+          "filter": 0.3981,
+          "to_wall": 0.2787,
+          "back": 0.3,
+          "round_trip": 0.21,
+          "glint": 0.3,
+          "lumens": 9.475,
+          "lux_3m": 3.952,
+          "plate_is_safety_part": true,
+          "electrons": 36.44,
+          "stray": {
+            "trap": 1.625,
+            "plate dust": 30.08,
+            "window dust": 0.2188,
+            "mirror dust": 0.722,
+            "total": 32.65
+          },
+          "stray_dusty": 651.5,
+          "stray_velvet_only": 107.1,
+          "snr": 0.9765,
+          "snr_ceiling": 3.063
+        },
+        "npbs_30": {
+          "name": "30/70 plate, most to the camera",
+          "out": 0.3,
+          "filter": 1.0,
+          "to_wall": 0.3,
+          "back": 0.7,
+          "round_trip": 0.21,
+          "glint": 0.7,
+          "lumens": 10.2,
+          "lux_3m": 4.254,
+          "plate_is_safety_part": true,
+          "electrons": 91.54,
+          "stray": {
+            "trap": 1.625,
+            "plate dust": 12.89,
+            "window dust": 0.2188,
+            "mirror dust": 0.722,
+            "total": 15.46
+          },
+          "stray_dusty": 307.7,
+          "stray_velvet_only": 107.1,
+          "snr": 2.2,
+          "snr_ceiling": 6.469
+        },
+        "pellicle": {
+          "name": "55/45 pellicle",
+          "out": 0.55,
+          "filter": 0.5012,
+          "to_wall": 0.2757,
+          "back": 0.45,
+          "round_trip": 0.2475,
+          "glint": 0.45,
+          "lumens": 9.372,
+          "lux_3m": 3.909,
+          "plate_is_safety_part": true,
+          "electrons": 54.07,
+          "stray": {
+            "trap": 1.625,
+            "plate dust": 20.05,
+            "window dust": 0.2188,
+            "mirror dust": 0.722,
+            "total": 22.62
+          },
+          "stray_dusty": 450.9,
+          "stray_velvet_only": 107.1,
+          "snr": 1.419,
+          "snr_ceiling": 4.421
+        },
+        "pbs": {
+          "name": "Polarising plate, crossed film",
+          "out": 0.85,
+          "filter": 0.3162,
+          "to_wall": 0.2688,
+          "back": 0.3443,
+          "round_trip": 0.2926,
+          "glint": 6e-05,
+          "lumens": 9.139,
+          "lux_3m": 3.812,
+          "plate_is_safety_part": false,
+          "electrons": 40.34,
+          "stray": {
+            "trap": 0.0004173,
+            "plate dust": 2.666,
+            "window dust": 0.1151,
+            "mirror dust": 0.3797,
+            "total": 3.161
+          },
+          "stray_dusty": 63.22,
+          "stray_velvet_only": 0.02749,
+          "snr": 2.893,
+          "snr_ceiling": 31.64
+        },
+        "pbs_qwp": {
+          "name": "Polarising plate + quarter-wave",
+          "out": 0.85,
+          "filter": 0.3162,
+          "to_wall": 0.2688,
+          "back": 0.4208,
+          "round_trip": 0.3577,
+          "glint": 0.765,
+          "lumens": 9.139,
+          "lux_3m": 3.812,
+          "plate_is_safety_part": false,
+          "electrons": 49.3,
+          "stray": {
+            "trap": 0.0003414,
+            "plate dust": 2.181,
+            "window dust": 0.3036,
+            "mirror dust": 1.002,
+            "total": 3.487
+          },
+          "stray_dusty": 69.74,
+          "stray_velvet_only": 0.0225,
+          "snr": 3.123,
+          "snr_ceiling": 28.68
+        },
+        "hot_visible": {
+          "name": "Hot mirror, visible leak",
+          "out": 0.85,
+          "filter": 0.3162,
+          "to_wall": 0.2688,
+          "back": 0.1,
+          "round_trip": 0.085,
+          "glint": 0.1,
+          "lumens": 9.139,
+          "lux_3m": 3.812,
+          "plate_is_safety_part": false,
+          "electrons": 11.72,
+          "stray": {
+            "trap": 1.625,
+            "plate dust": 90.25,
+            "window dust": 0.2188,
+            "mirror dust": 0.722,
+            "total": 92.81
+          },
+          "stray_dusty": 1855.0,
+          "stray_velvet_only": 107.1,
+          "snr": 0.3324,
+          "snr_ceiling": 1.077
+        },
+        "hot_nir": {
+          "name": "Hot mirror, infrared",
+          "out": 0.85,
+          "filter": 0.3162,
+          "to_wall": 0.2688,
+          "back": 0.3716,
+          "round_trip": 0.3158,
+          "glint": 0.00097,
+          "lumens": 9.139,
+          "lux_3m": 3.812,
+          "plate_is_safety_part": false
+        },
+        "side": {
+          "name": "Camera beside the lens, no diverter",
+          "to_wall": 0.3162,
+          "back": 1.0,
+          "lux_3m": 4.484,
+          "electrons": 137.9,
+          "stray": {
+            "total": 0.9407
+          },
+          "stray_dusty": 18.81,
+          "snr": 8.037,
+          "snr_ceiling": 106.3
+        }
+      },
+      "gen2": {
+        "npbs_50": {
+          "name": "50/50 plate",
+          "out": 0.5,
+          "filter": 1.0,
+          "to_wall": 0.5,
+          "back": 0.5,
+          "round_trip": 0.25,
+          "glint": 0.5,
+          "lumens": 250.0,
+          "lux_3m": 78.94,
+          "plate_is_safety_part": false,
+          "electrons": 1213.0,
+          "stray": {
+            "trap": 0.9759,
+            "plate dust": 9.547,
+            "window dust": 0.722,
+            "total": 11.24
+          },
+          "stray_dusty": 223.9,
+          "stray_velvet_only": 64.08,
+          "snr": 6.63,
+          "snr_ceiling": 8.893
+        },
+        "npbs_70": {
+          "name": "70/30 plate, most to the wall",
+          "out": 0.7,
+          "filter": 1.0,
+          "to_wall": 0.7,
+          "back": 0.3,
+          "round_trip": 0.21,
+          "glint": 0.3,
+          "lumens": 350.0,
+          "lux_3m": 110.5,
+          "plate_is_safety_part": false,
+          "electrons": 1019.0,
+          "stray": {
+            "trap": 0.9759,
+            "plate dust": 15.91,
+            "window dust": 0.722,
+            "total": 17.61
+          },
+          "stray_dusty": 351.2,
+          "stray_velvet_only": 64.08,
+          "snr": 4.504,
+          "snr_ceiling": 5.679
+        },
+        "npbs_30": {
+          "name": "30/70 plate, most to the camera",
+          "out": 0.3,
+          "filter": 1.0,
+          "to_wall": 0.3,
+          "back": 0.7,
+          "round_trip": 0.21,
+          "glint": 0.7,
+          "lumens": 150.0,
+          "lux_3m": 47.37,
+          "plate_is_safety_part": false,
+          "electrons": 1019.0,
+          "stray": {
+            "trap": 0.9759,
+            "plate dust": 6.819,
+            "window dust": 0.722,
+            "total": 8.517
+          },
+          "stray_dusty": 169.4,
+          "stray_velvet_only": 64.08,
+          "snr": 7.758,
+          "snr_ceiling": 11.74
+        },
+        "pellicle": {
+          "name": "55/45 pellicle",
+          "out": 0.55,
+          "filter": 1.0,
+          "to_wall": 0.55,
+          "back": 0.45,
+          "round_trip": 0.2475,
+          "glint": 0.45,
+          "lumens": 275.0,
+          "lux_3m": 86.84,
+          "plate_is_safety_part": false,
+          "electrons": 1201.0,
+          "stray": {
+            "trap": 0.9759,
+            "plate dust": 10.61,
+            "window dust": 0.722,
+            "total": 12.31
+          },
+          "stray_dusty": 245.1,
+          "stray_velvet_only": 64.08,
+          "snr": 6.174,
+          "snr_ceiling": 8.127
+        },
+        "pbs": {
+          "name": "Polarising plate, crossed film",
+          "out": 0.85,
+          "filter": 1.0,
+          "to_wall": 0.85,
+          "back": 0.3443,
+          "round_trip": 0.2926,
+          "glint": 6e-05,
+          "lumens": 425.0,
+          "lux_3m": 134.2,
+          "plate_is_safety_part": false,
+          "electrons": 1420.0,
+          "stray": {
+            "trap": 0.0002506,
+            "plate dust": 1.41,
+            "window dust": 0.3797,
+            "total": 1.79
+          },
+          "stray_dusty": 35.8,
+          "stray_velvet_only": 0.01645,
+          "snr": 20.86,
+          "snr_ceiling": 55.87
+        },
+        "pbs_qwp": {
+          "name": "Polarising plate + quarter-wave",
+          "out": 0.85,
+          "filter": 1.0,
+          "to_wall": 0.85,
+          "back": 0.4208,
+          "round_trip": 0.3577,
+          "glint": 0.765,
+          "lumens": 425.0,
+          "lux_3m": 134.2,
+          "plate_is_safety_part": false,
+          "electrons": 1736.0,
+          "stray": {
+            "trap": 0.000205,
+            "plate dust": 1.154,
+            "window dust": 1.002,
+            "total": 2.156
+          },
+          "stray_dusty": 43.12,
+          "stray_velvet_only": 0.01346,
+          "snr": 20.89,
+          "snr_ceiling": 46.39
+        },
+        "hot_visible": {
+          "name": "Hot mirror, visible leak",
+          "out": 0.85,
+          "filter": 1.0,
+          "to_wall": 0.85,
+          "back": 0.1,
+          "round_trip": 0.085,
+          "glint": 0.1,
+          "lumens": 425.0,
+          "lux_3m": 134.2,
+          "plate_is_safety_part": false,
+          "electrons": 412.5,
+          "stray": {
+            "trap": 0.9759,
+            "plate dust": 47.73,
+            "window dust": 0.722,
+            "total": 49.43
+          },
+          "stray_dusty": 987.7,
+          "stray_velvet_only": 64.08,
+          "snr": 1.651,
+          "snr_ceiling": 2.023
+        },
+        "hot_nir": {
+          "name": "Hot mirror, infrared",
+          "out": 0.85,
+          "filter": 1.0,
+          "to_wall": 0.85,
+          "back": 0.3716,
+          "round_trip": 0.3158,
+          "glint": 0.00097,
+          "lumens": 425.0,
+          "lux_3m": 134.2,
+          "plate_is_safety_part": false
+        },
+        "side": {
+          "name": "Camera beside the lens, no diverter",
+          "to_wall": 1.0,
+          "back": 1.0,
+          "lux_3m": 157.9,
+          "electrons": 4853.0,
+          "stray": {
+            "total": 0.722
+          },
+          "stray_dusty": 14.44,
+          "snr": 49.51,
+          "snr_ceiling": 138.5
+        }
+      }
+    },
+    "surfaces": {
+      "Matt white plaster": {
+        "plain": 1.0,
+        "crossed": 1.0,
+        "quarter_wave": 1.0,
+        "keeps": 0.1
+      },
+      "Dark matt paint": {
+        "plain": 1.0,
+        "crossed": 0.6667,
+        "quarter_wave": 1.273,
+        "keeps": 0.4
+      },
+      "Silver screen or foil": {
+        "plain": 1.0,
+        "crossed": 0.1113,
+        "quarter_wave": 1.727,
+        "keeps": 0.9
+      },
+      "Mirror or window pane": {
+        "plain": 1.0,
+        "crossed": 0.0001743,
+        "quarter_wave": 1.818,
+        "keeps": 1.0
+      }
+    },
+    "stray": {
+      "square_law": {
+        "24": 15620.0,
+        "41": 5354.0,
+        "60": 2500.0
+      },
+      "velvet_wall_times_picture": 107.1,
+      "flight_ns": 20.01,
+      "pixel_ns": 9.384,
+      "visible_leak_electrons": {
+        "gen1": 0.01319,
+        "gen2": 0.2497
+      },
+      "laser_gap_ms": 3.082
+    },
+    "window_glint": {
+      "spot_deg": 0.8194,
+      "times_the_wall": 134000.0,
+      "in_picture": true
+    },
+    "pupil": {
+      "glow_by_separation": {
+        "18": {
+          "0.5": 0.1512,
+          "1": 0.6234,
+          "2": 0.8885,
+          "3": 0.9488,
+          "5": 0.9813
+        },
+        "35": {
+          "0.5": 0.000804,
+          "1": 0.1677,
+          "2": 0.6397,
+          "3": 0.8199,
+          "5": 0.931
+        },
+        "120": {
+          "0.5": 6.988e-36,
+          "1": 9.165e-10,
+          "2": 0.005301,
+          "3": 0.09711,
+          "5": 0.4317
+        },
+        "230": {
+          "0.5": 1.65e-118,
+          "1": 4.133e-33,
+          "2": 4.934e-09,
+          "3": 0.000195,
+          "5": 0.04582
+        }
+      },
+      "gain_4mm": 1.01,
+      "gain_6mm": 2.272,
+      "coaxial": {
+        "0.5": {
+          "4 mm": {
+            "glow": 0.1512,
+            "electrons_per_pixel": 252.9,
+            "skin": 1064.0,
+            "stray": 40.91,
+            "pixels": 133.5,
+            "snr": 21.97
+          },
+          "6 mm": {
+            "glow": 0.1512,
+            "electrons_per_pixel": 569.0,
+            "skin": 1064.0,
+            "stray": 40.91,
+            "pixels": 300.4,
+            "snr": 50.34
+          }
+        },
+        "1": {
+          "4 mm": {
+            "glow": 0.6234,
+            "electrons_per_pixel": 260.7,
+            "skin": 266.1,
+            "stray": 40.91,
+            "pixels": 33.38,
+            "snr": 50.0
+          },
+          "6 mm": {
+            "glow": 0.6234,
+            "electrons_per_pixel": 586.6,
+            "skin": 266.1,
+            "stray": 40.91,
+            "pixels": 75.1,
+            "snr": 126.0
+          }
+        },
+        "2": {
+          "4 mm": {
+            "glow": 0.8885,
+            "electrons_per_pixel": 92.9,
+            "skin": 66.51,
+            "stray": 40.91,
+            "pixels": 8.344,
+            "snr": 17.51
+          },
+          "6 mm": {
+            "glow": 0.8885,
+            "electrons_per_pixel": 209.0,
+            "skin": 66.51,
+            "stray": 40.91,
+            "pixels": 18.77,
+            "snr": 47.53
+          }
+        },
+        "3": {
+          "4 mm": {
+            "glow": 0.9488,
+            "electrons_per_pixel": 44.09,
+            "skin": 29.56,
+            "stray": 40.91,
+            "pixels": 3.709,
+            "snr": 7.14
+          },
+          "6 mm": {
+            "glow": 0.9488,
+            "electrons_per_pixel": 99.2,
+            "skin": 29.56,
+            "stray": 40.91,
+            "pixels": 8.344,
+            "snr": 20.32
+          }
+        },
+        "5": {
+          "4 mm": {
+            "glow": 0.9813,
+            "electrons_per_pixel": 16.41,
+            "skin": 10.64,
+            "stray": 40.91,
+            "pixels": 1.335,
+            "snr": 1.963
+          },
+          "6 mm": {
+            "glow": 0.9813,
+            "electrons_per_pixel": 36.93,
+            "skin": 10.64,
+            "stray": 40.91,
+            "pixels": 3.004,
+            "snr": 5.988
+          }
+        }
+      },
+      "beside": {
+        "0.5": 22.8,
+        "1": 54.25,
+        "2": 19.9,
+        "3": 8.698,
+        "5": 2.688
+      },
+      "dusty": {
+        "0.5": 13.14,
+        "1": 20.7,
+        "2": 6.594,
+        "3": 2.468,
+        "5": 0.6115
+      },
+      "gen2": {
+        "0.5": 0.8045,
+        "1": 25.71,
+        "2": 16.66,
+        "3": 7.933,
+        "5": 2.555
+      },
+      "ring_round_lens_stray": 2.077,
+      "lamp": {
+        "stuck_on_w_m2": 145.2,
+        "average_w_m2": 34.84,
+        "limit_w_m2": 100.0,
+        "stuck_on_minutes_allowed": 10.31,
+        "stuck_on_retina_share": 0.2136
+      },
+      "lamp_dot": {
+        "dot_deg": 1.587,
+        "off_axis_deg": 5.371,
+        "electrons": 6174.0
+      }
+    },
+    "gen2_head": {
+      "lens 0 mm off centre, pupil 10 mm deep": {
+        "distance_mm": 23.0,
+        "plate_mm": [
+          20.64,
+          31.1
+        ],
+        "diameter_mm": 216.1,
+        "slide_mm": 5.0,
+        "ahead_of_box_mm": 25.5
+      },
+      "lens 0 mm off centre, pupil 20 mm deep": {
+        "distance_mm": 33.0,
+        "plate_mm": [
+          29.62,
+          44.62
+        ],
+        "diameter_mm": 220.5,
+        "slide_mm": 8.0,
+        "ahead_of_box_mm": 28.51
+      },
+      "lens 0 mm off centre, pupil 35 mm deep": {
+        "distance_mm": 48.0,
+        "plate_mm": [
+          43.08,
+          64.91
+        ],
+        "diameter_mm": 229.5,
+        "slide_mm": 13.75,
+        "ahead_of_box_mm": 34.66
+      },
+      "lens 20 mm off centre, pupil 10 mm deep": {
+        "distance_mm": 23.0,
+        "plate_mm": [
+          20.64,
+          31.1
+        ],
+        "diameter_mm": 210.4,
+        "slide_mm": 1.0,
+        "ahead_of_box_mm": 25.5
+      },
+      "lens 20 mm off centre, pupil 20 mm deep": {
+        "distance_mm": 33.0,
+        "plate_mm": [
+          29.62,
+          44.62
+        ],
+        "diameter_mm": 215.0,
+        "slide_mm": 4.25,
+        "ahead_of_box_mm": 28.51
+      },
+      "lens 20 mm off centre, pupil 35 mm deep": {
+        "distance_mm": 48.0,
+        "plate_mm": [
+          43.08,
+          64.91
+        ],
+        "diameter_mm": 222.1,
+        "slide_mm": 9.0,
+        "ahead_of_box_mm": 34.66
+      },
+      "lens 35 mm off centre, pupil 10 mm deep": {
+        "distance_mm": 23.0,
+        "plate_mm": [
+          20.64,
+          31.1
+        ],
+        "diameter_mm": 215.8,
+        "slide_mm": 4.75,
+        "ahead_of_box_mm": 25.5
+      },
+      "lens 35 mm off centre, pupil 20 mm deep": {
+        "distance_mm": 33.0,
+        "plate_mm": [
+          29.62,
+          44.62
+        ],
+        "diameter_mm": 220.9,
+        "slide_mm": 8.25,
+        "ahead_of_box_mm": 28.51
+      },
+      "lens 35 mm off centre, pupil 35 mm deep": {
+        "distance_mm": 48.0,
+        "plate_mm": [
+          43.08,
+          64.91
+        ],
+        "diameter_mm": 228.9,
+        "slide_mm": 13.25,
+        "ahead_of_box_mm": 34.66
+      }
+    },
+    "gen2_head_growth_mm": {
+      "camera on the side the picture turns away from": [
+        -6.265,
+        0.9912
+      ],
+      "camera on the side it turns toward": [
+        12.1,
+        40.11
+      ]
+    },
+    "bom_usd": {
+      "eyetap": 417,
+      "pair": 254
+    }
+  },
+  "study": {
+    "Bought parts, 4K at 60 Hz": {
+      "0.9 to 1.5 m": {
+        "pair": 47.02,
+        "side": {
+          "0": 34.42,
+          "50": 35.16,
+          "100": 37.19,
+          "200": 42.72
+        },
+        "eyetap": {
+          "0": 34.41,
+          "50": 34.77,
+          "100": 35.84,
+          "200": 38.64
+        }
+      },
+      "1.8 to 3.5 m": {
+        "pair": 65.99,
+        "side": {
+          "0": 45.42,
+          "50": 45.68,
+          "100": 46.15,
+          "200": 47.34
+        },
+        "eyetap": {
+          "0": 45.39,
+          "50": 45.54,
+          "100": 45.82,
+          "200": 46.6
+        }
+      }
+    },
+    "Bought parts, 1080p at 240 Hz": {
+      "0.9 to 1.5 m": {
+        "pair": 14.16,
+        "side": {
+          "0": 13.05,
+          "50": 14.42,
+          "100": 16.65,
+          "200": 21.52
+        },
+        "eyetap": {
+          "0": 13.05,
+          "50": 13.27,
+          "100": 13.79,
+          "200": 15.0
+        }
+      },
+      "1.8 to 3.5 m": {
+        "pair": 16.8,
+        "side": {
+          "0": 15.86,
+          "50": 16.03,
+          "100": 16.56,
+          "200": 18.44
+        },
+        "eyetap": {
+          "0": 15.86,
+          "50": 15.86,
+          "100": 15.97,
+          "200": 16.3
+        }
+      }
+    }
+  }
+}

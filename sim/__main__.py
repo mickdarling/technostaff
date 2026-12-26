@@ -4,6 +4,7 @@ demo     build, calibrate, map and paint; writes figures and report.json
 trades   print every derived trade-study number as JSON
 studies  print repeated-trial results for calibration and the interlock
 holodeck compare high-resolution crowns and test the eye-tracking mask; writes figures
+eyetap   camera and projector through one shared viewpoint: parallax, light, stray light; writes figures
 """
 
 from __future__ import annotations
@@ -26,6 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     hires.add_argument("--out", default="out", help="output directory (default: out)")
     hires.add_argument("--fast", action="store_true", help="fewer trials, smaller pictures (about 2 s)")
     hires.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
+    shared = commands.add_parser("eyetap", help="the shared-viewpoint camera (about 10 s)")
+    shared.add_argument("--out", default="out", help="output directory (default: out)")
+    shared.add_argument("--fast", action="store_true", help="fewer trials (about 2 s)")
+    shared.add_argument("--tables", action="store_true", help="also print the tables used in docs/")
     args = parser.parse_args(argv)
 
     if args.command == "demo":
@@ -34,6 +39,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, seed=args.seed, fast=args.fast)
     if args.command == "holodeck":
         from .holodeck_figures import run
+
+        return run(args.out, fast=args.fast, tables=args.tables)
+    if args.command == "eyetap":
+        from .eyetap_figures import run
 
         return run(args.out, fast=args.fast, tables=args.tables)
     if args.command == "trades":
