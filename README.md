@@ -29,6 +29,7 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 | [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 26 custom parts: drawings, STL files, tolerances, assembly |
 | [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
 | [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
+| [docs/EYETAP_COAXIAL.md](docs/EYETAP_COAXIAL.md) | Camera and projector looking out through one point, after Steve Mann's EyeTap |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
@@ -51,6 +52,14 @@ And the findings that shape Gen 2:
 - **Eye masking works if it predicts.** With a 120 Hz tracker and 20 ms of delay, a mask placed where the eye was misses half the time. One placed where the eye will be misses less than 0.1% of the time, for eyes the camera has found.
 - **Finding the eyes is the weak link.** The whole head stays dark unless both eyes are tracked cleanly.
 
+And from the study of a shared viewpoint:
+
+![The camera looks out exactly where the light goes out](docs/figures/eyetap_optical_path.svg)
+
+- **Camera and projector can share one viewpoint, in infrared.** A hot mirror in front of each lens does it with one camera instead of two, and it fits the Gen 1 crown as drawn. It costs 15% of the light.
+- **In visible light, stray light spoils it.** Through a half-mirror, light scattered inside the head outshines the picture 21 to 1 even when clean. So a small camera beside the scanner keeps watching the picture.
+- **It fixes aim, not delay.** The mask no longer needs to know how far away someone is to point the right way. How big it must be still depends on the projector's lag.
+
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
 
@@ -59,7 +68,8 @@ python3 -m sim demo       # about 15 s; writes figures and report.json to out/
 python3 -m sim trades     # every derived number in the trade study
 python3 -m sim studies    # repeated trials of calibration and the safety interlock
 python3 -m sim holodeck   # about 10 s; Gen 2 optics and eye masking, figures to out/
-python3 -m pytest         # the tests, about 2 minutes
+python3 -m sim eyetap     # about 10 s; shared-viewpoint optics, figures to out/
+python3 -m pytest         # the tests, about 2.5 minutes
 ```
 
 | Module | What it does |
@@ -72,6 +82,8 @@ python3 -m pytest         # the tests, about 2 minutes
 | `holodeck.py` | High-resolution engines: visible sharpness, focus, light, seams, crown size |
 | `antimap.py` | Eye tracking, prediction, keyhole masks, safety margin and fault tree |
 | `holodeck_figures.py`, `holodeck_tables.py` | The pictures and tables of the two Gen 2 documents |
+| `eyetap.py` | Shared-viewpoint optics: pupil matching, parallax, diverters, stray light, bright pupils |
+| `eyetap_figures.py`, `eyetap_tables.py` | The pictures and tables of the EyeTap document |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 
 ## Rebuild the parts
@@ -88,4 +100,5 @@ python3 -m cad.weights --write    # recompute the weight, cost and part tables i
 | `scad.py`, `kernel.py` | Read those files and turn them into closed solids |
 | `parts.py`, `drawings.py`, `views.py`, `pictures.py` | Materials, dimensioned sheets and renders |
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
+| `eyetap.py` | Block shapes that test whether the EyeTap parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |

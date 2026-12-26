@@ -266,11 +266,13 @@ Use anti-reflection picture glass, flat and upright. Tilting it 5° was consider
 |---|---|---|---|
 | 50/50 plate splitter | 50% | 50% | Only a quarter of the light survives the round trip; ghost image; longer path, so a bigger mirror |
 | Dichroic | near 100% | near 0% at the laser colours | Blind to the projected picture |
-| Dichroic passing visible, reflecting infrared | near 100% | infrared only | Useful for a camera that watches the *room* along the beam, not the picture |
+| Dichroic passing visible, reflecting infrared | near 100% | infrared only | Useful for a camera that watches *people* along the beam, not the picture. Now the plan for eye tracking: [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md) |
 | Polarising splitter | near 100% if the lasers are polarised | about 50% | Works, but narrow acceptance angle (±20–25°), ghosts, about 35 mm more path, about $200 |
 | **Small camera beside the scanner, same mirror** | **100%** | **100%** | 22 mm of parallax, known exactly once the room is mapped; sees about three quarters of the picture |
 
 **Choice: the adjacent camera.** It sits 22 mm from the scanner along the tilt axis and looks off the same mirror. Its parallax is 22 mm divided by the distance, or 7 mrad at 3 m, and shrinks to a known correction once the map exists. Traced through the finished parts, it sees 77% of the picture between −34° and +30°, and 67–71% at the steep ends of the scan. The missing strip is always on the far side from the camera, so registration still has the centre and one full edge to work with. Keep the polarising splitter as a Phase 2 experiment.
+
+**For eyes, the infrared version wins.** A later study compared every splitter by its own stray light as well as its losses. It keeps this camera for the picture and adds an infrared one behind a hot mirror, looking out from exactly the scanner's position. It fits the crown as drawn. See [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md).
 
 ### 4.7 The 360° ring
 
@@ -628,7 +630,7 @@ Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam c
 - An event camera in place of the scan patterns. [Muglikar et al.](https://arxiv.org/abs/2111.15510) recovered depth from one 16 ms sweep of a Sony laser projector, which would let the staff follow moving surfaces.
 - A second fixed mirror for the zenith.
 - Two or three heads, to hold several windows at once.
-- A polarising splitter for a truly co-linear camera.
+- An infrared camera sharing the scanner's exact viewpoint, for eye tracking: [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md). It leaves room for a polarising splitter in the same holder.
 
 ---
 

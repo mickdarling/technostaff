@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from sim import holodeck_tables, trades
+from sim import eyetap_tables, holodeck_tables, trades
 from sim.demo import rounded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +15,7 @@ REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 
 
 PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
-         "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md"]
+         "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md"]
 
 
 def anchors(text):
@@ -80,6 +80,96 @@ def test_holodeck_prose_matches_the_model():
         f"{longest['2.5 m/s']:.0f} ms at 2.5 m/s and {longest['6 m/s']:.0f} ms at a run",
     ):
         assert quote in antimap_page, quote
+
+
+EYETAP = json.loads((ROOT / "docs" / "figures" / "eyetap.json").read_text())
+EYETAP_PAGE = (ROOT / "docs" / "EYETAP_COAXIAL.md").read_text()
+
+
+@pytest.mark.parametrize("table, lines", eyetap_tables.all_tables(EYETAP).items(),
+                         ids=eyetap_tables.all_tables(EYETAP))
+def test_eyetap_tables_match_the_model(table, lines):
+    assert "\n".join(lines) in EYETAP_PAGE, f"paste the output of: python3 -m sim eyetap --tables ({table})"
+
+
+def test_eyetap_prose_matches_the_model():
+    optics, study = EYETAP["optics"], EYETAP["study"]
+    geometry, parallax, light = optics["geometry"], optics["parallax"], optics["light"]
+    stray, pupil, glint = optics["stray"], optics["pupil"], optics["window_glint"]
+    slow, fast = study.values()
+    eyetap, pair = optics["bom_usd"]["eyetap"], optics["bom_usd"]["pair"]
+    heads = [h["diameter_mm"] for h in optics["gen2_head"].values()]
+    x, _, z = geometry["camera_mm"]
+    gap, plate = geometry["disagreement_mm"], geometry["camera_plate_mm"]
+    edge = geometry["edge_nm"]["dichroic_800"]
+    traps = light["gen1"]["npbs_50"]
+    lamp, glow = pupil["lamp"], pupil["glow_by_separation"]["120"]
+    closer = parallax["running_closer_m"]["Bought parts, 4K at 60 Hz"]
+    grows = optics["gen2_head_growth_mm"]
+    for quote in (
+        f"4.5 becomes {light['gen1']['hot_nir']['lux_3m']:.1f} lux",
+        f"158 becomes {light['gen2']['hot_nir']['lux_3m']:.0f} lux",
+        f"between {min(heads):.0f} and {max(heads):.0f} mm",
+        f"miss by up to {parallax['no_range_miss_mm']['5']['35'] + 0.01:.0f} mm",
+        f"{-x:.1f} mm behind and {z:.1f} mm above the scanner",
+        f"moves its apparent source by {geometry['glass_moves_pupil_mm']:.1f} mm",
+        f"Within {gap['0.5']:.2f} mm at 0.5 m and {gap['5']:.2f} mm at 5 m",
+        f"{100 * geometry['ghost']['dichroic']['strength']:.1f}% as bright and lands "
+        f"{1e3 * geometry['ghost']['dichroic']['step_m']:.1f} mm to the side",
+        f"the ghost {geometry['ghost']['wedged_30_arcmin_pixels']:.0f} pixels away",
+        f"comes {closer:.2f} m closer",
+        f"from {slow['1.8 to 3.5 m']['pair']:.0f} to {slow['1.8 to 3.5 m']['eyetap']['0']:.0f} mm",
+        f"{fast['0.9 to 1.5 m']['eyetap']['0']:.0f} to {fast['0.9 to 1.5 m']['eyetap']['200']:.0f} mm at 240 Hz",
+        f"from {fast['0.9 to 1.5 m']['side']['0']:.0f} to {fast['0.9 to 1.5 m']['side']['200']:.0f} mm",
+        f"glows {traps['stray_velvet_only']:.0f} times brighter",
+        f"Trap falls from {traps['stray_velvet_only']:.0f} to {traps['stray']['trap']:.1f} times the picture",
+        f"**{stray['square_law']['41']:,.0f} to 1**",
+        f"has {stray['square_law']['24']:,.0f} to 1",
+        f"from {edge['33.5']:.0f} to {edge['56.5']:.0f} nm",
+        f"clear of that by only {850 - edge['33.5']:.0f} nm",
+        f"{light['gen1']['hot_visible']['electrons']:.0f} electrons per pixel under "
+        f"{light['gen1']['hot_visible']['stray']['total']:.0f} times as much stray light",
+        f"(signal to noise {light['gen1']['side']['snr']:.0f} in one frame",
+        f"Neglected, it is {light['gen1']['side']['stray_dusty']:.0f} times brighter",
+        f"takes {stray['flight_ns']:.0f} nanoseconds",
+        f"paints a pixel in {stray['pixel_ns']:.0f}",
+        f"in the {stray['laser_gap_ms']:.0f} ms when the laser is off",
+        f"a spot {glint['spot_deg']:.1f}° across",
+        f"a dot {pupil['lamp_dot']['dot_deg']:.1f}° wide, "
+        f"{pupil['lamp_dot']['off_axis_deg']:.0f}° from straight ahead",
+        f"keeps {100 * glow['3']:.0f}% of its glow at 3 m and {100 * glow['5']:.0f}% at 5 m",
+        f"flashes average {lamp['average_w_m2']:.0f} W/m²",
+        f"it would reach {lamp['stuck_on_w_m2']:.0f} W/m²",
+        f"allowed for {lamp['stuck_on_minutes_allowed']:.0f} minutes",
+        f"needs {plate['slope']:.0f} × {plate['width']:.0f} mm",
+        f"**${eyetap}**", f"it replaces | ${pair} |", f"about ${round(3 * pair, -1)} for three Phase 3 pairs",
+        f"needs a {slow['1.8 to 3.5 m']['eyetap']['0']:.0f} mm radius",
+        f"grows by another {grows['camera on the side it turns toward'][0]:.0f} to "
+        f"{grows['camera on the side it turns toward'][1]:.0f} mm",
+    ):
+        assert quote in EYETAP_PAGE, quote
+
+
+def test_eyetap_parts_add_up():
+    page = EYETAP_PAGE.split("**Parts for Gen 1:**")[1]
+    rows = [[c.strip(" *") for c in line.strip("|").split("|")] for line in page.splitlines()
+            if line.startswith("| ")][1:]
+    dollars = [int(re.search(r"\$(\d+)", r[1])[1]) for r in rows[:8]]
+    assert rows[6][0] == "Total" and sum(dollars[:6]) == dollars[6] == EYETAP["optics"]["bom_usd"]["eyetap"]
+    assert dollars[7] == EYETAP["optics"]["bom_usd"]["pair"]
+    assert "About $160" in EYETAP_PAGE and 150 <= dollars[6] - dollars[7] <= 170
+
+
+def test_other_pages_quote_the_eyetap_study():
+    antimap_page = (ROOT / "docs" / "EYE_SAFE_ANTIMAP.md").read_text()
+    far = EYETAP["study"]["Bought parts, 4K at 60 Hz"]["1.8 to 3.5 m"]
+    assert f"brings {far['pair']:.0f} mm down to {far['eyetap']['0']:.0f} mm" in antimap_page
+    readme, concept = (ROOT / "README.md").read_text(), (ROOT / "CONCEPT.md").read_text()
+    clean = EYETAP["optics"]["light"]["gen1"]["npbs_50"]["stray"]["total"]
+    assert f"outshines the picture {clean:.0f} to 1" in readme
+    assert "outshine the wall 20 times or more" in concept and clean > 20
+    gaps = EYETAP["optics"]["geometry"]["disagreement_mm"]
+    assert "agree to 0.1 mm from 0.5 to 5 m" in concept and max(gaps["0.5"], gaps["5"]) <= 0.1
 
 
 def test_committed_report_matches_the_code():

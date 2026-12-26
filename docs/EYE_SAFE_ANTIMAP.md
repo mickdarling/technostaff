@@ -24,7 +24,7 @@ Contents: [1 Summary](#1-summary) · [2 The principle](#2-the-principle) · [3 T
 2. **Predicting the eye matters more than a faster camera.** At 120 Hz and 20 ms of latency, a mask placed where the eye *was* misses half the time. Placed where the eye *will be*, it misses less than 0.1% of the time.
 3. **The projector is the slow part.** A 4K projector at 60 Hz needs a 66 mm mask, which joins both eyes into one dark patch. Separate keyholes need a fast display mode, and the one found gives up 4K for it.
 4. **Finding the eyes is the weak link.** Published eye detectors get several percent wrong. That is far more than timing costs, so the default is always the whole head. Keyholes have to be earned.
-5. **Gen 1 can start this work but not finish it.** Its wide ring cameras see a pupil at 3 m as less than one pixel. It needs a pair of infrared cameras beside the lens.
+5. **Gen 1 can start this work but not finish it.** Its wide ring cameras see a pupil at 3 m as less than one pixel. It needs infrared cameras at the lens: the pair described here, or one camera looking out *through* the lens's own position, as in [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md).
 
 ## 2. The principle
 
@@ -50,6 +50,8 @@ A camera 30 mm from the lens is close, but not perfect. With a door edge at 1.5 
 
 A pair of 1280 × 800 global-shutter cameras, 120 mm apart, one on each side of the lens. They see only near-infrared at 850 nm, through a filter that blocks the picture. Projected images would otherwise confuse them, and the infrared lamps light a dark room with no more than a faint red glow at the lamp. Ordinary colour cameras stay on the ring for finding people.
 
+> **Update:** a later study replaces the pair with one camera per lens that shares the lens's exact viewpoint: [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md). It needs no range to aim the mask, and no eye in the picture can be hidden from it. The numbers below are for the pair.
+
 | Distance | Pupil on the sensor | Error across the beam (1σ) | Error in range (1σ) |
 |---|---|---|---|
 | 1 m | 6.5 pixels | 0.4 mm | 2 mm |
@@ -62,7 +64,7 @@ This assumes a 4 mm pupil, a 45° field of view and camera-to-projector alignmen
 
 ### 3.2 Finding pupils
 
-A pupil lit from right beside the camera glows, like red-eye in a flash photo. Lit from further to the side, it stays dark. Take one picture with each lamp and subtract, and [little but the pupils is left](https://www.ime.usp.br/~hitoshi/framerate/node2.html).
+A pupil lit from right beside the camera glows, like red-eye in a flash photo. Lit from further to the side, it stays dark. "Further" means at least 3°, or 160 mm at 3 m, so the second lamp belongs on the camera ring rather than at the far camera of the pair ([why](EYETAP_COAXIAL.md#6-bright-pupils)). Take one picture with each lamp and subtract, and [little but the pupils is left](https://www.ime.usp.br/~hitoshi/framerate/node2.html).
 
 - The method needs two exposures per result. A 120 Hz sensor gives 60 pairs a second. For more, track known eyes in single frames and use pairs to find new ones, or buy a faster sensor.
 - The lamps have their own limit: [100 W/m² at the eye](https://www.icnirp.org/cms/upload/publications/ICNIRPVisible_Infrared2013.pdf) for long exposure. The lamps must be fixed so that no fault can exceed it at the window.
@@ -145,6 +147,8 @@ The formula says what a given loop time costs. This table shows the loop times t
 These are design estimates except the projector rows. [One gaming projector is rated](https://www.projectorcentral.com/benq-x3100i-led-gaming-projector-review.htm) at 16.7 ms in 4K at 60 Hz and 4.2 ms in 1080p at 240 Hz. [DynaFlash](https://www.vision.ict.e.titech.ac.jp/projects/dynaflash/index.html), a laboratory projector, reaches 1,000 frames a second with 3 ms of delay. "Wait for video frame" is zero when the camera is triggered in step with the projector.
 
 **Gen 1 as designed cannot do keyholes.** Its mask would be bigger than a head. It keeps the whole-head mask of [ARCHITECTURE.md section 3.4](ARCHITECTURE.md#34-face-blanking). With the infrared pair and a camera locked to the video, it moves to the second column.
+
+**A better tracker brings 66 mm down to 45 mm.** The pair's error in range spoils its predictions. Following each eye by direction alone avoids that, with either camera layout: [EYETAP_COAXIAL.md section 3.3](EYETAP_COAXIAL.md#33-in-simulation). Two keyholes still need the fast mode.
 
 **In 4K the choice is sharp or fast.** At 60 Hz the mask is a patch about 195 mm wide and 130 mm tall over the upper face. That is still far better than a dark head-sized disc, and it is comfortable. Two true keyholes need the 240 Hz mode, where the picture drops from 56 pixels per degree to 42. A person standing in the beam is a good reason to switch for as long as they are there.
 
@@ -281,7 +285,7 @@ The real numbers for detection have to come from real people of different ages, 
 
 ## 10. Build and test
 
-**Parts for one lens**, to add to Gen 1:
+**Parts for one lens**, to add to Gen 1. The version with a shared viewpoint costs about $160 more ([list](EYETAP_COAXIAL.md#7-gen-1-inside-the-140-mm-crown)):
 
 | Part | Example | About |
 |---|---|---|

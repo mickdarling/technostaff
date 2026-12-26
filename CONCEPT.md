@@ -34,6 +34,15 @@ The staff therefore comes in two generations. The studies are in [`docs/HOLODECK
 
 **Anti-projection mapping.** Infrared cameras beside each lens find every eye, predict where it will be when the light lands, and leave those pixels dark. A person can stand in the picture without being dazzled. It is comfort and a second line of defence. The staff has to be safe with it switched off.
 
+## One Shared Viewpoint (Mick, 2026-12-26)
+> "Look at Mann's bionic eye AR overlay device EyeTap to understand how I'd like to do the coaxial projection and camera with light paths as close as identical to each other."
+
+Steve Mann's EyeTap puts a camera exactly where the wearer's eye is, by way of a tilted half-mirror. The staff does the same with the projector in the eye's place. The study is in [`docs/EYETAP_COAXIAL.md`](docs/EYETAP_COAXIAL.md).
+
+- **Eyes:** a hot mirror in front of each lens passes the picture and turns 850 nm infrared into a camera. Camera and picture agree to 0.1 mm from 0.5 to 5 m without measuring range.
+- **Picture:** the small visible camera beside the scanner stays. Light scattered inside a shared visible path would outshine the wall 20 times or more through an ordinary half-mirror.
+- **Look:** nothing changes outside on Gen 1. It fits the 140 mm crown.
+
 ## Engineering Workstreams (Claude Opus `xhigh`)
 1. **Optical, Laser & Eye-Safety Architecture (`docs/ARCHITECTURE.md`):**
    - Survey real-world MEMS LBS / laser-scanning projector engines & dev modules (resolution, lumens, throw ratio, speckle mitigation, hackability).
@@ -62,6 +71,10 @@ The staff therefore comes in two generations. The studies are in [`docs/HOLODECK
 9. **Eye-Tracking Anti-Projection Mapping (`docs/EYE_SAFE_ANTIMAP.md`, `sim/antimap.py`):**
    - Pupil finding, prediction, per-line keyhole masks, a closed-form safety margin and measured loop budgets.
    - A fault tree that shows why eye tracking adds comfort and margin but cannot be what makes the beam safe.
+10. **EyeTap Shared-Viewpoint Optics (`docs/EYETAP_COAXIAL.md`, `sim/eyetap.py`, `cad/eyetap.py`):**
+   - Pupil matching through a diverter, and what any remaining offset costs in aim and mask size.
+   - Half-mirrors, pellicles, polarising plates and hot mirrors compared on light, stray light and cost, with light traps and baffles.
+   - Bright-pupil eye finding, and the fit in the Gen 1 crown and the Gen 2 head.
 
 ## Where the Design Settled
 The studies above changed parts of the first idea. The current Gen 1 design is:
@@ -69,7 +82,7 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | First idea | Now | Why |
 |---|---|---|
 | Laser sent up the staff tube | Projector directly under the crown, turning with the mirror | The picture spreads too fast to travel up a tube, and a turning projector halves the mirror |
-| Co-linear camera through a beam-splitter or dichroic | Small camera 22 mm beside the scanner, sharing the tilt mirror | A dichroic blocks the very colours the camera needs. A polarising splitter costs light and adds ghosts |
+| Co-linear camera through a beam-splitter or dichroic | Two cameras. For the picture: a small one 22 mm beside the scanner, sharing the tilt mirror. For eyes: an infrared one behind a hot mirror, at exactly the scanner's viewpoint (planned, not yet in the drawings) | Stray light swamps a visible camera that shares the path. In infrared the projector is dark |
 | Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
 | Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
 | Shaft in any material | 6061 aluminium | The shaft wall is the computer's heat sink. Carbon, wood and plastic would trap the heat |

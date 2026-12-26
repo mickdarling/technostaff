@@ -135,6 +135,7 @@ Each projector lies on its side, so its picture stands upright. The three are st
 
 - **No mirrors** means no mirror errors, no dust on a tilted surface and nothing to line up twice.
 - **It keeps the look:** a plain cylinder, three small windows, no exposed mechanism.
+- **Eye tracking makes it a little wider.** A diverter and an infrared camera in front of each lens bring the head to between 210 and 230 mm, depending on where LG put the lens: [EYETAP_COAXIAL.md section 8](EYETAP_COAXIAL.md#8-gen-2-one-eyetap-per-4k-projector).
 - **It gives up the ceiling.** The whole head pans, but it does not tilt. At 3 m the picture spans 0.35 m to 2.85 m above the floor. Reaching overhead needs a tilting head or a fourth projector aimed up.
 - **The LG throws its picture entirely to one side of the lens axis.** On its side, every box therefore aims about 13° off. All three are turned to compensate.
 
@@ -285,6 +286,8 @@ It is harder to push over, and it recovers from less of a lean.
 3. **Orientation.** Does it run for two hours lying on its side, inside a mock shell, without dimming?
 4. **Sharpness.** Photograph stripe patterns. Is it above 50 pixels per degree at 25% contrast?
 5. **Automatic corrections.** Can its own keystone and focus adjustments be turned off for good?
+
+While it is on the bench, also [find its exit pupil](EYETAP_COAXIAL.md#9-build-and-test). The eye-tracking optics of the Gen 2 head depend on it.
 
 Gen 1 is not a detour. The room map, calibration, warping, sway estimate and eye tracking carry over unchanged. Only the head, shaft, power and computer are new.
 
