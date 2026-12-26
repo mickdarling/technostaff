@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import multiprocessing
 import os
 import sys
 import time
@@ -91,6 +92,16 @@ def build(name: str, out: Path) -> dict:
     }
 
 
+def build_all(names: list[str], out: Path, workers: int) -> list[dict]:
+    """Manifest entries in the order of ``names``.
+
+    Each part gets a new process. The kernel gives planes that nearly coincide one
+    shared equation, so a used process would pass on rounding from the part before.
+    """
+    with multiprocessing.get_context("spawn").Pool(workers, maxtasksperchild=1) as pool:
+        return pool.starmap(build, [(n, out) for n in names], chunksize=1)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("parts", nargs="*", choices=[[], *BY_NAME], metavar="part", help="only these parts")
@@ -101,17 +112,15 @@ def main(argv: list[str] | None = None) -> int:
         (args.out / folder).mkdir(parents=True, exist_ok=True)
 
     begun = time.perf_counter()
-    manifest = {}
-    with ProcessPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as pool:
-        waiting = [pool.submit(build, n, args.out) for n in names]
-        for name, job in zip(names, waiting):
-            manifest[name] = job.result()
-            m = manifest[name]
-            size = " x ".join(f"{v:g}" for v in m["size_mm"])
-            print(f"{name:18s} {m['quantity']} x {m['mass_g']:7.1f} g   {size}")
-        if not args.parts:
-            from cad import pictures
+    workers = min(12, os.cpu_count() or 1)
+    manifest = dict(zip(names, build_all(names, args.out, workers)))
+    for name, m in manifest.items():
+        size = " x ".join(f"{v:g}" for v in m["size_mm"])
+        print(f"{name:18s} {m['quantity']} x {m['mass_g']:7.1f} g   {size}")
+    if not args.parts:
+        from cad import pictures
 
+        with ProcessPoolExecutor(max_workers=workers) as pool:
             (args.out / "drawings" / "assembly.svg").write_text(pictures.arrangement(pool), encoding="utf-8")
             pictures.render_all(pool, args.out / "renders")
             (args.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
