@@ -1,0 +1,210 @@
+/* Laser interlock: decides, once a millisecond, whether the projector may have power.
+ *
+ * Plain C99, no hardware access, no floating point, no memory allocation. The same file runs on the controller, in the
+ * tests, and inside the simulated staff (runtime/hil.py).
+ *
+ * What this code cannot do: protect an eye from a beam that has stopped moving. That takes about a microsecond, and
+ * only the OD 0.5 filter and the projector's own circuits are in time. See docs/ARCHITECTURE.md, section 3.
+ */
+#ifndef INTERLOCK_FSM_H
+#define INTERLOCK_FSM_H
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum {
+    ILK_START, /* just powered: look at everything, switch nothing */
+    ILK_SAFE,  /* laser supply off, waiting for a person to turn the key to arm */
+    ILK_PROOF, /* relay open; tries the solid-state switch to prove that the cover or stop contact blocks it */
+    ILK_PROVE, /* arming: works each switch in turn and looks for one that is stuck */
+    ILK_WARM,  /* supply on, waiting for a steady scan from both photodiodes */
+    ILK_LIT,   /* scanning */
+    ILK_HOLD,  /* supply on, picture must be black; light returns by itself */
+    ILK_FAULT, /* supply off and latched; see the table for what releases it */
+    ILK_HALT,  /* key turned off: laser off, supply held up while Linux shuts down */
+    ILK_STATES
+} ilk_state_t;
+
+/* X(name, longest time in ms from the event to both outputs off with the usual settings, what releases it, text)
+ * Released by: 1 = key back to run once the cause has gone. 2 = power off, then a clean start. */
+#define ILK_FAULT_TABLE(X)                                                                                             \
+    X(NONE, 0, 0, "none")                                                                                              \
+    X(CONFIG, 1, 2, "settings outside their limits")                                                                   \
+    X(CORRUPT, 1, 2, "state word damaged")                                                                             \
+    X(TICK, 10, 1, "main loop ran late")                                                                                \
+    X(SUPPLY_STUCK, 172, 2, "laser supply present with everything switched off")                                       \
+    X(SWITCH_STUCK, 172, 2, "solid-state switch does not open")                                                        \
+    X(RELAY_STUCK, 152, 2, "relay does not let go")                                                                    \
+    X(GATE_STUCK, 41, 2, "open cover or stop button does not block the switch by itself")                              \
+    X(STOP, 2, 1, "stop button")                                                                                       \
+    X(STOP_PAIR, 23, 1, "the two stop contacts disagree")                                                              \
+    X(COVER, 2, 1, "head cover open")                                                                                  \
+    X(FILTER, 2, 1, "filter not in place")                                                                             \
+    X(BEAM_STUCK, 2, 1, "light on a photodiode without a break: the beam may be standing still")                       \
+    X(BEAM_GAP, 7, 1, "scan rhythm lost")                                                                              \
+    X(BEAM_RATE, 36, 1, "scan rhythm wrong")                                                                           \
+    X(NOT_DARK, 72, 1, "picture still lit after darkness was ordered")                                                 \
+    X(NO_BEAM, 0, 1, "projector never started to scan")                                                                \
+    X(HEARTBEAT, 17, 1, "computer silent, or answering wrongly")                                                       \
+    X(MASK, 1002, 1, "no new face mask for too long")                                                                  \
+    X(NODE, 2002, 1, "distance sensors silent")                                                                        \
+    X(LEAN, 300, 1, "staff leaning too far")                                                                           \
+    X(FALL, 52, 1, "staff falling")                                                                                    \
+    X(MOTION, 502, 1, "lean sensor silent or frozen")                                                                  \
+    X(POWER, 102, 1, "power monitor silent")                                                                           \
+    X(CURRENT, 32, 1, "projector draws too much")                                                                      \
+    X(HOT, 1002, 1, "battery or head too hot")                                                                         \
+    X(THERMISTOR, 1002, 1, "temperature sensor open or shorted")                                                       \
+    X(BATTERY, 2012, 1, "battery empty")                                                                               \
+    X(RELAY_DEAD, 0, 1, "relay does not pull in")                                                                      \
+    X(NO_SUPPLY, 0, 1, "laser supply does not come up")
+
+typedef enum {
+#define X(name, ms, release, text) ILK_F_##name,
+    ILK_FAULT_TABLE(X)
+#undef X
+        ILK_FAULTS
+} ilk_fault_t;
+
+/* Why the picture has to be black for the moment. */
+typedef enum {
+    ILK_H_NONE,
+    ILK_H_MASK,     /* face mask older than mask_ms */
+    ILK_H_NEAR,     /* someone nearer than near_mm */
+    ILK_H_NODE,     /* no distance for node_ms */
+    ILK_H_ASKED,    /* the computer asks: turning fast, no picture, tracking lost */
+    ILK_H_SETTLING, /* all clear, but not yet for clear_ms */
+    ILK_HOLDS
+} ilk_hold_t;
+
+/* X(name, least, usual, most, text). Settings outside the limits stop the board at power-up. The limits are part of the
+ * safety case: widening one is a design change, not a setting. */
+#define ILK_SETTINGS_TABLE(X)                                                                                          \
+    X(heartbeat_ms, 8, 15, 19, "silence allowed from the computer")                                                    \
+    X(mask_ms, 50, 150, 150, "oldest face mask that may be shown")                                                     \
+    X(mask_lost_ms, 200, 1000, 1000, "after this long without a new mask, latch off")                                  \
+    X(dark_ms, 40, 70, 100, "time for the picture to go black when ordered")                                           \
+    X(clear_ms, 500, 500, 60000, "good data needed before light returns")                                              \
+    X(hold_max_ms, 1000, 60000, 300000, "longest wait in the dark before the supply is cut")                           \
+    X(near_mm, 600, 600, 5000, "nearest anyone may be")                                                                \
+    X(node_ms, 40, 200, 200, "oldest distance reading that counts")                                                    \
+    X(node_lost_ms, 200, 2000, 2000, "after this long without a distance, latch off")                                  \
+    X(gap_us, 3300, 4500, 6000, "longest gap in the scan rhythm; the gap between frames is about 3100")                \
+    X(stuck_us, 50, 200, 500, "longest unbroken light on a photodiode")                                                \
+    X(edges_min, 250, 300, 2000, "fewest photodiode pulses in 17 ms")                                                  \
+    X(edges_max, 400, 1600, 4000, "most photodiode pulses in 17 ms")                                                   \
+    X(rate_percent, 5, 15, 25, "change allowed from the rate learned at the start")                                    \
+    X(boot_ms, 1000, 15000, 30000, "time for the projector to start scanning")                                         \
+    X(wake_ms, 50, 300, 500, "time for light to return after a hold")                                                  \
+    X(steady_ms, 100, 200, 2000, "steady rhythm needed before the scan is trusted")                                    \
+    X(lean_cos2_ppm, 956773, 956773, 999000, "cosine squared of the greatest lean, 12 degrees, in millionths")         \
+    X(lean_ms, 20, 100, 500, "how long a lean has to last")                                                            \
+    X(fall_counts, 1000, 1640, 2500, "acceleration below this is a fall; 4096 is 1 g")                                 \
+    X(fall_ms, 20, 40, 80, "how long a fall has to last")                                                              \
+    X(motion_ms, 20, 100, 100, "silence allowed from the lean sensor")                                                 \
+    X(power_ms, 20, 100, 200, "silence allowed from the power monitor")                                                \
+    X(laser_ma, 300, 1000, 1500, "greatest supply current, at battery voltage")                                        \
+    X(hot_dc, 300, 600, 600, "greatest temperature, in tenths of a degree Celsius")                                    \
+    X(pack_mv, 11000, 11600, 13000, "battery counts as empty below this")                                              \
+    X(halt_ms, 2000, 25000, 60000, "longest time the supply is held up for Linux")
+
+typedef struct {
+#define X(name, least, usual, most, text) uint32_t name;
+    ILK_SETTINGS_TABLE(X)
+#undef X
+} ilk_config_t;
+
+typedef struct {
+    uint32_t edges;   /* pulses since the last step */
+    uint32_t gap_us;  /* longest time without a pulse, counting one still running */
+    uint32_t high_us; /* longest unbroken light, counting light still on */
+} ilk_light_t;
+
+#define ILK_TEMP_BAD INT32_MIN
+
+/* Flags in a heartbeat. */
+#define ILK_BEAT_DARK 1u   /* the computer wants black */
+#define ILK_BEAT_HALTED 2u /* Linux has finished: the supply may go */
+
+/* One reading of every pin. For the switches, 1 is the state that allows light. */
+typedef struct {
+    uint32_t now_ms;
+    uint32_t key_run, key_arm, stop1_ok, stop2_ok, cover_ok, filter_ok;
+    uint32_t relay_nc; /* mirror contact closed: the relay has let go */
+    ilk_light_t light[2];
+    uint32_t accel_new;
+    int32_t ax, ay, az; /* 4,096 is 1 g; z points up the staff */
+    uint32_t power_new;
+    int32_t pack_mv, switch_mv, laser_mv, laser_ma;
+    int32_t pack_ma; /* out of the battery; only passed on */
+    int32_t battery_dc, head_dc; /* tenths of a degree, or ILK_TEMP_BAD */
+    uint32_t beat_new;
+    uint32_t beat_answer; /* ilk_answer() of the last challenge */
+    uint32_t mask_seq;    /* counts face masks */
+    uint32_t mask_age_ms; /* age of the camera frame behind that mask when the heartbeat was sent */
+    uint32_t beat_flags;
+    uint32_t node_new;
+    uint32_t node_mm;
+} ilk_in_t;
+
+typedef struct {
+    uint32_t solid;     /* solid-state switch on */
+    uint32_t pump;      /* give the relay's charge pump one more millisecond of pulses */
+    uint32_t light_ok;  /* the computer may show a picture; also pulls LASER_ON_N low */
+    uint32_t sys_hold;  /* keep the main supply on */
+    uint32_t state, fault, hold;
+    uint32_t challenge; /* to be answered in the next heartbeats */
+    uint32_t proved;    /* bit 0: cover contact, bit 1: stop contact, proved to block the switch since power-up */
+    uint32_t release_ms; /* measured at the last arming: how long the relay took to let go */
+} ilk_out_t;
+
+typedef struct {
+    ilk_config_t cfg;
+    uint32_t state, guard; /* guard is always ~state */
+    uint32_t fault, hold, step;
+    uint32_t started, settled, blocked; /* a switch is open in this reading: both outputs are off */
+    uint32_t now, born, entered, stepped, off_since;
+    uint32_t raw[7], since[7], level[7]; /* debounced switches */
+    uint32_t arm_seen_low;               /* the key has been away from arm since the last use */
+    uint32_t low_since;
+    uint32_t beat_at, beat_flags, mask_seq, mask_at, mask_age, beats;
+    uint32_t challenge, last_challenge, challenge_at, lfsr;
+    uint32_t node_at, node_mm, nodes;
+    uint32_t clear_at;
+    int32_t fx, fy, fz, px, py, pz;
+    uint32_t accel_at, moved_at, accels, lean_at, fall_at, fall_seen;
+    uint32_t power_at, powers;
+    int32_t pack_mv, switch_mv, laser_mv, laser_ma;
+    uint32_t current_at, battery_at, hot_at, bad_temp_at, pair_at;
+    uint32_t window[2][17], total[2], slot;
+    uint32_t learned[2], steady_at, booted;
+    uint32_t proved, release_ms;
+} ilk_t;
+
+void ilk_defaults(ilk_config_t *cfg);
+int ilk_config_ok(const ilk_config_t *cfg);
+void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed);
+void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out);
+
+/* What the computer has to send back for a challenge. The answer depends on the number of the newest face mask, so the
+ * program that makes the masks has to compute it. */
+uint32_t ilk_answer(uint32_t challenge, uint32_t mask_seq);
+
+const char *ilk_state_name(uint32_t state);
+const char *ilk_fault_name(uint32_t fault);
+const char *ilk_fault_text(uint32_t fault);
+uint32_t ilk_fault_limit_ms(uint32_t fault); /* 0: only looked for while arming, with no light yet */
+uint32_t ilk_fault_release(uint32_t fault);
+const char *ilk_hold_name(uint32_t hold);
+const char *ilk_setting_name(uint32_t i); /* NULL after the last */
+const char *ilk_setting_text(uint32_t i);
+uint32_t ilk_setting_limit(uint32_t i, int most);
+uint32_t ilk_sizeof(uint32_t which); /* 0 config, 1 in, 2 out, 3 state: checked by the Python wrapper */
+
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,0 +1,128 @@
+# Laser interlock firmware
+
+Decides, once a millisecond, whether the projector may have power. Anything it does not like opens two switches.
+
+**Status: passes its tests on a computer. It has never run on the chip.** The logic (`interlock_fsm.c`) is tested against every fault in the table below. The part that touches the chip (`port_stm32g431/`) only compiles. Its register settings were typed from ST's manuals and have to be proved on the bench, with the laser unplugged.
+
+**What it cannot do.** A beam that stops moving passes the Class 2 limit in about a microsecond. This program needs one or two thousand. Only the OD 0.5 filter and the projector's own circuits are in time for that. See [ARCHITECTURE.md](../../docs/ARCHITECTURE.md#33-layers-of-protection-in-order-of-trust).
+
+| File | What it holds |
+|---|---|
+| `interlock_fsm.c`, `.h` | The decisions. Plain C99, no hardware, no memory allocation |
+| `sense.c` | Photodiode pulses into gaps, thermistor readings into degrees |
+| `link.c` | Frames on the two serial lines |
+| `main.c`, `board.h` | The loop, and what a board has to offer it |
+| `port_stm32g431/` | The controller on the interlock board |
+| `port_host/` | A board made of memory, for the tests and the simulated staff |
+
+`make` checks the code on this computer. `make target` builds `interlock.bin` and needs `arm-none-eabi-gcc`. `make flash` copies it to the board.
+
+## States
+
+```text
+start -> safe -> prove -> warm -> lit <-> hold
+          |  ^                      \       /
+          v  |                       fault
+         proof                     halt (key off, from anywhere)
+```
+
+- **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing.
+- **prove.** Works the switch and the relay one at a time and looks for one that is stuck. Until its last step, the projector's line never has a voltage.
+- **warm.** Supply on. Waits up to 15 seconds for a steady scan on both photodiodes.
+- **lit.** Everything in the table is watched.
+- **hold.** The picture must be black, and light returns by itself after half a second of good data. If the photodiodes still see light after 70 ms, that is a fault.
+- **proof.** If someone tries to arm with the cover off or the stop button in, the board uses the moment to test that this contact blocks the switch by itself. The relay stays open.
+- **halt.** Laser off at once. The main supply stays up until Linux says it has finished, or for 25 seconds.
+
+## Faults
+
+Times are from the event to both outputs off. The projector's supply is gone about 2 ms after that. If only the relay works, it takes about 24 ms.
+
+*Key* means: remove the cause, turn the key to *run*, then to *arm*. *Power off* means the board does not trust itself until it has restarted.
+
+| Fault | Meaning | Within, ms | Cleared by |
+|---|---|---|---|
+| `CONFIG` | Settings outside their limits | 1 | Power off |
+| `CORRUPT` | State word damaged | 1 | Power off |
+| `TICK` | Main loop ran late | 10 | Key |
+| `SUPPLY_STUCK` | Laser supply present with everything switched off | 172 | Power off |
+| `SWITCH_STUCK` | Solid-state switch does not open | 172 | Power off |
+| `RELAY_STUCK` | Relay does not let go | 152 | Power off |
+| `GATE_STUCK` | Open cover or stop button does not block the switch by itself | 41 | Power off |
+| `STOP` | Stop button | 2 | Key |
+| `STOP_PAIR` | The two stop contacts disagree | 23 | Key |
+| `COVER` | Head cover open | 2 | Key |
+| `FILTER` | Filter not in place | 2 | Key |
+| `BEAM_STUCK` | Light on a photodiode without a break: the beam may be standing still | 2 | Key |
+| `BEAM_GAP` | Scan rhythm lost | 7 | Key |
+| `BEAM_RATE` | Scan rhythm wrong | 36 | Key |
+| `NOT_DARK` | Picture still lit after darkness was ordered | 72 | Key |
+| `NO_BEAM` | Projector never started to scan | while arming | Key |
+| `HEARTBEAT` | Computer silent, or answering wrongly | 17 | Key |
+| `MASK` | No new face mask for too long | 1002 | Key |
+| `NODE` | Distance sensors silent | 2002 | Key |
+| `LEAN` | Staff leaning too far | 300 | Key |
+| `FALL` | Staff falling | 52 | Key |
+| `MOTION` | Lean sensor silent or frozen | 502 | Key |
+| `POWER` | Power monitor silent | 102 | Key |
+| `CURRENT` | Projector draws too much | 32 | Key |
+| `HOT` | Battery or head too hot | 1002 | Key |
+| `THERMISTOR` | Temperature sensor open or shorted | 1002 | Key |
+| `BATTERY` | Battery empty | 2012 | Key |
+| `RELAY_DEAD` | Relay does not pull in | while arming | Key |
+| `NO_SUPPLY` | Laser supply does not come up | while arming | Key |
+
+One gap is known. If the key's *arm* contact welds, turning the key back to *run* does not stop the laser. *Off* and the stop button do. See [ELECTRICAL_AND_HARNESS.md](../../docs/ELECTRICAL_AND_HARNESS.md#1-the-laser-chain).
+
+## The computer's part
+
+Every 5 ms the board sends its state and a number. The computer has to answer with a sum made from that number and the count of face masks computed so far. A program that hangs, or a last message sent again and again, cannot do that. After 15 ms without a right answer the laser is off.
+
+Linux is not a real-time system. Whether it can answer every 5 ms under full load has to be measured.
+
+## Settings
+
+A setting outside its limits stops the board at power-up. The limits belong to the safety case.
+
+| Setting | Least | Usual | Most | Meaning |
+|---|---|---|---|---|
+| `heartbeat_ms` | 8 | **15** | 19 | Silence allowed from the computer |
+| `mask_ms` | 50 | **150** | 150 | Oldest face mask that may be shown |
+| `mask_lost_ms` | 200 | **1,000** | 1,000 | After this long without a new mask, latch off |
+| `dark_ms` | 40 | **70** | 100 | Time for the picture to go black when ordered |
+| `clear_ms` | 500 | **500** | 60,000 | Good data needed before light returns |
+| `hold_max_ms` | 1,000 | **60,000** | 300,000 | Longest wait in the dark before the supply is cut |
+| `near_mm` | 600 | **600** | 5,000 | Nearest anyone may be |
+| `node_ms` | 40 | **200** | 200 | Oldest distance reading that counts |
+| `node_lost_ms` | 200 | **2,000** | 2,000 | After this long without a distance, latch off |
+| `gap_us` | 3,300 | **4,500** | 6,000 | Longest gap in the scan rhythm; the gap between frames is about 3100 |
+| `stuck_us` | 50 | **200** | 500 | Longest unbroken light on a photodiode |
+| `edges_min` | 250 | **300** | 2,000 | Fewest photodiode pulses in 17 ms |
+| `edges_max` | 400 | **1,600** | 4,000 | Most photodiode pulses in 17 ms |
+| `rate_percent` | 5 | **15** | 25 | Change allowed from the rate learned at the start |
+| `boot_ms` | 1,000 | **15,000** | 30,000 | Time for the projector to start scanning |
+| `wake_ms` | 50 | **300** | 500 | Time for light to return after a hold |
+| `steady_ms` | 100 | **200** | 2,000 | Steady rhythm needed before the scan is trusted |
+| `lean_cos2_ppm` | 956,773 | **956,773** | 999,000 | Cosine squared of the greatest lean, 12 degrees, in millionths |
+| `lean_ms` | 20 | **100** | 500 | How long a lean has to last |
+| `fall_counts` | 1,000 | **1,640** | 2,500 | Acceleration below this is a fall; 4096 is 1 g |
+| `fall_ms` | 20 | **40** | 80 | How long a fall has to last |
+| `motion_ms` | 20 | **100** | 100 | Silence allowed from the lean sensor |
+| `power_ms` | 20 | **100** | 200 | Silence allowed from the power monitor |
+| `laser_ma` | 300 | **1,000** | 1,500 | Greatest supply current, at battery voltage |
+| `hot_dc` | 300 | **600** | 600 | Greatest temperature, in tenths of a degree Celsius |
+| `pack_mv` | 11,000 | **11,600** | 13,000 | Battery counts as empty below this |
+| `halt_ms` | 2,000 | **25,000** | 60,000 | Longest time the supply is held up for Linux |
+
+## Prepare the controller board
+
+The NUCLEO-G431KB leaves the factory with seven solder bridges in the wrong position for this pin map ([ST UM2397](https://www.st.com/resource/en/user_manual/um2397-stm32g4-nucleo32-board-mb1430-stmicroelectronics.pdf), table 9).
+
+| Bridge | Change | Because |
+|---|---|---|
+| SB8, SB11 | Close | D7 and D8 do not reach the header otherwise |
+| SB14 | Close | The same for A2 |
+| SB2, SB3 | Open | They join A4 and A5 to the I²C pins |
+| SB1, SB12 | Open | They join A7 and A2 to the USB link |
+
+Forgetting one is safe but annoying: the board refuses to arm.

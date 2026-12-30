@@ -1,0 +1,96 @@
+/* Feeds the whole interlock program with mostly healthy, partly random input and checks the rules that must never break.
+ * Built and run by tests/test_firmware.py under the address and undefined-behaviour sanitizers. */
+#include <stdio.h>
+#include <string.h>
+
+#include "program.h"
+
+typedef struct {
+    ilk_in_t in;
+    int32_t dock_mv;
+    uint32_t link_n, node_n, sent_n, fed;
+    uint8_t link[256], node[64], sent[128];
+    ilk_out_t out;
+} host_t;
+
+uint32_t host_sizeof(uint32_t which);
+void host_start(program_t *p, host_t *board);
+void host_tick(program_t *p, host_t *board, uint32_t now);
+
+static uint32_t seed = 12345;
+static uint32_t rnd(uint32_t n) {
+    seed ^= seed << 13, seed ^= seed >> 17, seed ^= seed << 5;
+    return seed % n;
+}
+
+int main(void) {
+    static program_t p;
+    static host_t h;
+    unsigned long states[ILK_STATES] = {0}, broken = 0, ticks = 0;
+    uint32_t relay = 0, scanning = 0;
+    if (host_sizeof(0) != sizeof h || host_sizeof(1) != sizeof p) return 2;
+    for (int run = 0; run < 20; run++) {
+        uint32_t now = rnd(0xffffffffu), wild = (uint32_t)run % 4; /* a quarter of the runs is fully random */
+        memset(&h, 0, sizeof h);
+        h.fed = rnd(65536);
+        host_start(&p, &h);
+        ilk_in_t *in = &h.in;
+        in->key_run = in->cover_ok = in->filter_ok = 1;
+        in->battery_dc = in->head_dc = 250;
+        for (int t = 0; t < 20000; t++, ticks++) {
+            uint8_t body[8], frame[LINK_FRAME_MAX];
+            uint32_t mask = now / 16 & 0xffff, answer = ilk_answer(h.out.challenge, mask);
+            uint32_t act = rnd(wild == 3 ? 40 : 6000);
+            now += 1;
+            relay = h.out.pump ? (relay < 30 ? relay + 1 : 30) : relay ? relay - 1 : 0;
+            in->accel_new = in->power_new = 1;
+            in->ax = (int32_t)rnd(9), in->ay = 0, in->az = 4096;
+            in->pack_mv = 15000;
+            in->switch_mv = h.out.solid && in->cover_ok && in->stop2_ok ? 15000 : 0;
+            in->laser_mv = in->switch_mv && relay > 10 ? 15000 : 0;
+            in->laser_ma = 400;
+            in->relay_nc = relay <= 10;
+            if (t % 700 == 300) in->key_arm = 1;
+            if (t % 7000 == 6900) in->key_arm = 0;
+            in->stop1_ok = in->stop2_ok = in->key_arm;
+            scanning = in->laser_mv && h.out.light_ok ? scanning + 1 : 0;
+            for (int i = 0; i < 2; i++) {
+                in->light[i].edges = scanning > 40 ? 45 : 0;
+                in->light[i].gap_us = scanning > 40 ? 3200 : 100000;
+                in->light[i].high_us = 0;
+            }
+            if (act < 20) { /* a moment of anything at all */
+                uint32_t *words = (uint32_t *)in;
+                words[1 + rnd(sizeof *in / 4 - 1)] = rnd(3) ? rnd(2) : rnd(0xffffffffu);
+            }
+            if (act == 21) in->cover_ok ^= 1;
+            if (act == 22) in->filter_ok ^= 1;
+            if (act == 23) in->key_run = 0;
+            if (act == 24) in->key_run = in->cover_ok = in->filter_ok = 1;
+            if (act == 25) now += rnd(20);
+            body[0] = (uint8_t)now, body[1] = (uint8_t)(act == 26 || t % 5000 > 4800);
+            body[2] = (uint8_t)answer, body[3] = (uint8_t)(answer >> 8);
+            body[4] = (uint8_t)mask, body[5] = (uint8_t)(mask >> 8), body[6] = 30, body[7] = 0;
+            h.link_n = link_frame(LINK_BEAT, body, LINK_BEAT_BYTES, frame);
+            memcpy(h.link, frame, h.link_n);
+            body[0] = 1, body[1] = 8, body[2] = 0, body[3] = 9;
+            h.node_n = link_frame(LINK_NODE, body, LINK_NODE_BYTES, frame);
+            memcpy(h.node, frame, h.node_n);
+            if (act >= 30 && act < 40) h.link[rnd(h.link_n)] ^= (uint8_t)rnd(256), h.node[rnd(h.node_n)] = (uint8_t)rnd(256);
+            host_tick(&p, &h, now);
+            states[h.out.state]++;
+            uint32_t allowed = in->key_run && in->key_arm && in->stop1_ok && in->stop2_ok && in->cover_ok && in->filter_ok;
+            uint32_t state = h.out.state;
+            broken += h.out.pump && !allowed;
+            broken += h.out.solid && !allowed && state != ILK_PROOF;
+            broken += h.out.light_ok && !(h.out.solid && h.out.pump);
+            broken += (state == ILK_SAFE || state == ILK_FAULT || state == ILK_HALT || state == ILK_START)
+                      && (h.out.solid || h.out.pump);
+            broken += state == ILK_PROOF && h.out.pump;
+        }
+    }
+    printf("{\"ticks\": %lu, \"broken_rules\": %lu, \"states\": [", ticks, broken);
+    for (int i = 0; i < ILK_STATES; i++) printf("%s%lu", i ? ", " : "", states[i]);
+    printf("]}\n");
+    return 0;
+}

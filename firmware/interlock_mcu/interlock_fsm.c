@@ -1,0 +1,481 @@
+/* See interlock_fsm.h. Times are unsigned milliseconds that wrap; they are only ever subtracted. */
+#include "interlock_fsm.h"
+
+#include <stddef.h>
+
+/* --- names ---------------------------------------------------------------------------------------------- */
+
+static const char *const STATE_NAMES[ILK_STATES] = {"start", "safe", "proof", "prove", "warm",
+                                                    "lit",   "hold", "fault", "halt"};
+static const char *const HOLD_NAMES[ILK_HOLDS] = {"none", "mask", "near", "node", "asked", "settling"};
+
+typedef struct {
+    const char *name, *text;
+    uint32_t limit_ms, release;
+} fault_row_t;
+
+static const fault_row_t FAULTS[ILK_FAULTS] = {
+#define X(name, ms, release, text) {#name, text, ms, release},
+    ILK_FAULT_TABLE(X)
+#undef X
+};
+
+const char *ilk_state_name(uint32_t v) { return v < ILK_STATES ? STATE_NAMES[v] : "?"; }
+const char *ilk_hold_name(uint32_t v) { return v < ILK_HOLDS ? HOLD_NAMES[v] : "?"; }
+const char *ilk_fault_name(uint32_t v) { return v < ILK_FAULTS ? FAULTS[v].name : "?"; }
+const char *ilk_fault_text(uint32_t v) { return v < ILK_FAULTS ? FAULTS[v].text : "?"; }
+uint32_t ilk_fault_limit_ms(uint32_t v) { return v < ILK_FAULTS ? FAULTS[v].limit_ms : 0; }
+uint32_t ilk_fault_release(uint32_t v) { return v < ILK_FAULTS ? FAULTS[v].release : 2; }
+
+uint32_t ilk_sizeof(uint32_t which) {
+    static const size_t sizes[4] = {sizeof(ilk_config_t), sizeof(ilk_in_t), sizeof(ilk_out_t), sizeof(ilk_t)};
+    return which < 4 ? (uint32_t)sizes[which] : 0;
+}
+
+/* --- settings ------------------------------------------------------------------------------------------- */
+
+typedef struct {
+    const char *name, *text;
+    uint32_t least, usual, most;
+} setting_t;
+
+static const setting_t SETTINGS[] = {
+#define X(name, least, usual, most, text) {#name, text, least, usual, most},
+    ILK_SETTINGS_TABLE(X)
+#undef X
+};
+#define SETTINGS_N (sizeof SETTINGS / sizeof SETTINGS[0])
+
+const char *ilk_setting_name(uint32_t i) { return i < SETTINGS_N ? SETTINGS[i].name : NULL; }
+const char *ilk_setting_text(uint32_t i) { return i < SETTINGS_N ? SETTINGS[i].text : NULL; }
+uint32_t ilk_setting_limit(uint32_t i, int most) {
+    return i >= SETTINGS_N ? 0 : most ? SETTINGS[i].most : SETTINGS[i].least;
+}
+
+void ilk_defaults(ilk_config_t *cfg) {
+#define X(name, least, usual, most, text) cfg->name = usual;
+    ILK_SETTINGS_TABLE(X)
+#undef X
+}
+
+int ilk_config_ok(const ilk_config_t *cfg) {
+#define X(name, least, usual, most, text) if (cfg->name < (least) || cfg->name > (most)) return 0;
+    ILK_SETTINGS_TABLE(X)
+#undef X
+    return cfg->edges_min < cfg->edges_max && cfg->mask_ms < cfg->mask_lost_ms && cfg->node_ms < cfg->node_lost_ms;
+}
+
+/* --- small tools ---------------------------------------------------------------------------------------- */
+
+enum { RUN, ARM, STOP1, STOP2, COVER, FILTER, SWITCHES };
+enum { P_EMPTY, P_SWITCH, P_RELAY, P_RELEASE, P_PULL, P_MAKE };
+
+#define LIVE_MV 2000   /* more than this on a line means it is powered */
+#define GOOD_MV 9000   /* less than this is not a working supply */
+#define EMPTY_MS 150u  /* the line's own resistor needs about 100 ms to drain it */
+
+uint32_t ilk_answer(uint32_t challenge, uint32_t mask_seq) {
+    uint32_t x = (challenge * 40503u + mask_seq * 25173u + 13849u) & 0xffffu;
+    return (x ^ (x >> 7) ^ (challenge << 3)) & 0xffffu;
+}
+
+static uint32_t age(const ilk_t *s, uint32_t then) { return s->now - then; }
+
+static int powered(uint32_t v) { return v == ILK_PROVE || v == ILK_WARM || v == ILK_LIT || v == ILK_HOLD; }
+
+static void enter(ilk_t *s, uint32_t state) {
+    s->state = state;
+    s->guard = ~state;
+    s->entered = s->stepped = s->now;
+    s->step = 0;
+}
+
+static void next_step(ilk_t *s, uint32_t step) {
+    s->step = step;
+    s->stepped = s->now;
+}
+
+static void fail(ilk_t *s, uint32_t fault) {
+    s->fault = fault;
+    s->arm_seen_low = 0;
+    s->low_since = s->now;
+    enter(s, ILK_FAULT);
+}
+
+/* Remembers since when ``bad`` has been true, and says whether that is ``ms`` or longer. */
+static int lasting(const ilk_t *s, uint32_t *since, int bad, uint32_t ms) {
+    if (!bad) *since = s->now;
+    return bad && age(s, *since) >= ms;
+}
+
+void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed) {
+    uint8_t *bytes = (uint8_t *)s;
+    for (size_t i = 0; i < sizeof *s; i++) bytes[i] = 0;
+    s->cfg = *cfg;
+    s->lfsr = (seed & 0xffffu) ? (seed & 0xffffu) : 0xace1u;
+    s->challenge = s->last_challenge = s->lfsr;
+    s->state = ILK_START;
+    s->guard = ~s->state;
+}
+
+/* --- reading the inputs --------------------------------------------------------------------------------- */
+
+static void read_switches(ilk_t *s, const ilk_in_t *in) {
+    const uint32_t raw[SWITCHES] = {in->key_run, in->key_arm, in->stop1_ok, in->stop2_ok, in->cover_ok, in->filter_ok};
+    for (int i = 0; i < SWITCHES; i++) {
+        uint32_t v = raw[i] != 0;
+        if (v != s->raw[i]) {
+            s->raw[i] = v;
+            s->since[i] = s->now;
+        }
+        /* Off counts at the second reading. On has to hold for 20 ms. */
+        if (age(s, s->since[i]) >= (v ? 20u : 1u)) s->level[i] = v;
+    }
+    /* The key on run for 200 ms is what a person has to do before arming, every time. */
+    if (!s->level[RUN] || s->level[ARM] || s->raw[ARM]) s->low_since = s->now;
+    if (age(s, s->low_since) >= 200) s->arm_seen_low = 1;
+}
+
+static void read_light(ilk_t *s, const ilk_in_t *in, uint32_t dt) {
+    for (uint32_t k = 0; k < dt && k < 17; k++) {
+        s->slot = (s->slot + 1) % 17;
+        for (int i = 0; i < 2; i++) {
+            s->total[i] -= s->window[i][s->slot];
+            s->window[i][s->slot] = 0;
+        }
+    }
+    for (int i = 0; i < 2; i++) {
+        uint32_t n = in->light[i].edges > 10000 ? 10000 : in->light[i].edges;
+        s->window[i][s->slot] += n;
+        s->total[i] += n;
+    }
+}
+
+static int32_t clip(int32_t v) { return v > 32767 ? 32767 : v < -32768 ? -32768 : v; }
+
+static void read_sensors(ilk_t *s, const ilk_in_t *in) {
+    if (in->accel_new) {
+        int32_t x = clip(in->ax), y = clip(in->ay), z = clip(in->az);
+        if (!s->accels) {
+            s->fx = x * 16, s->fy = y * 16, s->fz = z * 16;
+            s->moved_at = s->now;
+        }
+        /* About 80 ms of smoothing at 200 readings a second, so that a knock is not taken for a lean. */
+        s->fx += (x * 16 - s->fx) / 16;
+        s->fy += (y * 16 - s->fy) / 16;
+        s->fz += (z * 16 - s->fz) / 16;
+        if (x != s->px || y != s->py || z != s->pz) s->moved_at = s->now;
+        s->px = x, s->py = y, s->pz = z;
+        s->accel_at = s->now;
+        s->accels++;
+    }
+    if (in->power_new) {
+        s->pack_mv = in->pack_mv, s->switch_mv = in->switch_mv;
+        s->laser_mv = in->laser_mv, s->laser_ma = in->laser_ma;
+        s->power_at = s->now;
+        s->powers++;
+    }
+    if (in->node_new) {
+        s->node_mm = in->node_mm;
+        s->node_at = s->now;
+        s->nodes++;
+    }
+}
+
+static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
+    if (age(s, s->challenge_at) >= 20) {
+        s->last_challenge = s->challenge;
+        s->lfsr = (s->lfsr >> 1) ^ ((s->lfsr & 1u) ? 0xb400u : 0u);
+        s->challenge = s->lfsr;
+        s->challenge_at = s->now;
+    }
+    if (!in->beat_new) return;
+    if (in->beat_answer != ilk_answer(s->challenge, in->mask_seq)
+        && in->beat_answer != ilk_answer(s->last_challenge, in->mask_seq))
+        return; /* a wrong answer counts as silence */
+    if (!s->beats || in->mask_seq != s->mask_seq) s->mask_at = s->now;
+    s->mask_seq = in->mask_seq;
+    s->mask_age = in->mask_age_ms;
+    s->beat_flags = in->beat_flags;
+    s->beat_at = s->now;
+    s->beats++;
+}
+
+/* --- judging them --------------------------------------------------------------------------------------- */
+
+static uint32_t mask_age(const ilk_t *s) {
+    uint32_t waited = age(s, s->mask_at);
+    return waited > 0xffffffu ? waited : waited + (s->mask_age > 0xffffu ? 0xffffu : s->mask_age);
+}
+
+/* Tests with a memory have to run every time, so all of them run before the first finding is returned. */
+static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
+    const ilk_config_t *c = &s->cfg;
+    int64_t xx = s->fx, yy = s->fy, zz = s->fz;
+    int64_t whole = xx * xx + yy * yy + zz * zz;
+    int leaning = s->accels && (zz <= 0 || zz * zz * 1000000 < whole * (int64_t)c->lean_cos2_ppm);
+    int64_t px = s->px, py = s->py, pz = s->pz, least = c->fall_counts;
+    int falling = s->accels && px * px + py * py + pz * pz < least * least;
+    int hot = in->battery_dc != ILK_TEMP_BAD && in->head_dc != ILK_TEMP_BAD
+              && (in->battery_dc > (int32_t)c->hot_dc || in->head_dc > (int32_t)c->hot_dc);
+    int lean_long = lasting(s, &s->lean_at, leaning, c->lean_ms);
+    int fall_long = lasting(s, &s->fall_at, falling, c->fall_ms);
+    int hot_long = lasting(s, &s->hot_at, hot, 1000);
+    int bad_long = lasting(s, &s->bad_temp_at, in->battery_dc == ILK_TEMP_BAD || in->head_dc == ILK_TEMP_BAD, 1000);
+    int flat_long = lasting(s, &s->battery_at, s->powers && s->pack_mv < (int32_t)c->pack_mv, 2000);
+    int amps_long = lasting(s, &s->current_at, s->powers && s->laser_ma > (int32_t)c->laser_ma, 20);
+    int pair_long = lasting(s, &s->pair_at, s->level[ARM] && s->level[STOP1] != s->level[STOP2], 20);
+
+    if (s->level[ARM]) { /* both stop contacts are fed through the arming key */
+        if (!s->level[STOP1] && !s->level[STOP2]) return ILK_F_STOP;
+        if (pair_long) return ILK_F_STOP_PAIR;
+    }
+    if (!s->level[COVER]) return ILK_F_COVER;
+    if (!s->level[FILTER]) return ILK_F_FILTER;
+    if (fall_long) return ILK_F_FALL;
+    if (lean_long) return ILK_F_LEAN;
+    if (!s->accels || age(s, s->accel_at) >= c->motion_ms || age(s, s->moved_at) >= 500) return ILK_F_MOTION;
+    if (!s->powers || age(s, s->power_at) >= c->power_ms) return ILK_F_POWER;
+    if (amps_long) return ILK_F_CURRENT;
+    if (flat_long) return ILK_F_BATTERY;
+    if (bad_long) return ILK_F_THERMISTOR;
+    if (hot_long) return ILK_F_HOT;
+    if (!s->beats || age(s, s->beat_at) >= c->heartbeat_ms) return ILK_F_HEARTBEAT;
+    if (!s->nodes || age(s, s->node_at) >= c->node_lost_ms) return ILK_F_NODE;
+    if (mask_age(s) >= c->mask_lost_ms) return ILK_F_MASK;
+    if (in->light[0].high_us > c->stuck_us || in->light[1].high_us > c->stuck_us) return ILK_F_BEAM_STUCK;
+    return ILK_F_NONE;
+}
+
+static uint32_t hold_reason(ilk_t *s) {
+    const ilk_config_t *c = &s->cfg;
+    uint32_t why = ILK_H_NONE;
+    if (mask_age(s) >= c->mask_ms) why = ILK_H_MASK;
+    else if (!s->nodes || age(s, s->node_at) >= c->node_ms) why = ILK_H_NODE;
+    else if (s->node_mm < c->near_mm) why = ILK_H_NEAR;
+    else if (s->beat_flags & ILK_BEAT_DARK) why = ILK_H_ASKED;
+    if (why) {
+        s->clear_at = s->now;
+        return why;
+    }
+    return age(s, s->clear_at) < c->clear_ms ? ILK_H_SETTLING : ILK_H_NONE;
+}
+
+/* With both switches told to open, is anything still live? */
+static uint32_t stuck(const ilk_t *s, const ilk_in_t *in) {
+    if (age(s, s->off_since) < EMPTY_MS) return ILK_F_NONE;
+    if (!in->relay_nc) return ILK_F_RELAY_STUCK;
+    if (!s->powers || age(s, s->power_at) > 20) return ILK_F_NONE; /* no fresh reading: POWER will say so */
+    if (s->switch_mv > LIVE_MV) return ILK_F_SWITCH_STUCK;
+    return s->laser_mv > LIVE_MV ? ILK_F_SUPPLY_STUCK : ILK_F_NONE;
+}
+
+static int rhythm(const ilk_t *s, const ilk_in_t *in, int i) {
+    uint32_t low = s->cfg.edges_min, high = s->cfg.edges_max;
+    if (in->light[i].gap_us > s->cfg.gap_us) return 0;
+    if (s->booted) {
+        low = s->learned[i] * (100 - s->cfg.rate_percent) / 100;
+        high = s->learned[i] * (100 + s->cfg.rate_percent) / 100;
+    }
+    return s->total[i] >= low && s->total[i] <= high;
+}
+
+/* --- what to do in each state --------------------------------------------------------------------------- */
+
+static void safe(ilk_t *s, const ilk_in_t *in, uint32_t found) {
+    s->fault = found; /* only a remark here: the reason why arming would be refused */
+    if (!s->level[ARM] || !s->arm_seen_low) return;
+    if (age(s, s->since[ARM]) < 60) return; /* let the stop contacts' readings settle: the key has just fed them */
+    s->arm_seen_low = 0; /* one try for each turn of the key */
+    s->low_since = s->now;
+    if (found == ILK_F_COVER || (found == ILK_F_STOP && s->level[COVER])) {
+        /* A chance to test the wired gate: the relay stays open and is seen to be open. */
+        if (in->relay_nc && s->laser_mv < LIVE_MV && !(found == ILK_F_COVER && !s->level[STOP2])) enter(s, ILK_PROOF);
+        return;
+    }
+    if (found == ILK_F_NONE && (s->hold == ILK_H_NONE || s->hold == ILK_H_SETTLING)) enter(s, ILK_PROVE);
+}
+
+static void proof(ilk_t *s, const ilk_in_t *in, uint32_t found) {
+    uint32_t bit = found == ILK_F_COVER ? 1u : found == ILK_F_STOP ? 2u : 0u;
+    if (s->powers && age(s, s->power_at) <= 20 && age(s, s->entered) >= 15 && s->switch_mv > LIVE_MV) {
+        fail(s, ILK_F_GATE_STUCK);
+    } else if (!bit || !in->relay_nc || !s->level[ARM]) {
+        enter(s, ILK_SAFE); /* something moved: no result */
+    } else if (age(s, s->entered) >= 40) {
+        if (s->powers && age(s, s->power_at) <= 20) s->proved |= bit;
+        enter(s, ILK_SAFE);
+    }
+}
+
+/* Works each switch by itself. No step before P_MAKE can put a voltage on the projector's line. */
+static void prove(ilk_t *s, const ilk_in_t *in) {
+    uint32_t t = age(s, s->stepped);
+    int fresh = age(s, s->power_at) + 10 < t; /* the reading was taken in this step */
+    int switch_live = s->switch_mv > LIVE_MV, laser_live = s->laser_mv > LIVE_MV;
+    switch (s->step) {
+    case P_EMPTY:
+        if (in->relay_nc && fresh && !switch_live && !laser_live) next_step(s, P_SWITCH);
+        else if (t >= 2 * EMPTY_MS) fail(s, !in->relay_nc ? ILK_F_RELAY_STUCK : switch_live ? ILK_F_SWITCH_STUCK
+                                         : laser_live ? ILK_F_SUPPLY_STUCK : ILK_F_POWER);
+        break;
+    case P_SWITCH:
+        if (fresh && laser_live) fail(s, ILK_F_RELAY_STUCK);
+        else if (t >= 40) {
+            if (!fresh || s->switch_mv < GOOD_MV) fail(s, ILK_F_NO_SUPPLY);
+            else next_step(s, P_RELAY);
+        }
+        break;
+    case P_RELAY:
+        if (t >= 60) {
+            if (in->relay_nc) fail(s, ILK_F_RELAY_DEAD);
+            else if (fresh && switch_live) fail(s, ILK_F_SWITCH_STUCK);
+            else next_step(s, P_RELEASE);
+        }
+        break;
+    case P_RELEASE:
+        if (in->relay_nc) {
+            s->release_ms = t;
+            next_step(s, P_PULL);
+        } else if (t >= 40) fail(s, ILK_F_RELAY_STUCK);
+        break;
+    case P_PULL: /* the relay closes first and opens last, so its contacts never break a current */
+        if (t >= 40) {
+            if (in->relay_nc) fail(s, ILK_F_RELAY_DEAD);
+            else next_step(s, P_MAKE);
+        }
+        break;
+    default:
+        if (fresh && s->laser_mv > GOOD_MV) {
+            s->booted = 0;
+            s->steady_at = s->now;
+            enter(s, ILK_WARM);
+        } else if (t >= 60) fail(s, ILK_F_NO_SUPPLY);
+    }
+}
+
+static void warm(ilk_t *s, const ilk_in_t *in) {
+    int steady = lasting(s, &s->steady_at, rhythm(s, in, 0) && rhythm(s, in, 1), s->booted ? 20 : s->cfg.steady_ms);
+    if (s->hold != ILK_H_NONE) {
+        enter(s, ILK_HOLD);
+    } else if (steady) {
+        if (!s->booted) s->learned[0] = s->total[0], s->learned[1] = s->total[1];
+        s->booted = 1;
+        enter(s, ILK_LIT);
+    } else if (age(s, s->entered) >= (s->booted ? s->cfg.wake_ms : s->cfg.boot_ms)) {
+        fail(s, s->booted ? ILK_F_BEAM_GAP : ILK_F_NO_BEAM);
+    }
+}
+
+static void lit(ilk_t *s, const ilk_in_t *in) {
+    if (s->blocked) return; /* the supply is off already, and the switch will be named in a moment, not the beam */
+    if (s->hold != ILK_H_NONE) {
+        enter(s, ILK_HOLD);
+        return;
+    }
+    for (int i = 0; i < 2; i++) {
+        if (in->light[i].gap_us > s->cfg.gap_us) {
+            fail(s, ILK_F_BEAM_GAP);
+            return;
+        }
+        /* In a pause the count sinks too: wait and see whether it is the gap between frames or the end. */
+        if (in->light[i].gap_us < 1000 && !rhythm(s, in, i)) {
+            fail(s, ILK_F_BEAM_RATE);
+            return;
+        }
+    }
+}
+
+static void held(ilk_t *s) {
+    if (age(s, s->entered) >= s->cfg.dark_ms && (s->total[0] > 10 || s->total[1] > 10)) {
+        fail(s, ILK_F_NOT_DARK);
+    } else if (s->hold == ILK_H_NONE) {
+        s->steady_at = s->now;
+        enter(s, ILK_WARM);
+    } else if (age(s, s->entered) >= s->cfg.hold_max_ms) {
+        s->arm_seen_low = 0;
+        enter(s, ILK_SAFE);
+    }
+}
+
+void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
+    uint32_t dt = s->started ? in->now_ms - s->now : 1;
+    uint32_t found, live, was;
+    s->now = in->now_ms;
+    if (!s->started) {
+        s->started = 1;
+        s->born = s->entered = s->stepped = s->off_since = s->low_since = s->clear_at = s->challenge_at = s->now;
+        for (int i = 0; i < SWITCHES; i++) s->since[i] = s->now;
+        if (!ilk_config_ok(&s->cfg)) fail(s, ILK_F_CONFIG);
+    }
+    if (s->state >= ILK_STATES || s->guard != ~s->state) fail(s, ILK_F_CORRUPT);
+    was = s->state;
+
+    s->blocked = !in->key_run || !in->key_arm || !in->stop1_ok || !in->stop2_ok || !in->cover_ok || !in->filter_ok;
+    read_switches(s, in);
+    read_light(s, in, dt);
+    read_sensors(s, in);
+    read_heartbeat(s, in);
+    found = trouble(s, in);
+    s->hold = hold_reason(s);
+    if (age(s, s->born) >= 100) s->settled = 1; /* the switches' first readings are in */
+
+    if (!s->level[RUN] && s->state != ILK_HALT && s->settled) {
+        enter(s, ILK_HALT);
+    } else if (powered(s->state) && (dt == 0 || dt > 5)) {
+        fail(s, ILK_F_TICK);
+    } else if (powered(s->state) && !s->level[ARM]) {
+        enter(s, ILK_SAFE); /* the key was turned back: not a fault */
+    } else if (powered(s->state) && found) {
+        fail(s, found);
+    }
+
+    if (s->state == was) switch (s->state) {
+        case ILK_START:
+            if (age(s, s->entered) >= 200) enter(s, ILK_SAFE);
+            break;
+        case ILK_SAFE:
+            live = stuck(s, in);
+            if (live) fail(s, live);
+            else safe(s, in, found);
+            break;
+        case ILK_PROOF: proof(s, in, found); break;
+        case ILK_PROVE: prove(s, in); break;
+        case ILK_WARM: warm(s, in); break;
+        case ILK_LIT: lit(s, in); break;
+        case ILK_HOLD: held(s); break;
+        case ILK_FAULT:
+            live = FAULTS[s->fault].release == 2 ? ILK_F_NONE : stuck(s, in);
+            if (live) fail(s, live);
+            else if (FAULTS[s->fault].release == 1 && s->arm_seen_low && !found) enter(s, ILK_SAFE);
+            break;
+        default: /* HALT */
+            if (s->level[RUN] && age(s, s->entered) > s->cfg.halt_ms) {
+                enter(s, ILK_START); /* the key came back too late: the computer has gone and needs a power cycle */
+            }
+        }
+
+    /* Outputs follow from the state alone. */
+    out->solid = s->state == ILK_WARM || s->state == ILK_LIT || s->state == ILK_HOLD || s->state == ILK_PROOF
+                 || (s->state == ILK_PROVE && (s->step == P_SWITCH || s->step == P_MAKE));
+    out->pump = s->state == ILK_WARM || s->state == ILK_LIT || s->state == ILK_HOLD
+                || (s->state == ILK_PROVE && (s->step == P_RELAY || s->step == P_PULL || s->step == P_MAKE));
+    /* A single bad reading of a switch already opens both, a millisecond before it is believed and latched. */
+    if (s->blocked) {
+        out->pump = 0;
+        if (s->state != ILK_PROOF) out->solid = 0;
+    }
+    if (out->solid || out->pump) s->off_since = s->now;
+    out->light_ok = out->solid && out->pump && (s->state == ILK_WARM || s->state == ILK_LIT);
+    out->sys_hold = 1;
+    if (s->state == ILK_HALT) {
+        int halted = s->beats && (s->beat_flags & ILK_BEAT_HALTED) && age(s, s->beat_at) >= 2000;
+        out->sys_hold = !halted && age(s, s->entered) < s->cfg.halt_ms;
+    }
+    out->state = s->state;
+    out->fault = s->fault;
+    out->hold = s->hold;
+    out->challenge = s->challenge;
+    out->proved = s->proved;
+    out->release_ms = s->release_ms;
+}

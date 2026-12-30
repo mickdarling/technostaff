@@ -49,10 +49,10 @@ FOUND_BY = {
     "relay coil transistor shorted": "mirror contact opens before the pulses start",
     "gate chip output stuck high": "voltage after the switch while the controller holds it off",
     "controller's switch line shorted high": "voltage after the switch while the controller holds it off",
-    "stop contact 1 welded": "the two stop contacts disagree when the button is tried",
-    "stop contact 2 welded": "the two stop contacts disagree when the button is tried",
-    "cover switch B stuck closed": "the two cover switches disagree when the cover is lifted",
-    "key pole 2 welded": "arm signal present with the key on run",
+    "stop contact 1 welded": "the two stop contacts disagree when the button is pressed",
+    "stop contact 2 welded": "the two stop contacts disagree when the button is pressed",
+    "cover switch B stuck closed": "voltage after the switch when arming is tried with the cover off",
+    "key pole 2 welded": "the arm signal never goes away, so the next arming is refused",
 }
 
 
@@ -69,7 +69,8 @@ def signals(want: Wants, fault: str = "none") -> dict[str, bool]:
     out["stop_1"] = s("stop_1", not want.stop_pressed)
     out["stop_2"] = s("stop_2", not want.stop_pressed)
     out["cover_b"] = s("cover_b", want.cover_on)
-    alive = want.controller == "on" and want.key == "arm" and not want.stop_pressed and want.cover_on
+    # The controller sees the key only through pole 2 itself, so it believes a welded one.
+    alive = want.controller == "on" and out["key_arm"] and not want.stop_pressed and want.cover_on
     out["solid"] = s("solid", (alive or want.controller == "crashed high") and out["run"])
     out["pulse"] = s("pulse", alive)  # a stuck pin, high or low, makes no pulses
     out["gate"] = s("gate", out["solid"] and out["key_arm"] and out["stop_2"] and out["cover_b"])

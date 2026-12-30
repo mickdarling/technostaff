@@ -31,7 +31,10 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | Needs without software | Stop contact 2, key, cover switch B | Stop contact 1, key |
 | Time to no supply | about 2 ms | about 24 ms |
 
-**Breaking one part never keeps the laser on** when someone presses stop, turns the key, lifts the cover, or the controller asks for off. The tests break 16 things in turn and try each. Power stays on in only one kind of case: the controller has crashed with its pins stuck high *and* the relay is welded shut. Every arming looks for a welded relay first, through its mirror contact, and a watchdog restarts a crashed controller within milliseconds.
+**With any one part broken, the stop button, the key turned to *off*, a lifted cover and the controller's own "off" all still work.** The tests break 16 things in turn and try each. Two cases need a second look:
+
+- **A welded *arm* contact in the key.** Turning the key from *arm* back to *run* then does not stop the laser, because the controller learns about the key from that same contact. Turning it to *off* does. The next arming is refused, so the fault cannot go unnoticed for long. The rule for whoever holds the staff: **stop with the button or with *off*, never with *run*.**
+- **Two things broken at once.** Power stays on if the controller has crashed with its pins stuck high *and* the relay is welded shut. Every arming looks for a welded relay first, through its mirror contact, and a watchdog restarts a crashed controller within milliseconds.
 
 **What this chain cannot do.** A beam that stops moving passes the Class 2 limit in [about a microsecond](ARCHITECTURE.md#32-the-result). No switch on this page is that fast. Only the OD 0.5 filter and the projector's own circuits cover that case. The chain is for everything slower: a lifted cover, a falling staff, a dead computer.
 
@@ -154,7 +157,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 ## 7. To check before the boards are laid out
 
 1. Measure the key switch's contacts with a meter. Its chart was read from a poor copy.
-2. Confirm the solder bridges on the NUCLEO board that tie pin A2 to its USB link. Until the right one is opened, "docked" reads wrongly.
+2. Change seven solder bridges on the NUCLEO board. As delivered, five of the pins used here are not connected or are joined to something else. The [firmware page](../firmware/interlock_mcu/README.md#prepare-the-controller-board) lists them.
 3. Measure the projector's current, stored charge and restart behaviour. It has a small lever switch: does it come back on by itself?
 4. Try the pan encoder with three wires.
 5. Run video through the full length of cable and ribbon for an hour.

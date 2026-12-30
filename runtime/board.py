@@ -1,0 +1,245 @@
+"""A simulated interlock board: the controller's real program, with a model of the parts it switches and reads.
+
+One step is one millisecond. The wiring follows hardware/electrical: the same names, the same faults, the same delays.
+What is modelled: relay and switch with their delays, supply lines that take time to empty, a projector that needs time
+to start and scans in frames, two photodiodes, and sensors that can go silent. What is not: noise on the wires, contact
+bounce, and anything faster than a millisecond.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+from hardware.electrical import interlock_logic as wiring
+from hardware.electrical import power
+
+from . import firmware, link
+
+G = 4096  # counts of the lean sensor for 1 g
+PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP_MS)
+FRAME_MS, ACTIVE_MS = 1000 / 60, 720 / (2 * 26.5)  # a frame, and the lit part: 720 lines, two for each cycle
+EDGES_PER_MS = 53.0  # one pulse for each line that crosses the strip
+MIN_V = 5.6  # below this the projector's converter gives up
+
+
+@dataclass
+class Projector:
+    """The HD309 as far as its supply and the photodiodes can tell."""
+
+    boot_ms: int = 4000  # unknown: to be measured
+    lag_ms: int = 34  # from a new picture on HDMI to the light: two frames, assumed
+    lit: bool = False  # the picture being sent has the strip at the raster's edge in it
+    fault: str = ""  # "", "stalled": beam stands still, "stopped": no light, "slow": half the line rate, "stays lit"
+    boot_light: bool = False  # shows something of its own while it starts
+    on_for: int = 0
+    _queue: list[bool] = field(default_factory=list)
+
+    def tick(self, volts: float) -> bool:
+        """One millisecond. True while light leaves the module."""
+        self._queue.append(self.lit)
+        shown = self._queue.pop(0) if len(self._queue) > self.lag_ms else False
+        if volts < MIN_V:
+            self.on_for, self._queue = 0, []
+            return False
+        self.on_for += 1
+        if self.on_for < self.boot_ms:
+            return self.boot_light and self.on_for > self.boot_ms // 2
+        return (shown or self.fault == "stays lit") and self.fault != "stopped"
+
+
+@dataclass
+class Board:
+    """Turn the knobs, call ``tick``, read ``status``."""
+
+    seed: int = 1
+    # Things a person can do.
+    key: str = "off"
+    stop_pressed: bool = False
+    cover_on: bool = True
+    filter_in: bool = True
+    # The world.
+    lean_deg: float = 0.0
+    falling: bool = False
+    battery_c: float | None = 24.0
+    head_c: float | None = 26.0
+    open_volts: float = 15.4  # of the battery, without load
+    other_amps: float = 1.0  # everything except the laser
+    dock_volts: float = 0.0
+    nearest_m: float = 2.5
+    ambient: bool = False  # strong light on the photodiodes
+    # Things that break: a name from interlock_logic.FAULTS, or one of the names below.
+    broken: set[str] = field(default_factory=set)
+    projector: Projector = field(default_factory=Projector)
+
+    SENSOR_FAULTS = ("lean sensor silent", "lean sensor frozen", "power monitor silent", "distance sensors silent",
+                     "one distance sensor missing", "controller stopped", "photodiode A dead", "photodiode B dead",
+                     "projector draws too much", "main loop late")
+
+    def __post_init__(self) -> None:
+        self.program = firmware.Program(self.seed)
+        self.now = 0  # ms
+        self.reader = link.Reader()
+        self.status: link.Status | None = None
+        self.to_board = bytearray()
+        self.laser_v = self.switch_v = 0.0
+        self.relay = False
+        self._coil_since = -10 ** 6
+        self._idle_since = -10 ** 6
+        self._last_pump = -10 ** 6
+        self._phase = 0.0
+        self._edges = [0.0, 0.0]
+        self._gap_us = [10 ** 6, 10 ** 6]
+        self._high_us = [0, 0]
+        self._noise = 0
+        self._node = 0
+        self._pack = [0.0] * 4
+        self.light = False  # is any light leaving the projector?
+
+    # --- wiring ------------------------------------------------------------------------------------------------
+    def break_part(self, name: str) -> None:
+        if name not in wiring.FAULTS and name not in self.SENSOR_FAULTS:
+            raise KeyError(name)
+        self.broken.add(name)
+
+    def mend(self, name: str | None = None) -> None:
+        self.broken = set() if name is None else self.broken - {name}
+
+    def _s(self, name: str, value: bool) -> bool:
+        for fault in self.broken:
+            value = wiring.FAULTS.get(fault, {}).get(name, value)
+        return value
+
+    @property
+    def main_on(self) -> bool:
+        """The master switch: held by the key, or by the controller while Linux shuts down."""
+        return self.key != "off" or bool(self.program.out.sys_hold and self.now > 0 and self._alive)
+
+    @property
+    def _alive(self) -> bool:
+        return getattr(self, "_powered", False)
+
+    # --- one millisecond ----------------------------------------------------------------------------------------
+    def tick(self) -> None:
+        self.now += 1
+        if not self.main_on:
+            if self._alive:  # the supply has gone: everything forgets
+                self._powered = False
+                self.program = firmware.Program(self.seed + self.now)
+            self._electrics(False, False)
+            self._light()
+            self.status = None
+            self.to_board.clear()
+            return
+        if not self._alive:
+            self._powered = True
+            self.program = firmware.Program(self.seed + self.now)
+        out = self.program.out
+        self._electrics(bool(out.solid), bool(out.pump))
+        self._light()
+        if "controller stopped" in self.broken:  # pins keep their level, but the pulses end by themselves
+            out.pump = 0
+            return
+        if "main loop late" in self.broken and self.now % 8:
+            out.pump = 0
+            return
+        self._pins()
+        sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring())
+        del self.to_board[:23]  # 230,400 baud
+        for kind, payload in self.reader.feed(sent):
+            if kind == link.STATUS:
+                self.status = link.read_status(payload)
+
+    def run(self, ms: int) -> None:
+        for _ in range(ms):
+            self.tick()
+
+    def _electrics(self, solid: bool, pump: bool) -> None:
+        main = self.main_on
+        arm = self._s("key_arm", self.key == "arm") and main
+        stop_1, stop_2 = self._s("stop_1", not self.stop_pressed), self._s("stop_2", not self.stop_pressed)
+        if self._s("pulse", pump):
+            self._last_pump = self.now
+        pumped = self.now - self._last_pump < PUMP_MS
+        if arm and stop_1 and pumped:
+            self._idle_since = self.now
+            if self.now - self._coil_since >= PULL_IN_MS:
+                self.relay = True
+        else:
+            self._coil_since = self.now
+            if self.now - self._idle_since >= RELEASE_MS:
+                self.relay = False
+        gate = self._s("gate", self._s("solid", solid) and arm and stop_2 and self._s("cover_b", self.cover_on))
+        closed = main and self._s("switch", gate)
+        contacts = self._s("relay_1", self.relay) and self._s("relay_2", self.relay)
+        self.switch_v = self.pack_v if closed else self.switch_v * 0.5
+        if closed and contacts:
+            self.laser_v = self.pack_v
+        else:  # the projector empties the line to 5.6 V within a millisecond, a resistor drains the rest
+            self.laser_v = min(self.laser_v, MIN_V) * math.exp(-1 / 44)
+        self.arm_v = arm
+
+    @property
+    def pack_v(self) -> float:
+        return self.open_volts - 0.06 * (self.other_amps + self.laser_a) if self.main_on else self.open_volts
+
+    @property
+    def laser_a(self) -> float:
+        if self.laser_v < MIN_V or not self.projector.on_for:
+            return 0.0
+        watts = 5.5 if self.light else 3.5
+        return (1.6 if "projector draws too much" in self.broken else watts / 0.9 / self.laser_v)
+
+    def _light(self) -> None:
+        self.light = self.projector.tick(self.laser_v)
+        kind = self.projector.fault
+        self._phase = (self._phase + 1) % FRAME_MS
+        scanning = self.light and self._phase < ACTIVE_MS
+        rate = EDGES_PER_MS * (0.5 if kind == "slow" else 1.0)
+        for i, name in enumerate("AB"):
+            dead = f"photodiode {name} dead" in self.broken
+            standing = (self.light and kind == "stalled") or self.ambient
+            if dead or (not scanning and not standing):
+                self._gap_us[i], self._high_us[i] = self._gap_us[i] + 1000, 0
+            elif standing:
+                self._gap_us[i], self._high_us[i] = self._gap_us[i] + 1000, self._high_us[i] + 1000
+            else:
+                self._gap_us[i], self._high_us[i] = round(1000 / rate), 0
+                self._edges[i] += rate  # the timer goes on counting when the program is late
+
+    def _pins(self) -> None:
+        p, n = self.program.pins, self.now
+        p.key_run = self.key in ("run", "arm")
+        p.key_arm = self.arm_v
+        p.stop1_ok = self.arm_v and self._s("stop_1", not self.stop_pressed)
+        p.stop2_ok = self.arm_v and self._s("stop_2", not self.stop_pressed)
+        p.cover_ok = self.cover_on
+        p.filter_ok = self.filter_in
+        p.relay_nc = not (self._s("relay_1", self.relay) or self._s("relay_2", self.relay))
+        for i in range(2):
+            p.light[i].edges, p.light[i].gap_us, p.light[i].high_us = (
+                int(self._edges[i]), min(self._gap_us[i], 2 ** 30), min(self._high_us[i], 2 ** 30))
+            self._edges[i] %= 1.0
+        p.accel_new = n % 5 == 0 and "lean sensor silent" not in self.broken
+        if p.accel_new and "lean sensor frozen" not in self.broken:
+            self._noise = (self._noise * 1103515245 + 12345) & 0x7FFFFFFF
+            size = 0.05 if self.falling else 1.0
+            p.ax = round(G * size * math.sin(math.radians(self.lean_deg))) + self._noise % 7 - 3
+            p.ay = self._noise // 7 % 7 - 3
+            p.az = round(G * size * math.cos(math.radians(self.lean_deg))) + self._noise // 49 % 7 - 3
+        p.power_new = n % 5 == 4 and "power monitor silent" not in self.broken
+        if n % 5 == 1:
+            self._pack = [self.pack_v, self.switch_v, self.laser_v, self.laser_a]
+        if p.power_new:
+            p.pack_mv, p.switch_mv, p.laser_mv, p.laser_ma = (round(1000 * v) for v in self._pack)
+            p.laser_mv = round(1000 * self.laser_v)
+            p.pack_ma = round(1000 * (self.other_amps + self._pack[3]))
+        p.battery_dc = firmware.TEMP_BAD if self.battery_c is None else round(10 * self.battery_c)
+        p.head_dc = firmware.TEMP_BAD if self.head_c is None else round(10 * self.head_c)
+        self.program.host.dock_mv = round(1000 * self.dock_volts)
+
+    def _ring(self) -> bytes:
+        """The camera ring's own processor reports the nearest distance 50 times a second."""
+        if self.now % 20 or "distance sensors silent" in self.broken:
+            return b""
+        self._node += 1
+        return link.distances(self._node, 7 if "one distance sensor missing" in self.broken else 8, self.nearest_m)

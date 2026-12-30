@@ -9,14 +9,14 @@ dependencies = []  # standard library only, on purpose
 test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["sim", "cad", "hardware", "hardware.electrical"]
+packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff]
-line-length = 115
+line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]

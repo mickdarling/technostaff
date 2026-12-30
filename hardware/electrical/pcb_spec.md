@@ -78,7 +78,7 @@ The controller is a NUCLEO-G431KB, so the names are the ones printed on it.
 | D13 | LED_BEAT | out | Blinks while the main loop runs |
 | A0 | PD_A | in, timer | Photodiode A |
 | A1 | COVER_A | in | Cover switch A |
-| A2 | DOCK_V | in, analogue | Voltage on the dock contact. **Open the board's own bridge to its USB link first** |
+| A2 | DOCK_V | in, analogue | Voltage on the dock contact |
 | A3 | BAT_T | in, analogue | Battery temperature |
 | A4 | HEAD_T | in, analogue | Head temperature |
 | A5 | PD_B | in, timer | Photodiode B |
@@ -86,6 +86,8 @@ The controller is a NUCLEO-G431KB, so the names are the ones printed on it.
 | A7 | RELAY_NC | in | Relay's mirror contact |
 
 A cut wire reads as the safe answer on every one of these: pull-down resistors make a missing signal mean "not ready".
+
+**Change seven solder bridges on the NUCLEO board before use.** As delivered, D7, D8 and A2 do not reach the header, A4 and A5 are joined to the I²C pins, and A7 and A2 to the USB link. Close SB8, SB11 and SB14. Open SB1, SB2, SB3 and SB12 ([ST UM2397](https://www.st.com/resource/en/user_manual/um2397-stm32g4-nucleo32-board-mb1430-stmicroelectronics.pdf), table 9). A forgotten bridge keeps the laser off, not on. A second version of this board should carry the bare STM32G431KBT6 instead.
 
 ## Parts that need care
 
