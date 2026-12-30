@@ -12,7 +12,7 @@
 
 | # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
-| 1 | `ir_led` | Infrared emitter, 850 nm | ams-OSRAM | [SFH 4715AS-A01](https://www.digikey.com/en/products/detail/ams-osram-usa-inc/SFH-4715AS-A01/11594703) | DigiKey | 4 | 1 | 5 | 3.75 | 18.75 | 3 | 1-2 weeks | Work out the infrared eye safety before switching it on | SFH 4715AS-EA, $3.56 | — |
+| 1 | `ir_led` | Infrared emitter, 850 nm | ams-OSRAM | [SFH 4715AS-A01](https://www.digikey.com/en/products/detail/ams-osram-usa-inc/SFH-4715AS-A01/11594703) | DigiKey | 4 | 1 | 5 | 3.75 | 18.75 | 3 | 1-2 weeks | Infrared eye safety: 35% of the limit at 10 cm if stuck on. That is calculated. Measure it in step E19 | SFH 4715AS-EA, $3.56 | — |
 | 2 | `fan` | Quiet 30 mm fan, 5 V | Sunon | [MF30100V3-1000U-A99](https://www.digikey.com/en/products/detail/sunon-fans/MF30100V3-1000U-A99/20195663) | DigiKey | 1 | 0 | 1 | 9.00 ᵉ | 9.00 | 3 | 1-2 weeks | — | Sunon MF30100V1, louder | — |
 | 3 | `main_fuse_holder` | Holder for the blade fuse, sealed, 16 AWG leads | Littelfuse | [0FHM0003ZXJB](https://www.digikey.com/en/products/detail/littelfuse-commercial-vehicle-products/0FHM0003ZXJB/3427032) | DigiKey | 1 | 0 | 1 | 8.73 | 8.73 | 3 | 1-2 weeks | — | Littelfuse 0FHM0001ZXJ, $9.71 | — |
 | 4 | `mf_hdr_2` | Micro-Fit header, 2 ways, side entry | Molex | [43650-0200](https://www.digikey.com/en/products/result?keywords=43650-0215) | DigiKey | 8 | 4 | 12 | 1.00 ᵉ | 12.00 | 3 | 1-2 weeks | — | Mouser | — |

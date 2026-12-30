@@ -219,7 +219,7 @@ Checked on 29 December 2026. This is not legal advice.
 | ---: | --- | --- | --- |
 | 1 | Laser projector module with HDMI board, 720p, 34 lm | Akizuki Denshi | Laser product. Import needs FDA form 2877, and no declaration on it fits cleanly without the maker's accession number: ask the broker first. The shop does not ship to the US: use a buying service |
 | 1 | Isopropyl alcohol, 99.9%, 1 litre | TestEquity | Flammable liquid: ground only, not by air |
-| 3 | Infrared emitter, 850 nm | DigiKey | Work out the infrared eye safety before switching it on |
+| 3 | Infrared emitter, 850 nm | DigiKey | Infrared eye safety: 35% of the limit at 10 cm if stuck on. That is calculated. Measure it in step E19 |
 | 3 | Lithium-ion cell 21700, 5 Ah | Battery Junction | LITHIUM CELLS, UN3480, 18 Wh each. Ground only. Not by air, not by ordinary post |
 | 4 | Floor battery, 600 Wh | Amazon | LITHIUM BATTERY, UN3480, over 100 Wh: ground freight only |
 <!-- end -->
