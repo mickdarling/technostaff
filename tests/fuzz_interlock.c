@@ -87,6 +87,7 @@ int main(void) {
             broken += (state == ILK_SAFE || state == ILK_FAULT || state == ILK_HALT || state == ILK_START)
                       && (h.out.solid || h.out.pump);
             broken += state == ILK_PROOF && h.out.pump;
+            broken += h.out.waiting && state != ILK_SAFE;
         }
     }
     printf("{\"ticks\": %lu, \"broken_rules\": %lu, \"states\": [", ticks, broken);

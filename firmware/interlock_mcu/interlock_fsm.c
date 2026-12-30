@@ -97,6 +97,7 @@ static void next_step(ilk_t *s, uint32_t step) {
 
 static void fail(ilk_t *s, uint32_t fault) {
     s->fault = fault;
+    s->wanted = 0;
     s->arm_seen_low = 0;
     s->low_since = s->now;
     enter(s, ILK_FAULT);
@@ -284,6 +285,16 @@ static int rhythm(const ilk_t *s, const ilk_in_t *in, int i) {
 
 static void safe(ilk_t *s, const ilk_in_t *in, uint32_t found) {
     s->fault = found; /* only a remark here: the reason why arming would be refused */
+    if (!s->level[ARM]) s->wanted = 0;
+    if (s->wanted) { /* whoever turned the key stands within its reach, so within near_mm. Wait until they step back */
+        if (found || age(s, s->wanted_at) >= s->cfg.arm_wait_ms) {
+            s->wanted = 0;
+        } else if (s->hold == ILK_H_NONE) {
+            s->wanted = 0;
+            enter(s, ILK_PROVE);
+        }
+        return;
+    }
     if (!s->level[ARM] || !s->arm_seen_low) return;
     if (age(s, s->since[ARM]) < 60) return; /* let the stop contacts' readings settle: the key has just fed them */
     s->arm_seen_low = 0; /* one try for each turn of the key */
@@ -293,7 +304,10 @@ static void safe(ilk_t *s, const ilk_in_t *in, uint32_t found) {
         if (in->relay_nc && s->laser_mv < LIVE_MV && !(found == ILK_F_COVER && !s->level[STOP2])) enter(s, ILK_PROOF);
         return;
     }
-    if (found == ILK_F_NONE && (s->hold == ILK_H_NONE || s->hold == ILK_H_SETTLING)) enter(s, ILK_PROVE);
+    if (found == ILK_F_NONE) {
+        s->wanted = 1;
+        s->wanted_at = s->now;
+    }
 }
 
 static void proof(ilk_t *s, const ilk_in_t *in, uint32_t found) {
@@ -472,6 +486,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
         int halted = s->beats && (s->beat_flags & ILK_BEAT_HALTED) && age(s, s->beat_at) >= 2000;
         out->sys_hold = !halted && age(s, s->entered) < s->cfg.halt_ms;
     }
+    out->waiting = s->state == ILK_SAFE && s->wanted;
     out->state = s->state;
     out->fault = s->fault;
     out->hold = s->hold;

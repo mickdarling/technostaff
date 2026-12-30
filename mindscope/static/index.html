@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindscope</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Mindscope</h1>
+  <p id="simulated" class="note" hidden>Simulated staff. Nothing here says anything about real hardware.</p>
+  <p id="lost" class="alarm" role="alert" hidden>No answer from the staff's program. What you see is old.</p>
+  <div id="light" class="light" role="status"><span id="light-word">…</span><span id="light-why"></span></div>
+  <button id="dark" type="button" aria-pressed="false">Go dark</button>
+</header>
+<nav aria-label="Pages">
+  <button type="button" data-page="live" aria-current="page">Live</button>
+  <button type="button" data-page="room">Room and scenes</button>
+  <button type="button" data-page="calibration">Calibration</button>
+  <button type="button" data-page="bench">Bench tests</button>
+  <button type="button" data-page="events">Log</button>
+</nav>
+
+<main id="page-live">
+  <section class="wide">
+    <h2>Interlock</h2>
+    <ol id="states" class="states">
+      <li data-state="start">start</li><li data-state="safe">safe</li><li data-state="proof">proof</li>
+      <li data-state="prove">prove</li><li data-state="warm">warm</li><li data-state="lit">lit</li>
+      <li data-state="hold">hold</li><li data-state="fault">fault</li><li data-state="halt">halt</li>
+    </ol>
+    <p id="fault"></p>
+    <dl class="facts">
+      <div><dt>Laser supply</dt><dd id="laser-volts"></dd></div>
+      <div><dt>Nearest thing</dt><dd id="nearest"></dd></div>
+      <div><dt>Photodiodes</dt><dd id="diodes"></dd></div>
+      <div><dt>Relay let go in</dt><dd id="relay"></dd></div>
+      <div><dt>Cover proved</dt><dd id="proved-cover"></dd></div>
+      <div><dt>Stop proved</dt><dd id="proved-stop"></dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Eye safety</h2>
+    <p class="big"><span id="margin"></span> <small>of the Class 2 limit</small></p>
+    <meter id="margin-meter" min="0" max="1" high="0.8" optimum="0.3"></meter>
+    <p class="soft">Calculated for the brightest place, 100 mm from the mirror. Nobody has measured it yet.</p>
+    <dl class="facts">
+      <div><dt>Mask is</dt><dd id="mask-age"></dd></div>
+      <div><dt>Kept dark</dt><dd id="masked"></dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Battery and dock</h2>
+    <p class="big"><span id="charge"></span> <small id="hours"></small></p>
+    <dl class="facts">
+      <div><dt>Power</dt><dd id="watts"></dd></div>
+      <div><dt>Battery</dt><dd id="volts"></dd></div>
+      <div><dt>Dock</dt><dd id="dock"></dd></div>
+      <div><dt>Orders</dt><dd id="orders"></dd></div>
+    </dl>
+  </section>
+  <section class="chart" data-picture="room"><h2>Room from above</h2><div class="drawing"></div>
+    <p class="soft">Yellow: the beam. Grey: kept dark for eyes. Red dashes: never drawn on.</p></section>
+  <section class="chart" data-picture="raster"><h2>Who sees which part of the picture</h2><div class="drawing"></div></section>
+  <section class="chart" data-picture="temperatures" data-rows="history"><h2>Heat</h2><div class="drawing"></div>
+    <details><summary>As a table</summary><div class="rows"></div></details></section>
+  <section class="chart" data-picture="sway" data-rows="sway"><h2>Sway</h2><div class="drawing"></div>
+    <details><summary>As a table</summary><div class="rows"></div></details></section>
+  <section class="chart" data-picture="charge" data-rows="history"><h2>Charge</h2><div class="drawing"></div></section>
+  <section id="simulator" hidden>
+    <h2>Hands on the simulated staff</h2>
+    <p class="soft">A real staff has no such panel. Its key and its red button are on the staff itself.</p>
+    <fieldset><legend>Key</legend>
+      <label><input type="radio" name="key" value="off"> off</label>
+      <label><input type="radio" name="key" value="run"> run</label>
+      <label><input type="radio" name="key" value="arm"> arm</label></fieldset>
+    <div class="switches">
+      <label><input type="checkbox" data-sim="stop_pressed"> stop button pressed</label>
+      <label><input type="checkbox" data-sim="cover_on"> cover on</label>
+      <label><input type="checkbox" data-sim="filter_in"> filter in</label>
+      <label><input type="checkbox" data-sim="docked"> on the dock</label>
+      <label><input type="checkbox" data-sim="visitor"> a visitor walks up to it</label>
+      <label><input type="checkbox" data-sim="blind"> cameras covered</label>
+      <label><input type="checkbox" data-sim="hot"> too much heat</label>
+      <label><input type="checkbox" data-sim="falling"> it falls over</label>
+    </div>
+    <p><label>Break <select id="faults"></select></label> <button type="button" id="break">Break it</button>
+      <button type="button" id="mend">Repair everything</button></p>
+    <p id="broken"></p>
+    <p id="closest" class="soft"></p>
+  </section>
+</main>
+
+<main id="page-room" hidden>
+  <section class="wide">
+    <h2>Map</h2>
+    <p class="soft">Click a place to aim the beam there. Height of the aim:
+      <label><input id="aim-height" type="number" min="0" max="3" step="0.1" value="1.4"> m</label></p>
+    <div id="map" class="drawing"></div>
+  </section>
+  <section>
+    <h2>Picture</h2>
+    <fieldset><legend>Mode</legend>
+      <label><input type="radio" name="mode" value="personal"> a window for each person</label>
+      <label><input type="radio" name="mode" value="camera"> background for a film camera</label></fieldset>
+    <fieldset><legend>Two people, one wall</legend>
+      <label><input type="radio" name="rule" value="seam"> soft edge between them</label>
+      <label><input type="radio" name="rule" value="lock"> one wall, one person</label></fieldset>
+    <p><label>Beam follows <select id="follow"></select></label></p>
+  </section>
+  <section>
+    <h2>Surfaces</h2>
+    <table><thead><tr><th>Name</th><th>Size</th><th>Use</th><th></th></tr></thead><tbody id="surfaces"></tbody></table>
+    <form id="add-surface">
+      <h3>Add a window or a door</h3>
+      <label>Name <input name="name" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]*"></label>
+      <label>On <select name="on" id="walls"></select></label>
+      <label>Use <select name="use"><option>picture</option><option>plain</option><option>never</option></select></label>
+      <label>From the left <input name="left" type="number" step="0.01" min="0" value="1" required> m</label>
+      <label>From the floor <input name="bottom" type="number" step="0.01" min="0" value="0.9" required> m</label>
+      <label>Width <input name="width" type="number" step="0.01" min="0.05" value="1.2" required> m</label>
+      <label>Height <input name="height" type="number" step="0.01" min="0.05" value="1" required> m</label>
+      <button>Add</button>
+    </form>
+  </section>
+  <section>
+    <h2>Scenes</h2>
+    <p class="soft">A scene keeps the map, the mode and the aim.</p>
+    <ul id="scenes"></ul>
+    <form id="save-scene"><label>Name <input name="name" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]*"></label>
+      <button>Store what is set now</button></form>
+  </section>
+</main>
+
+<main id="page-calibration" hidden>
+  <section class="wide">
+    <h2>Calibration</h2>
+    <p>The staff turns through the room, shows stripes and photographs them. The laser has to be on, so somebody has to stand
+      next to it and turn the key to arm. Nobody else should be in the room: people hide the walls.</p>
+    <p id="profile"></p>
+    <p><button type="button" id="calibrate-quick">Quick, 18 directions</button>
+      <button type="button" id="calibrate-full">Full, 60 directions</button>
+      <button type="button" id="calibrate-stop" disabled>Stop</button></p>
+    <p id="job" role="status"></p>
+    <pre id="job-log"></pre>
+  </section>
+</main>
+
+<main id="page-bench" hidden>
+  <section class="wide">
+    <h2>Bench tests</h2>
+    <fieldset><legend>Write into</legend>
+      <label><input type="radio" name="book" value="real" checked> the record of real measurements</label>
+      <label><input type="radio" name="book" value="practice"> the practice book, which releases nothing</label></fieldset>
+    <label>Who does the tests <input id="operator" maxlength="80" autocomplete="off"></label>
+    <ol id="stages" class="stages"></ol>
+    <p><a id="artifact" download="bench.json">Record file</a> · <a id="bench-page">Page with results</a></p>
+  </section>
+  <section class="wide" id="step">
+    <h2 id="step-title"></h2>
+    <p id="step-do"></p>
+    <p id="step-why" class="soft"></p>
+    <p>Pass mark: <strong id="step-mark"></strong> <span id="step-gate"></span></p>
+    <form id="step-form"><span id="step-input"></span>
+      <label>Note <input name="note" maxlength="500"></label> <button>Store the result</button></form>
+    <p id="step-result" role="status"></p>
+  </section>
+  <section class="wide"><h2>All steps</h2>
+    <table><thead><tr><th>Step</th><th>Test</th><th>Pass mark</th><th>Result</th></tr></thead><tbody id="steps"></tbody></table>
+  </section>
+</main>
+
+<main id="page-events" hidden>
+  <section class="wide"><h2>Log</h2>
+    <table><thead><tr><th>Second</th><th>Kind</th><th>What happened</th></tr></thead><tbody id="events"></tbody></table></section>
+</main>
+<p id="message" role="alert" hidden></p>
+<div id="tip" hidden></div>
+</body>
+</html>

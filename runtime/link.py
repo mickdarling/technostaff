@@ -10,7 +10,7 @@ BAUD = 230_400
 START, LONGEST = 0xA5, 32
 BEAT, STATUS, NODE = 0x10, 0x20, 0x30
 PINS = ("key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_open", "docked")
-OUTS = ("solid", "pump", "light_ok", "sys_hold")
+OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting")
 
 
 def crc16(data: bytes) -> int:

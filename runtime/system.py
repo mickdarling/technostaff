@@ -26,6 +26,9 @@ from .projection_engine import Engine, Mode, RoomMap, Surface
 from .thermal_power import Dock, PowerManager
 
 BEAT_EVERY, SLOW_EVERY = 0.005, 0.1
+WAITS = {"none": "starting", "mask": "the face masks are too old", "near": "somebody is within 0.6 m of the staff",
+         "node": "the distance sensors do not answer", "asked": "the picture is not ready",
+         "settling": "all clear, half a second more"}
 TELEMETRY_VERSION = 1
 
 
@@ -58,6 +61,7 @@ class Runtime:
         self.pattern_seconds = scan_seconds(1)
         self.user_dark = False
         self.halting = False
+        self.between: Callable[[], None] | None = None  # called at every step, also during a calibration
         self.follow: int | None = None  # person whose gaze the beam follows
         self._beats = 0
         self._next_beat = self._next_slow = 0.0
@@ -66,6 +70,8 @@ class Runtime:
 
     # --- the loop -------------------------------------------------------------------------------------------------
     def step(self) -> None:
+        if self.between:
+            self.between()
         now = self.devices.clock.now()
         if now >= self._next_beat:
             self._next_beat = now + BEAT_EVERY
@@ -111,7 +117,8 @@ class Runtime:
         age = now - picture.mask_captured if picture and math.isfinite(picture.mask_captured) else 60.0
         self._beats += 1
         self.devices.safety.write(link.heartbeat(self._beats, s.challenge, picture.mask_number if picture else 0, age,
-                                                 dark=picture is None or bool(self._want_dark()), halted=self.halting))
+                                                 dark=not self.engine.may_show or bool(self._want_dark()),
+                                                 halted=self.halting))
 
     def _want_dark(self) -> str:
         """The computer's own reasons for a black picture. The board's reasons are its own business."""
@@ -223,10 +230,12 @@ class Runtime:
             return "the interlock board does not answer"
         if s.fault != "NONE":
             return self.fault_text(s.fault)
+        if s.outs["waiting"]:
+            return f"armed, but {WAITS[s.hold]}"
         if s.state in ("safe", "start"):
-            return "the key is not on arm"
+            return "turn the key back to run, then to arm again" if s.pins["key_arm"] else "the key is not on arm"
         if s.hold != "none":
-            return self._want_dark() or f"waiting for {s.hold}"
+            return self._want_dark() or WAITS[s.hold]
         return self._want_dark() or (p.reason if p and p.black else "lit")
 
     def telemetry(self) -> dict:

@@ -9,14 +9,17 @@ dependencies = []  # standard library only, on purpose
 test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime"]
+packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope"]
+
+[tool.setuptools.package-data]
+mindscope = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.mypy]
-files = ["runtime"]
+files = ["runtime", "mindscope"]
 follow_imports = "silent"  # the older design code in sim, cad and hardware is not checked
 
 [tool.ruff]

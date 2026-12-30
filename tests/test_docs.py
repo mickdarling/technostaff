@@ -30,7 +30,8 @@ REPORT = json.loads((ROOT / "docs" / "figures" / "report.json").read_text())
 PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHTS.md", "docs/DRAWINGS.md",
          "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
          "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
-         "docs/HOLODECK_PARALLAX.md", "docs/THERMAL_SPINE.md"]
+         "docs/HOLODECK_PARALLAX.md", "docs/THERMAL_SPINE.md", "docs/MINDSCOPE.md", "runtime/README.md",
+         "firmware/interlock_mcu/README.md"]
 
 
 def anchors(text):

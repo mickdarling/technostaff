@@ -147,6 +147,18 @@ def test_person_who_comes_close():
     assert s.closest > 0.0
 
 
+def test_person_at_the_key_steps_back():
+    s, r = staff([walking("A", (0.0, 0.5), (0.0, 2.6), 0.0)])
+    s.goal = (0.0, 0.0)
+    s.board.key = "run"
+    r.run_for(0.8)
+    s.board.key = "arm"
+    r.run_for(1.0)
+    assert r.why_dark() == "armed, but somebody is within 0.6 m of the staff" and not s.board.light
+    s.people = [standing("A", 0.0, -2.0)]
+    assert r.run_until(lambda: s.board.light, 4.0)
+
+
 def test_dark_on_request():
     s, r = lit()
     r.set_dark(True)
@@ -192,6 +204,18 @@ def test_head_turns_where_it_is_told():
     assert math.dist(r.engine.room.hit(o, d)[1], point) < 0.05
     with pytest.raises(ValueError):
         r.look_at((0.05, 0.0, 9.0))
+
+
+def test_fast_turns_are_dark_but_no_fault():
+    """The vision layer darkens the picture while the head turns fast. The board has to know, or it calls the
+    missing scan a broken projector."""
+    s, r = lit()
+    for az in (0.0, math.pi / 2, -2.0):
+        r.devices.gimbal.move(az, 0.0)
+        r.run_for(1.2)
+        assert r.status.fault == "NONE", r.status.fault
+    assert "dark" in [e.kind for e in r.events]
+    assert r.run_until(lambda: s.board.light, 2.0)
 
 
 def test_beam_follows_a_gaze():

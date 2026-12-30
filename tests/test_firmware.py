@@ -117,6 +117,49 @@ def test_turning_the_key_straight_to_arm_does_nothing():
     assert rig.board.program.state == "safe" and not rig.fed
 
 
+def test_whoever_turns_the_key_has_time_to_step_back():
+    """An arm is shorter than 0.6 m plus the staff, so someone is always too near when the key turns."""
+    rig = Rig(nearest_m=0.4).ready()
+    rig.board.key = "arm"
+    rig.tick(6000)
+    s = rig.board.status
+    assert s.state == "safe" and s.hold == "near" and s.outs["waiting"] and not rig.fed
+    assert not rig.board.program.out.solid and not rig.board.program.out.pump
+    rig.board.nearest_m = 2.0
+    clear = rig.until(lambda b: b.program.state == "prove", 1000)
+    assert clear >= firmware.settings()["clear_ms"]["usual"]
+    rig.until(lambda b: b.program.state == "lit")
+
+
+def test_after_fifteen_seconds_the_key_has_to_be_turned_again():
+    rig = Rig(nearest_m=0.4).ready()
+    rig.board.key = "arm"
+    rig.tick(firmware.settings()["arm_wait_ms"]["usual"] + 100)
+    assert not rig.board.status.outs["waiting"]
+    rig.board.nearest_m = 2.0
+    rig.tick(3000)
+    assert rig.board.program.state == "safe" and not rig.fed
+    rig.board.key = "run"
+    rig.tick(400)
+    rig.board.key = "arm"
+    rig.until(lambda b: b.program.state == "lit")
+
+
+@pytest.mark.parametrize("change", [lambda b: setattr(b, "key", "run"), lambda b: setattr(b, "stop_pressed", True),
+                                    lambda b: setattr(b, "cover_on", False)])
+def test_waiting_ends_with_the_key_or_any_fault(change):
+    rig = Rig(nearest_m=0.4).ready()
+    rig.board.key = "arm"
+    rig.tick(300)
+    assert rig.board.status.outs["waiting"]
+    change(rig.board)
+    rig.tick(100)
+    assert not rig.board.status.outs["waiting"]
+    rig.board.nearest_m, rig.board.stop_pressed, rig.board.cover_on = 2.0, False, True
+    rig.tick(3000)
+    assert not rig.fed
+
+
 def test_the_supply_stays_up_until_linux_has_finished():
     rig = Rig().lit()
     rig.board.key = "off"

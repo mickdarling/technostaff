@@ -91,7 +91,7 @@ uint32_t link_write_status(const ilk_in_t *in, const ilk_out_t *out, const ilk_t
     *p++ = (uint8_t)out->hold;
     *p++ = (uint8_t)(bits(in->key_run, in->key_arm, in->stop1_ok, in->stop2_ok)
                      | bits(in->cover_ok, in->filter_ok, in->relay_nc, dock_mv > DOCKED_MV) << 4);
-    *p++ = bits(out->solid, out->pump, out->light_ok, out->sys_hold);
+    *p++ = (uint8_t)(bits(out->solid, out->pump, out->light_ok, out->sys_hold) | (out->waiting ? 16 : 0));
     *p++ = (uint8_t)out->proved;
     *p++ = (uint8_t)(out->release_ms > 255 ? 255 : out->release_ms);
     *p++ = (uint8_t)s->step;

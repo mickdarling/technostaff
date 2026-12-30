@@ -63,7 +63,7 @@ Inputs = _struct("Inputs", [
     *((n, I32) for n in ("pack_mv", "switch_mv", "laser_mv", "laser_ma", "pack_ma", "battery_dc", "head_dc")),
     *((n, U32) for n in ("beat_new", "beat_answer", "mask_seq", "mask_age_ms", "beat_flags", "node_new", "node_mm"))])
 Outputs = _struct("Outputs", [(n, U32) for n in (
-    "solid", "pump", "light_ok", "sys_hold", "state", "fault", "hold", "challenge", "proved", "release_ms")])
+    "solid", "pump", "light_ok", "sys_hold", "waiting", "state", "fault", "hold", "challenge", "proved", "release_ms")])
 Host = _struct("Host", [
     ("pins", Inputs), ("dock_mv", I32), *((n, U32) for n in ("link_n", "node_n", "sent_n", "fed")),
     ("link", ct.c_uint8 * 256), ("node", ct.c_uint8 * 64), ("sent", ct.c_uint8 * 128), ("out", Outputs)])

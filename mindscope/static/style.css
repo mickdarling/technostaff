@@ -1,0 +1,90 @@
+/* Colour roles. The dark set is chosen for the dark surface, not computed from the light one. */
+:root {
+  color-scheme: light dark;
+  --page: #f7f7f6; --surface-1: #ffffff; --surface-2: #f4f4f3; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e4e4e2; --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-5: #ee7fac; --other: #8d8d8a; --good: #16803c; --serious: #c32f2f; --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111111; --surface-1: #191919; --surface-2: #242424; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #333333; --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --other: #7d7d7a; --good: #35b663; --serious: #ee6a6a; --focus: #338ced;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary); font: 15px/1.45 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 20px; position: sticky; top: 0;
+  background: var(--surface-1); border-bottom: 1px solid var(--grid); z-index: 2; }
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+h3 { font-size: 14px; margin: 12px 0 4px; flex-basis: 100%; }
+p { margin: 6px 0; }
+[hidden] { display: none !important; }
+.note, .soft, small { color: var(--text-secondary); }
+.soft { font-size: 13px; }
+.alarm { color: var(--serious); font-weight: 600; }
+.light { margin-left: auto; padding: 4px 12px; border-radius: 6px; border: 2px solid var(--other); max-width: 46ch; }
+.light[data-lit="true"] { border-color: var(--series-4); }
+.light[data-lit="fault"] { border-color: var(--serious); }
+#light-word { font-weight: 700; margin-right: 8px; }
+
+button, select, input { font: inherit; color: inherit; background: var(--surface-1); border: 1px solid var(--other);
+  border-radius: 6px; padding: 4px 10px; }
+input[type="number"] { width: 6em; }
+input[type="radio"], input[type="checkbox"] { padding: 0; accent-color: var(--series-1); }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#dark { font-weight: 700; padding: 8px 18px; }
+#dark[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 20px 0; }
+nav button { border-color: transparent; background: none; }
+nav button[aria-current="page"] { border-color: var(--grid); background: var(--surface-1); font-weight: 600; }
+
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; padding: 12px 20px; }
+section { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.big { font-size: 30px; font-weight: 600; margin: 0; }
+.big small { font-size: 14px; font-weight: 400; }
+meter { width: 100%; height: 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px 16px; margin: 8px 0 0; }
+.facts div { min-width: 0; }
+dt { color: var(--text-secondary); font-size: 13px; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.states, .stages { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 8px; }
+.states li, .stages li { padding: 4px 12px; border: 1px solid var(--grid); border-radius: 6px; color: var(--text-secondary); }
+.states li[aria-current="step"] { color: var(--surface-1); background: var(--text-primary); font-weight: 600; }
+.stages li[data-open="true"] { color: var(--text-primary); border-color: var(--other); }
+fieldset { border: 1px solid var(--grid); border-radius: 6px; margin: 8px 0; }
+fieldset label, .switches label { margin-right: 14px; white-space: nowrap; }
+.switches { display: flex; flex-wrap: wrap; gap: 4px; }
+form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 600; font-size: 13px; color: var(--text-secondary); }
+.rows { max-height: 260px; overflow: auto; }
+.drawing svg { display: block; width: 100%; height: auto; max-height: 62vh; }
+#map svg { cursor: crosshair; }
+.pass::before { content: "✓ "; color: var(--good); }
+.fail::before { content: "✗ "; color: var(--serious); }
+.fail { font-weight: 600; }
+#message { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text-primary);
+  color: var(--surface-1); padding: 10px 18px; border-radius: 8px; max-width: 80ch; margin: 0; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--other); border-radius: 6px;
+  padding: 6px 10px; font-size: 13px; white-space: pre; }
+
+/* The drawings. The same rules are in mindscope/draw.py for files outside the page. */
+.ink { fill: var(--text-primary); } .soft { fill: var(--text-secondary); } .grid { stroke: var(--grid); }
+.none { fill: none; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.s1 { stroke: var(--series-1); } .s2 { stroke: var(--series-2); } .s3 { stroke: var(--series-3); }
+.s4 { stroke: var(--series-4); } .s5 { stroke: var(--series-5); } .s0 { stroke: var(--other); }
+.f1 { fill: var(--series-1); } .f2 { fill: var(--series-2); } .f3 { fill: var(--series-3); }
+.f4 { fill: var(--series-4); } .f5 { fill: var(--series-5); } .f0 { fill: var(--other); }
+.floor { fill: var(--surface-2); } .plain { fill: var(--grid); } .dark { fill: var(--text-primary); }
+.hole { fill: var(--surface-1); }
+.wall { stroke: var(--text-primary); } .soft-line { stroke: var(--text-secondary); } .stop { stroke: var(--serious); }
+.beam { fill: var(--series-4); fill-opacity: .16; } .cone { fill: var(--text-primary); fill-opacity: .22; }
+@media (prefers-reduced-motion: no-preference) { nav button, button { transition: background .1s; } }

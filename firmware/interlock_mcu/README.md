@@ -26,7 +26,7 @@ start -> safe -> prove -> warm -> lit <-> hold
          proof                     halt (key off, from anywhere)
 ```
 
-- **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing.
+- **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing. Whoever turns the key stands within reach of the staff, so within the 0.6 m where nobody may be. The board gives them 15 seconds to step back. After that the key has to be turned again.
 - **prove.** Works the switch and the relay one at a time and looks for one that is stuck. Until its last step, the projector's line never has a voltage.
 - **warm.** Supply on. Waits up to 15 seconds for a steady scan on both photodiodes.
 - **lit.** Everything in the table is watched.
@@ -92,6 +92,7 @@ A setting outside its limits stops the board at power-up. The limits belong to t
 | `dark_ms` | 40 | **70** | 100 | Time for the picture to go black when ordered |
 | `clear_ms` | 500 | **500** | 60,000 | Good data needed before light returns |
 | `hold_max_ms` | 1,000 | **60,000** | 300,000 | Longest wait in the dark before the supply is cut |
+| `arm_wait_ms` | 0 | **15,000** | 30,000 | Time for whoever turned the key to step back |
 | `near_mm` | 600 | **600** | 5,000 | Nearest anyone may be |
 | `node_ms` | 40 | **200** | 200 | Oldest distance reading that counts |
 | `node_lost_ms` | 200 | **2,000** | 2,000 | After this long without a distance, latch off |

@@ -90,10 +90,10 @@ class RoomMap:
         found = [(m[0], s, m[1]) for s in self.surfaces if (m := s.meet(origin, d))]
         if not found:
             return None
-        # Areas marked "never" lie on walls, so they win over the wall at the same distance.
+        # Doors and windows lie on walls: at the same distance "never" wins, and then the smaller one.
         nearest = min(f[0] for f in found)
         near = [f for f in found if f[0] < nearest + 0.05]
-        _, surface, x = min(near, key=lambda f: (f[1].use != "never", f[0]))
+        _, surface, x = min(near, key=lambda f: (f[1].use != "never", f[1].width * f[1].height))
         return surface, x
 
     def with_surface(self, s: Surface) -> RoomMap:
@@ -207,6 +207,7 @@ class Engine:
         self.number = self.masks = 0
         self.last: DrawList | None = None
         self.asked_dark = ""
+        self.may_show = False  # the vision layer's verdict on the last picture, whatever else keeps it dark
         self.brightness = 1.0
         self._steady: dict[int, Vec] = {}
         self._motion_at: float | None = None
@@ -369,7 +370,7 @@ class Engine:
         if self.vision.state in (State.OFF, State.FAULT):
             self.vision.arm()  # this layer never latches; the interlock board does
         order = self.vision.update(Inputs(now, captured, found, turned.rate, math.hypot(*lean), nearest, temperature))
-        self.zones = order.zones
+        self.zones, self.may_show = order.zones, order.beam_on
         optics, rays = self.rays(turned)
         place = self.place(self.delay)
         if self.asked_dark or not order.beam_on:
@@ -393,6 +394,14 @@ class Engine:
         return picture
 
     # --- for people to look at --------------------------------------------------------------------------------------
+    def lands(self) -> list[tuple[str, Vec] | None]:
+        """Where the middle of each tile meets the room, as the staff stands now. None where it meets nothing."""
+        place, out = self.place(), []
+        for ray in self._rays[2]:
+            hit = self.room.hit(place.point(ray[0]), place.dir(ray[1])) if ray else None
+            out.append((hit[0].name, hit[1]) if hit else None)
+        return out
+
     def aim_for(self, point: Vec) -> tuple[float, float]:
         """Azimuth and elevation that put the middle of the picture on a point of the room."""
         return azel(sub(point, (0.0, 0.0, self.staff.params.mirror_height)))

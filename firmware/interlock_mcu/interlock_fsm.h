@@ -89,6 +89,7 @@ typedef enum {
     X(dark_ms, 40, 70, 100, "time for the picture to go black when ordered")                                           \
     X(clear_ms, 500, 500, 60000, "good data needed before light returns")                                              \
     X(hold_max_ms, 1000, 60000, 300000, "longest wait in the dark before the supply is cut")                           \
+    X(arm_wait_ms, 0, 15000, 30000, "time for whoever turned the key to step back")                                    \
     X(near_mm, 600, 600, 5000, "nearest anyone may be")                                                                \
     X(node_ms, 40, 200, 200, "oldest distance reading that counts")                                                    \
     X(node_lost_ms, 200, 2000, 2000, "after this long without a distance, latch off")                                  \
@@ -155,6 +156,7 @@ typedef struct {
     uint32_t pump;      /* give the relay's charge pump one more millisecond of pulses */
     uint32_t light_ok;  /* the computer may show a picture; also pulls LASER_ON_N low */
     uint32_t sys_hold;  /* keep the main supply on */
+    uint32_t waiting;   /* the key was turned to arm, and the laser starts as soon as nothing holds it */
     uint32_t state, fault, hold;
     uint32_t challenge; /* to be answered in the next heartbeats */
     uint32_t proved;    /* bit 0: cover contact, bit 1: stop contact, proved to block the switch since power-up */
@@ -170,6 +172,7 @@ typedef struct {
     uint32_t raw[7], since[7], level[7]; /* debounced switches */
     uint32_t arm_seen_low;               /* the key has been away from arm since the last use */
     uint32_t low_since;
+    uint32_t wanted, wanted_at;          /* armed, but someone is still too near, or the computer is not ready */
     uint32_t beat_at, beat_flags, mask_seq, mask_at, mask_age, beats;
     uint32_t challenge, last_challenge, challenge_at, lfsr;
     uint32_t node_at, node_mm, nodes;
