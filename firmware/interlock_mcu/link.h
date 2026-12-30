@@ -1,9 +1,9 @@
-/* Frames on the board's two serial lines: with the computer, and from the camera ring's distance sensors.
+/* Frames on the staff's serial lines: interlock and computer, camera ring to interlock, camera ring and computer.
  *
  *   0xA5, type, length, payload, CRC-16 (low byte first; CCITT, start 0xFFFF, over type, length and payload)
  *
- * Numbers are little-endian. The line runs at 230,400 baud, 8N1. The computer's side is runtime/link.py, and a test
- * holds the two together.
+ * Numbers are little-endian. The lines run at 230,400 baud, 8N1. The computer's side is runtime/link.py, and tests
+ * hold the two together. The camera ring's program, firmware/ring_node/, is built with this file too.
  */
 #ifndef LINK_H
 #define LINK_H
@@ -16,8 +16,9 @@
 #define LINK_MAX 32u /* longest payload */
 #define LINK_FRAME_MAX (LINK_MAX + 5u)
 
-enum { LINK_BEAT = 0x10, LINK_STATUS = 0x20, LINK_NODE = 0x30 };
-enum { LINK_BEAT_BYTES = 8, LINK_STATUS_BYTES = 32, LINK_NODE_BYTES = 4 };
+enum { LINK_BEAT = 0x10, LINK_STATUS = 0x20, LINK_NODE = 0x30, LINK_RING = 0x31, LINK_MOTION = 0x40, LINK_LAMP = 0x50 };
+enum { LINK_BEAT_BYTES = 8, LINK_STATUS_BYTES = 32, LINK_NODE_BYTES = 4, LINK_RING_BYTES = 20, LINK_MOTION_BYTES = 17,
+       LINK_LAMP_BYTES = 2 };
 
 /* Bits in the status frame's ``pins``. */
 enum { LINK_KEY_RUN = 1, LINK_KEY_ARM = 2, LINK_STOP1 = 4, LINK_STOP2 = 8, LINK_COVER = 16, LINK_FILTER = 32,

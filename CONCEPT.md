@@ -157,8 +157,9 @@ The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
    - Strength of slotted carbon, corrosion against aluminium, and parts, drawings and assembly.
 18. **Animated Walkthrough (`cad/render_walkthrough.py`):**
    - A film of the staff in a room, made from the CAD shapes and the same projection mathematics as the simulator.
-19. **Laser Interlock Firmware (`firmware/interlock_mcu/`):**
+19. **Firmware (`firmware/interlock_mcu/`, `firmware/ring_node/`):**
    - A small C program that alone may let the laser on: 29 faults, each with its own time limit, tested on a computer.
+   - Another in the camera ring that watches eight distance sensors and tells the first one how near the nearest person is.
 20. **The Staff's Own Program (`runtime/`) and the Operator's Screen (`mindscope/`, `docs/MINDSCOPE.md`):**
    - Self-test, room scan, picture, masks, heat, battery and dock, run from end to end on a simulated staff with the real firmware inside.
    - A page to watch it, aim it, map the room and walk through the hand tests.

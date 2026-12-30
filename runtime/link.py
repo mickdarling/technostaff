@@ -1,6 +1,9 @@
-"""The computer's side of the serial line to the interlock board. Frames are as in firmware/interlock_mcu/link.h."""
+"""The computer's side of the serial lines to the interlock board and to the camera ring's processor.
+
+Frames are as in firmware/interlock_mcu/link.h."""
 from __future__ import annotations
 
+import math
 import struct
 from dataclasses import dataclass
 
@@ -8,7 +11,7 @@ from . import firmware
 
 BAUD = 230_400
 START, LONGEST = 0xA5, 32
-BEAT, STATUS, NODE = 0x10, 0x20, 0x30
+BEAT, STATUS, NODE, RING, MOTION, LAMP = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50
 PINS = ("key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_open", "docked")
 OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting")
 
@@ -122,3 +125,36 @@ def heartbeat(number: int, challenge: int, mask_number: int, mask_age_s: float, 
 def distances(number: int, sensors: int, nearest_m: float) -> bytes:
     """What the small processor in the camera ring sends to the interlock board."""
     return frame(NODE, struct.pack("<BBH", number & 0xFF, sensors, min(65535, round(nearest_m * 1000))))
+
+
+def lamps(number: int, percent: int) -> bytes:
+    """Asks the camera ring for infrared light. It goes out half a second after the last of these."""
+    return frame(LAMP, bytes((number & 0xFF, min(100, max(0, percent)))))
+
+
+@dataclass(frozen=True)
+class RingReport:
+    """What the camera ring's processor tells the computer 20 times a second."""
+
+    nearest_m: tuple[float | None, ...]  # for each of the eight sensors; None if it is silent
+    lamps_percent: int
+    loads: int  # times a sensor has been loaded; more than eight means that one was restarted
+
+    @property
+    def silent(self) -> list[int]:
+        return [i for i, d in enumerate(self.nearest_m) if d is None]
+
+
+def read_ring(payload: bytes) -> RingReport:
+    _, bits, percent, loads, *mm = struct.unpack("<4B8H", payload)
+    return RingReport(tuple(d / 1000 if bits >> i & 1 else None for i, d in enumerate(mm)), percent, loads)
+
+
+GYRO = math.radians(0.0175)  # rad/s for one count, at 500 degrees a second full scale
+ACCEL = 9.80665 * 0.000122  # m/s2 for one count, at 4 g full scale
+
+
+def read_motion(payload: bytes) -> tuple[int, tuple[float, ...], tuple[float, ...]]:
+    """Microseconds on the ring's own clock, turning in rad/s, and acceleration in m/s2."""
+    _, at_us, *raw = struct.unpack("<BI6h", payload)
+    return at_us, tuple(GYRO * v for v in raw[:3]), tuple(ACCEL * v for v in raw[3:])

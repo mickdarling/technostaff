@@ -55,8 +55,10 @@ jobs:
       - name: Shopping list, parts list, CAD, wiring and order sheets agree
         run: python -m procurement
 
-      - name: The interlock firmware builds without a warning
-        run: make -C firmware/interlock_mcu CC=gcc && make -C firmware/interlock_mcu clean all CC=clang
+      - name: Both firmware programs build without a warning
+        run: |
+          make -C firmware/interlock_mcu CC=gcc && make -C firmware/interlock_mcu clean all CC=clang
+          make -C firmware/ring_node CC=gcc && make -C firmware/ring_node clean all CC=clang
 
       - name: Tests other than the slow CAD and light-tracing ones
         run: >

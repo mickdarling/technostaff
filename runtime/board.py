@@ -14,6 +14,7 @@ from hardware.electrical import interlock_logic as wiring
 from hardware.electrical import power
 
 from . import firmware, link
+from .ring_node import RingNode
 
 G = 4096  # counts of the lean sensor for 1 g
 PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP_MS)
@@ -70,6 +71,7 @@ class Board:
     # Things that break: a name from interlock_logic.FAULTS, or one of the names below.
     broken: set[str] = field(default_factory=set)
     projector: Projector = field(default_factory=Projector)
+    ring: RingNode | None = None  # the camera ring's own program; without one, its frames are made up here
 
     SENSOR_FAULTS = ("lean sensor silent", "lean sensor frozen", "power monitor silent", "distance sensors silent",
                      "one distance sensor missing", "controller stopped", "photodiode A dead", "photodiode B dead",
@@ -241,6 +243,8 @@ class Board:
 
     def _ring(self) -> bytes:
         """The camera ring's own processor reports the nearest distance 50 times a second."""
+        if self.ring is not None:
+            return self.ring.tick()[0]
         if self.now % 20 or "distance sensors silent" in self.broken:
             return b""
         self._node += 1

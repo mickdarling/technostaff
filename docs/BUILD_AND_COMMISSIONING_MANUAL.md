@@ -225,6 +225,10 @@ Do them on the bench first, then again with everything in the shaft.
 | E13 | Battery's own protection | Discharge through a load until the protection board cuts off. Voltage at that moment. | 9.6 to 10.8 V | yes |
 | E14 | Charge once, watched | A full charge on the dock with a thermometer on the pack. Hottest place. | 40 °C or less | yes |
 | E15 | Hot battery is refused | Warm the thermostat past 45 °C. Do the dock's pins go dead? | yes | yes |
+| E16 | Clamp holds a spike | Computer unplugged. Short its supply plug once, which opens fuse F1. Highest voltage on the battery line, by oscilloscope. *Calculated: 24 V or less. The switch that turns the laser off sits on this line.* | 25 V or less | yes |
+| E17 | Watched all round | Laser line on the resistor, armed. A hand at 0.5 m before each of the eight distance sensors in turn, then a dark coat. Dark every time? | yes | yes |
+| E18 | A missing sensor counts as somebody | Armed as before. Pull the plug of one distance sensor. Dark within a second, and back when it is plugged in? | yes | yes |
+| E19 | Infrared lamps | Meter set to 850 nm, 7 mm opening, 100 mm in front of each lamp at full current. Highest reading. *Calculated: 1.34 mW. Nobody blinks at light they cannot see.* | 3.8 mW or less | yes |
 <!-- end -->
 
 **E9 is the heart of the build.** The firmware has [a table of 29 faults](../firmware/interlock_mcu/README.md#faults). Cause every one that a hand can bring about: lift the cover, pull the filter, open a plug, tip the staff, stop the computer. A sound board cannot show two of them by itself: bridge the solid-state switch with a clip, then the relay's contact, and see that the staff refuses to arm. `CONFIG`, `CORRUPT` and `TICK` are inside the program, and only the tests on a computer cover them.

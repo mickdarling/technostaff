@@ -92,6 +92,18 @@ Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). Th
 
 A test now compares every part on these lines with the voltage it can see ([`ratings.py`](../hardware/electrical/ratings.py)). If the power monitor does break, the laser goes off: the controller will not run without fresh readings. The protection board's maker gives no figure, so that part stays unproven. So do the voltages: they are calculated from data sheets, and need a short through each fuse with an oscilloscope on the line.
 
+**The infrared lamps are safe for the eye even if their driver sticks on.** Nobody blinks at light they cannot see, so the sum takes the worst case: full current for ever, the brightest lamps sold under this number, and an eye that looks straight into one.
+
+| Eye in front of the ring | W/m² | Of the limit for hours | Allowed for |
+|---|---|---|---|
+| 2 cm | 870 | 870% | 57 s |
+| 5 cm | 139 | 139% | 11 min |
+| 10 cm | 35 | 35% | any |
+| 20 cm | 8.7 | 9% | any |
+| 60 cm | 1.0 | 1% | any |
+
+Those are the limits for the front of the eye ([ICNIRP 2013](https://www.icnirp.org/cms/upload/publications/ICNIRPVisible_Infrared2013.pdf), which IEC 62471 follows). The retina gets 19% of its limit. Nobody can focus nearer than about 10 cm, and nobody holds an eye against the ring for a minute. In normal use the lamps are lit 60% of the time at most. The [ring's program](../firmware/ring_node/README.md) puts them out half a second after the computer stops asking, and a resistor keeps them dark while no program runs. So a timer in hardware is not needed. The figures come from data sheets ([`ringlamp.py`](../sim/ringlamp.py)): measure them with the wave 1 meter set to 850 nm.
+
 ## 3. Dock
 
 | Contact | Staff | Dock |
@@ -165,7 +177,8 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | 5 V sagged to 4.2 V at the projector | Converter in the head |
 | One ribbon for some 40 signals | Three ribbons |
 | No master switch | Three-position key |
-| Distance sensors: all eight share one address, and each needs 84 kB of code at every start | A small processor in the ring loads and reads them |
+| Distance sensors: all eight share one address, and each needs 84 kB of code at every start | A small processor in the ring loads and reads them. [Its program](../firmware/ring_node/README.md) is written |
+| Eight sensors with 8 × 8 zones would fill 86% of their bus | 4 × 4 zones, 35% |
 | Motor driver has no full SPI port for the pan encoder | Encoder's data-in tied high, so three wires are enough. To be proven on the bench |
 | `POWER_OFF` pin not on the video board | Two supply switches instead |
 | Tilt was read by the computer's sensor only | The safety board has its own |

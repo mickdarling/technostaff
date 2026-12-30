@@ -7,8 +7,8 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 | Milestone | Issues | Opens when |
 |---|---:|---|
 | [1 Solved in Phase 8](#1-solved-in-phase-8) | 12 | — |
-| [2 Bench gates](#2-bench-gates) | 22 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 5 | Now |
+| [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
+| [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 
@@ -86,7 +86,8 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 | [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers have no program yet, and one encoder comes only from marketplaces | Pan and tilt on two B-G431B-ESC1 boards; pan encoder on three wires; tilt encoder MT6835 from eBay |
 | [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |
 | [#31](https://github.com/mickdarling/technostaff/issues/31) | Four-camera kit on a CM5, over HDMI adapters, is not confirmed | Arducam B0267, $309, 0.85 m from the computer |
-| [#32](https://github.com/mickdarling/technostaff/issues/32) | The lamps in the ring need their own eye-safety sum | 850 nm is invisible, so nobody looks away |
+| [#32](https://github.com/mickdarling/technostaff/issues/32) | The lamps in the ring need their own eye-safety sum | Summed: stuck on, they give 35% of the limit at 10 cm. Left to do: measure it |
+| [#37](https://github.com/mickdarling/technostaff/issues/37) | The camera ring's small processor had no program | Written and tested on a computer, together with the interlock's. It has never run on the chip |
 
 ### Stages 3 and 4: light and calibration
 
@@ -103,7 +104,6 @@ Nobody has to buy anything for these.
 | Issue | Problem | In a line |
 |---|---|---|
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
-| [#37](https://github.com/mickdarling/technostaff/issues/37) | The camera ring's small processor has no program | Eight distance sensors, all with the same address, each needing 84 kB of code at every start |
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |

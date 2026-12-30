@@ -18,7 +18,8 @@ import os
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
-from hardware.electrical import power
+from hardware.electrical import power, ratings
+from sim import ringlamp
 from sim.eyesafety import RasterBeam
 
 from .calibration_pipeline import seal
@@ -185,6 +186,18 @@ def _steps() -> list[Step]:
     add("E14", 2, "Charge once, watched", "A full charge on the dock with a thermometer on the pack. Hottest place.",
         "number", "°C", None, 40)
     add("E15", 2, "Hot battery is refused", "Warm the thermostat past 45 °C. Do the dock's pins go dead?", "confirm")
+    add("E16", 2, "Clamp holds a spike", "Computer unplugged. Short its supply plug once, which opens fuse F1. Highest "
+        "voltage on the battery line, by oscilloscope.", "number", "V", None, 25, why="calculated: "
+        f"{ratings.LINES['battery'].volts:.0f} V or less. The switch that turns the laser off sits on this line")
+    add("E17", 2, "Watched all round", "Laser line on the resistor, armed. A hand at 0.5 m before each of the eight "
+        "distance sensors in turn, then a dark coat. Dark every time?", "confirm")
+    add("E18", 2, "A missing sensor counts as somebody", "Armed as before. Pull the plug of one distance sensor. Dark "
+        "within a second, and back when it is plugged in?", "confirm")
+    lamp = 1000 * ringlamp.irradiance(ringlamp.NEAREST, 0.05) * 0.25 * math.pi * 0.007 ** 2
+    limit = 1000 * ringlamp.LONG * 0.25 * math.pi * 0.007 ** 2
+    add("E19", 2, "Infrared lamps", "Meter set to 850 nm, 7 mm opening, 100 mm in front of each lamp at full current. "
+        "Highest reading.", "number", "mW", None, round(limit - 0.05, 1),
+        why=f"calculated: {lamp:.2f} mW. Nobody blinks at light they cannot see")
     # --- 3: first light -----------------------------------------------------------------------------------------------
     add("L1", 3, "Everything above, today", "Stop button, cover and key tried again with the projector "
         "still unplugged.", "confirm")

@@ -26,20 +26,22 @@ class CompilerMissing(RuntimeError):
     pass
 
 
-def build(source: Path = SOURCE, logic: tuple[str, ...] = LOGIC, flags: tuple[str, ...] = FLAGS) -> Path:
+def build(source: Path = SOURCE, logic: tuple[str, ...] = LOGIC, flags: tuple[str, ...] = FLAGS,
+          name: str = "interlock") -> Path:
     """Compile once for each version of the sources, and return the library's path."""
     compiler = shutil.which(os.environ.get("CC", "cc"))
     if compiler is None:
-        raise CompilerMissing("the interlock firmware needs a C compiler; install one, or set CC to its name")
+        raise CompilerMissing("the staff's firmware needs a C compiler; install one, or set CC to its name")
     digest = hashlib.sha256(" ".join((compiler, *flags)).encode())
-    for path in sorted((*source.glob("*.h"), *(source / f for f in logic))):
+    files = [(source / f).resolve() for f in logic]
+    for path in sorted({*files, *(h for f in files for h in f.parent.glob("*.h"))}):
         digest.update(path.read_bytes())
     folder = source / "build"
     try:
         folder.mkdir(exist_ok=True)
     except OSError:
         folder = Path(tempfile.gettempdir())
-    library = folder / f"interlock-{digest.hexdigest()[:16]}.so"
+    library = folder / f"{name}-{digest.hexdigest()[:16]}.so"
     if not library.exists():
         with tempfile.TemporaryDirectory(dir=folder) as scratch:  # several tests may build at the same time
             fresh = Path(scratch) / library.name
