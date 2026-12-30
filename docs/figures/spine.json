@@ -30,24 +30,24 @@
       "touch_K": 18.18,
       "shoe_K": 19.74,
       "watts": 13.0,
-      "limit_W": 107.6,
-      "level_W": 28.92,
+      "limit_W": 110.7,
+      "level_W": 30.48,
       "upside_down_W": 0.0
     },
     "15": {
       "touch_K": 20.57,
       "shoe_K": 22.38,
       "watts": 15.0,
-      "limit_W": 107.6,
-      "level_W": 28.92,
+      "limit_W": 110.7,
+      "level_W": 30.48,
       "upside_down_W": 0.0
     },
     "25": {
       "touch_K": 31.85,
       "shoe_K": 34.85,
       "watts": 25.0,
-      "limit_W": 107.6,
-      "level_W": 28.92,
+      "limit_W": 110.7,
+      "level_W": 30.48,
       "upside_down_W": 0.0
     },
     "watts_at": {
@@ -58,8 +58,8 @@
       "touch_K": 18.18,
       "shoe_K": 20.95,
       "watts": 13.0,
-      "limit_W": 53.79,
-      "level_W": 14.46,
+      "limit_W": 55.36,
+      "level_W": 15.24,
       "upside_down_W": 0.0
     },
     "ring": {
@@ -300,10 +300,10 @@
     }
   },
   "weights": {
-    "pipes_g": 123.3,
+    "pipes_g": 119.3,
     "bar_g": {
-      "6061 bar": 411.1,
-      "1100 bar": 411.1
+      "6061 bar": 397.8,
+      "1100 bar": 397.8
     },
     "bar_middle_g": {
       "6061 bar": 258.6,

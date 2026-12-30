@@ -1097,11 +1097,11 @@
    "title": "Ring interface board",
    "made_to_order": true,
    "size_mm": [
-    45,
+    52,
     40
    ],
    "layers": 4,
-   "where": "camera ring, under the camera hub",
+   "where": "camera ring, in grooves beside the camera hub",
    "components": {
     "J1": {
      "part": "ffc20_zif",

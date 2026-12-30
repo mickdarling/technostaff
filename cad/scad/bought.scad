@@ -75,18 +75,90 @@ module accelerator() {
 }
 
 module relay() {
-    cube([16, 25, 53.3]);
+    cube(relay_size);
 }
 
-// 16 mm panel switches. Seat at z = 0, body below.
+// ---- circuit boards of our own. They are not laid out yet: these are the spaces they may fill ----
+
+// Interlock board without its relay. Origin at the board's back, on its centre line, at its lower edge.
+module interlock_board() {
+    side = relay_y + relay_size[1] + 0.3;     // free strip beside the relay
+    above = relay_size[2] + 1.6;              // and free board above it
+    translate([0, -ilk_board[0] / 2, 0]) cube([ilk_board[2], ilk_board[0], ilk_board[1]]);
+    translate([ilk_board[2] - 0.01, side, 0]) cube([6, ilk_board[0] / 2 - side, ilk_board[1]]);
+    translate([ilk_board[2] - 0.01, -ilk_board[0] / 2, above]) cube([6, ilk_board[0], ilk_board[1] - above]);
+    // NUCLEO-G431KB on its sockets. It reaches past the top edge.
+    translate([ilk_board[2] - 0.01, -9.25, above + 0.6]) cube([15, 18.5, 50.3]);
+}
+
+module protection_board() {
+    translate([0, -bms_size[1] / 2, 0]) cube(bms_size);
+}
+
+module fuse_holder() {
+    translate([0, -8, 0]) cube([10, 16, 40]);
+}
+
+// 5 V regulator, the camera cable's lower adapter and the fan, on the compute sled's beam side.
+module supply_and_fan() {
+    translate([0, -15.7, 103]) cube([11.5, 25.4, 25.4]);
+    translate([0, -16, 136]) cube([8, 26, 26]);
+    translate([0, -19, 165]) cube([10, 30, 30]);
+}
+
+// Upright board with its plugs on one side and a motor driver strapped to the other.
+module interface_board(size, plugs, driver) {
+    translate([0, -size[1] / 2, 0]) cube(size);
+    translate([plugs > 0 ? size[0] - 0.01 : plugs + 0.01, -size[1] / 2 + 2.4, 1])
+        cube([abs(plugs), size[1] - 4.8, size[2] - 2]);
+    translate([driver > 0 ? size[0] - 0.01 : 0.01 - driver - esc_size[0] - 2, -esc_size[1] / 2, 1])
+        cube([esc_size[0] + 1, esc_size[1], esc_size[2]]);
+}
+
+// The two plug-in ends where round cables become ribbons, in the camera ring.
+module ribbon_couplers() {
+    translate([12, -16, 0]) cube([12, 32, 40]);
+}
+
+module photodiodes() {
+    for (x = [-diode_size[0] - 0.2, 0.2]) translate([x, 0, 0]) cube(diode_size);
+}
+
+module filter_eye() {
+    translate([0, -eye_size[1] / 2, -eye_size[2] / 2]) cube(eye_size);
+}
+
+module reed_switches() {
+    for (y = [-1.6, 1.6]) translate([-4.8, y, 0]) rotate([0, 90, 0]) hole(2.4, 9);
+}
+
+// ---- wiring ----
+
+// Tied bundle through a list of [x, y, z] points, round where a level plane cuts it.
+module loom(way, d) {
+    for (k = [0:len(way) - 2]) {
+        a = way[k];
+        b = way[k + 1];
+        h = b[2] - a[2];
+        multmatrix([[1, 0, (b[0] - a[0]) / h, a[0]], [0, 1, (b[1] - a[1]) / h, a[1]], [0, 0, 1, a[2]]])
+            hole(d, h);
+    }
+}
+
+// Charging and battery wires, laid flat behind the battery sleds.
+module battery_wires(h) {
+    translate([-20.5, -4, 0]) cube([3.4, 8, h]);
+}
+
+// 16 mm panel switches. Seat at z = 0, body below. The thread is drawn at its root.
 module stop_button() {
-    translate([0, 0, -28]) cylinder(h = 28.01, d = 15.8, $fn = fn_hole);
+    translate([0, 0, -30]) cylinder(h = 30.01, d = 14.9, $fn = fn_hole);
     cylinder(h = 5, d = 18, $fn = fn_hole);
     translate([0, 0, 4.99]) cylinder(h = 9, d1 = 26, d2 = 24, $fn = fn_hole);
 }
 
 module key_switch() {
-    translate([0, 0, -28]) cylinder(h = 28.01, d = 15.8, $fn = fn_hole);
+    translate([0, 0, -30]) cylinder(h = 30.01, d = 14.9, $fn = fn_hole);
     cylinder(h = 3, d = 18, $fn = fn_hole);
 }
 
@@ -111,9 +183,10 @@ module contact_board() {
     cylinder(h = contact_t, d = contact_d, $fn = fn_hole);
 }
 
-// Printed block with spring pins on a small board. It fills the base's hole; the pins stand up to the contacts.
+// Printed block with spring pins on a small board. It fills the base's hole; the pins stand up to the contacts,
+// drawn as a docked staff presses them.
 module dock_contacts() {
-    cylinder(h = dock_t + 2.5, d = dock_hole - 1, $fn = fn_hole);
+    cylinder(h = dock_t + dock_block, d = dock_hole - 1, $fn = fn_hole);
     for (x = [0, 5, 10]) translate([x, 0, dock_t]) cylinder(h = tip_t, d = 1.5, $fn = fn_small);
 }
 

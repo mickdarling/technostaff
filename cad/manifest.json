@@ -21,14 +21,14 @@
   "process": "cnc",
   "quantity": 1,
   "stl": "stl/head_base.stl",
-  "triangles": 3942,
+  "triangles": 4142,
   "size_mm": [
    117.07,
    132.15,
    10.0
   ],
-  "volume_cm3": 62.67,
-  "mass_g": 169.2,
+  "volume_cm3": 62.1,
+  "mass_g": 167.7,
   "height_mm": 1543.0
  },
  "spindle": {
@@ -117,15 +117,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/filter_holder.stl",
-  "triangles": 1380,
+  "triangles": 1252,
   "size_mm": [
-   29.6,
+   31.5,
    16.4,
    43.7
   ],
-  "volume_cm3": 11.54,
-  "mass_g": 12.3,
-  "height_mm": 1605.9
+  "volume_cm3": 11.38,
+  "mass_g": 12.2,
+  "height_mm": 1606.0
  },
  "mirror_carrier": {
   "title": "Tilt mirror carrier",
@@ -213,15 +213,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/camera_ring.stl",
-  "triangles": 6436,
+  "triangles": 6468,
   "size_mm": [
    76.0,
    76.0,
    132.0
   ],
-  "volume_cm3": 173.92,
-  "mass_g": 151.8,
-  "height_mm": 1359.2
+  "volume_cm3": 185.03,
+  "mass_g": 157.5,
+  "height_mm": 1359.9
  },
  "camera_core": {
   "title": "Camera core",
@@ -261,15 +261,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/safety_sled.stl",
-  "triangles": 1908,
+  "triangles": 2232,
   "size_mm": [
-   46.4,
+   45.31,
    46.4,
    130.0
   ],
-  "volume_cm3": 27.29,
-  "mass_g": 28.9,
-  "height_mm": 401.5
+  "volume_cm3": 28.97,
+  "mass_g": 30.7,
+  "height_mm": 399.1
  },
  "compute_sled": {
   "title": "Compute sled",
@@ -277,15 +277,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/compute_sled.stl",
-  "triangles": 3404,
+  "triangles": 3176,
   "size_mm": [
-   46.4,
+   45.91,
    46.4,
    200.0
   ],
-  "volume_cm3": 42.96,
-  "mass_g": 45.5,
-  "height_mm": 1034.5
+  "volume_cm3": 42.29,
+  "mass_g": 44.8,
+  "height_mm": 1034.9
  },
  "heat_shoe": {
   "title": "Heat shoe",
@@ -385,18 +385,18 @@
  },
  "switch_saddle": {
   "title": "Switch saddle",
-  "material": "asa_black",
-  "process": "print",
+  "material": "al6061",
+  "process": "cnc",
   "quantity": 2,
   "stl": "stl/switch_saddle.stl",
   "triangles": 608,
   "size_mm": [
    24.0,
    24.0,
-   4.21
+   6.51
   ],
-  "volume_cm3": 0.54,
-  "mass_g": 0.6,
+  "volume_cm3": 1.23,
+  "mass_g": 3.3,
   "height_mm": 1066.5
  },
  "shaft_tube": {
@@ -511,15 +511,15 @@
   "process": "cnc",
   "quantity": 1,
   "stl": "stl/ferrule.stl",
-  "triangles": 3300,
+  "triangles": 3812,
   "size_mm": [
    50.8,
    50.8,
    36.0
   ],
-  "volume_cm3": 31.83,
-  "mass_g": 85.9,
-  "height_mm": 19.9
+  "volume_cm3": 29.82,
+  "mass_g": 80.5,
+  "height_mm": 18.7
  },
  "dock_base": {
   "title": "Dock base",

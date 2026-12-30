@@ -27,6 +27,7 @@ STAGES = ("Bench rig", "Mechanical", "Electrical and interlock", "First light", 
 BARE, FILTERED = RasterBeam(), RasterBeam(lumens=34.0 * 10 ** -0.5)
 DISTANCES = (0.100, 0.125, 0.160, 0.200, 0.400)  # m from the scanning mirror, ARCHITECTURE.md section 3.6
 METER_ERROR = 0.10  # a good hand-held meter, plus the aim of its 7 mm opening
+CLASS2_MW = 1.0  # the plain Class 2 number. A scanned beam may have a little more close up; nobody needs that here
 
 
 def aperture_mw(r: float, beam: RasterBeam = FILTERED) -> float:
@@ -39,7 +40,7 @@ def aperture_limit_mw(r: float) -> float:
 
     It holds only for the beam the calculation assumes: 0.8 mm wide at the mirror, scanning normally.
     """
-    return (1 - METER_ERROR) * aperture_mw(r, BARE) / max(BARE.ratios(r).values())
+    return min(CLASS2_MW, (1 - METER_ERROR) * aperture_mw(r, BARE) / max(BARE.ratios(r).values()))
 
 
 @dataclass(frozen=True)
@@ -162,13 +163,14 @@ def _steps() -> list[Step]:
         "a meter?", "confirm")
     add("E5", 2, "Rails", "Bench supply at 14.4 V, 0.5 A limit, laser unplugged. The 5 V rail that is furthest off.",
         "number", "V", 4.85, 5.15)
-    add("E6", 2, "Projector's line is dead", "Key on run. Voltage at the head's laser plug.", "number", "V", None, 0.05)
+    add("E6", 2, "Projector's line is dead", "Key on run. Voltage at the projector's supply plug.", "number", "V",
+        None, 0.05)
     add("E7", 2, "Interlock: stop button", "A 27 Ω, 10 W resistor in place of the projector. Armed, then stop pressed. "
         "Time to under 5.6 V at the plug.", "number", "ms", None, 5)
     add("E8", 2, "Interlock: relay alone", "The same with the solid-state switch bridged for the test. Take the bridge "
         "out again.", "number", "ms", None, 35)
-    add("E9", 2, "Interlock: every fault", "Each row of the firmware's fault table brought about by hand. All of them "
-        "latched?", "confirm")
+    add("E9", 2, "Interlock: every fault", "Each row of the firmware's fault table that a hand can bring about. All of "
+        "them latched?", "confirm")
     add("E10", 2, "Interlock: wired gate", "Try to arm with the cover off, then with the stop button in. Both proofs "
         "on the screen?", "confirm")
     add("E11", 2, "Interlock: controller held in reset", "Armed, then hold the reset button. Does the "
@@ -307,22 +309,24 @@ class Session:
         return Session(d["staff_id"], d["simulated"], Path(path), records)
 
 
-def markdown(session: Session | None = None) -> str:
-    """The whole protocol as a page, with the results if there are any."""
+def stage_table(stage: int, session: Session | None = None) -> str:
+    """One stage's tests, with the results if there are any."""
     done = session.latest() if session else {}
-    lines = []
-    for n, name in enumerate(STAGES):
-        lines += [f"### Stage {n}: {name}", "",
-                  "| Step | Test | How | Pass mark | Gate |" + (" Result |" if session else ""),
-                  "|---|---|---|---|---|" + ("---|" if session else "")]
-        for s in PROTOCOL:
-            if s.stage == n:
-                how = s.do + (f" *{s.why[0].upper() + s.why[1:]}.*" if s.why else "")
-                row = f"| {s.id} | {s.title} | {how} | {s.mark} | {'yes' if s.gate else 'no'} |"
-                if session:
-                    r = done.get(s.id)
-                    row += " |" if r is None else f" {'pass' if r.passed else 'FAIL'}: {r.value}" \
-                                                  f"{' (simulated)' if r.simulated else ''} |"
-                lines.append(row)
-        lines.append("")
+    lines = ["| Step | Test | How | Pass mark | Gate |" + (" Result |" if session else ""),
+             "|---|---|---|---|---|" + ("---|" if session else "")]
+    for s in PROTOCOL:
+        if s.stage == stage:
+            how = s.do + (f" *{s.why[0].upper() + s.why[1:]}.*" if s.why else "")
+            row = f"| {s.id} | {s.title} | {how} | {s.mark} | {'yes' if s.gate else 'no'} |"
+            if session:
+                r = done.get(s.id)
+                row += " |" if r is None else f" {'pass' if r.passed else 'FAIL'}: {r.value}" \
+                                              f"{' (simulated)' if r.simulated else ''} |"
+            lines.append(row)
     return "\n".join(lines)
+
+
+def markdown(session: Session | None = None) -> str:
+    """The whole protocol as a page."""
+    return "\n\n".join(f"### Stage {n}: {name}\n\n{stage_table(n, session)}"
+                       for n, name in enumerate(STAGES)) + "\n"

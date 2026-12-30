@@ -134,7 +134,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 
 **Plugs.** Molex Micro-Fit for power, JST GH for signals. Both lock. Micro-Fit takes wire no thicker than 1.85 mm over the insulation, which rules out common 18 AWG silicone wire. GH takes 26 to 30 AWG. Buy GH leads ready crimped: the contacts are tiny.
 
-**Route.** The bundle is 8 mm across where it enters the computer sled and 11 mm above it. It runs down the back, through a notch in each sled, and bends round the bodies of the key switch and stop button. [The CAD tests](DRAWINGS.md#8-what-was-checked) sweep that shape through the staff.
+**Route.** Two bundles run up the shaft and never share a tie. The interlock's own is 8 mm across. It passes the computer sled through a notch at the back, then goes round one side of the key switch and the stop button. The computer's bundle, 8.7 mm, goes round the other side. [The CAD tests](DRAWINGS.md#8-what-was-checked) carry both shapes through the staff.
 
 **Strain relief.** Each cable has its own note in the cut list. The rule is a 60 mm loop at anything that unplugs, a tie within 30 mm of every plug, and ties at 700, 905, 1120 and 1300 mm in the shaft.
 
@@ -145,6 +145,8 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | Found | Now |
 |---|---|
 | Protection board too wide for the bore | 37 mm board |
+| Relay, controller, protection board and fuse overlapped in the sled | Web moved back 5 mm, relay and controller in front of it, the rest behind |
+| Nobody can reach a nut inside the shaft to hold the key and the stop button | Threaded aluminium saddles: the switches screw in from outside |
 | Computer module had no Wi-Fi, inside a closed tube | Wireless version, antenna in the plastic camera ring |
 | 5 V sagged to 4.2 V at the projector | Converter in the head |
 | One ribbon for some 40 signals | Three ribbons |

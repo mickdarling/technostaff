@@ -255,8 +255,30 @@ def test_the_bundle_goes_past_every_bay(option):
     """The notch in the sleds is 9 mm wide. Above the computer the shaft is open except for the switches."""
     d = dims(option)
     assert harness.bundle(200, option) < 6.5  # behind the cells: 6.8 mm deep
-    assert harness.bundle(d["compute_z"] + 2, option) <= 8.5
-    assert max(harness.bundle(z, option) for z in range(int(d["compute_z"]) + 200, 1330, 10)) < 11.5
+    low, high = d["loom_safe"]
+    assert harness.bundle(d["compute_z"] + 2, option, "safety") <= low
+    above = range(int(d["compute_z"]) + 120, 1330, 10)
+    assert max(harness.bundle(z, option, "safety") for z in above) <= high
+    assert max(harness.bundle(z, option, "work") for z in above) <= d["loom_work"]
+
+
+def test_the_two_bundles_hold_every_cable_in_the_shaft_and_share_none():
+    trunk = [c for c in harness.CABLES if c.group == "trunk"]
+    assert {harness.loom(c) for c in trunk} == {"safety", "work"}
+    assert all(harness.loom(c) == "safety" for c in trunk if "LASER_V" in dict(c.wires))
+    assert all(not harness.loom(c) for c in harness.CABLES if c.group != "trunk")
+
+
+def test_the_boards_are_the_size_the_cad_leaves_for_them():
+    d, size = dims("spine"), {name: list(b.size_mm) for name, b in boards.BOARDS.items()}
+    assert size["interlock"] == d["ilk_board"][:2]
+    assert size["head"] == d["head_board"][1:]
+    assert size["ring"] == d["ring_board"][1:]
+    assert size["contact"][0] == d["contact_d"]
+    text = (HERE / "pcb_spec.md").read_text(encoding="utf-8")
+    for name in ("interlock", "head", "ring", "dock_control"):
+        w, h = size[name]
+        assert f"| {w:g} × {h:g} |" in text, name
 
 
 def test_the_cut_list_has_one_row_for_each_conductor():

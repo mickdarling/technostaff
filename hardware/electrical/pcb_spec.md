@@ -8,9 +8,9 @@ Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom
 
 | Board | Size, mm | Layers | Thickness | Finish | Where |
 |---|---|---|---|---|---|
-| Interlock and distribution board | 39 × 100 | 4 | 1.6 | ENIG | Safety sled |
-| Head interface board | 34 × 40 | 2 | 1.6 | ENIG | Head base |
-| Ring interface board | 45 × 40 | 4 | 1.6 | ENIG | Camera ring |
+| Interlock and distribution board | 39 × 100 | 4 | 1.6 | ENIG | Safety sled, 2 mm off its web |
+| Head interface board | 34 × 40 | 2 | 1.6 | ENIG | Upright on the head base, on two brackets |
+| Ring interface board | 52 × 40 | 4 | 1.6 | ENIG | Camera ring, in two grooves |
 | Ferrule contact board | ⌀25 | 2 | 1.6 | Hard gold, 0.8 µm or more, on the rings | Ferrule |
 | Dock control board | 32 × 45 | 2 | 1.6 | HASL or ENIG | Box on the charger's lead |
 
@@ -32,6 +32,7 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 - Tracks for `PACK_F`, `VPACK`, `VPACK_S` and `VSW`: 3 mm wide in 1 oz copper, or a filled area. `VMOT`, `VSYS_F` and the laser path: 1.5 mm.
 - Four-wire connections to the two current shunts.
 - `CAM_DP` and `CAM_DM`: 90 Ω pair, matched within 2 mm.
+- Leave the back of the head and ring boards clear for a motor driver, 41 × 30 mm, on 1 mm foam and two ties.
 - Photodiode loads (`PDK_A`, `PDK_B`): under 10 mm of track, away from the switching supply.
 - Conformal coating on the interlock and ferrule boards, not on the rings or plugs.
 - Print the board name, version, and pin 1 of every plug. Print "RIBBON S" and "RIBBON W" beside their sockets, with a violet and a yellow block.
@@ -41,20 +42,20 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 ```text
 top edge, toward the computer
 +---------------------------------------+
-| J2 COMPUTER  J3 MOTORS  J4 LASER      |   Micro-Fit, side entry
+| J2 COMPUTER  J3 MOTORS  J4 LASER      |   Micro-Fit, side entry, under the controller's overhang
 | J7 HEAD  J8 LINK  J5 STOP  J6 KEY     |   GH, side entry
-|  U1 controller, on two 15-way sockets |   beam side
-|  K1 relay, on the other side, through |   the body passes the hole in the sled
-|  the sled's hole                      |
-|  U4 U5 U7, fuses F1 to F4             |
-| J1 PACK                    J9 BATTERY |
+|  U1 controller on two 15-way sockets, |   U4 U5 U7 and the fuses F1 to F4 fit beneath it
+|  from 55 mm up; overhangs 5 mm        |
+|  K1 relay, 25 mm wide   | J9 BATTERY  |   strip 9.7 mm wide beside the relay
+|  from 1 to 54 mm up     | J1 PACK     |
 +---------------------------------------+
 bottom edge, toward the battery
 ```
 
-- Four M2.5 holes, 3.5 mm in from the long edges.
-- Nothing taller than 12 mm on the beam side, and nothing taller than 17 mm on the relay side.
-- Within 3 mm of the long edges, parts may be 6 mm tall at most: the shaft wall curves in.
+- **Every part goes on the beam side.** The back sits 2 mm off the sled, so trim leads there to 1.5 mm.
+- Four M2.5 holes, 3.5 mm in from the long edges and 14 mm in from the short ones.
+- The shaft wall curves in. Nothing may reach more than 23.2 mm from the shaft's axis, which lies 0.1 mm behind the board's front. That allows 16.5 mm of height within 16 mm of the centre line and 12 mm at the very edge.
+- The relay stands off centre, from 15.5 mm on one side to 9.5 mm on the other.
 
 ## Controller pins
 

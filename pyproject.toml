@@ -9,7 +9,7 @@ dependencies = []  # standard library only, on purpose
 test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope"]
+packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope", "manufacturing"]
 
 [tool.setuptools.package-data]
 mindscope = ["static/*"]

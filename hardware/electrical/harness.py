@@ -298,10 +298,16 @@ def passing(z: float, option: str = "spine") -> list[Cable]:
     return out
 
 
-def bundle(z: float, option: str = "spine") -> float:
-    """Diameter of the tied bundle at a height, mm."""
-    area = sum(WIRE[g][1] ** 2 for c in passing(z, option) for _, g in c.wires)
-    area += sum(c.od ** 2 for c in passing(z, option) if not c.wires)
+def loom(c: Cable) -> str:
+    """Which of the two bundles in the shaft a cable belongs to: the interlock's own, or the computer's."""
+    return "safety" if c.group == "trunk" and c.a.at.startswith("interlock.") else "work" if c.group == "trunk" else ""
+
+
+def bundle(z: float, option: str = "spine", name: str = "") -> float:
+    """Diameter of the tied bundle at a height, mm. All of them together unless one is named."""
+    cables = [c for c in passing(z, option) if name in ("", loom(c))]
+    area = sum(WIRE[g][1] ** 2 for c in cables for _, g in c.wires)
+    area += sum(c.od ** 2 for c in cables if not c.wires)
     return math.sqrt(area / FILL)
 
 

@@ -214,7 +214,7 @@ class Loop:
 # --- 3. Gen 1 as drawn ------------------------------------------------------------------------------
 
 SHOE = (0.495, 0.555)  # the heat shoe above the floor
-PIPE = (0.496, 1.116)  # the two pipes
+PIPE = (0.496, 1.096)  # the two pipes: 600 mm is the longest a maker lists
 RING_WALL, RING_LENGTH = 1.8e-3, 0.200
 PIPES = 2
 

@@ -24,7 +24,7 @@ Contents: [1 Summary](#1-summary) · [2 Where it fits](#2-where-it-fits) · [3 T
 | Question | Answer |
 |---|---|
 | Solid aluminium bar? | **No.** Heat fades to about a third within 131 mm of a 6061 bar. The computer would sit at 123 °C |
-| Heat pipes? | **Yes, going up.** Two pipes carry up to 108 W upright and 29 W lying level. Upside down they carry nothing |
+| Heat pipes? | **Yes, going up.** Two pipes carry up to 111 W upright and 30 W lying level. Upside down they carry nothing |
 | Pumped water? | **It works any way up, but Gen 1 does not need it.** It saves half a degree and costs 11% of the runtime |
 | Can the slots be cut without ruining the tube? | **Only with a metal collar glued in behind them.** With it the shaft is 1.8 times as stiff as before. Without it, the strips between the slots bow out and fail |
 | Does the carbon keep a hand cool? | **Not by itself.** Carbon glued over warm metal is as warm as the metal. The grip is cool because no metal runs behind it |
@@ -65,10 +65,10 @@ What is inside decides whether the blades get any heat to shed:
 
 | Carrier, at 13 W | Hottest metal | Its weight, g | Its power, W | Does it work? |
 |---|---|---|---|---|
-| **Two 6 mm heat pipes, as drawn** | **40 °C** | 123 | 0 | Yes: upright, leaning or level. Not upside down |
-| Solid 6061 bar, computer below the blades | 123 °C | 411 | 0 | No. The heat fades to 37% in 131 mm |
+| **Two 6 mm heat pipes, as drawn** | **40 °C** | 119 | 0 | Yes: upright, leaning or level. Not upside down |
+| Solid 6061 bar, computer below the blades | 123 °C | 398 | 0 | No. The heat fades to 37% in 131 mm |
 | Solid 6061 bar, computer in the middle of the blades | 47 °C | 259 | 0 | Nearly. But the fins then sit where the computer has to go in |
-| Solid 1100 bar, computer below the blades | 103 °C | 411 | 0 | No. The heat fades to 37% in 151 mm |
+| Solid 1100 bar, computer below the blades | 103 °C | 398 | 0 | No. The heat fades to 37% in 151 mm |
 | Solid 1100 bar, computer in the middle of the blades | 45 °C | 259 | 0 | Nearly. But the fins then sit where the computer has to go in |
 | Pumped water, same blades | 40 °C | 210 | 3.2 | Yes, any way up. Costs 11% of the runtime |
 
@@ -236,7 +236,7 @@ Against the other two shafts, in the legless Balanced build without its dock:
 2. Try a blade in each groove of both collars, dry. There should be 0.1 mm on each side of its foot for glue. Take the blades out again: the collars go in without them.
 3. Coat the bore with epoxy and glass beads. Slide in the lower collar, then the upper one, each with its grooves behind the slots. Push slips of waxed 2 mm sheet through four slots into the grooves to line it all up while the glue sets.
 4. Push each blade in through its slot, with thermal epoxy on its foot and silicone where it passes the carbon.
-5. Solder both heat pipes into the shoe's nickel-plated bores, below 140 °C. Then slide shoe, pipes and computer up from below as one piece, with thermal grease where the pipes pass through the collars. They come out the same way.
+5. Solder both heat pipes into the shoe's nickel-plated bores, below 140 °C. Join the battery stack, the safety sled and the computer's sled by their short cables, on the bench. Then slide shoe, pipes, computer and battery up from below as one train, with thermal grease where the pipes pass through the collars. They come out the same way.
 6. Fix the shoe through the carbon, with the two screws in their sleeves:
 
 <!-- table: spine fasteners -->
@@ -262,7 +262,7 @@ Against the other two shafts, in the legless Balanced build without its dock:
 
 **Build the inside first, on the bench. It costs about $70 and needs no carbon.**
 
-1. Clamp two 6 × 620 mm heat pipes to a block with a 13 W resistor on it, and to a piece of finned aluminium at the other end. Measure both ends upright, level and upside down. If upright the ends differ by more than 5 K, the pipes are bad or badly clamped.
+1. Clamp two 6 × 600 mm heat pipes to a block with a 13 W resistor on it, and to a piece of finned aluminium at the other end. Measure both ends upright, level and upside down. If upright the ends differ by more than 5 K, the pipes are bad or badly clamped.
 2. Order one short length of the tube and slot it. Load it end on, with and without a collar. The strips should bow out without it, at about 43 MPa.
 3. Stand the slotted piece in salt water for a month, with a blade glued in and the ohmmeter reading noted. Scratch the blade first.
 4. Only then have the long tube slotted.
@@ -273,5 +273,7 @@ Against the other two shafts, in the legless Balanced build without its dock:
 - **The computer's 13 W** is from data sheets.
 - **All blades in a row are as warm as their collar.** With 2 mm blades 13 mm tall the difference is under half a degree.
 - **The carbon** is taken as roll-wrapped twill: 70 GPa along it, 25 GPa round it and 5 GPa in shear. The seller does not publish the lay-up.
+- **Two pipes find two bores in each collar, blind.** Countersink the lower end of each bore, and try the collars on the pipes before they are glued in.
+- **The pipes are 600 mm long,** the longest that a maker lists. They stop 4 mm short of the upper blades' tops.
 - **The pipes are bent nowhere and flattened nowhere.** Each bend costs a few per cent.
 - **Machining prices are estimates**, not quotes. Slotting carbon is work that few shops take, so that one is the least certain.

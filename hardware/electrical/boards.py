@@ -199,7 +199,7 @@ def _head() -> Board:
 
 
 def _ring() -> Board:
-    b = Board("ring", "Ring interface board", (45, 40), 4, "camera ring, under the camera hub")
+    b = Board("ring", "Ring interface board", (52, 40), 4, "camera ring, in grooves beside the camera hub")
     b.plug("J1", "ffc20_zif", "RIBBON S", " ".join(RIBBON_SAFE), "laser and safety")
     b.plug("J20", "ffc20_zif", "RIBBON W", " ".join(RIBBON_WORK), "motors and camera")
     b.plug("J2", "mf_hdr_2", "LASER", "LASER_V GND")

@@ -35,7 +35,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Every Python file compiles
-        run: python -m compileall -q sim cad hardware runtime mindscope tests
+        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing tests
 
       - name: Ruff
         run: ruff check .
@@ -45,6 +45,9 @@ jobs:
 
       - name: The wiring files match the wiring tables
         run: python -m hardware.electrical
+
+      - name: The shop schedules match the CAD
+        run: python -m manufacturing
 
       - name: The interlock firmware builds without a warning
         run: make -C firmware/interlock_mcu CC=gcc && make -C firmware/interlock_mcu clean all CC=clang
@@ -59,6 +62,8 @@ jobs:
           --ignore=tests/test_cad_eyetap.py
           --ignore=tests/test_cad_legless.py
           --ignore=tests/test_cad_files.py
+          --ignore=tests/test_cad_spine.py
+          --ignore=tests/test_cad_wiring.py
           --ignore=tests/test_bom.py
           --ignore=tests/test_balance.py
           --ignore=tests/test_antimap.py
@@ -78,6 +83,8 @@ jobs:
             files: tests/test_cad_fit.py tests/test_cad_eyetap.py
           - part: Light paths and radiator
             files: tests/test_cad_light.py tests/test_cad_radiator.py
+          - part: Thermal spine and wiring
+            files: tests/test_cad_spine.py tests/test_cad_wiring.py
           - part: Legless layout and balance
             files: tests/test_cad_legless.py tests/test_balance.py
           - part: Bill of materials and eye masks

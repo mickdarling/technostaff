@@ -1,8 +1,8 @@
 # The program on the staff's computer
 
-It runs from start to finish today, but only on a simulated staff. **There are no drivers for real hardware yet**, because
-there is no hardware to write them against. Everything that touches a part goes through one interface in `hal.py`, and the
-drivers go there.
+It runs from start to finish today, but only on a simulated staff. **There is one driver for real hardware**, the serial
+line to the interlock board, and it has never seen a wire. The others wait for hardware to write them against. Everything
+that touches a part goes through one interface in `hal.py`.
 
 ```
 python3 -m runtime preflight                   may the staff be used today?
@@ -11,6 +11,7 @@ python3 -m runtime calibrate                   scans the room, stores a profile
 python3 -m runtime run-mock --seconds 5        a reader and a walker in the room; prints what happened
 python3 -m runtime bench-protocol              the hand tests with their pass marks
 python3 -m runtime mindscope                   the operator's screen
+python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks
 ```
 
 Profile and bench results go to `out/runtime`; `--store FOLDER` before the command changes that. `--seed N` gives another
@@ -22,6 +23,7 @@ staff, with other building errors, sway and noise.
 | `mock.py` | The simulated staff: a wrongly built one that sways, in a room with people. It follows every real light ray and measures how close it comes to a head |
 | `board.py`, `firmware.py` | The simulated interlock board. It runs the real C program from `firmware/interlock_mcu` |
 | `link.py` | Messages between the computer and the board |
+| `serial_line.py` | The real serial port, and the bench tool that watches the board through it |
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
 | `calibration_pipeline.py` | Start-up test, room scan, solution, stored profile. A profile that is damaged, old, simulated or from another staff is refused |

@@ -43,9 +43,9 @@ def test_steps_are_complete():
 @pytest.mark.parametrize("r", bench.DISTANCES)
 def test_power_marks_come_from_the_eye_safety_model(r):
     mark = BY_ID[f"R4-{round(1000 * r)}"].most
-    # A beam that reads exactly the mark uses 90% of the limit, whatever its distance.
+    # A beam that reads exactly the mark uses 90% of the limit, whatever its distance, and never passes 1 mW.
     share = mark / bench.aperture_mw(r, bench.BARE) * max(bench.BARE.ratios(r).values())
-    assert share == pytest.approx(0.9, abs=0.04)
+    assert mark == 1.0 and share < 0.9 or share == pytest.approx(0.9, abs=0.04)
     assert bench.aperture_mw(r) < mark  # the design passes, by calculation
     assert BY_ID["R5"].judge(bench.aperture_mw(r, bench.BARE) / bench.aperture_mw(r))
 

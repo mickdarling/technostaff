@@ -1,5 +1,7 @@
-// Switch saddle: a flat seat on the round shaft for a 16 mm panel switch.
-// Two needed, for the emergency stop and the arming key.
+// Switch saddle: a flat, threaded seat on the round shaft for a 16 mm panel switch.
+//
+// Two needed, for the emergency stop and the arming key. Nobody can reach a nut
+// inside a closed shaft, so the saddle is the nut: the switch screws in from outside.
 // The shaft's axis runs along x; z = 0 is where the saddle's rim meets the tube.
 include <lib.scad>
 
@@ -13,7 +15,7 @@ module switch_saddle() {
             [0, -1], [saddle_r, -1], [saddle_r, saddle_h - 0.6], [saddle_r - 0.6, saddle_h], [0, saddle_h]]);
         translate([-saddle_od, 0, crest - tube_od / 2]) rotate([0, 90, 0])
             cylinder(h = 2 * saddle_od, d = tube_od, $fn = fn_big);
-        translate([0, 0, -2]) hole(switch_d, saddle_h + 4);
+        translate([0, 0, -2]) hole(saddle_tap, saddle_h + 4);    // tap M16 x 1
     }
 }
 

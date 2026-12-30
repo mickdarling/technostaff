@@ -15,13 +15,16 @@ from .views import VIEWS, View, linear, looking, section_loops, shade, visible_l
 LIGHT, DARK, METAL, STEEL, BOARD = "#d6d7d9", "#3a3d42", "#adb0b4", "#7a7d82", "#2f6b45"
 COLOURS = {
     LIGHT: "crown_shell pan_housing camera_ring shaft_tube",
-    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe ferrule",
+    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe ferrule switch_saddles",
     DARK: "module_clamps filter_holder camera_bracket yoke_motor_arm yoke_bearing_arm mirror_carrier camera_core "
-          "bearing_cap compute_sled safety_sled battery_sleds switch_saddles foot_hub foot_lid service_endcap "
+          "bearing_cap compute_sled safety_sled battery_sleds foot_hub foot_lid service_endcap "
           "foot_legs dock_base dock_socket",
     STEEL: "low_bearing top_bearing pan_motor ballast relay trunnion_bearing tilt_motor key_switch",
-    BOARD: "video_board tof_boards camera_board processor accelerator",
-    "#1b1e22": "ring_cameras beam_camera window_glass tip_ring dock_contacts dock_mat",
+    BOARD: "video_board tof_boards camera_board processor accelerator head_electronics ring_electronics "
+           "ribbon_couplers supply_and_fan interlock_board protection_board",
+    "#1b1e22": "ring_cameras beam_camera window_glass tip_ring dock_contacts dock_mat photodiodes filter_eye "
+               "reed_switches",
+    "#a5702f": "work_loom main_fuse battery_wires", "#7a4fb0": "safety_loom",
     "#b8913a": "contact_board",
     "#5c6670": "projector", "#dfe9f2": "mirror", "#54506b": "filter_glass", "#3f7fbf": "cells",
     "#b3261e": "stop_button",
@@ -32,10 +35,10 @@ COLOUR = {item: linear(c) for c, items in COLOURS.items() for item in items.spli
 
 MACHINED = {"head_base", "spindle", "projector_cradle", "trunnion_pin", "heat_shoe", "shaft_tube", "foot_legs",
             "ballast", "radiator_collar", "ferrule", "dock_base", "dock_socket", "spine_collars", "spine_blades",
-            "spine_shoe"}
+            "spine_shoe", "switch_saddles"}
 PRINTED = {"crown_shell", "pan_housing", "camera_ring", "module_clamps", "filter_holder", "camera_bracket",
            "yoke_motor_arm", "yoke_bearing_arm", "mirror_carrier", "camera_core", "bearing_cap", "compute_sled",
-           "safety_sled", "battery_sleds", "foot_hub", "foot_lid", "service_endcap", "switch_saddles"}
+           "safety_sled", "battery_sleds", "foot_hub", "foot_lid", "service_endcap"}
 
 
 def piece(job) -> Mesh | None:
@@ -58,8 +61,8 @@ def heights(z0: float, z1: float):
 HEAD = heights(1296.0, 1760.0)
 BACK_HALF = (-400.0, 0.0, 1296.0), (400.0, 400.0, 1760.0)
 FOOT = heights(-10.0, 420.0)
-INSIDE = ("battery_sleds", "cells", "safety_sled", "relay")
-COMPUTE = ("compute_sled", "processor", "accelerator", "heat_shoe")
+INSIDE = ("battery_sleds", "cells", "safety_sled", "relay", "interlock_board", "protection_board", "main_fuse")
+COMPUTE = ("compute_sled", "processor", "accelerator", "heat_shoe", "supply_and_fan", "safety_loom", "work_loom")
 OPEN = tuple(i for i in asm.ITEMS if i not in ("crown_shell", "window_glass"))
 
 FINNED = asm.TILT + asm.PAN + asm.fixed("radiator")

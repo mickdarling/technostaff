@@ -62,7 +62,7 @@ def test_the_heat_study_uses_the_drawn_sizes():
 def test_the_heat_pipes_run_upward_from_the_shoe_through_both_collars():
     pipes, shoe, collars = (asm.place(i, option="spine") for i in ("heat_pipes", "spine_shoe", "spine_collars"))
     assert pipes.lo[2] < shoe.hi[2] - 50.0
-    assert pipes.hi[2] > S["sp_z"][1] + 0.9 * (S["sp_len"] + 2 * S["sp_over"])
+    assert pipes.hi[2] > S["sp_z"][1] + 0.85 * (S["sp_len"] + 2 * S["sp_over"])
     assert shoe.hi[2] < collars.lo[2]
 
 

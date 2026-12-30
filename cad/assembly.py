@@ -21,18 +21,22 @@ TILT = ("mirror_carrier", "mirror")
 # Turn with the head.
 PAN = ("crown_shell", "window_glass", "head_base", "spindle", "projector_cradle", "module_clamps", "projector",
        "video_board", "filter_holder", "filter_glass", "camera_bracket", "beam_camera", "yoke_motor_arm",
-       "yoke_bearing_arm", "trunnion_pin", "trunnion_bearing", "tilt_motor")
+       "yoke_bearing_arm", "trunnion_pin", "trunnion_bearing", "tilt_motor", "photodiodes", "filter_eye",
+       "reed_switches", "head_electronics")
 FIXED = ("low_bearing", "top_bearing", "pan_motor", "bearing_cap", "pan_housing", "tof_boards", "camera_ring",
          "camera_core", "ring_cameras", "camera_board", "shaft_tube", "compute_sled", "processor",
          "accelerator", "heat_shoe", "safety_sled", "relay", "battery_sleds", "cells", "foot_hub", "foot_lid",
-         "foot_legs", "ballast", "service_endcap", "switch_saddles", "stop_button", "key_switch")
+         "foot_legs", "ballast", "service_endcap", "switch_saddles", "stop_button", "key_switch",
+         "ring_electronics", "ribbon_couplers", "supply_and_fan", "interlock_board", "protection_board", "main_fuse",
+         "safety_loom", "work_loom", "battery_wires")
 ITEMS = TILT + PAN + FIXED
 # The finned top section replaces the one-piece shaft; the computer, stop and grip move with it.
 RADIATOR = ("lower_tube", "radiator_collar")
-MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddles", "stop_button")
+LOOMS = ("supply_and_fan", "safety_loom", "work_loom")
+MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddles", "stop_button", *LOOMS)
 # Blades through a carbon shaft, on two bonded collars. The computer goes below them, the key between them.
 SPINE = ("spine_tube", "spine_collars", "spine_blades", "heat_pipes", "spine_shoe")
-SPINE_MOVED = ("compute_sled", "processor", "accelerator", "switch_saddles", "key_switch")
+SPINE_MOVED = ("compute_sled", "processor", "accelerator", "switch_saddles", "key_switch", *LOOMS)
 # option -> (items it takes out, items it brings, items it moves)
 OPTIONS = {"radiator": (("shaft_tube",), RADIATOR, MOVED),
            "spine": (("shaft_tube", "heat_shoe"), SPINE, SPINE_MOVED)}

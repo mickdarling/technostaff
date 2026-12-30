@@ -124,8 +124,9 @@ The four cameras are fitted to the core on the bench, so their positions can be 
 ![Battery and safety sleds on the left, compute sled on the right](../cad/renders/shaft_inside.png)
 
 - **Battery:** each sled holds four cells and is tied to the next by an M3 rod. The stack slides out through the foot.
-- **Safety:** the normally-off relay stands in a cut-out that grips it on four sides. The controller, fuse and battery protection share the sled.
+- **Safety:** the interlock board, with its relay and controller, stands in front of the sled's web. The battery protection board and the main fuse are strapped behind it.
 - **Compute:** the heat shoe presses the processor's heat into the shaft wall, and its two screws also hold the sled in place.
+- **Switch saddles:** aluminium, tapped for the switch. Nobody can reach a nut inside the shaft, so the switch screws in from outside.
 - **Strain relief:** every sled has cable notches with tie slots at its end. Tie the cable there before it reaches a connector.
 
 ### f. Foot, ballast and service cap
@@ -351,14 +352,17 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 **Shaft and ferrule**
 
-10. Fit the rivet nuts, then slide the compute sled in from the top. Pull it to the wall with the heat shoe's screws.
-11. Fit the key switch and emergency stop on their saddles. Join the pan stage to the shaft.
-12. Slide the battery and safety stack in from below, **with the main fuse out**. Plug in the contact board's lead, push the ferrule home and fit its three screws.
-13. Screw the dock's socket to its base from below, fit the spring contacts, and glue the rubber ring underneath with its gap at the cable.
+10. Fit the rivet nuts and glue on the two saddles.
+11. **On the bench,** join the battery stack, the safety sled and the compute sled by their short cables into one train. Tie the two long bundles to it, one on each side. Fit the main fuse, which cannot be reached later. The key is not connected yet, and without it no board has power.
+12. Tie a cord to the free ends of the bundles and draw them up the shaft as the train goes in from below. Pull the heat shoe to the wall with its two screws.
+13. Draw the leads for the key and the stop button out through their holes. Solder them on outside the shaft, push the loop back and screw each switch into its saddle. Turn the switch back four turns first, so that its leads end up straight.
+14. Plug the bundles into the ring board and join the pan stage to the shaft.
+15. Plug in the contact board's lead, push the ferrule home and fit its three screws.
+16. Screw the dock's socket to its base from below, fit the spring contacts, and glue the rubber ring underneath with its gap at the cable.
 
 **With the optional foot,** fit the hub, ballast, legs and lid before the battery, and close the bottom with the service cap.
 
-**With the radiator,** glue the lower tube into the collar and the foot hub first, on a straight edge, and leave it a week at room temperature. Use a toughened epoxy with glass beads or a thin glass scrim, so that carbon never touches aluminium. The computer then goes in from below, before the switches and the battery stack, because the collar's neck is narrower than the sled.
+**With the radiator,** the wiring route is drawn but its harness is not cut to length. Glue the lower tube into the collar and the foot hub first, on a straight edge, and leave it a week at room temperature. Use a toughened epoxy with glass beads or a thin glass scrim, so that carbon never touches aluminium. The computer then goes in from below, before the switches and the battery stack, because the collar's neck is narrower than the sled.
 
 **With the thermal spine,** follow [its own seven steps](THERMAL_SPINE.md#assembly).
 
@@ -384,11 +388,13 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 | The same with the thermal spine: blades pass through their slots without touching the carbon | Yes |
 | The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
 | The four ring cameras see past the staff | Clear to ±71.9° |
+| Boards, sensors, fuse, fan and both wiring bundles fit, in the plain shaft and with the spine | Yes, and either bundle could be 1 mm thicker, except where the computer's passes the fan |
+| Photodiodes see the space under the filter, the filter sensor faces the glass, the dock's pins never bottom out | Yes |
 | Sizes agree with the simulator, the architecture and the parts list | Yes |
 
 **What no test can say**
 
 - Nothing has been printed, machined or assembled. The bought parts are stand-ins drawn from data sheets, and some of their sizes are estimates.
-- Cables are not modelled. The channels for them are sized by eye.
-- The motor drivers are not modelled. One goes on the head base behind the projector, the other in the camera ring under the hub board.
+- The long bundles are modelled, and short leads are not. Neither are the three ribbons in the turning joint.
+- The circuit boards are blocks of the size that their [specification](../hardware/electrical/pcb_spec.md) allows. They have not been laid out.
 - Strength was estimated for three parts only. The [radiator and its glued joint](THERMAL_RADIATOR.md#is-it-strong-enough) have a wide margin. The [slotted carbon](THERMAL_SPINE.md#7-slots-and-strength) has one only with its collar glued in. The foot lid was done by hand: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.

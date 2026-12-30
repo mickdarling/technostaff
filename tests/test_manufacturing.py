@@ -1,0 +1,175 @@
+"""The shop packages: schedules and pages follow the CAD, and every fit does what it is there for."""
+import csv
+import math
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from cad import fasteners, weights
+from cad.assembly import dims
+from cad.parts import BY_NAME
+from manufacturing import __main__ as build
+from manufacturing import pages, schedule
+from manufacturing.schedule import BY_PART, MACHINED, MANIFEST, PRINTED, in_build
+
+ROOT = Path(__file__).resolve().parent.parent
+HERE = ROOT / "manufacturing"
+D = dims("spine")
+CNC = (HERE / "cnc_rfq_package.md").read_text(encoding="utf-8")
+TUBE = (HERE / "cfrp_tube_and_galvanic_spec.md").read_text(encoding="utf-8")
+PRINTS = (HERE / "3d_print_sls_package.md").read_text(encoding="utf-8")
+OPTICS = (HERE / "optics_and_filter_spec.md").read_text(encoding="utf-8")
+MANUAL = (ROOT / "docs" / "BUILD_AND_COMMISSIONING_MANUAL.md").read_text(encoding="utf-8")
+WORDS = {n: w for n, w in enumerate("none one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen".split())}
+
+
+# --- schedules ----------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name", schedule.FILES)
+def test_schedules_are_current(name):
+    """If this fails, run: python3 -m manufacturing --write"""
+    assert (HERE / name).read_text(encoding="utf-8") == build.text(name)
+
+
+def test_tables_in_the_pages_are_current():
+    """If this fails, run: python3 -m manufacturing --write"""
+    assert not pages.stale()
+    used = {name for p in pages.PAGES for name in re.findall(r"<!-- table: (.+?) -->", p.read_text(encoding="utf-8"))}
+    assert used == set(pages.tables())
+
+
+def test_every_fabricated_part_is_in_one_schedule():
+    cnc, prints = {m.part for m in MACHINED}, {q.part for q in PRINTED}
+    assert not cnc & prints
+    assert cnc | prints | {"spine_tube"} == set(in_build())  # the tube has a page of its own
+    for name in cnc:
+        assert BY_NAME[name].process != "print", name
+    for name in prints:
+        assert BY_NAME[name].process == "print", name
+
+
+def test_rows_point_at_files_that_exist():
+    for name in schedule.FILES:
+        with (HERE / name).open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                for column in ("drawing", "model", "stl"):
+                    assert column not in row or (ROOT / row[column]).exists(), row[column]
+                assert float(row["mass_g_each"]) == MANIFEST[row["part_id"]]["mass_g"]
+
+
+def test_stock_is_larger_than_the_part():
+    """Bars are given in inches, plates and blocks in millimetres."""
+    for m in MACHINED:
+        size = sorted(MANIFEST[m.part]["size_mm"])
+        numbers = m.stock.split(",", 1)[1]
+        if "Ø" in numbers:
+            text = re.search(r"Ø([\d./]+) in", numbers)[1]
+            whole = sum(float(a) / float(b or 1) for a, b in re.findall(r"([\d.]+)(?:/(\d+))?", text))
+            x, y, _ = MANIFEST[m.part]["size_mm"]  # turned parts stand on their axis
+            assert 25.4 * whole >= (x if abs(x - y) < 0.1 else math.hypot(x, y)) - 1e-6, m.part
+        elif "×" in numbers:
+            raw = sorted(float(v) for v in re.findall(r"[\d.]+", numbers))
+            assert all(a >= b for a, b in zip(raw, size, strict=True)), (m.part, raw, size)
+
+
+# --- fits ------------------------------------------------------------------------------------------------------
+
+def test_limits_are_the_standard_ones():
+    assert schedule.limits("g6", 40) == pytest.approx((39.975, 39.991))
+    assert schedule.limits("g6", 8) == pytest.approx((7.986, 7.995))
+    assert schedule.limits("H7", 2) == pytest.approx((2.0, 2.010))
+
+
+def test_bearings_slide_on_and_pins_locate():
+    low, top = BY_PART["spindle"].features[:2]
+    for seat, bearing in ((low, 40), (top, 45)):
+        assert bearing - seat.high > 0  # it goes on by hand; an ordinary bore is up to 0.012 small
+        assert bearing - seat.low <= 0.025 + 1e-9
+    journal = BY_PART["trunnion_pin"].features[0]
+    assert 8 - journal.high == pytest.approx(0.005) and 8 - journal.low == pytest.approx(0.014)
+
+
+def test_the_collar_passes_the_tube_and_leaves_glue():
+    collar, blade_slot = BY_PART["thermal_spine_collar"].features[:2]
+    gap = (D["carbon_id"] - collar.high) / 2, (D["carbon_id"] - collar.low) / 2
+    assert 0.1 < gap[0] < gap[1] < 0.2  # beads of 0.1 mm have to fit
+    grown = BY_PART["spine_blade"].features[0].high + schedule.HARDCOAT_UM / 1000
+    assert grown < blade_slot.low + schedule.HARDCOAT_UM / 1000
+    assert blade_slot.low - schedule.HARDCOAT_UM / 1000 >= grown  # both coated, the foot still goes in
+    # The hard coat would spoil a bearing seat.
+    spindle = BY_PART["spindle"].features[0]
+    assert schedule.HARDCOAT_UM / 1000 > 2 * (spindle.high - spindle.low)
+
+
+def test_the_staff_goes_into_its_dock_for_any_tube_the_seller_may_send():
+    bore = BY_PART["dock_socket"].features[0]
+    assert bore.low == pytest.approx(D["tube_od"] + 0.7)
+    assert "largest outside plus 0.7" in CNC
+    assert "Measure" in CNC and "after the carbon tube has been measured" == BY_PART["dock_socket"].order
+
+
+# --- the pages -------------------------------------------------------------------------------------------------
+
+def test_counts_in_the_prose():
+    pieces = sum(pages.pieces(m.part) for m in MACHINED)
+    assert f"{WORDS[len(MACHINED)].capitalize()} different parts, {pieces} pieces with spares" in CNC
+    prints = sum(BY_NAME[q.part].qty for q in PRINTED)
+    assert f"**{WORDS[len(PRINTED)].capitalize()} different parts, {WORDS[prints]} pieces.**" in PRINTS
+    service = [q for q in PRINTED if q.process.startswith("MJF")]
+    assert f"{WORDS[len(service)].capitalize()} of them go to a service" in PRINTS
+    heavier = sum((MANIFEST[q.part]["volume_cm3"] * 1.01 - MANIFEST[q.part]["mass_g"]) * BY_NAME[q.part].qty
+                  for q in service)
+    assert abs(heavier) < 10
+    ring = MANIFEST["camera_ring"]
+    assert ring["volume_cm3"] * 1.01 - ring["mass_g"] == pytest.approx(30, abs=5)
+
+
+def test_lots_hold_every_part_once():
+    parts = [p for _, _, group, _ in pages.LOTS for p in group]
+    assert sorted(parts) == sorted(BY_PART)
+    for _, _, group, when in pages.LOTS:
+        assert len({BY_PART[p].order for p in group} - {"with the collars, as one anodising lot"}) == 1, when
+
+
+def test_inserts_match_the_screws():
+    wanted = sum(int(re.match(r"(\d+) ×", q.insert)[1]) for q in PRINTED if q.insert != "none")
+    table = PRINTS.split("<!-- inserts -->")[1].split("<!-- end -->")[0]
+    assert sum(int(row.split("|")[3]) for row in table.strip().splitlines()[2:]) == wanted
+    used = sum(len(s.heads(dims())) for s in fasteners.SCREWS if s.into == "heat-set insert"
+               and "lid" not in s.step.lower())
+    assert used == wanted
+
+
+def test_holes_in_the_tube_are_where_the_parts_are():
+    assert f"Cut length {D['tube_top_z'] - D['tube_z']:,.0f} mm" in TUBE
+    for text, z in (("887", D["key_z"]), ("1265", D["stop_z"]), ("12 |", D["ferrule_screw_z"])):
+        assert z - D["tube_z"] == float(text.strip(" |")), text
+    assert "sixteen slots, ten holes" in TUBE and 2 * D["sp_n"] == 16
+
+
+def test_optics_follow_the_eye_safety_model():
+    assert pages.ratio(0.5, 0.6) < 0.8 and pages.ratio(0.4, 0.6) > 0.9 > pages.ratio(0.4, 0.8)
+    assert "| **OD 0.5** |" in OPTICS and "Passes, with nothing to spare" in OPTICS
+    # The opening's error: twice the error in its diameter.
+    assert "0.05 mm changes the reading by 1.4%" in OPTICS and 2 * 0.05 / 7 == pytest.approx(0.014, abs=0.0005)
+    watts = 0.153 * (1 - 10 ** -0.5)
+    assert f"absorbs about {watts:.1f} W" in OPTICS
+    assert f"{D['mod_pivot_end']:.1f} mm below the module's exit edge" in OPTICS
+    assert f"{D['filter_t']:.1f} mm thick" in OPTICS and D["filter_t"] == 2.0
+
+
+def test_the_manual_has_a_class_2_gate_before_anyone_steps_in():
+    gate, people = MANUAL.index("Class 2 gate. Measure"), MANUAL.index("Then one person, who knows")
+    assert gate < people and "nobody uses the staff" in MANUAL
+    assert "29 faults" in MANUAL
+    assert f"{8 * 71} g" in MANUAL and next(r["mass_g"] for r in weights.bom() if r["id"] == "cell") == 71
+    for stage in range(5):
+        assert f"## Stage {stage}:" in MANUAL
+
+
+@pytest.mark.parametrize("name", sorted(in_build()))
+def test_drawings_are_readable(name):
+    ET.parse(ROOT / "cad" / "drawings" / f"{name}.svg")

@@ -789,6 +789,9 @@ class Program:
         s = 2.0 / sum(x * x for x in v)
         return _place(kids(), [[(i == j) - s * v[i] * v[j] for j in range(3)] + [0.0] for i in range(3)])
 
+    def _do_multmatrix(self, kids, _dyn, m):
+        return _place(kids(), [[float(x) for x in row] for row in m[:3]])
+
     def _do_color(self, kids, _dyn, c, alpha=1.0):
         items = [i for g in kids() for i in g]
         for i in items:

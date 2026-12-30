@@ -44,7 +44,7 @@ mod_pin_d = 2.0;
 
 // ---- filter, beam camera ------------------------------------------------------
 filter_d = 25;          // OD 0.5 absorptive glass
-filter_t = 3.0;
+filter_t = 2.0;         // Edmund 48-089, from its catalogue table. Measure it: some OD 0.5 glass is 3 mm
 filter_y = 0.9;         // centre of the glass, from the scanner
 filter_h = 8.0;         // and above the end of the cradle
 filter_tilt = 5;        // degrees; sends its reflection off the scanner
@@ -114,7 +114,8 @@ stop_z = radiator ? rad_stop_z : 1283;   // top of the grip, at the back
 sp_key_z = 905;         // with the thermal spine it sits between the two rows of blades
 key_z = spine ? sp_key_z : 850;   // clear of the battery and compute bays in every variant
 saddle_od = 24;
-saddle_min = 1.2;       // thinnest point of a switch saddle
+saddle_min = 3.5;       // thinnest point of a switch saddle: the thread that holds the switch
+saddle_tap = 15.0;      // tapping hole for M16 x 1. Measure the switch's own thread first
 
 // ---- battery -----------------------------------------------------------------------------
 cell_d = 21.55;         // 21700
@@ -134,6 +135,26 @@ compute_z = radiator ? rad_compute_z : spine ? sp_compute_z : 950;
 shoe_len = 60;
 shoe_flat = 11;         // x of the face that touches the processor's thermal pad
 shoe_r = tube_id / 2 - 0.2;  // closes on the tube wall when its screws pull
+
+// ---- circuit boards and wiring: docs/ELECTRICAL_AND_HARNESS.md -----------------------------------
+ilk_board = [39, 100, 1.6];   // interlock board, on the beam side of the safety sled
+ilk_x = -1.5;           // its back face
+ilk_z = 17;             // above the sled's lower end, so that plugs fit below it
+relay_size = [16.5, 25, 53.3];  // Panasonic SF2D-DC5V
+relay_y = -15.5;        // off centre: leaves a strip for the battery's plug
+bms_size = [5, 37, 68];
+head_board = [1.6, 34, 40];   // upright on two brackets, behind the projector
+head_board_x = -44;
+ring_board = [1.6, 52, 40];   // in its own grooves, beside the four-camera board
+ring_board_x = -10.8;
+esc_size = [9, 30, 41]; // motor driver, strapped to the back of its interface board
+notch_x = -18.4;        // where the wiring passes the compute sled
+notch_d = 9.4;
+loom_side = 12.8;       // and how far off centre it passes the key and the stop button
+loom_safe = [8.0, 7.0]; // interlock's own bundle: below the computer, and above it
+loom_work = 8.7;        // the computer's bundle
+eye_size = [2.7, 7.2, 4.2];   // TCRT1000 light sensor that looks for the filter's edge
+diode_size = [5.4, 3.2, 4.3]; // BPW34, looking across the space under the glass
 
 // ---- finned radiator, an option: docs/THERMAL_RADIATOR.md --------------------------------------
 fin_n = 16;
@@ -168,7 +189,7 @@ sp_seat = 2.0;          // how deep a foot goes into the ring
 sp_rib = 1.5;           // metal under the foot
 sp_rib_w = 5.0;
 sp_pipe_d = 6;          // heat pipes, copper and water, sintered wick
-sp_pipe_len = 620;
+sp_pipe_len = 600;      // the longest a maker lists
 sp_pipe_fit = 0.15;     // on the diameter: solder in the shoe, grease in the collars
 sp_pipe_wall = 1.2;
 sp_pipe_a = 22.5;       // degrees either side of the front, half way between two blades
@@ -205,6 +226,9 @@ ferrule_bore = 38;
 ferrule_screw_z = 30;   // M3 countersunk, flush in the tube wall, so the staff slides into its dock
 contact_d = 25;         // board with concentric gold rings
 contact_t = 1.6;
+dock_block = 2.5;       // the block that carries the dock's spring pins stops this far above the base
+pin_travel = 3.0;       // spring pins sold for this give no more
+pin_squeeze = 2.0;      // how far a docked staff presses them
 dock_od = 280;
 dock_t = 15.875;        // 5/8 in plate
 dock_hole = 26;
@@ -233,6 +257,8 @@ cheek_y1 = cheek_y0 + 4.55;                               // and outside, where 
 assert(mod_top - mod_len > 1, "the projector would touch the head base");
 assert(tube_id / 2 - sled_r > 0.4, "sleds need clearance in the tube");
 assert(ballast_id > column_od, "ballast has to pass over the column");
+assert(sqrt(pow(loom_side + loom_safe[1] / 2, 2)) < 21.7, "the wiring would touch the ribs of a collar");
+assert(tip_t + pin_squeeze - pin_travel > dock_block, "the staff would stand on the pins' housings");
 assert(ferrule_top_z < battery_z, "the ferrule would push the battery up");
 assert(rad_compute_z + compute_len < collar_z - 2, "the compute sled has to end below the spigot");
 assert(sp_compute_z + compute_len < sp_z[0], "the compute sled has to end below the first spine collar");

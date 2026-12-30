@@ -72,6 +72,12 @@ module at_filter_glass() {
 }
 module at_camera_bracket() { translate([0, 0, deck_z]) camera_bracket(); }
 module at_beam_camera() { translate([0, -beam_cam_offset, deck_z + beam_cam_pcb]) board_camera(beam_cam_board, 20); }
+module at_photodiodes() { translate([0, filter_y + 9.6, deck_z + mod_top - 0.52 + 1.0]) photodiodes(); }
+module at_filter_eye() {
+    translate([-filter_d / 2 - 0.3 - eye_size[0], filter_y, deck_z + mod_top - 0.52 + filter_h]) filter_eye();
+}
+module at_reed_switches() { translate([-shell_bolt_r + 2, 0, deck_z - 1.4]) reed_switches(); }
+module at_head_electronics() { translate([head_board_x, 0, deck_z + 4]) interface_board(head_board, -8, 1); }
 module at_yoke_motor_arm() { translate([0, 0, deck_z]) yoke_motor_arm(); }
 module at_yoke_bearing_arm() { translate([0, 0, deck_z]) yoke_bearing_arm(); }
 module at_mirror_carrier(el = el) { on_mirror(el) mirror_carrier(); }
@@ -93,6 +99,8 @@ module at_ring_cameras() {
     for (a = [0:90:270]) rotate(a) translate([cam_pcb_r, 0, ring_z]) rotate([0, 90, 0]) board_camera(25, 19);
 }
 module at_camera_board() { translate([0, 0, tube_top_z + 5]) four_camera_board(); }
+module at_ring_electronics() { translate([ring_board_x, 0, tube_top_z + 5]) interface_board(ring_board, 6, -1); }
+module at_ribbon_couplers() { translate([0, 0, tube_top_z + 5]) ribbon_couplers(); }
 module at_shaft_tube() { translate([0, 0, tube_z]) shaft_tube(); }
 module at_lower_tube() { translate([0, 0, tube_z]) lower_tube(); }
 module at_radiator_collar() { translate([0, 0, rad_z]) radiator_collar(); }
@@ -116,9 +124,31 @@ module at_key_switch() { on_back(key_z, tube_od / 2 + saddle_min) key_switch(); 
 module at_compute_sled() { translate([0, 0, compute_z]) compute_sled(); }
 module at_processor() { translate([1.6, 0, compute_z + 14]) processor(); }
 module at_accelerator() { translate([-5.6, 0, compute_z + 12]) accelerator(); }
+module at_supply_and_fan() { translate([-0.99, 0, compute_z]) supply_and_fan(); }
+// Two bundles run up the shaft and stay apart. The interlock's own passes behind the accelerator.
+module at_safety_loom() {
+    beside = spine ? sp_key_z - 12 : min(compute_z + 245, tube_top_z - 8);
+    bay = compute_z + (spine ? 165 : 192);
+    loom(concat([[-5, 0, safety_z + ilk_z + ilk_board[1] + 4]],
+                spine ? [] : [[0, -loom_side, safety_z + 220], [0, -loom_side, (radiator ? rad_stop_z : key_z) + 14]],
+                [[notch_x, 0, compute_z - 1], [notch_x, 0, compute_z + 72]]), loom_safe[0]);
+    loom([[notch_x, 0, compute_z + 72], [notch_x, 0, bay], [0, -loom_side, beside], [0, -loom_side, tube_top_z + 2]],
+         loom_safe[1]);
+}
+module at_work_loom() {
+    loom([[5, 15.6, compute_z + 72], [5, 15.6, compute_z + 199], [0, loom_side, compute_z + 225],
+          [0, loom_side, tube_top_z + 2]], loom_work);
+}
+module at_battery_wires(n = battery_sleds) {
+    translate([0, 0, ferrule_top_z - 7]) battery_wires(battery_z + n * battery_len + 8 - ferrule_top_z + 7);
+}
 module at_heat_shoe() { translate([0, 0, compute_z + 13]) heat_shoe(); }
 module at_safety_sled() { translate([0, 0, battery_z + battery_sleds * battery_len]) safety_sled(); }
-module at_relay() { translate([-16, -12.5, battery_z + battery_sleds * battery_len + 14.3]) relay(); }
+module on_safety_sled(x, z) { translate([x, 0, battery_z + battery_sleds * battery_len + z]) children(); }
+module at_interlock_board() { on_safety_sled(ilk_x, ilk_z) interlock_board(); }
+module at_relay() { on_safety_sled(ilk_x + ilk_board[2], ilk_z + 0.8) translate([0, relay_y, 0]) relay(); }
+module at_protection_board() { on_safety_sled(-6.5 - bms_size[0], 12) protection_board(); }
+module at_main_fuse() { on_safety_sled(-16.5, 81) fuse_holder(); }
 module at_battery_sleds(n = battery_sleds) {
     for (k = [0:n - 1]) translate([0, 0, battery_z + k * battery_len]) battery_sled();
 }
@@ -153,7 +183,8 @@ module head() {
     color("#a9acb0") { at_spindle(); at_projector_cradle(); at_trunnion_pin(); }
     color("#3a3d42") { at_module_clamps(); at_filter_holder(); at_camera_bracket(); at_yoke_motor_arm(); at_yoke_bearing_arm(); at_mirror_carrier(); }
     color("#5c6670") at_projector();
-    color("#2f6b45") { at_video_board(); at_beam_camera(); }
+    color("#2f6b45") { at_video_board(); at_beam_camera(); at_head_electronics(); }
+    color("#1b1e22") { at_photodiodes(); at_filter_eye(); at_reed_switches(); }
     color("#dfe9f2") at_mirror();
     color("#54506b") at_filter_glass();
     color("#7a7d82") { at_trunnion_bearing(); at_tilt_motor(); }
@@ -169,7 +200,9 @@ module body() {
     color("#a9acb0") { at_bearing_cap(); if (!spine) at_heat_shoe(); if (legless) at_ferrule(); }
     if (legless) color("#1b1e22") { at_tip_ring(); at_contact_board(); }
     color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); if (!legless) { at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); } }
-    color("#2f6b45") { at_tof_boards(); at_ring_cameras(); at_camera_board(); at_processor(); at_accelerator(); }
+    color("#2f6b45") { at_tof_boards(); at_ring_cameras(); at_camera_board(); at_processor(); at_accelerator(); at_ring_electronics(); at_ribbon_couplers(); at_supply_and_fan(); at_interlock_board(); at_protection_board(); }
+    color("#8a5a2b") { at_work_loom(); at_main_fuse(); at_battery_wires(); }
+    color("#6b3fa0") at_safety_loom();
     color("#3f7fbf") at_cells();
     color("#b3261e") at_stop_button();
     color("#7a7d82") at_key_switch();

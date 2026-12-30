@@ -6,8 +6,10 @@
     run-mock        runs the simulated staff and prints what happens
     bench-protocol  the hand tests: list them, record results, write the page
     mindscope       the operator's screen in a browser (http://127.0.0.1:8765)
+    watch-board     reads a REAL interlock board through a serial adapter, for the electrical bench tests
 
-There are no drivers for real hardware yet, so every command uses the simulated staff and says so.
+``watch-board`` is the only command that talks to hardware. There are no other drivers yet, so the rest use the
+simulated staff and say so.
 """
 from __future__ import annotations
 
@@ -164,6 +166,27 @@ def mindscope(args: argparse.Namespace) -> int:
     return serve(port=args.port, seed=args.seed, store=args.store)
 
 
+def watch_board(args: argparse.Namespace) -> int:
+    from .serial_line import SerialLine, watch
+
+    if args.answer:
+        print("PRETENDING that masks are made and nobody is near. Only with a resistor in place of the projector.",
+              file=sys.stderr)
+    try:
+        with SerialLine(args.port) as line:
+            node = SerialLine(args.node) if args.node else None
+            try:
+                return watch(line, node, args.answer, args.seconds)
+            finally:
+                if node:
+                    node.close()
+    except KeyboardInterrupt:
+        return 0
+    except (OSError, ValueError) as e:
+        print(f"cannot use the port: {e}")
+        return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m runtime", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -192,7 +215,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("mindscope")
     p.add_argument("--port", type=int, default=8765)
     p.set_defaults(do=mindscope)
+    p = sub.add_parser("watch-board")
+    p.add_argument("port", help="the serial adapter on plug J8, for example /dev/ttyUSB0 or /dev/cu.usbserial-1")
+    p.add_argument("--answer", action="store_true", help="stand in for the staff's computer. Never with a projector")
+    p.add_argument("--node", metavar="PORT", help="a second adapter that stands in for the distance sensors")
+    p.add_argument("--seconds", type=float, help="stop by itself")
+    p.set_defaults(do=watch_board)
     args = parser.parse_args(argv)
-    if args.command not in ("bench-protocol",):
+    if args.command not in ("bench-protocol", "watch-board"):
         print(SIMULATED, file=sys.stderr)
     return args.do(args)

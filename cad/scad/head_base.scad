@@ -21,7 +21,7 @@ module head_base() {
         }
         translate([0, 0, -boss_h - 1]) hole(spindle_bore, base_t + boss_h + 2);
         // Channel that leads the flat cables out from under the projector.
-        translate([-44, -cable_slot / 2, 1.5]) cube([44, cable_slot, base_t]);
+        translate([-50, -cable_slot / 2, 1.5]) cube([50, cable_slot, base_t]);
         // Screws down into the spindle.
         for (a = hub_bolt_a) rotate(a) translate([hub_bolt_r, 0, base_t]) countersunk(3.4, 6.4, 12);
         // Screws up into the shell, hidden on the underside.
@@ -34,9 +34,11 @@ module head_base() {
         // M3 tapped holes for the projector cradle and the camera bracket.
         for (p = [[-22, -15.5], [-22, 15.5], [-22, 27], [27, -31], [27, -17]])
             translate([p[0], p[1], -1]) hole(2.5, base_t + 2);
-        // Hall sensor for the cover-open interlock.
-        translate([-shell_bolt_r - 3, -3, base_t - 2.5]) cube([6, 6, 3]);
-        translate([-shell_bolt_r + 2, -1.5, base_t - 2.5]) cube([16, 3, 3]);
+        // And for the two brackets that hold the interface board upright.
+        for (y = [-13.5, 13.5]) translate([head_board_x - 5, y, -1]) hole(2.5, base_t + 2);
+        // Two reed switches side by side under the shroud's magnet: the cover-open interlock.
+        translate([-shell_bolt_r - 3, -3.5, base_t - 3]) cube([11, 7, 4]);
+        translate([-shell_bolt_r + 7, -1.5, base_t - 3]) cube([8, 3, 4]);
     }
 }
 

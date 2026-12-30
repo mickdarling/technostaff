@@ -144,7 +144,7 @@ def _head_base(p):
             Dim("top", (p.front_x, -44.9, 0), (p.front_x, 44.9, 0), "v", "right", "sill {}"),
             Dim("top", (chord, math.sqrt(r * r - chord * chord), p.base_t), (0, r, p.base_t), "h", "top"),
             Hole("top", at(p.hub_bolt_r, 90, p.base_t), 6.4, (46, 34), "6 × Ø3.4, countersunk Ø6.4, on Ø37.5"),
-            Hole("top", (-22, 27, p.base_t), 2.5, (-54, 24), "5 × M3 tapped through"),
+            Hole("top", (-22, 27, p.base_t), 2.5, (-54, 24), "7 × M3 tapped through"),
             Hole("bottom", at(p.shell_bolt_r, 52, 0), 6.4, (34, -26), "4 × Ø3.4, countersunk, on Ø122"),
             Hole("bottom", (9, -55.5, 0), 6.4, (52, 14), "4 × Ø3.4, countersunk, yoke arms"),
             Dim("bottom", (0, 24.3, -p.boss_h), (0, -24.3, -p.boss_h), "v", "left", "boss Ø{}"),
@@ -262,10 +262,11 @@ def _filter_holder(p):
             Hole("top", (-p.mod_pivot_base - 2.5, 22, p.body_h), 2.7, (-26, 16), "2 × Ø2.7"),
             Hole("bottom", (0, p.glass_y, 0.9), 21, (40, -26), "Ø21 clear"),
             Dim("A", (-14.8, p.glass_y, 0), (-14.8, p.glass_y, p.body_h), "v", "left"),
-            Note("A", seat, (26, 18), "seat Ø25.4 tilted 5°, 25 × 3 mm OD 0.5 glass"),
+            Note("A", seat, (26, 18), f"seat Ø25.4 tilted 5°, 25 × {p.filter_t:g} mm OD 0.5 glass"),
             Dim("right", (14.8, -13.2, -3), (14.8, -13.2, 0), "v", "left", "skirt {}"),
         ),
         notes=("Bond the glass all round, then fit two 2 × 20 mm pins above it.",
+               "Two photodiodes go in from the bore, the filter sensor from behind. Pot both in black epoxy.",
                "Print black, 100 % infill: this part must not leak light."))
 
 
@@ -386,7 +387,7 @@ def _camera_ring(p):
             Note("right", at(p.body_r, 45, p.port_h - 9 - 8), (24, -14), "4 cones Ø5 to Ø15, 850 nm"),
             Dim("A", (-23.5, 0, p.socket), (23.5, 0, p.socket), "h", "bottom", "Ø{}"),
         ),
-        notes=("The two grooves take the 55 × 65 mm four-camera board.",))
+        notes=("Two pairs of grooves: the 55 × 65 mm four-camera board, and the 52 × 40 mm interface board.",))
 
 
 def _camera_core(p):
@@ -430,19 +431,20 @@ def _battery_sled(p):
 def _safety_sled(p):
     w0, w1 = p.web_x, p.web_x + p.web_t
     return Sheet(
-        views=(("right", "front", "iso"), ("top", "A")), cuts={"A": ("z", 72)},
+        views=(("right", "left", "iso"), ("top", "A")), cuts={"A": ("z", 72)},
         marks=(
             Dim("right", (0, p.sled_r, 0), (0, p.sled_r, p.safety_len), "v", "right"),
-            Dim("right", (w1, -p.relay[1] / 2 - 0.3, 30), (w1, p.relay[1] / 2 + 0.3, 30), "h", "bottom",
-                "{} relay"),
-            Dim("right", (w1, 0, p.relay_z), (w1, 0, p.relay_z + p.relay[0] + 0.6), "v", "left"),
-            Hole("right", (w1, 7.6, 119), 2.2, (28, 14), "4 × Ø2.2, controller ties"),
-            Hole("right", (w1, 15, 84), 3.2, (22, -12), "2 × Ø3.2, fuse"),
-            Dim("top", (0, -p.sled_r, p.safety_len), (0, p.sled_r, p.safety_len), "v", "left", "Ø{}"),
+            Hole("right", (p.ilk_x, p.boss_y, p.boss_z[1]), 2.1, (28, 14), "4 × Ø2.1, M2.5 self-tapping"),
+            Dim("right", (p.ilk_x, -p.boss_y - 1.05, p.boss_z[0]), (p.ilk_x, -p.boss_y - 1.05, p.boss_z[1]), "v",
+                "left", "{} interlock board"),
+            Note("left", (w0, 4, p.strap_z[0] + 12), (22, 10), "protection board, two straps"),
+            Note("left", (w0, 4, p.fuse_z[0] + 12), (22, 10), "main fuse, two ties"),
+            Dim("top", (0, -p.sled_r, p.safety_len - 20), (0, p.sled_r, p.safety_len - 20), "v", "left", "Ø{}"),
             Hole("top", (11, 8.5, p.disc_t), 9, (28, 14), "2 cable notches with tie slots"),
             Dim("A", (w0, 0, 72), (w1, 0, 72), "h", "bottom", "web {}"),
         ),
-        notes=("Strain relief: tie every cable to the disc before it reaches a connector.",))
+        notes=("Strain relief: tie every cable to the disc before it reaches a connector.",
+               "The four bosses' faces lie within 0.2 of one plane."))
 
 
 def _compute_sled(p):
@@ -454,10 +456,12 @@ def _compute_sled(p):
             Hole("right", (w1, 16.5, p.carrier_z + 51.5), 2.7, (26, 10), "4 × Ø2.7 on 33 × 48, processor"),
             Dim("right", (w1, -16.5 - 1.35, p.carrier_z + 3.5), (w1, -16.5 - 1.35, p.carrier_z + 51.5), "v",
                 "left"),
-            Hole("right", (w1, 10.6, 104), 2.2, (26, 8), "8 × Ø2.2, two regulators"),
-            Hole("right", (w1, 0, 180), 20, (34, 12), "Ø20, 30 mm fan"),
+            Hole("right", (w1, 7.6, 104), 2.2, (30, 8), "4 × Ø2.2, 5 V regulator"),
+            Hole("right", (w1, p.fan_y, 180), 20, (34, 12), "Ø20, 30 mm fan"),
             Dim("top", (0, -p.sled_r, p.compute_len), (0, p.sled_r, p.compute_len), "v", "left", "Ø{}"),
             Hole("top", (-13, 9, p.disc_t), 8, (-24, 14), "2 × Ø8, air"),
+            Note("top", (p.notch_x + p.notch_d / 2, 0, p.disc_t), (-30, -14),
+                 f"notch {p.notch_d:g}, interlock's wiring"),
             Dim("A", (p.web_x, 0, 60), (w1, 0, 60), "h", "bottom", "web {}"),
         ),
         notes=("Strain relief: tie every cable to the disc before it reaches a connector.",))
@@ -563,11 +567,12 @@ def _switch_saddle(p):
         views=(("top", "right", "A", "iso"),), cuts={"A": ("y", 0)},
         marks=(
             Dim("top", (0, -r, h - 0.6), (0, r, h - 0.6), "v", "left", "Ø{}"),
-            Hole("top", (0, 0, h), p.switch_d, (62, 30), "Ø16.2 through"),
+            Hole("top", (0, 0, h), p.saddle_tap, (62, 30), "M16 × 1 through, tap drill Ø15"),
             Dim("right", (0, r, 0), (0, r - 0.6, h), "v", "right"),
-            Dim("A", (p.switch_d / 2, 0, p.crest), (p.switch_d / 2, 0, h), "v", "right", "{} at the crest"),
+            Dim("A", (p.saddle_tap / 2, 0, p.crest), (p.saddle_tap / 2, 0, h), "v", "right", "{} at the crest"),
         ),
-        notes=("Underside R25.4, to sit on the shaft.",))
+        notes=("Underside R25.4, to sit on the shaft. Bonded on with toughened epoxy and 0.1 mm glass beads.",
+               "Measure the switch's thread before tapping. Hard anodise, type III, before the thread is cut."))
 
 
 def _shaft_tube(p):
@@ -749,6 +754,7 @@ def _ferrule(p):
             Dim("A", (-plug, 0, top - 1), (plug, 0, top - 1), "h", "top", "plug Ø{}"),
             Dim("A", (-bore, 0, p.floor_t), (bore, 0, p.floor_t), "h", "bottom", "bore Ø{}"),
             Dim("A", (r, 0, p.shoulder), (r - 1, 0, 0), "v", "right"),
+            Note("A", (bore + 2, 0, top - 4), (-34, 12), f"counterbore Ø{2 * bore + 4:g} × 8, wiring"),
             Dim("A", (-bore, 0, p.floor_t), (1 - r, 0, 0), "v", "left", "floor {}"),
         ),
         notes=(f"Turned from Ø2 in bar. The rubber ring, Ø{p.tip_od:g} × Ø{p.tip_id:g} × {p.tip_t:g}, is glued to "
@@ -841,8 +847,8 @@ PARTS = [
     Part("ballast_ring", "f", "Ballast ring", "steel", "cut", _ballast_ring, qty=2, fit="±0.2"),
     Part("service_endcap", "f", "Service and charging cap", "asa_black", "print", _service_endcap, infill=0.6,
          supports="in the socket well only", fit="Plug Ø46.6 +0/-0.2", bed="outer face down"),
-    Part("switch_saddle", "e", "Switch saddle", "asa_black", "print", _switch_saddle, qty=2, lay=(180, 0),
-         infill=1.0, fit="Bore ±0.2", bed="seat down"),
+    Part("switch_saddle", "e", "Switch saddle", "al6061", "cnc", _switch_saddle, qty=2, lay=(180, 0),
+         fit="Thread 6H, underside R25.4 +0.1/0"),
     Part("shaft_tube", "e", "Shaft tube", "al6061", "stock", _shaft_tube, fit="Holes ±0.2",
          instead="2 × 0.049 in tube for the light staff"),
     Part("radiator_collar", "g", "Finned radiator collar", "al6061", "cnc", _radiator_collar,

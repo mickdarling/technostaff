@@ -2,7 +2,7 @@
 """Build every fabricated part of the staff from ``cad/scad``.
 
     python3 cad/generate_parts.py              # everything, about 30 s on a laptop
-    python3 cad/generate_parts.py spindle      # one or more parts, no renders
+    python3 cad/generate_parts.py spindle      # one or more parts and their manifest entries, no renders
 
 Writes, with the Python standard library only:
 
@@ -119,14 +119,18 @@ def main(argv: list[str] | None = None) -> int:
     for name, m in manifest.items():
         size = " x ".join(f"{v:g}" for v in m["size_mm"])
         print(f"{name:18s} {m['quantity']} x {m['mass_g']:7.1f} g   {size}")
-    if not args.parts:
+    listed = args.out / "manifest.json"
+    if args.parts and listed.exists():
+        listed.write_text(json.dumps(json.loads(listed.read_text(encoding="utf-8")) | manifest, indent=1) + "\n",
+                          encoding="utf-8")
+    elif not args.parts:
         from cad import pictures
 
         with ProcessPoolExecutor(max_workers=workers) as pool:
             (args.out / "drawings" / "assembly.svg").write_text(pictures.arrangement(pool), encoding="utf-8")
             (args.out / "drawings" / "thermal_spine.svg").write_text(pictures.spine_sheet(pool), encoding="utf-8")
             pictures.render_all(pool, args.out / "renders")
-            (args.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+            listed.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     print(f"{len(names)} parts, all closed, in {time.perf_counter() - begun:.0f} s: {args.out}")
     return 0
 
