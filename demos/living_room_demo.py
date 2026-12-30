@@ -45,14 +45,14 @@ from mapping.lens import Beam, Lens, View
 from mapping.projector_output import OscFeed, PngFolder, Show, Shown, Sink, Stats, run
 from mapping.raster import BACKENDS, Raster, Texture, number, paint
 from mapping.scene import Detail, Panel, hall, write
-from mapping.webcam_eye_tracker import TRACKERS, SyntheticTracker
+from mapping.webcam_eye_tracker import TRACKERS, EyeTrackerBackend, SyntheticTracker
 from runtime.demo_rig import PROJECTORS, TIERS, DemoRig, face_angle, placed
 from sim import foveated_projection as study
 from sim.parallax import FRONT, Wall
 from sim.vec import Vec, add, angle_between, dist, scale, sub, unit
 
 from . import steps
-from .gear import Gear, MadeUpGear, middle_between, stroll, tracker_for
+from .gear import Gear, MadeUpGear, guard_for, middle_between, passer, stroll, tracker_for
 
 SIMULATED = "SIMULATED: made-up room, made-up viewer. This says nothing about your projector."
 
@@ -136,12 +136,14 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
     """The demo itself: tracker, show, window, and whatever else wants the pictures."""
     for line in rig.cautions():
         say(f"note: {line}.")
-    tracker = tracker_for(rig, gear)
-    show = rig.show(tracker)
+    trackers: list[EyeTrackerBackend] = []
     sinks: list[Sink] = []
     screen = None
     feed = None
     try:
+        trackers.append(tracker_for(rig, gear))
+        trackers += guard_for(rig, gear)
+        show = rig.show(trackers[0], guards=trackers[1:])
         if not args.no_window:
             screen = gear.screen(rig)
             sinks.append(screen)
@@ -163,7 +165,8 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
         lag = rig.projector_lag if rig.projector_lag is not None else rig.the_projector().lag
         stats = run(show, sinks, args.seconds, args.rate, lag, each, gear.now, gear.wait)
     finally:
-        tracker.close()
+        for tracker in trackers:
+            tracker.close()
         for sink in sinks:
             sink.close()
         if feed:
@@ -209,7 +212,7 @@ def simulate(rig: DemoRig, folder: Path, seconds: float = 8.0, width: int = 640,
     p = rig.the_projector()
     small = replace(rig, custom={**_fields(p), "width": 320, "height": round(320 * p.height / p.width)})
     room = MadeUpGear(small)
-    got = steps.scan(small, room.screen(small), room, lambda s: None, stride=1)
+    got = steps.scan(small, room.screen(small), room, lambda s: None)
     true = room.beam.wall_to_pixel(rig.wall)
     miss = 0.0
     for u in (0.1, 0.5, 0.9):
@@ -261,13 +264,22 @@ def simulate(rig: DemoRig, folder: Path, seconds: float = 8.0, width: int = 640,
     sheet([[(f"sent at {now:.1f} s", picture),
             (f"seen from {_where(rig, eye)}", as_seen(beam, rig.wall, picture, eye))] for now, picture, eye in shots],
           folder / "walk.png")
+    # And somebody steps in front of the projector and looks back at it, seen by the camera that stands beside it.
+    step_in = passer(rig)
+    guard = SyntheticTracker(step_in, TRACKERS["webcam"], placed(rig.room_camera["at"]), seed=2)
+    late = replace(rig, draw_width=width).show(SyntheticTracker(path, rig.traits(), seen_from, seed=3), guards=[guard])
+    shown = [late.frame(k / 4) for k in range(9)][-1]
+    shown.picture.save(folder / "in_the_beam.png")
     eyes.sort()
     out = {"scan_mm": 1e3 * miss, "eye_cm": 1e2 * eyes[len(eyes) // 2], "eye_cm_95": 1e2 * eyes[int(0.95 * len(eyes))],
-           "untracked_cm": 1e2 * sorted(still)[len(still) // 2], "dark": max(dark)}
+           "untracked_cm": 1e2 * sorted(still)[len(still) // 2], "dark": max(dark),
+           "dark_in_beam": shown.dark}
     say(f"Tracking ({rig.traits().name}): the picture was drawn {out['eye_cm']:.1f} cm from where the eyes were, "
         f"{out['eye_cm_95']:.1f} cm at worst. Without tracking it would have been {out['untracked_cm']:.0f} cm.")
-    say(f"Dark for the viewer's eyes: at most {100 * out['dark']:.0f} % of the picture.")
-    say(f"Pictures: {folder / 'walk.png'}" + (f" and {folder / 'projected.mp4'}" if film else ""))
+    say(f"Dark for eyes: {100 * out['dark']:.0f} % of the picture while the viewer stays behind the projector, "
+        f"{100 * out['dark_in_beam']:.0f} % when somebody steps in front of it and looks back.")
+    say(f"Pictures: {folder / 'walk.png'}, {folder / 'in_the_beam.png'}"
+        + (f" and {folder / 'projected.mp4'}" if film else ""))
     return out
 
 
@@ -500,7 +512,7 @@ def places(texts: Sequence[str] | None, rig: DemoRig) -> list[Vec]:
     """The spots to stand on, as given or two good ones."""
     if not texts:
         right, out, up = rig.sofa
-        return [placed((right - 0.5, out, up)), placed((right + 0.5, 0.8 * out, up))]
+        return [placed((right - 0.5, out, up)), placed((right + 0.5, out + 0.4, up))]
     got = []
     for text in texts:
         try:
@@ -558,7 +570,8 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
             rig.projector = args.projector
         rig.save(file)
         say(f"{file} written. Mark the picture's corners on the wall: {rig.picture[0]:.2f} m apart across, "
-            f"{rig.picture[1]:.2f} m up. Put the projector's lens {rig.lens[1]:.2f} m from the wall.")
+            f"{rig.picture[1]:.2f} m up, the lower two {TIERS[rig.tier].mark:.2f} m above the floor. Put the "
+            f"projector's lens {rig.lens[1]:.2f} m from the wall and the sofa behind it.")
         say("Then measure where the lens, the eye camera and the sofa really are and correct them in the file.")
         return 0
 
@@ -590,6 +603,9 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
             got = steps.scan(rig, screen, gear, say, args.mesh is not None, settle=args.settle)
             say(f"{got.spots} spots read, {100 * got.flat:.0f} % of them on one flat wall, "
                 f"{got.error:.1f} pixels of error.")
+            if rig.guard is None:
+                say('This camera\'s place is known now. Leave it there and put "guard": "webcam" in the file, and it '
+                    "keeps eyes in the beam dark.")
             for remark in got.remarks(rig.the_projector().throw):
                 say(f"note: {remark}.")
             if got.mesh and args.mesh:

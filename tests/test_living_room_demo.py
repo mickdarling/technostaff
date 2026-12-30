@@ -8,7 +8,7 @@ import pytest
 
 from demos import living_room_demo as demo
 from demos import steps
-from demos.gear import MadeUpGear, stroll, tracker_for
+from demos.gear import MadeUpGear, passer, stroll, tracker_for
 from mapping import structured_light_live as sl
 from mapping import webcam_eye_tracker as wt
 from mapping.adapters import osc
@@ -70,6 +70,7 @@ def test_new_writes_a_file_and_never_over_an_old_one(tmp_path):
     file, gear = tmp_path / "room.json", MadeUpGear(room())
     code, text = play_new(file, gear, "--tier", "medium", "--width", "2.0")
     assert code == 0 and "2.00 m apart across, 1.12 m up" in text and "1.07 m from the wall" in text
+    assert "1.05 m above the floor" in text
     assert DemoRig.load(file).tier == "medium"
     code, text = play_new(file, gear)
     assert code == 2 and "there already" in text and DemoRig.load(file).tier == "medium"
@@ -116,7 +117,7 @@ def test_arrow_keys_steer_the_cross_onto_the_marks(file):
     code, text = play(file, "align", gear=gear)
     assert code == 0 and "updated" in text
     rig = DemoRig.load(file)
-    middle = (1.1, 0.6)
+    middle = (0.85, 0.5)
     assert math.dist(apply(rig.beam().wall_to_pixel(rig.wall), middle),
                      apply(gear.beam.wall_to_pixel(rig.wall), middle)) < 0.8  # whole pixels only
 
@@ -148,8 +149,8 @@ def test_the_grid_agrees_with_a_tape_measure(file):
     beam = renderer.beam.scaled(640, 360)
     renderer.beam = beam
     picture = renderer.picture(placed(rig.sofa))
-    # On a bright line 0.5 m and 1.5 m from the left, between them on nothing.
-    for u, bright in ((0.5, True), (1.5, True), (0.55, False), (1.45, False)):
+    # On a bright line 0.5 m and 1.0 m from the left, between them on nothing.
+    for u, bright in ((0.5, True), (1.0, True), (0.55, False), (1.45, False)):
         x, y = beam.pixel(rig.wall.point(u, 0.45))
         row = [max(picture.pixel(int(x) + k, int(y))) for k in range(-1, 2)]
         assert (max(row) > 120) == bright, u
@@ -161,19 +162,16 @@ def test_the_grid_agrees_with_a_tape_measure(file):
 # --- setting up with a camera -----------------------------------------------------------------------------------
 
 def test_a_scan_finds_projector_and_camera_and_writes_the_room(file, tmp_path):
-    rig = DemoRig.load(file)
-    rig.room_camera["field"] = 69.2  # measured, corner to corner
-    rig.save(file)
-    gear = MadeUpGear(rig, size=(160, 90))
+    gear = MadeUpGear(DemoRig.load(file), size=(160, 90))
     code, text = play(file, "scan", "--mesh", str(tmp_path / "room.obj"), gear=gear)
     assert code == 0, text
     rig = DemoRig.load(file)
-    for spot in ((0.2, 0.2), (1.1, 0.6), (2.0, 1.1)):
+    for spot in ((0.2, 0.2), (0.85, 0.5), (1.5, 0.8)):
         lit = apply(rig.beam().wall_to_pixel(rig.wall), spot)
         back = gear.wall.coordinates(gear.wall.meet(gear.beam.origin, gear.beam.ray(*lit)))
         assert math.dist(back, spot) < 0.012  # a projector pixel is 15 mm wide here
     view = rig.view(rig.room_camera)
-    assert "100 % of them on one flat wall" in text and "note: " not in text
+    assert "100 % of them on one flat wall" in text and "note: " not in text and '"guard": "webcam"' in text
     assert (tmp_path / "room.obj").read_text().count("\nf ") > 300
     assert turned_by(view.axes, gear.view.axes) < math.radians(0.2)
     assert dist(view.origin, gear.view.origin) < 0.01
@@ -253,7 +251,7 @@ class Portrait(MadeUpGear):
 
 def test_standing_on_two_marks_shows_where_the_eye_camera_faces(file):
     rig = DemoRig.load(file)
-    true = rig.view({**rig.eye_camera, "toward": [1.45, 2.6, 1.25]})  # seven degrees off, and nobody knows
+    true = rig.view({**rig.eye_camera, "toward": [1.20, 3.3, 0.35]})  # eight degrees off, and nobody knows
     spots = demo.places(None, rig)
     gear = Portrait(rig, true, lambda t: spots[0] if t < 6.5 else spots[1], pupils=0.066)
     code, text = play(file, "stand", gear=gear)
@@ -280,9 +278,37 @@ def test_the_demo_runs_with_a_webcam_from_end_to_end(file, tmp_path):
     code, text = play(file, "run", "--seconds", "5.5", "--rate", "10", "--png", str(tmp_path / "png"), "--every", "20",
                       gear=gear)
     assert code == 0, text
-    assert "10 a second" in text and "viewer 2." in text and "note: delays are assumed" in text
+    assert "10 a second" in text and "viewer 3.1 m away" in text and "note: delays are assumed" in text
     assert len(list((tmp_path / "png").glob("*.png"))) == 3
     assert gear.lit.shown[-1][1].width == 64
+
+
+def test_the_camera_beside_the_projector_darkens_the_picture_for_whoever_looks_into_it(file):
+    """The eye camera sees nobody. The guard sees a face in the beam, and its light goes out."""
+    rig = DemoRig.load(file)
+    rig.guard = "webcam"
+    rig.save(file)
+    face = passer(rig)(0.0)
+    middle = tuple(0.5 * (a + b) for a, b in zip(*face[:2]))
+
+    class Two(Portrait):
+        asked = 0
+
+        def finder(self, name):
+            self.asked += 1
+            return super().finder(name) if self.asked == 2 else lambda picture: []
+
+    gear = Two(rig, rig.view(rig.room_camera), lambda t: middle)
+    assert play(file, "run", "--seconds", "1.5", "--rate", "10", gear=gear)[0] == 0
+    beam = rig.renderer().beam
+    for eye in face[:2]:
+        x, y = beam.pixel(eye)
+        assert max(gear.lit.shown[-1][1].pixel(int(x), int(y))) == 0
+    rig.guard = None
+    rig.save(file)
+    gear = Two(rig, rig.view(rig.room_camera), lambda t: middle)
+    assert play(file, "run", "--seconds", "1.5", "--rate", "10", gear=gear)[0] == 0
+    assert max(gear.lit.shown[-1][1].pixel(int(x), int(y))) > 0
 
 
 @pytest.mark.parametrize("tracker", ["webcam", "infrared"])
@@ -384,6 +410,7 @@ def test_the_simulation_goes_through_the_whole_afternoon(tmp_path):
 def test_tracking_is_worth_it(tmp_path):
     got = demo.simulate(DemoRig.for_tier("small"), tmp_path, 5.0, 64, say=Heard())
     assert got["scan_mm"] < 5.0
+    assert got["dark"] == 0.0 and 0.2 < got["dark_in_beam"] < 0.8
     assert got["eye_cm"] < 5.0 < 0.2 * got["untracked_cm"]
 
 
@@ -399,7 +426,7 @@ def test_the_viewer_sees_straight_lines_where_the_scene_has_them():
     """A white picture on the wall, looked at from the side: only the wall is lit."""
     rig = room()
     beam = rig.renderer().beam
-    seen = demo.as_seen(beam, rig.wall, Raster(beam.width, beam.height, fill=(255, 255, 255)), (2.2, -2.4, 1.0), 160)
+    seen = demo.as_seen(beam, rig.wall, Raster(beam.width, beam.height, fill=(255, 255, 255)), (1.7, -2.4, 0.6), 160)
     lit = sum(v > 200 for v in seen.data[::3]) / (160 * 90)
     assert 0.2 < lit < 0.8 and seen.pixel(1, 1) == (26, 24, 22)
 
@@ -434,4 +461,4 @@ def test_a_film_or_picture_folder_is_a_sink_like_any_other(file):
 
 def test_the_set_up_file_is_plain_json(file):
     raw = json.loads(file.read_text())
-    assert raw["tracker"] == "webcam 60" and raw["picture"] == [2.2, 1.238]
+    assert raw["tracker"] == "webcam 60" and raw["picture"] == [1.7, 0.956]

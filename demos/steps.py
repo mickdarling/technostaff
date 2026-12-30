@@ -153,9 +153,12 @@ class Scanned:
         return out
 
 
-def scan(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, mesh: bool = False, stride: int = 4,
+def scan(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, mesh: bool = False, across: int = 320,
          settle: float = 0.25) -> Scanned:
-    """Stripes on the wall, tags on the four marks, one camera anywhere in front of it."""
+    """Stripes on the wall, tags on the four marks, one camera anywhere in front of it.
+
+    About ``across`` camera pixels are read in every row, however many it has.
+    """
     p = rig.the_projector()
     camera = gear.camera(rig.room_camera)
     try:
@@ -191,6 +194,7 @@ def scan(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, mesh: bool 
         pictures = sl.capture(patterns, Screenful, camera, settle, 1, gear.wait, progress)
     finally:
         camera.close()
+    stride = max(1, round(first.width / across))
     matches = sl.decode(patterns, pictures, stride)
     fit = sl.flat_wall(matches)
     seen = [_middle(tags[k]) for k in range(4)]
@@ -231,7 +235,7 @@ def lag(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, seconds: flo
         gear.wait(1.0)
         plan, began = sl.flicker(seconds), gear.now()
         switches: list[float] = []
-        seen: list[tuple[float, float]] = []
+        seen: list[tuple[float, bytes]] = []
         while gear.now() - began < seconds:
             due = sum(t <= gear.now() - began for t in plan)
             if due > len(switches):  # one change at a time, at the moment it is really sent
@@ -239,13 +243,13 @@ def lag(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, seconds: flo
                 screen.show(bright if len(switches) % 2 else dark)
             got = camera.newest()
             if got and (not seen or got[0] > seen[-1][0]):
-                seen.append((got[0], _brightness(got[1])))
+                seen.append((got[0], _spots(got[1])))
             if screen.pressed() == "escape":
                 raise Stopped
             gear.wait(0.002)
     finally:
         camera.close()
-    whole, fits = sl.measure_lag(switches, seen)
+    whole, fits = sl.measure_lag(switches, _flickering(seen))
     if fits < 0.7:
         raise ValueError(f"the flicker was seen too faintly to be measured (fit {fits:.2f} of 1). Darken the room, "
                          "and let the picture fill the camera's view")
@@ -255,9 +259,26 @@ def lag(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, seconds: flo
     return whole, fits
 
 
-def _brightness(picture: Raster) -> float:
-    some = picture.data[1::3 * 97]  # the green of every 97th pixel is plenty
-    return sum(some) / len(some)
+def _spots(picture: Raster, across: int = 24, down: int = 14) -> bytes:
+    """The green of a few hundred pixels, evenly spread."""
+    w, h = picture.width, picture.height
+    return bytes(picture.data[3 * (int((j + 0.5) * h / down) * w + int((i + 0.5) * w / across)) + 1]
+                 for j in range(down) for i in range(across))
+
+
+def _flickering(seen: Sequence[tuple[float, bytes]]) -> list[tuple[float, float]]:
+    """Mean brightness of the tenth of all spots that change the most: the wall may fill only a part of the view."""
+    if not seen:
+        return []
+    count = len(seen)
+
+    def change(k: int) -> float:
+        values = [s[k] for _, s in seen]
+        mean = sum(values) / count
+        return sum((v - mean) ** 2 for v in values)
+
+    best = sorted(range(len(seen[0][1])), key=change, reverse=True)[:max(1, len(seen[0][1]) // 10)]
+    return [(t, sum(s[k] for k in best) / len(best)) for t, s in seen]
 
 
 def stand(rig: DemoRig, spots: Sequence[Vec], screen: Screen | None, gear: Gear, say: Say = print,

@@ -11,11 +11,11 @@ from typing import Any, Protocol
 from mapping.adapters import models
 from mapping.adapters.displays import Display, displays, projector_among
 from mapping.homography import Point
-from mapping.lens import Beam, Lens, View
+from mapping.lens import Beam, View
 from mapping.raster import Raster
 from mapping.synthetic import FakeCamera, FakeRoom, FakeScreen, Surface
-from mapping.webcam_eye_tracker import EyeTrackerBackend, Face, InBackground, PictureSource, open_tracker
-from runtime.demo_rig import DemoRig, placed
+from mapping.webcam_eye_tracker import TRACKERS, EyeTrackerBackend, Face, InBackground, PictureSource, open_tracker
+from runtime.demo_rig import UNMEASURED, DemoRig, placed
 from sim.parallax import Wall
 from sim.vec import Vec, add, scale
 
@@ -92,7 +92,7 @@ def stroll(rig: DemoRig, reach: float = 0.6, period: float = 8.0) -> Callable[[f
     """Somebody who does not exist walks slowly from side to side in front of the sofa and looks at the page."""
     x, y, z = placed(rig.sofa)
     wide, high = rig.picture
-    page = (0.5 * wide, 0.75, 0.58 * high)
+    page = (0.5 * wide, 0.75, 0.58 * high)  # y grows into the wall
 
     def at(t: float) -> tuple[Vec, Vec, Vec]:
         turn = 2.0 * math.pi * t / period
@@ -100,6 +100,24 @@ def stroll(rig: DemoRig, reach: float = 0.6, period: float = 8.0) -> Callable[[f
         return (eye[0] + 0.0315, eye[1], eye[2]), (eye[0] - 0.0315, eye[1], eye[2]), page
 
     return at
+
+
+def passer(rig: DemoRig, share: float = 0.6) -> Callable[[float], tuple[Vec, Vec, Vec]]:
+    """Somebody who does not exist stands in the beam, this far along it, and looks straight at the projector."""
+    lens = placed(rig.lens)
+    spot = (0.4 * rig.picture[0], 0.0, 0.7 * rig.picture[1])
+    x, y, z = (a + share * (b - a) for a, b in zip(lens, spot))
+    return lambda t: ((x - 0.0315, y, z), (x + 0.0315, y, z), lens)
+
+
+def guard_for(rig: DemoRig, gear: Gear) -> list[EyeTrackerBackend]:
+    """The room camera, still beside the projector after the scan, watching for eyes in the beam."""
+    if rig.guard is None:
+        return []
+    finder = gear.finder("yunet")
+    return [gear.aside(open_tracker(rig.guard, source=gear.camera(rig.room_camera), finder=finder,
+                                    view=rig.view(rig.room_camera), pupils=1e-3 * rig.pupils,
+                                    delay=TRACKERS[rig.guard].delay + UNMEASURED))]
 
 
 def tracker_for(rig: DemoRig, gear: Gear) -> EyeTrackerBackend:
@@ -167,8 +185,9 @@ class MadeUpGear(Gear):
         around = Wall(add(self.wall.corner, (-margin, 0.0, -margin)), self.wall.right, self.wall.up,
                       self.wall.width + 2.0 * margin, self.wall.height + 2.0 * margin)
         self.room = FakeRoom([Surface(around)], self.beam)
-        self.view = View.toward(Lens.from_field(*size, math.radians(62.0)), add(placed(rig.sofa), (0.35, 0.3, 0.1)),
-                                self.wall.point(0.5 * self.wall.width, 0.5 * self.wall.height))
+        asked = rig.view(rig.room_camera)  # the camera is not quite where the file has it either
+        self.view = View.toward(asked.lens.scaled(*size), add(asked.origin, (0.06, -0.10, 0.05)),
+                                self.wall.point(0.48 * self.wall.width, 0.5 * self.wall.height))
         self.spots = rig.spots
         self.lit = MadeUpScreen(p.width, p.height, self.now, screen_lag)
         self.lit.keys = []

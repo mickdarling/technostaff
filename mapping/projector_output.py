@@ -99,6 +99,10 @@ class Show:
 
     With nobody in sight the picture dims to ``waiting``. For a projector that could harm an eye that must be
     0: a tracker that has lost someone cannot tell an empty room from a face it does not see.
+
+    ``tracker`` watches the people who look at the wall. The light meets the eyes of people who look the other
+    way, back at the projector, and that camera sees only the backs of their heads. ``guards`` are trackers that
+    look along the beam. They keep eyes dark and have no say in the picture.
     """
 
     renderer: OffAxisRenderer
@@ -112,6 +116,7 @@ class Show:
     core: float = math.radians(5.0)
     feather: float = math.radians(4.0)
     slack: float = 0.02
+    guards: Sequence[EyeTrackerBackend] = ()
     fixed: Vec | None = None  # draw for this place whoever moves, to see what the tracking adds. Eyes stay dark
     audience: Audience = field(init=False)
     _eye: Vec | None = None
@@ -123,6 +128,7 @@ class Show:
 
     def __post_init__(self) -> None:
         self.audience = Audience(self.tracker.traits, slack=self.slack)
+        self._guarded = [(g, Audience(g.traits, slack=self.slack)) for g in self.guards]
 
     def _drawn_for(self, viewers: Sequence[Viewer], step: float) -> Vec:
         """Where to draw from. A change of viewer slides over a third of a second instead of jumping."""
@@ -171,6 +177,9 @@ class Show:
             picture = self.renderer.picture(eye)
         fade(picture, self._level)
         balls = self.audience.dark(now, self.lead, self.renderer.beam.origin, self.hold)
+        for guard, passers in self._guarded:
+            passers.see(guard.poll(now))
+            balls += passers.dark(now, self.lead, self.renderer.beam.origin, self.hold)
         spans = cone_spans(self.renderer.beam, balls)
         darken(picture, spans)  # last of all
         return Shown(picture, eye, viewers, balls, dark_part(self.renderer.beam, spans), self._level, aim, core)

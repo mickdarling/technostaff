@@ -75,7 +75,8 @@ SMALL_PROJECTOR = Projector("Optoma HD146X", 1920, 1080, 1.47, 1.16, 3600.0, 0.0
                             "lamp projector; no risk group found, taken as RG2")
 MEDIUM_PROJECTOR = Projector("Optoma GT2400HDR", 1920, 1080, 0.496, 1.16, 4200.0, 0.0167, "RG2", False,
                              "laser phosphor; no risk group found, taken as RG2")
-LARGE_PROJECTOR = Projector("XGIMI TITAN Noir Max", 3840, 2160, 0.98, 1.16, 5105.0, 0.010, "RG2", False,
+# Its lens can be shifted up and down, so the offset is a choice: this one lets it stand on a coffee table.
+LARGE_PROJECTOR = Projector("XGIMI TITAN Noir Max", 3840, 2160, 0.98, 0.85, 5105.0, 0.010, "RG2", False,
                             "RGB laser; no class or risk group found, taken as RG2. Read the label before use")
 
 C920 = Camera("Logitech C920x", 1280, 720, 30.0, 78.0)
@@ -95,21 +96,23 @@ class Tier:
     eye_camera: Camera
     tracker: str
     picture: float  # m, the width to start with
+    mark: float  # m, the two lower marks above the floor
     interlock: bool
     minutes: int  # from unpacked to running, estimated for a first time
 
 
 TIERS = {
     "small": Tier("small", "one afternoon, parts from a shop, the computer you have", SMALL_PROJECTOR, C920, C922,
-                  "webcam 60", 2.2, False, 120),
+                  "webcam 60", 1.7, 1.00, False, 120),
     "medium": Tier("medium", "a careful bench for the Gen 1 staff: short throw, faster camera", MEDIUM_PROJECTOR, B0332,
-                   B0332, "global shutter", 2.6, False, 180),
+                   B0332, "global shutter", 2.2, 1.05, False, 180),
     "large": Tier("large", "bright, 4K, tracked at 120 Hz, ready for a film camera", LARGE_PROJECTOR, D455F,
-                  D455F, "infrared", 3.4, True, 480),
+                  D455F, "infrared", 3.4, 0.45, True, 480),
 }
 PROJECTORS = {p.name: p for p in (SMALL_PROJECTOR, MEDIUM_PROJECTOR, LARGE_PROJECTOR)}
 
 SPARE = 1.08  # the projected picture is this much larger than the marks, so that all four are lit
+SEATED = 1.15  # m, eyes of someone on a sofa above the floor
 UNMEASURED = 0.030  # s added to a camera's assumed delay until ``lag`` has been run
 
 
@@ -123,23 +126,25 @@ class DemoRig:
     tracker: str = "webcam 60"  # the one word to change: see mapping/webcam_eye_tracker.py, TRACKERS
     projector: str = SMALL_PROJECTOR.name
     custom: dict[str, Any] | None = None  # a projector that is not in the list, with Projector's own fields
-    picture: list[float] = field(default_factory=lambda: [2.2, 1.24])  # m, between the marks: across, up
+    picture: list[float] = field(default_factory=lambda: [1.7, 0.956])  # m, between the marks: across, up
     marks: list[list[float]] | None = None  # the four marks if they are not quite square, from ``quadrangle``
-    lens: list[float] = field(default_factory=lambda: [1.1, 3.49, -0.263])  # the front of the projector's lens
+    lens: list[float] = field(default_factory=lambda: [0.85, 2.7, -0.203])  # the front of the projector's lens
     to_pixel: list[list[float]] | None = None  # metres on the wall to projector pixels; ``align`` or ``scan``
     draw_width: int = 1280  # pixels drawn; the projector stretches them. Less is quicker
     display: int | None = None  # which display is the projector; None: the only one that is not the main one
     projector_lag: float | None = None  # s; ``lag`` measures it
     camera_delay: float | None = None  # s; ``lag`` measures it
     eye_camera: dict[str, Any] = field(default_factory=lambda: {
-        "index": 0, "width": 1280, "height": 720, "rate": 60.0, "field": 78.0, "at": [1.1, 0.4, 0.3],
-        "toward": [1.1, 2.6, 1.0]})
+        "index": 0, "width": 1280, "height": 720, "rate": 60.0, "field": 78.0, "at": [0.85, 0.4, -0.203],
+        "toward": [0.85, 3.3, 0.15]})
     room_camera: dict[str, Any] = field(default_factory=lambda: {
-        "index": 0, "width": 1280, "height": 720, "rate": 30.0, "field": 78.0, "at": [1.1, 2.6, 1.0],
-        "toward": [1.1, 0.0, 0.6]})
+        "index": 0, "width": 1280, "height": 720, "rate": 30.0, "field": 78.0, "at": [1.1, 2.7, 0.0],
+        "toward": [0.85, 0.0, 0.478]})
+    guard: str | None = None  # a tracker's name: the room camera, left beside the projector, keeps eyes in the
+    # beam dark. The eye camera cannot: it sees who faces the wall, not who looks into the light
     finder: str = "yunet"  # or "mediapipe", which sees irises but only near the camera
     pupils: float = 1e3 * SPAN  # mm between the viewer's pupils; an optician writes it on the prescription
-    sofa: list[float] = field(default_factory=lambda: [1.1, 2.6, 1.0])  # eyes of someone sitting: the usual place
+    sofa: list[float] = field(default_factory=lambda: [0.85, 3.3, 0.15])  # eyes of someone sitting: the usual place
     sharp: bool = False  # draw only what is looked at in full: what a second, steered projector would do
     steer: str = "hybrid"
     everybody: bool = False
@@ -159,7 +164,13 @@ class DemoRig:
         middle = round(0.5 * wide, 3)
         # A home projector throws its picture upwards from the lens, so the lens lies below the lower marks.
         foot = round(-(0.5 * (SPARE - 1.0) + SPARE * (t.projector.offset - 1.0)) * high, 3)
-        sofa = [middle, max(2.6, 1.2 * wide), 1.0]
+        sofa = [middle, max(2.6, round(away + 0.6, 2)), round(SEATED - t.mark, 2)]  # behind the projector
+
+        # The room camera stands beside the projector, where it can stay and see whoever walks into the beam. A
+        # short throw stands so near the wall that the camera needs more distance to see all four marks.
+        half = 0.5 * t.room_camera.width / math.hypot(t.room_camera.width, t.room_camera.height)
+        reach = 0.6 * wide / (2.0 * half * math.tan(math.radians(0.5 * t.room_camera.field)))
+        beside = [round(middle + 0.25, 3), round(max(away, reach), 2), round(foot + 0.2, 3)]
 
         def camera(c: Camera, at: list[float], toward: list[float]) -> dict[str, Any]:
             return {"index": 0, "width": c.width, "height": c.height, "rate": c.rate, "field": c.field, "at": at,
@@ -168,7 +179,7 @@ class DemoRig:
         return cls(tier=name, tracker=t.tracker, projector=t.projector.name, picture=[wide, high],
                    lens=[middle, away, foot], sofa=sofa, interlock=False,
                    eye_camera=camera(t.eye_camera, [middle, 0.4, foot], sofa),
-                   room_camera=camera(t.room_camera, sofa, [middle, 0.0, 0.5 * high]))
+                   room_camera=camera(t.room_camera, beside, [middle, 0.0, round(0.5 * high, 3)]))
 
     @classmethod
     def load(cls, path: Path | str) -> DemoRig:
@@ -204,6 +215,8 @@ class DemoRig:
             out.append(f"tracker must be one of {', '.join(TRACKERS)}")
         if self.steer not in MODES:
             out.append(f"steer must be one of {', '.join(MODES)}")
+        if self.guard not in (None, *TRACKERS):
+            out.append(f"guard must be null or one of {', '.join(TRACKERS)}")
         if self.finder not in ("yunet", "mediapipe"):
             out.append("finder must be yunet or mediapipe")
         if self.custom is None and self.projector not in PROJECTORS:
@@ -224,15 +237,16 @@ class DemoRig:
 
     def refusals(self) -> list[str]:
         """Reasons not to switch the light on. The demo does not start while there is one."""
-        p, traits = self.the_projector(), TRACKERS[self.tracker]
+        p, traits = self.the_projector(), TRACKERS[self.guard] if self.guard else None
         out = []
         if p.hazard not in HARMLESS + STRONG:
             out.append(f"nobody knows a hazard class called {p.hazard!r}: read the label on the projector")
         elif p.hazard in STRONG:
-            if not traits.guards:
-                out.append(f"{p.name} is {p.hazard}. A {traits.name} is too slow and too easily lost to keep it off "
-                           "eyes. Use an infrared tracker with the interlock, or a projector of Class 2 or Risk "
-                           "Group 2")
+            if traits is None or not traits.guards:
+                who = (f"A {traits.name} is too slow and too easily lost to keep it off eyes" if traits else
+                       "No camera looks along the beam to keep it off eyes")
+                out.append(f"{p.name} is {p.hazard}. {who}. Use an infrared tracker as guard, with the interlock, or a "
+                           "projector of Class 2 or Risk Group 2")
             if not self.interlock:
                 out.append(f"{p.name} is {p.hazard}, and the interlock is not wired in: software alone may not guard "
                            "eyes from it")
@@ -248,6 +262,10 @@ class DemoRig:
         if p.hazard in ("RG2", "Class 2"):
             out.append("do not stare into the lens, and keep small children out of the beam: the dark patch is a "
                        "comfort, not a protection")
+        if self.guard is None:
+            out.append("no camera looks along the beam, so nothing goes dark for someone who steps in front of the "
+                       "projector and looks back at it. Stay behind the projector, or leave the room camera beside it "
+                       "and name a tracker under guard")
         if self.camera_delay is None or self.projector_lag is None:
             out.append(f"delays are assumed, with {1e3 * UNMEASURED:.0f} ms on top. Run lag to measure them")
         if self.to_pixel is None:
@@ -304,7 +322,8 @@ class DemoRig:
         small = beam.scaled(wide, round(wide * beam.height / beam.width / 2) * 2)
         return OffAxisRenderer(small, [self.wall], living_room(self.wall), backend)
 
-    def show(self, tracker: EyeTrackerBackend, backend: str | None = None) -> Show:
+    def show(self, tracker: EyeTrackerBackend, backend: str | None = None,
+             guards: Sequence[EyeTrackerBackend] = ()) -> Show:
         """The running demo, short of a window. Raises if the light must not be switched on."""
         reasons = self.refusals()
         if reasons:
@@ -312,7 +331,8 @@ class DemoRig:
         p = self.the_projector()
         lag = self.projector_lag if self.projector_lag is not None else p.lag
         return Show(self.renderer(backend), tracker, placed(self.sofa), lead=lag + 0.020, for_all=self.everybody,
-                    waiting=0.0 if p.hazard in STRONG else 0.2, steering=Steering(self.steer) if self.sharp else None)
+                    waiting=0.0 if p.hazard in STRONG else 0.2, steering=Steering(self.steer) if self.sharp else None,
+                    guards=guards)
 
 
 def placed(measured: Sequence[float]) -> Vec:

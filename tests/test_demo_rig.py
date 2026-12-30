@@ -30,16 +30,23 @@ def test_at_first_the_picture_is_a_little_larger_than_the_marks(rig):
 
 def test_the_lens_stands_where_the_throw_ratio_puts_it():
     small, medium = (DemoRig.for_tier(t) for t in ("small", "medium"))
-    assert small.lens[1] == pytest.approx(1.47 * 1.08 * 2.2, abs=0.01)
-    assert medium.lens[1] == pytest.approx(0.496 * 1.08 * 2.6, abs=0.01)
-    # The short throw stands in front of the sofa, so nobody casts a shadow. The other one stands behind it.
-    assert medium.lens[1] < medium.sofa[1] and small.lens[1] > small.sofa[1]
+    assert small.lens[1] == pytest.approx(1.47 * 1.08 * 1.7, abs=0.01)
+    assert medium.lens[1] == pytest.approx(0.496 * 1.08 * 2.2, abs=0.01)
 
 
-def test_a_seated_viewer_is_above_the_beam():
-    rig = DemoRig.for_tier("small")
-    _, y = rig.beam().pixel(dr.placed(rig.sofa))
-    assert y < 0
+def test_the_viewer_sits_behind_the_projector_and_not_in_its_light(rig):
+    assert rig.sofa[1] > rig.lens[1] + 0.5
+    assert rig.beam().pixel(dr.placed(rig.sofa)) is None
+
+
+def test_everything_fits_between_floor_and_ceiling(rig):
+    mark = dr.TIERS[rig.tier].mark
+    assert mark + rig.picture[1] < 2.4  # m, an ordinary ceiling
+    assert 0.5 < mark + rig.lens[2] < 1.0  # the lens on a coffee table or a low stand
+    assert mark + rig.sofa[2] == pytest.approx(dr.SEATED)
+    # The one who sits looks over the projector at the lowest line of the picture.
+    share = rig.lens[1] / rig.sofa[1]
+    assert share * rig.sofa[2] > rig.lens[2] + 0.1
 
 
 def test_the_eye_camera_sees_the_sofa_and_the_room_camera_the_marks(rig):
@@ -65,6 +72,7 @@ def test_a_file_comes_back_as_it_was(rig, tmp_path):
     ({"steer": "wind"}, "steer must be"), ({"finder": "dog"}, "finder must be"),
     ({"projector": "torch"}, "projector must be"), ({"picture": [2.2]}, "picture needs 2 numbers"),
     ({"picture": [220, 124]}, "in metres"), ({"lens": [1.1, 0.0, 0.1]}, "middle number is not 0"),
+    ({"guard": "dog"}, "guard must be"),
     ({"pupils": 0.063}, "in millimetres"), ({"draw_width": 12}, "draw_width"), ({"sofa": [1, 2, None]}, "sofa needs"),
     ({"colour": "blue"}, "entries nobody knows: colour")])
 def test_mistakes_in_the_file_are_named(change, words, tmp_path):
@@ -86,10 +94,10 @@ def test_a_missing_or_broken_file_says_what_to_do(tmp_path):
 
 
 def test_measured_marks_and_projector_are_used():
-    rig = DemoRig(marks=[[0.0, 0.0], [2.2, 0.01], [2.19, 1.25], [0.0, 1.24]],
+    rig = DemoRig(marks=[[0.0, 0.0], [1.7, 0.01], [1.69, 0.97], [0.0, 0.956]],
                   custom={"name": "mine", "width": 1280, "height": 720, "throw": 1.2, "offset": 1.0, "lumens": 500.0,
                           "lag": 0.05, "hazard": "RG1", "stated": True})
-    assert rig.mistakes() == [] and rig.spots[1] == (2.2, 0.01)
+    assert rig.mistakes() == [] and rig.spots[1] == (1.7, 0.01)
     assert rig.the_projector().name == "mine" and rig.beam().width == 1280
     assert not any("label" in c for c in rig.cautions())
 
@@ -120,17 +128,25 @@ def strong(**changes) -> DemoRig:
 
 
 def test_a_webcam_may_not_guard_eyes_from_a_strong_laser():
-    rig = strong(tracker="webcam", interlock=True)
+    rig = strong(tracker="infrared", guard="webcam", interlock=True)
     assert len(rig.refusals()) == 1 and "too slow" in rig.refusals()[0]
     with pytest.raises(PermissionError, match="Class 3B"):
         rig.show(wt.SyntheticTracker(lambda t: None))
 
 
 def test_software_alone_may_not_guard_them_either():
-    assert "interlock" in strong(tracker="infrared").refusals()[0]
-    rig = strong(tracker="infrared", interlock=True)
+    assert "interlock" in strong(tracker="infrared", guard="infrared").refusals()[0]
+    rig = strong(tracker="webcam", guard="infrared", interlock=True)
     assert rig.refusals() == []
     assert rig.show(wt.SyntheticTracker(lambda t: None, wt.INFRARED)).waiting == 0.0  # nobody seen: no light at all
+
+
+def test_a_tracker_that_looks_the_other_way_is_no_guard():
+    """It sees who faces the wall. Whoever looks into the light shows it the back of the head."""
+    rig = strong(tracker="infrared", interlock=True)
+    assert "No camera looks along the beam" in rig.refusals()[0]
+    assert "stay behind the projector" in " ".join(DemoRig().cautions()).lower()
+    assert "along the beam" not in " ".join(DemoRig(guard="webcam").cautions())
 
 
 def test_a_class_nobody_has_heard_of_is_refused():
@@ -161,7 +177,7 @@ def test_from_a_webcam_to_an_infrared_tracker_is_one_word(tmp_path):
 
     def stands(t):
         # In the beam, half way to the wall, where a dark patch is needed.
-        return (1.13, -1.8, 0.5), (1.07, -1.8, 0.5), (1.1, 0.0, 0.6)
+        return (0.88, -1.35, 0.2), (0.82, -1.35, 0.2), (0.85, 0.0, 0.5)
 
     frames = []
     for rig in (before, after):
