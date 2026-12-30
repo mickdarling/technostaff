@@ -7,10 +7,14 @@ dependencies = []  # standard library only, on purpose
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+# The live demo. mapping/requirements-*.txt pin the same versions together with the files' SHA-256.
+live = ["numpy==2.4.6", "opencv-contrib-python==5.1.0.95"]
+faces = ["numpy==2.4.6", "opencv-contrib-python==5.1.0.95", "mediapipe==1.5.0"]
+scan = ["numpy==2.4.6", "open3d==0.20.0"]
 
 [tool.setuptools]
 packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope", "manufacturing",
-            "procurement", "mapping"]
+            "procurement", "mapping", "mapping.adapters"]
 
 [tool.setuptools.package-data]
 mindscope = ["static/*"]

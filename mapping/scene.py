@@ -7,7 +7,7 @@ They are painted from the farthest to the nearest.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from sim.parallax import FRONT, GALLERY, TINTS, Wall
@@ -231,6 +231,53 @@ def hall(wall: Wall = FRONT, depth: float = 4.0, per_metre: int = 160, text_per_
     page = Wall(inside(0.5 * w - 0.45, 1.2, 1.35), r, u, 0.9, 0.6)
     solids.append([Panel("scroll", page, Texture(scroll(text_per_metre)), 1.0)])
     return VirtualScene(shell, solids)
+
+
+def living_room(wall: Wall, depth: float = 2.5, per_metre: int = 200, text_per_metre: int = 900) -> VirtualScene:
+    """A hall made for one home projector's picture, whatever its size and place.
+
+    Something stands close behind the wall, something far back, and a page of small text hangs in the middle.
+    So a step to the side shows at once whether the depth is right.
+    """
+    r, u, deep = wall.right, wall.up, scale(wall.normal, -1.0)
+    w, h = wall.width, wall.height
+
+    def inside(x: float, y: float, z: float) -> Vec:
+        return add(wall.corner, add(add(scale(r, x), scale(deep, y)), scale(u, z)))
+
+    def side(name: str, corner: Vec, right: Vec, up: Vec, wide: float, high: float, lit: float,
+             tint: Sequence[float] = (0.60, 0.60, 0.59)) -> Panel:
+        picture = grid(wide, high, [lit * c for c in tint], per_metre, 0.25)
+        return Panel(name, Wall(corner, right, up, wide, high), Texture(picture))
+
+    out = scale(deep, -1.0)
+    shell = [side("far wall", inside(0.0, depth, 0.0), r, u, w, h, 0.55),
+             side("floor", wall.corner, r, deep, w, depth, 0.85),
+             side("ceiling", inside(0.0, depth, h), r, out, w, depth, 0.95),
+             side("left side", wall.corner, deep, u, depth, h, 0.72),
+             side("right side", inside(w, depth, 0.0), out, u, depth, h, 0.60)]
+    solids = []
+    for name, x, y, wide, high, tint, detail in (
+            ("post", 0.20, 0.35, 0.10, 0.70, (0.80, 0.34, 0.15), 0.3),
+            ("pillar", 0.80, 0.55, 0.13, 0.85, (0.16, 0.42, 0.70), 0.3),
+            ("box", 0.52, 0.80, 0.22, 0.25, (0.25, 0.60, 0.32), 0.2)):
+        solids.append(_block(name, inside, r, u, deep, (x * w, y * depth), wide * h, high * h, tint, per_metre, detail))
+    page = Wall(inside(0.5 * w - 0.24 * h, 0.30 * depth, 0.42 * h), r, u, 0.48 * h, 0.32 * h)
+    solids.append([Panel("page", page, Texture(scroll(text_per_metre, page.width, page.height)), 1.0)])
+    return VirtualScene(shell, solids)
+
+
+def _block(name: str, inside: Callable[[float, float, float], Vec], r: Vec, u: Vec, deep: Vec,
+           at: tuple[float, float], wide: float, high: float, tint: Sequence[float], per_metre: int,
+           detail: float) -> list[Panel]:
+    """A square block standing on the floor, lined up with the wall. It cannot be seen from below or behind."""
+    x, y, half, back = *at, 0.5 * wide, scale(deep, -1.0)
+    faces = ((inside(x - half, y - half, 0.0), r, u, wide, high, 1.00, detail),  # towards the viewer
+             (inside(x - half, y + half, 0.0), back, u, wide, high, 0.62, 0.0),  # its left
+             (inside(x + half, y - half, 0.0), deep, u, wide, high, 0.74, 0.0),  # its right
+             (inside(x - half, y - half, high), r, deep, wide, wide, 1.20, 0.0))  # its top
+    return [Panel(name, Wall(c, a, b, m, n), Texture(grid(m, n, [min(1.0, lit * t) for t in tint], per_metre, 0.1)), d)
+            for c, a, b, m, n, lit, d in faces]
 
 
 def blank(wall: Wall, colour: Sequence[int] = (255, 255, 255)) -> VirtualScene:

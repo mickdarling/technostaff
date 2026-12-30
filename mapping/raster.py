@@ -328,6 +328,31 @@ def dim(target: Raster, mask: Mask, backend: str | None = None) -> None:
                 d[3 * k:3 * k + 3] = bytes(int(c * g + 0.5) for c in d[3 * k:3 * k + 3])
 
 
+def blend(target: Raster, over: Raster, mask: Mask, backend: str | None = None) -> None:
+    """Lay ``over`` on ``target`` where the mask says so. Both show the same thing, so numbers may be mixed."""
+    if not (target.width, target.height) == (over.width, over.height) == (mask.width, mask.height):
+        raise ValueError("both pictures and the mask must be of one size")
+    how = backend or BACKENDS[0]
+    if how == "cv2":
+        target.view[:] = cv2.blendLinear(over.view, target.view, mask.view, 1.0 - mask.view)
+    elif how == "numpy":
+        a, b = target.view.astype(np.float32), over.view.astype(np.float32)
+        target.view[:] = (a + mask.view[:, :, None] * (b - a) + 0.5).astype(np.uint8)
+    else:
+        a, b = target.data, over.data
+        for k, s in enumerate(mask.data):
+            if s > 0.0:
+                for i in range(3 * k, 3 * k + 3):
+                    a[i] = int(a[i] + s * (b[i] - a[i]) + 0.5)
+
+
+def fade(target: Raster, share: float) -> None:
+    """The whole picture at this share of its light."""
+    if share < 1.0:
+        g = max(0.0, share) ** (1.0 / GAMMA)
+        target.data[:] = target.data.translate(bytes(int(n * g + 0.5) for n in range(256)))
+
+
 def darken(target: Raster, spans: Iterable[tuple[int, float, float]]) -> None:
     """Switch pixels off: ``(row, from, to)``, rounded outward. Nothing drawn later may undo this."""
     w, d = target.width, target.data

@@ -110,7 +110,9 @@ class Steering:
     window: float = 0.25  # s: samples of one steady look are averaged over at most this long
     foresee: bool = True  # aim at the end of a jump before the eyes get there
     learn: bool = True  # hybrid mode: find the tracker's steady error from what people look at
+    trimmed: float = math.radians(1.5)  # steady error left once the viewer has been asked to look at a cross
     choice: str = ""
+    _trim: tuple[float, float] | None = None  # rad across and up, from that cross
     _mean: Vec | None = None
     _count: int = 0
     _last: Look | None = None
@@ -178,8 +180,25 @@ class Steering:
         cells = [2.0 * 3.0 * k / (GRID - 1) - 3.0 for k in range(GRID)]
         self._chances = [math.exp(-0.5 * (x * x + y * y)) for y in cells for x in cells]
 
+    def trim(self, looks: Sequence[Look], cross_at: Vec) -> None:
+        """The viewer was asked to look at ``cross_at``. From now on the difference is taken off every sample."""
+        if not looks:
+            raise ValueError("nobody was seen looking at the cross")
+        offs = []
+        for k in looks:
+            true = unit(sub(cross_at, k.eye))
+            across, up = self._sideways(k.direction)
+            offs.append((dot(true, across), dot(true, up)))
+        middle = len(offs) // 2
+        self._trim = (sorted(x for x, _ in offs)[middle], sorted(y for _, y in offs)[middle])
+        self._shift, self._shift_sigma, self._mean, self._last = (0.0, 0.0), None, None, None
+
     def see(self, look: Look) -> None:
         """Take in one sample: is this the same look as before, or a jump?"""
+        if self._trim:
+            across, up = self._sideways(look.direction)
+            straight = unit(add(look.direction, add(scale(across, self._trim[0]), scale(up, self._trim[1]))))
+            look = replace(look, direction=straight, bias=min(look.bias, self.trimmed))
         last, self._last = self._last, look
         if self._shift_sigma is None:
             self._begin(look)
@@ -498,8 +517,13 @@ def soft_mask(patch: Patch, tile: Tile, gain: Callable[[Any, Any], Any] | None =
     def level(share: Any, u: Any, v: Any) -> Any:
         return 1.0 - share if gain is None else share * gain(u, v)
 
-    w, h = tile.width, tile.height
-    back = invert(wall_to_pixel(tile, patch.wall))
+    return mask_of(patch, tile.width, tile.height, wall_to_pixel(tile, patch.wall), level, backend)
+
+
+def mask_of(patch: Patch, w: int, h: int, to_pixel: Matrix, level: Callable[[Any, Any, Any], Any],
+            backend: str | None = None) -> Mask:
+    """``level(share, u, v)`` for every pixel of a picture of ``w`` x ``h``, from the patch's share at that spot."""
+    back = invert(to_pixel)
     how = backend or BACKENDS[0]
     if how == "cv2" and min(w, h) >= 4 * CELL:
         cols, rows = max(2, w // CELL), max(2, h // CELL)

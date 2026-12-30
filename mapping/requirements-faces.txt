@@ -1,0 +1,22 @@
+# Only for the gaze of someone sitting near the camera: MediaPipe finds irises, OpenCV's finder does not.
+# MediaPipe 1.5.0 reports usage to Google and cannot be told not to. The demo therefore runs it cut off from the
+# network (mapping/adapters/mediapipe_faces.py). Do not import it anywhere else.
+# Exact versions as tried on 2026-12-30 with Python 3.11 on macOS. Needs Python 3.11 to 3.14.
+numpy==2.4.6
+opencv-contrib-python==5.1.0.95
+mediapipe==1.5.0
+absl-py==2.5.1
+certifi==2026.11.20
+cffi==2.1.1
+contourpy==1.3.3
+cycler==0.12.1
+flatbuffers==25.12.19
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+packaging==26.4
+pillow==13.0.0
+pycparser==3.12
+pyparsing==3.3.4
+python-dateutil==4.0.0
+sounddevice==0.5.6

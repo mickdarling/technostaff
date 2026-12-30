@@ -1,0 +1,4 @@
+# Only for tidying a scanned mesh (living_room_demo scan --tidy). Open3D brings some forty other packages along,
+# none of which this project calls, so only the two that are used are pinned.
+numpy==2.4.6
+open3d==0.20.0
