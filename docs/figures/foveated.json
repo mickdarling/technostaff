@@ -1,0 +1,654 @@
+{
+  "report": {
+    "eye": {
+      "finest_ppd": 96.0,
+      "uniform_megapixels": 30.53,
+      "used_megapixels": 0.1323,
+      "saved": 230.7,
+      "ppd_by_angle": {
+        "0": 96.0,
+        "2": 30.85,
+        "5": 15.29,
+        "10": 8.304,
+        "20": 4.34,
+        "40": 2.22
+      }
+    },
+    "gain": {
+      "10": {
+        "wide_ppd_seen": 35.32,
+        "narrow_ppd_seen": 274.3,
+        "wide_arcmin": 1.699,
+        "narrow_arcmin": 0.2187,
+        "wide_addressed_arcmin": 1.094,
+        "narrow_addressed_arcmin": 0.2187,
+        "sharper": 7.765,
+        "smaller": 102.9,
+        "wide_lux": 64.3,
+        "narrow_lux": 6613.0,
+        "brighter": 102.9,
+        "lumens_to_match": 4.861,
+        "levels_left": 31.04,
+        "narrow_width_m": 0.3675,
+        "narrow_height_m": 0.2068,
+        "eye_content_beyond_deg": 1.627
+      },
+      "15": {
+        "wide_ppd_seen": 35.32,
+        "narrow_ppd_seen": 182.9,
+        "wide_arcmin": 1.699,
+        "narrow_arcmin": 0.3281,
+        "wide_addressed_arcmin": 1.094,
+        "narrow_addressed_arcmin": 0.3281,
+        "sharper": 5.177,
+        "smaller": 45.71,
+        "wide_lux": 64.3,
+        "narrow_lux": 2939.0,
+        "brighter": 45.71,
+        "lumens_to_match": 10.94,
+        "levels_left": 44.87,
+        "narrow_width_m": 0.5529,
+        "narrow_height_m": 0.3112,
+        "eye_content_beyond_deg": 1.627
+      },
+      "20": {
+        "wide_ppd_seen": 35.32,
+        "narrow_ppd_seen": 137.1,
+        "wide_arcmin": 1.699,
+        "narrow_arcmin": 0.4375,
+        "wide_addressed_arcmin": 1.094,
+        "narrow_addressed_arcmin": 0.4375,
+        "sharper": 3.883,
+        "smaller": 25.71,
+        "wide_lux": 64.3,
+        "narrow_lux": 1653.0,
+        "brighter": 25.71,
+        "lumens_to_match": 19.45,
+        "levels_left": 58.29,
+        "narrow_width_m": 0.7406,
+        "narrow_height_m": 0.4168,
+        "eye_content_beyond_deg": 1.627
+      },
+      "34": {
+        "wide_ppd_seen": 35.32,
+        "narrow_ppd_seen": 80.67,
+        "wide_arcmin": 1.699,
+        "narrow_arcmin": 0.7438,
+        "wide_addressed_arcmin": 1.094,
+        "narrow_addressed_arcmin": 0.7438,
+        "sharper": 2.284,
+        "smaller": 8.888,
+        "wide_lux": 64.3,
+        "narrow_lux": 571.5,
+        "brighter": 8.888,
+        "lumens_to_match": 56.25,
+        "levels_left": 94.46,
+        "narrow_width_m": 1.284,
+        "narrow_height_m": 0.7227,
+        "eye_content_beyond_deg": 1.627
+      }
+    },
+    "patch": {
+      "Glasses or a zoomed infrared camera, 120 Hz": {
+        "radius_deg": 4.47,
+        "field_deg": [
+          36.84,
+          21.22
+        ],
+        "arcmin": 0.8058
+      },
+      "Webcam 1 m from the face, 60 Hz": {
+        "radius_deg": 10.41,
+        "field_deg": [
+          62.41,
+          37.63
+        ],
+        "arcmin": 1.365
+      },
+      "Webcam 1 m from the face, 30 Hz": {
+        "radius_deg": 10.41,
+        "field_deg": [
+          62.41,
+          37.63
+        ],
+        "arcmin": 1.365
+      },
+      "Webcam across the room, 30 Hz: the head only": {
+        "radius_deg": 23.64,
+        "field_deg": [
+          103.7,
+          71.25
+        ],
+        "arcmin": 2.269
+      }
+    },
+    "gaze_camera": {
+      "pixels_per_degree_at_3m_45deg": 0.03775,
+      "pixels_per_degree_at_0.7m_45deg": 0.1618,
+      "field_for_1_degree_at_3m_deg": 11.9
+    },
+    "coverage": {
+      "pan_deg": 51.24,
+      "lift_deg": 35.94,
+      "tilt_pan_deg": 12.81,
+      "tilt_lift_deg": 12.71,
+      "nearest_m": 2.1,
+      "farthest_m": 4.326
+    },
+    "optical_deg_per_deg": [
+      2.0,
+      1.414
+    ],
+    "pupil_mm": {
+      "10": {
+        "full": 29.54,
+        "sharp": 7.14,
+        "focus_free": 0.742
+      },
+      "15": {
+        "full": 19.63,
+        "sharp": 4.76,
+        "focus_free": 1.113
+      },
+      "20": {
+        "full": 14.66,
+        "sharp": 3.57,
+        "focus_free": 1.484
+      },
+      "34": {
+        "full": 8.452,
+        "sharp": 2.1,
+        "focus_free": 2.523
+      }
+    },
+    "focus": {
+      "narrow_pixel_mrad": 0.3091,
+      "depth_full_pupil_m": [
+        1.95,
+        2.275
+      ],
+      "depth_3mm_m": [
+        1.726,
+        2.68
+      ],
+      "best_fixed": {
+        "ppd": 73.97,
+        "aperture_m": 0.002382
+      }
+    },
+    "footprint_mm": {
+      "0": [
+        14.44,
+        8.972
+      ],
+      "30": [
+        27.36,
+        31.13
+      ],
+      "60": [
+        42.41,
+        53.28
+      ],
+      "100": [
+        62.47,
+        82.83
+      ]
+    },
+    "footprint_small_mm": {
+      "0": [
+        10.25,
+        6.369
+      ],
+      "10": [
+        13.76,
+        13.75
+      ],
+      "30": [
+        23.79,
+        28.52
+      ],
+      "60": [
+        38.83,
+        50.68
+      ]
+    },
+    "footprint_scanner_mm": [
+      6.638,
+      7.52
+    ],
+    "mirrors": {
+      "Mirrorcle 5 mm": {
+        "reach": 0.3903,
+        "light_at_the_opening": 0.09137,
+        "light_60_mm_out": 0.0
+      },
+      "Mirrorcle 7.5 mm": {
+        "reach": 0.08978,
+        "light_at_the_opening": 0.2546,
+        "light_60_mm_out": 0.0
+      },
+      "Optotune MR-15-30": {
+        "reach": 1.0,
+        "light_at_the_opening": 0.472,
+        "light_60_mm_out": 0.0
+      },
+      "PI V-931": {
+        "reach": 0.1561,
+        "light_at_the_opening": 1.0,
+        "light_60_mm_out": 0.0
+      },
+      "Newport FSM-300": {
+        "reach": 0.1171,
+        "light_at_the_opening": 1.0,
+        "light_60_mm_out": 0.0
+      },
+      "Thorlabs GVS012": {
+        "reach": 0.3903,
+        "light_at_the_opening": 0.7266,
+        "light_60_mm_out": 0.0
+      },
+      "ScannerMAX Compact 506, two": {
+        "reach": 1.0,
+        "light_at_the_opening": 1.0,
+        "light_60_mm_out": 0.0
+      },
+      "Laser show set, 20 kpps": {
+        "reach": null,
+        "light_at_the_opening": 0.2429,
+        "light_60_mm_out": 0.0
+      },
+      "Two Dynamixel XL330 and a 152 mm mirror": {
+        "reach": 1.0,
+        "light_at_the_opening": 1.0,
+        "light_60_mm_out": 1.0
+      }
+    },
+    "crown_mirror": {
+      "kg_m2": 2.25e-06,
+      "ms": 10.0,
+      "for_10_deg_mNm": 7.853
+    },
+    "black": {
+      "chip": {
+        "unfiltered": 0.07555,
+        "filtered": 0.0085,
+        "filtered_dark_room": 1.0
+      },
+      "laser scanner": {
+        "unfiltered": 0.0,
+        "filtered": 0.0,
+        "filtered_dark_room": 0.0
+      }
+    },
+    "tripod": {
+      "wide_ppd_seen": 30.32,
+      "narrow_ppd_seen": 76.66,
+      "wide_arcmin": 1.979,
+      "narrow_arcmin": 0.7827,
+      "wide_addressed_arcmin": 1.979,
+      "narrow_addressed_arcmin": 0.7827,
+      "sharper": 2.528,
+      "smaller": 6.514,
+      "wide_lux": 665.5,
+      "narrow_lux": 3716.0,
+      "brighter": 5.584,
+      "lumens_to_match": 644.7,
+      "levels_left": 116.7,
+      "narrow_width_m": 1.361,
+      "narrow_height_m": 0.7653,
+      "eye_content_beyond_deg": 2.051,
+      "wide_width_m": 4.234,
+      "wide_height_m": 2.382,
+      "pan_deg": 37.83,
+      "tilt_deg": 11.8,
+      "radius_with_edge_deg": 7.269,
+      "footprint_mm": [
+        94.53,
+        133.7
+      ],
+      "servo_misplaced_deg": 0.05859,
+      "servo_misplaced_mm": 3.068,
+      "servo_ripple": 0.0293,
+      "servo_ms_for_10_deg": 42.26,
+      "grey_frame": 0.6559,
+      "grey_frame_filtered": 0.1175,
+      "filter_density": 0.7469
+    },
+    "jump": {
+      "2": {
+        "ms": 42.4,
+        "deg_s": 88.44,
+        "glass_deg": 1.429,
+        "glass_deg_s": 63.17
+      },
+      "5": {
+        "ms": 50.5,
+        "deg_s": 185.6,
+        "glass_deg": 3.571,
+        "glass_deg_s": 132.6
+      },
+      "10": {
+        "ms": 64.0,
+        "deg_s": 293.0,
+        "glass_deg": 7.143,
+        "glass_deg_s": 209.3
+      },
+      "20": {
+        "ms": 91.0,
+        "deg_s": 412.1,
+        "glass_deg": 14.29,
+        "glass_deg_s": 294.3
+      },
+      "30": {
+        "ms": 118.0,
+        "deg_s": 476.7,
+        "glass_deg": 21.43,
+        "glass_deg_s": 340.5
+      }
+    },
+    "late_ms": {
+      "Glasses or a zoomed infrared camera, 120 Hz": {
+        "240 Hz projector": {
+          "Fast steering mirror": {
+            "see": 12.17,
+            "picture": 10.3,
+            "mirror": 10.0,
+            "total": 22.47
+          },
+          "Servo pan and tilt": {
+            "see": 12.17,
+            "picture": 10.3,
+            "mirror": 120.0,
+            "total": 132.2
+          }
+        },
+        "60 Hz, one frame of lag": {
+          "Fast steering mirror": {
+            "see": 12.17,
+            "picture": 33.0,
+            "mirror": 10.0,
+            "total": 45.17
+          },
+          "Servo pan and tilt": {
+            "see": 12.17,
+            "picture": 33.0,
+            "mirror": 120.0,
+            "total": 132.2
+          }
+        },
+        "60 Hz, two frames of lag": {
+          "Fast steering mirror": {
+            "see": 12.17,
+            "picture": 49.6,
+            "mirror": 10.0,
+            "total": 61.77
+          },
+          "Servo pan and tilt": {
+            "see": 12.17,
+            "picture": 49.6,
+            "mirror": 120.0,
+            "total": 132.2
+          }
+        }
+      },
+      "Webcam 1 m from the face, 60 Hz": {
+        "240 Hz projector": {
+          "Fast steering mirror": {
+            "see": 53.33,
+            "picture": 10.3,
+            "mirror": 10.0,
+            "total": 63.63
+          },
+          "Servo pan and tilt": {
+            "see": 53.33,
+            "picture": 10.3,
+            "mirror": 120.0,
+            "total": 173.3
+          }
+        },
+        "60 Hz, one frame of lag": {
+          "Fast steering mirror": {
+            "see": 53.33,
+            "picture": 33.0,
+            "mirror": 10.0,
+            "total": 86.33
+          },
+          "Servo pan and tilt": {
+            "see": 53.33,
+            "picture": 33.0,
+            "mirror": 120.0,
+            "total": 173.3
+          }
+        },
+        "60 Hz, two frames of lag": {
+          "Fast steering mirror": {
+            "see": 53.33,
+            "picture": 49.6,
+            "mirror": 10.0,
+            "total": 102.9
+          },
+          "Servo pan and tilt": {
+            "see": 53.33,
+            "picture": 49.6,
+            "mirror": 120.0,
+            "total": 173.3
+          }
+        }
+      },
+      "Webcam 1 m from the face, 30 Hz": {
+        "240 Hz projector": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 10.3,
+            "mirror": 10.0,
+            "total": 96.97
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 10.3,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        },
+        "60 Hz, one frame of lag": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 33.0,
+            "mirror": 10.0,
+            "total": 119.7
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 33.0,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        },
+        "60 Hz, two frames of lag": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 49.6,
+            "mirror": 10.0,
+            "total": 136.3
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 49.6,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        }
+      },
+      "Webcam across the room, 30 Hz: the head only": {
+        "240 Hz projector": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 10.3,
+            "mirror": 10.0,
+            "total": 96.97
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 10.3,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        },
+        "60 Hz, one frame of lag": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 33.0,
+            "mirror": 10.0,
+            "total": 119.7
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 33.0,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        },
+        "60 Hz, two frames of lag": {
+          "Fast steering mirror": {
+            "see": 86.67,
+            "picture": 49.6,
+            "mirror": 10.0,
+            "total": 136.3
+          },
+          "Servo pan and tilt": {
+            "see": 86.67,
+            "picture": 49.6,
+            "mirror": 120.0,
+            "total": 206.7
+          }
+        }
+      }
+    },
+    "ripple": {
+      "0.01": 0.005,
+      "0.02": 0.01,
+      "0.05": 0.025,
+      "0.1": 0.05
+    },
+    "crowns": {
+      "Three 4K projectors side by side (the present plan)": {
+        "watts": 195.0,
+        "kg": 4.47,
+        "litres": 4.374,
+        "sharpest": 79.72,
+        "around": 79.72
+      },
+      "One wide 4K, one small narrow one with a mirror": {
+        "watts": 91.0,
+        "kg": 2.19,
+        "litres": 1.706,
+        "sharpest": 80.67,
+        "around": 35.32
+      },
+      "One 4K projector, its picture shared by two lenses": {
+        "watts": 71.0,
+        "kg": 1.94,
+        "litres": 1.458,
+        "sharpest": 80.67,
+        "around": 27.43
+      },
+      "One wide 4K, one laser scanner with a mirror": {
+        "watts": 74.5,
+        "kg": 1.687,
+        "litres": 1.488,
+        "sharpest": 57.08,
+        "around": 35.32
+      }
+    },
+    "hazard": {
+      "wide": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.005904,
+        "blue_radiance": 2214.0,
+        "blue_ratio_to_group_1": 0.2214,
+        "blue_limit_seconds": 451.6
+      },
+      "narrow": {
+        "optical_watts": 2.519,
+        "thermal_ratio": 0.05248,
+        "blue_radiance": 19680.0,
+        "blue_ratio_to_group_1": 1.968,
+        "blue_limit_seconds": 50.81
+      },
+      "small": {
+        "optical_watts": 0.3807,
+        "thermal_ratio": 0.007934,
+        "blue_radiance": 2975.0,
+        "blue_ratio_to_group_1": 0.2975,
+        "blue_limit_seconds": 336.1
+      },
+      "scanner_class2_lumens": 18.06
+    }
+  },
+  "study": {
+    "No tracker": {
+      "detail": {
+        "sharp": 0.2377,
+        "noticed": 0.6256,
+        "moves_per_s": 0.0,
+        "steady_error_deg": 0.0
+      }
+    },
+    "Glasses or a zoomed infrared camera, 120 Hz": {
+      "gaze": {
+        "sharp": 0.9745,
+        "noticed": 0.0,
+        "moves_per_s": 12.59,
+        "steady_error_deg": 0.7979
+      },
+      "hybrid": {
+        "sharp": 0.9757,
+        "noticed": 0.0,
+        "moves_per_s": 12.33,
+        "steady_error_deg": 0.232
+      }
+    },
+    "Webcam 1 m from the face, 60 Hz": {
+      "gaze": {
+        "sharp": 0.6341,
+        "noticed": 0.2118,
+        "moves_per_s": 6.498,
+        "steady_error_deg": 3.192
+      },
+      "hybrid": {
+        "sharp": 0.8383,
+        "noticed": 0.01794,
+        "moves_per_s": 6.334,
+        "steady_error_deg": 0.4787
+      }
+    },
+    "Webcam 1 m from the face, 30 Hz": {
+      "gaze": {
+        "sharp": 0.5598,
+        "noticed": 0.2749,
+        "moves_per_s": 4.617,
+        "steady_error_deg": 3.192
+      },
+      "hybrid": {
+        "sharp": 0.7594,
+        "noticed": 0.0811,
+        "moves_per_s": 4.381,
+        "steady_error_deg": 0.4787
+      }
+    },
+    "Webcam across the room, 30 Hz: the head only": {
+      "gaze": {
+        "sharp": 0.1428,
+        "noticed": 0.6836,
+        "moves_per_s": 6.281,
+        "steady_error_deg": 3.192
+      },
+      "hybrid": {
+        "sharp": 0.3463,
+        "noticed": 0.4977,
+        "moves_per_s": 4.604,
+        "steady_error_deg": 2.35
+      }
+    }
+  }
+}

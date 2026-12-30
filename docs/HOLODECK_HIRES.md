@@ -231,6 +231,8 @@ The model reaches the same group from first principles, which is a useful check 
 
 ## 6. Architecture C: wide picture plus steered inset
 
+**[FOVEATED_PROJECTION.md](FOVEATED_PROJECTION.md) now works this out in full**, with the mirror, the timing, the seam and a version for two tripods. What follows is the first sketch, and its conclusions still hold.
+
 One projector paints the whole wall at modest sharpness. A second, narrowed to 31° × 18°, is steered by a fast mirror to wherever detail matters. The inset reaches 81 pixels per degree, the sharpest of any option here.
 
 The idea is proven. A UC Davis group [steered a high-resolution inset over a projected wall](https://www.cs.ucdavis.edu/~hamann/StaadtAhlbornKreylosHamannVRCIA2006Final04102006.pdf) with a mirror on a pan-tilt unit.

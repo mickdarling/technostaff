@@ -40,6 +40,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/MULTISENSOR_TURRET.md](docs/MULTISENSOR_TURRET.md) | Several sensors round one turning mirror: what works and what the spin spoils |
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
+| [docs/FOVEATED_PROJECTION.md](docs/FOVEATED_PROJECTION.md) | A small sharp picture, steered by a mirror to where you look, over a wide coarse one |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
 
 And to build it:
@@ -128,6 +129,7 @@ python3 -m sim thermal    # about 10 s; the finned radiator, figures to out/
 python3 -m sim turret     # about 1 s; several sensors round one mirror
 python3 -m sim balance    # about 2 s; the legless staff, balancing and flywheels
 python3 -m sim parallax   # about 3 s; the wall as a window
+python3 -m sim foveated --fast  # about 15 s; the steered sharp inset
 python3 -m sim volume     # about 2 s; several viewers, and a film camera
 python3 -m sim spine      # under a second; heat pipes and fins through carbon
 ```
