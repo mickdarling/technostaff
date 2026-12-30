@@ -249,12 +249,13 @@ class Portrait(MadeUpGear):
         return find
 
 
-def test_standing_on_two_marks_shows_where_the_eye_camera_faces(file):
+@pytest.mark.parametrize("at", [None, ["0.35,3.2,0.60", "1.35,3.6,0.60"]])  # the usual places; the quickstart's
+def test_standing_on_two_marks_shows_where_the_eye_camera_faces(file, at):
     rig = DemoRig.load(file)
     true = rig.view({**rig.eye_camera, "toward": [1.20, 3.3, 0.35]})  # eight degrees off, and nobody knows
-    spots = demo.places(None, rig)
+    spots = demo.places(at, rig)
     gear = Portrait(rig, true, lambda t: spots[0] if t < 6.5 else spots[1], pupils=0.066)
-    code, text = play(file, "stand", gear=gear)
+    code, text = play(file, "stand", *(w for spot in at or () for w in ("--at", spot)), gear=gear)
     assert code == 0, text
     after = DemoRig.load(file)
     assert turned_by(rig.view(rig.eye_camera).axes, true.axes) > math.radians(7)

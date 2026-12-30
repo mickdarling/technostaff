@@ -7,11 +7,12 @@ from collections.abc import Iterable
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from . import master, orders
+from . import master, orders, tiers
 from .master import WAVES, Line
 from .orders import due, slowest, table
 
-PAGES = (master.HERE / "ORDERING_PLAYBOOK.md", master.HERE.parent / "docs" / "ARCHITECTURE.md")
+PAGES = (master.HERE / "ORDERING_PLAYBOOK.md", master.HERE / "TIERS_SML.md",
+         master.HERE.parent / "docs" / "ARCHITECTURE.md")
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)
 
 SHIPPING = Decimal("0.20")  # sales tax, duty and parcels together: a guess, see the playbook
@@ -96,7 +97,7 @@ def phase(which: tuple[int, ...], reserve: Decimal) -> str:
 def tables() -> dict[str, str]:
     return {"waves": waves(), "slow": slow(), "careful": careful(), "spares": spares(),
             "phase 0": phase((1,), RESERVE[1]), "phase 1": phase((2, 3), RESERVE[2])} | {
-        f"sheets {w}": orders.sheets_table(w) for w in WAVES}
+        f"sheets {w}": orders.sheets_table(w) for w in WAVES} | tiers.tables()
 
 
 def filled(text: str) -> str:

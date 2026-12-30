@@ -9,7 +9,7 @@ from collections.abc import Iterable
 from decimal import Decimal
 from pathlib import Path
 
-from . import master
+from . import master, tiers
 from .master import FIELDS, NEEDS, WAVES, Line, usd
 
 OUT = master.HERE / "orders"
@@ -157,7 +157,8 @@ def index() -> str:
     out = ["# Order sheets", "",
            "**Nothing has been ordered.** One sheet for each seller in each wave, generated from "
            "[`master_bom.csv`](../master_bom.csv) by `python3 -m procurement --write`. When to release which wave is "
-           "in the [ordering playbook](../ORDERING_PLAYBOOK.md)."]
+           "in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room "
+           "demo, not for the staff: see [small, medium, large](../TIERS_SML.md)."]
     for wave, (what, when) in WAVES.items():
         title = what if wave == 4 else what.lower()
         out += ["", f"## Wave {wave}: {title}", "", f"{when}.", "", sheets_table(wave, "")]
@@ -185,7 +186,7 @@ def files() -> dict[Path, str]:
         folder = OUT / f"wave{wave}"
         out[folder / f"{slug(vendor)}.csv"] = sheet_csv(lines)
         out[folder / f"{slug(vendor)}.md"] = sheet_md(wave, vendor, lines)
-    return out
+    return out | {OUT / name: text for name, text in tiers.files().items()}
 
 
 def stale() -> list[Path]:

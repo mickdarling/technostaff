@@ -17,6 +17,8 @@ Each number leads to the order sheets of that wave, one for each seller. *Shippi
 
 **This is twice what the earlier pages said.** They left out the laser meter and goggles, the circuit boards, real quotes for prints and plugs, anodising, glue and spares. The staff has not grown: the list has.
 
+**Only want to see it on a wall first?** The [living-room demo](TIERS_SML.md) needs no staff: $807, a webcam and an afternoon.
+
 ## Before wave 1: two tests for $45
 
 Do these first. They cost almost nothing, and either one can end the project.
