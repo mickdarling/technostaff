@@ -265,6 +265,7 @@ Block shapes of the plate, a ring bearing and the sensors were tried in the fini
 - **A 36 mm plate that turns through all angles** clears everything only while the beam points at least 5° down. Turned away from the window, it meets the steering mirror or its carrier when the beam points higher.
 - **A full camera at 90°** cuts into the bearing arm of the mirror yoke. At 270° it touches the mirror carrier when the beam points more than 40° up.
 - **Flat 9 mm modules and photodiodes** fit at every station.
+- **The sensor that checks the filter would have to move.** The plate touches it in four of its eight positions. The laser interlock does not work without it, so a new filter holder has to give it another place.
 - **The larger plate also dims the picture.** It clips 6% of it at 10° below level and 18% at 30° below.
 
 **Gen 2: it does not fit between the projectors.** Each of the three would need its own ring, 128 mm across, in an 86 mm space.

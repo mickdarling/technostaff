@@ -34,6 +34,12 @@ def test_plate_is_free_facing_the_window_and_not_facing_away(touching, pool):
     assert "at least 5° down" in SECTION
 
 
+def test_the_filter_sensor_would_have_to_move():
+    eye = asm.place("filter_eye")
+    touched = [a for a in c.AZIMUTHS if asm.overlap(c.raised(c.plate(a)), eye) > 0.01]
+    assert len(touched) == 4 and "in four of its eight positions" in SECTION
+
+
 def test_flat_sensors_fit_and_full_cameras_do_not(touching):
     for kind in ("flat module", "photodiode"):
         for azimuth in c.PLACES.values():

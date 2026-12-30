@@ -15,8 +15,11 @@ from sim.turret import swept
 
 from . import assembly as asm
 from . import checks
-from .eyetap import BOARD, LENS_FRONT, MM, PLATE_T, PUPIL, REPLACED, D, _lean
+from .eyetap import BOARD, LENS_FRONT, MM, PLATE_T, PUPIL, D, _lean
+from .eyetap import REPLACED as FILTER
 from .kernel import Solid, box, prism
+
+REPLACED = (*FILTER, "filter_eye")  # this sensor sits in the filter holder, whose place the ring bearing takes
 
 SPACE = {k: MM * v for k, v in swept().items()}
 HALF_PLATE = 0.5 * SPACE["slope"] + 1.0  # half the side of a square plate, 1 mm to spare
