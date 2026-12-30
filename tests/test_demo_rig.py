@@ -1,0 +1,190 @@
+"""The set-up file: do the three sizes make sense, are mistakes caught, and does the light stay off when it must?"""
+
+import json
+import math
+
+import pytest
+
+from mapping import webcam_eye_tracker as wt
+from mapping.lens import Lens, View
+from runtime import demo_rig as dr
+from runtime.demo_rig import DemoRig
+
+
+@pytest.fixture(params=dr.TIERS)
+def rig(request) -> DemoRig:
+    return DemoRig.for_tier(request.param)
+
+
+def test_every_size_starts_out_possible_and_allowed(rig):
+    assert rig.mistakes() == [] and rig.refusals() == []
+
+
+def test_at_first_the_picture_is_a_little_larger_than_the_marks(rig):
+    beam = rig.beam()
+    for spot in rig.spots:
+        x, y = beam.pixel(rig.wall.point(*spot))
+        assert 0.02 * beam.width < x < 0.98 * beam.width
+        assert 0.01 * beam.height < y < 0.99 * beam.height
+
+
+def test_the_lens_stands_where_the_throw_ratio_puts_it():
+    small, medium = (DemoRig.for_tier(t) for t in ("small", "medium"))
+    assert small.lens[1] == pytest.approx(1.47 * 1.08 * 2.2, abs=0.01)
+    assert medium.lens[1] == pytest.approx(0.496 * 1.08 * 2.6, abs=0.01)
+    # The short throw stands in front of the sofa, so nobody casts a shadow. The other one stands behind it.
+    assert medium.lens[1] < medium.sofa[1] and small.lens[1] > small.sofa[1]
+
+
+def test_a_seated_viewer_is_above_the_beam():
+    rig = DemoRig.for_tier("small")
+    _, y = rig.beam().pixel(dr.placed(rig.sofa))
+    assert y < 0
+
+
+def test_the_eye_camera_sees_the_sofa_and_the_room_camera_the_marks(rig):
+    x, y = rig.view(rig.eye_camera).pixel(dr.placed(rig.sofa))
+    assert (x, y) == pytest.approx((0.5 * rig.eye_camera["width"], 0.5 * rig.eye_camera["height"]))
+    view = rig.view(rig.room_camera)
+    for spot in rig.spots:
+        x, y = view.pixel(rig.wall.point(*spot))
+        assert 0 < x < view.lens.width and 0 < y < view.lens.height
+    assert dr.face_angle(rig) < math.radians(30)
+
+
+# --- the file -------------------------------------------------------------------------------------------
+
+def test_a_file_comes_back_as_it_was(rig, tmp_path):
+    rig.to_pixel = [[1.0, 0.0, 2.0], [0.0, -1.0, 3.0], [0.0, 0.0, 1.0]]
+    rig.save(tmp_path / "room.json")
+    assert DemoRig.load(tmp_path / "room.json") == rig
+
+
+@pytest.mark.parametrize("change, words", [
+    ({"tier": "huge"}, "tier must be"), ({"tracker": "crystal ball"}, "tracker must be"),
+    ({"steer": "wind"}, "steer must be"), ({"finder": "dog"}, "finder must be"),
+    ({"projector": "torch"}, "projector must be"), ({"picture": [2.2]}, "picture needs 2 numbers"),
+    ({"picture": [220, 124]}, "in metres"), ({"lens": [1.1, 0.0, 0.1]}, "middle number is not 0"),
+    ({"pupils": 0.063}, "in millimetres"), ({"draw_width": 12}, "draw_width"), ({"sofa": [1, 2, None]}, "sofa needs"),
+    ({"colour": "blue"}, "entries nobody knows: colour")])
+def test_mistakes_in_the_file_are_named(change, words, tmp_path):
+    DemoRig().save(tmp_path / "room.json")
+    raw = json.loads((tmp_path / "room.json").read_text())
+    (tmp_path / "room.json").write_text(json.dumps({**raw, **change}))
+    with pytest.raises(ValueError, match=words):
+        DemoRig.load(tmp_path / "room.json")
+
+
+def test_a_missing_or_broken_file_says_what_to_do(tmp_path):
+    with pytest.raises(ValueError, match="living_room_demo new"):
+        DemoRig.load(tmp_path / "none.json")
+    (tmp_path / "bad.json").write_text("{")
+    with pytest.raises(ValueError, match="not readable"):
+        DemoRig.load(tmp_path / "bad.json")
+    with pytest.raises(ValueError, match="no tier"):
+        DemoRig.for_tier("tiny")
+
+
+def test_measured_marks_and_projector_are_used():
+    rig = DemoRig(marks=[[0.0, 0.0], [2.2, 0.01], [2.19, 1.25], [0.0, 1.24]],
+                  custom={"name": "mine", "width": 1280, "height": 720, "throw": 1.2, "offset": 1.0, "lumens": 500.0,
+                          "lag": 0.05, "hazard": "RG1", "stated": True})
+    assert rig.mistakes() == [] and rig.spots[1] == (2.2, 0.01)
+    assert rig.the_projector().name == "mine" and rig.beam().width == 1280
+    assert not any("label" in c for c in rig.cautions())
+
+
+def test_places_are_given_as_a_tape_measures_them():
+    assert dr.placed([1.0, 2.5, 0.3]) == (1.0, -2.5, 0.3)
+    assert dr.measured(dr.placed([1.0, 2.5, 0.3])) == [1.0, 2.5, 0.3]
+    view = View.toward(Lens.from_field(640, 360, 1.0), (1.0, -0.4, 0.2), (1.3, -3.0, 1.1))
+    rig = DemoRig()
+    again = rig.view({**rig.eye_camera, **dr.camera_entry(view)})
+    assert again.origin == pytest.approx(view.origin)
+    for a, b in zip(again.axes, view.axes):
+        assert a == pytest.approx(b, abs=1e-5)
+
+
+def test_a_measured_lens_replaces_the_data_sheet():
+    rig = DemoRig()
+    lens = Lens(1280, 720, 900.0, 905.0, 650.0, 355.0, -0.05, 0.01)
+    assert rig.view({**rig.eye_camera, "lens": lens.__dict__}).lens == lens
+
+
+# --- light that could harm ------------------------------------------------------------------------------------
+
+def strong(**changes) -> DemoRig:
+    rig = DemoRig(**changes)
+    rig.custom = {**dr.SMALL_PROJECTOR.__dict__, "name": "a bright laser", "hazard": "Class 3B", "stated": True}
+    return rig
+
+
+def test_a_webcam_may_not_guard_eyes_from_a_strong_laser():
+    rig = strong(tracker="webcam", interlock=True)
+    assert len(rig.refusals()) == 1 and "too slow" in rig.refusals()[0]
+    with pytest.raises(PermissionError, match="Class 3B"):
+        rig.show(wt.SyntheticTracker(lambda t: None))
+
+
+def test_software_alone_may_not_guard_them_either():
+    assert "interlock" in strong(tracker="infrared").refusals()[0]
+    rig = strong(tracker="infrared", interlock=True)
+    assert rig.refusals() == []
+    assert rig.show(wt.SyntheticTracker(lambda t: None, wt.INFRARED)).waiting == 0.0  # nobody seen: no light at all
+
+
+def test_a_class_nobody_has_heard_of_is_refused():
+    rig = DemoRig()
+    rig.custom = {**dr.SMALL_PROJECTOR.__dict__, "hazard": "probably fine"}
+    assert "read the label" in rig.refusals()[0]
+
+
+def test_what_is_not_known_is_said(rig):
+    text = " ".join(rig.cautions())
+    assert "no maker's page found" in text and "Read the label" in text  # true of all three on 2026-12-30
+    assert "delays are assumed" in text and "align or scan" in text
+    rig.camera_delay, rig.projector_lag, rig.to_pixel = 0.05, 0.02, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    text = " ".join(rig.cautions())
+    assert "delays" not in text and "align" not in text
+
+
+# --- another tracker is one word ------------------------------------------------------------------------------
+
+def test_from_a_webcam_to_an_infrared_tracker_is_one_word(tmp_path):
+    file = tmp_path / "room.json"
+    DemoRig.for_tier("small").save(file)
+    before = DemoRig.load(file)
+    text = file.read_text()
+    assert text.count('"tracker": "webcam 60"') == 1
+    file.write_text(text.replace('"tracker": "webcam 60"', '"tracker": "infrared"'))
+    after = DemoRig.load(file)
+
+    def stands(t):
+        # In the beam, half way to the wall, where a dark patch is needed.
+        return (1.13, -1.8, 0.5), (1.07, -1.8, 0.5), (1.1, 0.0, 0.6)
+
+    frames = []
+    for rig in (before, after):
+        rig.draw_width = 64
+        show = rig.show(wt.open_tracker("synthetic", path=stands, traits=rig.traits(),
+                                        seen_from=dr.placed(rig.eye_camera["at"])))
+        frames.append(show.frame(1.5))
+    slow, quick = frames
+    assert after.traits().late < before.traits().late
+    assert 0.0 < quick.dark < slow.dark
+    assert math.dist(slow.eye, quick.eye) < 0.08
+
+
+def test_until_it_is_measured_the_delay_has_a_margin():
+    rig = DemoRig(tracker="webcam")
+    assert rig.delay() == pytest.approx(0.060 + dr.UNMEASURED) and rig.traits().delay == rig.delay()
+    rig.camera_delay = 0.071
+    assert rig.traits().delay == 0.071
+
+
+def test_less_is_drawn_than_the_projector_has(rig):
+    small = rig.renderer().beam
+    assert small.width == 1280 and small.height == 720
+    a, b = rig.beam().pixel((1.0, 0.0, 0.5)), small.pixel((1.0, 0.0, 0.5))
+    k = rig.the_projector().width / 1280
+    assert (b[0] * k, b[1] * k) == pytest.approx(a)

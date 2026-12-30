@@ -295,6 +295,15 @@ def test_tidying_a_mesh():
     assert got.colours and all(abs(c[0] - 200) < 3 for c in got.colours)
 
 
+def test_among_several_screens_the_projector_is_known_by_its_pixels():
+    places = [(0, 0, 0, 3840, 2160), (1, -1692, 0, 1692, 3008), (2, 3840, 0, 1920, 1080)]
+    found = [displays.Display(*p) for p in places]
+    assert displays.projector_among(found, None, (1920, 1080)).number == 2
+    assert displays.projector_among(found, 1, (1920, 1080)).number == 1
+    with pytest.raises(ValueError, match="--display"):
+        displays.projector_among(found, None, (1280, 720))
+
+
 # --- the real face finders, if their files are here ----------------------------------------------------------
 
 @needs_cv

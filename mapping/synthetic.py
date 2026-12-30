@@ -1,7 +1,7 @@
 """A made-up room behind the real interfaces: a projector that lights it and a camera that looks at it.
 
 ``FakeScreen`` and ``FakeCamera`` stand in for the hardware in the tests and in
-``demos/living_room_demo.py --simulate``. The calibration code cannot tell the difference.
+``python -m demos.living_room_demo simulate``. The calibration code cannot tell the difference.
 """
 
 from __future__ import annotations
@@ -84,12 +84,16 @@ class FakeScreen:
 
 
 class FakeCamera:
-    """Photographs a ``FakeRoom``. Each pixel takes four looks at the picture on the wall."""
+    """Photographs a ``FakeRoom``. Each pixel takes four looks at the picture on the wall.
+
+    A picture of another size than the projector's is stretched over it, as a window does.
+    """
 
     def __init__(self, room: FakeRoom, view: View, screen: FakeScreen, clock: Callable[[], float],
                  exposure: float = 0.55, noise: float = 0.004, lag: float = 0.0, seed: int = 0):
         self.view, self.screen, self.clock, self.lag = view, screen, clock, lag
         self.noise, self.rng = noise, random.Random(seed)
+        self.size = room.beam.width, room.beam.height
         self.taps: list[tuple[list[tuple[int, int]], float, float]] = []  # projector pixels, gain, lamp light
         for y in range(view.lens.height):
             for x in range(view.lens.width):
@@ -110,12 +114,15 @@ class FakeCamera:
         now = self.clock()
         picture = self.screen.at(now - self.lag)
         out = Raster(self.view.lens.width, self.view.lens.height)
+        a, b = (picture.width, picture.height) if picture is not None else (0, 0)
+        wide, high = self.size
         for k, (pixels, gain, ambient) in enumerate(self.taps):
             for c in range(3):
                 total = ambient
                 if picture is not None and pixels:
-                    w, d = picture.width, picture.data
-                    total += gain * sum(LIGHT[d[3 * (y * w + x) + c]] for x, y in pixels) / len(pixels)
+                    d = picture.data
+                    total += gain * sum(LIGHT[d[3 * (y * b // high * a + x * a // wide) + c]]
+                                        for x, y in pixels) / len(pixels)
                 total += self.rng.gauss(0.0, self.noise) if self.noise else 0.0
                 out.data[3 * k + c] = round(number(total))
         return now, out

@@ -14,7 +14,7 @@ scan = ["numpy==2.4.6", "open3d==0.20.0"]
 
 [tool.setuptools]
 packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope", "manufacturing",
-            "procurement", "mapping", "mapping.adapters"]
+            "procurement", "mapping", "mapping.adapters", "demos"]
 
 [tool.setuptools.package-data]
 mindscope = ["static/*"]
@@ -24,7 +24,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.mypy]
-files = ["runtime", "mindscope", "manufacturing", "procurement", "mapping"]
+files = ["runtime", "mindscope", "manufacturing", "procurement", "mapping", "demos"]
 follow_imports = "silent"  # the older design code in sim, cad and hardware is not checked
 
 [tool.ruff]

@@ -2,6 +2,7 @@
 
 import math
 import random
+from dataclasses import replace
 
 import pytest
 
@@ -122,6 +123,32 @@ def test_four_marks_and_a_scan_give_the_whole_wall(flat):
     # On the wall that is under 3 mm.
     spot = apply(sl.invert(true), apply(h, (2.7, 1.0)))
     assert math.dist(spot, (2.7, 1.0)) < 0.003
+
+
+def test_a_webcam_that_bends_lines_does_no_harm():
+    """Four marks read close around themselves, against one matrix for the camera's whole picture."""
+    beam, straight = projector(), camera()
+    view = replace(straight, lens=replace(straight.lens, k1=-0.20))
+    matches = scanned([Surface(FRONT)], beam, view)
+    spots = ((2.0, 0.95), (3.5, 0.95), (3.5, 1.6), (2.0, 1.6))
+    marks = [(s, view.pixel(FRONT.point(*s))) for s in spots]
+    true = beam.wall_to_pixel(FRONT)
+    near = sl.from_points(spots, [sl.lit_at(matches, p) for _, p in marks])
+    whole = sl.wall_to_projector(marks, sl.flat_wall(matches))
+
+    def worst(h):
+        return max(math.dist(apply(h, (u, v)), apply(true, (u, v))) for u in (2.0, 2.7, 3.5) for v in (0.95, 1.6))
+
+    assert worst(near) < 0.25 < 0.7 < worst(whole)
+
+
+def test_a_mark_beside_the_light_is_not_guessed_at(flat):
+    view = camera()
+    lit = [m.at for m in flat]
+    with pytest.raises(ValueError, match="does not reach"):
+        sl.lit_at(flat, (min(x for x, _ in lit) - 6.0, 27.0))
+    with pytest.raises(ValueError, match="too few"):
+        sl.lit_at(flat[:5], view.pixel(FRONT.point(2.0, 1.0)))
 
 
 def test_a_corner_in_the_picture_is_not_taken_for_a_flat_wall(corner):

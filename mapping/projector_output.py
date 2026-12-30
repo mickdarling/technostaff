@@ -112,6 +112,7 @@ class Show:
     core: float = math.radians(5.0)
     feather: float = math.radians(4.0)
     slack: float = 0.02
+    fixed: Vec | None = None  # draw for this place whoever moves, to see what the tracking adds. Eyes stay dark
     audience: Audience = field(init=False)
     _eye: Vec | None = None
     _level: float = 0.0
@@ -136,7 +137,7 @@ class Show:
             self._off = sub(self._eye, goal)
         self._owner = owner
         self._off = scale(self._off, math.exp(-step / 0.12))
-        return add(goal, self._off)
+        return self.fixed or add(goal, self._off)
 
     def _aim(self, now: float, viewers: Sequence[Viewer], eye: Vec) -> Aim | None:
         if self.steering is None:

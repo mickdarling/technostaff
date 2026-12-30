@@ -35,7 +35,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Every Python file compiles
-        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing procurement mapping tests
+        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing procurement mapping demos tests
 
       - name: Ruff
         run: ruff check .

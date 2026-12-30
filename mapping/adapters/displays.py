@@ -60,8 +60,9 @@ def displays() -> list[Display]:
         return []
 
 
-def projector_among(found: Sequence[Display], wanted: int | None = None) -> Display:
-    """The display asked for, or the only one that is not the main one."""
+def projector_among(found: Sequence[Display], wanted: int | None = None,
+                    pixels: tuple[int, int] | None = None) -> Display:
+    """The display asked for. Otherwise the only extra one, or the only extra one with the projector's ``pixels``."""
     if wanted is not None:
         for d in found:
             if d.number == wanted:
@@ -69,6 +70,8 @@ def projector_among(found: Sequence[Display], wanted: int | None = None) -> Disp
         there = ", ".join(str(d.number) for d in found) or "none"
         raise ValueError(f"there is no display {wanted}. There are: {there}")
     others = [d for d in found if d.number]
+    if len(others) > 1:
+        others = [d for d in others if (d.width, d.height) == pixels] or others
     if len(others) != 1:
         raise ValueError("plug the projector in and set it to extend the desktop, not to mirror it" if not others else
                          "more than one extra display: say which with --display")

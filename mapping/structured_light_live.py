@@ -272,6 +272,24 @@ def wall_to_projector(marks: Sequence[tuple[Point, Point]], fit: FlatFit) -> Mat
     return multiply(fit.matrix, from_points([m for m, _ in marks], [p for _, p in marks]))
 
 
+def lit_at(matches: Sequence[Match], at: Point, count: int = 150) -> Point:
+    """The projector pixel that lights what the camera sees at ``at``, from the readings nearest to it.
+
+    A webcam bends straight lines by some pixels. Close around one spot that does not matter, so four marks
+    read this way and joined by ``from_points`` are free of it.
+    """
+    near = sorted(matches, key=lambda m: math.dist(m.at, at))[:count]
+    if len(near) < 12:
+        raise ValueError("too few spots were read near a mark")
+    round_it = sorted(math.atan2(m.at[1] - at[1], m.at[0] - at[0]) for m in near)
+    gap = max(b - a for a, b in zip(round_it, [*round_it[1:], round_it[0] + 2.0 * math.pi]))
+    lit = apply(flat_wall(near, tolerance=1.0).matrix, at)
+    if lit is None or gap > math.radians(200.0):  # all the light lies to one side
+        raise ValueError("the projector's light does not reach one of the marks: the picture must be a little "
+                         "larger than the marks")
+    return lit
+
+
 class CornerPins:
     """Calibration without a camera: steer a cross onto four marks with the arrow keys."""
 
