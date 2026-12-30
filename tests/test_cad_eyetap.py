@@ -20,9 +20,10 @@ def row(label):
     return [cell.strip(" *") for cell in line.strip("|").split("|")]
 
 
-def test_nothing_touches_at_any_tilt(pool):
-    touching = [got for got in pool.map(c.clash, c.jobs(), chunksize=6) if got[3] > 0.01]
-    assert touching == []
+def test_only_the_lowered_filter_touches_anything_at_any_tilt(pool):
+    touching = [got[:2] for got in pool.map(c.clash, c.jobs(), chunksize=6) if got[3] > 0.01]
+    assert touching == [("filter", "photodiodes")]
+    assert "moves down by 5 mm, onto the two photodiodes" in SECTION  # they have to move with it: issue 50
 
 
 def test_a_misplaced_block_is_noticed():

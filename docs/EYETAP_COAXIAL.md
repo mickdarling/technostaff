@@ -24,7 +24,7 @@ Contents: [1 Summary](#1-summary) · [2 Mann's geometry](#2-manns-geometry) · [
 |---|---|---|
 | Diverter | 25 × 36 mm hot mirror, 24 mm above the scanner | About 30 × 45 mm hot mirror in front of each sealed box |
 | Cameras for eyes | **One** instead of two | **Three** instead of six |
-| Fits? | Yes, inside the present 140 mm crown | Head grows from 209 to between 210 and 230 mm |
+| Fits? | Yes, inside the present 140 mm crown, with a new filter holder | Head grows from 209 to between 210 and 230 mm |
 | Light lost from the picture | 15%: 4.5 becomes 3.8 lux at 3 m | 15%: 158 becomes 134 lux at 3 m |
 | Aim lost | 90% of the picture from −36° instead of −40° | None |
 | Extra cost over the Phase 3 camera pair | About $160 | About $160 a projector, before a larger head |
@@ -334,7 +334,7 @@ Signal to noise for one pupil in one 2 ms flash. About 5 is the least a detector
 
 ## 7. Gen 1: inside the 140 mm crown
 
-**It fits.** The diverter, camera, lamp and light trap were placed as solid blocks in the [real 3D model](../cad/eyetap.py) and tested against every part of the head at five mirror tilts. Nothing touches. The outside of the staff does not change at all.
+**It fits, once two small sensors have moved.** The diverter, camera, lamp and light trap were placed as solid blocks in the [real 3D model](../cad/eyetap.py) and tested against every part of the head at five mirror tilts. None of them touches anything. But the filter moves down by 5 mm, onto the two photodiodes that watch the laser for the interlock. They came later, in Phase 8. The sensor that looks for the filter has to follow it down too. So the EyeTap needs a new filter holder, which is not drawn: [issue #50](https://github.com/mickdarling/technostaff/issues/50). The outside of the staff does not change at all.
 
 Positions in millimetres from the scanner, *forward* being toward the window:
 

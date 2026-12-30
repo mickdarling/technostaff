@@ -80,7 +80,7 @@ And from the study of a shared viewpoint:
 
 ![The camera looks out exactly where the light goes out](docs/figures/eyetap_optical_path.svg)
 
-- **Camera and projector can share one viewpoint, in infrared.** A hot mirror in front of each lens does it with one camera instead of two, and it fits the Gen 1 crown as drawn. It costs 15% of the light.
+- **Camera and projector can share one viewpoint, in infrared.** A hot mirror in front of each lens does it with one camera instead of two, and it fits the Gen 1 crown with a new filter holder. It costs 15% of the light.
 - **In visible light, stray light spoils it.** Through a half-mirror, light scattered inside the head outshines the picture 21 to 1 even when clean. So a small camera beside the scanner keeps watching the picture.
 - **It fixes aim, not delay.** The mask no longer needs to know how far away someone is to point the right way. How big it must be still depends on the projector's lag.
 

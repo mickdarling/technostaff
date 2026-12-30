@@ -272,7 +272,7 @@ Use anti-reflection picture glass, flat and upright. Tilting it 5° was consider
 
 **Choice: the adjacent camera.** It sits 22 mm from the scanner along the tilt axis and looks off the same mirror. Its parallax is 22 mm divided by the distance, or 7 mrad at 3 m, and shrinks to a known correction once the map exists. Traced through the finished parts, it sees 77% of the picture between −34° and +30°, and 67–71% at the steep ends of the scan. The missing strip is always on the far side from the camera, so registration still has the centre and one full edge to work with. Keep the polarising splitter as a Phase 2 experiment.
 
-**For eyes, the infrared version wins.** A later study compared every splitter by its own stray light as well as its losses. It keeps this camera for the picture and adds an infrared one behind a hot mirror, looking out from exactly the scanner's position. It fits the crown as drawn. See [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md).
+**For eyes, the infrared version wins.** A later study compared every splitter by its own stray light as well as its losses. It keeps this camera for the picture and adds an infrared one behind a hot mirror, looking out from exactly the scanner's position. It fits the crown with a new filter holder. See [EYETAP_COAXIAL.md](EYETAP_COAXIAL.md).
 
 ### 4.7 The 360° ring
 

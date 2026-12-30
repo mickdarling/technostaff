@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved in Phase 8](#1-solved-in-phase-8) | 13 | — |
 | [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 4 | Now |
+| [3 Design work left](#3-design-work-left) | 5 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 
@@ -108,6 +108,7 @@ Nobody has to buy anything for these.
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
+| [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules
 

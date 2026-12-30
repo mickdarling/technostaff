@@ -95,7 +95,7 @@ The marks are 90% of what the class allows for a beam 0.8 mm wide, and never mor
 
 ## 6. Hot mirror, later
 
-Not part of the first build. It lets one infrared camera look exactly along the beam ([EYETAP_COAXIAL.md](../docs/EYETAP_COAXIAL.md#7-gen-1-inside-the-140-mm-crown)). R13 and R14 test it on the bench, without holding up anything else.
+Not part of the first build. It lets one infrared camera look exactly along the beam ([EYETAP_COAXIAL.md](../docs/EYETAP_COAXIAL.md#7-gen-1-inside-the-140-mm-crown)). R13 and R14 test it on the bench, without holding up anything else. On the staff it also needs a new filter holder ([issue #50](https://github.com/mickdarling/technostaff/issues/50)).
 
 | | Specification | Part |
 |---|---|---|
