@@ -4,6 +4,7 @@ import inspect
 import math
 import random
 import time
+from pathlib import Path
 
 import pytest
 
@@ -324,6 +325,12 @@ def test_the_guess_ahead_pays_for_the_delay(monkeypatch):
     monkeypatch.setattr(wt._Track, "at", lambda track, t: guess(track, track.last.time))
     late = run(wt.WEBCAM, walking(1.0))[2]
     assert foreseen < 0.10 and late > 0.13  # metres, 95 % of the time
+    monkeypatch.undo()
+    page = (Path(__file__).resolve().parent.parent / "docs" / "OPEN_SOURCE_STACK.md").read_text()
+    faster, best = (run(t, walking(1.0))[2] for t in (wt.WEBCAM_60, wt.INFRARED))
+    assert f"within {1e2 * foreseen:.0f} cm by a 30 Hz webcam" in page
+    assert f"within {1e2 * faster:.0f} cm by a 60 Hz one" in page
+    assert f"would be {1e2 * late:.0f} cm" in page and f"would do it within {1e2 * best:.0f} cm" in page
 
 
 def test_a_fast_tracker_close_to_the_projectors_line_gives_two_small_patches():

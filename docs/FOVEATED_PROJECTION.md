@@ -184,9 +184,14 @@ How soon? In [one careful test](https://www.k-state.edu/psych/vcl/documents/Losc
 
 ## 9. On a tripod
 
-**Step 0: one projector, no mirror.** The program draws the whole wall as coarsely as the wide projector would, and the patch in full detail. That tests everything except the glass: how the steering feels, whether you notice the edge, how much the delay disturbs. It needs nothing beyond the projector and the camera.
+**Step 0: one projector, no mirror.** The program draws the whole wall as coarsely as the wide projector would, and the patch in full detail. That tests everything except the glass: how the steering feels, whether you notice the edge, how much the delay disturbs. It needs nothing beyond the projector and the camera of the [weekend demo](WEEKEND_DEMO_QUICKSTART.md):
 
-**Step 1: two projectors and a servo mirror.** The cheap zoom lens is distance. A short-throw projector close to the wall makes the wide picture. An ordinary one beside it makes the narrow one:
+```
+python -m demos.living_room_demo run --sharp-patch --steer hybrid    # g: gaze, detail, hybrid. c: look at a cross
+python -m demos.living_room_demo foveate --steer hybrid              # simulated pictures for both projectors
+```
+
+**Step 1: two projectors and a servo mirror.** [Parts and prices](../procurement/TIERS_SML.md#pan-tilt-mount). The cheap zoom lens is distance. A short-throw projector close to the wall makes the wide picture. An ordinary one beside it makes the narrow one:
 
 - **Wide:** Optoma GT2400HDR, 2.1 m from the wall. Its picture is 4.2 m wide, at **30 pixels per degree** for you.
 - **Narrow:** Optoma HD146X, lying on its back, with 2.0 m of light path by way of the mirror. Its picture is 1.4 m wide, at **77 pixels per degree**: 2.5 times as sharp.

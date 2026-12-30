@@ -2,7 +2,8 @@ name: CI
 
 # Three kinds of job. `quick` runs in a few minutes and catches most mistakes. `cad` rebuilds the solid models, which
 # is slow, so it is split into parts that run side by side; tests/test_ci.py checks that no test file is left out.
-# The package needs nothing but the standard library. pytest, ruff and mypy are the only things installed.
+# The package needs nothing but the standard library. pytest, ruff and mypy are the only things installed, except in
+# `live`, which runs the tests of the living-room demo again with OpenCV and its face finder.
 
 on:
   pull_request:
@@ -29,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install the test tools
-        run: python -m pip install "pytest>=7" ruff mypy
+        run: python -m pip install pytest==9.2.0 ruff==0.17.8 mypy==2.5.0
 
       - name: Install ffprobe, which one test uses to read the film
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -77,6 +78,28 @@ jobs:
           --ignore=tests/test_balance.py
           --ignore=tests/test_antimap.py
 
+  live:
+    name: The living-room demo with OpenCV
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Libraries that OpenCV's window functions load, and ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0 ffmpeg
+      - run: python -m pip install pytest==9.2.0
+      - name: Exact versions, checked against their SHA-256
+        run: python -m pip install -r mapping/requirements-live.txt
+      - name: The face finder, checked against its SHA-256
+        run: python -m demos.living_room_demo models
+      - run: >
+          pytest -q --durations=10 tests/test_lens.py tests/test_webcam_eye_tracker.py tests/test_projector_output.py
+          tests/test_adapters.py tests/test_mapping.py tests/test_structured_light_live.py tests/test_demo_rig.py
+          tests/test_living_room_demo.py tests/test_quickstart.py
+
   cad:
     name: ${{ matrix.part }}
     needs: quick
@@ -103,5 +126,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install "pytest>=7"
+      - run: python -m pip install pytest==9.2.0
       - run: pytest -q --durations=10 ${{ matrix.files }}

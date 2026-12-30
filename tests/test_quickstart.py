@@ -73,6 +73,7 @@ def test_the_places_to_stand_are_behind_the_projector_and_at_eye_height():
 
 
 def test_other_figures():
+    assert f"**${tiers.cost('small'):,.0f}**" in (ROOT / "README.md").read_text()
     assert f"${tiers.cost('small'):,.0f}" in PAGE
     assert f"finds you {1e3 * TRACKERS['webcam 60'].late:.0f} ms late" in PAGE
     assert f"{models.MODELS['yunet'].size / 1e6:.1f} MB" in PAGE

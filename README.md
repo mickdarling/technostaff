@@ -23,6 +23,18 @@ Film studios put actors inside a **volume**: a hall of curved LED walls, redrawn
 
 ![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
 
+## Try it on a wall this weekend
+The window needs no staff. An ordinary projector, a webcam and a laptop are enough: **$807** with nothing borrowed.
+
+| Read | For |
+|---|---|
+| [docs/WEEKEND_DEMO_QUICKSTART.md](docs/WEEKEND_DEMO_QUICKSTART.md) | One page: where everything stands, and every command |
+| [procurement/TIERS_SML.md](procurement/TIERS_SML.md) | Small, medium or large: what to buy, with a cart for each |
+| [docs/FOVEATED_PROJECTION.md](docs/FOVEATED_PROJECTION.md) | The step after: a small sharp picture, steered by a mirror to where you look |
+| [docs/OPEN_SOURCE_STACK.md](docs/OPEN_SOURCE_STACK.md) | What it stands on, and [under which licences](docs/THIRD_PARTY_LICENSES.md) |
+
+`python3 -m demos.living_room_demo simulate` shows it in a made-up room, with nothing to install. On a real wall it has not run yet.
+
 ## Where it stands
 Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).
 
@@ -40,7 +52,6 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/MULTISENSOR_TURRET.md](docs/MULTISENSOR_TURRET.md) | Several sensors round one turning mirror: what works and what the spin spoils |
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
-| [docs/FOVEATED_PROJECTION.md](docs/FOVEATED_PROJECTION.md) | A small sharp picture, steered by a mirror to where you look, over a wide coarse one |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
 
 And to build it:
