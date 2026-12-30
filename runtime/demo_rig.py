@@ -22,6 +22,7 @@ from mapping.foveated_renderer import MODES, Steering
 from mapping.homography import Matrix
 from mapping.lens import Beam, Lens, View
 from mapping.projector_output import OffAxisRenderer, Show
+from mapping.raster import CARD
 from mapping.scene import living_room
 from mapping.structured_light_live import rectangle
 from mapping.webcam_eye_tracker import SPAN, TELLS_WHEN, TRACKERS, EyeTrackerBackend, Traits
@@ -115,6 +116,7 @@ PROJECTORS = {p.name: p for p in (SMALL_PROJECTOR, MEDIUM_PROJECTOR, LARGE_PROJE
 
 SPARE = 1.08  # the projected picture is this much larger than the marks, so that all four are lit
 SEATED = 1.15  # m, eyes of someone on a sofa above the floor
+DRAW_WITH = ("auto", CARD, "processor")
 UNMEASURED = 0.030  # s added to a camera's assumed delay until ``lag`` has been run
 
 
@@ -132,7 +134,9 @@ class DemoRig:
     marks: list[list[float]] | None = None  # the four marks if they are not quite square, from ``quadrangle``
     lens: list[float] = field(default_factory=lambda: [0.85, 2.7, -0.203])  # the front of the projector's lens
     to_pixel: list[list[float]] | None = None  # metres on the wall to projector pixels; ``align`` or ``scan``
-    draw_width: int = 1280  # pixels drawn; the projector stretches them. Less is quicker
+    draw_with: str = "auto"  # "card": the graphics card. "processor". "auto": the card if it can
+    draw_width: int | None = None  # pixels drawn; the projector stretches them. Less is quicker. None: all that the
+    # projector has on a graphics card, 1280 on the processor
     display: int | None = None  # which display is the projector; None: the only one that is not the main one
     projector_lag: float | None = None  # s; ``lag`` measures it
     camera_delay: float | None = None  # s; ``lag`` measures it
@@ -227,6 +231,8 @@ class DemoRig:
                            '"toward": [...]}')
         if self.split and (self.everybody or self.sharp):
             out.append("split goes neither with everybody nor with sharp")
+        if self.draw_with not in DRAW_WITH:
+            out.append(f"draw_with must be one of {', '.join(DRAW_WITH)}")
         if self.finder not in ("yunet", "mediapipe"):
             out.append("finder must be yunet or mediapipe")
         if self.custom is None and self.projector not in PROJECTORS:
@@ -241,8 +247,8 @@ class DemoRig:
                 out.append("lens and sofa are [right, out from the wall, up] in metres, so the middle number is not 0")
             if not 50.0 <= self.pupils <= 75.0:
                 out.append("pupils is the distance between the pupils in millimetres, 50 to 75")
-            if not 64 <= self.draw_width <= 7680:
-                out.append("draw_width must lie between 64 and 7680 pixels")
+            if self.draw_width is not None and not 64 <= self.draw_width <= 7680:
+                out.append("draw_width must lie between 64 and 7680 pixels, or be null")
         return out
 
     def refusals(self) -> list[str]:
@@ -342,7 +348,7 @@ class DemoRig:
 
     def renderer(self, backend: str | None = None) -> OffAxisRenderer:
         beam = self.beam()
-        wide = min(self.draw_width, beam.width)
+        wide = drawn(self.draw_width, beam.width, 1280, backend)
         small = beam.scaled(wide, round(wide * beam.height / beam.width / 2) * 2)
         return OffAxisRenderer(small, [self.wall], living_room(self.wall), backend)
 
@@ -357,6 +363,11 @@ class DemoRig:
         return Show(self.renderer(backend), tracker, placed(self.sofa), lead=lag + 0.020, for_all=self.everybody,
                     divide=self.split, waiting=0.0 if p.hazard in STRONG else 0.2,
                     steering=Steering(self.steer) if self.sharp else None, guards=guards)
+
+
+def drawn(asked: int | None, projector: int, processor: int, backend: str | None) -> int:
+    """How many pixels across are drawn for a projector that has so many. ``processor`` is what one can draw in time."""
+    return min(projector, asked or (projector if backend == CARD else processor))
 
 
 def placed(measured: Sequence[float]) -> Vec:

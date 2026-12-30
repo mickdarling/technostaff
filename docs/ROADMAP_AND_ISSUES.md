@@ -144,7 +144,7 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 | [#57](https://github.com/mickdarling/technostaff/issues/57) | Can a Mac hold a webcam's exposure and focus? | If not, the scan fails and says so; `align` needs no camera |
 | [#58](https://github.com/mickdarling/technostaff/issues/58) | The face finder was measured on one portrait | Other faces, glasses, beards and dim rooms are unknown |
 | [#53](https://github.com/mickdarling/technostaff/issues/53) | Distance from two cameras instead of the size of a face | Written, for two webcams or a RealSense D455. Has met only made-up cameras |
-| [#52](https://github.com/mickdarling/technostaff/issues/52) | Draw the demo on the graphics card | The processor draws 720 lines. The large cart's card would stand idle |
+| [#52](https://github.com/mickdarling/technostaff/issues/52) | Draw the demo on the graphics card | Written: every pixel of a 1080p projector in 6 to 8 ms on an M4 Max. No ordinary laptop and no Linux card has tried |
 | [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | Written: `mirror measure`. Has met only a made-up camera |
 | [#62](https://github.com/mickdarling/technostaff/issues/62) | Drive the mirror and run two projectors for real | Written: `mirror run`, [on one page](TWO_PROJECTORS.md). No real servo has moved, and the lamp projector has to stand level |
 | [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Written: `run --split`. Nobody has looked at it on a real wall |

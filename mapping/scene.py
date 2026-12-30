@@ -25,7 +25,7 @@ from .homography import (
     overlap,
     wall_to_plane,
 )
-from .raster import Raster, Texture, number, outline, paint
+from .raster import Raster, Target, Texture, number, outline, paint
 
 
 @dataclass(frozen=True)
@@ -84,7 +84,7 @@ class VirtualScene:
                  for p in everything if p.detail > 0.0]
         return sorted(found, key=lambda d: (-d.weight, d.name))
 
-    def draw(self, target: Raster, wall: Wall, eye: Vec, to_pixel: Matrix, backend: str | None = None,
+    def draw(self, target: Target, wall: Wall, eye: Vec, to_pixel: Matrix, backend: str | None = None,
              only: Sequence[Point] | None = None) -> int:
         """Paint the view from ``eye`` through ``wall`` into a projector's pixels. Returns the panels painted.
 

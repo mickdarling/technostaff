@@ -37,7 +37,7 @@ from mapping.pair_output import Glass, PairShow
 from mapping.webcam_eye_tracker import EyeTrackerBackend
 from sim.vec import Vec, add, scale, sub, unit
 
-from .demo_rig import HARMLESS, PROJECTORS, SMALL_PROJECTOR, DemoRig, Projector, measured, placed
+from .demo_rig import HARMLESS, PROJECTORS, SMALL_PROJECTOR, DemoRig, Projector, drawn, measured, placed
 
 INSIDE = 0.05  # m from the front of a lens back to where all its rays cross. A guess, and ``measure`` finds it
 BEFORE, RISE = 0.06, 0.16  # m from the front of the lens to the fixed mirror, and from there up to the pivot
@@ -66,7 +66,7 @@ class Second:
     baud: int = 57600
     yaw: dict[str, int] = field(default_factory=lambda: {"servo": 1, "zero": 2048, "sign": 1})
     pitch: dict[str, int] = field(default_factory=lambda: {"servo": 2, "zero": 2048, "sign": 1})
-    draw_width: int = 960
+    draw_width: int | None = None  # as in the set-up file itself; 960 on the processor
     found: dict[str, Any] | None = None  # what ``mirror measure`` wrote
 
     @classmethod
@@ -133,7 +133,7 @@ class Second:
             out.append("pane needs wide, high, above and on_corner")
         if not out and self.yaw["servo"] == self.pitch["servo"]:
             out.append("both axes have the same servo number")
-        if not (0.0 <= self.filter < 4.0 and 64 <= self.draw_width <= 7680):
+        if not (0.0 <= self.filter < 4.0 and 64 <= (self.draw_width or 64) <= 7680):
             out.append("filter is a density such as 0.6, and draw_width lies between 64 and 7680")
         way = [self.lens, *([self.fold] if self.fold is not None else []), self.pivot]
         if not out and not all(0.03 < math.dist(a, b) < 1.0 for a, b in zip(way, way[1:])):
@@ -220,7 +220,7 @@ class Second:
                              "with: mirror light, and then: mirror measure")
         one = rig.renderer(backend)
         rigged, p = self.pair(rig), self.the_projector()
-        wide = min(self.draw_width, p.width)
+        wide = drawn(self.draw_width, p.width, 960, backend)
         pair = FoveatedRenderer(rigged, one.scene, backend=backend, wide_size=(one.beam.width, one.beam.height),
                                 narrow_size=(wide, round(wide * p.height / p.width / 2) * 2))
         first = rig.projector_lag if rig.projector_lag is not None else rig.the_projector().lag

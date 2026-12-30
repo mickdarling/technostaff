@@ -18,7 +18,7 @@ from mapping.adapters.fake_servo import FakeServo, FakeServoLine
 from mapping.foveated_renderer import Pane
 from mapping.homography import Point
 from mapping.lens import Beam, View
-from mapping.raster import Raster
+from mapping.raster import CARD, Raster
 from mapping.stereo import First, PairSource, Together
 from mapping.synthetic import FakeCamera, FakeRoom, FakeScreen, Shining, Surface, WallCamera, centred, knocked
 from mapping.webcam_eye_tracker import (
@@ -80,6 +80,17 @@ class Gear:
         p = rig.the_projector()
         d = projector_among(self.displays(), rig.display, (p.width, p.height))
         return Window(d.width, d.height, (d.x, d.y))
+
+    def painter(self, rig: DemoRig) -> str | None:
+        """Who draws: the graphics card, or None for the processor."""
+        if rig.draw_with == "processor":
+            return None
+        from mapping.adapters import graphics_card
+
+        why = graphics_card.missing()
+        if why and rig.draw_with == CARD:
+            raise ValueError(f"the graphics card cannot draw: {why}")
+        return None if why else CARD
 
     def second_screen(self, rig: DemoRig, second: Second) -> Screen:
         """The other projector: the display its entry names, or the only one that is left."""
@@ -289,6 +300,10 @@ class MadeUpGear(Gear):
 
     def now(self) -> float:
         return self.time
+
+    def painter(self, rig: DemoRig) -> str | None:
+        """Not everybody has a card, and what is made up should look the same everywhere."""
+        return super().painter(rig) if rig.draw_with == CARD else None
 
     def wait(self, seconds: float) -> None:
         self.time += seconds

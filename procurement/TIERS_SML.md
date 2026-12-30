@@ -2,7 +2,7 @@
 
 **Nothing has been ordered.** No part of this waits for a machinist, and none of it is the staff.
 
-**In short: buy the small one.** For $807 and the computer you have, a wall turns into a window that follows your head. It needs no special eye tracker: an ordinary webcam does it. Allow an afternoon. If you like what you see, the medium cart ($1,627) buys a short throw, so that nobody walks into the beam, and the small projector then becomes the sharp half of the [two-projector rig](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod). **Do not buy the large one yet** ($8,384). Its graphics card would stand idle, and nobody has tried its stereo camera with this program.
+**In short: buy the small one.** For $807 and the computer you have, a wall turns into a window that follows your head. It needs no special eye tracker: an ordinary webcam does it. Allow an afternoon. If you like what you see, the medium cart ($1,627) buys a short throw, so that nobody walks into the beam, and the small projector then becomes the sharp half of the [two-projector rig](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod). **Do not buy the large one yet** ($8,384). Your own computer may draw its 4K picture as well, and nobody has tried its stereo camera with this program.
 
 <!-- table: demo totals -->
 | | **Small** | **Medium** | **Large** |
@@ -95,7 +95,7 @@ One camera guesses your distance from the size of your face, and faces differ. T
 | Price | $0 | $0, or $899 | $2,446 |
 | Displays | one free HDMI or USB-C port | three | four on most cards: check yours |
 | For it | The program runs on it today | Stays connected when you take your laptop away | Room for 4K, and for more than one projector |
-| Against it | Draws 720 lines, not 1080, to keep up | No quicker at this program than a good laptop | **Idle until the drawing moves to the graphics card.** Buy it last |
+| Against it | `doctor` says how quickly it draws. Without a usable graphics card: 720 lines, not 1080 | Not timed with this program | Never tried. **Buy it last:** time your own computer first |
 <!-- end -->
 
 The staff's own computer, the CM5 with its Hailo card, is on the [wave lists](ORDERING_PLAYBOOK.md). It is not needed for this.

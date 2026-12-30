@@ -11,6 +11,7 @@ You need Python 3.11 or later, and on a Mac macOS 15 or later.
 ```
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r mapping/requirements-live.txt    # OpenCV and NumPy, exact versions
+python -m pip install -r mapping/requirements-card.txt    # optional: the graphics card draws, sharper and sooner
 python -m demos.living_room_demo models                   # the face finder, 0.2 MB, once
 python -m demos.living_room_demo simulate --film          # look at out/demo; --film needs ffmpeg
 ```

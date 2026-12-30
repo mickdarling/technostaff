@@ -23,7 +23,7 @@ from sim.parallax import Wall, fair_view
 from sim.vec import Vec, add, dist, dot, scale, sub
 
 from .homography import Matrix, Point, clipped, invert, metres_to_texture, multiply, wall_to_plane
-from .raster import STEEPEST, Raster, Slide, paint, paint_sliding, slide
+from .raster import STEEPEST, Raster, Slide, Target, paint, paint_sliding, slide
 from .scene import VirtualScene
 from .webcam_eye_tracker import Viewer
 
@@ -52,7 +52,7 @@ class Split:
 
 # --- drawing ------------------------------------------------------------------------------------------------------
 
-def draw(scene: VirtualScene, target: Raster, wall: Wall, split: Split, to_pixel: Matrix,
+def draw(scene: VirtualScene, target: Target, wall: Wall, split: Split, to_pixel: Matrix,
          backend: str | None = None) -> None:
     """As ``VirtualScene.draw``, with a place of its own for every spot along the wall."""
     a, b = (min(wall.width, max(0.0, split.seam + k * split.width)) for k in (-0.5, 0.5))

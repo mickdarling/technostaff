@@ -28,7 +28,7 @@ from .blackout import Ball, cone_spans, dark_part
 from .foveated_renderer import Aim, Patch, Steering, grown, mask_of
 from .homography import Matrix, multiply
 from .lens import Beam
-from .raster import Raster, blend, darken, fade, paint
+from .raster import Raster, Target, blend, darken, empty, fade, finished, paint
 from .scene import VirtualScene
 from .shared_wall import Sharing, Split
 from .shared_wall import draw as draw_shared
@@ -51,22 +51,28 @@ class OffAxisRenderer:
     backend: str | None = None
     coarse: int = 4
 
-    def _draw(self, target: Raster, eye: Vec, shrink: Matrix | None = None, patches: Sequence[Patch] = ()) -> None:
+    def _draw(self, target: Target, eye: Vec, shrink: Matrix | None = None, patches: Sequence[Patch] = ()) -> None:
         for k, wall in enumerate(self.walls):
             to_pixel = self.beam.wall_to_pixel(wall)
             if shrink:
                 to_pixel = multiply(shrink, to_pixel)
             self.scene.draw(target, wall, eye, to_pixel, self.backend, patches[k].outline() if patches else None)
 
-    def picture(self, eye: Vec, toward: Vec | None = None, core: float = 0.0, feather: float = 0.0) -> Raster:
-        """The whole frame. With ``toward`` only what lies near that direction is sharp."""
+    def picture(self, eye: Vec, toward: Vec | None = None, core: float = 0.0, feather: float = 0.0,
+                level: float = 1.0) -> Raster:
+        """The whole frame at a share of its light. With ``toward`` only what lies near that direction is sharp."""
+        out = self._one(eye, toward, core, feather)
+        fade(out, level)
+        return finished(out)
+
+    def _one(self, eye: Vec, toward: Vec | None, core: float, feather: float) -> Target:
         w, h = self.beam.width, self.beam.height
-        out = Raster(w, h)
+        out = empty(w, h, self.backend)
         if toward is None or self.coarse < 2:
             self._draw(out, eye)
             return out
         a, b = max(1, w // self.coarse), max(1, h // self.coarse)
-        small = Raster(a, b)
+        small = empty(a, b, self.backend)
         self._draw(small, eye, ((a / w, 0.0, 0.0), (0.0, b / h, 0.0), (0.0, 0.0, 1.0)))
         paint(out, small, ((a / w, 0.0, 0.0), (0.0, b / h, 0.0), (0.0, 0.0, 1.0)), None, self.backend)
         patches = [Patch(wall, eye, toward, core, feather) for wall in self.walls]
@@ -74,15 +80,16 @@ class OffAxisRenderer:
         self._draw(sharp, eye, None, patches)
         for patch in patches:
             if patch.wall.meet(eye, toward):
-                blend(out, sharp, mask_of(patch, w, h, self.beam.wall_to_pixel(patch.wall), lambda s, u, v: s,
-                                          self.backend), self.backend)
+                share = mask_of(patch, w, h, self.beam.wall_to_pixel(patch.wall), backend=self.backend)
+                blend(out, sharp, share, self.backend)
         return out
 
-    def shared(self, split: Split) -> Raster:
+    def shared(self, split: Split, level: float = 1.0) -> Raster:
         """The whole frame, one side for one viewer and the other for another."""
-        out, (wall,) = Raster(self.beam.width, self.beam.height), self.walls
+        out, (wall,) = empty(self.beam.width, self.beam.height, self.backend), self.walls
         draw_shared(self.scene, out, wall, split, self.beam.wall_to_pixel(wall), self.backend)
-        return out
+        fade(out, level)
+        return finished(out)
 
 
 # --- 2. the show ----------------------------------------------------------------------------------------------
@@ -210,15 +217,14 @@ class Show:
             picture = Raster(self.renderer.beam.width, self.renderer.beam.height)
         elif aim is not None:
             core = grown(self.core, aim, self.lead + self.tracker.traits.late)
-            picture = self.renderer.picture(eye, unit(sub(aim.at, eye)), core, self.feather)
+            picture = self.renderer.picture(eye, unit(sub(aim.at, eye)), core, self.feather, self._level)
         elif split is not None and not split.one:
-            picture = self.renderer.shared(split)
+            picture = self.renderer.shared(split, self._level)
         else:
-            picture = self.renderer.picture(split.left if split else eye)
-        fade(picture, self._level)
+            picture = self.renderer.picture(split.left if split else eye, level=self._level)
         balls = self._dark(now, self.renderer.beam.origin)
         spans = cone_spans(self.renderer.beam, balls)
-        darken(picture, spans)  # last of all
+        darken(picture, spans)  # last of all, whoever has drawn the rest
         return Shown(picture, eye, viewers, balls, dark_part(self.renderer.beam, spans), self._level, aim, core, split,
                      sharing)
 

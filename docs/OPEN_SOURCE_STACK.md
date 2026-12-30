@@ -1,6 +1,6 @@
 # Open source: what the demo stands on
 
-**In short:** OpenCV does the camera, the window, the tags and the faces. Everything between the camera and the projector is our own, runs on plain Python too, and is tested without any package. MediaPipe and Open3D are optional. MapMap, TouchDesigner and the like connect by OSC messages and are never part of the project. MediaPipe is **not** the default, for two reasons: it loses a face beyond a metre or so, and it reports usage to Google.
+**In short:** OpenCV does the camera, the window, the tags and the faces. With moderngl the graphics card draws every pixel the projector has, about three times quicker than the processor draws half of them. Everything between the camera and the projector is our own, runs on plain Python too, and is tested without any package. MediaPipe, Open3D and moderngl are optional. MapMap, TouchDesigner and the like connect by OSC messages and are never part of the project. MediaPipe is **not** the default, for two reasons: it loses a face beyond a metre or so, and it reports usage to Google.
 
 Contents: [1 How it fits together](#1-how-it-fits-together) · [2 What does what](#2-what-does-what) · [3 How they were chosen](#3-how-they-were-chosen) · [4 Two face finders, measured](#4-two-face-finders-measured) · [5 Other programs](#5-connecting-other-programs) · [6 Left out](#6-looked-at-and-left-out) · [7 Limits](#7-limits)
 
@@ -34,6 +34,7 @@ Two rules keep this simple:
 |---|---|---|
 | Read a camera, hold its exposure | OpenCV `VideoCapture` | No live demo. Tests use a made-up camera |
 | Fill the projector, read keys | OpenCV window | Pictures into a folder, a film, or OSC |
+| Draw the pictures | the graphics card by moderngl, or the processor by OpenCV | Plain Python draws the same, far too slowly to watch |
 | Find the projector among the displays | macOS's own library, `xrandr` on Linux | `--display N` |
 | Find faces across a room | OpenCV with YuNet | MediaPipe, or eyes by OSC from any tracker |
 | Two-lens camera that knows its own calibration | RealSense's library, `pyrealsense2` | Two webcams side by side, `webcam pair` |
@@ -48,6 +49,20 @@ Two rules keep this simple:
 
 **Why our own stripes, when OpenCV has a module for them?** Its module reads whole pictures and gives points. We also need the pixels it was *unsure* of, the tilt of the wall, and the same code in tests without OpenCV. It is Gray code with a fine stripe on top, as in every textbook.
 
+**Who draws?** Put `pip install -r mapping/requirements-card.txt` once, and the demo finds the card by itself. `"draw_with"` in the set-up file or `run --draw` says otherwise. Milliseconds for one picture with a sharp patch, on an M4 Max:
+
+| | Quiet moments | While the Mac is busy with other work |
+|---|---|---|
+| Graphics card, 1920 × 1080 | 6 to 8 | 12 to 33 |
+| Processor, 1280 × 720 | 16 to 23 | 36 to 73 |
+| Graphics card, 3840 × 2160 | 5 to 8 | 13 to 45 |
+| Both pictures of [two projectors](TWO_PROJECTORS.md), 1920 × 1080 each, card | 9 to 18 | 17 to 59 |
+| The same at 1280 × 720 and 960 × 540, processor | 30 to 45 | 72 to 186 |
+
+A picture is due every 17 ms. **An ordinary laptop has not been measured:** `doctor` times yours.
+
+**The dark patches are not left to the card.** It draws, the finished picture comes back into ordinary memory, and only then are pixels switched off, by the same few lines of plain Python as ever. A test lets the card answer every order with full white, and the eyes stay dark.
+
 ## 3. How they were chosen
 
 Each licence was read from its file and each project's activity checked on 2026-12-30.
@@ -59,6 +74,7 @@ Each licence was read from its file and each project's activity checked on 2026-
 | NumPy | 33,793 | 2026-12-30 | BSD-3-Clause |
 | Open3D | 14,415 | 2026-12-13 | MIT |
 | librealsense | about 9,200 | 2026-11-15, a release | Apache-2.0 |
+| moderngl | 2,385 | 2026-12-09 | MIT |
 
 Small or unlicensed projects were read for ideas at most. No code came from them.
 
@@ -129,13 +145,14 @@ And port 9001 listens for `/technostaff/eyes person age rx ry rz lx ly lz [gx gy
 | DynamixelSDK, by the servos' maker | Apache-2.0 | We need a handful of its packets, and a line that never makes the picture wait. Some 200 lines of our own do it |
 | pygame-ce | **LGPL** | OpenCV's window does the job |
 | [python-osc](https://github.com/attwad/python-osc) | public domain | Sixty lines of our own do it |
-| [moderngl](https://github.com/moderngl/moderngl) with [GLFW](https://github.com/glfw/glfw) | MIT, zlib | **The likely next one,** for drawing on the graphics card |
+| [GLFW](https://github.com/glfw/glfw) | zlib | Opens windows for a graphics card. The card draws without one here, and OpenCV's shows the result |
 | TouchDesigner, NDI | proprietary | Optional neighbours, by OSC |
 | Lightform | proprietary | The company closed in 2022 |
 
 ## 7. Limits
 
-- **Drawing is on the processor.** A full-size picture took about 75 ms on a busy laptop-class machine, so the demo draws 720 lines and lets the projector enlarge them.
+- **Without moderngl the processor draws,** 720 lines, and lets the projector enlarge them. There is no ready-made moderngl for Macs with an Intel processor, nor for Linux on ARM.
+- **moderngl speaks OpenGL.** Every Mac still has it, but Apple has called it outdated since 2018. On Linux nobody has tried it with this program.
 - **Holding a webcam's exposure** depends on the camera and the system. On a Mac it is untested.
 - **The Linux side** has been read and is tested by CI, but no Linux machine with a projector has run it.
 - **The stereo camera's driver has never met a camera.** It was written from the maker's headers. Its library's file names no address to report to. Its traffic was not watched.

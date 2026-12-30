@@ -33,12 +33,13 @@ import platform
 import random
 import shutil
 import sys
+import time
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from mapping.adapters import models
+from mapping.adapters import graphics_card, models
 from mapping.adapters.displays import projector_among
 from mapping.adapters.dynamixel import Live
 from mapping.adapters.mediapipe_faces import isolation
@@ -46,10 +47,10 @@ from mapping.foveated_renderer import MODES, FoveatedRenderer, Look, Steering, j
 from mapping.homography import apply, invert, multiply
 from mapping.lens import Beam, Lens, View
 from mapping.projector_output import OscFeed, PngFolder, Show, Shown, Sink, Stats, run
-from mapping.raster import BACKENDS, Raster, Texture, number, paint
+from mapping.raster import BACKENDS, CARD, Raster, Texture, number, paint
 from mapping.scene import Detail, Panel, hall, write
 from mapping.webcam_eye_tracker import TRACKERS, EyeTrackerBackend, SyntheticTracker
-from runtime.demo_rig import PROJECTORS, TIERS, DemoRig, face_angle, placed
+from runtime.demo_rig import DRAW_WITH, PROJECTORS, TIERS, DemoRig, face_angle, placed
 from runtime.pair_rig import Second
 from sim import foveated_projection as study
 from sim.parallax import FRONT, Wall
@@ -166,12 +167,13 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
     screen = None
     feed = None
     glass: Live | None = None
+    painter = gear.painter(rig)
     try:
         trackers.append(tracker_for(rig, gear))
         trackers += guard_for(rig, gear)
         show: Show
         if second is None:
-            show = rig.show(trackers[0], guards=trackers[1:])
+            show = rig.show(trackers[0], painter, trackers[1:])
         else:
             servos = gear.servos(second)
             try:
@@ -180,7 +182,7 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
                 servos.close()
                 raise
             glass = gear.live(servos)
-            show = second.show(rig, trackers[0], glass, trackers[1:])
+            show = second.show(rig, trackers[0], glass, trackers[1:], painter)
         if not args.no_window:
             if second is not None:
                 others.append(Beside(gear.second_screen(rig, second)))
@@ -216,10 +218,26 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
         if glass:  # last, when nothing shines on the mirror any more
             glass.close()
     say(f"{stats.frames} pictures in {stats.seconds:.0f} s, {stats.rate:.0f} a second. Drawing took "
-        f"{1e3 * stats.drawing:.0f} ms, at worst {1e3 * stats.slowest:.0f}.")
+        f"{1e3 * stats.drawing:.0f} ms, at worst {1e3 * stats.slowest:.0f}. {beam.width} x {beam.height} on the "
+        f"{WHO[painter]}.")
     if stats.slowest > 1.0 / 30.0:
-        say(f"That is slow. Draw less: set draw_width below {rig.draw_width} in the set-up file.")
+        say(f"That is slow. Draw less: set draw_width below {beam.width} in the set-up file."
+            + ("" if painter else " Or let the graphics card draw: see doctor."))
     return stats
+
+
+WHO = {CARD: "graphics card", None: "processor"}
+
+
+def drawing_time(rig: DemoRig, painter: str | None, pictures: int = 15) -> tuple[Beam, float]:
+    """Seconds that one picture with a sharp patch usually takes, and what it was drawn for."""
+    renderer, eye, took = rig.renderer(painter), placed(rig.sofa), []
+    toward = unit(sub(renderer.scene.details()[0].at, eye))
+    for k in range(pictures):
+        began = time.perf_counter()
+        renderer.picture(add(eye, (0.01 * k, 0.0, 0.0)), toward, math.radians(5.0), math.radians(4.0))
+        took.append(time.perf_counter() - began)
+    return renderer.beam, sorted(took)[pictures // 2]
 
 
 # --- without any hardware ----------------------------------------------------------------------------------
@@ -471,6 +489,17 @@ def doctor(rig_file: Path, gear: Gear, say: steps.Say = print, display: int | No
     if rig and "stereo camera" in (rig.tracker, rig.guard):
         line(importlib.util.find_spec("pyrealsense2") is not None, "the stereo camera's library "
              "(mapping/requirements-stereo.txt; there is none for the Mac)")
+    why = graphics_card.missing()
+    line(None if why else True, f"graphics card: {why or graphics_card.card().name}")
+    if rig and there:
+        for painter in (CARD, None):
+            if painter is None or not why:
+                beam, took = drawing_time(rig, painter)
+                line(None, f"the {WHO[painter]} draws {beam.width} x {beam.height} with a sharp patch in "
+                           f"{1e3 * took:.0f} ms. A picture is due every 17")
+        if not why and rig.draw_width and rig.draw_width < rig.the_projector().width:
+            line(None, f"the set-up file holds the drawing to {rig.draw_width} pixels across. The card can do more: "
+                       '"draw_width": null')
     line(True if shutil.which("ffmpeg") else None, "ffmpeg, only for --film")
     found = gear.displays()
     for d in found:
@@ -567,6 +596,7 @@ def _running(c: argparse.ArgumentParser) -> None:
     c.add_argument("--every", type=int, default=30, help="with --png: every so many pictures")
     c.add_argument("--osc", metavar="HOST:PORT", help="send eye, camera matrices and dark patches to another program")
     c.add_argument("--no-window", action="store_true", help="open no window: only film, pictures or OSC")
+    c.add_argument("--draw", choices=DRAW_WITH, help="who draws the pictures, instead of what the set-up file says")
 
 
 def places(texts: Sequence[str] | None, rig: DemoRig) -> list[Vec]:
@@ -657,6 +687,7 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
     if command in ("run", "mirror"):
         rig.tracker = args.tracker or rig.tracker
         rig.steer = args.steer or rig.steer
+        rig.draw_with = args.draw or rig.draw_with
     if command == "mirror":
         second = Second.of(rig)
         if second.found is None:

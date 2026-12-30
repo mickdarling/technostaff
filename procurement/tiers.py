@@ -126,8 +126,8 @@ def items() -> dict[str, Item]:
             "https://www.tomshardware.com/pc-components/this-discounted-gaming-desktop-comes-with-an-rtx-5070-ti-32gb"
             "-of-ddr5-and-2tb-of-storage-for-just-usd2-199-amd-ryzen-7-9700x-gigabyte-aorus-build-now-usd300-off",
             "2445.99", "search", "not stated",
-            "Buy it last. The demo draws on the processor today, so this card would stand idle until the drawing has "
-            "moved to it. No GeForce card can be locked to a film camera's clock."),
+            "Buy it last. A Mac with an M4 Max draws 4K by itself; let doctor time the computer you have. The stereo "
+            "camera does need Linux or Windows. No GeForce card can be locked to a film camera's clock."),
         # --- moving the sharp picture
         "servo": _item(4, "Servo, 5 V, 4,096 steps a turn", "ROBOTIS", "902-0163-000", "ROBOTIS US", "XL330-M288-T",
                        "https://www.robotis.us/dynamixel-xl330-m288-t/", "27.49", "page",
@@ -382,8 +382,10 @@ def tables() -> dict[str, str]:
             ("Displays", ["one free HDMI or USB-C port", "three", "four on most cards: check yours"]),
             ("For it", ["The program runs on it today", "Stays connected when you take your laptop away",
                         "Room for 4K, and for more than one projector"]),
-            ("Against it", ["Draws 720 lines, not 1080, to keep up", "No quicker at this program than a good laptop",
-                            "**Idle until the drawing moves to the graphics card.** Buy it last"])]),
+            ("Against it", ["`doctor` says how quickly it draws. Without a usable graphics card: 720 lines, "
+                            "not 1080",
+                            "Not timed with this program",
+                            "Never tried. **Buy it last:** time your own computer first"])]),
         "demo pan-tilt": _three([
             ("What moves", ["nothing: the sharp part moves in software",
                             "a mirror on two servos, and a fixed one before it",

@@ -25,8 +25,10 @@ Only for the live demo. The staff's own programs, the simulations and the tests 
 | [mediapipe](https://pypi.org/project/mediapipe/) | 1.5.0 | Apache-2.0 | Irises, close to the camera | No, `requirements-faces.txt` |
 | [open3d](https://github.com/isl-org/Open3D) | 0.20.0 | MIT | Tidying a scanned mesh | No, `requirements-scan.txt` |
 | [pyrealsense2](https://github.com/realsenseai/librealsense) | 2.59.2.11152 | Apache-2.0 | Two-lens eye camera | No, `requirements-stereo.txt` |
+| [moderngl](https://github.com/moderngl/moderngl) | 5.13.0 | MIT | Drawing on the graphics card | No, `requirements-card.txt` |
+| [glcontext](https://pypi.org/project/glcontext/) | 3.3.0 | MIT | moderngl needs it to find the card | No, `requirements-card.txt` |
 
-`pip` checks the SHA-256 of the first two by itself, for every file PyPI has for macOS and Linux. The other files are pinned by version only. These were downloaded, checked and opened:
+`pip` checks the SHA-256 of the first two and the last two by itself, for every file PyPI has for macOS and Linux. The other files are pinned by version only. These were downloaded, checked and opened:
 
 | File | SHA-256 |
 |---|---|
@@ -38,6 +40,8 @@ Only for the live demo. The staff's own programs, the simulations and the tests 
 | mediapipe 1.5.0, Linux x86_64 | `1d1b1ef3be8037627342b19cfb8b16e482a406850d8c3f8439664b59774b6223` |
 | open3d 0.20.0, macOS arm64, Python 3.12 | `4732b5ae90a5183792c8c45280c1dd6299cb2a87726a21e0cd2ec3408bd54bb9` |
 | pyrealsense2 2.59.2.11152, Linux x86_64, Python 3.11 | `26fda8dac66ba838916e4457b2a639199c494ac876a9748008ca18668f0adf78` |
+| moderngl 5.13.0, macOS arm64, Python 3.11 | `7cd9a6bf7274c3b3618b7fdffe52175201c194eba0ffd95fcdd7ed8de5d99dbb` |
+| glcontext 3.3.0, macOS arm64, Python 3.11 | `efa6acba3940b0025f9d57e999003ead152922ee0fe895c28dcf942d58bc7f90` |
 
 ### Two small neural networks
 

@@ -19,7 +19,7 @@ from array import array
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from .homography import Matrix, Point, invert, weight
 from .homography import apply as carried
@@ -37,6 +37,7 @@ def _load(name: str) -> Any:
 np: Any = _load("numpy")
 cv2: Any = _load("cv2") if np else None
 BACKENDS = tuple(name for name, there in (("cv2", cv2), ("numpy", np), ("python", True)) if there)
+CARD = "card"  # the graphics card draws only if somebody asks for it by this name
 
 
 class Raster:
@@ -144,6 +145,51 @@ class Texture:
         return min(len(self.levels) - 1, max(0, round(math.log2(max(1.0, shrink)))))
 
 
+# --- who draws --------------------------------------------------------------------------------------
+
+class Canvas(Protocol):
+    """A picture in a graphics card's memory (``adapters/graphics_card.py``). It takes the orders below.
+
+    Its masks are not numbers but the rule that makes them (``foveated_renderer.Rule``).
+    """
+
+    width: int
+    height: int
+
+    def copy(self) -> Any: ...
+
+    def paint(self, source: Any, h: Matrix, clip: Sequence[Point] | None = None) -> None: ...
+
+    def paint_sliding(self, source: Any, pair: tuple[Matrix, Matrix], fronts: tuple[float, float], way: Slide,
+                      clip: Sequence[Point] | None = None) -> None: ...
+
+    def dim(self, mask: Any) -> None: ...
+
+    def colour(self, shares: Sequence[float]) -> None: ...
+
+    def blend(self, over: Any, mask: Any) -> None: ...
+
+    def fetch(self) -> Raster: ...
+
+
+Target = Raster | Canvas
+
+
+def empty(width: int, height: int, backend: str | None = None) -> Target:
+    """A black picture to draw on, in ordinary memory or in the graphics card's."""
+    if backend != CARD:
+        return Raster(width, height)
+    from .adapters.graphics_card import card
+
+    canvas: Canvas = card().canvas(width, height)
+    return canvas
+
+
+def finished(target: Target) -> Raster:
+    """The picture in ordinary memory, where pixels can be switched off for eyes."""
+    return target if isinstance(target, Raster) else target.fetch()
+
+
 # --- painting a picture through a matrix ------------------------------------------------------------
 
 def shrinkage(h: Matrix, x: float, y: float) -> float:
@@ -173,7 +219,7 @@ def polygon_spans(points: Sequence[Point], width: int, height: int) -> list[tupl
     return out
 
 
-def outline(source: Raster | Texture, h: Matrix) -> list[Point] | None:
+def outline(source: Target | Texture, h: Matrix) -> list[Point] | None:
     """The source's four corners in the target. None if they do not form one closed shape there."""
     back = invert(h)
     corners = [(0.0, 0.0), (float(source.width), 0.0), (float(source.width), float(source.height)),
@@ -184,27 +230,36 @@ def outline(source: Raster | Texture, h: Matrix) -> list[Point] | None:
     return [p for p in (carried(back, c) for c in corners) if p is not None]
 
 
-def paint(target: Raster, source: Texture | Raster, h: Matrix, clip: Sequence[Point] | None = None,
+def surround(target: Target, *shapes: Sequence[Point] | None) -> tuple[int, int, int, int] | None:
+    """The pixels ``x0, y0`` up to ``x1, y1`` that can lie in all of the shapes. None if there are none."""
+    x0, y0, x1, y1 = 0, 0, target.width, target.height
+    for shape in shapes:
+        if shape is not None:
+            xs, ys = [p[0] for p in shape], [p[1] for p in shape]
+            x0, x1 = max(x0, math.floor(min(xs))), min(x1, math.ceil(max(xs)))
+            y0, y1 = max(y0, math.floor(min(ys))), min(y1, math.ceil(max(ys)))
+    return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
+
+
+def paint(target: Target, source: Texture | Target, h: Matrix, clip: Sequence[Point] | None = None,
           backend: str | None = None) -> None:
     """Draw ``source`` into ``target``. ``h`` leads from target pixels to source pixels.
 
     Pixels that ``h`` sends outside the source are left alone. So are those outside ``clip``,
     a convex shape in target pixels.
     """
+    if not isinstance(target, Raster):
+        return target.paint(source, h, clip)
     edge = outline(source, h)
-    x0, y0, x1, y1 = 0, 0, target.width, target.height
-    for shape in (edge, clip):
-        if shape is not None:
-            xs, ys = [p[0] for p in shape], [p[1] for p in shape]
-            x0, x1 = max(x0, math.floor(min(xs))), min(x1, math.ceil(max(xs)))
-            y0, y1 = max(y0, math.floor(min(ys))), min(y1, math.ceil(max(ys)))
-    if x1 <= x0 or y1 <= y0:
+    box = surround(target, edge, clip)
+    if box is None:
         return
+    x0, y0, x1, y1 = box
     if isinstance(source, Texture):
         full, source = source, source.levels[source.level_for(shrinkage(h, 0.5 * (x0 + x1), 0.5 * (y0 + y1)))]
         kx, ky = source.width / full.width, source.height / full.height
         h = ((kx * h[0][0], kx * h[0][1], kx * h[0][2]), (ky * h[1][0], ky * h[1][1], ky * h[1][2]), h[2])
-    box = (x0, y0, x1, y1)
+    source = finished(source)
     how = backend or BACKENDS[0]
     if how == "python":
         _paint_plain(target, source, h, box, clip)
@@ -339,31 +394,27 @@ class Slide:
         return _slides((u - self.start) / self.width)
 
 
-def paint_sliding(target: Raster, source: Texture | Raster, pair: tuple[Matrix, Matrix], fronts: tuple[float, float],
+def paint_sliding(target: Target, source: Texture | Target, pair: tuple[Matrix, Matrix], fronts: tuple[float, float],
                   way: Slide, clip: Sequence[Point] | None = None, backend: str | None = None) -> None:
     """As ``paint``, with a matrix that goes from the first of ``pair`` to the second along ``way``.
 
     The two are mixed as they are, so they must not have been scaled on their own. ``fronts`` go the same way:
     where the mixture is not above 0, the source is seen from behind and is not drawn.
     """
-    x0, y0, x1, y1 = 0, 0, target.width, target.height
-    edges = [outline(source, h) for h in pair]
-    # On its way from one matrix to the other, a corner moves along the straight line between its two places.
-    both = [*edges[0], *edges[1]] if edges[0] is not None and edges[1] is not None else None
-    for shape in (both, clip):
-        if shape is not None:
-            xs, ys = [p[0] for p in shape], [p[1] for p in shape]
-            x0, x1 = max(x0, math.floor(min(xs))), min(x1, math.ceil(max(xs)))
-            y0, y1 = max(y0, math.floor(min(ys))), min(y1, math.ceil(max(ys)))
-    if x1 <= x0 or y1 <= y0:
+    if not isinstance(target, Raster):
+        return target.paint_sliding(source, pair, fronts, way, clip)
+    box = surround(target, both_outlines(source, pair), clip)
+    if box is None:
         return
+    x0, y0, x1, y1 = box
     if isinstance(source, Texture):
-        full, source = source, source.levels[source.level_for(_shrinkage(pair, way, 0.5 * (x0 + x1), 0.5 * (y0 + y1)))]
+        shrink = slide_shrinkage(pair, way, 0.5 * (x0 + x1), 0.5 * (y0 + y1))
+        full, source = source, source.levels[source.level_for(shrink)]
         kx, ky = source.width / full.width, source.height / full.height
         a, b = (((kx * h[0][0], kx * h[0][1], kx * h[0][2]), (ky * h[1][0], ky * h[1][1], ky * h[1][2]), h[2])
                 for h in pair)
         pair = a, b
-    box = (x0, y0, x1, y1)
+    source = finished(source)
     if (backend or BACKENDS[0]) == "python":
         _slide_plain(target, source, pair, fronts, way, box, clip)
     else:
@@ -371,12 +422,19 @@ def paint_sliding(target: Raster, source: Texture | Raster, pair: tuple[Matrix, 
         _slide_arrays(target, source, pair, fronts, way, box, clip, quick)
 
 
+def both_outlines(source: Target | Texture, pair: tuple[Matrix, Matrix]) -> list[Point] | None:
+    """All the source's corners through both matrices. In between, each moves along the straight line between its two
+    places, so nothing is ever drawn beside them."""
+    one, other = (outline(source, h) for h in pair)
+    return [*one, *other] if one is not None and other is not None else None
+
+
 def _between(pair: tuple[Matrix, Matrix], s: float, x: float, y: float) -> Point | None:
     p = [a[0] * x + a[1] * y + a[2] + s * ((b[0] - a[0]) * x + (b[1] - a[1]) * y + b[2] - a[2]) for a, b in zip(*pair)]
     return (p[0] / p[2], p[1] / p[2]) if p[2] else None
 
 
-def _shrinkage(pair: tuple[Matrix, Matrix], way: Slide, x: float, y: float) -> float:
+def slide_shrinkage(pair: tuple[Matrix, Matrix], way: Slide, x: float, y: float) -> float:
     """How many source pixels one target pixel covers near ``x, y``."""
     here, right, below = (_between(pair, way.at(x + a, y + b), x + a, y + b) for a, b in ((0, 0), (1, 0), (0, 1)))
     if here is None or right is None or below is None:
@@ -461,11 +519,13 @@ def number(share: float) -> float:
 _drive: Any = None
 
 
-def dim(target: Raster, mask: Mask, backend: str | None = None) -> None:
+def dim(target: Target, mask: Any, backend: str | None = None) -> None:
     """Let through each pixel's share of the light."""
     global _drive
     if (mask.width, mask.height) != (target.width, target.height):
         raise ValueError("the mask is not the size of the picture")
+    if not isinstance(target, Raster):
+        return target.dim(mask)
     how = backend or BACKENDS[0]
     if how == "cv2":
         if _drive is None:
@@ -485,10 +545,13 @@ def dim(target: Raster, mask: Mask, backend: str | None = None) -> None:
                 d[3 * k:3 * k + 3] = bytes(int(c * g + 0.5) for c in d[3 * k:3 * k + 3])
 
 
-def blend(target: Raster, over: Raster, mask: Mask, backend: str | None = None) -> None:
+def blend(target: Target, over: Target, mask: Any, backend: str | None = None) -> None:
     """Lay ``over`` on ``target`` where the mask says so. Both show the same thing, so numbers may be mixed."""
     if not (target.width, target.height) == (over.width, over.height) == (mask.width, mask.height):
         raise ValueError("both pictures and the mask must be of one size")
+    if not isinstance(target, Raster):
+        return target.blend(over, mask)
+    over = finished(over)
     how = backend or BACKENDS[0]
     if how == "cv2":
         target.view[:] = cv2.blendLinear(over.view, target.view, mask.view, 1.0 - mask.view)
@@ -503,15 +566,19 @@ def blend(target: Raster, over: Raster, mask: Mask, backend: str | None = None) 
                     a[i] = int(a[i] + s * (b[i] - a[i]) + 0.5)
 
 
-def fade(target: Raster, share: float) -> None:
+def fade(target: Target, share: float) -> None:
     """The whole picture at this share of its light."""
+    if not isinstance(target, Raster):
+        return target.colour((share, share, share)) if share < 1.0 else None
     if share < 1.0:
         g = max(0.0, share) ** (1.0 / GAMMA)
         target.data[:] = target.data.translate(bytes(int(n * g + 0.5) for n in range(256)))
 
 
-def colour(target: Raster, shares: Sequence[float]) -> None:
+def colour(target: Target, shares: Sequence[float]) -> None:
     """Red, green and blue each at a share of their light."""
+    if not isinstance(target, Raster):
+        return target.colour(shares) if min(shares) < 1.0 else None
     for c, share in enumerate(shares):
         if share < 1.0:
             g = max(0.0, share) ** (1.0 / GAMMA)
@@ -519,7 +586,10 @@ def colour(target: Raster, shares: Sequence[float]) -> None:
 
 
 def darken(target: Raster, spans: Iterable[tuple[int, float, float]]) -> None:
-    """Switch pixels off: ``(row, from, to)``, rounded outward. Nothing drawn later may undo this."""
+    """Switch pixels off: ``(row, from, to)``, rounded outward. Nothing drawn later may undo this.
+
+    Only for a picture in ordinary memory. What a graphics card has drawn comes back first (``finished``).
+    """
     w, d = target.width, target.data
     for row, a, b in spans:
         first, last = max(0, math.floor(a)), min(w, math.ceil(b))

@@ -30,7 +30,7 @@ from sim.vec import Mat, Vec, add, angle_between, cross, dist, dot, matvec, norm
 from .blackout import cone_spans
 from .homography import Matrix, Point, apply, corners_of, edge_distance, invert, wall_to_pixel, weight
 from .lens import Beam, View
-from .raster import BACKENDS, Mask, Raster, colour, cv2, darken, dim, light, np
+from .raster import BACKENDS, CARD, Mask, Raster, colour, cv2, darken, dim, empty, finished, light, np
 from .scene import Detail, VirtualScene
 
 # --- 1. how eyes jump -------------------------------------------------------------------------------
@@ -608,29 +608,59 @@ def illuminance(tile: Tile | Beam, lumens: float, wall: Wall, u: float, v: float
     return max(0.0, light_of(tile, lumens, wall).lux(u, v))
 
 
+@dataclass(frozen=True)
+class Need:
+    """The share of its light that the ``narrow`` projector needs at a spot, to look like the ``wide`` one there."""
+
+    wide: Light
+    narrow: Light
+    boost: float = 1.0  # how much brighter than that it should be
+
+    def __call__(self, u: Any, v: Any) -> Any:
+        return self.boost * self.wide.lux(u, v) / self.narrow.lux(u, v)
+
+
 # --- 5. the masks, plain and fast -------------------------------------------------------------------
 
 CELL = 8  # pixels: the soft masks are worked out on a grid this coarse and stretched
 
 
+@dataclass(frozen=True)
+class Rule:
+    """A mask that has not been worked out: a graphics card does that for each pixel while it draws."""
+
+    width: int
+    height: int
+    patch: Patch
+    back: Matrix  # from pixels to metres on the wall
+    rest: bool = False  # what the patch leaves over, instead of its share
+    gain: Need | None = None
+
+
 def soft_mask(patch: Patch, tile: Tile | Beam, gain: Callable[[Any, Any], Any] | None = None,
-              backend: str | None = None) -> Mask:
+              backend: str | None = None) -> Any:
     """The patch in a projector's own pixels.
 
     With ``gain``, for the narrow projector: the share times ``gain(u, v)``. Without it, for the wide
     projector: what the patch leaves over.
     """
-    def level(share: Any, u: Any, v: Any) -> Any:
-        return 1.0 - share if gain is None else share * gain(u, v)
-
-    return mask_of(patch, tile.width, tile.height, onto(tile, patch.wall), level, backend)
+    return mask_of(patch, tile.width, tile.height, onto(tile, patch.wall), gain, gain is None, backend)
 
 
-def mask_of(patch: Patch, w: int, h: int, to_pixel: Matrix, level: Callable[[Any, Any, Any], Any],
-            backend: str | None = None) -> Mask:
-    """``level(share, u, v)`` for every pixel of a picture of ``w`` x ``h``, from the patch's share at that spot."""
+def mask_of(patch: Patch, w: int, h: int, to_pixel: Matrix, gain: Callable[[Any, Any], Any] | None = None,
+            rest: bool = False, backend: str | None = None) -> Any:
+    """The patch's share for every pixel of a picture of ``w`` x ``h``, times ``gain``, or the ``rest`` of it: a
+    ``Mask``, or for a graphics card the ``Rule`` it follows."""
     back = invert(to_pixel)
     how = backend or BACKENDS[0]
+    if how == CARD:
+        if gain is not None and not isinstance(gain, Need):
+            raise TypeError("the graphics card knows only the gain that makes two projectors alike")
+        return Rule(w, h, patch, back, rest, gain)
+
+    def level(share: Any, u: Any, v: Any) -> Any:
+        return 1.0 - share if rest else share if gain is None else share * gain(u, v)
+
     if how == "cv2" and min(w, h) >= 4 * CELL:
         cols, rows = max(2, w // CELL), max(2, h // CELL)
         grid = _shares(patch, back, (np.arange(cols) + 0.5) * w / cols, (np.arange(rows) + 0.5) * h / rows, level)
@@ -764,11 +794,10 @@ class FoveatedRenderer:
             return tile
         return tile.scaled(*size) if isinstance(tile, Beam) else replace(tile, width=size[0], height=size[1])
 
-    def match(self, seen: Tile | Beam) -> Callable[[Any, Any], Any]:
+    def match(self, seen: Tile | Beam) -> Need:
         """Share of its light the narrow projector needs, spot by spot, to equal the wide one."""
-        wide = light_of(self.rig.wide, self.rig.wide_lumens, self.rig.wall)
-        narrow = light_of(seen, self.rig.narrow_lumens, self.rig.wall)
-        return lambda u, v: wide.lux(u, v) / narrow.lux(u, v)
+        return Need(light_of(self.rig.wide, self.rig.wide_lumens, self.rig.wall),
+                    light_of(seen, self.rig.narrow_lumens, self.rig.wall))
 
     def frame(self, now: float, eye: Vec, aim: Aim | None, eyes: Sequence[tuple[Vec, float]] = (),
               glass: tuple[float, float] | None = None, blank: bool = False,
@@ -807,15 +836,16 @@ class FoveatedRenderer:
             gain = max(needed(u, v) for u, v in self._rim(patch, shape or []))
             if gain * patch.strength > 1.0:  # it is the dimmer one, so it carries only part of the light
                 patch = replace(patch, strength=1.0 / gain)
-        big, small = Raster(wide.width, wide.height), Raster(narrow.width, narrow.height)
+        far, near = (empty(p.width, p.height, self.backend) for p in (wide, narrow))
         if not blank:
-            self.scene.draw(big, wall, eye, onto(wide, wall), self.backend)
+            self.scene.draw(far, wall, eye, onto(wide, wall), self.backend)
         if patch.strength > 0.0:
-            self.scene.draw(small, wall, eye, onto(seen, wall), self.backend, patch.outline())
+            self.scene.draw(near, wall, eye, onto(seen, wall), self.backend, patch.outline())
             boost = max(1.0, min(self.highlight, 1.0 / (gain * patch.strength)))
-            dim(small, soft_mask(patch, seen, lambda u, v: boost * needed(u, v), self.backend), self.backend)
-            colour(small, rig.tint)
-            dim(big, soft_mask(patch, wide, backend=self.backend), self.backend)
+            dim(near, soft_mask(patch, seen, replace(needed, boost=boost), self.backend), self.backend)
+            colour(near, rig.tint)
+            dim(far, soft_mask(patch, wide, backend=self.backend), self.backend)
+        big, small = finished(far), finished(near)  # and nothing but the switching off comes after this
         darken(big, dark_spans(wide, eyes))
         if patch.strength > 0.0:  # an eye must stay dark wherever the glass sends the light while this picture is up
             half = 0.5 * (glass[0] + next_glass[0]), 0.5 * (glass[1] + next_glass[1])

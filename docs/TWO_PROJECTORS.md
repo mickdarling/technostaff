@@ -65,7 +65,7 @@ python -m demos.living_room_demo mirror run          # s, g, space and escape as
 | A bite out of the patch's edge | The light misses a glass: `mirror light`, then `mirror measure` |
 | The patch is brighter or darker than its surroundings | The camera did not hold its exposure. Measure again in the dark |
 | A faint grey rectangle round the patch | The grey sheet is missing |
-| The patch comes late, or everything is jerky | Two pictures took 59 ms to draw on a busy laptop, one 24. Make `"draw_width"` under `"mirror"` smaller |
+| The patch comes late, or everything is jerky | Two pictures are much to draw for a processor. `doctor` says how long one takes, and whether the graphics card can do it. If not, set `"draw_width"` under `"mirror"` to 640 |
 
 ## Safety
 
