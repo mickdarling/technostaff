@@ -17,6 +17,7 @@ import time
 from collections import deque
 from collections.abc import Callable
 from concurrent.futures import Future
+from functools import partial
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from typing import Any
@@ -101,15 +102,20 @@ class Console:
             raise Refused("the staff's program does not answer", 503) from None
 
     def _between(self) -> None:
+        done: list[Callable[[], None]] = []
         while True:
             try:
                 order, answer = self.orders.get_nowait()
             except Empty:
                 break
             try:
-                answer.set_result(order())
+                done.append(partial(answer.set_result, order()))
             except Exception as e:  # belongs to whoever gave the order
-                answer.set_exception(e)
+                done.append(partial(answer.set_exception, e))
+        if done:  # whoever hears that an order is done must find it in the next thing they read
+            self.shot = self._take()
+            for tell in done:
+                tell()
         if self.stopping.is_set() and self.calibration["state"] == "running":
             raise CalibrationError("the console was closed")
         if self._cancel:

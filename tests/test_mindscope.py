@@ -381,6 +381,19 @@ def test_over_http(server):
     assert call(server, "GET", "/api/v1/nothing")[0].status == 404
 
 
+def test_an_order_shows_in_the_next_thing_read(tmp_path):
+    c = simulated_console(store=tmp_path)
+    c.start()
+    try:
+        for n in range(30):
+            c.do(lambda n=n: c.run.command(f"order {n}"))
+            assert c.shot["events"][-1]["text"] == f"order {n}"
+        with pytest.raises(ZeroDivisionError):
+            c.do(lambda: 1 // 0)
+    finally:
+        c.stop()
+
+
 def test_inspector(server, capsys):
     url = ["--url", server.url]
     server.console.do(lambda: server.console.simulate(key="run"))
