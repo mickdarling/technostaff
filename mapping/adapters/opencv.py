@@ -149,8 +149,12 @@ class Window:
             cv2.waitKey(50)
             cv2.setWindowProperty(title, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
-    def show(self, picture: Raster) -> None:
+    def draw(self, picture: Raster) -> None:
+        """It appears as soon as any window asks for keys."""
         cv2.imshow(self.title, cv2.cvtColor(picture.view, cv2.COLOR_RGB2BGR))
+
+    def show(self, picture: Raster) -> None:
+        self.draw(picture)
         code = cv2.waitKeyEx(1)
         if code >= 0:
             self.key = KEYS.get(code, chr(code & 0xFF))

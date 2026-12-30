@@ -282,45 +282,42 @@
     },
     "tripod": {
       "wide_ppd_seen": 30.32,
-      "narrow_ppd_seen": 76.66,
-      "wide_arcmin": 1.979,
-      "narrow_arcmin": 0.7827,
-      "wide_addressed_arcmin": 1.979,
-      "narrow_addressed_arcmin": 0.7827,
-      "sharper": 2.528,
-      "smaller": 6.514,
+      "narrow_ppd_seen": 77.62,
+      "sharper": 2.56,
       "wide_lux": 665.5,
-      "narrow_lux": 3716.0,
-      "brighter": 5.584,
-      "lumens_to_match": 644.7,
-      "levels_left": 116.7,
-      "narrow_width_m": 1.361,
-      "narrow_height_m": 0.7653,
-      "eye_content_beyond_deg": 2.051,
+      "narrow_lux": 3815.0,
+      "brighter": 5.732,
+      "narrow_width_m": 1.315,
+      "narrow_height_m": 0.7189,
       "wide_width_m": 4.234,
       "wide_height_m": 2.382,
       "pan_deg": [
-        44.79,
-        29.26
+        47.06,
+        31.48
       ],
-      "tilt_deg": 11.8,
-      "radius_with_edge_deg": 7.269,
-      "footprint_mm": [
-        94.53,
-        133.7
+      "tilt_deg": 10.3,
+      "swept_height_m": 2.02,
+      "radius_with_edge_deg": 6.832,
+      "patch_on_glass_mm": [
+        100.2,
+        140.0
+      ],
+      "patch_on_glass_tilted_mm": [
+        101.5,
+        177.6
       ],
       "servo_misplaced_deg": 0.05859,
       "servo_misplaced_mm": 3.068,
       "servo_ripple": 0.0293,
-      "servo_ms_for_10_deg": 42.26,
+      "servo_ms_for_10_deg": 51.19,
       "grey_frame": 0.6559,
       "grey_frame_filtered": 0.1648,
       "needed": [
-        0.109,
-        0.4299
+        0.09589,
+        0.4178
       ],
-      "full_patch": 0.802,
-      "weakest_patch": 0.5843
+      "full_patch": 0.8218,
+      "weakest_patch": 0.6012
     },
     "jump": {
       "2": {

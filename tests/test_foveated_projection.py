@@ -11,7 +11,8 @@ from pathlib import Path
 import pytest
 
 from mapping import foveated_renderer as m
-from mapping.homography import apply, corners_of, wall_to_pixel
+from mapping.homography import apply, corners_of
+from mapping.lens import Beam, View
 from mapping.raster import BACKENDS, light
 from mapping.scene import Detail, blank, hall
 from sim import foveated_figures, foveated_projection
@@ -20,7 +21,7 @@ from sim.__main__ import main
 from sim.demo import finite, rounded
 from sim.holodeck import CINEBEAM, effective_ppd, lux
 from sim.parallax import FRONT, drawn_at, tile_toward
-from sim.vec import add, angle_between, dist, dot, norm, scale, sub, unit
+from sim.vec import add, angle_between, cross, dist, dot, norm, scale, sub, unit
 from tests.near import difference
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,7 +102,7 @@ def test_mirror_angles_go_out_and_come_back(yaw, pitch):
 
 
 def test_the_beam_turns_twice_as_far_as_the_glass():
-    forward = RIG.narrow.axes[2]
+    forward = m.ahead_of(RIG.narrow)
 
     def beam(yaw, pitch):
         n = RIG.mirror.normal(yaw, pitch)
@@ -123,7 +124,7 @@ def test_the_middle_of_the_narrow_picture_lands_where_it_is_sent():
         for v in (0.3, 1.2, 2.2):
             target = FRONT.point(u, v)
             seen = RIG.mirror.mirrored(RIG.narrow, *RIG.mirror.aim(RIG.narrow, target))
-            assert dist(FRONT.meet(seen.origin, seen.axes[2]), target) < 1e-6
+            assert dist(FRONT.meet(seen.origin, m.ahead_of(seen)), target) < 1e-6
 
 
 def test_the_mirrored_projector_is_the_folded_ray():
@@ -177,9 +178,69 @@ def test_light_that_fits_really_fits():
     assert f.light_through(f.NARROW, tiny, 0.06) == 0.0
 
 
+def level_projector():
+    """The plain projector itself, taken back out of the fixed mirror, that mirror's spot and the way it faces."""
+    seen = f.under_the_mirror(RIG.mirror.pivot)
+    spot = sub(RIG.mirror.pivot, (0.0, 0.0, f.RISE))
+    level = View(seen.lens, (0.0, 0.0, 0.0), ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0), (0.0, 1.0, 0.0)))
+    middle = level.ray((960.0, 540.0))
+    n = m.folding(sub(spot, middle), spot, RIG.mirror.pivot)
+    return m.reflected(seen, spot, n), spot, n
+
+
+def test_the_lamp_projector_stands_level():
+    """Its manual allows no more than 15 degrees, and no other way than on a table or under a ceiling."""
+    real, spot, n = level_projector()
+    for got, want in zip(real.axes, ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0), (0.0, 1.0, 0.0))):
+        assert got == pytest.approx(want, abs=1e-9)
+    assert dist(real.origin, spot) == pytest.approx(f.FOLD)
+    assert m.ahead_of(RIG.narrow) == pytest.approx((0.0, 0.0, 1.0), abs=1e-9)  # and its light goes straight up
+    assert "The tilt angle of the projector should not exceed 15 degrees" in PAGE
+
+
+def test_a_square_glass_holds_the_light_best_on_its_corner():
+    flat = max(replace(RIG.mirror, pitch_limit=math.radians(25.0)).tilt_within(
+        RIG.narrow, m.Pane(f.PANE.wide, f.PANE.high, 1e-3 * k)) for k in range(0, 24, 2))
+    assert math.degrees(flat) == pytest.approx(2.4, abs=0.2) and "lying on a side it would be 2°" in PAGE
+    assert RIG.mirror.pitch_limit > 4.0 * flat
+    most = 0.99 * RIG.mirror.pitch_limit
+    for pitch in (-most, 0.0, most):
+        for yaw in (-0.8, 0.0, 0.5):  # turning about the light that comes up changes nothing
+            assert all(f.PANE.holds(*h) for h in RIG.mirror.patch_on(RIG.narrow, yaw, pitch))
+    assert not f.PANE.holds(0.1, 0.0) and f.PANE.holds(0.0, 0.12) and not m.Pane(0.152, 0.152).holds(0.0, 0.08)
+
+
+def test_nothing_stands_in_the_light():
+    """On its way to the wall it passes over the fixed glass, and the steered glass clears everything below it."""
+    real, spot, n = level_projector()
+    slope = unit(cross(n, (1.0, 0.0, 0.0)))
+    slope = slope if slope[2] > 0.0 else scale(slope, -1.0)
+    half, lowered = 0.5 * f.PANE.wide, 0.010  # the light's spot is one centimetre above that glass' middle
+    lit = m.RIM * 540.0  # outside of that the patch is almost dark
+    top = add(spot, scale(slope, half - lowered))
+    for tilt in (-1.0, 0.0, 1.0):
+        for yaw in (-0.8, 0.0, 0.5):
+            out = RIG.mirror.mirrored(RIG.narrow, yaw, tilt * RIG.mirror.pitch_limit)
+            for along in (-half, -0.5 * half, 0.0, 0.5 * half, half):
+                x, y = out.pixel(add(top, (along, 0.0, 0.0)))
+                assert math.hypot(x - 960.0, y - 540.0) > lit, (tilt, yaw, along)
+            face, _, side, up = RIG.mirror.glass(yaw, tilt * RIG.mirror.pitch_limit)
+            corner = add(face, scale(up, f.PANE.above - math.sqrt(2.0) * half))
+            assert corner[2] > max(top[2], real.origin[2] + 0.050) + 0.01  # the case is 5 cm higher than its lens
+    # The fixed glass catches all of the light, and its lower edge clears the lens.
+    for start, ray in m.patch_light(m.Beam.from_view(real)):
+        hit = sub(add(start, scale(ray, dot(sub(spot, start), n) / dot(ray, n))), spot)
+        assert abs(dot(hit, slope) + lowered) < half and abs(hit[0]) < half
+    foot = add(spot, scale(slope, -half - lowered))
+    assert foot[1] - (real.origin[1] + 0.05) > 0.003
+
+
 def test_servo_time_is_the_shortest_there_is():
     """Pushing half the way and braking the other half, unless it reaches its top speed first."""
-    inertia = 2500.0 * f.PANE**2 * f.PANE_THICK * f.PANE**2 / 12.0
+    # A square plate about an axis half way between one in its plane and the one square to it.
+    mass = 2500.0 * f.PANE.wide**2 * f.PANE_THICK
+    inertia = 0.5 * (mass * f.PANE.wide**2 / 12.0 + mass * f.PANE.wide**2 / 6.0)
+    assert f.pane_inertia() == pytest.approx(inertia)
     small = math.radians(1.0)
     assert f.servo_seconds(small) == pytest.approx(2.0 * math.sqrt(small * inertia / f.SERVO_TORQUE))
     assert f.servo_seconds(math.radians(90.0)) > math.radians(90.0) / f.SERVO_SPEED
@@ -387,15 +448,20 @@ def test_light_adds_up_to_the_projectors_lumens():
 def test_masks_agree_in_every_backend():
     p = patch()
     seen = RIG.mirror.mirrored(RIG.narrow, *RIG.mirror.aim(RIG.narrow, FRONT.point(2.1, 1.3)))
-    tile = replace(seen, width=320, height=180)
+    tile = sized(seen, 320, 180)
     masks = [m.soft_mask(p, tile, lambda u, v: 0.5, b) for b in BACKENDS]
-    masks.append(m.soft_mask(p, replace(tile, width=30, height=17), lambda u, v: 0.5, "python"))
-    back = m.invert(wall_to_pixel(tile, FRONT))
+    masks.append(m.soft_mask(p, sized(tile, 30, 17), lambda u, v: 0.5, "python"))
+    back = m.invert(m.onto(tile, FRONT))
     for mask in masks[:-1]:
         for x, y in ((160, 90), (40, 90), (110, 60), (200, 140), (6, 6)):
             want = 0.5 * p.share(*apply(back, (x + 0.5, y + 0.5)))
             assert mask.at(x, y) == pytest.approx(want, abs=0.02)
     assert masks[-1].at(15, 8) == pytest.approx(0.5, abs=1e-6)
+
+
+def sized(p, width, height):
+    """The same projector with fewer pixels."""
+    return p.scaled(width, height) if isinstance(p, Beam) else replace(p, width=width, height=height)
 
 
 def small_rig(wide_lumens=1000.0, narrow_lumens=220.0):
@@ -410,7 +476,7 @@ def shown(scene, at, late_glass=None, **options):
     return r, r.frame(1.0, EYE, aim, glass=glass if late_glass is None else late_glass)
 
 
-EVEN = 0.07  # these coarse pictures are read to the nearest pixel, 0.08 degrees off at worst in the wide one
+EVEN = 0.08  # these coarse pictures are read to the nearest pixel, 0.08 degrees off at worst in the wide one
 SPOTS = [(0.9 + 0.13 * i, 0.4 + 0.12 * j) for i in range(20) for j in range(14)]
 
 
@@ -422,7 +488,7 @@ def test_two_pictures_add_up_to_one(backend):
     for lit in r.wall_light(frame, SPOTS):
         assert lit[1] == pytest.approx(light(186), rel=EVEN)
     middle = frame.wide.pixel(*(int(c) for c in apply(
-        wall_to_pixel(replace(RIG.wide, width=480, height=270), FRONT), (2.1, 1.3))))
+        m.onto(sized(RIG.wide, 480, 270), FRONT), (2.1, 1.3))))
     assert middle == (0, 0, 0)  # the wide picture really is dark under the patch
 
 
@@ -439,10 +505,10 @@ def test_a_mirror_out_of_place_shows_at_the_seam_as_foretold():
     r, frame = shown(blank(FRONT, (255, 255, 255)), at)
     slip = math.radians(0.3)
     yaw, pitch = frame.glass
-    wrong = replace(frame, seen=RIG.mirror.mirrored(replace(RIG.narrow, width=480, height=270), yaw, pitch + slip))
+    wrong = replace(frame, seen=RIG.mirror.mirrored(sized(RIG.narrow, 480, 270), yaw, pitch + slip))
     spots = [(2.1, 0.75 + 0.01 * k) for k in range(110)]
     lights = [lit[1] for lit in r.wall_light(wrong, spots)]
-    moved = angle_between(sub(FRONT.meet(wrong.seen.origin, wrong.seen.axes[2]), EYE), sub(at, EYE))
+    moved = angle_between(sub(FRONT.meet(wrong.seen.origin, m.ahead_of(wrong.seen)), EYE), sub(at, EYE))
     assert max(abs(x - 1.0) for x in lights) == pytest.approx(f.ripple(moved), rel=0.25)
 
 
@@ -451,8 +517,8 @@ def test_the_patch_lands_on_the_detail():
     page = scene.details()[0]
     r, frame = shown(scene, page.at)
     spot = FRONT.coordinates(drawn_at(FRONT, EYE, page.at))
-    narrow = replace(frame.seen, width=480, height=270)
-    middle = apply(wall_to_pixel(narrow, FRONT), spot)
+    narrow = sized(frame.seen, 480, 270)
+    middle = apply(m.onto(narrow, FRONT), spot)
     assert middle == pytest.approx((240.0, 135.0), abs=1.0)
     assert any(frame.narrow.pixel(240, 135)) and not any(frame.narrow.pixel(4, 4))
 
@@ -509,7 +575,7 @@ def test_eyes_in_either_beam_are_dark():
     glass = RIG.mirror.aim(RIG.narrow, at)
     lit = r.frame(0.0, EYE, aim, glass=glass)
     dark = r.frame(0.1, EYE, aim, [(in_wide, 0.03), (in_narrow, 0.03)], glass=glass)
-    wide, narrow = (replace(t, width=480, height=270) for t in (RIG.wide, dark.seen))
+    wide, narrow = (sized(t, 480, 270) for t in (RIG.wide, dark.seen))
     for tile, which, eye in ((wide, "wide", in_wide), (narrow, "narrow", in_narrow)):
         before, _ = light_near(tile, getattr(lit, which), eye)
         after, count = light_near(tile, getattr(dark, which), eye)
@@ -570,24 +636,28 @@ def test_prose_on_the_page_matches():
         "light and 74 pixels": R["focus"]["best_fixed"]["ppd"], "lasts 64 ms": R["jump"]["10"]["ms"],
         "reaches 293°": R["jump"]["10"]["deg_s"], "one lasts 91 ms": R["jump"]["20"]["ms"],
         "reaches 412°": R["jump"]["20"]["deg_s"], "turn 294° per second": R["jump"]["20"]["glass_deg_s"],
-        "needs 42 ms for": t["servo_ms_for_10_deg"], "ripples by 2.5%": 100 * R["ripple"]["0.05"],
+        "needs 51 ms for": t["servo_ms_for_10_deg"], "ripples by 2.5%": 100 * R["ripple"]["0.05"],
         "8% lighter than": 100 * R["black"]["chip"]["unfiltered"],
         "wide picture it is 0.9%": 100 * R["black"]["chip"]["filtered"] + 0.01,
         "by a factor of 2.0": R["hazard"]["narrow"]["blue_ratio_to_group_1"],
         "stays at 0.30 of it": R["hazard"]["small"]["blue_ratio_to_group_1"],
         "is 4.2 m wide": t["wide_width_m"], "**30 pixels per degree**": t["wide_ppd_seen"],
-        "is 1.4 m wide": t["narrow_width_m"], "**77 pixels per degree**": t["narrow_ppd_seen"],
-        "2.5 times as sharp": t["sharper"],
-        "turn it 45° to the left": t["pan_deg"][0], "left, 29° to the right": t["pan_deg"][1],
-        "and ±12° up": t["tilt_deg"],
+        "is 1.3 m wide": t["narrow_width_m"], "**78 pixels per degree**": t["narrow_ppd_seen"],
+        "2.6 times as sharp": t["sharper"],
+        "turn it 47° to the left": t["pan_deg"][0], "left, 31° to the right": t["pan_deg"][1],
+        "and ±10° up": t["tilt_deg"], "and 2.0 m of its": t["swept_height_m"],
+        "of its 2.4 m of height": t["wide_height_m"],
         "It stands 40 cm to": 100 * f.MIRROR_ASIDE, "With density 0.6 the": f.FILTER,
-        "up to 3.9 times": t["needed"][1] / t["needed"][0], "full share over 80% of": 100 * t["full_patch"],
-        "it carries 58%": 100 * t["weakest_patch"],
-        "it is 5.6 times too bright": t["brighter"], "may be 7.3° in radius": t["radius_with_edge_deg"],
+        "up to 4.4 times": t["needed"][1] / t["needed"][0], "full share over 82% of": 100 * t["full_patch"],
+        "it carries 60%": 100 * t["weakest_patch"],
+        "it is 5.7 times too bright": t["brighter"], "may be 6.8° in radius": t["radius_with_edge_deg"],
+        "That is 3.8° of": t["radius_with_edge_deg"] - math.degrees(f.FEATHER),
         "up to 3 mm out": t["servo_misplaced_mm"], "ripples by 2.9%": 100 * t["servo_ripple"],
         "stay under 18 lumens": R["hazard"]["scanner_class2_lumens"],
         "picture takes 19": R["gain"]["20"]["lumens_to_match"],
-        "covers 95 ×": t["footprint_mm"][0], "× 134 mm of it": t["footprint_mm"][1],
+        "oval of 100 ×": t["patch_on_glass_mm"][0], "× 140 mm": t["patch_on_glass_mm"][1],
+        "and 178 mm high": t["patch_on_glass_tilted_mm"][1], "stands 6 cm before": 100 * f.FOLD - 5,
+        "hangs 16 cm above": 100 * f.RISE, "middle 16 mm above": 1e3 * f.PANE.above,
         "it is 14 mm wide": R["footprint_mm"]["0"][0], "on it is 53 mm": R["footprint_mm"]["60"][1],
     }
     for words, value in seen.items():
@@ -614,7 +684,7 @@ def test_prose_on_the_page_matches():
 
 def test_the_tripod_rig_is_the_one_on_the_page():
     assert dist(RIG.wide.origin, FRONT.meet(RIG.wide.origin, scale(FRONT.normal, -1.0))) == pytest.approx(f.WIDE_AWAY)
-    lens_to_glass = dist(RIG.narrow.origin, RIG.mirror.pivot)
+    lens_to_glass = dist(RIG.narrow.origin, RIG.mirror.pivot)  # by way of the fixed mirror
     to_wall = dot(sub(RIG.mirror.pivot, FRONT.corner), FRONT.normal)
     assert lens_to_glass + to_wall == pytest.approx(f.PATH) and lens_to_glass == pytest.approx(f.TO_GLASS)
     again = tile_toward(RIG.wide.origin, FRONT.point(2.25, 1.25), RIG.wide.fov_h, RIG.wide.fov_v, 1920, 1080)

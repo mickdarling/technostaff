@@ -31,6 +31,7 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 | [docs/WEEKEND_DEMO_QUICKSTART.md](docs/WEEKEND_DEMO_QUICKSTART.md) | One page: where everything stands, and every command |
 | [procurement/TIERS_SML.md](procurement/TIERS_SML.md) | Small, medium or large: what to buy, with a cart for each |
 | [docs/FOVEATED_PROJECTION.md](docs/FOVEATED_PROJECTION.md) | The step after: a small sharp picture, steered by a mirror to where you look |
+| [docs/TWO_PROJECTORS.md](docs/TWO_PROJECTORS.md) | One page: how to build that with two projectors from a shop |
 | [docs/OPEN_SOURCE_STACK.md](docs/OPEN_SOURCE_STACK.md) | What it stands on, and [under which licences](docs/THIRD_PARTY_LICENSES.md) |
 
 `python3 -m demos.living_room_demo simulate` shows it in a made-up room, with nothing to install. On a real wall it has not run yet.

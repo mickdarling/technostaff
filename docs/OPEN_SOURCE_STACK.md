@@ -38,6 +38,7 @@ Two rules keep this simple:
 | Find faces across a room | OpenCV with YuNet | MediaPipe, or eyes by OSC from any tracker |
 | Two-lens camera that knows its own calibration | RealSense's library, `pyrealsense2` | Two webcams side by side, `webcam pair` |
 | Distance from two pictures | our own | The size of the face |
+| Turn the mirror's two servos | our own, by the maker's [published protocol](https://emanual.robotis.com/docs/en/dxl/protocol2/) | One projector |
 | Find irises, close up | MediaPipe | The turn of the head stands in for the gaze |
 | Marks on the wall | OpenCV's ArUco tags | Four corners by arrow keys (`align`) |
 | Stripe patterns, decoding, wall and corner finding, mesh | our own | — |
@@ -125,6 +126,7 @@ And port 9001 listens for `/technostaff/eyes person age rx ry rz lx ly lz [gx gy
 | [procam-calibration](https://github.com/kamino410/procam-calibration) | MIT | Does our scan with a printed chessboard. Unmaintained since 2022 |
 | single-shot-pro-cam-calib | **research only, no commercial use** | Not touched |
 | [depthai](https://pypi.org/project/depthai/), for the Luxonis OAK-D Pro | MIT, but **parts of the package are proprietary**, and its firmware may run only on Luxonis hardware | The better camera on paper: 120 Hz and its own rated lamp. 370 stars, and it reports usage unless told not to. Using it would be an exception to this project's rule, and that is Mick's to make |
+| DynamixelSDK, by the servos' maker | Apache-2.0 | We need a handful of its packets, and a line that never makes the picture wait. Some 200 lines of our own do it |
 | pygame-ce | **LGPL** | OpenCV's window does the job |
 | [python-osc](https://github.com/attwad/python-osc) | public domain | Sixty lines of our own do it |
 | [moderngl](https://github.com/moderngl/moderngl) with [GLFW](https://github.com/glfw/glfw) | MIT, zlib | **The likely next one,** for drawing on the graphics card |

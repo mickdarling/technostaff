@@ -47,6 +47,7 @@ class Projector:
     hazard: str  # one of the above, as a maker states it
     stated: bool  # did a maker's page or label say so? If not, it is what such projectors usually are
     note: str = ""
+    any_way: bool = False  # does its maker allow it to point up or down? Lamp projectors have to stand level
 
     def distance(self, picture: float) -> float:
         """From the lens to the wall, for a picture this wide."""
@@ -151,6 +152,7 @@ class DemoRig:
     everybody: bool = False  # one picture for the place between all viewers
     split: bool = False  # two viewers get a side of the wall each
     interlock: bool = False  # is the staff's safety box wired in and tested?
+    mirror: dict[str, Any] | None = None  # a second, sharp projector that is steered: see runtime/pair_rig.py
 
     # -- reading and writing
 

@@ -2,19 +2,25 @@
 
 from __future__ import annotations
 
+import glob
 import math
+import random
 import time
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Protocol
 
+from mapping.adapters import dynamixel as dx
 from mapping.adapters import models
 from mapping.adapters.displays import Display, displays, projector_among
+from mapping.adapters.fake_servo import FakeServo, FakeServoLine
+from mapping.foveated_renderer import Pane
 from mapping.homography import Point
 from mapping.lens import Beam, View
 from mapping.raster import Raster
 from mapping.stereo import First, PairSource, Together
-from mapping.synthetic import FakeCamera, FakeRoom, FakeScreen, Surface
+from mapping.synthetic import FakeCamera, FakeRoom, FakeScreen, Shining, Surface, WallCamera, centred, knocked
 from mapping.webcam_eye_tracker import (
     PAIRS,
     TELLS_WHEN,
@@ -26,6 +32,7 @@ from mapping.webcam_eye_tracker import (
     open_tracker,
 )
 from runtime.demo_rig import UNMEASURED, DemoRig, placed
+from runtime.pair_rig import PORTS, Second
 from sim.parallax import Wall
 from sim.vec import Vec, add, scale
 
@@ -73,6 +80,41 @@ class Gear:
         p = rig.the_projector()
         d = projector_among(self.displays(), rig.display, (p.width, p.height))
         return Window(d.width, d.height, (d.x, d.y))
+
+    def second_screen(self, rig: DemoRig, second: Second) -> Screen:
+        """The other projector: the display its entry names, or the only one that is left."""
+        from mapping.adapters.opencv import Window
+
+        found = self.displays()
+        first = projector_among(found, rig.display, (rig.the_projector().width, rig.the_projector().height))
+        wanted = second.display
+        if wanted is None:
+            left = [d.number for d in found if d.number not in (0, first.number)]
+            if len(left) != 1:
+                raise ValueError('say which display is the second projector, with "display" under "mirror". There are: '
+                                 + ", ".join(f"{d.number} ({d.width} x {d.height})" for d in found))
+            wanted = left[0]
+        if wanted == first.number:
+            raise ValueError("both projectors have the same display number")
+        d = projector_among(found, wanted)
+        return Window(d.width, d.height, (d.x, d.y), title="Technostaff, sharp")
+
+    def servos(self, second: Second) -> dx.ServoMirror:
+        """The mirror's two servos, on the port the entry names or on the only USB adapter."""
+        port = second.port
+        if port is None:
+            there = sorted(p for pattern in PORTS for p in glob.glob(pattern))
+            if len(there) != 1:
+                raise ValueError(("no USB adapter for the servos was found. Is it plugged in?" if not there else
+                                  f"there are several USB adapters: {', '.join(there)}") +
+                                 ' Name the right one with "port" under "mirror"')
+            port = there[0]
+        yaw, pitch = second.axes()
+        return dx.ServoMirror(dx.Bus(dx.open_line(port, second.baud), second.baud, self.now, self.wait), yaw, pitch,
+                              second.travel())
+
+    def live(self, servos: dx.ServoMirror) -> dx.Live:
+        return dx.Live(servos)
 
     def camera(self, entry: dict[str, Any]) -> Camera:
         from mapping.adapters.opencv import Webcam
@@ -272,6 +314,84 @@ class MadeUpGear(Gear):
 
     def aside(self, tracker: EyeTrackerBackend) -> EyeTrackerBackend:
         return tracker
+
+
+class WholeWallCamera(WallCamera):
+    """``WallCamera`` as the demo wants its cameras."""
+
+    def hold_exposure(self, seconds: float | None = None) -> bool:
+        return True
+
+    def newest(self) -> tuple[float, Raster]:
+        return self.read()
+
+    def close(self) -> None:
+        pass
+
+
+class Stepped(dx.Live):
+    def at(self, when: float) -> dx.Angles | None:
+        self.step()
+        return super().at(when)
+
+
+class MadeUpPair(MadeUpGear):
+    """The same with a second projector and a mirror on two servos. ``measure`` needs numpy, ``run`` does not.
+
+    Both stand a centimetre and some degrees from where the set-up file has them, but the light falls on the middle of
+    the glass.
+    """
+
+    TINT = (1.0, 0.95, 0.86)
+
+    def __init__(self, rig: DemoRig, size: tuple[int, int] = (640, 360), seed: int = 0, metres: float = 0.01,
+                 turn: float = math.radians(2.0)):
+        super().__init__(rig, seed=seed)
+        self.big = size
+        second, rng = Second.of(rig), random.Random(seed)
+        self.second = knocked(second.view(), metres, turn, rng)
+        m = second.steering_mirror()
+        moved = knocked(View(self.second.lens, m.pivot, (m.yaw_axis, m.rest, m.rest)), metres, turn, rng)
+        self.mirror = replace(m, pivot=moved.origin, yaw_axis=moved.axes[0], rest=moved.axes[1])
+        self.second = centred(self.second, self.mirror, rng)
+        self.axes, self.pane = second.axes(), Pane(**second.pane)
+        self.servo_pair = FakeServo(self.axes[0].servo), FakeServo(self.axes[1].servo)
+        self.line = FakeServoLine(self.now, self.servo_pair)
+        p = second.the_projector()
+        self.lumens = rig.the_projector().lumens, second.lumens()
+        self.sharp = MadeUpScreen(p.width, p.height, self.now, 0.030)
+        self.sharp.keys = []
+
+    def glass(self) -> tuple[float, float]:
+        """Where it really is now."""
+        a, b = self.line.angles()
+        return (self.axes[0].sign * (a - self.axes[0].zero) * dx.STEP,
+                self.axes[1].sign * (b - self.axes[1].zero) * dx.STEP)
+
+    def behind_glass(self) -> Beam:
+        return self.mirror.mirrored(Beam.from_view(self.second), *self.glass())
+
+    def displays(self) -> list[Display]:
+        return [*super().displays(), Display(2, 4000, 0, self.sharp.width, self.sharp.height)]
+
+    def second_screen(self, rig: DemoRig, second: Second) -> MadeUpScreen:
+        return self.sharp
+
+    def live(self, servos: dx.ServoMirror) -> dx.Live:
+        """One reading for every picture, instead of a thread with a clock of its own."""
+        return Stepped(servos, aside=False)
+
+    def servos(self, second: Second) -> dx.ServoMirror:
+        return dx.ServoMirror(dx.Bus(self.line, clock=self.now, wait=self.wait), *second.axes(), second.travel())
+
+    def camera(self, entry: dict[str, Any]) -> Any:
+        view = View(self.view.lens.scaled(*self.big), self.view.origin, self.view.axes)
+        area = self.wall.width * self.wall.height * 1.2
+        return WholeWallCamera(view, self.room.surfaces[0].place, [
+            Shining(self.lit, lambda: self.beam, self.lumens[0], black=1e-3),
+            Shining(self.sharp, self.behind_glass, self.lumens[1], self.TINT, black=1e-3,
+                    glass=lambda: self.mirror.glass(*self.glass()), pane=self.pane)], self.now,
+            0.55 * area / self.lumens[0], lag=self.camera_lag, seed=self.seed)
 
 
 def middle_between(right: Vec, left: Vec) -> Vec:

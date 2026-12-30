@@ -18,6 +18,7 @@ from typing import Any
 from sim.parallax import Wall
 from sim.vec import Vec, add, cross, dist, dot, scale, sub, unit
 
+from .foveated_renderer import Pane, SteeringMirror, ahead_of
 from .lens import Beam, View
 from .raster import Raster, light, np, number
 
@@ -145,6 +146,8 @@ class Shining:
     colour: tuple[float, float, float] = (1.0, 1.0, 1.0)  # what is left of its red, green and blue
     falloff: float = 0.0  # share of the light missing in the picture's corners
     black: float = 0.0  # how much of white its black still is
+    glass: Callable[[], tuple[Vec, Vec, Vec, Vec]] | None = None  # the mirror it comes from: SteeringMirror.glass
+    pane: Pane = Pane(9.0, 9.0)  # and that mirror's edges
 
 
 @dataclass
@@ -229,12 +232,24 @@ class WallCamera:
         safe = np.where(w > 1e-9, w, math.inf)
         x = (m[0, 0] * self.u + m[0, 1] * self.v + m[0, 2]) / safe / beam.width
         y = (m[1, 0] * self.u + m[1, 1] * self.v + m[1, 2]) / safe / beam.height
-        where = np.flatnonzero((w > 1e-9) & (x >= 0.0) & (x < 1.0) & (y >= 0.0) & (y < 1.0))
+        lit = (w > 1e-9) & (x >= 0.0) & (x < 1.0) & (y >= 0.0) & (y < 1.0)
+        where = np.flatnonzero(lit & self._caught(s, beam) if s.glass else lit)
         x, y = x.ravel()[where], y.ravel()[where]
         lux = s.lumens / (beam.width * beam.height) * abs(np.linalg.det(m)) / w.ravel()[where] ** 3
         if s.falloff:
             lux = lux * (1.0 - s.falloff * 2.0 * ((x - 0.5) ** 2 + (y - 0.5) ** 2))
         return where, x, y, lux.astype(np.float32)
+
+    def _caught(self, s: Shining, beam: Beam) -> Any:
+        """Which looks the glass reaches. Light that misses it goes elsewhere."""
+        assert s.glass is not None
+        face, n, side, along = s.glass()
+        ways = [(dot(sub(self.wall.corner, beam.origin), a) + dot(self.wall.right, a) * self.u
+                 + dot(self.wall.up, a) * self.v) for a in (n, side, along)]  # from the lens to every look
+        start = sub(beam.origin, face)
+        share = -dot(start, n) / ways[0]
+        across, up = (dot(start, a) + share * w for a, w in ((side, ways[1]), (along, ways[2])))
+        return s.pane.holds(across, up)
 
 
 def knocked(view: View, by: float, turn: float, rng: random.Random) -> View:
@@ -249,6 +264,14 @@ def knocked(view: View, by: float, turn: float, rng: random.Random) -> View:
 
     r, d, f = (turned(x) for x in view.axes)
     return View(view.lens, add(view.origin, scale(_anywhere(rng), by)), (r, d, f))
+
+
+def centred(view: View, mirror: SteeringMirror, rng: random.Random, within: float = 0.003) -> View:
+    """Moved until its light falls on the middle of the steered glass, as well as somebody can see it there."""
+    face, _, side, along = mirror.glass(0.0, 0.0)
+    spot = add(face, add(scale(side, rng.uniform(-within, within)), scale(along, rng.uniform(-within, within))))
+    ray, off = ahead_of(Beam.from_view(view)), sub(spot, view.origin)
+    return View(view.lens, add(view.origin, sub(off, scale(ray, dot(off, ray)))), view.axes)
 
 
 def _anywhere(rng: random.Random) -> Vec:

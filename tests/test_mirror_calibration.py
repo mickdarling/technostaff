@@ -16,7 +16,7 @@ from mapping.lens import Beam, Lens, View
 from mapping.raster import BACKENDS, Raster, paint
 from mapping.structured_light_live import Grey, Match, PatternSet
 from sim.foveated_projection import SERVO_STEP
-from sim.vec import add, dist, dot, scale, unit
+from sim.vec import add, dist, dot, scale, sub, unit
 
 PAGE = (Path(__file__).resolve().parent.parent / "docs/FOVEATED_PROJECTION.md").read_text()
 RIG, VIEW = by_tape()
@@ -61,7 +61,7 @@ def test_dots_are_found_and_named():
 
 
 def test_a_dot_that_is_cut_off_or_covered_is_left_out():
-    off = ((1.4, 0.05, -45.0), (0.02, 1.3, 15.0), (1e-4, 5e-5, 1.0))  # the left column hangs over the edge
+    off = ((1.4, 0.05, -85.0), (0.02, 1.3, 15.0), (1e-4, 5e-5, 1.0))  # the three on the left hang over the edge
     found = mc.read_dots(SMALL, seen(h=off)[0])
     assert len(found) == 12 and min(p[0] for p, _ in found) > 40
 
@@ -141,7 +141,11 @@ def readings(real, view, angles, rng, noise=5e-4, step=0.0, sign=(1, 1), knock=N
 def test_a_centimetre_and_three_degrees_off_become_two_millimetres(seed):
     rng = random.Random(seed)
     real, view = as_it_stands(RIG, VIEW, rng)
-    assert dist(view.origin, VIEW.origin) == pytest.approx(0.01)
+    assert 0.005 < dist(view.origin, VIEW.origin) < 0.04  # moved until its light fell on the middle of the glass
+    face, n, side, along = real.mirror.glass(0.0, 0.0)
+    start, ray = sub(view.origin, face), view.ray((960.0, 540.0))
+    hit = sub(start, scale(ray, dot(start, n) / dot(ray, n)))
+    assert max(abs(dot(hit, side)), abs(dot(hit, along))) < 0.0031
     dozen, _ = mc.settings(VIEW, RIG.mirror, WALL, 4, 3)
     got = mc.fit(VIEW, RIG.mirror, WALL, readings(real, view, dozen, rng))
     before = misplaced(RIG, VIEW, real, view)[1]

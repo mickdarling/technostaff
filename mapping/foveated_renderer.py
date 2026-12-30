@@ -19,6 +19,7 @@ import math
 from array import array
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from typing import Any, TypeVar
 
 from sim.antimap import keyhole_spans, mirror_image
@@ -28,7 +29,7 @@ from sim.vec import Mat, Vec, add, angle_between, cross, dist, dot, matvec, norm
 
 from .blackout import cone_spans
 from .homography import Matrix, Point, apply, corners_of, edge_distance, invert, wall_to_pixel, weight
-from .lens import Beam
+from .lens import Beam, View
 from .raster import BACKENDS, Mask, Raster, colour, cv2, darken, dim, light, np
 from .scene import Detail, VirtualScene
 
@@ -295,7 +296,9 @@ class Steering:
 
 # --- 3. the mirror ----------------------------------------------------------------------------------
 
-AnyTile = TypeVar("AnyTile", bound="Tile | Beam")  # from a data sheet, or measured
+AnyTile = TypeVar("AnyTile", bound="Tile | Beam | View")  # from a data sheet, or measured
+RIM = 0.95  # of the patch's radius: beyond it lies less than a twenty-fifth of the light, and that may miss the glass
+OPENING = 0.007  # m across: where the light leaves an ordinary projector. Typical of the kind, not published
 
 
 def ahead_of(source: Tile | Beam) -> Vec:
@@ -303,9 +306,63 @@ def ahead_of(source: Tile | Beam) -> Vec:
     return source.axes[2] if isinstance(source, Tile) else source.ray(0.5 * source.width, 0.5 * source.height)
 
 
+def reflected(source: AnyTile, face: Vec, n: Vec) -> AnyTile:
+    """``source`` as it appears in a flat mirror through ``face`` that faces along ``n``.
+
+    The wall cannot tell it from a real projector there. Its picture is the wrong way round, as in any mirror; a second
+    mirror puts it right again.
+    """
+    def turned(columns: Sequence[Vec]) -> Any:
+        return tuple(sub(a, scale(n, 2.0 * dot(a, n))) for a in columns)
+
+    new: Any = {"rays": transpose(turned(transpose(source.rays)))} if isinstance(source, Beam) else {
+        "axes": turned(source.axes)}
+    return replace(source, origin=mirror_image(source.origin, face, n), **new)
+
+
+def folding(lens: Vec, spot: Vec, target: Vec) -> Vec:
+    """How a fixed mirror at ``spot`` has to face to send light from ``lens`` on to ``target``."""
+    return unit(sub(unit(sub(target, spot)), unit(sub(spot, lens))))
+
+
+@lru_cache(8)
+def patch_light(source: Tile | Beam, opening: float = OPENING) -> list[tuple[Vec, Vec]]:
+    """(from, along) of the outermost light of the patch that counts. The patch is at most as high as the picture."""
+    middle, h = ahead_of(source), 0.5 * source.height
+    side = unit(sub(source.ray(float(source.width), h), middle))
+    side = unit(sub(side, scale(middle, dot(side, middle))))
+    up, out = cross(middle, side), []
+    for a in (math.pi * k / 12 for k in range(24)):
+        ray = source.ray(0.5 * source.width + RIM * h * math.cos(a), h + RIM * h * math.sin(a))
+        for b in (math.pi * k / 4 for k in range(8)):
+            rim = add(scale(side, 0.5 * opening * math.cos(b)), scale(up, 0.5 * opening * math.sin(b)))
+            out.append((add(source.origin, rim), ray))
+    return out
+
+
 def onto(source: Tile | Beam, wall: Wall) -> Matrix:
     """Metres on the wall to the projector's pixels."""
     return wall_to_pixel(source, wall) if isinstance(source, Tile) else source.wall_to_pixel(wall)
+
+
+@dataclass(frozen=True)
+class Pane:
+    """The steered glass itself, in metres.
+
+    The patch's light falls on it as an oval, half as high again as it is wide. A square holds that best on a corner.
+    """
+
+    wide: float
+    high: float
+    above: float = 0.0  # how far up the slope its middle lies from the spot in front of the pivot
+    on_corner: bool = False  # turned by 45 degrees in its own plane
+
+    def holds(self, across: Any, up: Any) -> Any:
+        """Is this spot on the glass? Metres along the inner axis and up the slope. Also for numpy's arrays."""
+        up = up - self.above
+        if self.on_corner:
+            across, up = math.sqrt(0.5) * (across + up), math.sqrt(0.5) * (across - up)
+        return (abs(across) < 0.5 * self.wide) & (abs(up) < 0.5 * self.high)
 
 
 @dataclass(frozen=True)
@@ -349,17 +406,43 @@ class SteeringMirror:
         return yaw, pitch
 
     def mirrored(self, source: AnyTile, yaw: float, pitch: float) -> AnyTile:
-        """``source`` as it appears in the glass. The wall cannot tell it from a real projector there."""
+        """``source`` as it appears in the glass."""
         n = self.normal(yaw, pitch)
-        face = add(self.pivot, scale(n, self.offset))
+        return reflected(source, add(self.pivot, scale(n, self.offset)), n)
 
-        def turned(columns: Sequence[Vec]) -> Any:
-            return tuple(sub(a, scale(n, 2.0 * dot(a, n))) for a in columns)
+    def glass(self, yaw: float, pitch: float) -> tuple[Vec, Vec, Vec, Vec]:
+        """The spot on the glass in front of the pivot, the way it faces, and the two ways its edges run: along the
+        inner axis, and up the slope."""
+        n = self.normal(yaw, pitch)
+        side = matvec(self._turn(yaw), self.pitch_axis)
+        return add(self.pivot, scale(n, self.offset)), n, side, cross(n, side)
 
-        origin = mirror_image(source.origin, face, n)
-        new: Any = {"rays": transpose(turned(transpose(source.rays)))} if isinstance(source, Beam) else {
-            "axes": turned(source.axes)}
-        return replace(source, origin=origin, **new)
+    def patch_on(self, source: Tile | Beam, yaw: float, pitch: float, opening: float = OPENING
+                 ) -> list[Point]:
+        """Where the outermost light of the patch hits the glass: metres along the inner axis and up the slope."""
+        face, n, side, along = self.glass(yaw, pitch)
+        hits = [sub(add(start, scale(ray, dot(sub(face, start), n) / dot(ray, n))), face)
+                for start, ray in patch_light(source, opening)]
+        return [(dot(h, side), dot(h, along)) for h in hits]
+
+    def tilt_within(self, source: Tile | Beam, pane: Pane, opening: float = OPENING) -> float:
+        """How far the inner axis may turn, up or down, with all of the patch's light still on the ``pane``, wherever
+        the outer one stands."""
+        ways = [k / 3.0 * self.yaw_limit for k in range(-3, 4)]  # the oval turns with it, and is not quite the same
+
+        def fits(pitch: float) -> bool:
+            return all(pane.holds(*h) for p in (-pitch, pitch) for y in ways
+                       for h in self.patch_on(source, y, p, opening))
+
+        good, bad = 0.0, self.pitch_limit
+        if fits(bad):
+            return bad
+        if not fits(good):
+            return 0.0
+        while bad - good > 5e-4:
+            middle = 0.5 * (good + bad)
+            good, bad = (middle, bad) if fits(middle) else (good, middle)
+        return good
 
     def aim(self, source: Tile | Beam, target: Vec) -> tuple[float, float]:
         """The angles that send the middle of ``source``'s picture to ``target``."""
@@ -688,11 +771,13 @@ class FoveatedRenderer:
         return lambda u, v: wide.lux(u, v) / narrow.lux(u, v)
 
     def frame(self, now: float, eye: Vec, aim: Aim | None, eyes: Sequence[tuple[Vec, float]] = (),
-              glass: tuple[float, float] | None = None, blank: bool = False) -> FoveatedFrame:
+              glass: tuple[float, float] | None = None, blank: bool = False,
+              then: tuple[float, float] | None = None) -> FoveatedFrame:
         """Both pictures for time ``now``.
 
-        ``glass`` is where the mirror will be when the light leaves, by its own sensors; without it the
-        drive's model says so. ``blank`` leaves the wide picture black.
+        ``glass`` is where the mirror will be when the light leaves, by its own sensors, and ``then`` where it will be
+        when the next picture replaces this one. Without them the drive's model says so. ``blank`` leaves the wide
+        picture black.
         """
         rig, wall = self.rig, self.rig.wall
         narrow, wide = self._sized(rig.narrow, self.narrow_size), self._sized(rig.wide, self.wide_size)
@@ -708,6 +793,7 @@ class FoveatedRenderer:
             before = self._shown or (now - self.hold, glass)
             k = self.hold / max(1e-4, now - before[0])
             next_glass = (glass[0] + k * (glass[0] - before[1][0]), glass[1] + k * (glass[1] - before[1][1]))
+        next_glass = then or next_glass
         self._shown = (now, glass)
         seen = rig.mirror.mirrored(narrow, *glass)
         patch = Patch(wall, eye, toward, 0.0, self.feather, 0.0)
@@ -731,7 +817,10 @@ class FoveatedRenderer:
             colour(small, rig.tint)
             dim(big, soft_mask(patch, wide, backend=self.backend), self.backend)
         darken(big, dark_spans(wide, eyes))
-        darken(small, dark_spans(seen, eyes))
+        if patch.strength > 0.0:  # an eye must stay dark wherever the glass sends the light while this picture is up
+            half = 0.5 * (glass[0] + next_glass[0]), 0.5 * (glass[1] + next_glass[1])
+            for angles in dict.fromkeys((glass, half, next_glass)):
+                darken(small, dark_spans(rig.mirror.mirrored(narrow, *angles), eyes))
         return FoveatedFrame(big, small, order, glass, patch, seen, aim, gain)
 
     def _slip(self, eye: Vec, now: Tile | Beam, then: Tile | Beam) -> float:

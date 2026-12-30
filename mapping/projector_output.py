@@ -101,6 +101,7 @@ class Shown:
     core: float = 0.0  # radius of the sharp patch, rad
     split: Split | None = None  # with it, ``eye`` is only the place that the middle of the wall is drawn for
     sharing: str = ""  # on a divided wall: "nobody", "one viewer", "together" or "apart"
+    second: Raster | None = None  # what a second projector shows at the same time
 
 
 @dataclass
@@ -174,6 +175,21 @@ class Show:
             self.steering.see(look)
         return self.steering.aim(now - self.tracker.traits.late, self.renderer.scene.details(), eye)
 
+    def _brighter(self, viewers: Sequence[Viewer], step: float) -> None:
+        """Up in half a second when someone comes, down in a quarter when the last one is lost."""
+        goal = 1.0 if viewers else self.waiting
+        change = goal - self._level
+        self._level += min(change, 2.0 * step) if change > 0.0 else max(change, -4.0 * step)
+        if not viewers and self.waiting == 0.0:
+            self._level = 0.0
+
+    def _dark(self, now: float, *lenses: Vec) -> list[Ball]:
+        """Every ball that must stay dark, for light that comes from any of ``lenses``. Ask once for each frame."""
+        for guard, passers in self._guarded:
+            passers.see(guard.poll(now))
+        return [ball for a in (self.audience, *(a for _, a in self._guarded)) for lens in lenses
+                for ball in a.dark(now, self.lead, lens, self.hold)]
+
     def frame(self, now: float) -> Shown:
         """The frame to send out at time ``now``."""
         step = 0.0 if self._last is None else max(0.0, now - self._last)
@@ -188,12 +204,7 @@ class Show:
                 split, eye = None, self.fixed
         else:
             eye = self._eye = self._drawn_for(viewers, step)
-        # Up in half a second when someone comes, down in a quarter when the last one is lost.
-        goal = 1.0 if viewers else self.waiting
-        change = goal - self._level
-        self._level += min(change, 2.0 * step) if change > 0.0 else max(change, -4.0 * step)
-        if not viewers and self.waiting == 0.0:
-            self._level = 0.0
+        self._brighter(viewers, step)
         aim, core = self._aim(now, viewers, eye), 0.0
         if self._level <= 0.0:
             picture = Raster(self.renderer.beam.width, self.renderer.beam.height)
@@ -205,10 +216,7 @@ class Show:
         else:
             picture = self.renderer.picture(split.left if split else eye)
         fade(picture, self._level)
-        balls = self.audience.dark(now, self.lead, self.renderer.beam.origin, self.hold)
-        for guard, passers in self._guarded:
-            passers.see(guard.poll(now))
-            balls += passers.dark(now, self.lead, self.renderer.beam.origin, self.hold)
+        balls = self._dark(now, self.renderer.beam.origin)
         spans = cone_spans(self.renderer.beam, balls)
         darken(picture, spans)  # last of all
         return Shown(picture, eye, viewers, balls, dark_part(self.renderer.beam, spans), self._level, aim, core, split,
@@ -303,8 +311,11 @@ class Stats:
 
 def run(show: Show, sinks: Sequence[Sink], seconds: float | None = None, rate: float = 60.0,
         projector_lag: float | None = None, each: Callable[[float, Shown], bool | None] | None = None,
-        clock: Callable[[], float] = time.monotonic, wait: Callable[[float], None] = time.sleep) -> Stats:
+        clock: Callable[[], float] = time.monotonic, wait: Callable[[float], None] = time.sleep,
+        second: Sequence[Sink] = ()) -> Stats:
     """Make and show frames until ``seconds`` have passed or ``each`` returns True.
+
+    ``second`` gets the second projector's pictures, if the show makes any.
 
     With ``projector_lag`` the lead is kept up to date: the lag of cable and projector, plus what drawing
     really takes on this computer.
@@ -315,6 +326,9 @@ def run(show: Show, sinks: Sequence[Sink], seconds: float | None = None, rate: f
     while seconds is None or clock() - began < seconds:
         now = clock()
         shown = show.frame(now)
+        if shown.second is not None:
+            for sink in second:  # first, because the first window's own turn also draws the second one
+                sink.show(shown.second)
         for sink in sinks:
             sink.show(shown.picture)
         done = clock()

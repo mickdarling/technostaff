@@ -153,7 +153,8 @@ def items() -> dict[str, Item]:
             4, "First-surface mirror, 152 x 152 x 3 mm", "First Surface Mirror", "152 x 152 mm, 3 mm",
             "First Surface Mirror", "6 x 6 inch, 1/8 inch",
             "https://www.firstsurfacemirror.com/product/152mm-x-152mm-6-x-6-glass-first-surface-mirror/", "20.00",
-            "page", "in stock", "The page was last changed in 2016: ask for the price first."),
+            "page", "in stock", "One stands fixed, one is steered. The page was last changed in 2016: "
+            "ask for the price first."),
         "grey_210": _item(4, "Grey filter 0.6, sheet 21 x 24 inch", "LEE", "210S", "LEE Filters Direct USA", "210S",
                           "https://usa.leefiltersdirect.com/products/210-6nd", "12.00", "page", "in stock",
                           "In front of the narrow projector, with an air gap. Feel it after ten minutes."),
@@ -224,7 +225,7 @@ CARTS: dict[str, tuple[Row, ...]] = {
                ("hdmi", 1, "cart"), ("usb_long", 1, "cart"), ("tape", 1, "cart"), ("distance", 1, "cart"),
                ("mac_mini", 1, "option"), ("servo", 2, "option"), ("servo_usb", 1, "option"),
                ("servo_hub", 1, "option"), ("servo_hinge", 1, "option"), ("servo_side", 1, "option"),
-               ("servo_supply", 1, "option"), ("mirror", 1, "option"), ("grey_210", 1, "option"),
+               ("servo_supply", 1, "option"), ("mirror", 2, "option"), ("grey_210", 1, "option"),
                ("usb_hdmi", 1, "option")),
     "large": (("titan", 1, "cart"), ("d455_room", 1, "cart"), ("d455_eyes", 1, "cart"), ("gpu_pc", 1, "cart"),
               ("foam", 1, "cart"), ("lux_good", 1, "cart"), ("paddle", 1, "cart"), ("stop_button", 1, "cart"),
@@ -384,16 +385,17 @@ def tables() -> dict[str, str]:
             ("Against it", ["Draws 720 lines, not 1080, to keep up", "No quicker at this program than a good laptop",
                             "**Idle until the drawing moves to the graphics card.** Buy it last"])]),
         "demo pan-tilt": _three([
-            ("What moves", ["nothing: the sharp part moves in software", "a mirror on two servos",
+            ("What moves", ["nothing: the sharp part moves in software",
+                            "a mirror on two servos, and a fixed one before it",
                             link("pan_tilt", "Salrayworks MT-PT60B") + ", which carries the whole projector"]),
             ("Price", ["$0", f"{_money(steered_cost())}, optional", f"{_money(have['pan_tilt'].price)}, optional"]),
             ("Speed", ["the next picture", "a jump of 10° in about 0.1 s", "not stated"]),
             ("For it", ["Shows what a steered inset would look like, for nothing",
                         "Turns the small and the medium projector together into the rig of the "
                         "[study](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod)", "Carries 10 kg"]),
-            ("Against it", ["Gains no sharpness", "The program that measures it in has met only a made-up one, and "
-                            "nothing drives the servos yet",
-                            "Thirteen times the price of the mirror; no program here drives it"])]),
+            ("Against it", ["Gains no sharpness", "[Built by hand](../docs/TWO_PROJECTORS.md), and no real one has "
+                            "moved yet",
+                            "Twelve times the price of the mirrors; no program here drives it"])]),
         "demo safety": _three([
             ("To stop the light", ["black board, and *blank* on the remote", "the same, and a mains paddle",
                                    "the same, and the staff's stop button and relay"]),

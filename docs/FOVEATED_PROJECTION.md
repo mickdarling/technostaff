@@ -156,7 +156,7 @@ How soon? In [one careful test](https://www.k-state.edu/psych/vcl/documents/Losc
 
 - **120 Hz infrared passes**, even with an ordinary 60 Hz projector.
 - **A webcam does not.** You will see the picture snap into focus just after you look. That is a pleasant effect in a demo and a flaw in a holodeck. Measured webcams took [105](https://makehardware.com/2016/03/29/finding-a-low-latency-webcam/) to [112 ms](https://ligerbots.org/docs/whitepapers/LigerBots_Camera_Latency_Whitepaper.pdf) at 30 frames per second from the scene to a screen, so these rows are not pessimistic.
-- **The mirror is not the bottleneck.** To keep up with the *eye* during a 20° jump the glass would have to turn 294° per second. Any of the fast mirrors can. A servo needs 42 ms for a 10° jump by the laws of physics, and 60 to 120 ms in practice.
+- **The mirror is not the bottleneck.** To keep up with the *eye* during a 20° jump the glass would have to turn 294° per second. Any of the fast mirrors can. A servo needs 51 ms for a 10° jump by the laws of physics, and 60 to 120 ms in practice.
 
 **Two tricks help.** The eye cannot change its aim during a jump, and how fast it moves at its fastest gives away how far it will go. So a 120 Hz tracker can send the mirror to the *end* of the jump before the eye gets there. And while the eyes move, the patch grows by the distance they will cover before the light arrives, as far as the narrow picture reaches. Then it fades rather than smear.
 
@@ -176,7 +176,7 @@ How soon? In [one careful test](https://www.k-state.edu/psych/vcl/documents/Losc
 
 ## 8. Warping and eye safety
 
-**One matrix per picture.** On a flat wall, everything between the scene and a projector's pixels is a chain of 3 × 3 matrices: the scene through your eye onto the wall, the wall into the projector. For the narrow one the projector is first mirrored in the glass at its measured angles. That one step contains the keystone, the turning and the flip. The narrow picture in the figure above is upside down, mirrored and twisted, and it lands straight.
+**One matrix per picture.** On a flat wall, everything between the scene and a projector's pixels is a chain of 3 × 3 matrices: the scene through your eye onto the wall, the wall into the projector. For the narrow one the projector is first mirrored in the glass at its measured angles. That one step contains the keystone, the turning and the flip. The narrow picture in the figure above is twisted and bent, and it lands straight.
 
 **Eyes stay dark in both pictures.** The [eye mask](EYE_SAFE_ANTIMAP.md) works on the mirrored projector as on any other. It is applied last, after all blending. It matters *more* here: at 1 m, a 500-lumen projector squeezed into 34° exceeds the no-hazard blue-light limit (Risk Group 1) by a factor of 2.0. The small one proposed for the crown stays at 0.30 of it.
 
@@ -194,25 +194,28 @@ python -m demos.living_room_demo foveate --steer hybrid              # simulated
 python -m demos.living_room_demo foveate --calibrate                 # how a camera measures the two into one picture
 ```
 
-**Step 1: two projectors and a servo mirror.** [Parts and prices](../procurement/TIERS_SML.md#pan-tilt-mount). The cheap zoom lens is distance. A short-throw projector close to the wall makes the wide picture. An ordinary one beside it makes the narrow one:
+**Step 1: two projectors and two mirrors.** [Parts and prices](../procurement/TIERS_SML.md#pan-tilt-mount), and [how to build it, on one page](TWO_PROJECTORS.md). The cheap zoom lens is distance. A short-throw projector close to the wall makes the wide picture. An ordinary one beside it makes the narrow one:
 
 - **Wide:** Optoma GT2400HDR, 2.1 m from the wall. Its picture is 4.2 m wide, at **30 pixels per degree** for you.
-- **Narrow:** Optoma HD146X, lying on its back, with 2.0 m of light path by way of the mirror. Its picture is 1.4 m wide, at **77 pixels per degree**: 2.5 times as sharp.
-- **Mirror:** 152 × 152 mm of first-surface glass on two servos, 100 mm above the lens. The beam covers 95 × 134 mm of it. It stands 40 cm to the right of the wall's middle, clear of the wide projector's light. The servos turn it 45° to the left, 29° to the right and ±12° up and down. Sideways the light follows the glass one for one here, because the projector stands straight under it. The picture turns on the wall as well, and the program turns it back.
-- **Grey filter:** density 0.6 on the narrow one, a sheet that lets a quarter through. Straight ahead it is 5.6 times too bright, and without a filter its grey frame is plain to see. A filter that takes away all of that would be too much: toward the ends of the wall the light falls slantwise and thins out, up to 3.9 times. With density 0.6 the patch has its full share over 80% of its way. At the far left it carries 58%, and the wide picture under it the rest.
+- **Narrow:** Optoma HD146X, with 2.0 m of light path by way of the mirrors. Its picture is 1.3 m wide, at **78 pixels per degree**: 2.6 times as sharp.
+- **It has to stand level.** It has a lamp, and [its manual](https://library.ecu.edu/wp-content/pv-uploads/sites/242/2017/06/Optoma-Projector-Manual-16528640_hd146x.pdf) says: "The tilt angle of the projector should not exceed 15 degrees", or the lamp may die early. So it cannot look up into a mirror by itself. A fixed mirror stands 6 cm before its lens and turns the light straight up, and the steered one hangs 16 cm above that, as in a periscope. A projector whose maker allows any position needs only the steered one.
+- **Steered mirror:** 152 × 152 mm of first-surface glass on two servos; the fixed one is another of the same. The patch's light makes an oval of 100 × 140 mm on it, and 178 mm high when the glass is tilted as far as it goes. That leaves out the outermost 5% of the patch's radius, which is almost dark. So the square hangs **on one corner**, with its middle 16 mm above the axes. That way it may tilt by 10° before light misses it; lying on a side it would be 2°. It stands 40 cm to the right of the wall's middle, clear of the wide projector's light. The servos turn it 47° to the left, 31° to the right and ±10° up and down. The patch then sweeps the wall's whole width and 2.0 m of its 2.4 m of height. Sideways the light follows the glass one for one here, because it comes straight up. The picture turns on the wall as well, and the program turns it back.
+- **Grey filter:** density 0.6 on the narrow one, a sheet that lets a quarter through. Straight ahead it is 5.7 times too bright, and without a filter its grey frame is plain to see. A filter that takes away all of that would be too much: toward the ends of the wall the light falls slantwise and thins out, up to 4.4 times. With density 0.6 the patch has its full share over 82% of its way. At the far left it carries 60%, and the wide picture under it the rest.
 
-The patch may be 7.3° in radius, soft edge included. That is 4.3° of sharp picture, so steer by detail or by both. The servos know their angle to half a step, and that puts the narrow picture up to 3 mm out of place on the wall. The seam then ripples by 2.9%: you will find it if you look for it.
+The patch may be 6.8° in radius, soft edge included. That is 3.8° of sharp picture, so steer by detail or by both. The servos know their angle to half a step, and that puts the narrow picture up to 3 mm out of place on the wall. The seam then ripples by 2.9%: you will find it if you look for it.
 
-**Step 2: let a camera measure it.** With a tape and a level you will be a centimetre and a few degrees off. In nine made-up rigs that put the worst corner of the sharp picture **20 to 77 cm** beside its place. So the second projector shows 15 numbered dots at 27 mirror angles, the scan's camera looks, and [`mapping/mirror_calibration.py`](../mapping/mirror_calibration.py) works out where the projector stands, how its lens throws, how the mirror's two axes run and how far the glass lies in front of them:
+**Step 2: let a camera measure it.** With a tape and a level you will be a centimetre and a few degrees off. In nine made-up rigs that put the worst spot of the sharp patch **18 to 67 cm** beside its place. So the second projector shows 15 numbered dots at 27 mirror angles, the scan's camera looks, and [`mapping/mirror_calibration.py`](../mapping/mirror_calibration.py) works out where the projector stands, how its lens throws, how the mirror's two axes run and how far the glass lies in front of them:
 
 [![The sharp patch on the wall, measured by tape and measured by camera](figures/mirror_calibration.png)](figures/mirror_calibration.png)
 
-- **How well.** Afterwards the same nine lay **0.3 to 0.8 mm** off, and 1.1 to 3.4 mm at the worst corner. The servos' half steps come on top. A dozen angles would do for a mirror that knows its angle exactly, and leave under 2 mm everywhere; the rest average the servos' steps away.
+- **How well.** Afterwards the same nine lay **0.4 to 0.8 mm** off, and 1.3 to 3.5 mm at the worst spot of its rim. The servos' half steps come on top. A dozen angles would do for a mirror that knows its angle exactly, and leave under 2 mm everywhere; the rest average the servos' steps away.
 - **The camera's own faults cancel.** It reads the dots through the first projector's stripes. A webcam bends straight lines by several millimetres, but it bends both projectors' light alike.
 - **Brightness and colour** come from a few plain greys. For every spot the program finds the grey of the second projector that gives the same number as the first one's white. So it does not matter how the camera turns light into numbers, as long as its exposure is held.
 - **It says when not to trust it.** Three of the 27 angles are kept back for checking. It leaves out dots that a picture frame cuts in half. It notices a knocked mirror, names a motor that turns the wrong way round, and asks for another filter if the light does not fit.
 
-It takes about a minute and a half on a real rig, most of it waiting for the projector. **It has met only a made-up camera, and no program here drives the servos yet.**
+It takes about a minute and a half on a real rig, most of it waiting for the projector. **It has met only a made-up camera.**
+
+**Step 3: run it.** `mirror run` draws both pictures, turns the servos and reads them back sixty times a second. If they fall silent, the sharp picture is black in the next frame and the wide one is whole. [One page](TWO_PROJECTORS.md) has every command. No real servo has moved yet.
 
 Neither projector states a risk group. Treat both as Group 2: nobody looks into either lens, **or into the mirror**.
 

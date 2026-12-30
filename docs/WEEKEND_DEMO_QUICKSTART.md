@@ -63,7 +63,7 @@ python -m demos.living_room_demo run
 | A film of it | `run --film demo.mp4` |
 | Your distance right without measuring your face | A second webcam half a metre beside the first, a `"second"` entry under `"eye_camera"`, `"tracker": "webcam pair"`, then `stand` |
 | A faster camera later | One word, and its picture size: `"tracker": "global shutter"`, `"stereo camera"` or `"infrared"` |
-| The two-projector version | `foveate` shows it in simulation; [what to buy and why](FOVEATED_PROJECTION.md#9-on-a-tripod) |
+| The two-projector version | `foveate` shows it in simulation; [how to build it](TWO_PROJECTORS.md) |
 
 ## If it looks wrong
 

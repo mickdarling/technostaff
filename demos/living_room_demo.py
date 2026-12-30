@@ -15,6 +15,7 @@
 
     python -m demos.living_room_demo foveate              pictures for two projectors, one with a steered mirror
     python -m demos.living_room_demo foveate --calibrate  how a camera measures the two into one picture
+    python -m demos.living_room_demo mirror run           the real thing: see docs/TWO_PROJECTORS.md
 
 While it runs: Escape ends it. ``s`` draws only what you look at in full, ``g`` changes how that is steered
 (gaze, detail, hybrid), ``c`` shows a cross to look at, which takes out the gaze's steady error. Space holds
@@ -39,6 +40,7 @@ from typing import Any
 
 from mapping.adapters import models
 from mapping.adapters.displays import projector_among
+from mapping.adapters.dynamixel import Live
 from mapping.adapters.mediapipe_faces import isolation
 from mapping.foveated_renderer import MODES, FoveatedRenderer, Look, Steering, jump_seconds
 from mapping.homography import apply, invert, multiply
@@ -48,12 +50,14 @@ from mapping.raster import BACKENDS, Raster, Texture, number, paint
 from mapping.scene import Detail, Panel, hall, write
 from mapping.webcam_eye_tracker import TRACKERS, EyeTrackerBackend, SyntheticTracker
 from runtime.demo_rig import PROJECTORS, TIERS, DemoRig, face_angle, placed
+from runtime.pair_rig import Second
 from sim import foveated_projection as study
 from sim.parallax import FRONT, Wall
 from sim.vec import Vec, add, angle_between, dist, scale, sub, unit
 
-from . import steps
+from . import mirror, steps
 from .gear import Gear, MadeUpGear, guard_for, middle_between, passer, stroll, tracker_for
+from .mirror import Beside
 
 SAID = {"nobody": "nobody seen", "one viewer": "one viewer: the whole wall is drawn for them",
         "together": "two viewers look at one place: the picture is drawn for the middle between them",
@@ -75,6 +79,8 @@ class Director:
         self.looks: list[Look] = []
         self.told = -math.inf
         self.sharing = "nobody" if show.divide else ""
+        self.glass: Live | None = None  # the mirror of a second projector
+        self.trouble = ""
         self.frames = 0
         wall, size = rig.wall, 0.09 * rig.picture[1]
         picture = Raster(9, 9, fill=(0, 0, 0))
@@ -94,6 +100,9 @@ class Director:
         if shown.sharing != self.sharing:
             self.sharing = shown.sharing
             self.say(f"  {SAID[self.sharing]}")
+        if self.glass and self.glass.trouble != self.trouble:
+            self.trouble = self.glass.trouble
+            self.say(f"  the mirror: {self.trouble}. Its picture is dark until this is put right")
         if now - self.told >= 5.0:
             if self.frames > 1:
                 who = (f"viewer {dist(shown.eye, self.rig.wall.point(0.5 * self.rig.picture[0], 0.0)):.1f} m away"
@@ -109,7 +118,8 @@ class Director:
             self.say("  a sharp patch does not go together with a divided wall")
         elif key == "s":
             show.steering = None if show.steering else Steering(self.rig.steer)
-            self.say("  sharp only where you look" if show.steering else "  everything sharp")
+            plain = "  the second projector rests" if self.glass else "  everything sharp"
+            self.say("  sharp only where you look" if show.steering else plain)
         elif key == "g":
             self.rig.steer = MODES[(MODES.index(self.rig.steer) + 1) % len(MODES)]
             if show.steering:
@@ -142,19 +152,38 @@ class Director:
         self.say(f"  corrected from {len(self.looks)} looks")
 
 
-def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = print) -> Stats:
-    """The demo itself: tracker, show, window, and whatever else wants the pictures."""
+def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = print,
+           second: Second | None = None) -> Stats:
+    """The demo itself: tracker, show, window, and whatever else wants the pictures.
+
+    With ``second``, the second projector and its mirror too.
+    """
     for line in rig.cautions():
         say(f"note: {line}.")
     trackers: list[EyeTrackerBackend] = []
     sinks: list[Sink] = []
+    others: list[Sink] = []
     screen = None
     feed = None
+    glass: Live | None = None
     try:
         trackers.append(tracker_for(rig, gear))
         trackers += guard_for(rig, gear)
-        show = rig.show(trackers[0], guards=trackers[1:])
+        show: Show
+        if second is None:
+            show = rig.show(trackers[0], guards=trackers[1:])
+        else:
+            servos = gear.servos(second)
+            try:
+                servos.start(watchdog=0.5)
+            except BaseException:
+                servos.close()
+                raise
+            glass = gear.live(servos)
+            show = second.show(rig, trackers[0], glass, trackers[1:])
         if not args.no_window:
+            if second is not None:
+                others.append(Beside(gear.second_screen(rig, second)))
             screen = gear.screen(rig)
             sinks.append(screen)
         beam = show.renderer.beam
@@ -166,6 +195,7 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
             host, _, port = args.osc.rpartition(":")
             feed = OscFeed(show.renderer, host or "127.0.0.1", int(port))
         director = Director(show, rig, screen, say)
+        director.glass = glass
 
         def each(now: float, shown: Shown) -> bool:
             if feed:
@@ -173,14 +203,18 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
             return director.each(now, shown)
 
         lag = rig.projector_lag if rig.projector_lag is not None else rig.the_projector().lag
-        stats = run(show, sinks, args.seconds, args.rate, lag, each, gear.now, gear.wait)
+        if second is not None:
+            lag = max(lag, second.the_projector().lag)
+        stats = run(show, sinks, args.seconds, args.rate, lag, each, gear.now, gear.wait, others)
     finally:
         for tracker in trackers:
             tracker.close()
-        for sink in sinks:
+        for sink in [*sinks, *others]:
             sink.close()
         if feed:
             feed.close()
+        if glass:  # last, when nothing shines on the mirror any more
+            glass.close()
     say(f"{stats.frames} pictures in {stats.seconds:.0f} s, {stats.rate:.0f} a second. Drawing took "
         f"{1e3 * stats.drawing:.0f} ms, at worst {1e3 * stats.slowest:.0f}.")
     if stats.slowest > 1.0 / 30.0:
@@ -503,19 +537,15 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--at", action="append", metavar="RIGHT,OUT,UP",
                    help="m from the lower left mark to between your eyes; give it twice or more")
     c = add_command("run", "the demo")
-    c.add_argument("--tracker", choices=TRACKERS, help="instead of the one in the set-up file")
+    _running(c)
     c.add_argument("--sharp-patch", action="store_true", help="draw only what is looked at in full")
-    c.add_argument("--steer", choices=MODES)
     several = c.add_mutually_exclusive_group()
     several.add_argument("--everybody", action="store_true", help="draw for the fairest place between all viewers")
     several.add_argument("--split", action="store_true", help="two viewers get a side of the wall each")
-    c.add_argument("--seconds", type=float)
-    c.add_argument("--rate", type=float, default=60.0, help="pictures per second at most")
-    c.add_argument("--film", help="write what is projected to this file (needs ffmpeg)")
-    c.add_argument("--png", help="write pictures into this folder")
-    c.add_argument("--every", type=int, default=30, help="with --png: every so many pictures")
-    c.add_argument("--osc", metavar="HOST:PORT", help="send eye, camera matrices and dark patches to another program")
-    c.add_argument("--no-window", action="store_true", help="open no window: only film, pictures or OSC")
+    m = add_command("mirror", "a second projector and its steered mirror (docs/TWO_PROJECTORS.md)")
+    m.add_argument("do", choices=mirror.DO)
+    m.add_argument("values", type=float, nargs="*", help="id: the servo's new number. turn: degrees sideways and up")
+    _running(m)
     c = add_command("foveate", "simulated pictures for two projectors and a steered mirror")
     c.add_argument("--steer", choices=MODES, default="hybrid")
     c.add_argument("--tracker", choices=TRACKERS, default="webcam 60")
@@ -524,6 +554,19 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--calibrate", action="store_true", help="first measure where the second projector and its mirror "
                    "stand, with a made-up camera (about a minute, needs numpy)")
     return top
+
+
+def _running(c: argparse.ArgumentParser) -> None:
+    """What ``run`` and ``mirror run`` have in common."""
+    c.add_argument("--tracker", choices=TRACKERS, help="instead of the one in the set-up file")
+    c.add_argument("--steer", choices=MODES)
+    c.add_argument("--seconds", type=float)
+    c.add_argument("--rate", type=float, default=60.0, help="pictures per second at most")
+    c.add_argument("--film", help="write what is projected to this file (needs ffmpeg)")
+    c.add_argument("--png", help="write pictures into this folder")
+    c.add_argument("--every", type=int, default=30, help="with --png: every so many pictures")
+    c.add_argument("--osc", metavar="HOST:PORT", help="send eye, camera matrices and dark patches to another program")
+    c.add_argument("--no-window", action="store_true", help="open no window: only film, pictures or OSC")
 
 
 def places(texts: Sequence[str] | None, rig: DemoRig) -> list[Vec]:
@@ -606,9 +649,22 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
     rig = DemoRig.load(file)
     if args.display is not None:
         rig.display = args.display
-    if command == "run":
+    if command == "mirror" and args.do != "run":
+        if mirror.setup(args.do, args.values, rig, gear, say):
+            rig.save(file)
+            say(f"{file} updated.")
+        return 0
+    if command in ("run", "mirror"):
         rig.tracker = args.tracker or rig.tracker
         rig.steer = args.steer or rig.steer
+    if command == "mirror":
+        second = Second.of(rig)
+        if second.found is None:
+            raise ValueError("the second projector has not been measured in yet: mirror measure")
+        rig.everybody = rig.split = rig.sharp = False
+        on_air(rig, gear, args, say, second)
+        return 0
+    if command == "run":
         rig.sharp = rig.sharp or args.sharp_patch
         rig.everybody = args.everybody or (rig.everybody and not args.split)
         rig.split = args.split or (rig.split and not args.everybody)

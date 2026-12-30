@@ -22,7 +22,7 @@ from mapping.lens import Beam, Lens, View
 from mapping.mirror_calibration import Through, calibrate, lands, match_light, paired, settings
 from mapping.raster import Raster, number
 from mapping.scene import hall
-from mapping.synthetic import FakeMirror, FakeScreen, Shining, WallCamera, knocked
+from mapping.synthetic import FakeMirror, FakeScreen, Shining, WallCamera, centred, knocked
 from sim import foveated_projection as study
 from sim.parallax import Tile, Wall, drawn_at
 from sim.vec import add, scale
@@ -34,25 +34,17 @@ TINTED = (1.0, 0.94, 0.82)  # its white is a little yellower than the first one'
 EDGE = 0.10  # share of its light missing in the corners
 
 
-def lens_of(tile: Tile) -> Lens:
-    """The data sheet's lens."""
-    return Lens(tile.width, tile.height, 0.5 * tile.width / math.tan(0.5 * tile.fov_h),
-                0.5 * tile.height / math.tan(0.5 * tile.fov_v), 0.5 * tile.width, 0.5 * tile.height)
-
-
 def by_tape() -> tuple[FoveatedRig, View]:
     """The rig as somebody measured it, and its second projector."""
     rig = study.tripod_rig()
-    narrow = rig.narrow
-    if not isinstance(narrow, Tile):
-        raise TypeError("the study's projectors come from data sheets")
-    return replace(rig, narrow_lumens=rig.narrow_lumens * 10.0 ** -study.FILTER), View(lens_of(narrow), narrow.origin,
-                                                                                 narrow.axes)
+    return (replace(rig, narrow_lumens=rig.narrow_lumens * 10.0 ** -study.FILTER),
+            study.under_the_mirror(rig.mirror.pivot, rig.wall))
 
 
 def as_it_stands(rig: FoveatedRig, view: View, rng: random.Random, metres: float = 0.01,
                  turn: float = math.radians(3.0)) -> tuple[FoveatedRig, View]:
-    """What is really there: everything ``metres`` and ``turn`` from where the tape says, and the lens 2 % off."""
+    """What is really there: everything ``metres`` and ``turn`` from where the tape says, and the lens 2 % off. Only
+    the light on the glass is where it should be, because somebody has watched it there (``mirror light``)."""
     n = view.lens
     lens = replace(n, fx=1.02 * n.fx, fy=1.02 * n.fy, cx=n.cx + 0.01 * n.width, cy=n.cy - 0.012 * n.width)
     real = knocked(replace(view, lens=lens), metres, turn, rng)
@@ -62,6 +54,7 @@ def as_it_stands(rig: FoveatedRig, view: View, rng: random.Random, metres: float
     face = knocked(View(lens, m.pivot, (m.rest, m.rest, m.rest)), 0.0, turn, rng)
     mirror = replace(m, pivot=pivot.origin, yaw_axis=pivot.axes[0], rest=face.axes[0], offset=m.offset + 0.002,
                      skew=(rng.gauss(0.0, 0.008), rng.gauss(0.0, 0.008)))
+    real = centred(real, mirror, rng)
     least = min(TINTED)
     return replace(rig, narrow=Beam.from_view(real), mirror=mirror, narrow_lumens=least * rig.narrow_lumens,
                    tint=(least / TINTED[0], least / TINTED[1], least / TINTED[2])), real
@@ -69,10 +62,10 @@ def as_it_stands(rig: FoveatedRig, view: View, rng: random.Random, metres: float
 
 def misplaced(rig: FoveatedRig, view: View, real: FoveatedRig, real_view: View, spots: int = 40, seed: int = 1
               ) -> tuple[float, float]:
-    """Metres on the wall between where ``rig`` thinks the second picture lands and where it does: median, worst.
+    """Metres on the wall between where ``rig`` thinks the sharp patch lands and where it does: median, worst.
 
-    Its corners, its middle and the middles of its edges, with the mirror turned to ``spots`` places. The angles are
-    exact here: how far the servos miss them comes on top.
+    Its middle and eight spots on its rim, with the mirror turned to ``spots`` places. The angles are exact here: how
+    far the servos miss them comes on top.
     """
     rng, wall, off = random.Random(seed), rig.wall, []
     beam, n = Beam.from_view(view), real_view.lens
@@ -80,12 +73,11 @@ def misplaced(rig: FoveatedRig, view: View, real: FoveatedRig, real_view: View, 
         target = wall.point(rng.uniform(0.15, 0.85) * wall.width, rng.uniform(0.2, 0.8) * wall.height)
         angles = rig.mirror.within(*rig.mirror.aim(beam, target))
         there, here = lands(real_view, real.mirror, wall, *angles), lands(view, rig.mirror, wall, *angles)
-        for i in (0.0, 0.5, 1.0):
-            for j in (0.0, 0.5, 1.0):
-                p = i * n.width, j * n.height
-                true, mine = apply(there, p), apply(here, p)
-                if true and 0.0 < true[0] < wall.width and 0.0 < true[1] < wall.height:
-                    off.append(math.dist(true, mine) if mine else math.inf)
+        for a, r in ((0.0, 0.0), *((0.25 * math.pi * k, 0.5 * n.height) for k in range(8))):
+            p = 0.5 * n.width + r * math.cos(a), 0.5 * n.height + r * math.sin(a)
+            true, mine = apply(there, p), apply(here, p)
+            if true and 0.0 < true[0] < wall.width and 0.0 < true[1] < wall.height:
+                off.append(math.dist(true, mine) if mine else math.inf)
     off.sort()
     return off[len(off) // 2], off[-1]
 
@@ -117,7 +109,7 @@ def second_projector(folder: Path, seed: int = 3, pixels: int = 960, step: float
         View.toward(lens, at, wall.point(0.5 * wall.width, 0.5 * wall.height)), wall,
         [Shining(first, lambda: wide, rig.wide_lumens, black=1e-3),
          Shining(second, lambda: real.mirror.mirrored(behind_glass, *mirror.angles), rig.narrow_lumens, TINTED, EDGE,
-                 1e-3)],
+                 1e-3, lambda: real.mirror.glass(*mirror.angles), study.PANE)],
         clock, 0.6 / full.lux(0.5 * wall.width, 0.5 * wall.height), lag=0.05, seed=seed)
 
     second.show(Raster(second.width, second.height))

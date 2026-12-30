@@ -28,13 +28,19 @@ from mapping.foveated_renderer import (
     COVER,
     FoveatedRig,
     Look,
+    Pane,
     Steering,
     SteeringMirror,
     eased,
+    folding,
     jump_seconds,
     jump_speed,
     light_of,
+    onto,
+    reflected,
 )
+from mapping.homography import apply, invert
+from mapping.lens import Beam, Lens, View
 from mapping.scene import Detail
 
 from .holodeck import CINEBEAM, GREEN, HD309, Engine, black_lux, effective_ppd, focus_free_limit, lens_hazard, lux
@@ -488,17 +494,25 @@ def from_a_shop(name: str, throw: float, lumens: float) -> Engine:
 
 SHORT_THROW = from_a_shop("Optoma GT2400HDR", 0.496, 4200.0)
 PLAIN = from_a_shop("Optoma HD146X", 1.47, 3600.0)
-WIDE_AWAY, PATH, TO_GLASS = 2.1, 2.0, 0.15  # m: short throw to wall, plain one to wall by way of the mirror,
-# and from inside its lens, where all its rays cross, to the glass
-PANE, PANE_THICK = 0.152, 3.0e-3  # m
+PLAIN_OFFSET = 1.16  # its picture's upper edge over the lens axis, as a share of the picture's height
+WIDE_AWAY, PATH = 2.1, 2.0  # m: short throw to wall, and plain one to wall by way of its two mirrors
+# The plain one has a lamp, and its maker wants it level (manual, page 16: never tilted by more than 15 degrees). So a
+# fixed mirror in front of its lens turns the light up to the steered one, as in a periscope.
+FOLD, RISE = 0.11, 0.16  # m from inside its lens, where all its rays cross, to the fixed mirror, and from there up
+TO_GLASS = FOLD + RISE
+PANE, PANE_THICK = Pane(0.152, 0.152, 0.016, on_corner=True), 3.0e-3  # m. The fixed mirror is a second one of these
 SERVO_STEP = math.radians(360.0 / 4096)
 SERVO_SPEED, SERVO_TORQUE = math.radians(618.0), 0.20  # rad/s without load; N m, well inside its 0.52 at a standstill
 
 
+def pane_inertia() -> float:
+    """kg m^2 of the steered glass about the upright axis, where it leans 45 degrees. About the other it has less."""
+    return 2500.0 * PANE.wide * PANE.high * PANE_THICK * (PANE.wide**2 + 0.5 * PANE.high**2) / 12.0
+
+
 def servo_seconds(turn: float) -> float:
     """Shortest time to turn the pane by ``turn`` and stop, before anything a real controller adds."""
-    inertia = 2500.0 * PANE * PANE * PANE_THICK * PANE**2 / 12.0
-    push = SERVO_TORQUE / inertia
+    push = SERVO_TORQUE / pane_inertia()
     top = min(SERVO_SPEED, math.sqrt(turn * push))
     return 2.0 * top / push + max(0.0, turn - top**2 / push) / top
 
@@ -509,24 +523,46 @@ MIRROR_ASIDE = 0.4  # m to the right of the wall's middle, clear of the wide pro
 
 def tripod() -> dict:
     width = 2.0 * WIDE_AWAY * math.tan(0.5 * SHORT_THROW.fov_h)
-    got = gain(SHORT_THROW, PLAIN, WIDE_AWAY, VIEWER_AWAY, PATH)
-    # The projector looks straight up into the mirror. Panning turns the glass about the incoming beam, and
-    # the outgoing one swings along with it, one for one. Tilting counts double, as usual.
+    rig = tripod_rig()
+    got = straight_ahead(rig)
+    # The light comes straight up into the steered mirror. Panning turns the glass about the incoming beam, and
+    # the outgoing one swings along with it, one for one. Tilting counts double, as usual, and the glass must still
+    # catch all of the patch's light.
     travel = 0.5 * (width - got["narrow_width_m"])  # m that the middle of the narrow picture may move each way
     pan = [math.degrees(math.atan((travel + s * MIRROR_ASIDE) / (PATH - TO_GLASS))) for s in (1.0, -1.0)]
-    lift = math.atan(0.5 * (width * 9.0 / 16.0 - got["narrow_height_m"]) / (PATH - TO_GLASS))
+    nod = rig.mirror.pitch_limit
+
+    def oval(tilt: float) -> list[float]:
+        across, up = zip(*rig.mirror.patch_on(rig.narrow, 0.0, tilt))
+        return [1e3 * (max(across) - min(across)), 1e3 * (max(up) - min(up))]
+
     seen = 2.0 * SERVO_STEP * 0.5 * PATH / VIEWER_AWAY  # the glass is known to half a step, and doubles it
     beam_turn = math.radians(10.0) * VIEWER_AWAY / PATH
-    along, across = footprint(PLAIN, TO_GLASS)
     return {**got, "wide_width_m": width, "wide_height_m": width * 9.0 / 16.0, "pan_deg": pan,
-            "tilt_deg": math.degrees(0.5 * lift),
+            "tilt_deg": math.degrees(nod),
+            "swept_height_m": got["narrow_height_m"] + 2.0 * (PATH - TO_GLASS) * math.tan(2.0 * nod),
             "radius_with_edge_deg": math.degrees(math.atan(0.5 * got["narrow_height_m"] / VIEWER_AWAY)),
-            "footprint_mm": [1e3 * along, 1e3 * across],
+            "patch_on_glass_mm": oval(0.0), "patch_on_glass_tilted_mm": oval(-nod),
             "servo_misplaced_deg": math.degrees(seen), "servo_misplaced_mm": 1e3 * seen * VIEWER_AWAY,
             "servo_ripple": ripple(seen), "servo_ms_for_10_deg": 1e3 * servo_seconds(beam_turn),
             "grey_frame": grey_frame(SHORT_THROW, PLAIN, False, LAMP_LIGHT, WIDE_AWAY, PATH),
             "grey_frame_filtered": grey_frame(SHORT_THROW, PLAIN, False, LAMP_LIGHT, WIDE_AWAY, PATH) * 10.0 ** -FILTER,
-            **slanting(tripod_rig(), travel)}
+            **slanting(rig, travel)}
+
+
+def straight_ahead(rig: FoveatedRig) -> dict[str, float]:
+    """The sharp picture where it falls squarely on the wall, against the wide one there."""
+    seen, wall = rig.mirror.mirrored(rig.narrow, 0.0, 0.0), rig.wall
+    to_wall, w, h = invert(onto(seen, wall)), float(seen.width), float(seen.height)
+    ends = [apply(to_wall, p) for p in ((0.0, 0.5 * h), (w, 0.5 * h), (0.5 * w, 0.0), (0.5 * w, h), (0.5 * w, 0.5 * h))]
+    left, right, top, foot, middle = (e for e in ends if e)
+    per_metre = math.sqrt(light_of(seen, w * h, wall).lux(*middle))  # light of one lumen a pixel counts the pixels
+    fine = per_metre * VIEWER_AWAY * math.radians(1.0)
+    coarse = as_seen(effective_ppd(SHORT_THROW, WIDE_AWAY), WIDE_AWAY)
+    lit, under = light_of(seen, rig.narrow_lumens, wall).lux(*middle), lux(SHORT_THROW, WIDE_AWAY)
+    return {"wide_ppd_seen": coarse, "narrow_ppd_seen": fine, "sharper": fine / coarse, "wide_lux": under,
+            "narrow_lux": lit, "brighter": lit / under, "narrow_width_m": math.dist(left, right),
+            "narrow_height_m": math.dist(top, foot)}
 
 
 def slanting(rig: FoveatedRig, travel: float, density: float = FILTER) -> dict:
@@ -547,21 +583,34 @@ def slanting(rig: FoveatedRig, travel: float, density: float = FILTER) -> dict:
             "weakest_patch": 1.0 / max(1.0, *through)}
 
 
-def tripod_rig(wall: Wall = FRONT, wide: Engine = SHORT_THROW, narrow: Engine = PLAIN) -> FoveatedRig:
-    """The same, standing in the room: the plain projector lies on its back and looks up into the mirror."""
+def under_the_mirror(pivot: Vec, wall: Wall = FRONT) -> View:
+    """The plain projector as the fixed mirror shows it: under the steered one, looking straight up.
+
+    It really stands level and looks at the wall, with its lens ``FOLD`` before the fixed mirror.
+    """
+    f = PLAIN.width / (2.0 * math.tan(0.5 * PLAIN.fov_h))
+    lens = Lens(PLAIN.width, PLAIN.height, f, f, 0.5 * PLAIN.width, PLAIN_OFFSET * PLAIN.height)
+    level = View(lens, (0.0, 0.0, 0.0), (wall.right, scale(wall.up, -1.0), scale(wall.normal, -1.0)))
+    middle = level.ray((0.5 * lens.width, 0.5 * lens.height))
+    spot = sub(pivot, scale(wall.up, RISE))
+    there = replace(level, origin=sub(spot, scale(middle, FOLD)))
+    return reflected(there, spot, folding(there.origin, spot, pivot))
+
+
+def tripod_rig(wall: Wall = FRONT, wide: Engine = SHORT_THROW) -> FoveatedRig:
+    """The same, standing in the room."""
     def out(across: float, away: float, high: float) -> Vec:
         return add(wall.point(across, high), scale(wall.normal, away))
 
     middle = 0.5 * wall.width
-    pivot = out(middle + MIRROR_ASIDE, PATH - TO_GLASS, 0.95)
-    up = add(sub(pivot, (0.0, 0.0, TO_GLASS)), scale(wall.normal, 1e-9))  # a hair off, so that "right" is defined
+    pivot = out(middle + MIRROR_ASIDE, PATH - TO_GLASS, 0.5 * wall.height)
+    under = Beam.from_view(under_the_mirror(pivot, wall))
+    mirror = SteeringMirror(pivot, unit(add(scale(wall.normal, -1.0), (0.0, 0.0, -1.0))), offset=0.004,
+                            yaw_limit=math.radians(60.0), speed=SERVO_SPEED, settle=0.030)
     return FoveatedRig(
         wall, tile_toward(out(middle - 0.3, WIDE_AWAY, 0.5 * wall.height), wall.point(middle, 0.5 * wall.height),
                           wide.fov_h, wide.fov_v, wide.width, wide.height),
-        tile_toward(up, pivot, narrow.fov_h, narrow.fov_v, narrow.width, narrow.height),
-        SteeringMirror(pivot, unit(add(scale(wall.normal, -1.0), (0.0, 0.0, -1.0))), offset=0.004,
-                       yaw_limit=math.radians(60.0), speed=SERVO_SPEED, settle=0.030),
-        wide.lumens, narrow.lumens)
+        under, replace(mirror, pitch_limit=mirror.tilt_within(under, PANE)), wide.lumens, PLAIN.lumens)
 
 
 # --- 9. in the crown --------------------------------------------------------------------------------------

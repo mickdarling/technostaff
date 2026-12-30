@@ -38,20 +38,23 @@ from .structured_light_live import LIGHT, Eye, Grey, Match, Screen, capture, lit
 
 # --- 1. what the second projector shows -------------------------------------------------------------------------
 
+# Dots as shares of the picture's height and width. They stand on a corner like the steered glass, because light in the
+# picture's own corners misses it.
+LAYOUT = ((0.12, (0.35, 0.65)), (0.31, (0.2, 0.5, 0.8)), (0.5, (0.08, 0.29, 0.5, 0.71, 0.92)), (0.69, (0.2, 0.5, 0.8)),
+          (0.88, (0.35, 0.65)))
+
+
 @dataclass(frozen=True)
 class Dots:
-    """Dots in rows. Picture ``bit k`` shows those whose number has that bit, so that each dot spells its number."""
+    """Fifteen dots. Picture ``bit k`` shows those whose number has that bit, so that each dot spells its number."""
 
     width: int
     height: int
-    columns: int = 5
-    rows: int = 3
     size: float = 0.018  # radius, as a share of the picture's width
-    edge: float = 0.10  # share of the picture left free on every side
 
     @property
     def bits(self) -> int:
-        return (self.columns * self.rows).bit_length()
+        return sum(len(across) for _, across in LAYOUT).bit_length()
 
     @property
     def names(self) -> list[str]:
@@ -63,12 +66,8 @@ class Dots:
 
     def places(self) -> dict[int, Point]:
         """Every dot's number, from 1, and its middle in projector pixels."""
-        def spread(n: int, size: int) -> list[int]:
-            return [round(size * (self.edge + (1.0 - 2.0 * self.edge) * k / (n - 1))) for k in range(n)]
-
-        return {j * self.columns + i + 1: (float(x), float(y))
-                for j, y in enumerate(spread(self.rows, self.height))
-                for i, x in enumerate(spread(self.columns, self.width))}
+        spots = [(x, y) for y, across in LAYOUT for x in across]
+        return {n: (float(round(x * self.width)), float(round(y * self.height))) for n, (x, y) in enumerate(spots, 1)}
 
     def picture(self, name: str) -> Raster:
         out, r = Raster(self.width, self.height), self.radius
@@ -439,19 +438,18 @@ def match_light(wall: Wall, wide: Tile | Beam, lumens: float, got: MirrorFit, an
         seen = got.mirror.mirrored(Beam.from_view(got.view), *turner.turn(*a))
         own, to_wall = light_of(seen, lumens, wall), invert(onto(seen, wall))
         white, greys = shoot(1.0, 0.0), [shoot(0.0, s) for s in SHARES]
-        for i in range(7):
-            for j in range(5):
-                spot = apply(to_wall, ((0.14 + 0.12 * i) * seen.width, (0.14 + 0.18 * j) * seen.height))
-                lit = apply(to_pixel, spot) if spot and weight(to_pixel, spot) > 0.0 else None
-                at = through.pixel(spot) if spot and lit and _inside(lit, wide, 0.02 * wide.width) else None
-                if spot is None or at is None or not _inside(at, white, 3.0):
-                    continue
-                want = full.lux(*spot) / own.lux(*spot)  # the share, were both equally strong
-                levels = [_equal(_mean(white, at, c), [_mean(g, at, c) for g in greys]) for c in range(3)]
-                if None not in levels:
-                    geometry.append(want)
-                    for c in range(3):
-                        ratios[c].append((levels[c] or 0.0) / want)
+        for p in _round_middle(seen):
+            spot = apply(to_wall, p)
+            lit = apply(to_pixel, spot) if spot and weight(to_pixel, spot) > 0.0 else None
+            at = through.pixel(spot) if spot and lit and _inside(lit, wide, 0.02 * wide.width) else None
+            if spot is None or at is None or not _inside(at, white, 3.0):
+                continue
+            want = full.lux(*spot) / own.lux(*spot)  # the share, were both equally strong
+            levels = [_equal(_mean(white, at, c), [_mean(g, at, c) for g in greys]) for c in range(3)]
+            if None not in levels:
+                geometry.append(want)
+                for c in range(3):
+                    ratios[c].append((levels[c] or 0.0) / want)
     if len(geometry) < 10:
         raise ValueError("too few spots could be compared: is the camera's exposure held, and is white not burnt out?")
     each = [statistics.median(r) for r in ratios]  # the share of each colour that equals the first one's white
@@ -459,6 +457,14 @@ def match_light(wall: Wall, wide: Tile | Beam, lumens: float, got: MirrorFit, an
     return LightMatch(lumens / max(each), (each[0] / max(each), each[1] / max(each), each[2] / max(each)),
                       max(each) * statistics.median(geometry), max(each) * max(geometry),
                       off[int(0.95 * (len(off) - 1))])
+
+
+def _round_middle(of: Tile | Beam) -> list[Point]:
+    """35 spots in the round part of the picture that the patch may use. Light beside it may miss the glass."""
+    x, y, h = 0.5 * of.width, 0.5 * of.height, float(of.height)
+    rings = ((0.0, 1), (0.14, 6), (0.28, 12), (0.42, 16))
+    return [(x + r * h * math.cos(2.0 * math.pi * k / n), y + r * h * math.sin(2.0 * math.pi * k / n))
+            for r, n in rings for k in range(n)]
 
 
 def _inside(p: Point, of: Raster | Tile | Beam, rim: float) -> bool:
