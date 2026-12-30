@@ -9,8 +9,8 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,043 | 1,779 | 560 | 420 | **3,800** | 729 | 302 | 1-17 weeks |
 | [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,722 | 147 | 570 | 570 | **4,010** | 250 | 0 | 3-6 weeks |
-| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,588 | 35 | 520 | 520 | **3,660** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,353** | **1,961** | **1,650** | **1,510** | **11,470** | **1,116** | **760** |  |
+| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,577 | 35 | 520 | 520 | **3,650** | 137 | 458 | 1-9 weeks |
+|  | **Together** | **6,342** | **1,961** | **1,650** | **1,510** | **11,460** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -123,7 +123,7 @@ Get three quotes for the machined parts. The estimates are for a shop in China; 
 <!-- table: sheets 3 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](orders/wave3/jlcpcb.md) | 41 | 594.22 | — | 2-3 weeks |
+| [JLCPCB](orders/wave3/jlcpcb.md) | 42 | 583.34 | — | 2-3 weeks |
 | [RobotShop](orders/wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](orders/wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](orders/wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -143,7 +143,7 @@ Get three quotes for the machined parts. The estimates are for a shop in China; 
 | [IMR Batteries](orders/wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](orders/wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](orders/wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **101** | **2,622.71** | **594.99** |  |
+| **Sum** | **102** | **2,611.83** | **594.99** |  |
 <!-- end -->
 
 1. **First:** compute module, ring cameras, charger. They run out of stock. When this was checked, the compute module had.
@@ -277,7 +277,6 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | Flat HDMI ribbon, 800 mm, with a socket end and a full-size plug end | 1 | 14.00 |
 | 21-bit magnetic encoder module, with magnet | 1 | 13.82 |
 | Safety controller board, STM32G431 | 1 | 12.78 |
-| 30 V P-channel MOSFET SO-8, under 12 mOhm at 10 V | 3 | 9.09 |
 | Flat ribbon, 20 ways, 0.5 mm, 800 mm, contacts on one side | 1 | 9.00 |
 | Spine blade, 6061-T6, to drawing | 2 | 8.00 |
 | Spring pin, 8.8 A, 3 mm of travel | 4 | 8.00 |
@@ -286,7 +285,7 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | Socket, JST GH, 4 ways, side entry | 23 | 6.90 |
 | Miniature bearing, 8 x 16 x 5, sealed | 1 | 5.15 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **494.38** |
+| **All spares, with the small ones** |  | **488.94** |
 <!-- end -->
 
 ## How this is kept right

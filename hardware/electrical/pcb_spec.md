@@ -94,9 +94,12 @@ A cut wire reads as the safe answer on every one of these: pull-down resistors m
 
 - **Relay, SF2D-DC5V.** Stock is thin, and nothing else fits the same holes. Buy it before the layout starts. The TE SR4D4005 does the same job on other holes, with a coil that takes 0.8 W.
 - **Supply modules.** They are on unless told otherwise. That is why the laser's switches come before its converter and not on its enable pin.
-- **P-channel transistor, SI4459ADY.** Marked "not for new designs". The AO4407A is a fallback with slightly more resistance.
+- **Solid-state switch, TPS27S100A.** 40 V, 80 mΩ. Solder its pad to ground copper. Order version A: version B has other pins. The TPS22810 of the first design breaks at 20 V and must not be fitted.
+- **P-channel transistor, AO4485.** 40 V. The Vishay SI4401DDY has the same pins.
 - **Lamp driver, AL8860.** Replaces the AL8805, which is no longer made. Check its footprint and dimming input.
-- **Clamps, SMBJ18A.** They let through up to 29 V, one volt under the transistors' rating.
+- **Clamp on the battery line, SMDJ17A.** The 3 kW size, at the PACK plug, with short wide tracks to `PACK_F` and `GND`. A 600 W part of the same voltage does not protect the board.
+- **Other clamps, SMBJ18A.** They stay under 24 V at the currents of their lines, which are small.
+- **Power monitor, INA3221.** Its inputs break at 26 V. Keep the five 10 Ω resistors beside it.
 - **Ribbon sockets, Hirose FH12, 20-way.** Contacts face the board. Check that the ribbon has its contacts on the matching side at both ends.
 
 ## First power-up

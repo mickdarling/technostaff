@@ -143,7 +143,7 @@ def laser_chain() -> str:
            "The two halves share the key and the button, but not their contacts.")
     mid = 128
     chain = [("Pack", ["14.4 V, 10 A fuse"], 12), ("Key pole 1", ["run or arm", "closes master switch"], 60),
-             ("Fuse F2", ["3 A"], 108), ("Solid-state switch", ["U4 TPS22810", "opens in 0.1 ms"], 156),
+             ("Fuse F2", ["3 A"], 108), ("Solid-state switch", ["U4 TPS27S100A", "opens in 0.25 ms"], 156),
              ("Relay contact 1", ["K1, force-guided"], 220), ("Relay contact 2", ["K1, force-guided"], 268),
              ("5 V supply", ["in the head"], 324), ("Projector", ["OD 0.5 filter after it"], 372)]
     widths = [38, 38, 38, 50, 40, 40, 38, 40]

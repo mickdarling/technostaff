@@ -52,13 +52,13 @@ def _interlock() -> Board:
     b = Board("interlock", "Interlock and distribution board", (39, 100), 4, "safety sled, facing the beam side")
     # Battery in: clamp, reverse polarity, measurement, master switch.
     b.plug("J1", "mf_hdr_2", "PACK", "PACK_F GND", "from the protection board, through the main fuse")
-    b.two("D1", "tvs_batt", "SMBJ18A", "PACK_F", "GND", "clamps the spike when the pack is unplugged live")
-    b.add("Q1", "pfet_power", "SI4459ADY", "reverse polarity: conducts only the right way round",
+    b.two("D1", "tvs_pack", "SMDJ17A", "PACK_F", "GND", "holds a spike under 25 V when a small fuse opens on a short")
+    b.add("Q1", "pfet_power", "AO4485", "reverse polarity: conducts only the right way round",
           p1="VPACK", p2="VPACK", p3="VPACK", p4="REV_G", p5="PACK_F", p6="PACK_F", p7="PACK_F", p8="PACK_F")
     b.two("R1", "smd_passives", "100k", "REV_G", "GND")
     b.two("D2", "zener_15", "15 V", "VPACK", "REV_G", "keeps the gate inside its limit; cathode on VPACK")
     b.two("R2", "shunt_5m", "5 mohm", "VPACK", "VPACK_S", "pack current, both ways")
-    b.add("Q2", "pfet_power", "SI4459ADY", "master switch: the key turns it on, the controller may hold it",
+    b.add("Q2", "pfet_power", "AO4485", "master switch: the key turns it on, the controller may hold it",
           p1="VPACK_S", p2="VPACK_S", p3="VPACK_S", p4="SYS_G", p5="VSW", p6="VSW", p7="VSW", p8="VSW")
     b.two("R3", "smd_passives", "100k", "VPACK_S", "SYS_G", "off by default")
     b.two("D3", "zener_15", "15 V", "VPACK_S", "SYS_G", "cathode on VPACK_S")
@@ -96,10 +96,10 @@ def _interlock() -> Board:
     b.two("R15", "smd_passives", "100k", "VDOCK", "DOCK_V", "16.8 V to 2.6 V")
     b.two("R16", "smd_passives", "18k", "DOCK_V", "GND")
     # Laser path, in the order the current meets it: fuse, solid-state switch, two relay contacts, its own wire pair.
-    b.add("U4", "load_switch", "TPS22810", "fast switch with its own discharge",
-          VIN="VLAS_F", VOUT="LAS_SW", EN="GATE_OUT", GND="GND", QOD="LAS_Q", CT="LAS_CT")
-    b.two("R17", "smd_passives", "100R", "LAS_SW", "LAS_Q")
-    b.two("C5", "smd_passives", "1n", "LAS_CT", "GND")
+    b.add("U4", "load_switch", "TPS27S100A", "40 V switch; off when its input is open; limits a short to 13 A",
+          IN="VLAS_F", OUT="LAS_SW", EN="GATE_OUT", ILIM="GND", DIAG_EN="GND", FLT=NC, GND="GND", PAD="GND")
+    b.two("R17", "smd_passives", "4k7", "LAS_SW", "GND", "drains the switch's leakage, so that off reads as off")
+    b.two("C5", "smd_passives", "22n", "LAS_SW", "GND")
     b.two("R18", "shunt_20m", "20 mohm", "LAS_SW", "LAS_S", "laser current")
     b.add("K1", "relay", "SF2D-DC5V", "force-guided: if a contact welds, the mirror contact cannot close",
           coil_p="COIL_P", coil_n="COIL_N", no1a="LAS_S", no1b="LAS_M", no2a="LAS_M", no2b="LASER_V",
@@ -128,8 +128,11 @@ def _interlock() -> Board:
           VDD="3V3_SAFE", VDDIO="3V3_SAFE", GND="GND", SCL="I2C_SCL", SDA="I2C_SDA", CS="3V3_SAFE", SA0="GND",
           INT1=NC, INT2=NC)
     b.add("U7", "power_monitor", "INA3221", "1: pack. 2: laser current. 3: laser voltage after the relay",
-          VS="3V3_SAFE", GND="GND", SCL="I2C_SCL", SDA="I2C_SDA", A0="GND", IN1P="VPACK", IN1N="VPACK_S",
-          IN2P="LAS_SW", IN2N="LAS_S", IN3P="LASER_V", IN3N="LASER_V", VPU="3V3_SAFE", PV=NC, CRI=NC, WAR=NC, TC=NC)
+          VS="3V3_SAFE", GND="GND", SCL="I2C_SCL", SDA="I2C_SDA", A0="GND", IN1P="MON_1P", IN1N="MON_1N",
+          IN2P="MON_2P", IN2N="MON_2N", IN3P="MON_3", IN3N="MON_3", VPU="3V3_SAFE", PV=NC, CRI=NC, WAR=NC, TC=NC)
+    for ref, line, pin in (("R31", "VPACK", "MON_1P"), ("R32", "VPACK_S", "MON_1N"), ("R33", "LAS_SW", "MON_2P"),
+                           ("R34", "LAS_S", "MON_2N"), ("R35", "LASER_V", "MON_3")):
+        b.two(ref, "smd_passives", "10R", line, pin, "this chip breaks at 26 V: its maker asks for 10 ohm at each input")
     b.two("R27", "smd_passives", "4k7", "I2C_SDA", "3V3_SAFE")
     b.two("R28", "smd_passives", "4k7", "I2C_SCL", "3V3_SAFE")
     b.two("R29", "smd_passives", "10k", "BAT_T", "3V3_SAFE")
@@ -178,7 +181,7 @@ def _head() -> Board:
     b.plug("J4", "gh_hdr_4", "BEAM CAMERA", "5V_SYS CAM_DM CAM_DP GND")
     b.add("D1", "esd_usb", "USBLC6-2", IO1="CAM_DP", IO2="CAM_DM", VBUS="5V_SYS", GND="GND")
     b.plug("J5", "gh_hdr_4", "TILT DRIVER", "VMOT GND TILT_TX TILT_RX")
-    b.two("C2", "smd_passives", "100u 25V", "VMOT", "GND")
+    b.two("C2", "smd_passives", "100u 35V", "VMOT", "GND")
     for k, x in enumerate("AB", 1):  # two photodiodes, each with its own load and comparator
         b.plug(f"J{5 + k}", "gh_hdr_4", f"PHOTODIODE {x}", f"3V3_SAFE PDK_{x} GND NC")
         b.two(f"R{2 + k}", "smd_passives", "10k", f"PDK_{x}", "GND", "turns the photocurrent into a voltage")
@@ -255,14 +258,14 @@ def _dock() -> Board:
     b.plug("J1", "mf_hdr_2", "CHARGER", "CHG_IN GND")
     b.two("F1", "smd_fuse_3a", "3 A", "CHG_IN", "CHG_F")
     b.two("D1", "tvs_batt", "SMBJ18A", "CHG_F", "GND")
-    b.add("Q1", "pfet_power", "SI4459ADY", "the spring pins are dead until a staff is recognised",
+    b.add("Q1", "pfet_power", "AO4485", "the spring pins are dead until a staff is recognised",
           p1="CHG_F", p2="CHG_F", p3="CHG_F", p4="DOCK_G", p5="DOCK_OUT", p6="DOCK_OUT", p7="DOCK_OUT", p8="DOCK_OUT")
     b.two("R1", "smd_passives", "100k", "CHG_F", "DOCK_G", "off by default")
     b.two("D2", "zener_15", "15 V", "CHG_F", "DOCK_G", "cathode on CHG_F")
     b.two("R2", "smd_passives", "10k", "DOCK_G", "DOCK_D")
     b.add("Q2", "nfet_small", "AO3400A", "", G="ID_GOOD", S="SEAT_SW", D="DOCK_D")
     b.add("U1", "ldo_5v", "78L05", "", IN="CHG_F", GND="GND", OUT="5V_DOCK")
-    b.two("C1", "smd_passives", "1u 25V", "CHG_F", "GND")
+    b.two("C1", "smd_passives", "1u 50V", "CHG_F", "GND")
     b.two("C2", "smd_passives", "1u", "5V_DOCK", "GND")
     b.add("U2", "window_comparator", "LM393", "accepts 3.0 to 6.9 kohm and nothing else",
           IN1P="DOCK_ID", IN1N="ID_LOW", OUT1="ID_GOOD", IN2P="ID_HIGH", IN2N="DOCK_ID", OUT2="ID_GOOD",

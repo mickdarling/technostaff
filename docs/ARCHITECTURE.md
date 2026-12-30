@@ -624,7 +624,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Rock West Composites](../procurement/orders/wave2/rock-west-composites.md) | 1 | 12 |
 | [Prusa Research](../procurement/orders/wave2/prusa-research.md) | 1 | 11 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 41 | 594 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 42 | 583 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -642,8 +642,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,490** |
-| **With 20% contingency** |  | **6,590** |
+| **Total** |  | **5,479** |
+| **With 20% contingency** |  | **6,570** |
 <!-- end -->
 
 On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.

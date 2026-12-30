@@ -224,9 +224,9 @@ Against the other two shafts, in the legless Balanced build without its dock:
 <!-- table: spine -->
 | Shaft | Shaft and cooling, g | Staff, kg | CG, m | CG below the grip, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Hottest metal at 13 W, °C | Parts, $ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bare aluminium, as it is | 964 | 4.04 | 0.95 | 0.26 | 5 | 1.43 | 49 | 4,167 |
-| [Finned radiator](THERMAL_RADIATOR.md), carbon below | 987 | 4.07 | 1.00 | -0.05 | 1 | 1.20 | 43 | 4,785 |
-| **Thermal spine** | 1,277 | 4.36 | 0.95 | 0.26 | 6 | 1.46 | 40 | 5,543 |
+| Bare aluminium, as it is | 964 | 4.04 | 0.95 | 0.26 | 5 | 1.43 | 49 | 4,161 |
+| [Finned radiator](THERMAL_RADIATOR.md), carbon below | 987 | 4.07 | 1.00 | -0.05 | 1 | 1.20 | 43 | 4,780 |
+| **Thermal spine** | 1,277 | 4.36 | 0.95 | 0.26 | 6 | 1.46 | 40 | 5,538 |
 <!-- end -->
 
 **The spine keeps the hand near the balance point no better than the bare shaft does.** The computer moves down, which helps, but the grip has to stay above the blades. The radiator lets the grip go lower.

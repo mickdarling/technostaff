@@ -123,7 +123,7 @@ def wire_ohm(cable: str, net: str) -> float:
 def laser_drop(volts: float = PACK_STOP) -> dict[str, float]:
     """Volts lost between the battery and the head's own 5 V supply, and what would be lost at 5 V instead."""
     watts = LOADS_W[PROJ] * 6.5 / 5.5
-    parts = {"solid-state switch": 0.079, "shunt": 0.020, "two relay contacts": 0.060, "four plugs": 0.040,
+    parts = {"solid-state switch": 0.080, "shunt": 0.020, "two relay contacts": 0.060, "four plugs": 0.040,
              "W09": wire_ohm("W09", "LASER_V") + wire_ohm("W09", "GND"),
              "ribbon S": wire_ohm("W20", "LASER_V") + wire_ohm("W20", "GND")}
     amps, direct = watts / SUPPLIES["L5V"][0] / volts, watts / 5.0
@@ -145,7 +145,7 @@ def supply_decay_ms(volts: float = PACK_MAX, watts: float = LOADS_W[PROJ], modul
     return 1000 * (before + after)
 
 
-SWITCH_OFF_MS = 0.1  # solid-state switch
+SWITCH_OFF_MS = 0.25  # solid-state switch: 80 us to react, then at least 0.1 V/us
 RELAY_OFF_MS = 15.0  # release with the coil clamped at 20 V, by estimate from the data sheet's figure
 PUMP_MS = 1000 * 47e3 * 100e-9 * math.log(2.8 / 0.65)  # the charge pump sagging below the transistor's least threshold
 MCU_TICK_MS = 1.0

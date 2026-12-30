@@ -12,7 +12,7 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
 | [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
 | Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
-| [`netlist.json`](../hardware/electrical/netlist.json) | 131 nets, every pin |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 134 nets, every pin |
 | [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
 | [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
 | [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
@@ -23,7 +23,7 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 
 ![Laser safety chain](../hardware/electrical/laser_chain.svg)
 
-**Two switches, driven by different things.** A solid-state switch opens in about 0.1 ms. Behind it are two contacts of a relay. Each half has its own contact on the stop button, and both are fed by the key.
+**Two switches, driven by different things.** A solid-state switch opens in about 0.25 ms. Behind it are two contacts of a relay. Each half has its own contact on the stop button, and both are fed by the key.
 
 | | Solid-state switch | Relay |
 |---|---|---|
@@ -72,11 +72,25 @@ Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). Th
 
 **Three 5 V supplies, on purpose.** One for the computer side, one for the safety board, one for the projector. A computer fault cannot pull down the board that watches it.
 
-**The projector's 5 V is made in the head.** Sent up the shaft as 5 V, it would lose 0.80 V in the thin cable that turns with the head, and arrive at about 4.2 V. At battery voltage the loss is 381 mV of at least 11.6 V, and a small converter in the head then makes a clean 5 V.
+**The projector's 5 V is made in the head.** Sent up the shaft as 5 V, it would lose 0.80 V in the thin cable that turns with the head, and arrive at about 4.2 V. At battery voltage the loss is 382 mV of at least 11.6 V, and a small converter in the head then makes a clean 5 V.
 
 **The key has three positions.** *Off*: every rail is dead, and the staff can charge. *Run*: the computer and cameras work, but the laser cannot get power. *Arm*: the laser may be switched on. The key comes out only in *off*. When it is turned off, the controller keeps the supply alive for up to 25 seconds so that Linux can shut down. The laser goes dark at once.
 
-**Clamps and protection.** A transistor blocks a battery fitted backwards. Clamp diodes sit on the battery, laser and dock lines. One warning: the 18 V clamps let through up to 29 V in a spike, and the transistors behind them are rated 30 V. That margin is thin, and it is on the list to review before layout.
+**Clamps and protection.** A transistor blocks a battery fitted backwards. Clamp diodes sit on the battery, laser and dock lines.
+
+**A spike must not break the switch that turns the laser off.** When a small fuse opens on a short, the current in the battery leads has to go somewhere, and the voltage jumps. The first design had this wrong. Its clamp would have let the line reach 39 V, and the laser's solid-state switch breaks at 20 V. Two things changed:
+
+- The clamp on the battery line is five times larger, so 50 A lifts the line to 24.0 V. The small fuses cannot break more than 50 A.
+- The switch now stands 40 V, and so do the power transistors.
+
+| Tightest parts | Can see | Can stand |
+|---|---|---|
+| Motor drivers | 24.0 V | 25.2 V, the most ST names |
+| Power monitor | 24.0 V | 26 V |
+| Dock control board's 5 V regulator | 23.1 V | 30 V |
+| Solid-state switch, power transistors | 24.0 V | 40 V |
+
+A test now compares every part on these lines with the voltage it can see ([`ratings.py`](../hardware/electrical/ratings.py)). If the power monitor does break, the laser goes off: the controller will not run without fresh readings. The protection board's maker gives no figure, so that part stays unproven. So do the voltages: they are calculated from data sheets, and need a short through each fuse with an oscilloscope on the line.
 
 ## 3. Dock
 
@@ -155,6 +169,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | Motor driver has no full SPI port for the pan encoder | Encoder's data-in tied high, so three wires are enough. To be proven on the bench |
 | `POWER_OFF` pin not on the video board | Two supply switches instead |
 | Tilt was read by the computer's sensor only | The safety board has its own |
+| A spike could break the solid-state switch: 39 V on a part that stands 20 V | Larger clamp, 40 V switch and transistors |
 
 ## 7. To check before the boards are laid out
 
@@ -163,6 +178,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 3. Measure the projector's current, stored charge and restart behaviour. It has a small lever switch: does it come back on by itself?
 4. Try the pan encoder with three wires.
 5. Run video through the full length of cable and ribbon for an hour.
-6. Have the schematics reviewed.
+6. Join the battery, its leads, a 5 A fuse and the new clamp on the bench. Short the fuse's far end once, with an oscilloscope on the battery line. It should stay under 25 V.
+7. Have the schematics reviewed.
 
 Open questions are tracked in the [issue list](ROADMAP_AND_ISSUES.md).

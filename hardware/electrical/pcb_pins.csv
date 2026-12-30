@@ -1,20 +1,20 @@
 board,ref,value,pin,net,note
-interlock,Q1,SI4459ADY,1,VPACK,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,2,VPACK,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,3,VPACK,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,4,REV_G,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,5,PACK_F,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,6,PACK_F,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,7,PACK_F,reverse polarity: conducts only the right way round
-interlock,Q1,SI4459ADY,8,PACK_F,reverse polarity: conducts only the right way round
-interlock,Q2,SI4459ADY,1,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,2,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,3,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,4,SYS_G,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,5,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,6,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,7,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,SI4459ADY,8,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q1,AO4485,1,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,2,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,3,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,4,REV_G,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,5,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,6,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,7,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,AO4485,8,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q2,AO4485,1,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,2,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,3,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,4,SYS_G,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,5,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,6,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,7,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,8,VSW,"master switch: the key turns it on, the controller may hold it"
 interlock,Q3,AO3400A,G,SYS_ON,pulls the master switch on
 interlock,Q3,AO3400A,S,GND,pulls the master switch on
 interlock,Q3,AO3400A,D,SYS_D,pulls the master switch on
@@ -55,12 +55,14 @@ interlock,U1,NUCLEO-G431KB,VIN,NC,runs firmware/interlock_mcu and nothing else
 interlock,U1,NUCLEO-G431KB,AREF,NC,runs firmware/interlock_mcu and nothing else
 interlock,U1,NUCLEO-G431KB,NRST,NC,runs firmware/interlock_mcu and nothing else
 interlock,U1,NUCLEO-G431KB,NRST2,NC,runs firmware/interlock_mcu and nothing else
-interlock,U4,TPS22810,VIN,VLAS_F,fast switch with its own discharge
-interlock,U4,TPS22810,VOUT,LAS_SW,fast switch with its own discharge
-interlock,U4,TPS22810,EN,GATE_OUT,fast switch with its own discharge
-interlock,U4,TPS22810,GND,GND,fast switch with its own discharge
-interlock,U4,TPS22810,QOD,LAS_Q,fast switch with its own discharge
-interlock,U4,TPS22810,CT,LAS_CT,fast switch with its own discharge
+interlock,U4,TPS27S100A,IN,VLAS_F,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,OUT,LAS_SW,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,EN,GATE_OUT,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,ILIM,GND,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,DIAG_EN,GND,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,FLT,NC,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,GND,GND,40 V switch; off when its input is open; limits a short to 13 A
+interlock,U4,TPS27S100A,PAD,GND,40 V switch; off when its input is open; limits a short to 13 A
 interlock,K1,SF2D-DC5V,coil_p,COIL_P,"force-guided: if a contact welds, the mirror contact cannot close"
 interlock,K1,SF2D-DC5V,coil_n,COIL_N,"force-guided: if a contact welds, the mirror contact cannot close"
 interlock,K1,SF2D-DC5V,no1a,LAS_S,"force-guided: if a contact welds, the mirror contact cannot close"
@@ -97,12 +99,12 @@ interlock,U7,INA3221,GND,GND,1: pack. 2: laser current. 3: laser voltage after t
 interlock,U7,INA3221,SCL,I2C_SCL,1: pack. 2: laser current. 3: laser voltage after the relay
 interlock,U7,INA3221,SDA,I2C_SDA,1: pack. 2: laser current. 3: laser voltage after the relay
 interlock,U7,INA3221,A0,GND,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN1P,VPACK,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN1N,VPACK_S,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN2P,LAS_SW,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN2N,LAS_S,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN3P,LASER_V,1: pack. 2: laser current. 3: laser voltage after the relay
-interlock,U7,INA3221,IN3N,LASER_V,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN1P,MON_1P,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN1N,MON_1N,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN2P,MON_2P,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN2N,MON_2N,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN3P,MON_3,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN3N,MON_3,1: pack. 2: laser current. 3: laser voltage after the relay
 interlock,U7,INA3221,VPU,3V3_SAFE,1: pack. 2: laser current. 3: laser voltage after the relay
 interlock,U7,INA3221,PV,NC,1: pack. 2: laser current. 3: laser voltage after the relay
 interlock,U7,INA3221,CRI,NC,1: pack. 2: laser current. 3: laser voltage after the relay
@@ -405,14 +407,14 @@ contact,J1,CHARGE,1,PACK_F,
 contact,J1,CHARGE,2,GND,
 contact,J1,CHARGE,3,VDOCK,
 contact,J1,CHARGE,4,DOCK_ID,
-dock_control,Q1,SI4459ADY,1,CHG_F,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,2,CHG_F,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,3,CHG_F,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,4,DOCK_G,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,5,DOCK_OUT,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,6,DOCK_OUT,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,7,DOCK_OUT,the spring pins are dead until a staff is recognised
-dock_control,Q1,SI4459ADY,8,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,1,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,2,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,3,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,4,DOCK_G,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,5,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,6,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,7,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,AO4485,8,DOCK_OUT,the spring pins are dead until a staff is recognised
 dock_control,Q2,AO3400A,G,ID_GOOD,
 dock_control,Q2,AO3400A,S,SEAT_SW,
 dock_control,Q2,AO3400A,D,DOCK_D,

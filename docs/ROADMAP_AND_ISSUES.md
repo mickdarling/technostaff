@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved in Phase 8](#1-solved-in-phase-8) | 11 | — |
+| [1 Solved in Phase 8](#1-solved-in-phase-8) | 12 | — |
 | [2 Bench gates](#2-bench-gates) | 22 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 5 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -48,6 +48,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#12](https://github.com/mickdarling/technostaff/issues/12) | Whoever arms the staff stands inside the zone that keeps it dark | Fifteen seconds to step back, then the key has to be turned again |
 | [#13](https://github.com/mickdarling/technostaff/issues/13) | No radio on the chosen computer, and a carbon tube round it | Wireless version of the module, antenna in the plastic camera ring |
 | [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,500 with tests, shipping and reserve; the staff weighs 4.36 kg |
+| [#48](https://github.com/mickdarling/technostaff/issues/48) | A spike could break the switch that turns the laser off | It stood 20 V behind a clamp that lets through 39 V. Now 40 V behind 24 V, and a test compares every part |
 
 ## 2 Bench gates
 

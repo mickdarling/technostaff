@@ -10,7 +10,7 @@ import pytest
 
 from cad.assembly import dims
 from hardware.electrical import __main__ as build
-from hardware.electrical import boards, harness, power
+from hardware.electrical import boards, harness, power, ratings
 from hardware.electrical import interlock_logic as logic
 from sim.trades import LOADS_W
 
@@ -93,6 +93,43 @@ def test_two_pin_clamps_have_their_cathode_on_the_live_side():
                 assert c.pins["1"] != "GND", (b.name, c.ref)
 
 
+def test_no_part_sees_more_volts_than_it_can_stand():
+    assert ratings.problems() == []
+    assert min(r["stands"] / r["sees"] for r in ratings.table()) > 1.04
+
+
+def test_every_clamp_is_counted_and_lets_a_full_battery_pass():
+    fitted = {(b.name, c.ref) for b in boards.MADE for c in b.components.values() if c.part in ratings.CLAMPS}
+    assert fitted == {line.clamp for line in ratings.LINES.values()}
+    for name, line in ratings.LINES.items():
+        clamp = ratings.CLAMPS[boards.BOARDS[line.clamp[0]].components[line.clamp[1]].part]
+        assert name == "relay coil" or clamp.standoff > power.PACK_MAX
+    assert ratings.LINES["battery"].amps == power.FUSES["F1"][2]
+
+
+def test_every_net_joined_to_a_clamped_line_is_on_the_list():
+    """A fuse, a shunt, a switch or a transistor passes the spike on."""
+    ends = {"smd_fuse_5a": "12", "smd_fuse_3a": "12", "smd_fuse_1a": "12", "shunt_5m": "12", "shunt_20m": "12",
+            "pfet_power": "15", "load_switch": ("IN", "OUT")}
+    seen = 0
+    for b in boards.MADE:
+        for c in b.components.values():
+            if c.part in ends:
+                both = [c.pins[p] for p in ends[c.part]]
+                assert all(ratings.peak(n) or n == "CHG_IN" for n in both), (b.name, c.ref, both)
+                seen += 1
+    assert seen == 11
+    known = {n for b in boards.BOARDS.values() for c in b.components.values() for n in c.pins.values()}
+    assert {n for line in ratings.LINES.values() for n in line.nets} <= known
+
+
+def test_the_check_would_have_caught_the_first_choice(monkeypatch):
+    """The first switch broke at 20 V, behind a clamp that let through 39 V when a fuse opened at 50 A."""
+    monkeypatch.setitem(ratings.LIMITS, "load_switch", 20.0)
+    assert any("U4" in x for x in ratings.problems())
+    assert ratings.CLAMPS["tvs_batt"].volts(50.0) > 39 > 30 > ratings.LINES["battery"].volts
+
+
 # --- the projector's supply -----------------------------------------------------------------------------------
 
 def _through(start: str, blocked: set[str]) -> set[str]:
@@ -100,7 +137,7 @@ def _through(start: str, blocked: set[str]) -> set[str]:
     b = boards.BOARDS["interlock"].components
     joins = [(c.pins["1"], c.pins["2"]) for r, c in b.items()
              if len(c.pins) == 2 and r[0] == "R" and r not in blocked]
-    paths = {"U4": ("VIN", "VOUT"), "K1": ("no1a", "no1b"), "K1b": ("no2a", "no2b")}
+    paths = {"U4": ("IN", "OUT"), "K1": ("no1a", "no1b"), "K1b": ("no2a", "no2b")}
     joins += [(b[r[:2]].pins[a], b[r[:2]].pins[z]) for r, (a, z) in paths.items() if r not in blocked]
     seen, todo = {start}, [start]
     while todo:
