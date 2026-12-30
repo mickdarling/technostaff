@@ -1,0 +1,160 @@
+cable,wire,name,group,net,from,from_pin,to,to_pin,part,awg,colour,length_mm,length_plain_shaft_mm,from_parts,to_parts,strain_relief,note
+W01,1,Main fuse to the protection board,battery,PACK_F,fuse.X1,2,bms.X1,BP,wire_16,16,red,170,170,solder,solder,tie at the top disc of the upper sled,the blade fuse sits within 60 mm of the cells; push it in last
+W49,1,Battery plus to the main fuse,battery,CELL_4,pack.X1,BP,fuse.X1,1,wire_16,16,red,60,60,solder,solder,sleeve the joint; nothing before the fuse may chafe,the only unfused wire in the staff: keep it as short as it will go
+W02,1,Battery minus,battery,CELL_0,pack.X1,BM,bms.X1,BM,wire_16,16,black,220,220,solder,solder,tie at the top disc of the upper sled,
+W03,1,Cell taps,battery,CELL_1,pack.X1,B1,bms.X1,B1,wire_28,28,white,350,350,solder,solder,"in the flat back channel, taped","connect last, lowest cell first; use the plug that comes with the protection board"
+W03,2,Cell taps,battery,CELL_2,pack.X1,B2,bms.X1,B2,wire_28,28,blue,350,350,solder,solder,"in the flat back channel, taped","connect last, lowest cell first; use the plug that comes with the protection board"
+W03,3,Cell taps,battery,CELL_3,pack.X1,B3,bms.X1,B3,wire_28,28,green,350,350,solder,solder,"in the flat back channel, taped","connect last, lowest cell first; use the plug that comes with the protection board"
+W04,1,Charging lead,battery,PACK_F,contact.J1,1,bms.X1,BP,wire_20,20,red,570,570,1 x mf_hsg_4; 2 x mf_contact,solder,"60 mm loop above the ferrule, so the ferrule comes off with the plug in reach",
+W04,2,Charging lead,battery,GND,contact.J1,2,bms.X1,PM,wire_20,20,black,570,570,1 x mf_hsg_4; 2 x mf_contact,solder,"60 mm loop above the ferrule, so the ferrule comes off with the plug in reach",
+W50,1,Dock voltage sense,battery,VDOCK,contact.J1,3,interlock.J9,1,wire_28,28,white,480,480,1 x mf_contact,1 x gh_hsg_4; 1 x gh_contact,with W04,
+W51,1,Dock identity,battery,DOCK_ID,contact.J1,4,charge_stat.X1,1,wire_28,28,white,280,280,1 x mf_contact,solder,with W04,ends at the thermostat between the cells; its other side joins the ground wire of W06
+W05,1,Supply to the safety board,battery,PACK_F,bms.X1,BP,interlock.J1,1,wire_20,20,red,150,150,solder,1 x mf_hsg_2; 2 x mf_contact,tie to the sled web,
+W05,2,Supply to the safety board,battery,GND,bms.X1,PM,interlock.J1,2,wire_20,20,black,150,150,solder,1 x mf_hsg_2; 2 x mf_contact,tie to the sled web,
+W06,1,Battery temperature,battery,BAT_T,battery_ntc.X1,1,interlock.J9,2,wire_28,28,white,260,260,solder,2 x gh_contact,"in the flat back channel, taped",
+W06,2,Battery temperature,battery,GND,battery_ntc.X1,2,interlock.J9,3,wire_28,28,black,260,260,solder,2 x gh_contact,"in the flat back channel, taped",
+W07,1,Battery feed to the computer's supply,trunk,VSYS_F,interlock.J2,1,sys_buck.X1,VIN,wire_20,20,red,220,680,1 x mf_hsg_2; 2 x mf_contact,solder,cable anchor in the compute sled's lower disc,
+W07,2,Battery feed to the computer's supply,trunk,GND,interlock.J2,2,sys_buck.X1,GND,wire_20,20,black,220,680,1 x mf_hsg_2; 2 x mf_contact,solder,cable anchor in the compute sled's lower disc,
+W08,1,Motor supply,trunk,VMOT,interlock.J3,1,ring.J3,1,wire_20,20,yellow,1020,1020,1 x mf_hsg_2; 2 x mf_contact,1 x mf_hsg_2; 2 x mf_contact,"saddle ties at 700, 905, 1120 and 1300 mm",
+W08,2,Motor supply,trunk,GND,interlock.J3,2,ring.J3,2,wire_20,20,black,1020,1020,1 x mf_hsg_2; 2 x mf_contact,1 x mf_hsg_2; 2 x mf_contact,"saddle ties at 700, 905, 1120 and 1300 mm",
+W09,1,Laser supply,trunk,LASER_V,interlock.J4,1,ring.J2,1,wire_20,20,violet,1020,1020,1 x mf_hsg_2; 2 x mf_contact,1 x mf_hsg_2; 2 x mf_contact,"own braided sleeve, full length; same ties as W08","a separate sleeve, because a chafed motor wire touching this one would go round the interlock"
+W09,2,Laser supply,trunk,GND,interlock.J4,2,ring.J2,2,wire_20,20,black,1020,1020,1 x mf_hsg_2; 2 x mf_contact,1 x mf_hsg_2; 2 x mf_contact,"own braided sleeve, full length; same ties as W08","a separate sleeve, because a chafed motor wire touching this one would go round the interlock"
+W10,1,Safety signals from the head,trunk,3V3_SAFE,interlock.J7,1,ring.J4,1,wire_28,28,orange,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,2,Safety signals from the head,trunk,GND,interlock.J7,2,ring.J4,2,wire_28,28,black,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,3,Safety signals from the head,trunk,PD_A,interlock.J7,3,ring.J4,3,wire_28,28,white,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,4,Safety signals from the head,trunk,PD_B,interlock.J7,4,ring.J4,4,wire_28,28,blue,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,5,Safety signals from the head,trunk,COVER_A,interlock.J7,5,ring.J4,5,wire_28,28,green,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,6,Safety signals from the head,trunk,COVER_B,interlock.J7,6,ring.J4,6,wire_28,28,grey,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,7,Safety signals from the head,trunk,FILTER_OK,interlock.J7,7,ring.J4,7,wire_28,28,white/blue,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,8,Safety signals from the head,trunk,HEAD_T,interlock.J7,8,ring.J4,8,wire_28,28,white/green,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,9,Safety signals from the head,trunk,LASER_ON_N,interlock.J7,9,ring.J4,9,wire_28,28,violet,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W10,10,Safety signals from the head,trunk,NODE_TX,interlock.J7,10,ring.J4,10,wire_28,28,white/brown,1020,1020,1 x gh_hsg_10; 10 x gh_contact,1 x gh_hsg_10; 10 x gh_contact,same ties as W08,carries what the safety board trusts: keep it out of the computer's bundle
+W11,1,Emergency stop,trunk,ARM_5V,interlock.J5,1,estop.X1,11,wire_26,26,brown,950,950,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the button,"four wires, two contacts; the two pairs are twisted apart from each other"
+W11,2,Emergency stop,trunk,COIL_P,interlock.J5,2,estop.X1,12,wire_26,26,white,950,950,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the button,"four wires, two contacts; the two pairs are twisted apart from each other"
+W11,3,Emergency stop,trunk,ARM_5V,interlock.J5,3,estop.X1,21,wire_26,26,brown,950,950,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the button,"four wires, two contacts; the two pairs are twisted apart from each other"
+W11,4,Emergency stop,trunk,ESTOP2_OK,interlock.J5,4,estop.X1,22,wire_26,26,blue,950,950,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the button,"four wires, two contacts; the two pairs are twisted apart from each other"
+W12,1,Key switch,trunk,VKEY,interlock.J6,1,key.X1,COM1,wire_26,26,white,570,520,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the switch,
+W12,2,Key switch,trunk,KEY_RUN,interlock.J6,2,key.X1,NC1,wire_26,26,blue,570,520,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the switch,
+W12,3,Key switch,trunk,5V_SAFE,interlock.J6,3,key.X1,COM2,wire_26,26,orange,570,520,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the switch,
+W12,4,Key switch,trunk,ARM_5V,interlock.J6,4,key.X1,NO2,wire_26,26,brown,570,520,1 x gh_hsg_4; 4 x gh_contact,solder,60 mm loop at the switch,
+W13,1,Heartbeat link,trunk,GND,interlock.J8,1,computer.X1,GND,wire_28,28,black,180,650,1 x gh_hsg_4; 3 x gh_contact,header,cable anchor in the compute sled's lower disc,the computer end is a 0.1 inch female header
+W13,2,Heartbeat link,trunk,LINK_TX,interlock.J8,2,computer.X1,GPIO15,wire_28,28,white,180,650,1 x gh_hsg_4; 3 x gh_contact,header,cable anchor in the compute sled's lower disc,the computer end is a 0.1 inch female header
+W13,3,Heartbeat link,trunk,LINK_RX,interlock.J8,3,computer.X1,GPIO14,wire_28,28,blue,180,650,1 x gh_hsg_4; 3 x gh_contact,header,cable anchor in the compute sled's lower disc,the computer end is a 0.1 inch female header
+W14,1,5 V to the computer,trunk,5V_SYS,sys_buck.X1,VOUT,computer.X1,5V,wire_22,22,orange,120,120,solder,header,tie to the sled web,two wires each way: 3.4 A
+W14,2,5 V to the computer,trunk,5V_SYS,sys_buck.X1,VOUT,computer.X1,FAN_P,wire_22,22,orange,120,120,solder,header,tie to the sled web,two wires each way: 3.4 A
+W14,3,5 V to the computer,trunk,GND,sys_buck.X1,GND,computer.X1,GND,wire_22,22,black,120,120,solder,header,tie to the sled web,two wires each way: 3.4 A
+W14,4,5 V to the computer,trunk,GND,sys_buck.X1,GND,computer.X1,GND,wire_22,22,black,120,120,solder,header,tie to the sled web,two wires each way: 3.4 A
+W15,1,5 V to the camera ring,trunk,5V_SYS,sys_buck.X1,VOUT,ring.J7,1,wire_20,20,orange,890,430,solder,1 x mf_hsg_2; 2 x mf_contact,same ties as W08,
+W15,2,5 V to the camera ring,trunk,GND,sys_buck.X1,GND,ring.J7,2,wire_20,20,black,890,430,solder,1 x mf_hsg_2; 2 x mf_contact,same ties as W08,
+W16,1,Serial ports to the ring,trunk,GND,computer.X1,GND,ring.J5,1,wire_28,28,black,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,2,Serial ports to the ring,trunk,PAN_TX,computer.X1,GPIO4,ring.J5,2,wire_28,28,white,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,3,Serial ports to the ring,trunk,PAN_RX,computer.X1,GPIO5,ring.J5,3,wire_28,28,blue,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,4,Serial ports to the ring,trunk,TILT_TX,computer.X1,GPIO8,ring.J5,4,wire_28,28,green,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,5,Serial ports to the ring,trunk,TILT_RX,computer.X1,GPIO9,ring.J5,5,wire_28,28,grey,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,6,Serial ports to the ring,trunk,NODE_RX,computer.X1,GPIO12,ring.J5,6,wire_28,28,white/blue,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,7,Serial ports to the ring,trunk,IMU_TX,computer.X1,GPIO13,ring.J5,7,wire_28,28,white/green,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W16,8,Serial ports to the ring,trunk,GND,computer.X1,GND,ring.J5,8,wire_28,28,black,940,470,header,1 x gh_hsg_10; 8 x gh_contact,same ties as W08,
+W17,1,Video to the ring,trunk,HDMI,computer.X1,all,pan_flex_video,all,hdmi_slim,,,910,440,ready-made,ready-made,saddle ties; 25 mm bend radius at both plugs,"thin HDMI cable, sold as 3 ft; joins the 20-way ribbon at its plug-in end board"
+W18,1,Beam camera data,trunk,CAM_DM,computer.X1,USB_DM,ring.J6,2,wire_28,28,white,980,510,header,1 x gh_hsg_4; 3 x gh_contact,same ties as W08,"data pair twisted, 10 mm lay, with the ground; no 5 V, which comes from W15"
+W18,2,Beam camera data,trunk,CAM_DP,computer.X1,USB_DP,ring.J6,3,wire_28,28,blue,980,510,header,1 x gh_hsg_4; 3 x gh_contact,same ties as W08,"data pair twisted, 10 mm lay, with the ground; no 5 V, which comes from W15"
+W18,3,Beam camera data,trunk,GND,computer.X1,GND,ring.J6,4,wire_28,28,black,980,510,header,1 x gh_hsg_4; 3 x gh_contact,same ties as W08,"data pair twisted, 10 mm lay, with the ground; no 5 V, which comes from W15"
+W19,1,Ring camera data,trunk,CSI,computer.X1,all,camera_hub,all,hdmi_slim,,,850,380,ready-made,ready-made,same ties as W08,"a second thin HDMI cable, used only as wire between two camera-ribbon adapters: a bare ribbon is not advised past 0.5 m. Label both ends: it is not video"
+W20,1,Ribbon S: laser and safety,head,GND+LASER_V+3V3_SAFE+PD_A+PD_B+COVER_A+COVER_B+FILTER_OK+HEAD_T+LASER_ON_N,ring.J1,all,head.J1,all,ribbon_20,,,800,800,ribbon,ribbon,clamped at the pan housing floor and under the head base; 570 mm of it is the spiral,"20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends violet"
+W48,1,Ribbon W: motors and camera,head,GND+TILT_TX+TILT_RX+VMOT+CAM_DM+CAM_DP+5V_SYS,ring.J20,all,head.J20,all,ribbon_20,,,800,800,ribbon,ribbon,clamped at the pan housing floor and under the head base; 570 mm of it is the spiral,"20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends yellow"
+W21,1,Ribbon V: video,head,HDMI,pan_flex_video,all,projector.X1,all,hdmi_ffc,,,800,800,ribbon,ribbon,lies on the other two all the way,with its two plug-in end boards; its length limit at 720p60 is a bench test
+W22,1,Projector supply,head,L5V,head.J2,1,projector.X1,VBUS,wire_26,26,violet,90,90,1 x gh_hsg_4; 4 x gh_contact,1 x usb_c_tail,tie to the cradle,ends in a USB-C plug tail; two wires each way because the plugs at J2 carry 1 A a pin
+W22,2,Projector supply,head,L5V,head.J2,2,projector.X1,VBUS2,wire_26,26,violet,90,90,1 x gh_hsg_4; 4 x gh_contact,1 x usb_c_tail,tie to the cradle,ends in a USB-C plug tail; two wires each way because the plugs at J2 carry 1 A a pin
+W22,3,Projector supply,head,GND,head.J2,3,projector.X1,GND,wire_26,26,black,90,90,1 x gh_hsg_4; 4 x gh_contact,1 x usb_c_tail,tie to the cradle,ends in a USB-C plug tail; two wires each way because the plugs at J2 carry 1 A a pin
+W22,4,Projector supply,head,GND,head.J2,4,projector.X1,GND2,wire_26,26,black,90,90,1 x gh_hsg_4; 4 x gh_contact,1 x usb_c_tail,tie to the cradle,ends in a USB-C plug tail; two wires each way because the plugs at J2 carry 1 A a pin
+W23,1,Projector control,head,LASER_ON_N,head.J3,1,projector.X1,POWER_OFF,wire_28,28,violet,90,90,1 x gh_hsg_4; 2 x gh_contact,solder,tie to the cradle,
+W23,2,Projector control,head,GND,head.J3,2,projector.X1,GND,wire_28,28,black,90,90,1 x gh_hsg_4; 2 x gh_contact,solder,tie to the cradle,
+W24,1,Beam camera,head,5V_SYS,head.J4,1,beam_camera.X1,VBUS,wire_28,28,orange,120,120,1 x gh_hsg_4; 4 x gh_contact,camera plug,tie to the camera bracket,
+W24,2,Beam camera,head,CAM_DM,head.J4,2,beam_camera.X1,DM,wire_28,28,white,120,120,1 x gh_hsg_4; 4 x gh_contact,camera plug,tie to the camera bracket,
+W24,3,Beam camera,head,CAM_DP,head.J4,3,beam_camera.X1,DP,wire_28,28,blue,120,120,1 x gh_hsg_4; 4 x gh_contact,camera plug,tie to the camera bracket,
+W24,4,Beam camera,head,GND,head.J4,4,beam_camera.X1,GND,wire_28,28,black,120,120,1 x gh_hsg_4; 4 x gh_contact,camera plug,tie to the camera bracket,
+W25,1,Tilt driver,head,VMOT,head.J5,1,tilt_driver.X1,VBUS,wire_26,26,yellow,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the head base,
+W25,2,Tilt driver,head,GND,head.J5,2,tilt_driver.X1,GND,wire_26,26,black,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the head base,
+W25,3,Tilt driver,head,TILT_TX,head.J5,3,tilt_driver.X1,RX,wire_26,26,white,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the head base,
+W25,4,Tilt driver,head,TILT_RX,head.J5,4,tilt_driver.X1,TX,wire_26,26,blue,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the head base,
+W26,1,Tilt motor phases,head,TILT_U,tilt_driver.X1,U,tilt_motor.X1,U,wire_26,26,white,200,200,solder,solder,tie to the yoke arm,"the motor's own leads, if they reach"
+W26,2,Tilt motor phases,head,TILT_V,tilt_driver.X1,V,tilt_motor.X1,V,wire_26,26,blue,200,200,solder,solder,tie to the yoke arm,"the motor's own leads, if they reach"
+W26,3,Tilt motor phases,head,TILT_W,tilt_driver.X1,W,tilt_motor.X1,W,wire_26,26,green,200,200,solder,solder,tie to the yoke arm,"the motor's own leads, if they reach"
+W27,1,Tilt encoder,head,VENC_TILT,tilt_driver.X1,5V,tilt_encoder.X1,VCC,wire_28,28,white,270,270,solder,solder,tie to the bearing-side yoke arm; cross the head base away from W26,
+W27,2,Tilt encoder,head,GND,tilt_driver.X1,GND,tilt_encoder.X1,GND,wire_28,28,black,270,270,solder,solder,tie to the bearing-side yoke arm; cross the head base away from W26,
+W27,3,Tilt encoder,head,TILT_ENC_A,tilt_driver.X1,AP,tilt_encoder.X1,A,wire_28,28,blue,270,270,solder,solder,tie to the bearing-side yoke arm; cross the head base away from W26,
+W27,4,Tilt encoder,head,TILT_ENC_B,tilt_driver.X1,BP,tilt_encoder.X1,B,wire_28,28,green,270,270,solder,solder,tie to the bearing-side yoke arm; cross the head base away from W26,
+W27,5,Tilt encoder,head,TILT_ENC_Z,tilt_driver.X1,ZP,tilt_encoder.X1,Z,wire_28,28,grey,270,270,solder,solder,tie to the bearing-side yoke arm; cross the head base away from W26,
+W28,1,Photodiode A,head,3V3_SAFE,head.J6,1,photodiode_a.X1,K,wire_28,28,orange,120,120,1 x gh_hsg_4; 2 x gh_contact,solder,glue in the filter holder's groove,twisted
+W28,2,Photodiode A,head,PDK_A,head.J6,2,photodiode_a.X1,A,wire_28,28,white,120,120,1 x gh_hsg_4; 2 x gh_contact,solder,glue in the filter holder's groove,twisted
+W29,1,Photodiode B,head,3V3_SAFE,head.J7,1,photodiode_b.X1,K,wire_28,28,orange,120,120,1 x gh_hsg_4; 2 x gh_contact,solder,glue in the filter holder's groove,twisted
+W29,2,Photodiode B,head,PDK_B,head.J7,2,photodiode_b.X1,A,wire_28,28,white,120,120,1 x gh_hsg_4; 2 x gh_contact,solder,glue in the filter holder's groove,twisted
+W30,1,Cover switches,head,3V3_SAFE,head.J8,1,cover.X1,COM,wire_28,28,orange,110,110,1 x gh_hsg_4; 3 x gh_contact,solder,glue in the head base's pocket,
+W30,2,Cover switches,head,COVER_A,head.J8,2,cover.X1,OUT_A,wire_28,28,white,110,110,1 x gh_hsg_4; 3 x gh_contact,solder,glue in the head base's pocket,
+W30,3,Cover switches,head,COVER_B,head.J8,3,cover.X1,OUT_B,wire_28,28,blue,110,110,1 x gh_hsg_4; 3 x gh_contact,solder,glue in the head base's pocket,
+W31,1,Filter sensor,head,3V3_SAFE,head.J9,1,filter_eye.X1,C,wire_28,28,orange,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
+W31,2,Filter sensor,head,FILTER_LED,head.J9,2,filter_eye.X1,A,wire_28,28,white,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
+W31,3,Filter sensor,head,FILTER_OK,head.J9,3,filter_eye.X1,E,wire_28,28,blue,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
+W31,4,Filter sensor,head,GND,head.J9,4,filter_eye.X1,K,wire_28,28,black,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
+W32,1,Distance sensor 0,ring,5V_SYS,ring.J8,1,tof0.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W32,2,Distance sensor 0,ring,GND,ring.J8,2,tof0.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W32,3,Distance sensor 0,ring,TOF0_SDA,ring.J8,3,tof0.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W32,4,Distance sensor 0,ring,TOF0_SCL,ring.J8,4,tof0.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W33,1,Distance sensor 1,ring,5V_SYS,ring.J9,1,tof1.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W33,2,Distance sensor 1,ring,GND,ring.J9,2,tof1.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W33,3,Distance sensor 1,ring,TOF1_SDA,ring.J9,3,tof1.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W33,4,Distance sensor 1,ring,TOF1_SCL,ring.J9,4,tof1.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W34,1,Distance sensor 2,ring,5V_SYS,ring.J10,1,tof2.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W34,2,Distance sensor 2,ring,GND,ring.J10,2,tof2.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W34,3,Distance sensor 2,ring,TOF2_SDA,ring.J10,3,tof2.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W34,4,Distance sensor 2,ring,TOF2_SCL,ring.J10,4,tof2.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W35,1,Distance sensor 3,ring,5V_SYS,ring.J11,1,tof3.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W35,2,Distance sensor 3,ring,GND,ring.J11,2,tof3.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W35,3,Distance sensor 3,ring,TOF3_SDA,ring.J11,3,tof3.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W35,4,Distance sensor 3,ring,TOF3_SCL,ring.J11,4,tof3.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W36,1,Distance sensor 4,ring,5V_SYS,ring.J12,1,tof4.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W36,2,Distance sensor 4,ring,GND,ring.J12,2,tof4.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W36,3,Distance sensor 4,ring,TOF4_SDA,ring.J12,3,tof4.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W36,4,Distance sensor 4,ring,TOF4_SCL,ring.J12,4,tof4.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W37,1,Distance sensor 5,ring,5V_SYS,ring.J13,1,tof5.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W37,2,Distance sensor 5,ring,GND,ring.J13,2,tof5.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W37,3,Distance sensor 5,ring,TOF5_SDA,ring.J13,3,tof5.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W37,4,Distance sensor 5,ring,TOF5_SCL,ring.J13,4,tof5.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W38,1,Distance sensor 6,ring,5V_SYS,ring.J14,1,tof6.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W38,2,Distance sensor 6,ring,GND,ring.J14,2,tof6.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W38,3,Distance sensor 6,ring,TOF6_SDA,ring.J14,3,tof6.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W38,4,Distance sensor 6,ring,TOF6_SCL,ring.J14,4,tof6.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W39,1,Distance sensor 7,ring,5V_SYS,ring.J15,1,tof7.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W39,2,Distance sensor 7,ring,GND,ring.J15,2,tof7.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W39,3,Distance sensor 7,ring,TOF7_SDA,ring.J15,3,tof7.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W39,4,Distance sensor 7,ring,TOF7_SCL,ring.J15,4,tof7.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W40,1,Motion sensor,ring,3V3_NODE,ring.J16,1,imu.X1,VCC,wire_28,28,white,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W40,2,Motion sensor,ring,GND,ring.J16,2,imu.X1,GND,wire_28,28,black,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W40,3,Motion sensor,ring,IMU_SCK,ring.J16,3,imu.X1,SCK,wire_28,28,blue,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W40,4,Motion sensor,ring,IMU_MOSI,ring.J16,4,imu.X1,MOSI,wire_28,28,green,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W40,5,Motion sensor,ring,IMU_MISO,ring.J16,5,imu.X1,MISO,wire_28,28,grey,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W40,6,Motion sensor,ring,IMU_CS,ring.J16,6,imu.X1,CS,wire_28,28,white/blue,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
+W41,1,Pan driver,ring,VMOT,ring.J17,1,pan_driver.X1,VBUS,wire_26,26,yellow,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the hub board's edge,
+W41,2,Pan driver,ring,GND,ring.J17,2,pan_driver.X1,GND,wire_26,26,black,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the hub board's edge,
+W41,3,Pan driver,ring,PAN_TX,ring.J17,3,pan_driver.X1,RX,wire_26,26,white,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the hub board's edge,
+W41,4,Pan driver,ring,PAN_RX,ring.J17,4,pan_driver.X1,TX,wire_26,26,blue,80,80,1 x gh_hsg_4; 4 x gh_contact,solder,tie to the hub board's edge,
+W42,1,Pan motor and its encoder,ring,PAN_U,pan_driver.X1,U,pan_motor.X1,U,wire_26,26,white,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,2,Pan motor and its encoder,ring,PAN_V,pan_driver.X1,V,pan_motor.X1,V,wire_26,26,blue,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,3,Pan motor and its encoder,ring,PAN_W,pan_driver.X1,W,pan_motor.X1,W,wire_26,26,green,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,4,Pan motor and its encoder,ring,VENC_PAN,pan_driver.X1,5V,pan_motor.X1,VCC,wire_28,28,grey,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,5,Pan motor and its encoder,ring,GND,pan_driver.X1,GND,pan_motor.X1,GND,wire_28,28,black,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,6,Pan motor and its encoder,ring,PAN_ENC_CS,pan_driver.X1,AP,pan_motor.X1,CS,wire_28,28,white/blue,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,7,Pan motor and its encoder,ring,PAN_ENC_CLK,pan_driver.X1,BP,pan_motor.X1,CLK,wire_28,28,white/green,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W42,8,Pan motor and its encoder,ring,PAN_ENC_MISO,pan_driver.X1,ZP,pan_motor.X1,MISO,wire_28,28,white/brown,150,150,solder,solder,tie under the motor,the encoder's data-in is joined to its supply at the motor
+W43,1,Infrared lamps,ring,IR_P,ring.J18,1,lamps.X1,A,wire_26,26,white,250,250,1 x gh_hsg_4; 2 x gh_contact,solder,in the collar's inner groove,"one loop round the four lamps, in series"
+W43,2,Infrared lamps,ring,IR_K,ring.J18,2,lamps.X1,K,wire_26,26,blue,250,250,1 x gh_hsg_4; 2 x gh_contact,solder,in the collar's inner groove,"one loop round the four lamps, in series"
+W44,1,Fan,trunk,5V_SYS,computer.X1,5V,fan.X1,P,wire_28,28,orange,180,180,header,solder,tie to the sled web,
+W44,2,Fan,trunk,FAN_PWM,computer.X1,FAN_N,fan.X1,N,wire_28,28,white,180,180,header,solder,tie to the sled web,
+W45,1,Antenna,trunk,RF,computer.X1,all,antenna,all,antenna_extension,,,880,410,ready-made,ready-made,same ties as W08,"the shaft is a metal or carbon tube, so the antenna goes in the plastic camera ring"
+W46,1,Dock lead,dock,DOCK_OUT,dock_control.J2,1,dock_pins.X1,CENTRE,wire_26,26,white,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W46,2,Dock lead,dock,DOCK_OUT,dock_control.J2,2,dock_pins.X1,CENTRE,wire_26,26,blue,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W46,3,Dock lead,dock,GND,dock_control.J2,3,dock_pins.X1,OUTER,wire_26,26,black,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W46,4,Dock lead,dock,GND,dock_control.J2,4,dock_pins.X1,SW2,wire_26,26,black,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W46,5,Dock lead,dock,DOCK_ID,dock_control.J2,5,dock_pins.X1,INNER,wire_26,26,green,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W46,6,Dock lead,dock,SEAT_SW,dock_control.J2,6,dock_pins.X1,SW1,wire_26,26,grey,600,600,1 x gh_hsg_6; 6 x gh_contact,solder,cable gland in the dock's base,leaves through the gap in the rubber ring
+W47,1,Charger lead,dock,CHG_IN,charger.X1,P,dock_control.J1,1,wire_20,20,white,150,150,charger plug,1 x mf_hsg_2; 2 x mf_contact,cable gland in the box,a short tail with a socket for the charger's own plug
+W47,2,Charger lead,dock,GND,charger.X1,N,dock_control.J1,2,wire_20,20,black,150,150,charger plug,1 x mf_hsg_2; 2 x mf_contact,cable gland in the box,a short tail with a socket for the charger's own plug

@@ -9,7 +9,7 @@ dependencies = []  # standard library only, on purpose
 test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["sim", "cad"]
+packages = ["sim", "cad", "hardware", "hardware.electrical"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -20,3 +20,6 @@ line-length = 115
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"hardware/electrical/*.py" = ["E501"]  # tables of pins and wires read better in one line each

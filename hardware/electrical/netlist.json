@@ -1,0 +1,4271 @@
+{
+ "about": "Generated from hardware/electrical/boards.py and harness.py. Not built, not measured.",
+ "boards": {
+  "interlock": {
+   "title": "Interlock and distribution board",
+   "made_to_order": true,
+   "size_mm": [
+    39,
+    100
+   ],
+   "layers": 4,
+   "where": "safety sled, facing the beam side",
+   "components": {
+    "J1": {
+     "part": "mf_hdr_2",
+     "value": "PACK",
+     "pins": {
+      "1": "PACK_F",
+      "2": "GND"
+     },
+     "why": "from the protection board, through the main fuse"
+    },
+    "D1": {
+     "part": "tvs_batt",
+     "value": "SMBJ18A",
+     "pins": {
+      "1": "PACK_F",
+      "2": "GND"
+     },
+     "why": "clamps the spike when the pack is unplugged live"
+    },
+    "Q1": {
+     "part": "pfet_power",
+     "value": "SI4459ADY",
+     "pins": {
+      "1": "VPACK",
+      "2": "VPACK",
+      "3": "VPACK",
+      "4": "REV_G",
+      "5": "PACK_F",
+      "6": "PACK_F",
+      "7": "PACK_F",
+      "8": "PACK_F"
+     },
+     "why": "reverse polarity: conducts only the right way round"
+    },
+    "R1": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "REV_G",
+      "2": "GND"
+     }
+    },
+    "D2": {
+     "part": "zener_15",
+     "value": "15 V",
+     "pins": {
+      "1": "VPACK",
+      "2": "REV_G"
+     },
+     "why": "keeps the gate inside its limit; cathode on VPACK"
+    },
+    "R2": {
+     "part": "shunt_5m",
+     "value": "5 mohm",
+     "pins": {
+      "1": "VPACK",
+      "2": "VPACK_S"
+     },
+     "why": "pack current, both ways"
+    },
+    "Q2": {
+     "part": "pfet_power",
+     "value": "SI4459ADY",
+     "pins": {
+      "1": "VPACK_S",
+      "2": "VPACK_S",
+      "3": "VPACK_S",
+      "4": "SYS_G",
+      "5": "VSW",
+      "6": "VSW",
+      "7": "VSW",
+      "8": "VSW"
+     },
+     "why": "master switch: the key turns it on, the controller may hold it"
+    },
+    "R3": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "VPACK_S",
+      "2": "SYS_G"
+     },
+     "why": "off by default"
+    },
+    "D3": {
+     "part": "zener_15",
+     "value": "15 V",
+     "pins": {
+      "1": "VPACK_S",
+      "2": "SYS_G"
+     },
+     "why": "cathode on VPACK_S"
+    },
+    "R4": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "SYS_G",
+      "2": "SYS_D"
+     }
+    },
+    "Q3": {
+     "part": "nfet_small",
+     "value": "AO3400A",
+     "pins": {
+      "G": "SYS_ON",
+      "S": "GND",
+      "D": "SYS_D"
+     },
+     "why": "pulls the master switch on"
+    },
+    "D4": {
+     "part": "bat54c",
+     "value": "BAT54C",
+     "pins": {
+      "A1": "KEY_RUN",
+      "A2": "SYS_HOLD",
+      "K": "SYS_ON"
+     },
+     "why": "key OR controller"
+    },
+    "R5": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "SYS_ON",
+      "2": "GND"
+     },
+     "why": "off by default"
+    },
+    "R6": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "VPACK_S",
+      "2": "VKEY"
+     },
+     "why": "limits current into a shorted key lead to 2 mA"
+    },
+    "D5": {
+     "part": "zener_3v3",
+     "value": "3.3 V",
+     "pins": {
+      "1": "KEY_RUN",
+      "2": "GND"
+     },
+     "why": "cathode on KEY_RUN: makes the key a 3.3 V signal"
+    },
+    "R7": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "KEY_RUN",
+      "2": "GND"
+     },
+     "why": "a cut lead reads as key off"
+    },
+    "F1": {
+     "part": "smd_fuse_5a",
+     "value": "5 A",
+     "pins": {
+      "1": "VSW",
+      "2": "VSYS_F"
+     },
+     "why": "computer"
+    },
+    "F2": {
+     "part": "smd_fuse_3a",
+     "value": "3 A",
+     "pins": {
+      "1": "VSW",
+      "2": "VLAS_F"
+     },
+     "why": "laser supply"
+    },
+    "F3": {
+     "part": "smd_fuse_3a",
+     "value": "3 A",
+     "pins": {
+      "1": "VSW",
+      "2": "VMOT"
+     },
+     "why": "motors and infrared lamps"
+    },
+    "F4": {
+     "part": "smd_fuse_1a",
+     "value": "1 A",
+     "pins": {
+      "1": "VSW",
+      "2": "VSAFE_F"
+     },
+     "why": "this board"
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "22u 35V",
+     "pins": {
+      "1": "VSW",
+      "2": "GND"
+     }
+    },
+    "C2": {
+     "part": "smd_passives",
+     "value": "10u 35V",
+     "pins": {
+      "1": "VLAS_F",
+      "2": "GND"
+     }
+    },
+    "C3": {
+     "part": "smd_passives",
+     "value": "10u 35V",
+     "pins": {
+      "1": "VSAFE_F",
+      "2": "GND"
+     }
+    },
+    "U3": {
+     "part": "buck_safe",
+     "value": "5 V safety",
+     "pins": {
+      "VIN": "VSAFE_F",
+      "GND": "GND",
+      "VOUT": "5V_SAFE",
+      "EN": "NC"
+     },
+     "why": "feeds the controller and the relay coil only"
+    },
+    "C4": {
+     "part": "smd_passives",
+     "value": "22u 10V",
+     "pins": {
+      "1": "5V_SAFE",
+      "2": "GND"
+     }
+    },
+    "U1": {
+     "part": "safety_mcu",
+     "value": "NUCLEO-G431KB",
+     "pins": {
+      "D0": "LINK_RX",
+      "D1": "LINK_TX",
+      "D2": "KEY_ARM",
+      "D3": "SYS_HOLD",
+      "D4": "I2C_SDA",
+      "D5": "I2C_SCL",
+      "D6": "ESTOP2_OK",
+      "D7": "COIL_OK",
+      "D8": "KEY_RUN",
+      "D9": "PULSE",
+      "D10": "LASER_ON_N",
+      "D11": "SOLID",
+      "D12": "NODE_TX",
+      "D13": "LED_BEAT",
+      "A0": "PD_A",
+      "A1": "COVER_A",
+      "A2": "DOCK_V",
+      "A3": "BAT_T",
+      "A4": "HEAD_T",
+      "A5": "PD_B",
+      "A6": "FILTER_OK",
+      "A7": "RELAY_NC",
+      "5V": "5V_SAFE",
+      "3V3": "3V3_SAFE",
+      "GND": "GND",
+      "GND2": "GND",
+      "VIN": "NC",
+      "AREF": "NC",
+      "NRST": "NC",
+      "NRST2": "NC"
+     },
+     "why": "runs firmware/interlock_mcu and nothing else"
+    },
+    "D6": {
+     "part": "led_smd",
+     "value": "beat",
+     "pins": {
+      "A": "LED_BEAT",
+      "K": "LED_K"
+     },
+     "why": "blinks while the controller runs"
+    },
+    "R10": {
+     "part": "smd_passives",
+     "value": "1k",
+     "pins": {
+      "1": "LED_K",
+      "2": "GND"
+     }
+    },
+    "R11": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "ARM_5V",
+      "2": "KEY_ARM"
+     },
+     "why": "5 V to 3.3 V"
+    },
+    "R12": {
+     "part": "smd_passives",
+     "value": "20k",
+     "pins": {
+      "1": "KEY_ARM",
+      "2": "GND"
+     }
+    },
+    "R13": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "COIL_P",
+      "2": "COIL_OK"
+     },
+     "why": "tells whether stop contact 1 is closed"
+    },
+    "R14": {
+     "part": "smd_passives",
+     "value": "20k",
+     "pins": {
+      "1": "COIL_OK",
+      "2": "GND"
+     }
+    },
+    "R15": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "VDOCK",
+      "2": "DOCK_V"
+     },
+     "why": "16.8 V to 2.6 V"
+    },
+    "R16": {
+     "part": "smd_passives",
+     "value": "18k",
+     "pins": {
+      "1": "DOCK_V",
+      "2": "GND"
+     }
+    },
+    "U4": {
+     "part": "load_switch",
+     "value": "TPS22810",
+     "pins": {
+      "VIN": "VLAS_F",
+      "VOUT": "LAS_SW",
+      "EN": "GATE_OUT",
+      "GND": "GND",
+      "QOD": "LAS_Q",
+      "CT": "LAS_CT"
+     },
+     "why": "fast switch with its own discharge"
+    },
+    "R17": {
+     "part": "smd_passives",
+     "value": "100R",
+     "pins": {
+      "1": "LAS_SW",
+      "2": "LAS_Q"
+     }
+    },
+    "C5": {
+     "part": "smd_passives",
+     "value": "1n",
+     "pins": {
+      "1": "LAS_CT",
+      "2": "GND"
+     }
+    },
+    "R18": {
+     "part": "shunt_20m",
+     "value": "20 mohm",
+     "pins": {
+      "1": "LAS_SW",
+      "2": "LAS_S"
+     },
+     "why": "laser current"
+    },
+    "K1": {
+     "part": "relay",
+     "value": "SF2D-DC5V",
+     "pins": {
+      "coil_p": "COIL_P",
+      "coil_n": "COIL_N",
+      "no1a": "LAS_S",
+      "no1b": "LAS_M",
+      "no2a": "LAS_M",
+      "no2b": "LASER_V",
+      "nc1a": "3V3_SAFE",
+      "nc1b": "RELAY_NC",
+      "nc2a": "NC",
+      "nc2b": "NC"
+     },
+     "why": "force-guided: if a contact welds, the mirror contact cannot close"
+    },
+    "R19": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "RELAY_NC",
+      "2": "GND"
+     }
+    },
+    "D7": {
+     "part": "tvs_batt",
+     "value": "SMBJ18A",
+     "pins": {
+      "1": "LASER_V",
+      "2": "GND"
+     }
+    },
+    "J4": {
+     "part": "mf_hdr_2",
+     "value": "LASER",
+     "pins": {
+      "1": "LASER_V",
+      "2": "GND"
+     },
+     "why": "up the shaft to the head, in a sleeve of its own"
+    },
+    "Q4": {
+     "part": "nfet_small",
+     "value": "AO3400A",
+     "pins": {
+      "G": "PUMP",
+      "S": "GND",
+      "D": "COIL_N"
+     },
+     "why": "coil"
+    },
+    "D8": {
+     "part": "tvs_coil",
+     "value": "SMAJ12A",
+     "pins": {
+      "1": "COIL_N",
+      "2": "GND"
+     },
+     "why": "lets the coil field collapse at 20 V, so it drops out fast"
+    },
+    "C6": {
+     "part": "smd_passives",
+     "value": "1u",
+     "pins": {
+      "1": "PULSE",
+      "2": "PUMP_AC"
+     },
+     "why": "blocks a level: a stuck pin cannot hold the relay"
+    },
+    "D9": {
+     "part": "bat54s",
+     "value": "BAT54S",
+     "pins": {
+      "A1": "GND",
+      "K2": "PUMP",
+      "COM": "PUMP_AC"
+     },
+     "why": "charge pump"
+    },
+    "C7": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "PUMP",
+      "2": "GND"
+     }
+    },
+    "R20": {
+     "part": "smd_passives",
+     "value": "47k",
+     "pins": {
+      "1": "PUMP",
+      "2": "GND"
+     },
+     "why": "empties the pump 5 ms after the last pulse"
+    },
+    "U5": {
+     "part": "and_gate",
+     "value": "74LVC1G11",
+     "pins": {
+      "A": "SOLID",
+      "B": "ESTOP2_OK",
+      "C": "COVER_B",
+      "Y": "GATE_OUT",
+      "VCC": "3V3_SAFE",
+      "GND": "GND"
+     },
+     "why": "all three, or no laser"
+    },
+    "R21": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "SOLID",
+      "2": "GND"
+     }
+    },
+    "R22": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "ESTOP2_OK",
+      "2": "GND"
+     }
+    },
+    "R23": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "COVER_B",
+      "2": "GND"
+     }
+    },
+    "R24": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "GATE_OUT",
+      "2": "GND"
+     }
+    },
+    "R25": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "COVER_A",
+      "2": "GND"
+     }
+    },
+    "R26": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "FILTER_OK",
+      "2": "GND"
+     }
+    },
+    "U6": {
+     "part": "accel",
+     "value": "LIS2DW12",
+     "pins": {
+      "VDD": "3V3_SAFE",
+      "VDDIO": "3V3_SAFE",
+      "GND": "GND",
+      "SCL": "I2C_SCL",
+      "SDA": "I2C_SDA",
+      "CS": "3V3_SAFE",
+      "SA0": "GND",
+      "INT1": "NC",
+      "INT2": "NC"
+     },
+     "why": "lean and fall, seen by the controller itself"
+    },
+    "U7": {
+     "part": "power_monitor",
+     "value": "INA3221",
+     "pins": {
+      "VS": "3V3_SAFE",
+      "GND": "GND",
+      "SCL": "I2C_SCL",
+      "SDA": "I2C_SDA",
+      "A0": "GND",
+      "IN1P": "VPACK",
+      "IN1N": "VPACK_S",
+      "IN2P": "LAS_SW",
+      "IN2N": "LAS_S",
+      "IN3P": "LASER_V",
+      "IN3N": "LASER_V",
+      "VPU": "3V3_SAFE",
+      "PV": "NC",
+      "CRI": "NC",
+      "WAR": "NC",
+      "TC": "NC"
+     },
+     "why": "1: pack. 2: laser current. 3: laser voltage after the relay"
+    },
+    "R27": {
+     "part": "smd_passives",
+     "value": "4k7",
+     "pins": {
+      "1": "I2C_SDA",
+      "2": "3V3_SAFE"
+     }
+    },
+    "R28": {
+     "part": "smd_passives",
+     "value": "4k7",
+     "pins": {
+      "1": "I2C_SCL",
+      "2": "3V3_SAFE"
+     }
+    },
+    "R29": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "BAT_T",
+      "2": "3V3_SAFE"
+     }
+    },
+    "R30": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "HEAD_T",
+      "2": "3V3_SAFE"
+     }
+    },
+    "C8": {
+     "part": "smd_passives",
+     "value": "10u 10V",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND"
+     }
+    },
+    "C9": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "VLAS_F",
+      "2": "GND"
+     },
+     "why": "beside U4"
+    },
+    "C10": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND"
+     },
+     "why": "beside U5"
+    },
+    "C11": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND"
+     },
+     "why": "beside U6"
+    },
+    "C12": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND"
+     },
+     "why": "beside U7"
+    },
+    "D10": {
+     "part": "esd_4",
+     "value": "4 x ESD",
+     "pins": {
+      "IO1": "ESTOP2_OK",
+      "IO2": "COVER_A",
+      "IO3": "COVER_B",
+      "IO4": "NODE_TX",
+      "GND": "GND"
+     },
+     "why": "wires that leave the board"
+    },
+    "D11": {
+     "part": "esd_4",
+     "value": "4 x ESD",
+     "pins": {
+      "IO1": "PD_A",
+      "IO2": "PD_B",
+      "IO3": "LINK_RX",
+      "IO4": "LINK_TX",
+      "GND": "GND"
+     },
+     "why": "wires that leave the board"
+    },
+    "J2": {
+     "part": "mf_hdr_2",
+     "value": "COMPUTER",
+     "pins": {
+      "1": "VSYS_F",
+      "2": "GND"
+     }
+    },
+    "J3": {
+     "part": "mf_hdr_2",
+     "value": "MOTORS",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND"
+     }
+    },
+    "J5": {
+     "part": "gh_hdr_4",
+     "value": "STOP",
+     "pins": {
+      "1": "ARM_5V",
+      "2": "COIL_P",
+      "3": "ARM_5V",
+      "4": "ESTOP2_OK"
+     },
+     "why": "two separate contacts, both fed by the arming key"
+    },
+    "J6": {
+     "part": "gh_hdr_4",
+     "value": "KEY",
+     "pins": {
+      "1": "VKEY",
+      "2": "KEY_RUN",
+      "3": "5V_SAFE",
+      "4": "ARM_5V"
+     },
+     "why": "off, run, arm"
+    },
+    "J7": {
+     "part": "gh_hdr_10",
+     "value": "HEAD",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND",
+      "3": "PD_A",
+      "4": "PD_B",
+      "5": "COVER_A",
+      "6": "COVER_B",
+      "7": "FILTER_OK",
+      "8": "HEAD_T",
+      "9": "LASER_ON_N",
+      "10": "NODE_TX"
+     }
+    },
+    "J8": {
+     "part": "gh_hdr_4",
+     "value": "LINK",
+     "pins": {
+      "1": "GND",
+      "2": "LINK_TX",
+      "3": "LINK_RX",
+      "4": "NC"
+     },
+     "why": "the computer's only connection to this board"
+    },
+    "J9": {
+     "part": "gh_hdr_4",
+     "value": "BATTERY",
+     "pins": {
+      "1": "VDOCK",
+      "2": "BAT_T",
+      "3": "GND",
+      "4": "NC"
+     }
+    }
+   }
+  },
+  "head": {
+   "title": "Head interface board",
+   "made_to_order": true,
+   "size_mm": [
+    34,
+    40
+   ],
+   "layers": 2,
+   "where": "head base, behind the projector",
+   "components": {
+    "J1": {
+     "part": "ffc20_zif",
+     "value": "RIBBON S",
+     "pins": {
+      "1": "GND",
+      "2": "LASER_V",
+      "3": "LASER_V",
+      "4": "LASER_V",
+      "5": "LASER_V",
+      "6": "GND",
+      "7": "3V3_SAFE",
+      "8": "PD_A",
+      "9": "GND",
+      "10": "PD_B",
+      "11": "COVER_A",
+      "12": "COVER_B",
+      "13": "FILTER_OK",
+      "14": "HEAD_T",
+      "15": "LASER_ON_N",
+      "16": "GND",
+      "17": "GND",
+      "18": "GND",
+      "19": "GND",
+      "20": "GND"
+     },
+     "why": "laser and safety"
+    },
+    "J20": {
+     "part": "ffc20_zif",
+     "value": "RIBBON W",
+     "pins": {
+      "1": "GND",
+      "2": "GND",
+      "3": "GND",
+      "4": "GND",
+      "5": "GND",
+      "6": "TILT_TX",
+      "7": "TILT_RX",
+      "8": "GND",
+      "9": "VMOT",
+      "10": "VMOT",
+      "11": "VMOT",
+      "12": "VMOT",
+      "13": "GND",
+      "14": "CAM_DM",
+      "15": "CAM_DP",
+      "16": "GND",
+      "17": "GND",
+      "18": "GND",
+      "19": "GND",
+      "20": "5V_SYS"
+     },
+     "why": "motors and camera"
+    },
+    "C5": {
+     "part": "smd_passives",
+     "value": "10u 35V",
+     "pins": {
+      "1": "LASER_V",
+      "2": "GND"
+     },
+     "why": "small on purpose: it empties in under a millisecond"
+    },
+    "R10": {
+     "part": "smd_passives",
+     "value": "2k2",
+     "pins": {
+      "1": "LASER_V",
+      "2": "GND"
+     },
+     "why": "bleeds the line to zero after a stop"
+    },
+    "U2": {
+     "part": "buck_laser",
+     "value": "5 V laser",
+     "pins": {
+      "VIN": "LASER_V",
+      "GND": "GND",
+      "VOUT": "L5V",
+      "EN": "NC"
+     },
+     "why": "the only 5 V the projector gets, made here so that thin cable drops nothing"
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "47u 10V",
+     "pins": {
+      "1": "L5V",
+      "2": "GND"
+     }
+    },
+    "D2": {
+     "part": "tvs_5v",
+     "value": "SMAJ5.0A",
+     "pins": {
+      "1": "L5V",
+      "2": "GND"
+     },
+     "why": "a failed supply blows the fuse, not the projector"
+    },
+    "R1": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "L5V",
+      "2": "LASER_ON_N"
+     },
+     "why": "holds the module off when no one pulls the line low"
+    },
+    "R2": {
+     "part": "smd_passives",
+     "value": "20k",
+     "pins": {
+      "1": "LASER_ON_N",
+      "2": "GND"
+     },
+     "why": "5 V to 3.3 V"
+    },
+    "J2": {
+     "part": "gh_hdr_4",
+     "value": "PROJECTOR 5V",
+     "pins": {
+      "1": "L5V",
+      "2": "L5V",
+      "3": "GND",
+      "4": "GND"
+     }
+    },
+    "J3": {
+     "part": "gh_hdr_4",
+     "value": "PROJECTOR CONTROL",
+     "pins": {
+      "1": "LASER_ON_N",
+      "2": "GND",
+      "3": "NC",
+      "4": "NC"
+     },
+     "why": "optional: the HDMI board's manual shows no such pin, so nothing here relies on it"
+    },
+    "J4": {
+     "part": "gh_hdr_4",
+     "value": "BEAM CAMERA",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "CAM_DM",
+      "3": "CAM_DP",
+      "4": "GND"
+     }
+    },
+    "D1": {
+     "part": "esd_usb",
+     "value": "USBLC6-2",
+     "pins": {
+      "IO1": "CAM_DP",
+      "IO2": "CAM_DM",
+      "VBUS": "5V_SYS",
+      "GND": "GND"
+     }
+    },
+    "J5": {
+     "part": "gh_hdr_4",
+     "value": "TILT DRIVER",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND",
+      "3": "TILT_TX",
+      "4": "TILT_RX"
+     }
+    },
+    "C2": {
+     "part": "smd_passives",
+     "value": "100u 25V",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND"
+     }
+    },
+    "J6": {
+     "part": "gh_hdr_4",
+     "value": "PHOTODIODE A",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "PDK_A",
+      "3": "GND",
+      "4": "NC"
+     }
+    },
+    "R3": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "PDK_A",
+      "2": "GND"
+     },
+     "why": "turns the photocurrent into a voltage"
+    },
+    "J7": {
+     "part": "gh_hdr_4",
+     "value": "PHOTODIODE B",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "PDK_B",
+      "3": "GND",
+      "4": "NC"
+     }
+    },
+    "R4": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "PDK_B",
+      "2": "GND"
+     },
+     "why": "turns the photocurrent into a voltage"
+    },
+    "U1": {
+     "part": "comparator",
+     "value": "TLV3202",
+     "pins": {
+      "INA_P": "PDK_A",
+      "INA_N": "PD_REF",
+      "OUTA": "PD_AO",
+      "INB_P": "PDK_B",
+      "INB_N": "PD_REF",
+      "OUTB": "PD_BO",
+      "VCC": "3V3_SAFE",
+      "GND": "GND"
+     },
+     "why": "squares both signals; far faster than one line of the picture"
+    },
+    "R5": {
+     "part": "smd_passives",
+     "value": "47k",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "PD_REF"
+     },
+     "why": "threshold 0.1 V: about 10 uA of photocurrent"
+    },
+    "R6": {
+     "part": "smd_passives",
+     "value": "1k5",
+     "pins": {
+      "1": "PD_REF",
+      "2": "GND"
+     }
+    },
+    "C3": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "PD_REF",
+      "2": "GND"
+     }
+    },
+    "R7": {
+     "part": "smd_passives",
+     "value": "100R",
+     "pins": {
+      "1": "PD_AO",
+      "2": "PD_A"
+     }
+    },
+    "R8": {
+     "part": "smd_passives",
+     "value": "100R",
+     "pins": {
+      "1": "PD_BO",
+      "2": "PD_B"
+     }
+    },
+    "J8": {
+     "part": "gh_hdr_4",
+     "value": "COVER",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "COVER_A",
+      "3": "COVER_B",
+      "4": "NC"
+     },
+     "why": "two reed switches over one magnet"
+    },
+    "J9": {
+     "part": "gh_hdr_4",
+     "value": "FILTER",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "FILTER_LED",
+      "3": "FILTER_OK",
+      "4": "GND"
+     }
+    },
+    "R9": {
+     "part": "smd_passives",
+     "value": "150R",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "FILTER_LED"
+     }
+    },
+    "TH1": {
+     "part": "ntc_smd",
+     "value": "10k NTC",
+     "pins": {
+      "1": "HEAD_T",
+      "2": "GND"
+     },
+     "why": "on the edge nearest the projector"
+    },
+    "C4": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND"
+     },
+     "why": "beside U1"
+    }
+   }
+  },
+  "ring": {
+   "title": "Ring interface board",
+   "made_to_order": true,
+   "size_mm": [
+    45,
+    40
+   ],
+   "layers": 4,
+   "where": "camera ring, under the camera hub",
+   "components": {
+    "J1": {
+     "part": "ffc20_zif",
+     "value": "RIBBON S",
+     "pins": {
+      "1": "GND",
+      "2": "LASER_V",
+      "3": "LASER_V",
+      "4": "LASER_V",
+      "5": "LASER_V",
+      "6": "GND",
+      "7": "3V3_SAFE",
+      "8": "PD_A",
+      "9": "GND",
+      "10": "PD_B",
+      "11": "COVER_A",
+      "12": "COVER_B",
+      "13": "FILTER_OK",
+      "14": "HEAD_T",
+      "15": "LASER_ON_N",
+      "16": "GND",
+      "17": "GND",
+      "18": "GND",
+      "19": "GND",
+      "20": "GND"
+     },
+     "why": "laser and safety"
+    },
+    "J20": {
+     "part": "ffc20_zif",
+     "value": "RIBBON W",
+     "pins": {
+      "1": "GND",
+      "2": "GND",
+      "3": "GND",
+      "4": "GND",
+      "5": "GND",
+      "6": "TILT_TX",
+      "7": "TILT_RX",
+      "8": "GND",
+      "9": "VMOT",
+      "10": "VMOT",
+      "11": "VMOT",
+      "12": "VMOT",
+      "13": "GND",
+      "14": "CAM_DM",
+      "15": "CAM_DP",
+      "16": "GND",
+      "17": "GND",
+      "18": "GND",
+      "19": "GND",
+      "20": "5V_SYS"
+     },
+     "why": "motors and camera"
+    },
+    "J2": {
+     "part": "mf_hdr_2",
+     "value": "LASER",
+     "pins": {
+      "1": "LASER_V",
+      "2": "GND"
+     }
+    },
+    "J3": {
+     "part": "mf_hdr_2",
+     "value": "MOTORS",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND"
+     }
+    },
+    "J4": {
+     "part": "gh_hdr_10",
+     "value": "SAFETY",
+     "pins": {
+      "1": "3V3_SAFE",
+      "2": "GND",
+      "3": "PD_A",
+      "4": "PD_B",
+      "5": "COVER_A",
+      "6": "COVER_B",
+      "7": "FILTER_OK",
+      "8": "HEAD_T",
+      "9": "LASER_ON_N",
+      "10": "NODE_TX"
+     }
+    },
+    "J5": {
+     "part": "gh_hdr_10",
+     "value": "COMPUTER",
+     "pins": {
+      "1": "GND",
+      "2": "PAN_TX",
+      "3": "PAN_RX",
+      "4": "TILT_TX",
+      "5": "TILT_RX",
+      "6": "NODE_RX",
+      "7": "IMU_TX",
+      "8": "GND",
+      "9": "NC",
+      "10": "NC"
+     }
+    },
+    "J6": {
+     "part": "gh_hdr_4",
+     "value": "BEAM CAMERA",
+     "pins": {
+      "1": "NC",
+      "2": "CAM_DM",
+      "3": "CAM_DP",
+      "4": "GND"
+     },
+     "why": "its 5 V comes from J7, not from the computer"
+    },
+    "J7": {
+     "part": "mf_hdr_2",
+     "value": "RING 5V",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND"
+     }
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "22u 10V",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND"
+     }
+    },
+    "U1": {
+     "part": "ring_node",
+     "value": "XIAO RP2040",
+     "pins": {
+      "D0": "IR_PWM",
+      "D1": "TOF_RST",
+      "D2": "IMU_TX",
+      "D3": "IMU_CS",
+      "D4": "NODE_SDA",
+      "D5": "NODE_SCL",
+      "D6": "NODE_TX",
+      "D7": "NODE_RX",
+      "D8": "IMU_SCK",
+      "D9": "IMU_MISO",
+      "D10": "IMU_MOSI",
+      "5V": "5V_SYS",
+      "3V3": "3V3_NODE",
+      "GND": "GND"
+     },
+     "why": "reads the distance sensors and the motion sensor; holds their firmware"
+    },
+    "U2": {
+     "part": "i2c_mux",
+     "value": "TCA9548A",
+     "pins": {
+      "SDA": "NODE_SDA",
+      "SCL": "NODE_SCL",
+      "RESET": "TOF_RST",
+      "VCC": "3V3_NODE",
+      "GND": "GND",
+      "A0": "GND",
+      "A1": "GND",
+      "A2": "GND",
+      "SD0": "TOF0_SDA",
+      "SD1": "TOF1_SDA",
+      "SD2": "TOF2_SDA",
+      "SD3": "TOF3_SDA",
+      "SD4": "TOF4_SDA",
+      "SD5": "TOF5_SDA",
+      "SD6": "TOF6_SDA",
+      "SD7": "TOF7_SDA",
+      "SC0": "TOF0_SCL",
+      "SC1": "TOF1_SCL",
+      "SC2": "TOF2_SCL",
+      "SC3": "TOF3_SCL",
+      "SC4": "TOF4_SCL",
+      "SC5": "TOF5_SCL",
+      "SC6": "TOF6_SCL",
+      "SC7": "TOF7_SCL"
+     },
+     "why": "all eight sensors have the same address"
+    },
+    "R1": {
+     "part": "smd_passives",
+     "value": "4k7",
+     "pins": {
+      "1": "NODE_SDA",
+      "2": "3V3_NODE"
+     }
+    },
+    "R2": {
+     "part": "smd_passives",
+     "value": "4k7",
+     "pins": {
+      "1": "NODE_SCL",
+      "2": "3V3_NODE"
+     }
+    },
+    "R3": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "TOF_RST",
+      "2": "3V3_NODE"
+     }
+    },
+    "J8": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 0",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF0_SDA",
+      "4": "TOF0_SCL"
+     }
+    },
+    "J9": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 1",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF1_SDA",
+      "4": "TOF1_SCL"
+     }
+    },
+    "J10": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 2",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF2_SDA",
+      "4": "TOF2_SCL"
+     }
+    },
+    "J11": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 3",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF3_SDA",
+      "4": "TOF3_SCL"
+     }
+    },
+    "J12": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 4",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF4_SDA",
+      "4": "TOF4_SCL"
+     }
+    },
+    "J13": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 5",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF5_SDA",
+      "4": "TOF5_SCL"
+     }
+    },
+    "J14": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 6",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF6_SDA",
+      "4": "TOF6_SCL"
+     }
+    },
+    "J15": {
+     "part": "gh_hdr_4",
+     "value": "DISTANCE 7",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND",
+      "3": "TOF7_SDA",
+      "4": "TOF7_SCL"
+     }
+    },
+    "J16": {
+     "part": "gh_hdr_6",
+     "value": "MOTION",
+     "pins": {
+      "1": "3V3_NODE",
+      "2": "GND",
+      "3": "IMU_SCK",
+      "4": "IMU_MOSI",
+      "5": "IMU_MISO",
+      "6": "IMU_CS"
+     }
+    },
+    "J17": {
+     "part": "gh_hdr_4",
+     "value": "PAN DRIVER",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND",
+      "3": "PAN_TX",
+      "4": "PAN_RX"
+     }
+    },
+    "U3": {
+     "part": "ir_driver",
+     "value": "AL8860",
+     "pins": {
+      "VIN": "VMOT",
+      "SET": "IR_P",
+      "SW": "IR_SW",
+      "CTRL": "IR_PWM",
+      "GND": "GND"
+     },
+     "why": "constant current; PWM pin is low, and the lamps dark, until the node drives it"
+    },
+    "R4": {
+     "part": "smd_passives",
+     "value": "0R33",
+     "pins": {
+      "1": "VMOT",
+      "2": "IR_P"
+     },
+     "why": "sets 0.3 A"
+    },
+    "R5": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "IR_PWM",
+      "2": "GND"
+     }
+    },
+    "L1": {
+     "part": "inductor_33u",
+     "value": "33 uH",
+     "pins": {
+      "1": "IR_K",
+      "2": "IR_SW"
+     }
+    },
+    "D1": {
+     "part": "schottky_40",
+     "value": "SS14",
+     "pins": {
+      "A": "IR_SW",
+      "K": "VMOT"
+     }
+    },
+    "J18": {
+     "part": "gh_hdr_4",
+     "value": "LAMPS",
+     "pins": {
+      "1": "IR_P",
+      "2": "IR_K",
+      "3": "NC",
+      "4": "NC"
+     },
+     "why": "four lamps in series"
+    },
+    "C2": {
+     "part": "smd_passives",
+     "value": "10u 35V",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND"
+     }
+    },
+    "C3": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "3V3_NODE",
+      "2": "GND"
+     },
+     "why": "beside U2"
+    },
+    "D2": {
+     "part": "esd_usb",
+     "value": "USBLC6-2",
+     "pins": {
+      "IO1": "CAM_DP",
+      "IO2": "CAM_DM",
+      "VBUS": "5V_SYS",
+      "GND": "GND"
+     }
+    }
+   }
+  },
+  "contact": {
+   "title": "Ferrule contact board",
+   "made_to_order": true,
+   "size_mm": [
+    25,
+    25
+   ],
+   "layers": 2,
+   "where": "inside the rubber tip, 6 mm off the floor",
+   "components": {
+    "RING": {
+     "part": "board_itself",
+     "value": "gold rings",
+     "pins": {
+      "CENTRE": "VDOCK",
+      "INNER": "DOCK_ID",
+      "OUTER": "GND"
+     },
+     "why": "centre, ring at 5 mm, ring at 10 mm"
+    },
+    "D1": {
+     "part": "tvs_batt",
+     "value": "SMBJ18A",
+     "pins": {
+      "1": "VDOCK",
+      "2": "GND"
+     }
+    },
+    "U1": {
+     "part": "ideal_diode",
+     "value": "LM74700",
+     "pins": {
+      "ANODE": "VDOCK",
+      "CATHODE": "PACK_F",
+      "GATE": "CHG_G",
+      "VCAP": "CHG_C",
+      "EN": "VDOCK",
+      "GND": "GND"
+     },
+     "why": "lets current in and never out: the rings are dead on the floor"
+    },
+    "Q1": {
+     "part": "nfet_40v",
+     "value": "40 V N-FET",
+     "pins": {
+      "G": "CHG_G",
+      "S": "VDOCK",
+      "D": "PACK_F"
+     }
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "CHG_C",
+      "2": "VDOCK"
+     }
+    },
+    "R1": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "VDOCK",
+      "2": "GND"
+     },
+     "why": "drains leakage, so the rings read zero volts"
+    },
+    "J1": {
+     "part": "mf_hdr_4",
+     "value": "CHARGE",
+     "pins": {
+      "1": "PACK_F",
+      "2": "GND",
+      "3": "VDOCK",
+      "4": "DOCK_ID"
+     }
+    }
+   }
+  },
+  "dock_control": {
+   "title": "Dock control board, in a small box on the charger's lead",
+   "made_to_order": true,
+   "size_mm": [
+    32,
+    45
+   ],
+   "layers": 2,
+   "where": "floor, by the dock",
+   "components": {
+    "J1": {
+     "part": "mf_hdr_2",
+     "value": "CHARGER",
+     "pins": {
+      "1": "CHG_IN",
+      "2": "GND"
+     }
+    },
+    "F1": {
+     "part": "smd_fuse_3a",
+     "value": "3 A",
+     "pins": {
+      "1": "CHG_IN",
+      "2": "CHG_F"
+     }
+    },
+    "D1": {
+     "part": "tvs_batt",
+     "value": "SMBJ18A",
+     "pins": {
+      "1": "CHG_F",
+      "2": "GND"
+     }
+    },
+    "Q1": {
+     "part": "pfet_power",
+     "value": "SI4459ADY",
+     "pins": {
+      "1": "CHG_F",
+      "2": "CHG_F",
+      "3": "CHG_F",
+      "4": "DOCK_G",
+      "5": "DOCK_OUT",
+      "6": "DOCK_OUT",
+      "7": "DOCK_OUT",
+      "8": "DOCK_OUT"
+     },
+     "why": "the spring pins are dead until a staff is recognised"
+    },
+    "R1": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "CHG_F",
+      "2": "DOCK_G"
+     },
+     "why": "off by default"
+    },
+    "D2": {
+     "part": "zener_15",
+     "value": "15 V",
+     "pins": {
+      "1": "CHG_F",
+      "2": "DOCK_G"
+     },
+     "why": "cathode on CHG_F"
+    },
+    "R2": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "DOCK_G",
+      "2": "DOCK_D"
+     }
+    },
+    "Q2": {
+     "part": "nfet_small",
+     "value": "AO3400A",
+     "pins": {
+      "G": "ID_GOOD",
+      "S": "SEAT_SW",
+      "D": "DOCK_D"
+     }
+    },
+    "U1": {
+     "part": "ldo_5v",
+     "value": "78L05",
+     "pins": {
+      "IN": "CHG_F",
+      "GND": "GND",
+      "OUT": "5V_DOCK"
+     }
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "1u 25V",
+     "pins": {
+      "1": "CHG_F",
+      "2": "GND"
+     }
+    },
+    "C2": {
+     "part": "smd_passives",
+     "value": "1u",
+     "pins": {
+      "1": "5V_DOCK",
+      "2": "GND"
+     }
+    },
+    "U2": {
+     "part": "window_comparator",
+     "value": "LM393",
+     "pins": {
+      "IN1P": "DOCK_ID",
+      "IN1N": "ID_LOW",
+      "OUT1": "ID_GOOD",
+      "IN2P": "ID_HIGH",
+      "IN2N": "DOCK_ID",
+      "OUT2": "ID_GOOD",
+      "VCC": "5V_DOCK",
+      "GND": "GND"
+     },
+     "why": "accepts 3.0 to 6.9 kohm and nothing else"
+    },
+    "R3": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "5V_DOCK",
+      "2": "DOCK_ID"
+     },
+     "why": "reads the staff's 4.7 kohm as 1.6 V"
+    },
+    "R4": {
+     "part": "smd_passives",
+     "value": "10k",
+     "pins": {
+      "1": "5V_DOCK",
+      "2": "ID_HIGH"
+     },
+     "why": "2.04 V"
+    },
+    "R5": {
+     "part": "smd_passives",
+     "value": "3k01",
+     "pins": {
+      "1": "ID_HIGH",
+      "2": "ID_LOW"
+     },
+     "why": "1.15 V"
+    },
+    "R6": {
+     "part": "smd_passives",
+     "value": "3k9",
+     "pins": {
+      "1": "ID_LOW",
+      "2": "GND"
+     }
+    },
+    "R7": {
+     "part": "smd_passives",
+     "value": "100k",
+     "pins": {
+      "1": "5V_DOCK",
+      "2": "ID_GOOD"
+     }
+    },
+    "C3": {
+     "part": "smd_passives",
+     "value": "4u7",
+     "pins": {
+      "1": "ID_GOOD",
+      "2": "GND"
+     },
+     "why": "half a second of agreement before the pins go live"
+    },
+    "D3": {
+     "part": "led_smd",
+     "value": "charging",
+     "pins": {
+      "A": "DOCK_OUT",
+      "K": "LED_K"
+     }
+    },
+    "R8": {
+     "part": "smd_passives",
+     "value": "4k7",
+     "pins": {
+      "1": "LED_K",
+      "2": "GND"
+     }
+    },
+    "J2": {
+     "part": "gh_hdr_6",
+     "value": "PINS",
+     "pins": {
+      "1": "DOCK_OUT",
+      "2": "DOCK_OUT",
+      "3": "GND",
+      "4": "GND",
+      "5": "DOCK_ID",
+      "6": "SEAT_SW"
+     },
+     "why": "two wires each way: 2 A shared by two 1 A contacts"
+    }
+   }
+  },
+  "pack": {
+   "title": "Battery, 4S2P 21700",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "battery sleds",
+   "components": {
+    "X1": {
+     "part": "cells",
+     "value": "Battery, 4S2P 21700",
+     "pins": {
+      "BM": "CELL_0",
+      "B1": "CELL_1",
+      "B2": "CELL_2",
+      "B3": "CELL_3",
+      "BP": "CELL_4"
+     },
+     "why": "taps between the four groups"
+    }
+   }
+  },
+  "fuse": {
+   "title": "Main fuse, 10 A blade",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "top of the upper battery sled",
+   "components": {
+    "X1": {
+     "part": "main_fuse",
+     "value": "Main fuse, 10 A blade",
+     "pins": {
+      "1": "CELL_4",
+      "2": "PACK_F"
+     }
+    }
+   }
+  },
+  "bms": {
+   "title": "Protection board, 4S",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "safety sled, away from the beam side",
+   "components": {
+    "X1": {
+     "part": "bms",
+     "value": "Protection board, 4S",
+     "pins": {
+      "BM": "CELL_0",
+      "B1": "CELL_1",
+      "B2": "CELL_2",
+      "B3": "CELL_3",
+      "BP": "PACK_F",
+      "PP": "PACK_F",
+      "PM": "GND"
+     },
+     "why": "disconnects the minus side; charger and staff share its output"
+    }
+   }
+  },
+  "estop": {
+   "title": "Emergency stop, two contacts",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "top of the grip",
+   "components": {
+    "X1": {
+     "part": "stop_button",
+     "value": "Emergency stop, two contacts",
+     "pins": {
+      "11": "ARM_5V",
+      "12": "COIL_P",
+      "21": "ARM_5V",
+      "22": "ESTOP2_OK"
+     },
+     "why": "both open when pressed"
+    }
+   }
+  },
+  "key": {
+   "title": "Key switch: off, run, arm",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "shaft",
+   "components": {
+    "X1": {
+     "part": "key_switch",
+     "value": "Key switch: off, run, arm",
+     "pins": {
+      "COM1": "VKEY",
+      "NC1": "KEY_RUN",
+      "NO1": "NC",
+      "COM2": "5V_SAFE",
+      "NO2": "ARM_5V",
+      "NC2": "NC"
+     },
+     "why": "pole 1 is at rest, and closed, in run and arm; pole 2 is made only in arm; the key comes out only in off"
+    }
+   }
+  },
+  "sys_buck": {
+   "title": "5 V supply for the computer",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "compute sled",
+   "components": {
+    "X1": {
+     "part": "regulator",
+     "value": "5 V supply for the computer",
+     "pins": {
+      "VIN": "VSYS_F",
+      "GND": "GND",
+      "VOUT": "5V_SYS",
+      "EN": "NC",
+      "PG": "NC"
+     },
+     "why": "separate from the laser's, so a computer fault cannot reach it"
+    }
+   }
+  },
+  "computer": {
+   "title": "CM5 on its carrier",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "compute sled",
+   "components": {
+    "X1": {
+     "part": "cm5",
+     "value": "CM5 on its carrier",
+     "pins": {
+      "5V": "5V_SYS",
+      "GND": "GND",
+      "GPIO14": "LINK_RX",
+      "GPIO15": "LINK_TX",
+      "GPIO4": "PAN_TX",
+      "GPIO5": "PAN_RX",
+      "GPIO8": "TILT_TX",
+      "GPIO9": "TILT_RX",
+      "GPIO12": "NODE_RX",
+      "GPIO13": "IMU_TX",
+      "USB_DP": "CAM_DP",
+      "USB_DM": "CAM_DM",
+      "FAN_P": "5V_SYS",
+      "FAN_N": "FAN_PWM"
+     },
+     "why": "five serial ports: 0, 2, 3 and 4 are used"
+    }
+   }
+  },
+  "fan": {
+   "title": "30 mm fan",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "compute sled",
+   "components": {
+    "X1": {
+     "part": "fan",
+     "value": "30 mm fan",
+     "pins": {
+      "P": "5V_SYS",
+      "N": "FAN_PWM"
+     }
+    }
+   }
+  },
+  "projector": {
+   "title": "HD309 on its HDMI board",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "head",
+   "components": {
+    "X1": {
+     "part": "projector",
+     "value": "HD309 on its HDMI board",
+     "pins": {
+      "VBUS": "L5V",
+      "VBUS2": "L5V",
+      "GND": "GND",
+      "GND2": "GND",
+      "POWER_OFF": "LASER_ON_N"
+     },
+     "why": "fed through its USB-C socket; POWER_OFF, if it can be reached, is off when high"
+    }
+   }
+  },
+  "beam_camera": {
+   "title": "Camera beside the projector",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "head",
+   "components": {
+    "X1": {
+     "part": "beam_camera",
+     "value": "Camera beside the projector",
+     "pins": {
+      "VBUS": "5V_SYS",
+      "DM": "CAM_DM",
+      "DP": "CAM_DP",
+      "GND": "GND"
+     }
+    }
+   }
+  },
+  "tilt_driver": {
+   "title": "Tilt motor driver, B-G431B-ESC1",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "head base",
+   "components": {
+    "X1": {
+     "part": "motor_driver",
+     "value": "Tilt motor driver, B-G431B-ESC1",
+     "pins": {
+      "VBUS": "VMOT",
+      "GND": "GND",
+      "RX": "TILT_TX",
+      "TX": "TILT_RX",
+      "U": "TILT_U",
+      "V": "TILT_V",
+      "W": "TILT_W",
+      "5V": "VENC_TILT",
+      "AP": "TILT_ENC_A",
+      "BP": "TILT_ENC_B",
+      "ZP": "TILT_ENC_Z",
+      "GND2": "GND"
+     }
+    }
+   }
+  },
+  "tilt_motor": {
+   "title": "Tilt motor",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "yoke",
+   "components": {
+    "X1": {
+     "part": "tilt_motor",
+     "value": "Tilt motor",
+     "pins": {
+      "U": "TILT_U",
+      "V": "TILT_V",
+      "W": "TILT_W"
+     }
+    }
+   }
+  },
+  "tilt_encoder": {
+   "title": "Tilt encoder, MT6835",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "yoke, bearing side",
+   "components": {
+    "X1": {
+     "part": "tilt_encoder",
+     "value": "Tilt encoder, MT6835",
+     "pins": {
+      "VCC": "VENC_TILT",
+      "GND": "GND",
+      "A": "TILT_ENC_A",
+      "B": "TILT_ENC_B",
+      "Z": "TILT_ENC_Z"
+     },
+     "why": "A, B and Z pulses"
+    }
+   }
+  },
+  "pan_driver": {
+   "title": "Pan motor driver, B-G431B-ESC1",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "camera ring",
+   "components": {
+    "X1": {
+     "part": "motor_driver",
+     "value": "Pan motor driver, B-G431B-ESC1",
+     "pins": {
+      "VBUS": "VMOT",
+      "GND": "GND",
+      "RX": "PAN_TX",
+      "TX": "PAN_RX",
+      "U": "PAN_U",
+      "V": "PAN_V",
+      "W": "PAN_W",
+      "5V": "VENC_PAN",
+      "AP": "PAN_ENC_CS",
+      "BP": "PAN_ENC_CLK",
+      "ZP": "PAN_ENC_MISO",
+      "GND2": "GND"
+     },
+     "why": "the board has three encoder pins, not a full SPI port, so the encoder's data-in is tied high: it then always answers with the angle"
+    }
+   }
+  },
+  "pan_motor": {
+   "title": "Pan motor with AS5048A",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "pan_motor",
+     "value": "Pan motor with AS5048A",
+     "pins": {
+      "U": "PAN_U",
+      "V": "PAN_V",
+      "W": "PAN_W",
+      "VCC": "VENC_PAN",
+      "MOSI": "VENC_PAN",
+      "CS": "PAN_ENC_CS",
+      "CLK": "PAN_ENC_CLK",
+      "MISO": "PAN_ENC_MISO",
+      "GND": "GND"
+     }
+    }
+   }
+  },
+  "imu": {
+   "title": "Motion sensor, ISM330DHCX",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "camera core",
+   "components": {
+    "X1": {
+     "part": "imu",
+     "value": "Motion sensor, ISM330DHCX",
+     "pins": {
+      "VCC": "3V3_NODE",
+      "GND": "GND",
+      "SCK": "IMU_SCK",
+      "MOSI": "IMU_MOSI",
+      "MISO": "IMU_MISO",
+      "CS": "IMU_CS"
+     }
+    }
+   }
+  },
+  "tof0": {
+   "title": "Distance sensor 0",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 0",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF0_SDA",
+      "SCL": "TOF0_SCL"
+     }
+    }
+   }
+  },
+  "tof1": {
+   "title": "Distance sensor 1",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 1",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF1_SDA",
+      "SCL": "TOF1_SCL"
+     }
+    }
+   }
+  },
+  "tof2": {
+   "title": "Distance sensor 2",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 2",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF2_SDA",
+      "SCL": "TOF2_SCL"
+     }
+    }
+   }
+  },
+  "tof3": {
+   "title": "Distance sensor 3",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 3",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF3_SDA",
+      "SCL": "TOF3_SCL"
+     }
+    }
+   }
+  },
+  "tof4": {
+   "title": "Distance sensor 4",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 4",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF4_SDA",
+      "SCL": "TOF4_SCL"
+     }
+    }
+   }
+  },
+  "tof5": {
+   "title": "Distance sensor 5",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 5",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF5_SDA",
+      "SCL": "TOF5_SCL"
+     }
+    }
+   }
+  },
+  "tof6": {
+   "title": "Distance sensor 6",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 6",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF6_SDA",
+      "SCL": "TOF6_SCL"
+     }
+    }
+   }
+  },
+  "tof7": {
+   "title": "Distance sensor 7",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "pan housing",
+   "components": {
+    "X1": {
+     "part": "tof",
+     "value": "Distance sensor 7",
+     "pins": {
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SDA": "TOF7_SDA",
+      "SCL": "TOF7_SCL"
+     }
+    }
+   }
+  },
+  "lamps": {
+   "title": "Four infrared lamps in series",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "camera ring",
+   "components": {
+    "X1": {
+     "part": "ir_flood",
+     "value": "Four infrared lamps in series",
+     "pins": {
+      "A": "IR_P",
+      "K": "IR_K"
+     }
+    }
+   }
+  },
+  "photodiode_a": {
+   "title": "Photodiode A, in the light trap",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "filter holder",
+   "components": {
+    "X1": {
+     "part": "photodiode",
+     "value": "Photodiode A, in the light trap",
+     "pins": {
+      "K": "3V3_SAFE",
+      "A": "PDK_A"
+     }
+    }
+   }
+  },
+  "photodiode_b": {
+   "title": "Photodiode B, far edge of the picture",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "filter holder",
+   "components": {
+    "X1": {
+     "part": "photodiode",
+     "value": "Photodiode B, far edge of the picture",
+     "pins": {
+      "K": "3V3_SAFE",
+      "A": "PDK_B"
+     }
+    }
+   }
+  },
+  "cover": {
+   "title": "Two reed switches, one magnet",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "head base",
+   "components": {
+    "X1": {
+     "part": "reed_switch",
+     "value": "Two reed switches, one magnet",
+     "pins": {
+      "COM": "3V3_SAFE",
+      "OUT_A": "COVER_A",
+      "OUT_B": "COVER_B"
+     },
+     "why": "closed with the cover on, so a cut wire reads as cover off"
+    }
+   }
+  },
+  "filter_eye": {
+   "title": "Filter-present sensor",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "filter holder",
+   "components": {
+    "X1": {
+     "part": "filter_switch",
+     "value": "Filter-present sensor",
+     "pins": {
+      "A": "FILTER_LED",
+      "K": "GND",
+      "C": "3V3_SAFE",
+      "E": "FILTER_OK"
+     },
+     "why": "the glass reflects its lamp and pulls the line high; a cut wire reads as no filter"
+    }
+   }
+  },
+  "battery_ntc": {
+   "title": "Battery thermistor",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "between the cells",
+   "components": {
+    "X1": {
+     "part": "thermistor",
+     "value": "Battery thermistor",
+     "pins": {
+      "1": "BAT_T",
+      "2": "GND"
+     }
+    }
+   }
+  },
+  "charge_stat": {
+   "title": "Thermostat, opens at 45 C, with 4.7 kohm",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "between the cells",
+   "components": {
+    "X1": {
+     "part": "thermostat",
+     "value": "Thermostat, opens at 45 C, with 4.7 kohm",
+     "pins": {
+      "1": "DOCK_ID",
+      "2": "GND"
+     },
+     "why": "a hot battery makes the staff invisible to the dock"
+    }
+   }
+  },
+  "dock_pins": {
+   "title": "Spring pins and seat switch",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "dock",
+   "components": {
+    "X1": {
+     "part": "dock_contacts",
+     "value": "Spring pins and seat switch",
+     "pins": {
+      "CENTRE": "DOCK_OUT",
+      "INNER": "DOCK_ID",
+      "OUTER": "GND",
+      "SW1": "SEAT_SW",
+      "SW2": "GND"
+     }
+    }
+   }
+  },
+  "charger": {
+   "title": "Charger, 16.8 V, 2 A",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "wall",
+   "components": {
+    "X1": {
+     "part": "charger",
+     "value": "Charger, 16.8 V, 2 A",
+     "pins": {
+      "P": "CHG_IN",
+      "N": "GND"
+     }
+    }
+   }
+  }
+ },
+ "nets": {
+  "3V3_NODE": [
+   "ring.U1.3V3",
+   "ring.U2.VCC",
+   "ring.R1.2",
+   "ring.R2.2",
+   "ring.R3.2",
+   "ring.J16.1",
+   "ring.C3.1",
+   "imu.X1.VCC"
+  ],
+  "3V3_SAFE": [
+   "interlock.U1.3V3",
+   "interlock.K1.nc1a",
+   "interlock.U5.VCC",
+   "interlock.U6.VDD",
+   "interlock.U6.VDDIO",
+   "interlock.U6.CS",
+   "interlock.U7.VS",
+   "interlock.U7.VPU",
+   "interlock.R27.2",
+   "interlock.R28.2",
+   "interlock.R29.2",
+   "interlock.R30.2",
+   "interlock.C8.1",
+   "interlock.C10.1",
+   "interlock.C11.1",
+   "interlock.C12.1",
+   "interlock.J7.1",
+   "head.J1.7",
+   "head.J6.1",
+   "head.J7.1",
+   "head.U1.VCC",
+   "head.R5.1",
+   "head.J8.1",
+   "head.J9.1",
+   "head.R9.1",
+   "head.C4.1",
+   "ring.J1.7",
+   "ring.J4.1",
+   "photodiode_a.X1.K",
+   "photodiode_b.X1.K",
+   "cover.X1.COM",
+   "filter_eye.X1.C"
+  ],
+  "5V_SAFE": [
+   "interlock.U3.VOUT",
+   "interlock.C4.1",
+   "interlock.U1.5V",
+   "interlock.J6.3",
+   "key.X1.COM2"
+  ],
+  "5V_SYS": [
+   "head.J20.20",
+   "head.J4.1",
+   "head.D1.VBUS",
+   "ring.J20.20",
+   "ring.J7.1",
+   "ring.C1.1",
+   "ring.U1.5V",
+   "ring.J8.1",
+   "ring.J9.1",
+   "ring.J10.1",
+   "ring.J11.1",
+   "ring.J12.1",
+   "ring.J13.1",
+   "ring.J14.1",
+   "ring.J15.1",
+   "ring.D2.VBUS",
+   "sys_buck.X1.VOUT",
+   "computer.X1.5V",
+   "computer.X1.FAN_P",
+   "fan.X1.P",
+   "beam_camera.X1.VBUS",
+   "tof0.X1.VIN",
+   "tof1.X1.VIN",
+   "tof2.X1.VIN",
+   "tof3.X1.VIN",
+   "tof4.X1.VIN",
+   "tof5.X1.VIN",
+   "tof6.X1.VIN",
+   "tof7.X1.VIN"
+  ],
+  "ARM_5V": [
+   "interlock.R11.1",
+   "interlock.J5.1",
+   "interlock.J5.3",
+   "interlock.J6.4",
+   "estop.X1.11",
+   "estop.X1.21",
+   "key.X1.NO2"
+  ],
+  "BAT_T": [
+   "interlock.U1.A3",
+   "interlock.R29.1",
+   "interlock.J9.2",
+   "battery_ntc.X1.1"
+  ],
+  "CAM_DM": [
+   "head.J20.14",
+   "head.J4.2",
+   "head.D1.IO2",
+   "ring.J20.14",
+   "ring.J6.2",
+   "ring.D2.IO2",
+   "computer.X1.USB_DM",
+   "beam_camera.X1.DM"
+  ],
+  "CAM_DP": [
+   "head.J20.15",
+   "head.J4.3",
+   "head.D1.IO1",
+   "ring.J20.15",
+   "ring.J6.3",
+   "ring.D2.IO1",
+   "computer.X1.USB_DP",
+   "beam_camera.X1.DP"
+  ],
+  "CELL_0": [
+   "pack.X1.BM",
+   "bms.X1.BM"
+  ],
+  "CELL_1": [
+   "pack.X1.B1",
+   "bms.X1.B1"
+  ],
+  "CELL_2": [
+   "pack.X1.B2",
+   "bms.X1.B2"
+  ],
+  "CELL_3": [
+   "pack.X1.B3",
+   "bms.X1.B3"
+  ],
+  "CELL_4": [
+   "pack.X1.BP",
+   "fuse.X1.1"
+  ],
+  "CHG_IN": [
+   "dock_control.J1.1",
+   "dock_control.F1.1",
+   "charger.X1.P"
+  ],
+  "COIL_P": [
+   "interlock.R13.1",
+   "interlock.K1.coil_p",
+   "interlock.J5.2",
+   "estop.X1.12"
+  ],
+  "COVER_A": [
+   "interlock.U1.A1",
+   "interlock.R25.1",
+   "interlock.D10.IO2",
+   "interlock.J7.5",
+   "head.J1.11",
+   "head.J8.2",
+   "ring.J1.11",
+   "ring.J4.5",
+   "cover.X1.OUT_A"
+  ],
+  "COVER_B": [
+   "interlock.U5.C",
+   "interlock.R23.1",
+   "interlock.D10.IO3",
+   "interlock.J7.6",
+   "head.J1.12",
+   "head.J8.3",
+   "ring.J1.12",
+   "ring.J4.6",
+   "cover.X1.OUT_B"
+  ],
+  "DOCK_ID": [
+   "contact.RING.INNER",
+   "contact.J1.4",
+   "dock_control.U2.IN1P",
+   "dock_control.U2.IN2N",
+   "dock_control.R3.2",
+   "dock_control.J2.5",
+   "charge_stat.X1.1",
+   "dock_pins.X1.INNER"
+  ],
+  "DOCK_OUT": [
+   "dock_control.Q1.5",
+   "dock_control.Q1.6",
+   "dock_control.Q1.7",
+   "dock_control.Q1.8",
+   "dock_control.D3.A",
+   "dock_control.J2.1",
+   "dock_control.J2.2",
+   "dock_pins.X1.CENTRE"
+  ],
+  "ESTOP2_OK": [
+   "interlock.U1.D6",
+   "interlock.U5.B",
+   "interlock.R22.1",
+   "interlock.D10.IO1",
+   "interlock.J5.4",
+   "estop.X1.22"
+  ],
+  "FAN_PWM": [
+   "computer.X1.FAN_N",
+   "fan.X1.N"
+  ],
+  "FILTER_LED": [
+   "head.J9.2",
+   "head.R9.2",
+   "filter_eye.X1.A"
+  ],
+  "FILTER_OK": [
+   "interlock.U1.A6",
+   "interlock.R26.1",
+   "interlock.J7.7",
+   "head.J1.13",
+   "head.J9.3",
+   "ring.J1.13",
+   "ring.J4.7",
+   "filter_eye.X1.E"
+  ],
+  "GND": [
+   "interlock.J1.2",
+   "interlock.D1.2",
+   "interlock.R1.2",
+   "interlock.Q3.S",
+   "interlock.R5.2",
+   "interlock.D5.2",
+   "interlock.R7.2",
+   "interlock.C1.2",
+   "interlock.C2.2",
+   "interlock.C3.2",
+   "interlock.U3.GND",
+   "interlock.C4.2",
+   "interlock.U1.GND",
+   "interlock.U1.GND2",
+   "interlock.R10.2",
+   "interlock.R12.2",
+   "interlock.R14.2",
+   "interlock.R16.2",
+   "interlock.U4.GND",
+   "interlock.C5.2",
+   "interlock.R19.2",
+   "interlock.D7.2",
+   "interlock.J4.2",
+   "interlock.Q4.S",
+   "interlock.D8.2",
+   "interlock.D9.A1",
+   "interlock.C7.2",
+   "interlock.R20.2",
+   "interlock.U5.GND",
+   "interlock.R21.2",
+   "interlock.R22.2",
+   "interlock.R23.2",
+   "interlock.R24.2",
+   "interlock.R25.2",
+   "interlock.R26.2",
+   "interlock.U6.GND",
+   "interlock.U6.SA0",
+   "interlock.U7.GND",
+   "interlock.U7.A0",
+   "interlock.C8.2",
+   "interlock.C9.2",
+   "interlock.C10.2",
+   "interlock.C11.2",
+   "interlock.C12.2",
+   "interlock.D10.GND",
+   "interlock.D11.GND",
+   "interlock.J2.2",
+   "interlock.J3.2",
+   "interlock.J7.2",
+   "interlock.J8.1",
+   "interlock.J9.3",
+   "head.J1.1",
+   "head.J1.6",
+   "head.J1.9",
+   "head.J1.16",
+   "head.J1.17",
+   "head.J1.18",
+   "head.J1.19",
+   "head.J1.20",
+   "head.J20.1",
+   "head.J20.2",
+   "head.J20.3",
+   "head.J20.4",
+   "head.J20.5",
+   "head.J20.8",
+   "head.J20.13",
+   "head.J20.16",
+   "head.J20.17",
+   "head.J20.18",
+   "head.J20.19",
+   "head.C5.2",
+   "head.R10.2",
+   "head.U2.GND",
+   "head.C1.2",
+   "head.D2.2",
+   "head.R2.2",
+   "head.J2.3",
+   "head.J2.4",
+   "head.J3.2",
+   "head.J4.4",
+   "head.D1.GND",
+   "head.J5.2",
+   "head.C2.2",
+   "head.J6.3",
+   "head.R3.2",
+   "head.J7.3",
+   "head.R4.2",
+   "head.U1.GND",
+   "head.R6.2",
+   "head.C3.2",
+   "head.J9.4",
+   "head.TH1.2",
+   "head.C4.2",
+   "ring.J1.1",
+   "ring.J1.6",
+   "ring.J1.9",
+   "ring.J1.16",
+   "ring.J1.17",
+   "ring.J1.18",
+   "ring.J1.19",
+   "ring.J1.20",
+   "ring.J20.1",
+   "ring.J20.2",
+   "ring.J20.3",
+   "ring.J20.4",
+   "ring.J20.5",
+   "ring.J20.8",
+   "ring.J20.13",
+   "ring.J20.16",
+   "ring.J20.17",
+   "ring.J20.18",
+   "ring.J20.19",
+   "ring.J2.2",
+   "ring.J3.2",
+   "ring.J4.2",
+   "ring.J5.1",
+   "ring.J5.8",
+   "ring.J6.4",
+   "ring.J7.2",
+   "ring.C1.2",
+   "ring.U1.GND",
+   "ring.U2.GND",
+   "ring.U2.A0",
+   "ring.U2.A1",
+   "ring.U2.A2",
+   "ring.J8.2",
+   "ring.J9.2",
+   "ring.J10.2",
+   "ring.J11.2",
+   "ring.J12.2",
+   "ring.J13.2",
+   "ring.J14.2",
+   "ring.J15.2",
+   "ring.J16.2",
+   "ring.J17.2",
+   "ring.U3.GND",
+   "ring.R5.2",
+   "ring.C2.2",
+   "ring.C3.2",
+   "ring.D2.GND",
+   "contact.RING.OUTER",
+   "contact.D1.2",
+   "contact.U1.GND",
+   "contact.R1.2",
+   "contact.J1.2",
+   "dock_control.J1.2",
+   "dock_control.D1.2",
+   "dock_control.U1.GND",
+   "dock_control.C1.2",
+   "dock_control.C2.2",
+   "dock_control.U2.GND",
+   "dock_control.R6.2",
+   "dock_control.C3.2",
+   "dock_control.R8.2",
+   "dock_control.J2.3",
+   "dock_control.J2.4",
+   "bms.X1.PM",
+   "sys_buck.X1.GND",
+   "computer.X1.GND",
+   "projector.X1.GND",
+   "projector.X1.GND2",
+   "beam_camera.X1.GND",
+   "tilt_driver.X1.GND",
+   "tilt_driver.X1.GND2",
+   "tilt_encoder.X1.GND",
+   "pan_driver.X1.GND",
+   "pan_driver.X1.GND2",
+   "pan_motor.X1.GND",
+   "imu.X1.GND",
+   "tof0.X1.GND",
+   "tof1.X1.GND",
+   "tof2.X1.GND",
+   "tof3.X1.GND",
+   "tof4.X1.GND",
+   "tof5.X1.GND",
+   "tof6.X1.GND",
+   "tof7.X1.GND",
+   "filter_eye.X1.K",
+   "battery_ntc.X1.2",
+   "charge_stat.X1.2",
+   "dock_pins.X1.OUTER",
+   "dock_pins.X1.SW2",
+   "charger.X1.N"
+  ],
+  "HEAD_T": [
+   "interlock.U1.A4",
+   "interlock.R30.1",
+   "interlock.J7.8",
+   "head.J1.14",
+   "head.TH1.1",
+   "ring.J1.14",
+   "ring.J4.8"
+  ],
+  "IMU_CS": [
+   "ring.U1.D3",
+   "ring.J16.6",
+   "imu.X1.CS"
+  ],
+  "IMU_MISO": [
+   "ring.U1.D9",
+   "ring.J16.5",
+   "imu.X1.MISO"
+  ],
+  "IMU_MOSI": [
+   "ring.U1.D10",
+   "ring.J16.4",
+   "imu.X1.MOSI"
+  ],
+  "IMU_SCK": [
+   "ring.U1.D8",
+   "ring.J16.3",
+   "imu.X1.SCK"
+  ],
+  "IMU_TX": [
+   "ring.J5.7",
+   "ring.U1.D2",
+   "computer.X1.GPIO13"
+  ],
+  "IR_K": [
+   "ring.L1.1",
+   "ring.J18.2",
+   "lamps.X1.K"
+  ],
+  "IR_P": [
+   "ring.U3.SET",
+   "ring.R4.2",
+   "ring.J18.1",
+   "lamps.X1.A"
+  ],
+  "KEY_RUN": [
+   "interlock.D4.A1",
+   "interlock.D5.1",
+   "interlock.R7.1",
+   "interlock.U1.D8",
+   "interlock.J6.2",
+   "key.X1.NC1"
+  ],
+  "L5V": [
+   "head.U2.VOUT",
+   "head.C1.1",
+   "head.D2.1",
+   "head.R1.1",
+   "head.J2.1",
+   "head.J2.2",
+   "projector.X1.VBUS",
+   "projector.X1.VBUS2"
+  ],
+  "LASER_ON_N": [
+   "interlock.U1.D10",
+   "interlock.J7.9",
+   "head.J1.15",
+   "head.R1.2",
+   "head.R2.1",
+   "head.J3.1",
+   "ring.J1.15",
+   "ring.J4.9",
+   "projector.X1.POWER_OFF"
+  ],
+  "LASER_V": [
+   "interlock.K1.no2b",
+   "interlock.D7.1",
+   "interlock.J4.1",
+   "interlock.U7.IN3P",
+   "interlock.U7.IN3N",
+   "head.J1.2",
+   "head.J1.3",
+   "head.J1.4",
+   "head.J1.5",
+   "head.C5.1",
+   "head.R10.1",
+   "head.U2.VIN",
+   "ring.J1.2",
+   "ring.J1.3",
+   "ring.J1.4",
+   "ring.J1.5",
+   "ring.J2.1"
+  ],
+  "LINK_RX": [
+   "interlock.U1.D0",
+   "interlock.D11.IO3",
+   "interlock.J8.3",
+   "computer.X1.GPIO14"
+  ],
+  "LINK_TX": [
+   "interlock.U1.D1",
+   "interlock.D11.IO4",
+   "interlock.J8.2",
+   "computer.X1.GPIO15"
+  ],
+  "NODE_RX": [
+   "ring.J5.6",
+   "ring.U1.D7",
+   "computer.X1.GPIO12"
+  ],
+  "NODE_TX": [
+   "interlock.U1.D12",
+   "interlock.D10.IO4",
+   "interlock.J7.10",
+   "ring.J4.10",
+   "ring.U1.D6"
+  ],
+  "PACK_F": [
+   "interlock.J1.1",
+   "interlock.D1.1",
+   "interlock.Q1.5",
+   "interlock.Q1.6",
+   "interlock.Q1.7",
+   "interlock.Q1.8",
+   "contact.U1.CATHODE",
+   "contact.Q1.D",
+   "contact.J1.1",
+   "fuse.X1.2",
+   "bms.X1.BP",
+   "bms.X1.PP"
+  ],
+  "PAN_ENC_CLK": [
+   "pan_driver.X1.BP",
+   "pan_motor.X1.CLK"
+  ],
+  "PAN_ENC_CS": [
+   "pan_driver.X1.AP",
+   "pan_motor.X1.CS"
+  ],
+  "PAN_ENC_MISO": [
+   "pan_driver.X1.ZP",
+   "pan_motor.X1.MISO"
+  ],
+  "PAN_RX": [
+   "ring.J5.3",
+   "ring.J17.4",
+   "computer.X1.GPIO5",
+   "pan_driver.X1.TX"
+  ],
+  "PAN_TX": [
+   "ring.J5.2",
+   "ring.J17.3",
+   "computer.X1.GPIO4",
+   "pan_driver.X1.RX"
+  ],
+  "PAN_U": [
+   "pan_driver.X1.U",
+   "pan_motor.X1.U"
+  ],
+  "PAN_V": [
+   "pan_driver.X1.V",
+   "pan_motor.X1.V"
+  ],
+  "PAN_W": [
+   "pan_driver.X1.W",
+   "pan_motor.X1.W"
+  ],
+  "PDK_A": [
+   "head.J6.2",
+   "head.R3.1",
+   "head.U1.INA_P",
+   "photodiode_a.X1.A"
+  ],
+  "PDK_B": [
+   "head.J7.2",
+   "head.R4.1",
+   "head.U1.INB_P",
+   "photodiode_b.X1.A"
+  ],
+  "PD_A": [
+   "interlock.U1.A0",
+   "interlock.D11.IO1",
+   "interlock.J7.3",
+   "head.J1.8",
+   "head.R7.2",
+   "ring.J1.8",
+   "ring.J4.3"
+  ],
+  "PD_B": [
+   "interlock.U1.A5",
+   "interlock.D11.IO2",
+   "interlock.J7.4",
+   "head.J1.10",
+   "head.R8.2",
+   "ring.J1.10",
+   "ring.J4.4"
+  ],
+  "SEAT_SW": [
+   "dock_control.Q2.S",
+   "dock_control.J2.6",
+   "dock_pins.X1.SW1"
+  ],
+  "TILT_ENC_A": [
+   "tilt_driver.X1.AP",
+   "tilt_encoder.X1.A"
+  ],
+  "TILT_ENC_B": [
+   "tilt_driver.X1.BP",
+   "tilt_encoder.X1.B"
+  ],
+  "TILT_ENC_Z": [
+   "tilt_driver.X1.ZP",
+   "tilt_encoder.X1.Z"
+  ],
+  "TILT_RX": [
+   "head.J20.7",
+   "head.J5.4",
+   "ring.J20.7",
+   "ring.J5.5",
+   "computer.X1.GPIO9",
+   "tilt_driver.X1.TX"
+  ],
+  "TILT_TX": [
+   "head.J20.6",
+   "head.J5.3",
+   "ring.J20.6",
+   "ring.J5.4",
+   "computer.X1.GPIO8",
+   "tilt_driver.X1.RX"
+  ],
+  "TILT_U": [
+   "tilt_driver.X1.U",
+   "tilt_motor.X1.U"
+  ],
+  "TILT_V": [
+   "tilt_driver.X1.V",
+   "tilt_motor.X1.V"
+  ],
+  "TILT_W": [
+   "tilt_driver.X1.W",
+   "tilt_motor.X1.W"
+  ],
+  "TOF0_SCL": [
+   "ring.U2.SC0",
+   "ring.J8.4",
+   "tof0.X1.SCL"
+  ],
+  "TOF0_SDA": [
+   "ring.U2.SD0",
+   "ring.J8.3",
+   "tof0.X1.SDA"
+  ],
+  "TOF1_SCL": [
+   "ring.U2.SC1",
+   "ring.J9.4",
+   "tof1.X1.SCL"
+  ],
+  "TOF1_SDA": [
+   "ring.U2.SD1",
+   "ring.J9.3",
+   "tof1.X1.SDA"
+  ],
+  "TOF2_SCL": [
+   "ring.U2.SC2",
+   "ring.J10.4",
+   "tof2.X1.SCL"
+  ],
+  "TOF2_SDA": [
+   "ring.U2.SD2",
+   "ring.J10.3",
+   "tof2.X1.SDA"
+  ],
+  "TOF3_SCL": [
+   "ring.U2.SC3",
+   "ring.J11.4",
+   "tof3.X1.SCL"
+  ],
+  "TOF3_SDA": [
+   "ring.U2.SD3",
+   "ring.J11.3",
+   "tof3.X1.SDA"
+  ],
+  "TOF4_SCL": [
+   "ring.U2.SC4",
+   "ring.J12.4",
+   "tof4.X1.SCL"
+  ],
+  "TOF4_SDA": [
+   "ring.U2.SD4",
+   "ring.J12.3",
+   "tof4.X1.SDA"
+  ],
+  "TOF5_SCL": [
+   "ring.U2.SC5",
+   "ring.J13.4",
+   "tof5.X1.SCL"
+  ],
+  "TOF5_SDA": [
+   "ring.U2.SD5",
+   "ring.J13.3",
+   "tof5.X1.SDA"
+  ],
+  "TOF6_SCL": [
+   "ring.U2.SC6",
+   "ring.J14.4",
+   "tof6.X1.SCL"
+  ],
+  "TOF6_SDA": [
+   "ring.U2.SD6",
+   "ring.J14.3",
+   "tof6.X1.SDA"
+  ],
+  "TOF7_SCL": [
+   "ring.U2.SC7",
+   "ring.J15.4",
+   "tof7.X1.SCL"
+  ],
+  "TOF7_SDA": [
+   "ring.U2.SD7",
+   "ring.J15.3",
+   "tof7.X1.SDA"
+  ],
+  "VDOCK": [
+   "interlock.R15.1",
+   "interlock.J9.1",
+   "contact.RING.CENTRE",
+   "contact.D1.1",
+   "contact.U1.ANODE",
+   "contact.U1.EN",
+   "contact.Q1.S",
+   "contact.C1.2",
+   "contact.R1.1",
+   "contact.J1.3"
+  ],
+  "VENC_PAN": [
+   "pan_driver.X1.5V",
+   "pan_motor.X1.VCC",
+   "pan_motor.X1.MOSI"
+  ],
+  "VENC_TILT": [
+   "tilt_driver.X1.5V",
+   "tilt_encoder.X1.VCC"
+  ],
+  "VKEY": [
+   "interlock.R6.2",
+   "interlock.J6.1",
+   "key.X1.COM1"
+  ],
+  "VMOT": [
+   "interlock.F3.2",
+   "interlock.J3.1",
+   "head.J20.9",
+   "head.J20.10",
+   "head.J20.11",
+   "head.J20.12",
+   "head.J5.1",
+   "head.C2.1",
+   "ring.J20.9",
+   "ring.J20.10",
+   "ring.J20.11",
+   "ring.J20.12",
+   "ring.J3.1",
+   "ring.J17.1",
+   "ring.U3.VIN",
+   "ring.R4.1",
+   "ring.D1.K",
+   "ring.C2.1",
+   "tilt_driver.X1.VBUS",
+   "pan_driver.X1.VBUS"
+  ],
+  "VSYS_F": [
+   "interlock.F1.2",
+   "interlock.J2.1",
+   "sys_buck.X1.VIN"
+  ],
+  "contact/CHG_C": [
+   "contact.U1.VCAP",
+   "contact.C1.1"
+  ],
+  "contact/CHG_G": [
+   "contact.U1.GATE",
+   "contact.Q1.G"
+  ],
+  "dock_control/5V_DOCK": [
+   "dock_control.U1.OUT",
+   "dock_control.C2.1",
+   "dock_control.U2.VCC",
+   "dock_control.R3.1",
+   "dock_control.R4.1",
+   "dock_control.R7.1"
+  ],
+  "dock_control/CHG_F": [
+   "dock_control.F1.2",
+   "dock_control.D1.1",
+   "dock_control.Q1.1",
+   "dock_control.Q1.2",
+   "dock_control.Q1.3",
+   "dock_control.R1.1",
+   "dock_control.D2.1",
+   "dock_control.U1.IN",
+   "dock_control.C1.1"
+  ],
+  "dock_control/DOCK_D": [
+   "dock_control.R2.2",
+   "dock_control.Q2.D"
+  ],
+  "dock_control/DOCK_G": [
+   "dock_control.Q1.4",
+   "dock_control.R1.2",
+   "dock_control.D2.2",
+   "dock_control.R2.1"
+  ],
+  "dock_control/ID_GOOD": [
+   "dock_control.Q2.G",
+   "dock_control.U2.OUT1",
+   "dock_control.U2.OUT2",
+   "dock_control.R7.2",
+   "dock_control.C3.1"
+  ],
+  "dock_control/ID_HIGH": [
+   "dock_control.U2.IN2P",
+   "dock_control.R4.2",
+   "dock_control.R5.1"
+  ],
+  "dock_control/ID_LOW": [
+   "dock_control.U2.IN1N",
+   "dock_control.R5.2",
+   "dock_control.R6.1"
+  ],
+  "dock_control/LED_K": [
+   "dock_control.D3.K",
+   "dock_control.R8.1"
+  ],
+  "head/PD_AO": [
+   "head.U1.OUTA",
+   "head.R7.1"
+  ],
+  "head/PD_BO": [
+   "head.U1.OUTB",
+   "head.R8.1"
+  ],
+  "head/PD_REF": [
+   "head.U1.INA_N",
+   "head.U1.INB_N",
+   "head.R5.2",
+   "head.R6.1",
+   "head.C3.1"
+  ],
+  "interlock/COIL_N": [
+   "interlock.K1.coil_n",
+   "interlock.Q4.D",
+   "interlock.D8.1"
+  ],
+  "interlock/COIL_OK": [
+   "interlock.U1.D7",
+   "interlock.R13.2",
+   "interlock.R14.1"
+  ],
+  "interlock/DOCK_V": [
+   "interlock.U1.A2",
+   "interlock.R15.2",
+   "interlock.R16.1"
+  ],
+  "interlock/GATE_OUT": [
+   "interlock.U4.EN",
+   "interlock.U5.Y",
+   "interlock.R24.1"
+  ],
+  "interlock/I2C_SCL": [
+   "interlock.U1.D5",
+   "interlock.U6.SCL",
+   "interlock.U7.SCL",
+   "interlock.R28.1"
+  ],
+  "interlock/I2C_SDA": [
+   "interlock.U1.D4",
+   "interlock.U6.SDA",
+   "interlock.U7.SDA",
+   "interlock.R27.1"
+  ],
+  "interlock/KEY_ARM": [
+   "interlock.U1.D2",
+   "interlock.R11.2",
+   "interlock.R12.1"
+  ],
+  "interlock/LAS_CT": [
+   "interlock.U4.CT",
+   "interlock.C5.1"
+  ],
+  "interlock/LAS_M": [
+   "interlock.K1.no1b",
+   "interlock.K1.no2a"
+  ],
+  "interlock/LAS_Q": [
+   "interlock.U4.QOD",
+   "interlock.R17.2"
+  ],
+  "interlock/LAS_S": [
+   "interlock.R18.2",
+   "interlock.K1.no1a",
+   "interlock.U7.IN2N"
+  ],
+  "interlock/LAS_SW": [
+   "interlock.U4.VOUT",
+   "interlock.R17.1",
+   "interlock.R18.1",
+   "interlock.U7.IN2P"
+  ],
+  "interlock/LED_BEAT": [
+   "interlock.U1.D13",
+   "interlock.D6.A"
+  ],
+  "interlock/LED_K": [
+   "interlock.D6.K",
+   "interlock.R10.1"
+  ],
+  "interlock/PULSE": [
+   "interlock.U1.D9",
+   "interlock.C6.1"
+  ],
+  "interlock/PUMP": [
+   "interlock.Q4.G",
+   "interlock.D9.K2",
+   "interlock.C7.1",
+   "interlock.R20.1"
+  ],
+  "interlock/PUMP_AC": [
+   "interlock.C6.2",
+   "interlock.D9.COM"
+  ],
+  "interlock/RELAY_NC": [
+   "interlock.U1.A7",
+   "interlock.K1.nc1b",
+   "interlock.R19.1"
+  ],
+  "interlock/REV_G": [
+   "interlock.Q1.4",
+   "interlock.R1.1",
+   "interlock.D2.2"
+  ],
+  "interlock/SOLID": [
+   "interlock.U1.D11",
+   "interlock.U5.A",
+   "interlock.R21.1"
+  ],
+  "interlock/SYS_D": [
+   "interlock.R4.2",
+   "interlock.Q3.D"
+  ],
+  "interlock/SYS_G": [
+   "interlock.Q2.4",
+   "interlock.R3.2",
+   "interlock.D3.2",
+   "interlock.R4.1"
+  ],
+  "interlock/SYS_HOLD": [
+   "interlock.D4.A2",
+   "interlock.U1.D3"
+  ],
+  "interlock/SYS_ON": [
+   "interlock.Q3.G",
+   "interlock.D4.K",
+   "interlock.R5.1"
+  ],
+  "interlock/VLAS_F": [
+   "interlock.F2.2",
+   "interlock.C2.1",
+   "interlock.U4.VIN",
+   "interlock.C9.1"
+  ],
+  "interlock/VPACK": [
+   "interlock.Q1.1",
+   "interlock.Q1.2",
+   "interlock.Q1.3",
+   "interlock.D2.1",
+   "interlock.R2.1",
+   "interlock.U7.IN1P"
+  ],
+  "interlock/VPACK_S": [
+   "interlock.R2.2",
+   "interlock.Q2.1",
+   "interlock.Q2.2",
+   "interlock.Q2.3",
+   "interlock.R3.1",
+   "interlock.D3.1",
+   "interlock.R6.1",
+   "interlock.U7.IN1N"
+  ],
+  "interlock/VSAFE_F": [
+   "interlock.F4.2",
+   "interlock.C3.1",
+   "interlock.U3.VIN"
+  ],
+  "interlock/VSW": [
+   "interlock.Q2.5",
+   "interlock.Q2.6",
+   "interlock.Q2.7",
+   "interlock.Q2.8",
+   "interlock.F1.1",
+   "interlock.F2.1",
+   "interlock.F3.1",
+   "interlock.F4.1",
+   "interlock.C1.1"
+  ],
+  "ring/IR_PWM": [
+   "ring.U1.D0",
+   "ring.U3.CTRL",
+   "ring.R5.1"
+  ],
+  "ring/IR_SW": [
+   "ring.U3.SW",
+   "ring.L1.2",
+   "ring.D1.A"
+  ],
+  "ring/NODE_SCL": [
+   "ring.U1.D5",
+   "ring.U2.SCL",
+   "ring.R2.1"
+  ],
+  "ring/NODE_SDA": [
+   "ring.U1.D4",
+   "ring.U2.SDA",
+   "ring.R1.1"
+  ],
+  "ring/TOF_RST": [
+   "ring.U1.D1",
+   "ring.U2.RESET",
+   "ring.R3.1"
+  ]
+ },
+ "touch_when_docked": [
+  [
+   "dock_pins.X1.CENTRE",
+   "contact.RING.CENTRE"
+  ],
+  [
+   "dock_pins.X1.INNER",
+   "contact.RING.INNER"
+  ],
+  [
+   "dock_pins.X1.OUTER",
+   "contact.RING.OUTER"
+  ]
+ ],
+ "spliced": [
+  [
+   "charge_stat.X1.2",
+   "battery_ntc.X1.2"
+  ]
+ ],
+ "cables": {
+  "W01": {
+   "name": "Main fuse to the protection board",
+   "from": "fuse.X1",
+   "to": "bms.X1",
+   "length_mm": 170,
+   "nets": [
+    "PACK_F"
+   ]
+  },
+  "W49": {
+   "name": "Battery plus to the main fuse",
+   "from": "pack.X1",
+   "to": "fuse.X1",
+   "length_mm": 60,
+   "nets": [
+    "CELL_4"
+   ]
+  },
+  "W02": {
+   "name": "Battery minus",
+   "from": "pack.X1",
+   "to": "bms.X1",
+   "length_mm": 220,
+   "nets": [
+    "CELL_0"
+   ]
+  },
+  "W03": {
+   "name": "Cell taps",
+   "from": "pack.X1",
+   "to": "bms.X1",
+   "length_mm": 350,
+   "nets": [
+    "CELL_1",
+    "CELL_2",
+    "CELL_3"
+   ]
+  },
+  "W04": {
+   "name": "Charging lead",
+   "from": "contact.J1",
+   "to": "bms.X1",
+   "length_mm": 570,
+   "nets": [
+    "PACK_F",
+    "GND"
+   ]
+  },
+  "W50": {
+   "name": "Dock voltage sense",
+   "from": "contact.J1",
+   "to": "interlock.J9",
+   "length_mm": 480,
+   "nets": [
+    "VDOCK"
+   ]
+  },
+  "W51": {
+   "name": "Dock identity",
+   "from": "contact.J1",
+   "to": "charge_stat.X1",
+   "length_mm": 280,
+   "nets": [
+    "DOCK_ID"
+   ]
+  },
+  "W05": {
+   "name": "Supply to the safety board",
+   "from": "bms.X1",
+   "to": "interlock.J1",
+   "length_mm": 150,
+   "nets": [
+    "PACK_F",
+    "GND"
+   ]
+  },
+  "W06": {
+   "name": "Battery temperature",
+   "from": "battery_ntc.X1",
+   "to": "interlock.J9",
+   "length_mm": 260,
+   "nets": [
+    "BAT_T",
+    "GND"
+   ]
+  },
+  "W07": {
+   "name": "Battery feed to the computer's supply",
+   "from": "interlock.J2",
+   "to": "sys_buck.X1",
+   "length_mm": 220,
+   "nets": [
+    "VSYS_F",
+    "GND"
+   ]
+  },
+  "W08": {
+   "name": "Motor supply",
+   "from": "interlock.J3",
+   "to": "ring.J3",
+   "length_mm": 1020,
+   "nets": [
+    "VMOT",
+    "GND"
+   ]
+  },
+  "W09": {
+   "name": "Laser supply",
+   "from": "interlock.J4",
+   "to": "ring.J2",
+   "length_mm": 1020,
+   "nets": [
+    "LASER_V",
+    "GND"
+   ]
+  },
+  "W10": {
+   "name": "Safety signals from the head",
+   "from": "interlock.J7",
+   "to": "ring.J4",
+   "length_mm": 1020,
+   "nets": [
+    "3V3_SAFE",
+    "GND",
+    "PD_A",
+    "PD_B",
+    "COVER_A",
+    "COVER_B",
+    "FILTER_OK",
+    "HEAD_T",
+    "LASER_ON_N",
+    "NODE_TX"
+   ]
+  },
+  "W11": {
+   "name": "Emergency stop",
+   "from": "interlock.J5",
+   "to": "estop.X1",
+   "length_mm": 950,
+   "nets": [
+    "ARM_5V",
+    "COIL_P",
+    "ARM_5V",
+    "ESTOP2_OK"
+   ]
+  },
+  "W12": {
+   "name": "Key switch",
+   "from": "interlock.J6",
+   "to": "key.X1",
+   "length_mm": 570,
+   "nets": [
+    "VKEY",
+    "KEY_RUN",
+    "5V_SAFE",
+    "ARM_5V"
+   ]
+  },
+  "W13": {
+   "name": "Heartbeat link",
+   "from": "interlock.J8",
+   "to": "computer.X1",
+   "length_mm": 180,
+   "nets": [
+    "GND",
+    "LINK_TX",
+    "LINK_RX"
+   ]
+  },
+  "W14": {
+   "name": "5 V to the computer",
+   "from": "sys_buck.X1",
+   "to": "computer.X1",
+   "length_mm": 120,
+   "nets": [
+    "5V_SYS",
+    "5V_SYS",
+    "GND",
+    "GND"
+   ]
+  },
+  "W15": {
+   "name": "5 V to the camera ring",
+   "from": "sys_buck.X1",
+   "to": "ring.J7",
+   "length_mm": 890,
+   "nets": [
+    "5V_SYS",
+    "GND"
+   ]
+  },
+  "W16": {
+   "name": "Serial ports to the ring",
+   "from": "computer.X1",
+   "to": "ring.J5",
+   "length_mm": 940,
+   "nets": [
+    "GND",
+    "PAN_TX",
+    "PAN_RX",
+    "TILT_TX",
+    "TILT_RX",
+    "NODE_RX",
+    "IMU_TX",
+    "GND"
+   ]
+  },
+  "W17": {
+   "name": "Video to the ring",
+   "from": "computer.X1",
+   "to": "pan_flex_video",
+   "length_mm": 910,
+   "nets": [
+    "HDMI"
+   ]
+  },
+  "W18": {
+   "name": "Beam camera data",
+   "from": "computer.X1",
+   "to": "ring.J6",
+   "length_mm": 980,
+   "nets": [
+    "CAM_DM",
+    "CAM_DP",
+    "GND"
+   ]
+  },
+  "W19": {
+   "name": "Ring camera data",
+   "from": "computer.X1",
+   "to": "camera_hub",
+   "length_mm": 850,
+   "nets": [
+    "CSI"
+   ]
+  },
+  "W20": {
+   "name": "Ribbon S: laser and safety",
+   "from": "ring.J1",
+   "to": "head.J1",
+   "length_mm": 800,
+   "nets": [
+    "3V3_SAFE",
+    "COVER_A",
+    "COVER_B",
+    "FILTER_OK",
+    "GND",
+    "HEAD_T",
+    "LASER_ON_N",
+    "LASER_V",
+    "PD_A",
+    "PD_B"
+   ]
+  },
+  "W48": {
+   "name": "Ribbon W: motors and camera",
+   "from": "ring.J20",
+   "to": "head.J20",
+   "length_mm": 800,
+   "nets": [
+    "5V_SYS",
+    "CAM_DM",
+    "CAM_DP",
+    "GND",
+    "TILT_RX",
+    "TILT_TX",
+    "VMOT"
+   ]
+  },
+  "W21": {
+   "name": "Ribbon V: video",
+   "from": "pan_flex_video",
+   "to": "projector.X1",
+   "length_mm": 800,
+   "nets": [
+    "HDMI"
+   ]
+  },
+  "W22": {
+   "name": "Projector supply",
+   "from": "head.J2",
+   "to": "projector.X1",
+   "length_mm": 90,
+   "nets": [
+    "L5V",
+    "L5V",
+    "GND",
+    "GND"
+   ]
+  },
+  "W23": {
+   "name": "Projector control",
+   "from": "head.J3",
+   "to": "projector.X1",
+   "length_mm": 90,
+   "nets": [
+    "LASER_ON_N",
+    "GND"
+   ]
+  },
+  "W24": {
+   "name": "Beam camera",
+   "from": "head.J4",
+   "to": "beam_camera.X1",
+   "length_mm": 120,
+   "nets": [
+    "5V_SYS",
+    "CAM_DM",
+    "CAM_DP",
+    "GND"
+   ]
+  },
+  "W25": {
+   "name": "Tilt driver",
+   "from": "head.J5",
+   "to": "tilt_driver.X1",
+   "length_mm": 80,
+   "nets": [
+    "VMOT",
+    "GND",
+    "TILT_TX",
+    "TILT_RX"
+   ]
+  },
+  "W26": {
+   "name": "Tilt motor phases",
+   "from": "tilt_driver.X1",
+   "to": "tilt_motor.X1",
+   "length_mm": 200,
+   "nets": [
+    "TILT_U",
+    "TILT_V",
+    "TILT_W"
+   ]
+  },
+  "W27": {
+   "name": "Tilt encoder",
+   "from": "tilt_driver.X1",
+   "to": "tilt_encoder.X1",
+   "length_mm": 270,
+   "nets": [
+    "VENC_TILT",
+    "GND",
+    "TILT_ENC_A",
+    "TILT_ENC_B",
+    "TILT_ENC_Z"
+   ]
+  },
+  "W28": {
+   "name": "Photodiode A",
+   "from": "head.J6",
+   "to": "photodiode_a.X1",
+   "length_mm": 120,
+   "nets": [
+    "3V3_SAFE",
+    "PDK_A"
+   ]
+  },
+  "W29": {
+   "name": "Photodiode B",
+   "from": "head.J7",
+   "to": "photodiode_b.X1",
+   "length_mm": 120,
+   "nets": [
+    "3V3_SAFE",
+    "PDK_B"
+   ]
+  },
+  "W30": {
+   "name": "Cover switches",
+   "from": "head.J8",
+   "to": "cover.X1",
+   "length_mm": 110,
+   "nets": [
+    "3V3_SAFE",
+    "COVER_A",
+    "COVER_B"
+   ]
+  },
+  "W31": {
+   "name": "Filter sensor",
+   "from": "head.J9",
+   "to": "filter_eye.X1",
+   "length_mm": 120,
+   "nets": [
+    "3V3_SAFE",
+    "FILTER_LED",
+    "FILTER_OK",
+    "GND"
+   ]
+  },
+  "W32": {
+   "name": "Distance sensor 0",
+   "from": "ring.J8",
+   "to": "tof0.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF0_SDA",
+    "TOF0_SCL"
+   ]
+  },
+  "W33": {
+   "name": "Distance sensor 1",
+   "from": "ring.J9",
+   "to": "tof1.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF1_SDA",
+    "TOF1_SCL"
+   ]
+  },
+  "W34": {
+   "name": "Distance sensor 2",
+   "from": "ring.J10",
+   "to": "tof2.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF2_SDA",
+    "TOF2_SCL"
+   ]
+  },
+  "W35": {
+   "name": "Distance sensor 3",
+   "from": "ring.J11",
+   "to": "tof3.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF3_SDA",
+    "TOF3_SCL"
+   ]
+  },
+  "W36": {
+   "name": "Distance sensor 4",
+   "from": "ring.J12",
+   "to": "tof4.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF4_SDA",
+    "TOF4_SCL"
+   ]
+  },
+  "W37": {
+   "name": "Distance sensor 5",
+   "from": "ring.J13",
+   "to": "tof5.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF5_SDA",
+    "TOF5_SCL"
+   ]
+  },
+  "W38": {
+   "name": "Distance sensor 6",
+   "from": "ring.J14",
+   "to": "tof6.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF6_SDA",
+    "TOF6_SCL"
+   ]
+  },
+  "W39": {
+   "name": "Distance sensor 7",
+   "from": "ring.J15",
+   "to": "tof7.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "GND",
+    "TOF7_SDA",
+    "TOF7_SCL"
+   ]
+  },
+  "W40": {
+   "name": "Motion sensor",
+   "from": "ring.J16",
+   "to": "imu.X1",
+   "length_mm": 110,
+   "nets": [
+    "3V3_NODE",
+    "GND",
+    "IMU_SCK",
+    "IMU_MOSI",
+    "IMU_MISO",
+    "IMU_CS"
+   ]
+  },
+  "W41": {
+   "name": "Pan driver",
+   "from": "ring.J17",
+   "to": "pan_driver.X1",
+   "length_mm": 80,
+   "nets": [
+    "VMOT",
+    "GND",
+    "PAN_TX",
+    "PAN_RX"
+   ]
+  },
+  "W42": {
+   "name": "Pan motor and its encoder",
+   "from": "pan_driver.X1",
+   "to": "pan_motor.X1",
+   "length_mm": 150,
+   "nets": [
+    "PAN_U",
+    "PAN_V",
+    "PAN_W",
+    "VENC_PAN",
+    "GND",
+    "PAN_ENC_CS",
+    "PAN_ENC_CLK",
+    "PAN_ENC_MISO"
+   ]
+  },
+  "W43": {
+   "name": "Infrared lamps",
+   "from": "ring.J18",
+   "to": "lamps.X1",
+   "length_mm": 250,
+   "nets": [
+    "IR_P",
+    "IR_K"
+   ]
+  },
+  "W44": {
+   "name": "Fan",
+   "from": "computer.X1",
+   "to": "fan.X1",
+   "length_mm": 180,
+   "nets": [
+    "5V_SYS",
+    "FAN_PWM"
+   ]
+  },
+  "W45": {
+   "name": "Antenna",
+   "from": "computer.X1",
+   "to": "antenna",
+   "length_mm": 880,
+   "nets": [
+    "RF"
+   ]
+  },
+  "W46": {
+   "name": "Dock lead",
+   "from": "dock_control.J2",
+   "to": "dock_pins.X1",
+   "length_mm": 600,
+   "nets": [
+    "DOCK_OUT",
+    "DOCK_OUT",
+    "GND",
+    "GND",
+    "DOCK_ID",
+    "SEAT_SW"
+   ]
+  },
+  "W47": {
+   "name": "Charger lead",
+   "from": "charger.X1",
+   "to": "dock_control.J1",
+   "length_mm": 150,
+   "nets": [
+    "CHG_IN",
+    "GND"
+   ]
+  }
+ },
+ "power_states": [
+  {
+   "state": "Off, on the shelf",
+   "5V_SYS": 0.0,
+   "L5V": 0.0,
+   "5V_SAFE": 0.0,
+   "VMOT": 0.0,
+   "battery_w": 0.0,
+   "a_nominal": 0.0,
+   "a_low_battery": 0.0,
+   "hours": null,
+   "note": "key off; only the protection board's own trickle"
+  },
+  {
+   "state": "Docked, key off, charging",
+   "5V_SYS": 0.0,
+   "L5V": 0.0,
+   "5V_SAFE": 0.0,
+   "VMOT": 0.0,
+   "battery_w": 0.0,
+   "a_nominal": 0.0,
+   "a_low_battery": 0.0,
+   "hours": null,
+   "note": "the charger feeds the pack; every rail is off"
+  },
+  {
+   "state": "Idle, watching",
+   "5V_SYS": 8.7,
+   "L5V": 0.0,
+   "5V_SAFE": 0.61,
+   "VMOT": 2.0,
+   "battery_w": 12.4,
+   "a_nominal": 0.86,
+   "a_low_battery": 1.07,
+   "hours": 9.9,
+   "note": "key on run: no laser supply can exist"
+  },
+  {
+   "state": "Bench rig",
+   "5V_SYS": 5.71,
+   "L5V": 5.5,
+   "5V_SAFE": 1.1,
+   "VMOT": 2.0,
+   "battery_w": 15.8,
+   "a_nominal": 1.09,
+   "a_low_battery": 1.36,
+   "hours": 7.8,
+   "note": "from a bench supply, no ring cameras"
+  },
+  {
+   "state": "Gen 1, active sweep",
+   "5V_SYS": 14.6,
+   "L5V": 5.5,
+   "5V_SAFE": 1.1,
+   "VMOT": 4.0,
+   "battery_w": 27.6,
+   "a_nominal": 1.92,
+   "a_low_battery": 2.38,
+   "hours": 4.4,
+   "note": "everything on, laser drawing"
+  },
+  {
+   "state": "Worst minute",
+   "5V_SYS": 21.3,
+   "L5V": 6.5,
+   "5V_SAFE": 1.1,
+   "VMOT": 8.0,
+   "battery_w": 40.2,
+   "a_nominal": 2.79,
+   "a_low_battery": 3.46,
+   "hours": 3.0,
+   "note": "every load at its peak together; used to size wire and fuses"
+  },
+  {
+   "state": "Fault, latched off",
+   "5V_SYS": 10.1,
+   "L5V": 0.0,
+   "5V_SAFE": 0.61,
+   "VMOT": 2.4,
+   "battery_w": 14.3,
+   "a_nominal": 1.0,
+   "a_low_battery": 1.24,
+   "hours": 8.5,
+   "note": "laser supply open in two places; the computer keeps logging"
+  }
+ ]
+}

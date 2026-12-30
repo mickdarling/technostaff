@@ -1,0 +1,18 @@
+fault,stop button pressed,key turned to run,key turned to off,cover lifted,controller asks for off,"controller crashes, pins high","controller crashes, pins low",found_by
+none,off,off,off,off,off,off,off,
+solid-state switch shorted,off,off,off,off,off,off,off,voltage after the switch while the controller holds it off
+one relay contact welded,off,off,off,off,off,off,off,mirror contact stays open
+both relay contacts welded,off,off,off,off,off,POWER,off,mirror contact stays open
+relay coil transistor shorted,off,off,off,off,off,POWER,off,mirror contact opens before the pulses start
+gate chip output stuck high,off,off,off,off,off,off,off,voltage after the switch while the controller holds it off
+controller's switch line shorted high,off,off,off,off,off,off,off,voltage after the switch while the controller holds it off
+stop contact 1 welded,off,off,off,off,off,off,off,the two stop contacts disagree when the button is tried
+stop contact 2 welded,off,off,off,off,off,off,off,the two stop contacts disagree when the button is tried
+cover switch B stuck closed,off,off,off,off,off,off,off,the two cover switches disagree when the cover is lifted
+key pole 2 welded,off,off,off,off,off,off,off,arm signal present with the key on run
+wire to stop contact 1 cut,off,off,off,off,off,off,off,
+wire to stop contact 2 cut,off,off,off,off,off,off,off,
+wire to cover switch B cut,off,off,off,off,off,off,off,
+wire to key pole 2 cut,off,off,off,off,off,off,off,
+3.3 V supply lost,off,off,off,off,off,off,off,
+safety 5 V supply lost,off,off,off,off,off,off,off,

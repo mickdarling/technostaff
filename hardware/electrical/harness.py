@@ -1,0 +1,319 @@
+"""Every cable in the staff: what it joins, how thick, how long, and what is crimped on each end.
+
+Lengths are not typed in. Each cable has a route up the shaft, and the heights come from the CAD dimensions, so moving
+a part moves the cut length. The staff to order has the thermal spine; the plain shaft is worked out beside it.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+from cad.assembly import dims
+
+from .boards import BOARDS, NC, RIBBON_SAFE, RIBBON_WORK
+
+# AWG -> (ohm per metre at 20 C, outside diameter mm, grams per metre). Thin-wall hook-up wire, from makers' tables, by
+# estimate. The plugs set the limits: Micro-Fit takes 20 AWG up to 1.85 mm over the insulation, GH takes 26 to 30 AWG.
+WIRE = {16: (0.0132, 3.0, 19.0), 20: (0.0333, 1.8, 7.5), 22: (0.0530, 1.6, 5.0), 26: (0.1340, 1.0, 2.1),
+        28: (0.2130, 0.9, 1.5)}
+RIBBON_OHM_PER_M = 1.15  # one conductor of a 0.5 mm ribbon, 0.3 x 0.05 mm of copper
+RIBBON_STOCK_MM = 800  # sold in fixed lengths; it cannot be cut
+COLOURS = {"GND": "black", "PACK_F": "red", "CELL_4": "red", "CELL_0": "black", "VSYS_F": "red", "VMOT": "yellow",
+           "LASER_V": "violet", "L5V": "violet", "5V_SYS": "orange", "3V3_SAFE": "orange", "5V_SAFE": "orange",
+           "ARM_5V": "brown", "LASER_ON_N": "violet"}
+SPARE_COLOURS = ("white", "blue", "green", "grey", "white/blue", "white/green", "white/brown", "white/red")
+
+# connector family -> (part key of the housing for n ways, part key of the contact)
+PLUGS = {"mf": ("mf_hsg_{n}", "mf_contact"), "gh": ("gh_hsg_{n}", "gh_contact")}
+
+
+@dataclass(frozen=True)
+class End:
+    at: str  # board.ref, as in boards.py
+    how: str  # mf, gh, solder, or the part key of a ready-made plug
+    height: str  # name in heights()
+
+
+@dataclass(frozen=True)
+class Cable:
+    id: str
+    name: str
+    a: End
+    b: End
+    wires: tuple[tuple[str, int], ...]  # (net, AWG), one per conductor; empty for a ready-made cable
+    slack: int  # mm: service loop, bends and stripping, both ends together
+    part: str = ""  # a ready-made cable's key in the master parts list
+    od: float = 0.0  # outside diameter of a ready-made cable, mm
+    grams: float = 0.0  # the whole ready-made cable
+    group: str = "trunk"  # trunk: along the shaft; head; battery; ring; dock
+    strain: str = ""
+    note: str = ""
+    nets: tuple[str, ...] = field(default=())  # what a ready-made cable carries, for the netlist check
+    stock_mm: int = 0  # a ready-made cable comes in this length
+
+    def length(self, option: str = "spine") -> int:
+        """Cut length in mm, rounded up to the next centimetre."""
+        z = heights(option)
+        return int(math.ceil((abs(z[self.a.height] - z[self.b.height]) + self.slack) / 10.0) * 10)
+
+    def diameter(self) -> float:
+        """Of the tied bundle of its own conductors."""
+        if self.od:
+            return self.od
+        return math.sqrt(sum(WIRE[g][1] ** 2 for _, g in self.wires) / 0.75)
+
+    def mass(self, option: str = "spine") -> float:
+        """Grams, with its plugs."""
+        plugs = sum(0.35 * len(self.wires) if e.how in ("mf", "gh") else 0.0 for e in (self.a, self.b))
+        return self.grams + plugs + sum(WIRE[g][2] for _, g in self.wires) * self.length(option) / 1000
+
+
+def heights(option: str = "spine") -> dict[str, float]:
+    """Height above the floor of everything a cable can end at, mm."""
+    d = dims(option)
+    safety = d["safety_z"]
+    return {
+        "contact": d["tip_t"] + d["contact_t"], "cells": d["battery_z"] + d["battery_len"],
+        "pack_top": safety - 5, "bms": safety + 100, "board_low": safety + 16, "board_top": safety + 118,
+        "sys_buck": d["compute_z"] + 115, "cm5": d["compute_z"] + 40, "cm5_top": d["compute_z"] + 70,
+        "fan": d["compute_z"] + 180, "key": d["key_z"], "stop": d["stop_z"], "ring": d["tube_top_z"] + 30,
+        "hub": d["tube_top_z"] + 60, "imu": d["ring_z"] + 10, "tof": d["tof_z"], "lamps": d["ring_z"] - 9,
+        "pan": d["pan_z"] + 10, "head": d["head_z"] + 8, "camera": d["head_z"] + 31, "filter": d["tilt_z"] - 44,
+        "projector": d["tilt_z"] - 80, "tilt": d["tilt_z"], "cover": d["head_z"] + 6, "floor": 0.0, "box": 0.0,
+    }
+
+
+def _w(nets: str, gauge: int) -> tuple[tuple[str, int], ...]:
+    return tuple((n, gauge) for n in nets.split())
+
+
+HEAD10 = "3V3_SAFE GND PD_A PD_B COVER_A COVER_B FILTER_OK HEAD_T LASER_ON_N NODE_TX"
+SAFE_NOTE = "carries what the safety board trusts: keep it out of the computer's bundle"
+E = End
+
+CABLES: list[Cable] = [
+    # --- battery bay ---
+    Cable("W01", "Main fuse to the protection board", E("fuse.X1", "solder", "pack_top"), E("bms.X1", "solder", "bms"),
+          _w("PACK_F", 16), 60, group="battery", strain="tie at the top disc of the upper sled",
+          note="the blade fuse sits within 60 mm of the cells; push it in last"),
+    Cable("W49", "Battery plus to the main fuse", E("pack.X1", "solder", "pack_top"), E("fuse.X1", "solder", "pack_top"),
+          _w("CELL_4", 16), 60, group="battery", strain="sleeve the joint; nothing before the fuse may chafe",
+          note="the only unfused wire in the staff: keep it as short as it will go"),
+    Cable("W02", "Battery minus", E("pack.X1", "solder", "pack_top"), E("bms.X1", "solder", "bms"),
+          _w("CELL_0", 16), 110, group="battery", strain="tie at the top disc of the upper sled"),
+    Cable("W03", "Cell taps", E("pack.X1", "solder", "cells"), E("bms.X1", "solder", "bms"),
+          _w("CELL_1 CELL_2 CELL_3", 28), 90, group="battery", strain="in the flat back channel, taped",
+          note="connect last, lowest cell first; use the plug that comes with the protection board"),
+    Cable("W04", "Charging lead", E("contact.J1", "mf", "contact"), E("bms.X1", "solder", "bms"), _w("PACK_F GND", 20),
+          120, group="battery", strain="60 mm loop above the ferrule, so the ferrule comes off with the plug in reach"),
+    Cable("W50", "Dock voltage sense", E("contact.J1", "mf", "contact"), E("interlock.J9", "gh", "board_low"),
+          _w("VDOCK", 28), 120, group="battery", strain="with W04"),
+    Cable("W51", "Dock identity", E("contact.J1", "mf", "contact"), E("charge_stat.X1", "solder", "cells"),
+          _w("DOCK_ID", 28), 90, group="battery", strain="with W04",
+          note="ends at the thermostat between the cells; its other side joins the ground wire of W06"),
+    Cable("W05", "Supply to the safety board", E("bms.X1", "solder", "bms"), E("interlock.J1", "mf", "board_low"),
+          _w("PACK_F GND", 20), 60, group="battery", strain="tie to the sled web"),
+    Cable("W06", "Battery temperature", E("battery_ntc.X1", "solder", "cells"), E("interlock.J9", "gh", "board_low"),
+          _w("BAT_T GND", 28), 90, group="battery", strain="in the flat back channel, taped"),
+    # --- up the shaft ---
+    Cable("W07", "Battery feed to the computer's supply", E("interlock.J2", "mf", "board_top"),
+          E("sys_buck.X1", "solder", "sys_buck"), _w("VSYS_F GND", 20), 80,
+          strain="cable anchor in the compute sled's lower disc"),
+    Cable("W08", "Motor supply", E("interlock.J3", "mf", "board_top"), E("ring.J3", "mf", "ring"), _w("VMOT GND", 20),
+          120, strain="saddle ties at 700, 905, 1120 and 1300 mm"),
+    Cable("W09", "Laser supply", E("interlock.J4", "mf", "board_top"), E("ring.J2", "mf", "ring"),
+          _w("LASER_V GND", 20), 120, strain="own braided sleeve, full length; same ties as W08",
+          note="a separate sleeve, because a chafed motor wire touching this one would go round the interlock"),
+    Cable("W10", "Safety signals from the head", E("interlock.J7", "gh", "board_top"), E("ring.J4", "gh", "ring"),
+          _w(HEAD10, 28), 120, strain="same ties as W08", note=SAFE_NOTE),
+    Cable("W11", "Emergency stop", E("interlock.J5", "gh", "board_top"), E("estop.X1", "solder", "stop"),
+          _w("ARM_5V COIL_P ARM_5V ESTOP2_OK", 26), 130, strain="60 mm loop at the button",
+          note="four wires, two contacts; the two pairs are twisted apart from each other"),
+    Cable("W12", "Key switch", E("interlock.J6", "gh", "board_top"), E("key.X1", "solder", "key"),
+          _w("VKEY KEY_RUN 5V_SAFE ARM_5V", 26), 130, strain="60 mm loop at the switch"),
+    Cable("W13", "Heartbeat link", E("interlock.J8", "gh", "board_top"), E("computer.X1", "header", "cm5_top"),
+          _w("GND LINK_TX LINK_RX", 28), 90, strain="cable anchor in the compute sled's lower disc",
+          note="the computer end is a 0.1 inch female header"),
+    Cable("W14", "5 V to the computer", E("sys_buck.X1", "solder", "sys_buck"), E("computer.X1", "header", "cm5_top"),
+          _w("5V_SYS 5V_SYS GND GND", 22), 70, strain="tie to the sled web", note="two wires each way: 3.4 A"),
+    Cable("W15", "5 V to the camera ring", E("sys_buck.X1", "solder", "sys_buck"), E("ring.J7", "mf", "ring"),
+          _w("5V_SYS GND", 20), 120, strain="same ties as W08"),
+    Cable("W16", "Serial ports to the ring", E("computer.X1", "header", "cm5_top"), E("ring.J5", "gh", "ring"),
+          _w("GND PAN_TX PAN_RX TILT_TX TILT_RX NODE_RX IMU_TX GND", 28), 120, strain="same ties as W08"),
+    Cable("W17", "Video to the ring", E("computer.X1", "ready-made", "cm5_top"), E("pan_flex_video", "ready-made", "ring"),
+          (), 90, part="hdmi_slim", od=3.6, grams=28, strain="saddle ties; 25 mm bend radius at both plugs",
+          note="thin HDMI cable, sold as 3 ft; joins the 20-way ribbon at its plug-in end board", nets=("HDMI",), stock_mm=914),
+    Cable("W18", "Beam camera data", E("computer.X1", "header", "cm5"), E("ring.J6", "gh", "ring"),
+          _w("CAM_DM CAM_DP GND", 28), 130, strain="same ties as W08",
+          note="data pair twisted, 10 mm lay, with the ground; no 5 V, which comes from W15"),
+    Cable("W19", "Ring camera data", E("computer.X1", "ready-made", "cm5_top"), E("camera_hub", "ready-made", "hub"), (),
+          0, part="hdmi_slim", od=3.6, grams=28, strain="same ties as W08",
+          note="a second thin HDMI cable, used only as wire between two camera-ribbon adapters: a bare ribbon is not "
+               "advised past 0.5 m. Label both ends: it is not video", nets=("CSI",), stock_mm=914),
+    # --- through the turning joint ---
+    *[Cable(i, name, E(f"ring.{j}", "ribbon", "ring"), E(f"head.{j}", "ribbon", "head"), (), 610, part="ribbon_20",
+            od=0.0, grams=8, group="head", stock_mm=RIBBON_STOCK_MM,
+            strain="clamped at the pan housing floor and under the head base; 570 mm of it is the spiral",
+            note=f"20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends {colour}", nets=tuple(nets))
+      for i, name, j, nets, colour in (("W20", "Ribbon S: laser and safety", "J1", RIBBON_SAFE, "violet"),
+                                       ("W48", "Ribbon W: motors and camera", "J20", RIBBON_WORK, "yellow"))],
+    Cable("W21", "Ribbon V: video", E("pan_flex_video", "ribbon", "ring"), E("projector.X1", "ribbon", "head"),
+          (), 610, part="hdmi_ffc", od=0.0, grams=12, group="head", strain="lies on the other two all the way",
+          note="with its two plug-in end boards; its length limit at 720p60 is a bench test", nets=("HDMI",),
+          stock_mm=RIBBON_STOCK_MM),
+    # --- head ---
+    Cable("W22", "Projector supply", E("head.J2", "gh", "head"), E("projector.X1", "usb_c_tail", "projector"),
+          _w("L5V L5V GND GND", 26), 60, group="head", strain="tie to the cradle",
+          note="ends in a USB-C plug tail; two wires each way because the plugs at J2 carry 1 A a pin"),
+    Cable("W23", "Projector control", E("head.J3", "gh", "head"), E("projector.X1", "solder", "projector"),
+          _w("LASER_ON_N GND", 28), 60, group="head", strain="tie to the cradle"),
+    Cable("W24", "Beam camera", E("head.J4", "gh", "head"), E("beam_camera.X1", "camera plug", "camera"),
+          _w("5V_SYS CAM_DM CAM_DP GND", 28), 90, group="head", strain="tie to the camera bracket"),
+    Cable("W25", "Tilt driver", E("head.J5", "gh", "head"), E("tilt_driver.X1", "solder", "head"),
+          _w("VMOT GND TILT_TX TILT_RX", 26), 80, group="head", strain="tie to the head base"),
+    Cable("W26", "Tilt motor phases", E("tilt_driver.X1", "solder", "head"), E("tilt_motor.X1", "solder", "tilt"),
+          _w("TILT_U TILT_V TILT_W", 26), 90, group="head", strain="tie to the yoke arm",
+          note="the motor's own leads, if they reach"),
+    Cable("W27", "Tilt encoder", E("tilt_driver.X1", "solder", "head"), E("tilt_encoder.X1", "solder", "tilt"),
+          _w("VENC_TILT GND TILT_ENC_A TILT_ENC_B TILT_ENC_Z", 28), 160, group="head",
+          strain="tie to the bearing-side yoke arm; cross the head base away from W26"),
+    Cable("W28", "Photodiode A", E("head.J6", "gh", "head"), E("photodiode_a.X1", "solder", "filter"),
+          _w("3V3_SAFE PDK_A", 28), 60, group="head", strain="glue in the filter holder's groove", note="twisted"),
+    Cable("W29", "Photodiode B", E("head.J7", "gh", "head"), E("photodiode_b.X1", "solder", "filter"),
+          _w("3V3_SAFE PDK_B", 28), 60, group="head", strain="glue in the filter holder's groove", note="twisted"),
+    Cable("W30", "Cover switches", E("head.J8", "gh", "head"), E("cover.X1", "solder", "cover"),
+          _w("3V3_SAFE COVER_A COVER_B", 28), 100, group="head", strain="glue in the head base's pocket"),
+    Cable("W31", "Filter sensor", E("head.J9", "gh", "head"), E("filter_eye.X1", "solder", "filter"),
+          _w("3V3_SAFE FILTER_LED FILTER_OK GND", 28), 60, group="head", strain="glue in the filter holder's groove"),
+    # --- camera ring ---
+    *[Cable(f"W{32 + k}", f"Distance sensor {k}", E(f"ring.J{8 + k}", "gh", "ring"), E(f"tof{k}.X1", "solder", "tof"),
+            _w(f"5V_SYS GND TOF{k}_SDA TOF{k}_SCL", 28), 60, group="ring", strain="through the pan housing floor")
+      for k in range(8)],
+    Cable("W40", "Motion sensor", E("ring.J16", "gh", "ring"), E("imu.X1", "solder", "imu"),
+          _w("3V3_NODE GND IMU_SCK IMU_MOSI IMU_MISO IMU_CS", 28), 40, group="ring", strain="tie to the camera core"),
+    Cable("W41", "Pan driver", E("ring.J17", "gh", "ring"), E("pan_driver.X1", "solder", "ring"),
+          _w("VMOT GND PAN_TX PAN_RX", 26), 80, group="ring", strain="tie to the hub board's edge"),
+    Cable("W42", "Pan motor and its encoder", E("pan_driver.X1", "solder", "ring"), E("pan_motor.X1", "solder", "pan"),
+          (*_w("PAN_U PAN_V PAN_W", 26), *_w("VENC_PAN GND PAN_ENC_CS PAN_ENC_CLK PAN_ENC_MISO", 28)), 60,
+          group="ring", strain="tie under the motor",
+          note="the encoder's data-in is joined to its supply at the motor"),
+    Cable("W43", "Infrared lamps", E("ring.J18", "gh", "ring"), E("lamps.X1", "solder", "lamps"), _w("IR_P IR_K", 26),
+          200, group="ring", strain="in the collar's inner groove", note="one loop round the four lamps, in series"),
+    # --- computer bay ---
+    Cable("W44", "Fan", E("computer.X1", "header", "cm5"), E("fan.X1", "solder", "fan"), _w("5V_SYS FAN_PWM", 28), 40,
+          group="trunk", strain="tie to the sled web"),
+    Cable("W45", "Antenna", E("computer.X1", "ready-made", "cm5_top"), E("antenna", "ready-made", "ring"), (), 60,
+          part="antenna_extension", od=1.4, grams=4, strain="same ties as W08",
+          note="the shaft is a metal or carbon tube, so the antenna goes in the plastic camera ring", nets=("RF",), stock_mm=914),
+    # --- floor ---
+    Cable("W46", "Dock lead", E("dock_control.J2", "gh", "box"), E("dock_pins.X1", "solder", "floor"),
+          _w("DOCK_OUT DOCK_OUT GND GND DOCK_ID SEAT_SW", 26), 600, group="dock",
+          strain="cable gland in the dock's base", note="leaves through the gap in the rubber ring"),
+    Cable("W47", "Charger lead", E("charger.X1", "charger plug", "floor"), E("dock_control.J1", "mf", "box"),
+          _w("CHG_IN GND", 20), 150, group="dock", strain="cable gland in the box",
+          note="a short tail with a socket for the charger's own plug"),
+]
+BY_ID = {c.id: c for c in CABLES}
+# Ends that are not boards: couplers and ready-made parts.
+LOOSE = {"pan_flex_video": "HDMI to 20-way ribbon coupler, in the camera ring", "camera_hub": "four-camera hub board",
+         "antenna": "antenna in the plastic camera ring"}
+
+
+def pin_of(end: str, net: str, nth: int) -> str:
+    """The ``nth`` pin of one connector or module that carries a net."""
+    board, ref = end.split(".")
+    pins = [p for p, n in BOARDS[board].components[ref].pins.items() if n == net]
+    return pins[min(nth, len(pins) - 1)] if pins else ""
+
+
+def conductors(cable: Cable) -> list[dict]:
+    """One row for each wire, with the pin at both ends and a colour nothing else in the cable has."""
+    rows, used, spare = [], {}, iter(SPARE_COLOURS)
+    for net, gauge in cable.wires:
+        nth = used.get(net, 0)
+        used[net] = nth + 1
+        rows.append({"net": net, "awg": gauge, "colour": COLOURS.get(net) or next(spare),
+                     "from_pin": pin_of(cable.a.at, net, nth), "to_pin": pin_of(cable.b.at, net, nth)})
+    return rows
+
+
+def first_user(at: str) -> str:
+    """Several cables can share one plug. The first one in the list brings the housing."""
+    return next(c.id for c in CABLES for e in (c.a, c.b) if e.at == at)
+
+
+def plug_parts(end: End, cable: Cable) -> list[tuple[str, int]]:
+    """Part keys and counts for one end of a cable."""
+    if end.how == "usb_c_tail":
+        return [("usb_c_tail", 1)]
+    if end.how not in ("mf", "gh"):
+        return []
+    board, ref = end.at.split(".")
+    if not BOARDS[board].made:
+        return []  # the module's own plug
+    ways = len(BOARDS[board].components[ref].pins)
+    housing, contact = PLUGS[end.how]
+    body = [(housing.format(n=ways), 1)] if first_user(end.at) == cable.id else []
+    return [*body, (contact, len(cable.wires))]
+
+
+def rows(option: str = "spine") -> list[dict]:
+    """The cut list: one row per conductor, or one per ready-made cable."""
+    out = []
+    for c in CABLES:
+        base = {"cable": c.id, "name": c.name, "from": c.a.at, "to": c.b.at, "group": c.group,
+                "length_mm": c.length(option), "length_plain_shaft_mm": c.length(""),
+                "from_parts": _parts(c.a, c), "to_parts": _parts(c.b, c), "strain_relief": c.strain, "note": c.note}
+        if not c.wires:
+            out.append({**base, "wire": 1, "net": "+".join(dict.fromkeys(n for n in c.nets if n != NC)), "awg": "",
+                        "colour": "", "from_pin": "all", "to_pin": "all", "part": c.part})
+            continue
+        for i, w in enumerate(conductors(c), 1):
+            out.append({**base, "wire": i, **w, "part": f"wire_{w['awg']}"})
+    return out
+
+
+def _parts(end: End, cable: Cable) -> str:
+    parts = plug_parts(end, cable)
+    return "; ".join(f"{n} x {p}" for p, n in parts) if parts else end.how
+
+
+COLUMNS = ("cable", "wire", "name", "group", "net", "from", "from_pin", "to", "to_pin", "part", "awg", "colour",
+           "length_mm", "length_plain_shaft_mm", "from_parts", "to_parts", "strain_relief", "note")
+
+
+# --- does it fit in the shaft? ----------------------------------------------------------------------------
+
+FILL = 0.6  # round wires tied by hand fill about this much of the circle round them
+
+
+def passing(z: float, option: str = "spine") -> list[Cable]:
+    """The round cables that cross a height inside the shaft."""
+    h = heights(option)
+    out = []
+    for c in CABLES:
+        low, high = sorted((h[c.a.height], h[c.b.height]))
+        if c.group in ("trunk", "battery") and low < z < high and c.diameter():
+            out.append(c)
+    return out
+
+
+def bundle(z: float, option: str = "spine") -> float:
+    """Diameter of the tied bundle at a height, mm."""
+    area = sum(WIRE[g][1] ** 2 for c in passing(z, option) for _, g in c.wires)
+    area += sum(c.od ** 2 for c in passing(z, option) if not c.wires)
+    return math.sqrt(area / FILL)
+
+
+def wire_metres(option: str = "spine") -> dict[int, float]:
+    """Metres of each gauge, before any spare."""
+    out: dict[int, float] = {}
+    for c in CABLES:
+        for _, g in c.wires:
+            out[g] = out.get(g, 0.0) + c.length(option) / 1000
+    return {g: round(v, 2) for g, v in sorted(out.items())}
+
+
+def mass(option: str = "spine", groups: tuple[str, ...] = ("trunk", "battery", "head", "ring")) -> float:
+    """Grams of wiring carried in the staff."""
+    return sum(c.mass(option) for c in CABLES if c.group in groups)

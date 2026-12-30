@@ -1,0 +1,435 @@
+board,ref,value,pin,net,note
+interlock,Q1,SI4459ADY,1,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,2,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,3,VPACK,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,4,REV_G,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,5,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,6,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,7,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q1,SI4459ADY,8,PACK_F,reverse polarity: conducts only the right way round
+interlock,Q2,SI4459ADY,1,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,2,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,3,VPACK_S,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,4,SYS_G,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,5,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,6,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,7,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,SI4459ADY,8,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q3,AO3400A,G,SYS_ON,pulls the master switch on
+interlock,Q3,AO3400A,S,GND,pulls the master switch on
+interlock,Q3,AO3400A,D,SYS_D,pulls the master switch on
+interlock,D4,BAT54C,A1,KEY_RUN,key OR controller
+interlock,D4,BAT54C,A2,SYS_HOLD,key OR controller
+interlock,D4,BAT54C,K,SYS_ON,key OR controller
+interlock,U3,5 V safety,VIN,VSAFE_F,feeds the controller and the relay coil only
+interlock,U3,5 V safety,GND,GND,feeds the controller and the relay coil only
+interlock,U3,5 V safety,VOUT,5V_SAFE,feeds the controller and the relay coil only
+interlock,U3,5 V safety,EN,NC,feeds the controller and the relay coil only
+interlock,U1,NUCLEO-G431KB,D0,LINK_RX,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D1,LINK_TX,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D2,KEY_ARM,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D3,SYS_HOLD,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D4,I2C_SDA,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D5,I2C_SCL,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D6,ESTOP2_OK,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D7,COIL_OK,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D8,KEY_RUN,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D9,PULSE,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D10,LASER_ON_N,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D11,SOLID,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D12,NODE_TX,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,D13,LED_BEAT,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A0,PD_A,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A1,COVER_A,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A2,DOCK_V,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A3,BAT_T,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A4,HEAD_T,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A5,PD_B,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A6,FILTER_OK,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,A7,RELAY_NC,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,5V,5V_SAFE,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,3V3,3V3_SAFE,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,GND,GND,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,GND2,GND,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,VIN,NC,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,AREF,NC,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,NRST,NC,runs firmware/interlock_mcu and nothing else
+interlock,U1,NUCLEO-G431KB,NRST2,NC,runs firmware/interlock_mcu and nothing else
+interlock,U4,TPS22810,VIN,VLAS_F,fast switch with its own discharge
+interlock,U4,TPS22810,VOUT,LAS_SW,fast switch with its own discharge
+interlock,U4,TPS22810,EN,GATE_OUT,fast switch with its own discharge
+interlock,U4,TPS22810,GND,GND,fast switch with its own discharge
+interlock,U4,TPS22810,QOD,LAS_Q,fast switch with its own discharge
+interlock,U4,TPS22810,CT,LAS_CT,fast switch with its own discharge
+interlock,K1,SF2D-DC5V,coil_p,COIL_P,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,coil_n,COIL_N,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,no1a,LAS_S,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,no1b,LAS_M,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,no2a,LAS_M,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,no2b,LASER_V,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,nc1a,3V3_SAFE,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,nc1b,RELAY_NC,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,nc2a,NC,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,K1,SF2D-DC5V,nc2b,NC,"force-guided: if a contact welds, the mirror contact cannot close"
+interlock,Q4,AO3400A,G,PUMP,coil
+interlock,Q4,AO3400A,S,GND,coil
+interlock,Q4,AO3400A,D,COIL_N,coil
+interlock,D9,BAT54S,A1,GND,charge pump
+interlock,D9,BAT54S,K2,PUMP,charge pump
+interlock,D9,BAT54S,COM,PUMP_AC,charge pump
+interlock,U5,74LVC1G11,A,SOLID,"all three, or no laser"
+interlock,U5,74LVC1G11,B,ESTOP2_OK,"all three, or no laser"
+interlock,U5,74LVC1G11,C,COVER_B,"all three, or no laser"
+interlock,U5,74LVC1G11,Y,GATE_OUT,"all three, or no laser"
+interlock,U5,74LVC1G11,VCC,3V3_SAFE,"all three, or no laser"
+interlock,U5,74LVC1G11,GND,GND,"all three, or no laser"
+interlock,U6,LIS2DW12,VDD,3V3_SAFE,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,VDDIO,3V3_SAFE,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,GND,GND,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,SCL,I2C_SCL,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,SDA,I2C_SDA,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,CS,3V3_SAFE,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,SA0,GND,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,INT1,NC,"lean and fall, seen by the controller itself"
+interlock,U6,LIS2DW12,INT2,NC,"lean and fall, seen by the controller itself"
+interlock,U7,INA3221,VS,3V3_SAFE,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,GND,GND,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,SCL,I2C_SCL,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,SDA,I2C_SDA,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,A0,GND,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN1P,VPACK,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN1N,VPACK_S,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN2P,LAS_SW,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN2N,LAS_S,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN3P,LASER_V,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,IN3N,LASER_V,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,VPU,3V3_SAFE,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,PV,NC,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,CRI,NC,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,WAR,NC,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,U7,INA3221,TC,NC,1: pack. 2: laser current. 3: laser voltage after the relay
+interlock,D10,4 x ESD,IO1,ESTOP2_OK,wires that leave the board
+interlock,D10,4 x ESD,IO2,COVER_A,wires that leave the board
+interlock,D10,4 x ESD,IO3,COVER_B,wires that leave the board
+interlock,D10,4 x ESD,IO4,NODE_TX,wires that leave the board
+interlock,D10,4 x ESD,GND,GND,wires that leave the board
+interlock,D11,4 x ESD,IO1,PD_A,wires that leave the board
+interlock,D11,4 x ESD,IO2,PD_B,wires that leave the board
+interlock,D11,4 x ESD,IO3,LINK_RX,wires that leave the board
+interlock,D11,4 x ESD,IO4,LINK_TX,wires that leave the board
+interlock,D11,4 x ESD,GND,GND,wires that leave the board
+interlock,J5,STOP,1,ARM_5V,"two separate contacts, both fed by the arming key"
+interlock,J5,STOP,2,COIL_P,"two separate contacts, both fed by the arming key"
+interlock,J5,STOP,3,ARM_5V,"two separate contacts, both fed by the arming key"
+interlock,J5,STOP,4,ESTOP2_OK,"two separate contacts, both fed by the arming key"
+interlock,J6,KEY,1,VKEY,"off, run, arm"
+interlock,J6,KEY,2,KEY_RUN,"off, run, arm"
+interlock,J6,KEY,3,5V_SAFE,"off, run, arm"
+interlock,J6,KEY,4,ARM_5V,"off, run, arm"
+interlock,J7,HEAD,1,3V3_SAFE,
+interlock,J7,HEAD,2,GND,
+interlock,J7,HEAD,3,PD_A,
+interlock,J7,HEAD,4,PD_B,
+interlock,J7,HEAD,5,COVER_A,
+interlock,J7,HEAD,6,COVER_B,
+interlock,J7,HEAD,7,FILTER_OK,
+interlock,J7,HEAD,8,HEAD_T,
+interlock,J7,HEAD,9,LASER_ON_N,
+interlock,J7,HEAD,10,NODE_TX,
+interlock,J8,LINK,1,GND,the computer's only connection to this board
+interlock,J8,LINK,2,LINK_TX,the computer's only connection to this board
+interlock,J8,LINK,3,LINK_RX,the computer's only connection to this board
+interlock,J8,LINK,4,NC,the computer's only connection to this board
+interlock,J9,BATTERY,1,VDOCK,
+interlock,J9,BATTERY,2,BAT_T,
+interlock,J9,BATTERY,3,GND,
+interlock,J9,BATTERY,4,NC,
+head,J1,RIBBON S,1,GND,laser and safety
+head,J1,RIBBON S,2,LASER_V,laser and safety
+head,J1,RIBBON S,3,LASER_V,laser and safety
+head,J1,RIBBON S,4,LASER_V,laser and safety
+head,J1,RIBBON S,5,LASER_V,laser and safety
+head,J1,RIBBON S,6,GND,laser and safety
+head,J1,RIBBON S,7,3V3_SAFE,laser and safety
+head,J1,RIBBON S,8,PD_A,laser and safety
+head,J1,RIBBON S,9,GND,laser and safety
+head,J1,RIBBON S,10,PD_B,laser and safety
+head,J1,RIBBON S,11,COVER_A,laser and safety
+head,J1,RIBBON S,12,COVER_B,laser and safety
+head,J1,RIBBON S,13,FILTER_OK,laser and safety
+head,J1,RIBBON S,14,HEAD_T,laser and safety
+head,J1,RIBBON S,15,LASER_ON_N,laser and safety
+head,J1,RIBBON S,16,GND,laser and safety
+head,J1,RIBBON S,17,GND,laser and safety
+head,J1,RIBBON S,18,GND,laser and safety
+head,J1,RIBBON S,19,GND,laser and safety
+head,J1,RIBBON S,20,GND,laser and safety
+head,J20,RIBBON W,1,GND,motors and camera
+head,J20,RIBBON W,2,GND,motors and camera
+head,J20,RIBBON W,3,GND,motors and camera
+head,J20,RIBBON W,4,GND,motors and camera
+head,J20,RIBBON W,5,GND,motors and camera
+head,J20,RIBBON W,6,TILT_TX,motors and camera
+head,J20,RIBBON W,7,TILT_RX,motors and camera
+head,J20,RIBBON W,8,GND,motors and camera
+head,J20,RIBBON W,9,VMOT,motors and camera
+head,J20,RIBBON W,10,VMOT,motors and camera
+head,J20,RIBBON W,11,VMOT,motors and camera
+head,J20,RIBBON W,12,VMOT,motors and camera
+head,J20,RIBBON W,13,GND,motors and camera
+head,J20,RIBBON W,14,CAM_DM,motors and camera
+head,J20,RIBBON W,15,CAM_DP,motors and camera
+head,J20,RIBBON W,16,GND,motors and camera
+head,J20,RIBBON W,17,GND,motors and camera
+head,J20,RIBBON W,18,GND,motors and camera
+head,J20,RIBBON W,19,GND,motors and camera
+head,J20,RIBBON W,20,5V_SYS,motors and camera
+head,U2,5 V laser,VIN,LASER_V,"the only 5 V the projector gets, made here so that thin cable drops nothing"
+head,U2,5 V laser,GND,GND,"the only 5 V the projector gets, made here so that thin cable drops nothing"
+head,U2,5 V laser,VOUT,L5V,"the only 5 V the projector gets, made here so that thin cable drops nothing"
+head,U2,5 V laser,EN,NC,"the only 5 V the projector gets, made here so that thin cable drops nothing"
+head,J2,PROJECTOR 5V,1,L5V,
+head,J2,PROJECTOR 5V,2,L5V,
+head,J2,PROJECTOR 5V,3,GND,
+head,J2,PROJECTOR 5V,4,GND,
+head,J3,PROJECTOR CONTROL,1,LASER_ON_N,"optional: the HDMI board's manual shows no such pin, so nothing here relies on it"
+head,J3,PROJECTOR CONTROL,2,GND,"optional: the HDMI board's manual shows no such pin, so nothing here relies on it"
+head,J3,PROJECTOR CONTROL,3,NC,"optional: the HDMI board's manual shows no such pin, so nothing here relies on it"
+head,J3,PROJECTOR CONTROL,4,NC,"optional: the HDMI board's manual shows no such pin, so nothing here relies on it"
+head,J4,BEAM CAMERA,1,5V_SYS,
+head,J4,BEAM CAMERA,2,CAM_DM,
+head,J4,BEAM CAMERA,3,CAM_DP,
+head,J4,BEAM CAMERA,4,GND,
+head,D1,USBLC6-2,IO1,CAM_DP,
+head,D1,USBLC6-2,IO2,CAM_DM,
+head,D1,USBLC6-2,VBUS,5V_SYS,
+head,D1,USBLC6-2,GND,GND,
+head,J5,TILT DRIVER,1,VMOT,
+head,J5,TILT DRIVER,2,GND,
+head,J5,TILT DRIVER,3,TILT_TX,
+head,J5,TILT DRIVER,4,TILT_RX,
+head,J6,PHOTODIODE A,1,3V3_SAFE,
+head,J6,PHOTODIODE A,2,PDK_A,
+head,J6,PHOTODIODE A,3,GND,
+head,J6,PHOTODIODE A,4,NC,
+head,J7,PHOTODIODE B,1,3V3_SAFE,
+head,J7,PHOTODIODE B,2,PDK_B,
+head,J7,PHOTODIODE B,3,GND,
+head,J7,PHOTODIODE B,4,NC,
+head,U1,TLV3202,INA_P,PDK_A,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,INA_N,PD_REF,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,OUTA,PD_AO,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,INB_P,PDK_B,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,INB_N,PD_REF,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,OUTB,PD_BO,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,VCC,3V3_SAFE,squares both signals; far faster than one line of the picture
+head,U1,TLV3202,GND,GND,squares both signals; far faster than one line of the picture
+head,J8,COVER,1,3V3_SAFE,two reed switches over one magnet
+head,J8,COVER,2,COVER_A,two reed switches over one magnet
+head,J8,COVER,3,COVER_B,two reed switches over one magnet
+head,J8,COVER,4,NC,two reed switches over one magnet
+head,J9,FILTER,1,3V3_SAFE,
+head,J9,FILTER,2,FILTER_LED,
+head,J9,FILTER,3,FILTER_OK,
+head,J9,FILTER,4,GND,
+ring,J1,RIBBON S,1,GND,laser and safety
+ring,J1,RIBBON S,2,LASER_V,laser and safety
+ring,J1,RIBBON S,3,LASER_V,laser and safety
+ring,J1,RIBBON S,4,LASER_V,laser and safety
+ring,J1,RIBBON S,5,LASER_V,laser and safety
+ring,J1,RIBBON S,6,GND,laser and safety
+ring,J1,RIBBON S,7,3V3_SAFE,laser and safety
+ring,J1,RIBBON S,8,PD_A,laser and safety
+ring,J1,RIBBON S,9,GND,laser and safety
+ring,J1,RIBBON S,10,PD_B,laser and safety
+ring,J1,RIBBON S,11,COVER_A,laser and safety
+ring,J1,RIBBON S,12,COVER_B,laser and safety
+ring,J1,RIBBON S,13,FILTER_OK,laser and safety
+ring,J1,RIBBON S,14,HEAD_T,laser and safety
+ring,J1,RIBBON S,15,LASER_ON_N,laser and safety
+ring,J1,RIBBON S,16,GND,laser and safety
+ring,J1,RIBBON S,17,GND,laser and safety
+ring,J1,RIBBON S,18,GND,laser and safety
+ring,J1,RIBBON S,19,GND,laser and safety
+ring,J1,RIBBON S,20,GND,laser and safety
+ring,J20,RIBBON W,1,GND,motors and camera
+ring,J20,RIBBON W,2,GND,motors and camera
+ring,J20,RIBBON W,3,GND,motors and camera
+ring,J20,RIBBON W,4,GND,motors and camera
+ring,J20,RIBBON W,5,GND,motors and camera
+ring,J20,RIBBON W,6,TILT_TX,motors and camera
+ring,J20,RIBBON W,7,TILT_RX,motors and camera
+ring,J20,RIBBON W,8,GND,motors and camera
+ring,J20,RIBBON W,9,VMOT,motors and camera
+ring,J20,RIBBON W,10,VMOT,motors and camera
+ring,J20,RIBBON W,11,VMOT,motors and camera
+ring,J20,RIBBON W,12,VMOT,motors and camera
+ring,J20,RIBBON W,13,GND,motors and camera
+ring,J20,RIBBON W,14,CAM_DM,motors and camera
+ring,J20,RIBBON W,15,CAM_DP,motors and camera
+ring,J20,RIBBON W,16,GND,motors and camera
+ring,J20,RIBBON W,17,GND,motors and camera
+ring,J20,RIBBON W,18,GND,motors and camera
+ring,J20,RIBBON W,19,GND,motors and camera
+ring,J20,RIBBON W,20,5V_SYS,motors and camera
+ring,J4,SAFETY,1,3V3_SAFE,
+ring,J4,SAFETY,2,GND,
+ring,J4,SAFETY,3,PD_A,
+ring,J4,SAFETY,4,PD_B,
+ring,J4,SAFETY,5,COVER_A,
+ring,J4,SAFETY,6,COVER_B,
+ring,J4,SAFETY,7,FILTER_OK,
+ring,J4,SAFETY,8,HEAD_T,
+ring,J4,SAFETY,9,LASER_ON_N,
+ring,J4,SAFETY,10,NODE_TX,
+ring,J5,COMPUTER,1,GND,
+ring,J5,COMPUTER,2,PAN_TX,
+ring,J5,COMPUTER,3,PAN_RX,
+ring,J5,COMPUTER,4,TILT_TX,
+ring,J5,COMPUTER,5,TILT_RX,
+ring,J5,COMPUTER,6,NODE_RX,
+ring,J5,COMPUTER,7,IMU_TX,
+ring,J5,COMPUTER,8,GND,
+ring,J5,COMPUTER,9,NC,
+ring,J5,COMPUTER,10,NC,
+ring,J6,BEAM CAMERA,1,NC,"its 5 V comes from J7, not from the computer"
+ring,J6,BEAM CAMERA,2,CAM_DM,"its 5 V comes from J7, not from the computer"
+ring,J6,BEAM CAMERA,3,CAM_DP,"its 5 V comes from J7, not from the computer"
+ring,J6,BEAM CAMERA,4,GND,"its 5 V comes from J7, not from the computer"
+ring,U1,XIAO RP2040,D0,IR_PWM,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D1,TOF_RST,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D2,IMU_TX,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D3,IMU_CS,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D4,NODE_SDA,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D5,NODE_SCL,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D6,NODE_TX,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D7,NODE_RX,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D8,IMU_SCK,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D9,IMU_MISO,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,D10,IMU_MOSI,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,5V,5V_SYS,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,3V3,3V3_NODE,reads the distance sensors and the motion sensor; holds their firmware
+ring,U1,XIAO RP2040,GND,GND,reads the distance sensors and the motion sensor; holds their firmware
+ring,U2,TCA9548A,SDA,NODE_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SCL,NODE_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,RESET,TOF_RST,all eight sensors have the same address
+ring,U2,TCA9548A,VCC,3V3_NODE,all eight sensors have the same address
+ring,U2,TCA9548A,GND,GND,all eight sensors have the same address
+ring,U2,TCA9548A,A0,GND,all eight sensors have the same address
+ring,U2,TCA9548A,A1,GND,all eight sensors have the same address
+ring,U2,TCA9548A,A2,GND,all eight sensors have the same address
+ring,U2,TCA9548A,SD0,TOF0_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD1,TOF1_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD2,TOF2_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD3,TOF3_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD4,TOF4_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD5,TOF5_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD6,TOF6_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SD7,TOF7_SDA,all eight sensors have the same address
+ring,U2,TCA9548A,SC0,TOF0_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC1,TOF1_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC2,TOF2_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC3,TOF3_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC4,TOF4_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC5,TOF5_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC6,TOF6_SCL,all eight sensors have the same address
+ring,U2,TCA9548A,SC7,TOF7_SCL,all eight sensors have the same address
+ring,J8,DISTANCE 0,1,5V_SYS,
+ring,J8,DISTANCE 0,2,GND,
+ring,J8,DISTANCE 0,3,TOF0_SDA,
+ring,J8,DISTANCE 0,4,TOF0_SCL,
+ring,J9,DISTANCE 1,1,5V_SYS,
+ring,J9,DISTANCE 1,2,GND,
+ring,J9,DISTANCE 1,3,TOF1_SDA,
+ring,J9,DISTANCE 1,4,TOF1_SCL,
+ring,J10,DISTANCE 2,1,5V_SYS,
+ring,J10,DISTANCE 2,2,GND,
+ring,J10,DISTANCE 2,3,TOF2_SDA,
+ring,J10,DISTANCE 2,4,TOF2_SCL,
+ring,J11,DISTANCE 3,1,5V_SYS,
+ring,J11,DISTANCE 3,2,GND,
+ring,J11,DISTANCE 3,3,TOF3_SDA,
+ring,J11,DISTANCE 3,4,TOF3_SCL,
+ring,J12,DISTANCE 4,1,5V_SYS,
+ring,J12,DISTANCE 4,2,GND,
+ring,J12,DISTANCE 4,3,TOF4_SDA,
+ring,J12,DISTANCE 4,4,TOF4_SCL,
+ring,J13,DISTANCE 5,1,5V_SYS,
+ring,J13,DISTANCE 5,2,GND,
+ring,J13,DISTANCE 5,3,TOF5_SDA,
+ring,J13,DISTANCE 5,4,TOF5_SCL,
+ring,J14,DISTANCE 6,1,5V_SYS,
+ring,J14,DISTANCE 6,2,GND,
+ring,J14,DISTANCE 6,3,TOF6_SDA,
+ring,J14,DISTANCE 6,4,TOF6_SCL,
+ring,J15,DISTANCE 7,1,5V_SYS,
+ring,J15,DISTANCE 7,2,GND,
+ring,J15,DISTANCE 7,3,TOF7_SDA,
+ring,J15,DISTANCE 7,4,TOF7_SCL,
+ring,J16,MOTION,1,3V3_NODE,
+ring,J16,MOTION,2,GND,
+ring,J16,MOTION,3,IMU_SCK,
+ring,J16,MOTION,4,IMU_MOSI,
+ring,J16,MOTION,5,IMU_MISO,
+ring,J16,MOTION,6,IMU_CS,
+ring,J17,PAN DRIVER,1,VMOT,
+ring,J17,PAN DRIVER,2,GND,
+ring,J17,PAN DRIVER,3,PAN_TX,
+ring,J17,PAN DRIVER,4,PAN_RX,
+ring,U3,AL8860,VIN,VMOT,"constant current; PWM pin is low, and the lamps dark, until the node drives it"
+ring,U3,AL8860,SET,IR_P,"constant current; PWM pin is low, and the lamps dark, until the node drives it"
+ring,U3,AL8860,SW,IR_SW,"constant current; PWM pin is low, and the lamps dark, until the node drives it"
+ring,U3,AL8860,CTRL,IR_PWM,"constant current; PWM pin is low, and the lamps dark, until the node drives it"
+ring,U3,AL8860,GND,GND,"constant current; PWM pin is low, and the lamps dark, until the node drives it"
+ring,J18,LAMPS,1,IR_P,four lamps in series
+ring,J18,LAMPS,2,IR_K,four lamps in series
+ring,J18,LAMPS,3,NC,four lamps in series
+ring,J18,LAMPS,4,NC,four lamps in series
+ring,D2,USBLC6-2,IO1,CAM_DP,
+ring,D2,USBLC6-2,IO2,CAM_DM,
+ring,D2,USBLC6-2,VBUS,5V_SYS,
+ring,D2,USBLC6-2,GND,GND,
+contact,RING,gold rings,CENTRE,VDOCK,"centre, ring at 5 mm, ring at 10 mm"
+contact,RING,gold rings,INNER,DOCK_ID,"centre, ring at 5 mm, ring at 10 mm"
+contact,RING,gold rings,OUTER,GND,"centre, ring at 5 mm, ring at 10 mm"
+contact,U1,LM74700,ANODE,VDOCK,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,CATHODE,PACK_F,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,GATE,CHG_G,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,VCAP,CHG_C,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,EN,VDOCK,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,GND,GND,lets current in and never out: the rings are dead on the floor
+contact,Q1,40 V N-FET,G,CHG_G,
+contact,Q1,40 V N-FET,S,VDOCK,
+contact,Q1,40 V N-FET,D,PACK_F,
+contact,J1,CHARGE,1,PACK_F,
+contact,J1,CHARGE,2,GND,
+contact,J1,CHARGE,3,VDOCK,
+contact,J1,CHARGE,4,DOCK_ID,
+dock_control,Q1,SI4459ADY,1,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,2,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,3,CHG_F,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,4,DOCK_G,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,5,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,6,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,7,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q1,SI4459ADY,8,DOCK_OUT,the spring pins are dead until a staff is recognised
+dock_control,Q2,AO3400A,G,ID_GOOD,
+dock_control,Q2,AO3400A,S,SEAT_SW,
+dock_control,Q2,AO3400A,D,DOCK_D,
+dock_control,U1,78L05,IN,CHG_F,
+dock_control,U1,78L05,GND,GND,
+dock_control,U1,78L05,OUT,5V_DOCK,
+dock_control,U2,LM393,IN1P,DOCK_ID,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,IN1N,ID_LOW,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,OUT1,ID_GOOD,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,IN2P,ID_HIGH,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,IN2N,DOCK_ID,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,OUT2,ID_GOOD,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,VCC,5V_DOCK,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,U2,LM393,GND,GND,accepts 3.0 to 6.9 kohm and nothing else
+dock_control,J2,PINS,1,DOCK_OUT,two wires each way: 2 A shared by two 1 A contacts
+dock_control,J2,PINS,2,DOCK_OUT,two wires each way: 2 A shared by two 1 A contacts
+dock_control,J2,PINS,3,GND,two wires each way: 2 A shared by two 1 A contacts
+dock_control,J2,PINS,4,GND,two wires each way: 2 A shared by two 1 A contacts
+dock_control,J2,PINS,5,DOCK_ID,two wires each way: 2 A shared by two 1 A contacts
+dock_control,J2,PINS,6,SEAT_SW,two wires each way: 2 A shared by two 1 A contacts

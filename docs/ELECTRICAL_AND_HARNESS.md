@@ -1,0 +1,163 @@
+# Power, safety interlock and wiring
+
+**In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. The staff draws 27.6 W while it projects, so a charge lasts about 4.4 hours.
+
+**Status: designed and checked by calculation. Nothing is built or measured.** No circuit board has been laid out, and the schematics have not been simulated or reviewed by an electrical engineer. Have someone who designs boards look at them before ordering.
+
+This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [thermal spine](THERMAL_SPINE.md). The wiring is kept as data in [`hardware/electrical/`](../hardware/electrical). Every table, netlist and drawing there is generated from it with `python3 -m hardware.electrical --write`.
+
+| File | What it is |
+|---|---|
+| [`block_diagram.svg`](../hardware/electrical/block_diagram.svg) | Everything, and the cables between |
+| [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
+| [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
+| Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 131 nets, every pin |
+| [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
+| [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
+| [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
+
+![Block diagram](../hardware/electrical/block_diagram.svg)
+
+## 1. The laser chain
+
+![Laser safety chain](../hardware/electrical/laser_chain.svg)
+
+**Two switches, driven by different things.** A solid-state switch opens in about 0.1 ms. Behind it are two contacts of a relay. Each half has its own contact on the stop button, and both are fed by the key.
+
+| | Solid-state switch | Relay |
+|---|---|---|
+| Needs from the controller | A steady "on" | Pulses, from the main loop. A pin stuck high or low gives nothing |
+| Needs without software | Stop contact 2, key, cover switch B | Stop contact 1, key |
+| Time to no supply | about 2 ms | about 24 ms |
+
+**Breaking one part never keeps the laser on** when someone presses stop, turns the key, lifts the cover, or the controller asks for off. The tests break 16 things in turn and try each. Power stays on in only one kind of case: the controller has crashed with its pins stuck high *and* the relay is welded shut. Every arming looks for a welded relay first, through its mirror contact, and a watchdog restarts a crashed controller within milliseconds.
+
+**What this chain cannot do.** A beam that stops moving passes the Class 2 limit in [about a microsecond](ARCHITECTURE.md#32-the-result). No switch on this page is that fast. Only the OD 0.5 filter and the projector's own circuits cover that case. The chain is for everything slower: a lifted cover, a falling staff, a dead computer.
+
+**The projector's own `POWER_OFF` pin is not counted.** The maker's module has one, but the manual of the [HDMI board](https://akizukidenshi.com/catalog/g/g130398/) shows no such pin, only five unlabelled holes. If the bench finds it there, connector J3 on the head board is ready for it as a third way to go dark.
+
+**Two times are guesses until measured:** how much charge the projector's board stores (470 µF assumed; with 2,200 µF the first row becomes 3 ms), and how fast the relay lets go (15 ms assumed).
+
+## 2. Power
+
+| State | Projector | 5 V computer side | Motors, lamps | Safety board | From the battery, W | A at 14.4 V | A when nearly flat | Hours |
+|---|---|---|---|---|---|---|---|---|
+| Off, on the shelf | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0 | — |
+| Docked, key off, charging | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | −2 | −2 | — |
+| Idle, watching | 0.0 | 8.7 | 2.0 | 0.6 | 12.4 | 0.9 | 1.1 | 9.9 |
+| Bench rig | 5.5 | 5.7 | 2.0 | 1.1 | 15.8 | 1.1 | 1.4 | bench supply |
+| Gen 1, active sweep | 5.5 | 14.6 | 4.0 | 1.1 | 27.6 | 1.9 | 2.4 | 4.4 |
+| Worst minute | 6.5 | 21.3 | 8.0 | 1.1 | 40.2 | 2.8 | 3.5 | — |
+| Fault, latched off | 0.0 | 10.1 | 2.4 | 0.6 | 14.3 | 1.0 | 1.2 | 8.5 |
+
+Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). The battery column adds conversion losses. Hours use 85% of the charge.
+
+**Battery.** Eight 21700 cells, four in series and two side by side: 14.4 V, 10 Ah. Charged at 2 A, a fifth of its rating. The staff shuts down at 11.6 V, and the protection board cuts off at 10 V.
+
+**Protection board.** The one chosen earlier is 65 × 50 mm and **does not fit the 46 mm bore**. Its replacement is 37 mm wide, with 4.25 V and 2.5 V limits and balancing. Its trip current is not published, so the 10 A fuse is sized to work without it.
+
+**Fuses.** A dead short across the pack would draw about 600 A. The main fuse is a 58 V, 10 A blade that can break 1,000 A. The small fuses on the board can break only 50 A, so they rely on it.
+
+| Fuse | Size | Protects | Peak load |
+|---|---|---|---|
+| Main | 10 A | All wiring after the cells | 3.5 A |
+| F1 | 5 A | Computer | 2.0 A |
+| F2 | 3 A | Laser supply | 0.6 A |
+| F3 | 3 A | Motors and lamps | 0.7 A |
+| F4 | 1 A | Safety board | 0.1 A |
+
+**Three 5 V supplies, on purpose.** One for the computer side, one for the safety board, one for the projector. A computer fault cannot pull down the board that watches it.
+
+**The projector's 5 V is made in the head.** Sent up the shaft as 5 V, it would lose 0.80 V in the thin cable that turns with the head, and arrive at about 4.2 V. At battery voltage the loss is 381 mV of at least 11.6 V, and a small converter in the head then makes a clean 5 V.
+
+**The key has three positions.** *Off*: every rail is dead, and the staff can charge. *Run*: the computer and cameras work, but the laser cannot get power. *Arm*: the laser may be switched on. The key comes out only in *off*. When it is turned off, the controller keeps the supply alive for up to 25 seconds so that Linux can shut down. The laser goes dark at once.
+
+**Clamps and protection.** A transistor blocks a battery fitted backwards. Clamp diodes sit on the battery, laser and dock lines. One warning: the 18 V clamps let through up to 29 V in a spike, and the transistors behind them are rated 30 V. That margin is thin, and it is on the list to review before layout.
+
+## 3. Dock
+
+| Contact | Staff | Dock |
+|---|---|---|
+| Centre | Charge input. An ideal diode lets current in and never out | 16.8 V, 2 A, dead until a staff is recognised |
+| Middle ring | 4.7 kΩ to ground, through a thermostat in the battery | Reads the resistor |
+| Outer ring | Ground | Ground |
+
+- **The staff's contacts are dead by themselves.** No battery voltage can reach them, key on or off.
+- **The dock's pins are dead too,** until the seat switch closes and the resistor reads between 3.0 and 6.9 kΩ for about half a second. A wet floor or a coin does not qualify.
+- **A hot battery stops the charge without any software.** The thermostat between the cells opens at 45 °C, and the staff becomes invisible to the dock.
+- **There is no data line.** The staff knows it is docked from the voltage on the centre contact.
+- The spring pins found on the market move 3 mm at most, so the dock must hold them 1.5 to 2.5 mm down.
+
+Charge only while someone is there. No part of the battery has a safety certificate as an assembled pack.
+
+## 4. The cable that turns with the head
+
+The head swings ±200°. Three flat ribbons wind up between the pan bearings, 800 mm long, of which 570 mm is the spiral.
+
+| Ribbon | Carries |
+|---|---|
+| S (violet ends) | Laser supply, photodiodes, cover and filter switches |
+| W (yellow ends) | Motor supply, tilt driver, beam camera |
+| V | Video, HDMI |
+
+**The first plan did not work.** One 20-way ribbon cannot carry all this, and the 40-way ribbon that could is not sold longer than about 300 mm. Three ordinary 20-way ribbons, as used in model aircraft, can.
+
+**S and W look the same, so the pins are arranged for mistakes.** Swap them, or plug one in backwards, and a supply meets ground and a fuse blows. No such mistake can feed the projector past the interlock. The tests try all eight combinations. Inside the shaft, the laser supply runs in a sleeve of its own for the same reason.
+
+**Unproven:** nobody publishes how many turns these ribbons last, or whether HDMI survives 0.9 m of cable plus 0.8 m of ribbon. Both are bench tests.
+
+## 5. Boards and harness
+
+| Board | Does |
+|---|---|
+| Interlock and distribution board | Fuses, master switch, safety controller, both laser switches |
+| Head interface board | Projector's 5 V, photodiode comparators, plugs for the head |
+| Ring interface board | Distance and motion sensors, infrared lamps, plugs for the camera ring |
+| Ferrule contact board | Three gold rings and the diode behind them |
+| Dock control board | Decides whether the dock's pins may be live |
+
+What a layout engineer needs is in the [board specification](../hardware/electrical/pcb_spec.md).
+
+51 cables, 271 g on the staff. The first parts list allowed 150 g. Lengths come from the CAD heights, so they follow when a part moves.
+
+| Gauge | Metres | Used for |
+|---|---|---|
+| 16 | 0.5 | Cells, main fuse, protection board |
+| 20 | 8.0 | Battery feeds, laser supply, motors, charging |
+| 22 | 0.5 | 5 V to the computer |
+| 26 | 12.2 | Stop, key, motor phases, projector |
+| 28 | 33.4 | Signals |
+
+**Plugs.** Molex Micro-Fit for power, JST GH for signals. Both lock. Micro-Fit takes wire no thicker than 1.85 mm over the insulation, which rules out common 18 AWG silicone wire. GH takes 26 to 30 AWG. Buy GH leads ready crimped: the contacts are tiny.
+
+**Route.** The bundle is 8 mm across where it enters the computer sled and 11 mm above it. It runs down the back, through a notch in each sled, and bends round the bodies of the key switch and stop button. [The CAD tests](DRAWINGS.md#8-what-was-checked) sweep that shape through the staff.
+
+**Strain relief.** Each cable has its own note in the cut list. The rule is a 60 mm loop at anything that unplugs, a tie within 30 mm of every plug, and ties at 700, 905, 1120 and 1300 mm in the shaft.
+
+**Two cables are longer than their makers advise.** With the thermal spine, the computer sits 0.85 m below the camera ring. A bare camera ribbon is not recommended past 0.5 m, so the pictures travel through a pair of [ribbon-to-HDMI adapters](https://www.arducam.com/product/arducam-csi-hdmi-cable-extension-module-15pin-60mm-fpc-cable-raspberry-pi-camera-specific-pack-2-1-set/) and a thin HDMI cable. The antenna needs a 0.9 m extension, which costs about 3 to 5 dB.
+
+## 6. What changed from the first plan, and why
+
+| Found | Now |
+|---|---|
+| Protection board too wide for the bore | 37 mm board |
+| Computer module had no Wi-Fi, inside a closed tube | Wireless version, antenna in the plastic camera ring |
+| 5 V sagged to 4.2 V at the projector | Converter in the head |
+| One ribbon for some 40 signals | Three ribbons |
+| No master switch | Three-position key |
+| Distance sensors: all eight share one address, and each needs 84 kB of code at every start | A small processor in the ring loads and reads them |
+| Motor driver has no full SPI port for the pan encoder | Encoder's data-in tied high, so three wires are enough. To be proven on the bench |
+| `POWER_OFF` pin not on the video board | Two supply switches instead |
+| Tilt was read by the computer's sensor only | The safety board has its own |
+
+## 7. To check before the boards are laid out
+
+1. Measure the key switch's contacts with a meter. Its chart was read from a poor copy.
+2. Confirm the solder bridges on the NUCLEO board that tie pin A2 to its USB link. Until the right one is opened, "docked" reads wrongly.
+3. Measure the projector's current, stored charge and restart behaviour. It has a small lever switch: does it come back on by itself?
+4. Try the pan encoder with three wires.
+5. Run video through the full length of cable and ribbon for an hour.
+6. Have the schematics reviewed.
+
+Open questions are tracked in the [issue list](ROADMAP_AND_ISSUES.md).

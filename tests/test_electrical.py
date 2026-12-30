@@ -1,0 +1,376 @@
+"""The wiring as data: every wire lands on a pin, nothing feeds the laser round the interlock, files match."""
+import csv
+import itertools
+import json
+import math
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from cad.assembly import dims
+from hardware.electrical import __main__ as build
+from hardware.electrical import boards, harness, power
+from hardware.electrical import interlock_logic as logic
+from sim.trades import LOADS_W
+
+ROOT = Path(__file__).resolve().parent.parent
+HERE = ROOT / "hardware" / "electrical"
+NETS = boards.nets()
+DOC = (ROOT / "docs" / "ELECTRICAL_AND_HARNESS.md").read_text(encoding="utf-8")
+
+
+# --- the generated files ------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name,text", build.files().items(), ids=lambda v: v if len(v) < 60 else "")
+def test_committed_files_are_current(name, text):
+    """If this fails, run: python3 -m hardware.electrical --write"""
+    assert (HERE / name).read_text(encoding="utf-8") == text
+
+
+def test_command_says_whether_files_are_current(capsys):
+    assert build.main([]) == 0
+    assert "current" in capsys.readouterr().out
+
+
+def test_schematics_are_svg_and_show_every_part_and_every_net():
+    for b in boards.MADE:
+        text = "".join(p.read_text() for p in HERE.glob(f"schematic_{b.name}*.svg"))
+        for c in b.components.values():
+            assert f">{c.ref} {c.value}<" in text or f">{c.ref}  {c.value}<" in text, (b.name, c.ref)
+            assert all(n == boards.NC or f">{n}<" in text for n in c.pins.values()), (b.name, c.ref)
+    for p in HERE.glob("*.svg"):
+        assert ET.parse(p).getroot().tag.endswith("svg")
+
+
+# --- the netlist --------------------------------------------------------------------------------------------
+
+def test_every_net_joins_at_least_two_pins():
+    assert {n: p for n, p in NETS.items() if len(p) < 2} == {}
+
+
+def test_every_board_net_that_leaves_a_board_is_carried_by_a_cable():
+    """Follow the cables, the splices and the mating contacts: each net must be one connected piece of copper."""
+    links = [(p, q) for p, q in (*boards.SPLICES,)]
+    for c in harness.CABLES:
+        for net, _ in c.wires:
+            ends = [f"{e.at}." for e in (c.a, c.b)]
+            links.append(tuple(next(p for p in NETS[net] if p.startswith(e)) for e in ends))
+        if c.a.how == "ribbon" and c.id != "W21":
+            links += [(f"{c.a.at}.{i}", f"{c.b.at}.{i}") for i, n in enumerate(c.nets, 1) if n != "NC"]
+    pin_net = {p: n for n, pins in NETS.items() for p in pins}
+    for p, q in links:
+        assert pin_net[p] == pin_net[q], (p, q)
+    for net, pins in NETS.items():
+        if "/" in net or net in ("GND", "DOCK_ID"):
+            continue  # ground is joined many times over; the dock's identity crosses the spring contact
+        home = {p: p.rsplit(".", 2)[0] for p in pins}  # every pin of one net on one unit is joined there
+        group = {h: {h} for h in home.values()}
+        for p, q in links:
+            if p in home and q in home:
+                merged = group[home[p]] | group[home[q]]
+                for h in merged:
+                    group[h] = merged
+        assert len({frozenset(g) for g in group.values()}) == 1, (net, group)
+
+
+def test_mating_contacts_exist():
+    pins = {p for v in NETS.values() for p in v}
+    assert all(a in pins and b in pins for a, b in boards.MATES)
+
+
+def test_ground_reaches_every_powered_unit():
+    grounded = {p.split(".")[0] for p in NETS["GND"]}
+    signals_only = {"fuse", "pack", "estop", "key", "tilt_motor", "fan", "lamps", "photodiode_a", "photodiode_b",
+                    "cover"}
+    assert set(boards.BOARDS) - grounded == signals_only
+
+
+def test_two_pin_clamps_have_their_cathode_on_the_live_side():
+    for b in boards.MADE:
+        for c in b.components.values():
+            if c.part.startswith(("tvs", "zener")):
+                assert c.pins["1"] != "GND", (b.name, c.ref)
+
+
+# --- the projector's supply -----------------------------------------------------------------------------------
+
+def _through(start: str, blocked: set[str]) -> set[str]:
+    """Nets reached from ``start`` through two-pin parts and switch contacts, except the blocked parts."""
+    b = boards.BOARDS["interlock"].components
+    joins = [(c.pins["1"], c.pins["2"]) for r, c in b.items()
+             if len(c.pins) == 2 and r[0] == "R" and r not in blocked]
+    paths = {"U4": ("VIN", "VOUT"), "K1": ("no1a", "no1b"), "K1b": ("no2a", "no2b")}
+    joins += [(b[r[:2]].pins[a], b[r[:2]].pins[z]) for r, (a, z) in paths.items() if r not in blocked]
+    seen, todo = {start}, [start]
+    while todo:
+        n = todo.pop()
+        for a, z in joins:
+            for p, q in ((a, z), (z, a)):
+                if p == n and q not in seen and q != "GND":
+                    seen.add(q)
+                    todo.append(q)
+    return seen
+
+
+def test_the_laser_line_has_one_way_in_and_three_things_break_it():
+    assert "LASER_V" in _through("VLAS_F", set())
+    for part in ("U4", "K1", "K1b"):
+        assert "LASER_V" not in _through("VLAS_F", {part}), part
+
+
+def test_only_the_heads_own_supply_feeds_the_projector():
+    on_l5v = NETS["L5V"]
+    assert "head.U2.VOUT" in on_l5v and all(p.split(".")[0] in ("head", "projector") for p in on_l5v)
+    makers = [p for n in ("L5V", "LASER_V") for p in NETS[n] if p.endswith(("VOUT", "no2b"))]
+    assert sorted(makers) == ["head.U2.VOUT", "interlock.K1.no2b"]
+
+
+def test_the_computer_touches_the_safety_board_by_two_signal_wires_only():
+    both = {n for n, pins in NETS.items() if any(p.startswith("computer.") for p in pins)
+            and any(p.startswith("interlock.") for p in pins)}
+    assert both == {"GND", "LINK_RX", "LINK_TX"}
+
+
+def test_no_single_fault_keeps_the_laser_on():
+    table = logic.matrix()
+    assert logic.signals(logic.READY)["laser_power"]
+    ordinary = [d for d in logic.DEMANDS if "crashes" not in d]
+    for fault, row in table.items():
+        assert not any(row[d] for d in ordinary), fault
+    # A crashed controller is a fault in itself. Only together with a welded relay or a shorted coil does power
+    # stay, and the test at every arming looks for exactly those.
+    double = {f for f, row in table.items() if any(row.values())}
+    assert double == {"both relay contacts welded", "relay coil transistor shorted"}
+    assert double <= set(logic.FOUND_BY)
+    assert not any(row["controller crashes, pins low"] for row in table.values())
+
+
+def test_stop_button_and_key_work_with_a_crashed_controller_and_any_one_fault():
+    for fault, crash in itertools.product(logic.FAULTS, ("crashed high", "crashed low")):
+        for want in (logic.Wants(stop_pressed=True, controller=crash), logic.Wants(key="run", controller=crash),
+                     logic.Wants(key="off", controller=crash)):
+            assert not logic.signals(want, fault)["laser_power"], (fault, want)
+
+
+def test_every_cut_wire_turns_the_laser_off():
+    for fault in logic.FAULTS:
+        if "cut" in fault or "lost" in fault:
+            assert not logic.signals(logic.READY, fault)["laser_power"], fault
+
+
+def test_every_dangerous_fault_has_a_way_to_be_found():
+    assert set(logic.FOUND_BY) == {f for f, hit in logic.FAULTS.items() if hit and all(hit.values())}
+
+
+# --- wiring mistakes -------------------------------------------------------------------------------------------
+
+RIBBONS = {"S": boards.RIBBON_SAFE, "W": boards.RIBBON_WORK}
+
+
+@pytest.mark.parametrize("cable,socket,turned", [c for c in itertools.product("SW", "SW", (False, True))])
+def test_no_ribbon_mistake_feeds_the_projector(cable, socket, turned):
+    joined = logic.crossed(RIBBONS[cable], RIBBONS[socket], turned)
+    assert logic.feeds_projector(joined) in ("", "fuse")
+    if (cable, turned) == (socket, False):
+        assert all(nets == {name} for name, nets in joined.items())
+
+
+def test_the_check_would_catch_a_bad_pin_order():
+    bad = ["GND", "VMOT", "VMOT", "GND"] + ["NC"] * 16
+    laser = ["NC", "LASER_V", "LASER_V", "NC"] + ["NC"] * 16
+    assert logic.feeds_projector(logic.crossed(bad, laser, False)) == "LIVE"
+
+
+def test_nothing_live_sits_beside_the_laser_line_on_any_plug():
+    for b in boards.BOARDS.values():
+        for c in b.components.values():
+            if c.ref[0] == "J":
+                pairs = logic.neighbours(list(c.pins.values()))
+                assert not any("LASER_V" in p and set(p) & set(logic.FEEDS) for p in pairs), (b.name, c.ref)
+                assert not any("L5V" in p and set(p) & set(logic.FEEDS) for p in pairs), (b.name, c.ref)
+
+
+def test_laser_supply_has_a_cable_of_its_own():
+    carriers = [c for c in harness.CABLES if any(n == "LASER_V" for n, _ in c.wires)]
+    assert [c.id for c in carriers] == ["W09"]
+    assert {n for n, _ in carriers[0].wires} == {"LASER_V", "GND"} and "own braided sleeve" in carriers[0].strain
+
+
+def test_both_ends_of_the_ribbons_agree():
+    for ref, nets in (("J1", boards.RIBBON_SAFE), ("J20", boards.RIBBON_WORK)):
+        assert len(nets) == 20
+        assert logic.socket("head", ref) == logic.socket("ring", ref) == nets
+
+
+# --- the cut list ---------------------------------------------------------------------------------------------
+
+def test_every_wire_has_a_pin_at_both_ends_and_its_own_colour():
+    for c in harness.CABLES:
+        rows = harness.conductors(c)
+        assert all(r["from_pin"] and r["to_pin"] for r in rows), c.id
+        used = [r["colour"] for r in rows if r["net"] not in ("GND", "5V_SYS", "L5V", "ARM_5V", "DOCK_OUT")]
+        assert len(set(used)) == len(used), c.id
+
+
+def test_every_connector_on_a_made_board_is_used():
+    ends = {e.at for c in harness.CABLES for e in (c.a, c.b)}
+    for b in boards.MADE:
+        for c in b.components.values():
+            if c.ref[0] == "J":
+                assert f"{b.name}.{c.ref}" in ends, (b.name, c.ref)
+
+
+def test_plugs_take_the_wire_they_get():
+    for c in harness.CABLES:
+        for end in (c.a, c.b):
+            for _, gauge in c.wires:
+                if end.how == "gh":
+                    assert 26 <= gauge <= 30, c.id
+                if end.how == "mf":
+                    assert gauge in range(20, 31) and harness.WIRE[gauge][1] <= 1.85, c.id
+
+
+def test_ready_made_cables_are_long_enough():
+    for option in ("spine", ""):
+        for c in harness.CABLES:
+            if c.stock_mm:
+                assert c.length(option) <= c.stock_mm, (c.id, option)
+    assert all(c.stock_mm or c.wires for c in harness.CABLES)
+
+
+def test_lengths_follow_the_cad():
+    z, d = harness.heights(), dims("spine")
+    assert harness.BY_ID["W09"].length() >= d["tube_top_z"] - (d["safety_z"] + d["safety_len"]) + 100
+    assert z["key"] == d["key_z"] == 905 and harness.heights("")["key"] == 850
+    assert harness.BY_ID["W07"].length("") > 2 * harness.BY_ID["W07"].length()
+
+
+@pytest.mark.parametrize("option", ["spine", ""])
+def test_the_bundle_goes_past_every_bay(option):
+    """The notch in the sleds is 9 mm wide. Above the computer the shaft is open except for the switches."""
+    d = dims(option)
+    assert harness.bundle(200, option) < 6.5  # behind the cells: 6.8 mm deep
+    assert harness.bundle(d["compute_z"] + 2, option) <= 8.5
+    assert max(harness.bundle(z, option) for z in range(int(d["compute_z"]) + 200, 1330, 10)) < 11.5
+
+
+def test_the_cut_list_has_one_row_for_each_conductor():
+    with (HERE / "harness_cutlist.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert tuple(rows[0]) == harness.COLUMNS
+    assert len(rows) == sum(max(1, len(c.wires)) for c in harness.CABLES)
+    assert all(r["strain_relief"] and int(r["length_mm"]) > 0 and r["part"] for r in rows)
+    assert len({(r["cable"], r["wire"]) for r in rows}) == len(rows)
+
+
+def test_spiral_is_long_enough_for_the_pan_travel():
+    """A flat cable wound between a hub and a wall gives L/2pi x (1/r - 1/R) turns."""
+    d = dims()
+    hub, wall = 23.5, d["body_ir"] - 1.0
+    turns = 570 / (2 * math.pi) * (1 / hub - 1 / wall)
+    assert turns * 360 >= 400
+
+
+# --- power ----------------------------------------------------------------------------------------------------
+
+def test_loads_are_those_of_the_trade_study():
+    assert set(power.RAIL) == set(LOADS_W)
+    assert sum(power.loads("Gen 1, active sweep").values()) == pytest.approx(sum(LOADS_W.values()))
+    assert 27 < power.battery_w("Gen 1, active sweep") < 29
+
+
+def test_no_laser_power_in_any_state_but_two():
+    lit = {s for s in power.STATES if power.rails(s)["L5V"]}
+    assert lit == {"Bench rig", "Gen 1, active sweep", "Worst minute"}
+
+
+@pytest.mark.parametrize("fuse,rail", power.BRANCH.items())
+def test_branch_fuses_carry_the_load_and_protect_the_wire(fuse, rail):
+    amps = power.FUSES[fuse][0]
+    assert power.branch_a(rail) <= 0.75 * amps
+    thinnest = {"F1": "W07", "F2": "W09", "F3": "W08"}.get(fuse)
+    if thinnest:
+        assert amps <= power.AMPACITY[max(g for _, g in harness.BY_ID[thinnest].wires)]
+
+
+def test_main_fuse():
+    amps, volts, breaks, _ = power.FUSES["main"]
+    worst = power.battery_a("Worst minute", power.PACK_STOP)
+    assert worst <= 0.5 * amps < power.AMPACITY[16] and volts > power.PACK_MAX
+    assert 500 < power.short_circuit_a() < breaks
+
+
+def test_supplies_are_not_overloaded():
+    for rail, w in power.rails("Worst minute").items():
+        _, limit, volts = power.SUPPLIES[rail]
+        assert w / volts <= 0.85 * limit, rail
+
+
+def test_wires_and_pins_are_not_overloaded():
+    at = "Worst minute"
+    drawn = {"VMOT": power.branch_a("VMOT"), "LASER_V": power.branch_a("L5V"), "VSYS_F": power.branch_a("5V_SYS"),
+             "L5V": power.rails(at)["L5V"] / 5, "PACK_F": power.battery_a(at, power.PACK_STOP), "5V_SYS": 1.0}
+    for c in harness.CABLES:
+        for net in {n for n, _ in c.wires} & set(drawn):
+            share = 1 if c.id in ("W25", "W41") else drawn[net]  # one motor driver peaks at 1 A
+            share = 0.1 if net == "5V_SYS" and c.id in ("W24", *(f"W{k}" for k in range(32, 40))) else share
+            share = power.rails(at)["5V_SYS"] / 5 if c.id == "W14" else share
+            wires = [g for n, g in c.wires if n == net]
+            assert share / len(wires) <= power.AMPACITY[max(wires)], (c.id, net)
+            for end in (c.a, c.b):
+                if end.how in power.PLUG_AMPS and board_made(end):
+                    assert share / len(wires) <= power.PLUG_AMPS[end.how], (c.id, net)
+    for nets in (boards.RIBBON_SAFE, boards.RIBBON_WORK):
+        for net in ("LASER_V", "VMOT", "5V_SYS"):
+            if net in nets:
+                need = {"LASER_V": drawn["LASER_V"], "VMOT": 1.0, "5V_SYS": 0.1}[net]
+                assert need / nets.count(net) <= power.RIBBON_AMPS, net
+
+
+def board_made(end):
+    return boards.BOARDS[end.at.split(".")[0]].made
+
+
+def test_sending_battery_voltage_up_the_shaft_beats_sending_5_volts():
+    d = power.laser_drop()
+    assert d["share"] < 0.04
+    assert d["drop_if_sent_at_5_v"] > 0.25 > 0.05 * 5 - 0.001  # past the usual 5% limit
+    assert f"{d['drop_if_sent_at_5_v']:.2f} V" in DOC and f"{1000 * d['drop']:.0f} mV" in DOC
+
+
+def test_time_to_dark():
+    assert power.dark_ms("switch") < 5 < power.dark_ms("relay alone") < 30
+    assert power.dark_ms("stop button") < power.dark_ms("switch")
+    assert power.dark_ms("switch", module_farads=2200e-6) < 7
+    for path in ("switch", "relay alone"):
+        assert f"{power.dark_ms(path):.0f} ms" in DOC
+
+
+# --- the document --------------------------------------------------------------------------------------------
+
+def test_power_table_in_the_document():
+    for row in power.table():
+        cells = f"| {row['state']} | " + " | ".join(
+            f"{row[k]:.1f}" for k in ("L5V", "5V_SYS", "VMOT", "5V_SAFE", "battery_w"))
+        assert cells in DOC, cells
+
+
+def test_document_names_every_cable_group_board_and_fuse():
+    for b in boards.MADE:
+        assert b.title.split(",")[0] in DOC, b.title
+    for name, (amps, *_) in power.FUSES.items():
+        assert f"{amps:g} A" in DOC, name
+    assert f"{len(harness.CABLES)} cables" in DOC and f"{harness.mass():.0f} g" in DOC
+    assert json.loads((HERE / "netlist.json").read_text())["nets"].keys() == NETS.keys()
+    assert f"{len(NETS)} nets" in DOC
+
+
+def test_pcb_spec_lists_the_boards_as_they_are():
+    spec = (HERE / "pcb_spec.md").read_text(encoding="utf-8")
+    for b in boards.MADE:
+        size = f"⌀{b.size_mm[0]:g}" if b.name == "contact" else f"{b.size_mm[0]:g} × {b.size_mm[1]:g}"
+        assert f"| {b.title.split(',')[0]} | {size} | {b.layers} |" in spec, b.name
+    for pin, net in boards.BOARDS["interlock"].components["U1"].pins.items():
+        if pin[0] in "AD" and pin[1:].isdigit():
+            assert f"| {pin} |" in spec and net in spec, pin
