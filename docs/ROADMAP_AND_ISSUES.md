@@ -1,6 +1,6 @@
 # Roadmap and issues
 
-**In short:** the staff is designed, programmed, priced and simulated. Nothing is built or measured. Some work can go on without parts: [section 3](#3-design-work-left). The next step that teaches something new is one bench rig for about $3,800. It answers whether the light is safe, whether the picture is worth having and whether the staff is worth carrying. Nothing else should be bought before it has.
+**In short:** the staff is designed, programmed, priced and simulated. Nothing is built or measured. Some work can go on without parts: [section 3](#3-design-work-left). **The cheapest next step is the living-room demo:** $807, a tripod and an afternoon ([section 6](#6-living-room-demo)). It shows whether a window in the wall is worth having, and needs no part of the staff. After that comes one bench rig for about $3,800. It answers whether the light is safe and whether the staff is worth carrying. Nothing else should be bought before it has.
 
 Each line below is an issue on GitHub with the problem, the reason and what counts as done. This page puts them in the order they matter.
 
@@ -11,14 +11,18 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 | [3 Design work left](#3-design-work-left) | 5 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
+| [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
 
 ## The way from here
 
 ```text
 questions to makers, two free tests ......... no money
         |
+living-room demo on a tripod, $807 .......... issue #51
+        |-- the window is not worth having --> stop, keep a good projector
+        v
 wave 1: bench rig, $3,800 ................... stage 0, issue #6
-        |-- light over Class 2, standing beam, or nobody wants it --> stop, sell the meter
+        |-- light over Class 2, or a standing beam --> stop, sell the meter
         v
 waves 2 and 3, $7,700 ....................... boards need layout and review first
         |
@@ -128,6 +132,24 @@ Studied in [HOLODECK_HIRES.md](HOLODECK_HIRES.md), not designed. The [order shee
 | [#45](https://github.com/mickdarling/technostaff/issues/45) | Three 4K pictures, each warped and masked, from something that fits a base | No small board was confirmed to drive three 4K outputs; a live scene takes about 160 W |
 | [#46](https://github.com/mickdarling/technostaff/issues/46) | A wider base, a stiffer shaft and a 600 Wh battery on the floor | On the Gen 1 dock it would tip at 12° |
 | [#47](https://github.com/mickdarling/technostaff/issues/47) | Masks the size of an eye need a faster loop and a proof nobody has | Eye-sized masks need under 13 ms at a walk, and 342 years of testing to call them a safety function |
+
+## 6 Living-room demo
+
+Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](../procurement/TIERS_SML.md).
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#51](https://github.com/mickdarling/technostaff/issues/51) | The demo has never lit a real wall | Everything ran in a made-up room. The [weekend page](WEEKEND_DEMO_QUICKSTART.md) is the test: $807 and an afternoon |
+| [#54](https://github.com/mickdarling/technostaff/issues/54) | No demo projector states its laser class or risk group | The program takes them for Risk Group 2. Read the label before switching on |
+| [#57](https://github.com/mickdarling/technostaff/issues/57) | Can a Mac hold a webcam's exposure and focus? | If not, the scan fails and says so; `align` needs no camera |
+| [#58](https://github.com/mickdarling/technostaff/issues/58) | The face finder was measured on one portrait | Other faces, glasses, beards and dim rooms are unknown |
+| [#53](https://github.com/mickdarling/technostaff/issues/53) | Distance from two cameras instead of the size of a face | Written, for two webcams or a RealSense D455. Has met only made-up cameras |
+| [#52](https://github.com/mickdarling/technostaff/issues/52) | Draw the demo on the graphics card | The processor draws 720 lines. The large cart's card would stand idle |
+| [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | What the $210 mirror kit needs before it is worth buying |
+| [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Simulated in [split_room.py](../sim/split_room.py), not in the demo program yet |
+| [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff |
+| [#60](https://github.com/mickdarling/technostaff/issues/60) | Which way an eye points, from three metres | Webcams manage it within 1 to 2 m. Until then detail steers the sharp part |
+| [#61](https://github.com/mickdarling/technostaff/issues/61) | The project has no licence of its own | Mick's decision. Until then nobody else may use it |
 
 ## What no issue will fix
 
