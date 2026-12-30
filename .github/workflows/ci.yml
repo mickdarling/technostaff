@@ -35,7 +35,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Every Python file compiles
-        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing tests
+        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing procurement tests
 
       - name: Ruff
         run: ruff check .
@@ -46,8 +46,14 @@ jobs:
       - name: The wiring files match the wiring tables
         run: python -m hardware.electrical
 
+      - name: CAD dimensions make sense, for all three shafts
+        run: python -m cad.sanity
+
       - name: The shop schedules match the CAD
         run: python -m manufacturing
+
+      - name: Shopping list, parts list, CAD, wiring and order sheets agree
+        run: python -m procurement
 
       - name: The interlock firmware builds without a warning
         run: make -C firmware/interlock_mcu CC=gcc && make -C firmware/interlock_mcu clean all CC=clang

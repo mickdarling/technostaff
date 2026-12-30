@@ -215,7 +215,7 @@ The case is someone leaning on the crown with 200 N while the foot is held. That
 | Glue, from the joint warming 19 °C | 8 MPa | 31 MPa, falling to 9 at 82 °C |
 | Glue, carried in the car at −10 °C | 14 MPa | 31 MPa |
 
-- **The collar is stiffer than the tube it replaces**, by 1.4 times at the neck and 4 times along the fins. The first sway mode still drops by 0.3 Hz, to 7.6 Hz, because the collar's own weight sits high.
+- **The collar is stiffer than the tube it replaces**, by 1.4 times at the neck and 4 times along the fins. The first sway mode still drops by 0.3 Hz, to 7.5 Hz, because the collar's own weight sits high.
 - **Warming loads the glue more than bending does.** Aluminium grows and carbon does not. The glue has to be a toughened epoxy, about 0.15 mm thick. [3M DP420](https://cdn.shopify.com/s/files/1/0193/1996/files/3M_DP420_Epoxy_TDS.pdf) is one, and its strength was measured at that thickness. The stresses are peaks at the ends of the joint.
 - **Carbon must not touch the aluminium.** In damp conditions the two together [corrode the aluminium](https://pmc.ncbi.nlm.nih.gov/articles/PMC8927304/). Put glass beads or a thin glass scrim in the glue, and seal the edge.
 

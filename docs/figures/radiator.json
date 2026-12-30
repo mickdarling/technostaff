@@ -756,15 +756,15 @@
     "glue_cold_MPa": 13.97,
     "glue_pull_kN": 188.0,
     "sway_Hz": {
-      "bare_065": 7.865,
-      "bare_049": 6.973,
-      "bare_carbon": 7.851,
-      "along_carbon": 7.557,
-      "rings_carbon": 7.572,
-      "smooth_carbon": 7.71,
-      "along_065": 7.65,
-      "along_049": 6.749,
-      "plain_carbon": 7.754
+      "bare_065": 7.827,
+      "bare_049": 6.939,
+      "bare_carbon": 7.813,
+      "along_carbon": 7.523,
+      "rings_carbon": 7.538,
+      "smooth_carbon": 7.674,
+      "along_065": 7.616,
+      "along_049": 6.719,
+      "plain_carbon": 7.717
     }
   },
   "gen2": {

@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+filter_holder,filter_holder,staff,1,"Filter holder, OD 0.5, ASA, printed at home",made to order,cad/stl/filter_holder.stl,Printed at home,,,1,0,1,1,0.00,0.00,estimate,,2 days,,JLC3DP in ASA,12.2,Material: asa_filament. Needed on the bench. Print after the glass has been measured

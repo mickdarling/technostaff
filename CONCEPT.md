@@ -39,8 +39,8 @@ The staff therefore comes in two generations. The studies are in [`docs/HOLODECK
 | Picture at 3 m | 2.1 × 1.2 m at 33 pixels per degree | 4.5 × 2.5 m at 56 pixels per degree. 20/20 sight is 60 |
 | Light on the wall | 4 lux, dark room only | 158 lux, about cinema brightness |
 | Focus | None needed at any distance | Set for each wall from the room map |
-| Staff | 3.8 kg, 25 W, carried anywhere, no legs | About 16 kg, 268 W, carried to a room and stood in a base |
-| Cost | About $950 for the bench, then $3,000 | About $8,000 |
+| Staff | 4.0 kg, 25 W, carried anywhere, no legs | About 16 kg, 268 W, carried to a room and stood in a base |
+| Cost | About $2,800 for the bench and its safety gear, then $5,500 | About $5,500 on top of Gen 1 |
 
 **What the goal costs.** "Sharp at any distance with no focusing" and "as sharp as the eye can see" cannot both be had: no fixed lens can hold more than about 54 pixels per degree from 1.5 to 5 m. Gen 1 keeps the first. Gen 2 takes the second.
 
@@ -88,7 +88,7 @@ The study is in [`docs/MULTISENSOR_TURRET.md`](docs/MULTISENSOR_TURRET.md).
 
 The study is in [`docs/LEGLESS_STAFF.md`](docs/LEGLESS_STAFF.md), with the parts drawn.
 
-- **The staff ends in a plain ferrule** with a rubber tip. It weighs 3.8 kg instead of 6.7, and balances 0.27 m below the hand instead of 0.66.
+- **The staff ends in a plain ferrule** with a rubber tip. It weighs 4.0 kg instead of 6.9, and balances 0.26 m below the hand instead of 0.64.
 - **It stands in a separate steel dock at home,** which charges it through spring contacts.
 - **It should not balance itself.** That would take about 10 kg of gyroscopes. A flywheel on the diverter would remove less than 0.002% of the sway.
 
@@ -170,4 +170,4 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer with carbon below, or carbon from end to end with heat pipes inside | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
 | One staff for carrying and standing | A staff without legs, and a dock at home | What steadies it on the floor is what makes it heavy in the hand |
 
-**Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 3.8 kg, balances 0.94 m above the floor, and runs 4.4 hours. The two have about $3,100 of parts in them. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.
+**Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 4.0 kg, balances 0.95 m above the floor, and runs 4.4 hours. The two have about $4,500 of parts in them, or $5,900 and 4.4 kg with the thermal spine. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

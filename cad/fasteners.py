@@ -182,11 +182,15 @@ def blocked(screws: Screws) -> dict[str, float]:
     return found
 
 
+def count(screws: Screws, d: dict) -> int:
+    """Pieces of one step. The camera boards are drawn once and fitted four times."""
+    return len(screws.heads(d)) * (4 if screws.heads is _camera_boards else 1)
+
+
 def table(screws: tuple[Screws, ...] = SCREWS, first: int = 1) -> str:
     """The fastener list, in assembly order."""
     rows = ["| Step | Joint | Screw | Qty | Into |", "|---:|---|---|---:|---|"]
     d = asm.dims()
     for n, s in enumerate(screws, first):
-        count = len(s.heads(d)) * (4 if s.heads is _camera_boards else 1)
-        rows.append(f"| {n} | {s.step} | {s.size} {s.kind} | {count} | {s.into} |")
+        rows.append(f"| {n} | {s.step} | {s.size} {s.kind} | {count(s, d)} | {s.into} |")
     return "\n".join(rows)

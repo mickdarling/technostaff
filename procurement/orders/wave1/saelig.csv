@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+oscilloscope,,tool,1,"Oscilloscope, two channels, 200 MHz",Siglent,SDS1202X-E,Saelig,SDS1202X-E,https://www.saelig.com/product/sds1202x-e.htm,1,0,1,1,379.00,379.00,listed,2026-12-29,1-2 weeks,,"Rigol DHO812, $459, or borrow one",0,

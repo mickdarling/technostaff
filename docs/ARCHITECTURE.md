@@ -16,7 +16,7 @@ Contents: [1 Summary](#1-summary) · [2 Projector](#2-laser-projector) · [3 Eye
 
 ## 1. Summary
 
-The staff is buildable with parts on sale today, for roughly **$950** as a bench rig and **$3,000** more as a freestanding prototype. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
+The staff is buildable with parts on sale today, for roughly **$2,800** as a bench rig with its laser safety gear and **$5,500** more as a freestanding staff with its dock, before shipping, tax and reserve. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
 
 **The recommended design**
 
@@ -326,13 +326,13 @@ The shaft is 6061 aluminium tube, 2 in (50.8 mm) outside with a 0.065 in wall, g
 
 | Base | Tips at | Push at 1.5 m that topples it |
 |---|---|---|
-| Three feet, 0.20 m radius | 10° | 4.4 N |
-| **Five feet, 0.28 m radius** | **22°** | **10.0 N** |
-| **No legs, standing in the home dock** | **23°** | **10.7 N** |
+| Three feet, 0.20 m radius | 10° | 4.5 N |
+| **Five feet, 0.28 m radius** | **22°** | **10.3 N** |
+| **No legs, standing in the home dock** | **22°** | **10.9 N** |
 
-**The staff now has no legs.** It weighs 3.8 kg, ends in a rubber-tipped ferrule, and stands only in a separate weighted dock that also charges it. Away from the dock, someone has to hold it. It cannot usefully balance itself: [LEGLESS_STAFF.md](LEGLESS_STAFF.md) shows why. The rest of this section is about the foot with five folding legs, which stays in the drawings as an option.
+**The staff now has no legs.** It weighs 4.0 kg, ends in a rubber-tipped ferrule, and stands only in a separate weighted dock that also charges it. Away from the dock, someone has to hold it. It cannot usefully balance itself: [LEGLESS_STAFF.md](LEGLESS_STAFF.md) shows why. The rest of this section is about the foot with five folding legs, which stays in the drawings as an option.
 
-On its legs, total mass is 6.7 kg with the centre of gravity at 0.55 m, from the [weighed parts list](BOM_AND_WEIGHTS.md). The first estimate was 5.8 kg and 0.47 m; the drawn head turned out nearly twice as heavy as guessed. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but falls before the sensor trips. For any audience, add a ground spike, a heavier plate or a tether. The same goes for the dock.
+On its legs, total mass is 6.9 kg with the centre of gravity at 0.56 m, from the [weighed parts list](BOM_AND_WEIGHTS.md). The first estimate was 5.8 kg and 0.47 m; the drawn head turned out nearly twice as heavy as guessed. Even the better base falls to a firm nudge, so the lean sensor cuts the laser at 12°, long before the staff goes over. A small tripod foot looks better but falls before the sensor trips. For any audience, add a ground spike, a heavier plate or a tether. The same goes for the dock.
 
 The bare shaft rings at about 8 Hz with the head on top. Rubber pads at the foot and gentle motor profiles keep it from being excited.
 
@@ -368,7 +368,7 @@ That is the shaft wall alone, by conduction round and along the tube, natural co
 
 The compute section makes about 13 W, so the shaft in front of it runs about 27 K above the room: 49 °C in a 22 °C room. Metal that is held should stay under 48 °C, so that part of the shaft needs a wrap, and the grip goes above it. Earlier versions of this page said 17–21 K. Clamp the boards to the tube with a thermal pad. A quiet 30 mm fan is cheap insurance; a 40 mm one does not fit beside the boards.
 
-**An optional finned radiator** below the camera ring brings the hottest metal down to 43 °C and leaves the grip at room temperature. It weighs as much as the shaft it replaces, even with carbon below it: [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md). A [thermal spine](THERMAL_SPINE.md), with heat pipes inside a carbon shaft and fins through slots in it, reaches 40 °C and weighs 293 g more than the radiator.
+**An optional finned radiator** below the camera ring brings the hottest metal down to 43 °C and leaves the grip at room temperature. It weighs as much as the shaft it replaces, even with carbon below it: [THERMAL_RADIATOR.md](THERMAL_RADIATOR.md). A [thermal spine](THERMAL_SPINE.md), with heat pipes inside a carbon shaft and fins through slots in it, reaches 40 °C and weighs 290 g more than the radiator.
 
 **The projector is the tighter thermal problem.** It makes up to 5.5 W inside a rotating head that cannot conduct into the shaft, and its manual gives 0–35 °C as the operating environment. The first version of this study asked for a finned aluminium shell. A closer look, with the parts drawn, says a printed shell is not the obstacle: it is thin and large enough to pass the heat. The air inside runs about 6 K above the room. The metal cradle holding the projector runs about 25 K above it, and that gap is set by still air inside the head.
 
@@ -556,37 +556,34 @@ The twin builds a staff with random errors at the limits of its tolerances and g
 
 ## 8. Build plan and BOM
 
-Prices are in US dollars, from listings seen in December 2026 where linked and estimates where marked *est.* They exclude shipping, tax and tools. Both tables are generated from [`bom.csv`](bom.csv) by `python3 -m cad.weights --write`; every part, with its source, is in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md#5-parts-list).
+Prices are in US dollars, without shipping, tax and tools. Both tables are generated from the [shopping list](../procurement/master_bom.csv) by `python3 -m procurement --write`. Each seller's name leads to an order sheet with every part, its price and where the price comes from. **When to order what, and when to stop, is in the [ordering playbook](../procurement/ORDERING_PLAYBOOK.md).** What each part is for is in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md#5-parts-list).
 
 ### Phase 0: bench rig
 
 Goal: prove the safety case, the optics and the calibration on a table, inside a closed black box, before building anything that looks like a staff.
 
 <!-- table: phase 0 -->
-| Item | Qty | Cost |
+| Seller | Lines | Cost |
 | --- | ---: | ---: |
-| [Laser projector module with HDMI board, 720p, 34 lm](https://akizukidenshi.com/catalog/g/g130398/) | 1 | 223 |
-| [Absorptive filter, OD 0.5, 25 mm](https://www.edmundoptics.com/p/05-od-25mm-dia-absorptive-nd-filter/8290/) | 1 | 52 |
-| [Gimbal motor with 14-bit encoder, hollow shaft](https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155) | 1 | 42 |
-| [The same motor without an encoder](https://iflight-rc.eu/en/products/ipower-gm3506-gimbal-motor) | 1 | 32 |
-| [21-bit magnetic encoder module with its magnet](https://www.fruugo.ca/mt6835-magnetic-encoder-module-21-bit-high-precision-pwmspi-interface-for-brushless-motor-replace-for-as5048-c/p-428862455) | 1 | 20 |
-| [Field-oriented motor driver](https://octopart.com/part/stmicroelectronics/B-G431B-ESC1) | 2 | 80 |
-| [USB global-shutter camera beside the projector](https://www.waveshare.com/product/modules/cameras-audio-video/usb-cameras/ov9281-1mp-usb-camera-a.htm) | 1 | 26 |
-| [Time-of-flight distance sensor, 8 x 8 zones](https://www.pololu.com/product/3417) | 1 | 23 |
-| [Six-axis motion sensor](https://shop.pimoroni.com/products/adafruit-ism330dhcx-6-dof-imu-accelerometer-and-gyroscope-stemma-qt-qwiic) | 1 | 21 |
-| [Separate safety controller](https://futureelectronics.com/p/development-tools--development-tool-hardware/nucleo-g431kb-stmicroelectronics-5152935) | 1 | 13 |
-| [Safety relay with force-guided contacts, 5 V coil](https://uk.rs-online.com/web/p/force-guided-relays/5284023) | 1 | 33 |
-| [Emergency stop, two normally-closed contacts, 16 mm hole](https://www.digikey.co.uk/en/products/detail/mean-well-usa-inc/E1E19-F620RA-F41/22534783) | 1 | 13 |
-| Arming key switch, 16 mm hole, *est.* | 1 | 10 |
-| Scan photodiodes, cover and filter sensors, thermistors, *est.* | 1 | 12 |
-| [First-surface mirror, 102 × 102 × 3 mm](https://www.edmundoptics.com/p/1016-x-1016mm-enhanced-aluminum-4-6lambda-mirror/46408/) | 1 | 64 |
-| Two more OV9281 USB cameras, standing in for the ring | 2 | 52 |
-| Wide M12 lens, *est.* | 2 | 24 |
-| Extrusion, printed parts, bearings, black enclosure, *est.* | 1 set | 90 |
-| Any Linux PC (or a [Pi 5](https://www.sjultra.com/low-cost-linux-hardware-options/), about 175) | 1 | 0 |
-| Calibrated laser power meter with 7 mm aperture | 1 | borrow or rent |
-| **Total** |  | **830** |
-| **With 15% contingency** |  | **955** |
+| [Thorlabs](../procurement/orders/wave1/thorlabs.md) | 4 | 1,199 |
+| [Akizuki Denshi](../procurement/orders/wave1/akizuki-denshi.md) | 2 | 301 |
+| [DigiKey](../procurement/orders/wave1/digikey.md) | 9 | 227 |
+| [NoIR LaserShields](../procurement/orders/wave1/noir-lasershields.md) | 1 | 182 |
+| [Amazon](../procurement/orders/wave1/amazon.md) | 9 | 168 |
+| [Edmund Optics](../procurement/orders/wave1/edmund-optics.md) | 2 | 167 |
+| [Home Depot](../procurement/orders/wave1/home-depot.md) | 4 | 155 |
+| [Newark](../procurement/orders/wave1/newark.md) | 1 | 84 |
+| [Waveshare](../procurement/orders/wave1/waveshare.md) | 2 | 78 |
+| [MyHeatSinks](../procurement/orders/wave1/myheatsinks.md) | 1 | 75 |
+| [iFlight](../procurement/orders/wave1/iflight.md) | 2 | 66 |
+| [Laser Institute of America](../procurement/orders/wave1/laser-institute-of-america.md) | 1 | 29 |
+| [eBay](../procurement/orders/wave1/ebay.md) | 1 | 28 |
+| [Pololu](../procurement/orders/wave1/pololu.md) | 1 | 23 |
+| [Adafruit](../procurement/orders/wave1/adafruit.md) | 1 | 20 |
+| [TestEquity](../procurement/orders/wave1/testequity.md) | 1 | 13 |
+| [CDW](../procurement/orders/wave1/cdw.md) | 1 | 9 |
+| **Total** |  | **2,824** |
+| **With 15% contingency** |  | **3,250** |
 <!-- end -->
 
 **Leave Phase 0 only when**
@@ -601,26 +598,55 @@ If test 1 fails, stop and change the projector. Nothing else in the design rescu
 
 ### Phase 1: freestanding staff
 
-Builds the Balanced staff. Reuses the projector, filter, motors, drivers, beam camera, motion sensor, safety parts and one time-of-flight board from Phase 0.
+Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and its dock. Reuses the projector, filter, motors, drivers, beam camera, motion sensor, safety parts and one time-of-flight board from Phase 0.
 
 <!-- table: phase 1 -->
-| Item | Qty | Cost |
+| Seller | Lines | Cost |
 | --- | ---: | ---: |
-| Projector and filter | 1 set | 131 |
-| Mirror, window and crown | 1 set | 99 |
-| Pan and tilt | 1 set | 325 |
-| Cameras and sensors | 1 set | 725 |
-| Compute | 1 set | 552 |
-| Battery and charging | 1 set | 183 |
-| Laser safety | 1 set | 6 |
-| Shaft | 1 set | 102 |
-| Foot | 1 set | 136 |
-| Spare HD309 (recommended) | 1 | 223 |
-| **Total** |  | **2,482** |
-| **With 20% contingency** |  | **2,980** |
+| [Machine shop, by quote](../procurement/orders/wave2/machine-shop-by-quote.md) | 10 | 1,295 |
+| [DragonPlate](../procurement/orders/wave2/dragonplate.md) | 3 | 653 |
+| [McMaster-Carr](../procurement/orders/wave2/mcmaster-carr.md) | 21 | 158 |
+| [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 11 | 110 |
+| [OSH Cut](../procurement/orders/wave2/osh-cut.md) | 1 | 95 |
+| [SendCutSend](../procurement/orders/wave2/sendcutsend.md) | 1 | 72 |
+| [Zoro](../procurement/orders/wave2/zoro.md) | 5 | 68 |
+| [Ellsworth Adhesives](../procurement/orders/wave2/ellsworth-adhesives.md) | 1 | 60 |
+| [Edmund Optics](../procurement/orders/wave2/edmund-optics.md) | 1 | 55 |
+| [Frame Destination](../procurement/orders/wave2/frame-destination.md) | 1 | 54 |
+| [Amazon](../procurement/orders/wave2/amazon.md) | 3 | 52 |
+| [Thorlabs](../procurement/orders/wave2/thorlabs.md) | 1 | 37 |
+| [TestEquity](../procurement/orders/wave2/testequity.md) | 1 | 33 |
+| [DigiKey](../procurement/orders/wave2/digikey.md) | 2 | 31 |
+| [Aircraft Spruce](../procurement/orders/wave2/aircraft-spruce.md) | 2 | 21 |
+| [Target](../procurement/orders/wave2/target.md) | 1 | 19 |
+| [Local glazier](../procurement/orders/wave2/local-glazier.md) | 1 | 15 |
+| [Home Depot](../procurement/orders/wave2/home-depot.md) | 1 | 12 |
+| [Rock West Composites](../procurement/orders/wave2/rock-west-composites.md) | 1 | 12 |
+| [Prusa Research](../procurement/orders/wave2/prusa-research.md) | 1 | 11 |
+| [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 41 | 594 |
+| [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
+| [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
+| [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
+| [Amazon](../procurement/orders/wave3/amazon.md) | 18 | 232 |
+| [PiShop.us](../procurement/orders/wave3/pishop-us.md) | 2 | 194 |
+| [Waveshare](../procurement/orders/wave3/waveshare.md) | 3 | 193 |
+| [PCBWay](../procurement/orders/wave3/pcbway.md) | 1 | 120 |
+| [Battery Junction](../procurement/orders/wave3/battery-junction.md) | 1 | 114 |
+| [Newark](../procurement/orders/wave3/newark.md) | 3 | 110 |
+| [DigiKey](../procurement/orders/wave3/digikey.md) | 15 | 107 |
+| [Home Depot](../procurement/orders/wave3/home-depot.md) | 1 | 35 |
+| [BesTech Power](../procurement/orders/wave3/bestech-power.md) | 1 | 30 |
+| [Jameco](../procurement/orders/wave3/jameco.md) | 1 | 13 |
+| [CDW](../procurement/orders/wave3/cdw.md) | 1 | 11 |
+| [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
+| [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
+| [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
+| **Total** |  | **5,490** |
+| **With 20% contingency** |  | **6,590** |
 <!-- end -->
 
-That is the staff on its legs. The ferrule and dock in place of the foot add $216.
+On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.
 
 **Phase 1 is finished when**
 
@@ -655,7 +681,7 @@ That is the staff on its legs. The ferrule and dock in place of the foot add $21
 | Speckle spoils fine glyphs | Looks cheap up close | Judge in Phase 0; dither, bolder artwork |
 | Module goes out of production | Whole head is built around it | Buy the spare early |
 | Video delay inside the module is longer than one frame | Widens every blanking zone by 2.5 mm per ms | Measure with a photodiode |
-| Staff is knocked over or dropped | 3.8 kg with glass at the top, down in 1.3 s once it leans 5° | [Dock](LEGLESS_STAFF.md#how-steady-is-the-dock), tether, lean cut-off at 12° |
+| Staff is knocked over or dropped | 4.0 kg with glass at the top, down in 1.3 s once it leans 5° | [Dock](LEGLESS_STAFF.md#how-steady-is-the-dock), tether, lean cut-off at 12° |
 | Charging contacts are touched or get wet | They are bare metal at the tip of a walking stick | A switch that stays off until the dock is recognised; test 4 of [the dock](LEGLESS_STAFF.md#6-build-and-test) |
 
 **Questions for Ultimems before buying:** the beam diameter and divergence at the scanner; how fast the lasers go dark on a scan fault; whether there is a frame-sync output; how much video delay the module adds; whether the 35 °C limit is for the air or the case; and whether they have any objection to an external mirror behind a filter.

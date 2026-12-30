@@ -1,0 +1,5 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+aperture_7mm,,test,1,"7.0 mm drill and 1 mm aluminium sheet, for the meter's opening",any,7.0 mm jobber drill plus 1 mm aluminium sheet,Home Depot,,,1,0,1,1,10.00,10.00,estimate,,1 day,,"Thorlabs SM1D12 iris, $72, set over a 7.00 mm pin",0,
+rig_frame,,test,1,"Bench rig: board, extrusion, bearings, black box",any,parts for one rig,Home Depot,,,1,0,1,1,90.00,90.00,estimate,,1 day,,Whatever is in the workshop,0,
+salt_test,,test,1,"Salt, a dish and copper tape for the wet-floor test",any,household,Home Depot,,,1,0,1,1,10.00,10.00,estimate,,1 day,,From the kitchen,0,
+dummy_staff,,test,1,"Pipe, caps and weights for the dummy staff",any,"1.5 in PVC pipe, 10 ft, and fill",Home Depot,,,1,0,1,1,45.00,45.00,estimate,,1 day,,A broomstick and bags of sand,0,"For R18, the hour of carrying"

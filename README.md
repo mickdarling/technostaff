@@ -46,9 +46,9 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 
 The findings that change the concept:
 
-- **It is buildable** with parts on sale today: about $950 for a bench rig, then about $3,000 more for a freestanding staff, spares and contingency included.
+- **It is buildable** with parts on sale today: about $2,800 for a bench rig with its laser safety gear, then about $5,500 for the staff and its dock. With shipping, tax and a reserve, plan for about $11,500. Earlier versions of this page said $950 and $3,000; they left out the laser meter, the circuit boards, the spares and most of the machining.
 - **The shaft has to be aluminium where the computer is.** It is the heat sink. Carbon, wood or plastic would trap the heat.
-- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 3.8 kg in the hand instead of 6.7, and stands in a weighted dock at home.
+- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 4.0 kg in the hand instead of 6.9, and stands in a weighted dock at home. The carbon shaft with heat pipes, the version to order, weighs 4.4.
 - **The laser module needs a dark filter.** By the scanned-beam safety rules it is Class 3R as sold. A fixed filter is estimated to bring it inside Class 2, leaving 11 lumens, so the staff needs a dark room.
 - **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. Letting it turn with the mirror halves the mirror size.
 - **Depth comes from the 360° cameras.** A perfectly co-linear camera sees no parallax, so it cannot measure distance. It is still the best way to check where the light lands.

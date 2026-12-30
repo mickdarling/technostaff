@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+imu,imu,staff,1,"Six-axis motion sensor board, ISM330DHCX",Adafruit,4502,Adafruit,4502,https://www.adafruit.com/product/4502,1,0,1,1,19.95,19.95,listed,2026-12-29,1-2 weeks,,SparkFun ISM330DHCX board,1.7,

@@ -13,6 +13,7 @@ from cad.parts import BY_NAME
 from manufacturing import __main__ as build
 from manufacturing import pages, schedule
 from manufacturing.schedule import BY_PART, MACHINED, MANIFEST, PRINTED, in_build
+from runtime import bench
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "manufacturing"
@@ -168,6 +169,17 @@ def test_the_manual_has_a_class_2_gate_before_anyone_steps_in():
     assert f"{8 * 71} g" in MANUAL and next(r["mass_g"] for r in weights.bom() if r["id"] == "cell") == 71
     for stage in range(5):
         assert f"## Stage {stage}:" in MANUAL
+
+
+def test_the_bench_marks_follow_the_parts_list():
+    """The runtime does not read the CAD, so its marks for weight and balance are checked here."""
+    parts = weights.to_build().values()
+    kg = sum(m for m, _ in parts)
+    height = sum(m * z for m, z in parts) / kg
+    scale, balance, dummy = (bench.BY_ID[k] for k in ("M5", "M6", "R18"))
+    assert 1.02 * kg < scale.most < 1.05 * kg and f"calculated: {kg:.2f} kg" == scale.why
+    assert balance.least + 0.03 < height < balance.most - 0.03 and f"calculated: {height:.2f} m" == balance.why
+    assert f"A {kg:.1f} kg dummy that balances {height:.2f} m" in dummy.do
 
 
 @pytest.mark.parametrize("name", sorted(in_build()))

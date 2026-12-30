@@ -305,6 +305,18 @@ def docked(variant: str = "balanced") -> dict[str, float]:
     return balance.docked(staff, dock(), 5e-4 * (d["dock_od"] - 8), 1e-3 * (d["dock_t"] + d["dock_mat"]))
 
 
+def to_order() -> dict[str, int]:
+    """Row of the parts list -> pieces, for the staff to build: Balanced, legless, thermal spine, with its dock."""
+    replaced = ("shaft_tube", "heat_shoe")
+    return {r["id"]: r["balanced"] for r in used("balanced") if not is_foot(r) and r["id"] not in replaced} | {
+        r["id"]: pieces(r) for mark in (SPINE, LEGLESS, DOCK) for r in marked(mark)}
+
+
+def to_build() -> dict[str, tuple[float, float]]:
+    """The weights of that staff, without the dock."""
+    return off_its_legs(with_spine())
+
+
 # --- heat --------------------------------------------------------------------------------
 
 STILL_AIR = 9.0  # W/m2K, natural convection plus radiation from a painted surface
@@ -645,54 +657,13 @@ def drawn_table(group: str) -> str:
     return table(["Part", "Files", "Qty", "Material", "How", "Size, mm", "g each", "Fit that matters", "Or"], rows)
 
 
-# Needed on the bench but not in the staff: (item, quantity, dollars).
-BENCH_ONLY = (
-    ("[First-surface mirror, 102 × 102 × 3 mm]"
-     "(https://www.edmundoptics.com/p/1016-x-1016mm-enhanced-aluminum-4-6lambda-mirror/46408/)", "1", 64),
-    ("Two more OV9281 USB cameras, standing in for the ring", "2", 52),
-    ("Wide M12 lens, *est.*", "2", 24),
-    ("Extrusion, printed parts, bearings, black enclosure, *est.*", "1 set", 90),
-    ("Any Linux PC (or a [Pi 5](https://www.sjultra.com/low-cost-linux-hardware-options/), about 175)", "1", 0),
-)
-
-
-def phase_table(rows: list[list[str]], extra: list[list[str]], margin: int) -> str:
-    total = sum(int(r[2].replace(",", "")) for r in rows)
-    rows = rows + extra + [["**Total**", "", f"**{money(total)}**"],
-                           [f"**With {margin}% contingency**", "",
-                            f"**{money(5 * round(total * (1 + margin / 100) / 5))}**"]]
-    return table(["Item", "Qty", "Cost"], rows)
-
-
-def phase0_table() -> str:
-    rows = []
-    for r in bom():
-        if r["bench"]:
-            name = f"[{r['item']}]({r['url']})" if r["url"] else f"{r['item']}, *est.*"
-            rows.append([name, str(r["bench"]), money(r["price_usd"] * r["bench"])])
-    rows += [[name, n, money(price)] for name, n, price in BENCH_ONLY]
-    return phase_table(rows, [["Calibrated laser power meter with 7 mm aperture", "1", "borrow or rent"]], 15)
-
-
-def phase1_table() -> str:
-    """The Balanced staff by subsystem, less what the bench rig already bought."""
-    rows = []
-    for name in dict.fromkeys(r["subsystem"] for r in bom()):
-        due = sum(r["price_usd"] * (r["balanced"] - r["bench"]) for r in bom()
-                  if r["subsystem"] == name and r["balanced"])
-        rows.append([name, "1 set", money(due)])
-    spare = next(r for r in bom() if r["id"] == "projector")
-    rows.append(["Spare HD309 (recommended)", "1", money(spare["price_usd"])])
-    return phase_table(rows, [], 20)
-
-
 def tables() -> dict[str, str]:
     """Every generated block of the documents, by the name in its marker."""
     names = list(dict.fromkeys(r["subsystem"] for r in bom()))
     return {"variants": variants_table(), "shafts": shaft_table(), "matrix": matrix_table(),
             "shells": shell_table(),
-            "costs": cost_table(), "alternatives": alternatives_table(), "phase 0": phase0_table(),
-            "phase 1": phase1_table(), "fasteners": fasteners.table(), "radiator": radiator_table(),
+            "costs": cost_table(), "alternatives": alternatives_table(), "fasteners": fasteners.table(),
+            "radiator": radiator_table(),
             "option": option_table(), "radiator fasteners": fasteners.table(fasteners.RADIATOR_SCREWS),
             "legless": legless_table(), "ferrule": ferrule_table(LEGLESS), "dock": ferrule_table(DOCK),
             "legless fasteners": fasteners.table(fasteners.LEGLESS_SCREWS),
@@ -706,9 +677,10 @@ BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)
 
 
 def filled(text: str) -> str:
-    """The document with each marked table replaced by a fresh one."""
+    """The document with each marked table replaced by a fresh one. The cost of the build plan is not ours: see
+    ``procurement/pages.py``."""
     fresh = tables()
-    return BLOCK.sub(lambda m: f"{m[1]}{fresh[m[2]]}\n{m[4]}", text)
+    return BLOCK.sub(lambda m: f"{m[1]}{fresh[m[2]]}\n{m[4]}" if m[2] in fresh else m[0], text)
 
 
 def main(argv: list[str] | None = None) -> int:

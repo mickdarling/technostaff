@@ -32,7 +32,7 @@ TURN = 2.0 * math.pi
 # ``python3 -m cad.weights`` prints the first two; a test compares them.
 SPREAD = {"head and pan stage": 0.20, "camera collar": 0.13, "compute bay": 0.20, "shaft tube": 1.318,
           "grip, switches, wiring": 0.90, "battery and safety bay": 0.43}
-FERRULE = (0.101, 0.018)
+FERRULE = (0.095, 0.017)
 LEGLESS = {name: (*MASSES[name], long) for name, long in SPREAD.items()} | {"ferrule and tip": (*FERRULE, 0.04)}
 LEGGED = {name: (*MASSES[name], long) for name, long in SPREAD.items()} | {
     "foot and ballast": (*MASSES["foot and ballast"], 0.04)}

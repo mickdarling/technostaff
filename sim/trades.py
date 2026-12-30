@@ -191,12 +191,12 @@ def runtime_hours(cells: int = 8, wh_per_cell: float = 18.0, usable: float = 0.8
 # The Balanced staff in docs/bom.csv: section -> (kg, height of its centre).
 # `python3 -m cad.weights` prints these lines; a test compares them.
 MASSES = {
-    "head and pan stage": (1.274, 1.573),
-    "camera collar": (0.266, 1.383),
-    "compute bay": (0.185, 1.016),
+    "head and pan stage": (1.287, 1.573),
+    "camera collar": (0.271, 1.383),
+    "compute bay": (0.206, 1.045),
     "shaft tube": (0.904, 0.676),
-    "grip, switches, wiring": (0.281, 0.904),
-    "battery and safety bay": (0.826, 0.220),
+    "grip, switches, wiring": (0.440, 0.972),
+    "battery and safety bay": (0.841, 0.223),
     "foot and ballast": (2.984, 0.024),
 }
 

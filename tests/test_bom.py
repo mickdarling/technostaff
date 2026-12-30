@@ -153,7 +153,7 @@ def test_generated_tables_are_current(page):
 
 def test_every_table_is_used_and_every_part_is_shown():
     used = {name for text in PAGES.values() for name in re.findall(r"<!-- table: (.+?) -->", text)}
-    assert used == set(weights.tables())
+    assert used == set(weights.tables()) | {"phase 0", "phase 1"}  # these two come from procurement/
     for name in MANIFEST:
         assert f"cad/drawings/{name}.svg" in PAGES["DRAWINGS.md"], name
 
@@ -237,7 +237,8 @@ def test_quoted_numbers_about_the_legless_staff():
         (page, f"it tips at {home['tip_angle_deg']:.0f}° and takes a push of {home['push_to_tip_N']:.0f} N"),
         (page, f"The base weighs {ROWS['dock_base']['mass_g'] / 1000:.1f} kg"),
         (page, f"the Heavy build weighs {heavy['mass_kg']:.1f} kg"),
-        (page, f"The staff costs ${weights.cost('balanced') - staff:.0f} less, and the dock ${base:.0f}"),
+        (page, f"The staff costs ${staff - weights.cost('balanced'):.0f} more"),
+        (page, f"and the dock ${base:.0f}"),
         (page, f"The staff's own {new['mass_kg'] * 9.81:.0f} N of weight"),
         (page, f"with the balance point at {new['cg_m']:.2f} m"),
         (PLAIN, f"from {old['mass_kg']:.1f} to {new['mass_kg']:.1f} kg, for "

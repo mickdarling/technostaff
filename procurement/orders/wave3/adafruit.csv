@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+cm5_antenna,antenna,staff,3,Antenna for the compute module,Raspberry Pi,CM4/CM5 antenna kit,Adafruit,4793,https://www.adafruit.com/product/4793,1,0,1,1,6.25,6.25,listed,2026-12-29,1-2 weeks,,Taoglas FXP831,5,

@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+spine_blade,spine_blade,staff,2,"Spine blade, 6061-T6, to drawing",made to order,cad/drawings/spine_blade.svg,SendCutSend,,,16,2,1,18,4.00,72.00,estimate,,1-2 weeks,Order bare. They go to the anodiser with the collars,OSH Cut,13.7,"Order with the collars, as one anodising lot"

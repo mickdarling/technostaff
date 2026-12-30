@@ -95,7 +95,7 @@ What each costs, and what can be borrowed, is in the [Wave 1 sheet](../procureme
 | R15 | Photodiode sees the missing filter | Reading in the light trap without the filter, divided by the reading with it. | 2.8 to 3.6 times | yes |
 | R16 | Wall as a window | Any projector, a phone on a tripod as the eye. Move the eye 0.5 m, draw again, photograph again. Do edges stay straight and corners meet within 20 mm? | yes | yes |
 | R17 | Would you want it? | Look at that picture for ten minutes. Write down what you felt. | written down | yes |
-| R18 | Carry it for an hour | A 3.8 kg dummy that balances 0.94 m from the floor. Still happy with it? *Before the shaft, the collar and the ferrule are cut.* | yes | yes |
+| R18 | Carry it for an hour | A 4.4 kg dummy that balances 0.95 m from the floor. Still happy with it? *Before the shaft, the collar and the ferrule are cut.* | yes | yes |
 | R19 | Contacts in salt water | Ferrule and rings in 5 mm of salt water for a minute, with 16.8 V behind the ideal diode. Current through the water. | 1 mA or less | yes |
 | R20 | Relay lets go | Time from the last pulse to both contacts open, on an oscilloscope. *22 ms estimated.* | 30 ms or less | yes |
 <!-- end -->
@@ -150,8 +150,8 @@ Then join A, B, C and D without wires. In place of the cells put steel rod of th
 | M2 | Metal is insulated from carbon | Resistance between shaft and each collar, dry. *Bare contact would corrode the aluminium.* | 10 MΩ or more | yes |
 | M3 | Runs true | Sideways movement at the camera ring while the head turns once, by dial gauge. | 0.3 mm or less | yes |
 | M4 | Head turns freely | ±200° of pan by hand, ribbons in place. No snag, no crease? | yes | yes |
-| M5 | Mass | The whole staff on a scale. | 3.9 kg or less | yes |
-| M6 | Balance | Height of the point where it balances on an edge. | 0.9 to 0.98 m | yes |
+| M5 | Mass | The whole staff on a scale, with the parts that are not fitted yet laid beside it. *Calculated: 4.36 kg.* | 4.5 kg or less | yes |
+| M6 | Balance | Height of the point where it balances on an edge. *Calculated: 0.95 m.* | 0.9 to 1 m | yes |
 | M7 | Dock holds it | Pull at 1.5 m with a spring scale until it lifts. The least of eight directions. | 9 N or more | yes |
 | M8 | Bump and drop | Tip it 10 cm against a door frame, five times. Is everything still tight? | yes | yes |
 <!-- end -->

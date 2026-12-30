@@ -255,18 +255,18 @@
     },
     "mechanics": {
       "stability_3_feet_0.20m": {
-        "mass_kg": 6.72,
-        "cg_m": 0.5474,
-        "tip_angle_deg": 10.35,
-        "push_to_tip_N": 4.395
+        "mass_kg": 6.933,
+        "cg_m": 0.5643,
+        "tip_angle_deg": 10.05,
+        "push_to_tip_N": 4.534
       },
       "stability_5_feet_0.28m": {
-        "mass_kg": 6.72,
-        "cg_m": 0.5474,
-        "tip_angle_deg": 22.48,
-        "push_to_tip_N": 9.955
+        "mass_kg": 6.933,
+        "cg_m": 0.5643,
+        "tip_angle_deg": 21.87,
+        "push_to_tip_N": 10.27
       },
-      "bending_mode_hz": 7.851
+      "bending_mode_hz": 7.813
     },
     "heat": {
       "shaft_rise_K_by_watts": {

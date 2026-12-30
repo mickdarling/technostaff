@@ -1,0 +1,16 @@
+# Wave 1: Adafruit
+
+**Nothing on this sheet has been ordered.** Bench rig, laser safety and test gear. Now.
+
+- To order: **$19.95** for 1 line. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 2 g, without packing.
+- Slowest line: 1-2 weeks.
+- Ship to: ____________  Order number: ____________  Date: ____________
+
+## Parts of the staff
+
+| # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
+| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| 1 | `imu` | Six-axis motion sensor board, ISM330DHCX | Adafruit | [4502](https://www.adafruit.com/product/4502) | Adafruit | 1 | 0 | 1 | 19.95 | 19.95 | 1 | 1-2 weeks | — | SparkFun ISM330DHCX board | — |
+
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](adafruit.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.

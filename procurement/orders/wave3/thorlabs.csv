@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+ir_card,,option,3,"Infrared card, shows where the 850 nm lamps point",Thorlabs,VRC5,Thorlabs,VRC5,https://www.thorlabs.com/laser-viewing-cards?amp=&pn=VRC5,1,0,1,1,157.02,157.02,listed,2026-12-29,1-2 weeks,,A camera without infrared filter shows the same for nothing,0,

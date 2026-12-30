@@ -31,6 +31,7 @@ PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHT
          "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
          "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
          "docs/HOLODECK_PARALLAX.md", "docs/THERMAL_SPINE.md", "docs/MINDSCOPE.md", "runtime/README.md",
+         "procurement/ORDERING_PLAYBOOK.md",
          "firmware/interlock_mcu/README.md"]
 
 
@@ -79,11 +80,11 @@ def test_holodeck_prose_matches_the_model():
     optics, antimap, study = HOLODECK["optics"], HOLODECK["antimap"], HOLODECK["study"]
     hires = (ROOT / "docs" / "HOLODECK_HIRES.md").read_text()
     antimap_page = (ROOT / "docs" / "EYE_SAFE_ANTIMAP.md").read_text()
-    staff = optics["gen2_staff"]["gen2"]
+    staff, today = optics["gen2_staff"]["gen2"], optics["gen2_staff"]["today"]
     best = optics["options"]["a_4k"]
     longest = antimap["longest_loop_for_separate_keyholes_ms"]
     for quote in (
-        f"| Total | 6.7 kg | {staff['mass_kg']:.1f} kg |",
+        f"| Total | {today['mass_kg']:.1f} kg | {staff['mass_kg']:.1f} kg |",
         f"**{best['effective_ppd_3m']:.0f} pixels per degree**",
         f"**{best['effective_megapixels']:.1f} megapixels**",
         f"{best['crown_mm']:.0f} mm across",
@@ -382,7 +383,7 @@ def test_balance_prose_matches_the_model():
         f"{staff['torque_5deg']:.1f} N·m at a 5° lean", f"about {both['kg']:.0f} kg of gyroscopes",
         f"the staff falls in {fall['seconds']:.1f} s", f"cuts the parked staff's ringing to "
         f"{100 * tuned['shake_left']:.0f}%", f"a factor of 2.7 every {staff['e_fold_s']:.2f} s",
-        f"The old 6.7 kg staff needs {old['torque_5deg']:.1f} N·m at 5° too",
+        f"The old {old['kg']:.1f} kg staff needs {old['torque_5deg']:.1f} N·m at 5° too",
         f"{staff['hand_N_5deg']:.1f} N at the grip", f"turning at {BALANCE['knock_deg_s']:.0f}° per second",
         f"have to lean {BALANCE['steady_push_deg']:.0f}° into it",
         f"stores {robot['momentum']:.1f} N·m·s. That unit would catch this staff from a "

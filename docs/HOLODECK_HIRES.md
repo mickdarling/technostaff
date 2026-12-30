@@ -27,7 +27,7 @@ Contents: [1 Recommendation](#1-recommendation) · [2 What sharp means](#2-what-
 | Black | Truly black | A faint grey glow |
 | Power | 25 W, inside the staff | 268 W; 1.7 hours from a 600 Wh floor battery |
 | Head | 140 mm across | 209 mm across, 264 mm tall |
-| Whole staff | 3.8 kg without legs, about $3,000 | About 16 kg, about $8,000 |
+| Whole staff | 4.0 kg without legs, about $4,500 with its dock | About 16 kg, about $5,500 on top of Gen 1 |
 | What it proves | Calibration, mapping, sway correction, eye masking | The picture |
 
 **Build Gen 1 as designed, then buy one 4K laser projector and test it on the bench before designing the Gen 2 head around three of them.**
@@ -249,7 +249,7 @@ Three things hold it back as the main design:
 
 So Gen 2 needs:
 
-- **A stiffer shaft.** The heavier head on today's 50.8 mm tube would sway at 3.9 Hz instead of 7.9. A 76 mm tube with a 3.2 mm wall brings it to 9.4 Hz.
+- **A stiffer shaft.** The heavier head on today's 50.8 mm tube would sway at 3.9 Hz instead of 7.8. A 76 mm tube with a 3.2 mm wall brings it to 9.4 Hz.
 - **A rigid base**, on spikes or hard pads, and a head that is locked while a scene is held.
 
 **No legs here either.** Mick wants the staff without them. Gen 2 can follow Gen 1's [ferrule and dock](LEGLESS_STAFF.md#how-steady-is-the-dock), with the battery in the dock. But it projects only while it stands in that base, and the base has to be wider: in Gen 1's it would tip at 12°. The table below is for the first plan, with feet.
@@ -258,8 +258,8 @@ So Gen 2 needs:
 
 | | Gen 1 Balanced staff, on legs | Gen 2, on feet |
 |---|---|---|
-| Total | 6.7 kg | 15.6 kg |
-| Balance point above the floor | 0.55 m | 0.80 m |
+| Total | 6.9 kg | 15.8 kg |
+| Balance point above the floor | 0.56 m | 0.81 m |
 | Leans before it falls | 22° | 16° |
 | Push at 1.5 m to topple it | 10 N | 23 N |
 
@@ -275,7 +275,7 @@ It is harder to push over, and it recovers from less of a lean.
 
 | Step | Buy | Proves | Go on if |
 |---|---|---|---|
-| **1. Gen 1** | As planned in [ARCHITECTURE.md](ARCHITECTURE.md#8-build-plan-and-bom), about $950 then $3,000 | Calibration, room map, sway correction, whole-head masks, first keyholes | The picture stays put and masks follow a walking person |
+| **1. Gen 1** | As planned in [ARCHITECTURE.md](ARCHITECTURE.md#8-build-plan-and-bom), about $2,800 then $5,500 | Calibration, room map, sway correction, whole-head masks, first keyholes | The picture stays put and masks follow a walking person |
 | **2. One 4K projector on the bench** | One PU600U, about $1,000 | The engine | It passes the five tests below |
 | **3. A pair** | A second projector | The seam | Seam within 0.3 mm at 3 m after an hour of running |
 | **4. The Gen 2 head** | Third projector, frame, stage, cameras, PC, battery: about $3,500 | The holodeck | |

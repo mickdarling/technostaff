@@ -147,7 +147,7 @@ CABLES: list[Cable] = [
           _w("CAM_DM CAM_DP GND", 28), 130, strain="same ties as W08",
           note="data pair twisted, 10 mm lay, with the ground; no 5 V, which comes from W15"),
     Cable("W19", "Ring camera data", E("computer.X1", "ready-made", "cm5_top"), E("camera_hub", "ready-made", "hub"), (),
-          0, part="hdmi_slim", od=3.6, grams=28, strain="same ties as W08",
+          0, part="hdmi_slim_aa", od=3.6, grams=28, strain="same ties as W08",
           note="a second thin HDMI cable, used only as wire between two camera-ribbon adapters: a bare ribbon is not "
                "advised past 0.5 m. Label both ends: it is not video", nets=("CSI",), stock_mm=914),
     # --- through the turning joint ---

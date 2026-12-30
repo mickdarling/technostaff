@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+tof_first,tof,staff,1,"Time-of-flight distance sensor, 8 x 8 zones, the first of eight",Pololu,3417,Pololu,3417,https://www.pololu.com/product/3417,1,0,1,1,22.95,22.95,listed,2026-12-29,1-2 weeks,,"Pololu 3419 with VL53L8CX, $27.55",0.5,

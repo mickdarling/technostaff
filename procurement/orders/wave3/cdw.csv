@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+hdmi_slim_aa,harness,staff,3,"Thin HDMI cable, full-size plugs, 3 ft",StarTech.com,HDMIMM3HSS,CDW,,https://startech.com/en-ca/cables/hdmimm3hss,1,0,1,1,11.00,11.00,estimate,,1 week,,"Any thin HDMI cable, 3.6 mm",28,Between the two camera-link boards. Mark it: it is not video

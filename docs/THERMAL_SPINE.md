@@ -31,7 +31,7 @@ Contents: [1 Summary](#1-summary) · [2 Where it fits](#2-where-it-fits) · [3 T
 | Does the aluminium survive next to carbon? | **Only if no current can pass between them.** Anodising alone makes it worse once it is scratched |
 | Does it cool Gen 2? | **It takes a quarter of the heat.** One metre of blades sheds 88 of 355 W in silence |
 
-**Is it worth it?** Against the [finned radiator](THERMAL_RADIATOR.md) it is 3 °C cooler, 293 g heavier and $414 dearer. Fit the radiator if the lighter staff matters more, or the spine if looks and a carbon shaft from end to end matter more. Neither is needed for the staff to work: the bare aluminium shaft reaches 49 °C, and a slow fan deals with that.
+**Is it worth it?** Against the [finned radiator](THERMAL_RADIATOR.md) it is 3 °C cooler, 290 g heavier and $758 dearer. Fit the radiator if the lighter staff matters more, or the spine if looks and a carbon shaft from end to end matter more. Neither is needed for the staff to work: the bare aluminium shaft reaches 49 °C, and a slow fan deals with that.
 
 ## 2. Where it fits
 
@@ -207,13 +207,14 @@ A glass layer is not a cure by itself. [In one long test](https://iopscience.iop
 <!-- table: spine parts -->
 | Item | Qty | Source | $ each | g each | Size, mm | Notes |
 | --- | ---: | --- | ---: | ---: | --- | --- |
-| Carbon shaft, cut to 1318 and slotted | 1 | [DragonPlate](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-1875-id-x-72-gloss-finish) | 513.26 ᵉ | 491.1 | dia 50.8 x 1318 | 263.26 for the 72 in tube, listed, and about 250 for sixteen slots and the holes |
-| Collar | 2 | CNC service | 180.00 ᵉ | 178.2 | dia 47.3 x 200 | Wire cut, hard anodised |
-| Blade | 16 | laser cutting service | 4.00 ᵉ | 13.7 | 160 x 16.2 x 2 | Laser cut from 2 mm sheet, edges rounded at home, hard anodised as one lot |
-| Heat shoe with two bores | 1 | CNC service | 75.00 ᵉ | 50.1 | as the heat shoe | Replaces the heat shoe |
-| Two heat pipes, copper and water, sintered wick | 1 | any | 50.00 ᵉ | 123 | dia 6 x 620 | Pair. Made to length by the makers. One alone carries 13 W, so the other is a spare |
-| Epoxy with glass beads, silicone, sleeves, nut plates | 1 | any | 60.00 ᵉ | 40 | — |  |
-| **Total** |  |  | **1,122** | **1,280** |  |  |
+| Carbon shaft, cut to 1318 and slotted | 1 | [DragonPlate](https://dragonplate.com/carbon-fiber-roll-wrapped-twill-tube-1875-id-x-72-gloss-finish) | 563.26 ᵉ | 491.1 | dia 50.8 x 1318 | 263.26 for the 72 in tube, listed, and about 300 for sixteen slots and ten holes |
+| Collar | 2 | Machine shop, by quote | 225.00 ᵉ | 178.2 | dia 47.3 x 200 | Wire cut, hard anodised |
+| Blade | 16 | SendCutSend | 4.00 ᵉ | 13.7 | 16.24 x 2 x 160 | Laser cut from 2 mm sheet, edges rounded at home, hard anodised as one lot |
+| Heat shoe with two bores | 1 | Machine shop, by quote | 75.00 ᵉ | 50.1 | as the heat shoe | Replaces the heat shoe |
+| Hard anodising, one lot | 1 | Machine shop, by quote | 100.00 ᵉ | 0 | — | Collars, blades, shoe and switch saddles together, so that the black matches |
+| Two heat pipes, copper and water, sintered wick | 1 | [MyHeatSinks](https://myheatsinks.com/standard-heat-pipe/) | 50.00 ᵉ | 119 | dia 6 x 600 | Made to length by the makers. One alone carries 13 W, so the other is a spare |
+| Epoxy with glass beads, silicone, sleeves, nut plates | 1 | several | 164.02 ᵉ | 41 | — |  |
+| **Total** |  |  | **1,466** | **1,277** |  |  |
 <!-- end -->
 
 ᵉ estimate. The rest are listed prices.
@@ -223,9 +224,9 @@ Against the other two shafts, in the legless Balanced build without its dock:
 <!-- table: spine -->
 | Shaft | Shaft and cooling, g | Staff, kg | CG, m | CG below the grip, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Hottest metal at 13 W, °C | Parts, $ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bare aluminium, as it is | 964 | 3.84 | 0.94 | 0.27 | 5 | 1.43 | 49 | 2,818 |
-| [Finned radiator](THERMAL_RADIATOR.md), carbon below | 987 | 3.86 | 1.00 | -0.04 | 1 | 1.19 | 43 | 3,437 |
-| **Thermal spine** | 1,280 | 4.15 | 0.94 | 0.27 | 5 | 1.46 | 40 | 3,851 |
+| Bare aluminium, as it is | 964 | 4.04 | 0.95 | 0.26 | 5 | 1.43 | 49 | 4,167 |
+| [Finned radiator](THERMAL_RADIATOR.md), carbon below | 987 | 4.07 | 1.00 | -0.05 | 1 | 1.20 | 43 | 4,785 |
+| **Thermal spine** | 1,277 | 4.36 | 0.95 | 0.26 | 6 | 1.46 | 40 | 5,543 |
 <!-- end -->
 
 **The spine keeps the hand near the balance point no better than the bare shaft does.** The computer moves down, which helps, but the grip has to stay above the blades. The radiator lets the grip go lower.

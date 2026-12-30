@@ -1,0 +1,3 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+glass_scrim,spine_bond,staff,2,"Glass cloth 1080, 0.05 mm, one yard",Aircraft Spruce,1080-50,Aircraft Spruce,1080-50,https://www.aircraftspruce.com/catalog/pnpages/1080-50.php,1,0,1,1,8.50,8.50,listed,2026-12-29,1 week,,Any 106 or 1080 style cloth,1,
+glass_tow,spine_bond,staff,2,"Glass roving, to bind the tube beside the slots",any,E-glass roving,Aircraft Spruce,,,1,0,1,1,12.00,12.00,estimate,,1 week,,Kevlar thread in epoxy,3,

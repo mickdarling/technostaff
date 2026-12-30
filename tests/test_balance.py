@@ -80,8 +80,8 @@ def test_torque_is_m_g_h_sin(degrees):
 
 
 def test_old_staff_at_five_degrees():
-    """The brief's own case: 6.7 kg, 5 degrees."""
-    assert b.lean_torque(OLD, FIVE) == pytest.approx(6.72 * 9.81 * 0.55 * math.sin(FIVE), rel=0.01)
+    """The brief's own case, with today's weight: 6.9 kg, 5 degrees."""
+    assert b.lean_torque(OLD, FIVE) == pytest.approx(6.93 * 9.81 * 0.564 * math.sin(FIVE), rel=0.01)
 
 
 def test_a_small_lean_grows_as_the_formula_says():

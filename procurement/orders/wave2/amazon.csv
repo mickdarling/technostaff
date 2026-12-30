@@ -1,0 +1,9 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+dock_mat,dock_mat,staff,2,"Rubber sheet, 300 x 300 x 5 mm, for the dock's ring",any,neoprene 60 to 70 A,Amazon,,,1,0,1,1,14.00,14.00,estimate,,1 week,,McMaster-Carr 9455K series,77,
+cable_gland,dock_hardware,staff,2,"Cable gland, PG7",any,"PG7, 3.5 to 6 mm",Amazon,,,1,1,1,2,1.50,3.00,estimate,,1 week,,Lapp Skintop PG7,4,
+respirator,,test,2,"Half mask with P100 filters, and gloves, for carbon dust",3M,6502QL with 2091,Amazon,,,1,0,1,1,35.00,35.00,estimate,,1 week,,Any fitted P100 mask,0,Not needed if the shop does all the cutting
+hepa_vacuum,,tool,2,"Vacuum cleaner with a HEPA filter, for carbon dust",any,"HEPA H13, sealed",Amazon,,,1,0,1,1,90.00,90.00,estimate,,1 week,,Have the shop do all the cutting,0,Carbon dust conducts: keep an ordinary vacuum cleaner away from it
+micrometer,,tool,2,"Micrometer, 25 to 50 mm, 0.001 mm",any,"25-50 mm, 0.001",Amazon,,,1,0,1,1,55.00,55.00,estimate,,1 week,,Ask the shop for its inspection sheet,0,
+dial_gauge,,tool,2,Dial gauge with magnetic foot,any,0.01 mm,Amazon,,,1,0,1,1,35.00,35.00,estimate,,1 week,,Borrow one,0,
+reamers,,tool,2,Reamers 8 H7 and 16 mm,any,"8 H7, 16 H7",Amazon,,,1,0,1,1,45.00,45.00,estimate,,1 week,,Have the printed seats turned by the machine shop,0,
+spring_scale,,tool,2,"Spring scale, 50 N, and a 5 kg balance",any,"50 N; 5 kg, 1 g",Amazon,,,1,0,1,1,25.00,25.00,estimate,,1 week,,A luggage scale,0,

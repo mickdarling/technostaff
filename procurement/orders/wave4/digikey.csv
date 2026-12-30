@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+gen2_ir_lamps,,option,4,Infrared lamps and their driver,ams-OSRAM,SFH 4715AS set,DigiKey,,,1,0,1,1,100.00,100.00,estimate,,1-2 weeks,,Not studied,0,"OPTIONAL, FUTURE. Do not order before Gen 1 works and one of these projectors has passed the bench tests in HOLODECK_HIRES.md"

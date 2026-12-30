@@ -1,91 +1,91 @@
 {
   "staff": {
     "legless": {
-      "kg": 3.837,
-      "cg_m": 0.9404,
-      "inertia": 4.703,
-      "topple": 35.4,
-      "e_fold_s": 0.3645,
-      "torque_5deg": 3.085,
-      "hand_N_5deg": 2.566
+      "kg": 4.044,
+      "cg_m": 0.9502,
+      "inertia": 4.977,
+      "topple": 37.69,
+      "e_fold_s": 0.3634,
+      "torque_5deg": 3.285,
+      "hand_N_5deg": 2.732
     },
     "legged": {
-      "kg": 6.72,
-      "cg_m": 0.5474,
-      "inertia": 4.705,
-      "topple": 36.08,
-      "e_fold_s": 0.3611,
-      "torque_5deg": 3.145,
-      "hand_N_5deg": 2.616
+      "kg": 6.933,
+      "cg_m": 0.5643,
+      "inertia": 4.979,
+      "topple": 38.38,
+      "e_fold_s": 0.3602,
+      "torque_5deg": 3.345,
+      "hand_N_5deg": 2.782
     }
   },
   "dock": {
-    "mass_kg": 12.02,
-    "cg_m": 0.3176,
-    "tip_angle_deg": 23.18,
-    "push_to_tip_N": 10.69,
-    "kg_for_30N": 29.89
+    "mass_kg": 12.23,
+    "cg_m": 0.3317,
+    "tip_angle_deg": 22.29,
+    "push_to_tip_N": 10.88,
+    "kg_for_30N": 29.69
   },
   "gen2_dock": {
-    "mass_kg": 20.87,
-    "cg_m": 0.616,
-    "tip_angle_deg": 12.45,
-    "push_to_tip_N": 18.57,
-    "staff_kg": 9.486,
-    "staff_cg_m": 1.293
+    "mass_kg": 21.05,
+    "cg_m": 0.6208,
+    "tip_angle_deg": 12.36,
+    "push_to_tip_N": 18.72,
+    "staff_kg": 9.665,
+    "staff_cg_m": 1.291
   },
   "catch": {
     "1": {
-      "torque": 0.6178,
-      "momentum": 0.3122,
-      "with_knock": 2.392,
-      "hand_N": 0.5119
+      "torque": 0.6579,
+      "momentum": 0.3314,
+      "with_knock": 2.411,
+      "hand_N": 0.5451
     },
     "2": {
-      "torque": 1.235,
-      "momentum": 0.6244,
-      "with_knock": 2.704,
-      "hand_N": 1.024
+      "torque": 1.316,
+      "momentum": 0.6628,
+      "with_knock": 2.742,
+      "hand_N": 1.091
     },
     "3": {
-      "torque": 1.853,
-      "momentum": 0.9365,
-      "with_knock": 3.016,
-      "hand_N": 1.537
+      "torque": 1.973,
+      "momentum": 0.9942,
+      "with_knock": 3.074,
+      "hand_N": 1.637
     },
     "5": {
-      "torque": 3.085,
-      "momentum": 1.561,
-      "with_knock": 3.64,
-      "hand_N": 2.566
+      "torque": 3.285,
+      "momentum": 1.657,
+      "with_knock": 3.737,
+      "hand_N": 2.732
     },
     "8": {
-      "torque": 4.927,
-      "momentum": 2.497,
-      "with_knock": 4.577,
-      "hand_N": 4.122
+      "torque": 5.246,
+      "momentum": 2.651,
+      "with_knock": 4.731,
+      "hand_N": 4.389
     }
   },
-  "knock_deg_s": 18.28,
+  "knock_deg_s": 17.27,
   "need": {
-    "lean 5 deg": 1.561,
+    "lean 5 deg": 1.657,
     "knock": 2.079,
-    "both": 3.64
+    "both": 3.737
   },
-  "steady_push_deg": 25.07,
+  "steady_push_deg": 23.45,
   "wheels": {
     "Inside the shaft": {
       "kg": 0.2138,
       "momentum": 0.06471,
       "joules": 67.76,
-      "pairs": 32.48,
-      "wheels_kg_two_axes": 28.22
+      "pairs": 33.34,
+      "wheels_kg_two_axes": 29.08
     },
     "In a 140 mm drum round the shaft": {
       "kg": 0.5993,
       "momentum": 0.6354,
       "joules": 332.7,
-      "pairs": 3.308,
+      "pairs": 3.395,
       "wheels_kg_two_axes": 9.588
     }
   },
@@ -95,59 +95,59 @@
     "inertia": 0.01,
     "rpm": 6000.0,
     "momentum": 6.283,
-    "lean_deg": 17.43
+    "lean_deg": 16.42
   },
   "balancer": {
     "2 deg lean": {
-      "momentum": 0.8015,
-      "kg": 2.373,
-      "staff_kg": 6.21,
-      "torque": 3.446,
+      "momentum": 0.8474,
+      "kg": 2.474,
+      "staff_kg": 6.518,
+      "torque": 3.648,
       "energy_J": 1331.0
     },
     "5 deg lean": {
-      "momentum": 2.625,
-      "kg": 5.776,
-      "staff_kg": 9.613,
-      "torque": 12.11,
+      "momentum": 2.762,
+      "kg": 6.001,
+      "staff_kg": 10.05,
+      "torque": 12.74,
       "energy_J": 3992.0
     },
     "both": {
-      "momentum": 5.466,
-      "kg": 10.01,
-      "staff_kg": 13.85,
-      "torque": 26.58,
-      "energy_J": 6654.0
+      "momentum": 5.595,
+      "kg": 10.19,
+      "staff_kg": 14.23,
+      "torque": 27.13,
+      "energy_J": 7985.0
     }
   },
   "reaction_wheel": {
-    "rim_kg": 3.219,
-    "peak_w": 4527.0
+    "rim_kg": 3.304,
+    "peak_w": 4660.0
   },
   "rolling_base": {
     "accel": 1.717,
-    "force_N": 11.74,
-    "metres": 0.3438,
-    "seconds": 0.8951
+    "force_N": 12.09,
+    "metres": 0.3418,
+    "seconds": 0.8924
   },
   "fall": {
     "legless": {
-      "seconds": 1.326,
-      "cutoff_after": 0.5553,
-      "head_m_s": 6.727,
-      "joules": 35.27
+      "seconds": 1.322,
+      "cutoff_after": 0.5537,
+      "head_m_s": 6.748,
+      "joules": 37.55
     },
     "from_1_deg": {
-      "seconds": 1.912,
-      "cutoff_after": 1.158,
-      "head_m_s": 6.739,
-      "joules": 35.4
+      "seconds": 1.906,
+      "cutoff_after": 1.155,
+      "head_m_s": 6.759,
+      "joules": 37.69
     },
     "with_balancer": {
-      "seconds": 1.079,
-      "cutoff_after": 0.4521,
-      "head_m_s": 8.262,
-      "joules": 93.99
+      "seconds": 1.082,
+      "cutoff_after": 0.4533,
+      "head_m_s": 8.241,
+      "joules": 97.31
     }
   },
   "rims": {
@@ -156,27 +156,27 @@
         "momentum": 0.02309,
         "joules": 2.176,
         "less_sway_pct": {
-          "1": -5.575e-06,
-          "2": 1.123e-05,
-          "4": -1.688e-06,
-          "8": 3.5e-08
+          "1": -5.587e-06,
+          "2": 9.345e-06,
+          "4": -1.508e-06,
+          "8": 9.774e-09
         }
       },
       "3600": {
         "momentum": 0.04618,
         "joules": 8.705,
         "less_sway_pct": {
-          "1": -2.23e-05,
-          "2": 4.493e-05,
-          "4": -6.751e-06,
-          "8": 1.403e-07
+          "1": -2.235e-05,
+          "2": 3.738e-05,
+          "4": -6.033e-06,
+          "8": 3.888e-08
         }
       },
       "cost": {
-        "cg_mm": 16.75,
+        "cg_mm": 15.68,
         "swing_share": 0.01092,
-        "topple_share": 0.04434,
-        "dock_tip_deg": 0.6822
+        "topple_share": 0.04164,
+        "dock_tip_deg": 0.6172
       }
     },
     "100 g at 50 mm": {
@@ -184,27 +184,27 @@
         "momentum": 0.04712,
         "joules": 4.441,
         "less_sway_pct": {
-          "1": -2.322e-05,
-          "2": 4.678e-05,
-          "4": -7.029e-06,
-          "8": 1.461e-07
+          "1": -2.327e-05,
+          "2": 3.892e-05,
+          "4": -6.282e-06,
+          "8": 4.051e-08
         }
       },
       "3600": {
         "momentum": 0.09425,
         "joules": 17.77,
         "less_sway_pct": {
-          "1": -9.288e-05,
-          "2": 0.0001871,
-          "4": -2.812e-05,
-          "8": 5.844e-07
+          "1": -9.308e-05,
+          "2": 0.0001557,
+          "4": -2.513e-05,
+          "8": 1.619e-07
         }
       },
       "cost": {
-        "cg_mm": 16.75,
+        "cg_mm": 15.68,
         "swing_share": 0.01092,
-        "topple_share": 0.04434,
-        "dock_tip_deg": 0.6822
+        "topple_share": 0.04164,
+        "dock_tip_deg": 0.6172
       }
     },
     "200 g at 35 mm": {
@@ -212,27 +212,27 @@
         "momentum": 0.04618,
         "joules": 4.352,
         "less_sway_pct": {
-          "1": -2.23e-05,
-          "2": 4.493e-05,
-          "4": -6.751e-06,
-          "8": 1.403e-07
+          "1": -2.235e-05,
+          "2": 3.738e-05,
+          "4": -6.033e-06,
+          "8": 3.888e-08
         }
       },
       "3600": {
         "momentum": 0.09236,
         "joules": 17.41,
         "less_sway_pct": {
-          "1": -8.92e-05,
-          "2": 0.0001797,
-          "4": -2.7e-05,
-          "8": 5.613e-07
+          "1": -8.94e-05,
+          "2": 0.0001495,
+          "4": -2.413e-05,
+          "8": 1.555e-07
         }
       },
       "cost": {
-        "cg_mm": 32.68,
-        "swing_share": 0.02185,
-        "topple_share": 0.08868,
-        "dock_tip_deg": 1.317
+        "cg_mm": 30.62,
+        "swing_share": 0.02184,
+        "topple_share": 0.08328,
+        "dock_tip_deg": 1.193
       }
     },
     "200 g at 50 mm": {
@@ -240,27 +240,27 @@
         "momentum": 0.09425,
         "joules": 8.883,
         "less_sway_pct": {
-          "1": -9.288e-05,
-          "2": 0.0001871,
-          "4": -2.812e-05,
-          "8": 5.844e-07
+          "1": -9.308e-05,
+          "2": 0.0001557,
+          "4": -2.513e-05,
+          "8": 1.619e-07
         }
       },
       "3600": {
         "momentum": 0.1885,
         "joules": 35.53,
         "less_sway_pct": {
-          "1": -0.0003715,
-          "2": 0.0007484,
-          "4": -0.0001125,
-          "8": 2.338e-06
+          "1": -0.0003723,
+          "2": 0.0006227,
+          "4": -0.0001005,
+          "8": 6.476e-07
         }
       },
       "cost": {
-        "cg_mm": 32.68,
-        "swing_share": 0.02185,
-        "topple_share": 0.08868,
-        "dock_tip_deg": 1.317
+        "cg_mm": 30.62,
+        "swing_share": 0.02184,
+        "topple_share": 0.08328,
+        "dock_tip_deg": 1.193
       }
     },
     "300 g at 35 mm": {
@@ -268,27 +268,27 @@
         "momentum": 0.06927,
         "joules": 6.529,
         "less_sway_pct": {
-          "1": -5.017e-05,
-          "2": 0.0001011,
-          "4": -1.519e-05,
-          "8": 3.157e-07
+          "1": -5.029e-05,
+          "2": 8.41e-05,
+          "4": -1.357e-05,
+          "8": 8.747e-08
         }
       },
       "3600": {
         "momentum": 0.1385,
         "joules": 26.11,
         "less_sway_pct": {
-          "1": -0.0002007,
-          "2": 0.0004043,
-          "4": -6.076e-05,
-          "8": 1.263e-06
+          "1": -0.0002011,
+          "2": 0.0003364,
+          "4": -5.43e-05,
+          "8": 3.498e-07
         }
       },
       "cost": {
-        "cg_mm": 47.83,
-        "swing_share": 0.03277,
-        "topple_share": 0.133,
-        "dock_tip_deg": 1.909
+        "cg_mm": 44.88,
+        "swing_share": 0.03276,
+        "topple_share": 0.1249,
+        "dock_tip_deg": 1.733
       }
     },
     "300 g at 50 mm": {
@@ -296,47 +296,47 @@
         "momentum": 0.1414,
         "joules": 13.32,
         "less_sway_pct": {
-          "1": -0.000209,
-          "2": 0.000421,
-          "4": -6.326e-05,
-          "8": 1.315e-06
+          "1": -0.0002094,
+          "2": 0.0003503,
+          "4": -5.654e-05,
+          "8": 3.643e-07
         }
       },
       "3600": {
         "momentum": 0.2827,
         "joules": 53.3,
         "less_sway_pct": {
-          "1": -0.0008359,
-          "2": 0.001684,
-          "4": -0.000253,
-          "8": 5.26e-06
+          "1": -0.0008377,
+          "2": 0.001401,
+          "4": -0.0002262,
+          "8": 1.457e-06
         }
       },
       "cost": {
-        "cg_mm": 47.83,
-        "swing_share": 0.03277,
-        "topple_share": 0.133,
-        "dock_tip_deg": 1.909
+        "cg_mm": 44.88,
+        "swing_share": 0.03276,
+        "topple_share": 0.1249,
+        "dock_tip_deg": 1.733
       }
     }
   },
   "shove_N": {
     "held": {
-      "1": 0.3882,
-      "2": 0.2283,
-      "4": 0.5127,
-      "8": 1.031
+      "1": 0.3811,
+      "2": 0.2337,
+      "4": 0.5433,
+      "8": 1.09
     },
     "parked": {
-      "1": 6.836,
-      "2": 3.236,
-      "4": 1.259,
-      "8": 0.06262
+      "1": 6.83,
+      "2": 3.224,
+      "4": 1.236,
+      "8": 0.1017
     }
   },
   "to_halve": {
-    "1": 161.1,
-    "2": 79.66,
+    "1": 157.8,
+    "2": 83.01,
     "4": null,
     "8": null
   },
@@ -344,12 +344,12 @@
     "1": null,
     "2": null,
     "4": null,
-    "8": 16.3
+    "8": 28.77
   },
   "spin_up_s": 3.817,
-  "inertia_cg": 1.309,
-  "momentum_to_match_1hz": 8.225,
-  "wobble_hz": 0.01856,
+  "inertia_cg": 1.326,
+  "momentum_to_match_1hz": 8.334,
+  "wobble_hz": 0.01832,
   "diverter_gimbal": {
     "torque": 0.7634,
     "swing_mrad": 34.91,
@@ -358,24 +358,24 @@
   },
   "modes": {
     "held": [
-      1.419,
-      39.73
+      1.399,
+      38.63
     ],
     "parked": [
-      7.722,
-      67.63
+      7.614,
+      63.95
     ]
   },
   "unbalance_um": {
     "held": {
-      "1800": 311.9,
-      "3600": 206.3,
-      "while spinning up": 18.89
+      "1800": 252.9,
+      "3600": 217.9,
+      "while spinning up": 17.94
     },
     "parked": {
-      "1800": 902.3,
-      "3600": 65.2,
-      "while spinning up": 65.2
+      "1800": 1206.0,
+      "3600": 35.02,
+      "while spinning up": 35.02
     }
   },
   "grades_um": {
@@ -389,10 +389,10 @@
     }
   },
   "tuned": {
-    "mode_hz": 7.766,
-    "tuned_hz": 6.834,
+    "mode_hz": 7.593,
+    "tuned_hz": 6.682,
     "damping": 0.2,
-    "shake_left": 0.1511,
-    "dead_weight_left": 1.002
+    "shake_left": 0.1538,
+    "dead_weight_left": 1.018
   }
 }

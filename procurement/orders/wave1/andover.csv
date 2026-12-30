@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+eyetap_bandpass,,option,1,"Band-pass filter, 850 nm, 25 mm",Andover,850FS40-25,Andover,850FS40-25,https://store.andovercorp.com/product/850fs40-25/,1,0,1,1,140.00,140.00,listed,2026-12-29,1-2 weeks,,"Thorlabs FBH850-40, $194",0,For R13 and R14

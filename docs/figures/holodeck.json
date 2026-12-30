@@ -367,23 +367,23 @@
       "stock_mirror_blur_px": 0.2281
     },
     "gen2_staff": {
-      "head_kg": 6.336,
+      "head_kg": 6.341,
       "shaft_mode_hz": {
-        "today": 7.851,
-        "same 50.8 mm shaft": 3.866,
-        "76.2 mm shaft, 3.2 mm wall": 9.371
+        "today": 7.813,
+        "same 50.8 mm shaft": 3.865,
+        "76.2 mm shaft, 3.2 mm wall": 9.368
       },
       "today": {
-        "mass_kg": 6.72,
-        "cg_m": 0.5474,
-        "tip_angle_deg": 22.48,
-        "push_to_tip_N": 9.955
+        "mass_kg": 6.933,
+        "cg_m": 0.5643,
+        "tip_angle_deg": 21.87,
+        "push_to_tip_N": 10.27
       },
       "gen2": {
-        "mass_kg": 15.57,
-        "cg_m": 0.8049,
-        "tip_angle_deg": 15.72,
-        "push_to_tip_N": 23.07
+        "mass_kg": 15.75,
+        "cg_m": 0.8086,
+        "tip_angle_deg": 15.65,
+        "push_to_tip_N": 23.34
       },
       "load_W": 267.7,
       "runtime_h_600Wh": 1.715,
