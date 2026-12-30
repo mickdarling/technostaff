@@ -54,6 +54,9 @@ from sim.vec import Vec, add, angle_between, dist, scale, sub, unit
 from . import steps
 from .gear import Gear, MadeUpGear, guard_for, middle_between, passer, stroll, tracker_for
 
+SAID = {"nobody": "nobody seen", "one viewer": "one viewer: the whole wall is drawn for them",
+        "together": "two viewers look at one place: the picture is drawn for the middle between them",
+        "apart": "two viewers: each has the side of the wall that they look at"}
 SIMULATED = "SIMULATED: made-up room, made-up viewer. This says nothing about your projector."
 
 
@@ -70,6 +73,7 @@ class Director:
         self.cross_since: float | None = None
         self.looks: list[Look] = []
         self.told = -math.inf
+        self.sharing = "nobody" if show.divide else ""
         self.frames = 0
         wall, size = rig.wall, 0.09 * rig.picture[1]
         picture = Raster(9, 9, fill=(0, 0, 0))
@@ -86,6 +90,9 @@ class Director:
             return True
         self.press(key, now, shown)
         self._watch_cross(now, shown)
+        if shown.sharing != self.sharing:
+            self.sharing = shown.sharing
+            self.say(f"  {SAID[self.sharing]}")
         if now - self.told >= 5.0:
             if self.frames > 1:
                 who = (f"viewer {dist(shown.eye, self.rig.wall.point(0.5 * self.rig.picture[0], 0.0)):.1f} m away"
@@ -97,7 +104,9 @@ class Director:
 
     def press(self, key: str, now: float, shown: Shown) -> None:
         show = self.show
-        if key == "s":
+        if show.divide and key and key in "sgc":
+            self.say("  a sharp patch does not go together with a divided wall")
+        elif key == "s":
             show.steering = None if show.steering else Steering(self.rig.steer)
             self.say("  sharp only where you look" if show.steering else "  everything sharp")
         elif key == "g":
@@ -180,10 +189,10 @@ def on_air(rig: DemoRig, gear: Gear, args: argparse.Namespace, say: steps.Say = 
 
 # --- without any hardware ----------------------------------------------------------------------------------
 
-def as_seen(beam: Beam, wall: Wall, picture: Raster, eye: Vec, width: int = 480) -> Raster:
+def as_seen(beam: Beam, wall: Wall, picture: Raster, eye: Vec, width: int = 480, field: float = 62.0) -> Raster:
     """What a camera at the viewer's eye would photograph: the projected picture on the wall, seen from there."""
     height = round(width * 9 / 16)
-    view = View.toward(Lens.from_field(width, height, math.radians(62.0)), eye,
+    view = View.toward(Lens.from_field(width, height, math.radians(field)), eye,
                        wall.point(0.5 * wall.width, 0.5 * wall.height))
     out = Raster(width, height, fill=(26, 24, 22))
     paint(out, picture, multiply(beam.wall_to_pixel(wall), invert(Beam.from_view(view).wall_to_pixel(wall))))
@@ -471,6 +480,7 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--seconds", type=float, default=8.0)
     c.add_argument("--width", type=int, default=640, help="pixels across")
     c.add_argument("--film", action="store_true", help="write a film too (needs ffmpeg)")
+    c.add_argument("--split", action="store_true", help="two viewers on the sofa, who share the wall")
 
     add_command("doctor", "what is there and what is missing")
     c = add_command("models", "fetch the face finder, once")
@@ -495,7 +505,9 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--tracker", choices=TRACKERS, help="instead of the one in the set-up file")
     c.add_argument("--sharp-patch", action="store_true", help="draw only what is looked at in full")
     c.add_argument("--steer", choices=MODES)
-    c.add_argument("--everybody", action="store_true", help="draw for the fairest place between all viewers")
+    several = c.add_mutually_exclusive_group()
+    several.add_argument("--everybody", action="store_true", help="draw for the fairest place between all viewers")
+    several.add_argument("--split", action="store_true", help="two viewers get a side of the wall each")
     c.add_argument("--seconds", type=float)
     c.add_argument("--rate", type=float, default=60.0, help="pictures per second at most")
     c.add_argument("--film", help="write what is projected to this file (needs ffmpeg)")
@@ -546,6 +558,11 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
     if command == "simulate":
         rig = DemoRig.for_tier(args.tier)
         rig.tracker = args.tracker or rig.tracker
+        if args.split:
+            from . import two_viewers
+
+            two_viewers.simulate(rig, args.out, args.seconds, args.width, say=say)
+            return 0
         simulate(rig, args.out, args.seconds, args.width, args.film, gear, say)
         return 0
     if command == "foveate":
@@ -585,7 +602,13 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
         rig.tracker = args.tracker or rig.tracker
         rig.steer = args.steer or rig.steer
         rig.sharp = rig.sharp or args.sharp_patch
-        rig.everybody = rig.everybody or args.everybody
+        rig.everybody = args.everybody or (rig.everybody and not args.split)
+        rig.split = args.split or (rig.split and not args.everybody)
+        if rig.split and args.osc:
+            raise ValueError("--osc sends the place of one eye, so it does not go together with a divided wall")
+        wrong = rig.mistakes()
+        if wrong:
+            raise ValueError("; ".join(wrong))
         if rig.refusals():
             raise PermissionError("; ".join(rig.refusals()))
         on_air(rig, gear, args, say)

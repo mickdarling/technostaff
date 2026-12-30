@@ -57,6 +57,14 @@ def invert(h: Matrix) -> Matrix:
         (d * i - e * g, b * g - a * i, a * e - b * d))])
 
 
+def clipped(h: Matrix, region: Sequence[Point], width: int, height: int) -> list[Point] | None:
+    """Where ``h`` puts a convex shape inside a picture. Empty if outside it, None if part of it is behind the lens."""
+    if not all(weight(h, c) > 1e-9 for c in region):
+        return None
+    seen = [p for p in (apply(h, c) for c in region) if p is not None]
+    return overlap(seen, [(0.0, 0.0), (float(width), 0.0), (float(width), float(height)), (0.0, float(height))])
+
+
 def normalised(h: Matrix) -> Matrix:
     """The same matrix scaled so its largest entry is 1. Scale has no meaning here."""
     top = max(abs(v) for row in h for v in row)

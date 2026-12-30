@@ -17,14 +17,13 @@ from sim.vec import Vec, add, dist, dot, scale, sub
 from .homography import (
     Matrix,
     Point,
-    apply,
+    clipped,
     edge_distance,
     invert,
     metres_to_texture,
     multiply,
     overlap,
     wall_to_plane,
-    weight,
 )
 from .raster import Raster, Texture, number, outline, paint
 
@@ -61,13 +60,22 @@ class VirtualScene:
     solids: list[list[Panel]] = field(default_factory=list)
     background: tuple[int, int, int] = (10, 10, 12)
 
-    def panels(self, eye: Vec) -> list[Panel]:
-        """Every panel that faces ``eye``, farthest first."""
+    def groups(self, eye: Vec) -> list[list[Panel]]:
+        """Everything, farthest first, whichever way it faces."""
         def distance(group: Sequence[Panel]) -> float:
             return sum(dist(p.middle, eye) for p in group) / len(group)
 
-        groups = [*([p] for p in self.backdrop), *sorted(self.solids, key=distance, reverse=True)]
-        return [p for g in groups for p in g if dot(sub(eye, p.place.corner), p.place.normal) > 1e-6]
+        return [*([p] for p in self.backdrop), *sorted(self.solids, key=distance, reverse=True)]
+
+    def panels(self, eye: Vec) -> list[Panel]:
+        """Every panel that faces ``eye``, farthest first."""
+        return [p for g in self.groups(eye) for p in g if dot(sub(eye, p.place.corner), p.place.normal) > 1e-6]
+
+    def depth(self, wall: Wall) -> float:
+        """Metres from the wall to the farthest thing behind it."""
+        spots = [p.place.point(u, v) for g in [self.backdrop, *self.solids] for p in g
+                 for u in (0.0, p.place.width) for v in (0.0, p.place.height)]
+        return max((-dot(sub(x, wall.corner), wall.normal) for x in spots), default=0.0)
 
     def details(self) -> list[Detail]:
         """What a sharp patch could be pointed at, best first."""
@@ -88,14 +96,9 @@ class VirtualScene:
             region = overlap(region, only)
             if not region:
                 return 0
-        shape: list[Point] | None = None
-        if all(weight(to_pixel, c) > 1e-9 for c in region):  # all of it is in front of the lens
-            seen = [p for p in (apply(to_pixel, c) for c in region) if p is not None]
-            frame = [(0.0, 0.0), (float(target.width), 0.0), (float(target.width), float(target.height)),
-                     (0.0, float(target.height))]
-            shape = overlap(seen, frame)
-            if not shape:
-                return 0
+        shape = clipped(to_pixel, region, target.width, target.height)
+        if shape is not None and not shape:
+            return 0
         to_wall = invert(to_pixel)
         jobs: list[tuple[Texture | Raster, Matrix]] = [
             (Raster(1, 1, fill=self.background), multiply(metres_to_texture(wall.width, wall.height, 1, 1), to_wall))]

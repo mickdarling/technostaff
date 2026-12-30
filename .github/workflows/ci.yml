@@ -98,9 +98,10 @@ jobs:
       - name: The face finder, checked against its SHA-256
         run: python -m demos.living_room_demo models
       - run: >
-          pytest -q --durations=10 tests/test_lens.py tests/test_webcam_eye_tracker.py tests/test_projector_output.py tests/test_stereo.py
-          tests/test_adapters.py tests/test_mapping.py tests/test_structured_light_live.py tests/test_demo_rig.py
-          tests/test_living_room_demo.py tests/test_quickstart.py
+          pytest -q --durations=10 tests/test_lens.py tests/test_webcam_eye_tracker.py tests/test_projector_output.py
+          tests/test_stereo.py tests/test_shared_wall.py tests/test_adapters.py tests/test_mapping.py
+          tests/test_structured_light_live.py tests/test_demo_rig.py tests/test_living_room_demo.py
+          tests/test_quickstart.py
 
   cad:
     name: ${{ matrix.part }}

@@ -20,7 +20,7 @@ How to set it up: [Weekend demo on one page](../docs/WEEKEND_DEMO_QUICKSTART.md)
 
 **Before you pay for any projector:** no maker states a laser class or risk group for these three. The program takes them for Risk Group 2, which means *do not stare into the lens*. Read the label when the box arrives. If it says Risk Group 3, Class 3R, 3B or 4, send it back.
 
-Contents: [Projector](#projector) · [Room camera](#room-mapping-camera) · [Eye camera](#eye-tracking-camera) · [Computer](#compute) · [Pan and tilt](#pan-tilt-mount) · [Safety](#safety-interlock-and-light-meter) · [What stays useful](#what-stays-useful) · [Beyond large](#beyond-large) · [Check first](#check-first)
+Contents: [Projector](#projector) · [Room camera](#room-mapping-camera) · [Eye camera](#eye-tracking-camera) · [Computer](#compute) · [Pan and tilt](#pan-tilt-mount) · [Safety](#safety-interlock-and-light-meter) · [What stays useful](#what-stays-useful) · [Two people](#two-people-on-the-sofa) · [Beyond large](#beyond-large) · [Check first](#check-first)
 
 ---
 
@@ -142,12 +142,23 @@ A lux meter weighs light the way the eye sees it. It tells you whether the dark 
 
 Small first and medium later costs $2,434 at most, plus $210 for the mirror kit. That is the path I would take.
 
+## Two people on the sofa
+
+One picture can only be right for one place. The demo offers three ways to share, and everybody's eyes are kept dark in all of them. The figures are for two people 0.8 m apart, on the small, medium and large cart.
+
+| Command | What each of them gets |
+|---|---|
+| `run` | The first one seen gets everything right. For the other it is off by 5.8, 8.3 and 4.0 degrees |
+| `run --everybody` | One picture for the place between them, off by 2.9, 4.1 and 2.0 degrees for both |
+| `run --split` | A side each: 30, 32 and 42% of the wall exactly right. On the seam between, far things look up to 2.5 times as wide |
+
+**I would start with `--everybody`,** because nothing in it looks bent. `--split` pays on a wide picture, and takes about twice as long to draw. If both look at one place for a second it becomes one picture by itself, and it says so. See it without hardware: `simulate --split`.
+
 ## Beyond large
 
 These are not on the cart, because each waits for something else.
 
 - **Three 4K projectors in a fan.** Three LG CineBeam Q, $2,997 at the price last seen, are the staff's [Gen 2 optics](../docs/HOLODECK_HIRES.md). The demo program draws for one projector, or for two with a mirror.
-- **Several viewers.** `run --everybody` draws for the fairest place between them, and everyone's eyes are kept dark. A wall split so that each viewer has a correct half is not written.
 - **Filming it.** No projector here can be locked to a camera's clock. Set the camera to 60 pictures a second and try shutter times until the bands disappear. Jetset Cine on an iPhone ($80 a month) tracks the camera and takes genlock. Nothing here reads it yet.
 - **Frame-locked graphics.** NVIDIA lists only professional cards for it: an RTX PRO 4000 at about $2,638 with a $700 sync card. It is worth that only for several projectors on one wall.
 - **The machined staff.** That is the [ordering playbook](ORDERING_PLAYBOOK.md): $11,460, and its first gate comes after wave 1.

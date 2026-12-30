@@ -30,6 +30,8 @@ from .homography import Matrix, multiply
 from .lens import Beam
 from .raster import Raster, blend, darken, fade, paint
 from .scene import VirtualScene
+from .shared_wall import Sharing, Split
+from .shared_wall import draw as draw_shared
 from .webcam_eye_tracker import Audience, EyeTrackerBackend, Viewer
 
 # --- 1. the picture ---------------------------------------------------------------------------------------
@@ -76,6 +78,12 @@ class OffAxisRenderer:
                                           self.backend), self.backend)
         return out
 
+    def shared(self, split: Split) -> Raster:
+        """The whole frame, one side for one viewer and the other for another."""
+        out, (wall,) = Raster(self.beam.width, self.beam.height), self.walls
+        draw_shared(self.scene, out, wall, split, self.beam.wall_to_pixel(wall), self.backend)
+        return out
+
 
 # --- 2. the show ----------------------------------------------------------------------------------------------
 
@@ -91,6 +99,8 @@ class Shown:
     level: float  # share of full light
     aim: Aim | None = None
     core: float = 0.0  # radius of the sharp patch, rad
+    split: Split | None = None  # with it, ``eye`` is only the place that the middle of the wall is drawn for
+    sharing: str = ""  # on a divided wall: "nobody", "one viewer", "together" or "apart"
 
 
 @dataclass
@@ -103,6 +113,8 @@ class Show:
     ``tracker`` watches the people who look at the wall. The light meets the eyes of people who look the other
     way, back at the projector, and that camera sees only the backs of their heads. ``guards`` are trackers that
     look along the beam. They keep eyes dark and have no say in the picture.
+
+    With ``divide`` two viewers get a side of the wall each (``shared_wall.py``).
     """
 
     renderer: OffAxisRenderer
@@ -112,6 +124,7 @@ class Show:
     hold: float = 1 / 60  # s a picture stays up
     waiting: float = 0.2
     for_all: bool = False  # draw for the point that is fairest to everybody, not for the first viewer
+    divide: bool = False
     steering: Steering | None = None  # with it, only what is looked at is drawn sharp
     core: float = math.radians(5.0)
     feather: float = math.radians(4.0)
@@ -129,6 +142,13 @@ class Show:
     def __post_init__(self) -> None:
         self.audience = Audience(self.tracker.traits, slack=self.slack)
         self._guarded = [(g, Audience(g.traits, slack=self.slack)) for g in self.guards]
+        self._sharing = None
+        if self.divide:
+            if len(self.renderer.walls) != 1 or self.steering or self.for_all:
+                raise ValueError("a divided picture needs one wall, and goes neither with a sharp patch nor with one "
+                                 "picture for everybody")
+            wall = self.renderer.walls[0]
+            self._sharing = Sharing(wall, self.renderer.scene.depth(wall))
 
     def _drawn_for(self, viewers: Sequence[Viewer], step: float) -> Vec:
         """Where to draw from. A change of viewer slides over a third of a second instead of jumping."""
@@ -160,7 +180,14 @@ class Show:
         self._last = now
         self.audience.see(self.tracker.poll(now))
         viewers = self.audience.at(now, self.lead + 0.5 * self.hold)
-        eye = self._eye = self._drawn_for(viewers, step)
+        split, sharing = None, ""
+        if self._sharing:
+            split, sharing = self._sharing.step(now, viewers, self.home), self._sharing.state
+            eye = split.place(0.5 * self.renderer.walls[0].width)
+            if self.fixed:
+                split, eye = None, self.fixed
+        else:
+            eye = self._eye = self._drawn_for(viewers, step)
         # Up in half a second when someone comes, down in a quarter when the last one is lost.
         goal = 1.0 if viewers else self.waiting
         change = goal - self._level
@@ -173,8 +200,10 @@ class Show:
         elif aim is not None:
             core = grown(self.core, aim, self.lead + self.tracker.traits.late)
             picture = self.renderer.picture(eye, unit(sub(aim.at, eye)), core, self.feather)
+        elif split is not None and not split.one:
+            picture = self.renderer.shared(split)
         else:
-            picture = self.renderer.picture(eye)
+            picture = self.renderer.picture(split.left if split else eye)
         fade(picture, self._level)
         balls = self.audience.dark(now, self.lead, self.renderer.beam.origin, self.hold)
         for guard, passers in self._guarded:
@@ -182,7 +211,8 @@ class Show:
             balls += passers.dark(now, self.lead, self.renderer.beam.origin, self.hold)
         spans = cone_spans(self.renderer.beam, balls)
         darken(picture, spans)  # last of all
-        return Shown(picture, eye, viewers, balls, dark_part(self.renderer.beam, spans), self._level, aim, core)
+        return Shown(picture, eye, viewers, balls, dark_part(self.renderer.beam, spans), self._level, aim, core, split,
+                     sharing)
 
 
 # --- 3. where the frames go ---------------------------------------------------------------------------------------

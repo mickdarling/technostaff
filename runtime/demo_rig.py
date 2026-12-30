@@ -148,7 +148,8 @@ class DemoRig:
     sofa: list[float] = field(default_factory=lambda: [0.85, 3.3, 0.15])  # eyes of someone sitting: the usual place
     sharp: bool = False  # draw only what is looked at in full: what a second, steered projector would do
     steer: str = "hybrid"
-    everybody: bool = False
+    everybody: bool = False  # one picture for the place between all viewers
+    split: bool = False  # two viewers get a side of the wall each
     interlock: bool = False  # is the staff's safety box wired in and tested?
 
     # -- reading and writing
@@ -222,6 +223,8 @@ class DemoRig:
             if name == "webcam pair" and not {"index", "at"} <= set(getattr(self, camera).get("second", ())):
                 out.append(f'{user} is a webcam pair, so {camera} needs a "second": {{"index": 1, "at": [...], '
                            '"toward": [...]}')
+        if self.split and (self.everybody or self.sharp):
+            out.append("split goes neither with everybody nor with sharp")
         if self.finder not in ("yunet", "mediapipe"):
             out.append("finder must be yunet or mediapipe")
         if self.custom is None and self.projector not in PROJECTORS:
@@ -350,8 +353,8 @@ class DemoRig:
         p = self.the_projector()
         lag = self.projector_lag if self.projector_lag is not None else p.lag
         return Show(self.renderer(backend), tracker, placed(self.sofa), lead=lag + 0.020, for_all=self.everybody,
-                    waiting=0.0 if p.hazard in STRONG else 0.2, steering=Steering(self.steer) if self.sharp else None,
-                    guards=guards)
+                    divide=self.split, waiting=0.0 if p.hazard in STRONG else 0.2,
+                    steering=Steering(self.steer) if self.sharp else None, guards=guards)
 
 
 def placed(measured: Sequence[float]) -> Vec:

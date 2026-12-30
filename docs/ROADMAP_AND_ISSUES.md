@@ -146,7 +146,7 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 | [#53](https://github.com/mickdarling/technostaff/issues/53) | Distance from two cameras instead of the size of a face | Written, for two webcams or a RealSense D455. Has met only made-up cameras |
 | [#52](https://github.com/mickdarling/technostaff/issues/52) | Draw the demo on the graphics card | The processor draws 720 lines. The large cart's card would stand idle |
 | [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | What the $210 mirror kit needs before it is worth buying |
-| [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Simulated in [split_room.py](../sim/split_room.py), not in the demo program yet |
+| [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Written: `run --split`. Nobody has looked at it on a real wall |
 | [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff |
 | [#60](https://github.com/mickdarling/technostaff/issues/60) | Which way an eye points, from three metres | Webcams manage it within 1 to 2 m. Until then detail steers the sharp part |
 | [#61](https://github.com/mickdarling/technostaff/issues/61) | The project has no licence of its own | Mick's decision. Until then nobody else may use it |
@@ -155,5 +155,5 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 
 - **The filter is the safety part.** A beam that stops moving passes the Class 2 limit in about a microsecond. No interlock, camera or program is that fast.
 - **It is a picture for dark rooms.** 34 lumens, less the filter, matches a dim living room at 3 m and no more.
-- **Two people who look at the same wall share one view.** Each gets their own only while they look at different walls.
+- **Two people who look at the same place share one view.** Each gets their own only on a different wall, or on a side of one.
 - **It does not stand by itself.** It needs a hand or its dock.

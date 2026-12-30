@@ -74,6 +74,6 @@ python -m demos.living_room_demo run
 | The window moves the wrong way, or far too much | The webcam's place in `room.json`, or `stand` was skipped |
 | It swims behind your head | Game mode is off, or `lag` has not been run |
 | It jumps back to the middle | Your face is lost: more light on it, or come nearer than 5 m |
-| Only one of two people sees it right | That is so by nature. `run --everybody` shares the error between them |
+| Only one of two people sees it right | That is so by nature. `run --everybody` shares the error between them, `run --split` gives each a side ([compared](../procurement/TIERS_SML.md#two-people-on-the-sofa)) |
 
 **What this demo cannot do:** protect eyes from a strong laser. A webcam finds you 50 ms late and loses you when you turn round. With a lamp projector that does not matter. For more light than Risk Group 2 the program refuses to start without an infrared tracker and the staff's interlock.

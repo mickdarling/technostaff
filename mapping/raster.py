@@ -17,6 +17,7 @@ import struct
 import zlib
 from array import array
 from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -231,13 +232,18 @@ def _paint_plain(target: Raster, source: Raster, h: Matrix, box: tuple[int, int,
             u, v = (a * cx + pu) / w, (d * cx + pv) / w
             if not (0.0 <= u < sw and 0.0 <= v < sh):
                 continue
-            u, v = min(max(u - 0.5, 0.0), sw - 1.0), min(max(v - 0.5, 0.0), sh - 1.0)
-            m, n = min(int(u), max(0, sw - 2)), min(int(v), max(0, sh - 2))
-            p, q = u - m, v - n
-            t, k = 3 * (n * sw + m), 3 * (y * target.width + x)
-            for z in range(3):
-                out[k + z] = int((1 - q) * ((1 - p) * s[t + z] + p * s[t + right + z])
-                                 + q * ((1 - p) * s[t + down + z] + p * s[t + down + right + z]) + 0.5)
+            _copy(s, sw, sh, right, down, u, v, out, 3 * (y * target.width + x))
+
+
+def _copy(s: bytearray, sw: int, sh: int, right: int, down: int, u: float, v: float, out: bytearray, k: int) -> None:
+    """The colour at ``u, v`` in a picture of ``sw`` x ``sh`` goes to byte ``k`` of another."""
+    u, v = min(max(u - 0.5, 0.0), sw - 1.0), min(max(v - 0.5, 0.0), sh - 1.0)
+    m, n = min(int(u), max(0, sw - 2)), min(int(v), max(0, sh - 2))
+    p, q = u - m, v - n
+    t = 3 * (n * sw + m)
+    for z in range(3):
+        out[k + z] = int((1 - q) * ((1 - p) * s[t + z] + p * s[t + right + z])
+                         + q * ((1 - p) * s[t + down + z] + p * s[t + down + right + z]) + 0.5)
 
 
 def _paint_numpy(target: Raster, source: Raster, h: Matrix, box: tuple[int, int, int, int],
@@ -254,14 +260,18 @@ def _paint_numpy(target: Raster, source: Raster, h: Matrix, box: tuple[int, int,
         for y, a, b in polygon_spans(clip, target.width, target.height):
             shape[y, a:b] = True
         inside &= shape[y0:y1, x0:x1]
-    u, v = np.clip(u[inside] - 0.5, 0, source.width - 1), np.clip(v[inside] - 0.5, 0, source.height - 1)
+    target.view[y0:y1, x0:x1][inside] = _read(source, u[inside], v[inside])
+
+
+def _read(source: Raster, u: Any, v: Any) -> Any:
+    """The source's colours at these places, straight lines between its pixels."""
+    u, v = np.clip(u - 0.5, 0, source.width - 1), np.clip(v - 0.5, 0, source.height - 1)
     i, j = u.astype(int), v.astype(int)
     i1, j1 = np.minimum(i + 1, source.width - 1), np.minimum(j + 1, source.height - 1)
     p, q = (u - i)[:, None], (v - j)[:, None]
     image = source.view
-    target.view[y0:y1, x0:x1][inside] = (
-        (1 - q) * ((1 - p) * image[j, i] + p * image[j, i1])
-        + q * ((1 - p) * image[j1, i] + p * image[j1, i1]) + 0.5).astype(np.uint8)
+    return ((1 - q) * ((1 - p) * image[j, i] + p * image[j, i1])
+            + q * ((1 - p) * image[j1, i] + p * image[j1, i1]) + 0.5).astype(np.uint8)
 
 
 def _paint_cv(target: Raster, source: Raster, h: Matrix, box: tuple[int, int, int, int],
@@ -287,6 +297,153 @@ def _filled(shape: Sequence[Point], box: tuple[int, int, int, int]) -> Any:
     points = [(min(max(x - x0 - 0.5, -far), far), min(max(y - y0 - 0.5, -far), far)) for x, y in shape]
     cv2.fillConvexPoly(out, np.round(np.array(points) * 16).astype(np.int32), 255, lineType=cv2.LINE_8, shift=4)
     return out
+
+
+# --- painting with a matrix that changes on the way across ------------------------------------------
+
+ROUND = 0.2  # share of the slide, at each end, over which it starts and stops
+STEEPEST = 1.0 / (1.0 - ROUND)  # how much faster the middle slides than it would without that
+STEP = 8  # pixels: how coarsely a large picture's matrices are worked out before they are smoothed
+
+
+def slide(x: float) -> float:
+    """From 0 at 0 to 1 at 1, straight in the middle and rounded at both ends."""
+    x = min(1.0, max(0.0, x))
+    if x > 0.5:
+        return 1.0 - slide(1.0 - x)
+    return STEEPEST * (x * x / (2.0 * ROUND) if x < ROUND else x - 0.5 * ROUND)
+
+
+def _slides(x: Any) -> Any:
+    x = np.clip(x, 0.0, 1.0)
+    near = np.minimum(x, 1.0 - x)
+    half = STEEPEST * np.where(near < ROUND, near * near / (2.0 * ROUND), near - 0.5 * ROUND)
+    return np.where(x > 0.5, 1.0 - half, half)
+
+
+@dataclass(frozen=True)
+class Slide:
+    """How far the slide has got at a pixel. ``to_wall`` leads from pixels to metres along the wall."""
+
+    to_wall: Matrix
+    start: float  # m along the wall
+    width: float  # m
+
+    def at(self, x: float, y: float) -> float:
+        a, _, c = self.to_wall
+        return slide(((a[0] * x + a[1] * y + a[2]) / (c[0] * x + c[1] * y + c[2]) - self.start) / self.width)
+
+    def over(self, xs: Any, ys: Any) -> Any:
+        a, _, c = self.to_wall
+        u = (a[0] * xs + a[1] * ys + a[2]) / (c[0] * xs + c[1] * ys + c[2])
+        return _slides((u - self.start) / self.width)
+
+
+def paint_sliding(target: Raster, source: Texture | Raster, pair: tuple[Matrix, Matrix], fronts: tuple[float, float],
+                  way: Slide, clip: Sequence[Point] | None = None, backend: str | None = None) -> None:
+    """As ``paint``, with a matrix that goes from the first of ``pair`` to the second along ``way``.
+
+    The two are mixed as they are, so they must not have been scaled on their own. ``fronts`` go the same way:
+    where the mixture is not above 0, the source is seen from behind and is not drawn.
+    """
+    x0, y0, x1, y1 = 0, 0, target.width, target.height
+    edges = [outline(source, h) for h in pair]
+    # On its way from one matrix to the other, a corner moves along the straight line between its two places.
+    both = [*edges[0], *edges[1]] if edges[0] is not None and edges[1] is not None else None
+    for shape in (both, clip):
+        if shape is not None:
+            xs, ys = [p[0] for p in shape], [p[1] for p in shape]
+            x0, x1 = max(x0, math.floor(min(xs))), min(x1, math.ceil(max(xs)))
+            y0, y1 = max(y0, math.floor(min(ys))), min(y1, math.ceil(max(ys)))
+    if x1 <= x0 or y1 <= y0:
+        return
+    if isinstance(source, Texture):
+        full, source = source, source.levels[source.level_for(_shrinkage(pair, way, 0.5 * (x0 + x1), 0.5 * (y0 + y1)))]
+        kx, ky = source.width / full.width, source.height / full.height
+        a, b = (((kx * h[0][0], kx * h[0][1], kx * h[0][2]), (ky * h[1][0], ky * h[1][1], ky * h[1][2]), h[2])
+                for h in pair)
+        pair = a, b
+    box = (x0, y0, x1, y1)
+    if (backend or BACKENDS[0]) == "python":
+        _slide_plain(target, source, pair, fronts, way, box, clip)
+    else:
+        quick = (backend or BACKENDS[0]) == "cv2" and target.width >= 64 * STEP
+        _slide_arrays(target, source, pair, fronts, way, box, clip, quick)
+
+
+def _between(pair: tuple[Matrix, Matrix], s: float, x: float, y: float) -> Point | None:
+    p = [a[0] * x + a[1] * y + a[2] + s * ((b[0] - a[0]) * x + (b[1] - a[1]) * y + b[2] - a[2]) for a, b in zip(*pair)]
+    return (p[0] / p[2], p[1] / p[2]) if p[2] else None
+
+
+def _shrinkage(pair: tuple[Matrix, Matrix], way: Slide, x: float, y: float) -> float:
+    """How many source pixels one target pixel covers near ``x, y``."""
+    here, right, below = (_between(pair, way.at(x + a, y + b), x + a, y + b) for a, b in ((0, 0), (1, 0), (0, 1)))
+    if here is None or right is None or below is None:
+        return 1.0
+    a, b, c, d = right[0] - here[0], right[1] - here[1], below[0] - here[0], below[1] - here[1]
+    return math.sqrt(abs(a * d - b * c))
+
+
+def _slide_plain(target: Raster, source: Raster, pair: tuple[Matrix, Matrix], fronts: tuple[float, float], way: Slide,
+                 box: tuple[int, int, int, int], clip: Sequence[Point] | None) -> None:
+    x0, y0, x1, y1 = box
+    spans = [(y, x0, x1) for y in range(y0, y1)] if clip is None else polygon_spans(clip, target.width, target.height)
+    sw, sh = source.width, source.height
+    right, down = 3 * (sw > 1), 3 * sw * (sh > 1)
+    for y, first, last in spans:
+        if not y0 <= y < y1:
+            continue
+        for x in range(max(x0, first), min(x1, last)):
+            s = way.at(x + 0.5, y + 0.5)
+            if fronts[0] + s * (fronts[1] - fronts[0]) <= 0.0:
+                continue
+            p = _between(pair, s, x + 0.5, y + 0.5)
+            if p and 0.0 <= p[0] < sw and 0.0 <= p[1] < sh:
+                _copy(source.data, sw, sh, right, down, *p, target.data, 3 * (y * target.width + x))
+
+
+def _slide_arrays(target: Raster, source: Raster, pair: tuple[Matrix, Matrix], fronts: tuple[float, float], way: Slide,
+                  box: tuple[int, int, int, int], clip: Sequence[Point] | None, quick: bool) -> None:
+    x0, y0, x1, y1 = box
+    if quick:
+        # The sums before the division bend so little that every eighth pixel will do, and straight lines between.
+        cols, rows = (-((a - b) // STEP) + 2 for a, b in ((x0, x1), (y0, y1)))
+        xs, ys = (STEP * (np.arange(n) - 0.5) + a for n, a in ((cols, x0), (rows, y0)))
+    else:
+        xs, ys = np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5
+    ys = ys[:, None]
+    s = way.over(xs, ys)
+    parts = [a[0] * xs + a[1] * ys + a[2] + s * ((b[0] - a[0]) * xs + (b[1] - a[1]) * ys + b[2] - a[2])
+             for a, b in zip(*pair)]
+    front = fronts[0] + s * (fronts[1] - fronts[0]) if min(fronts) <= 0.0 else None
+    if quick:
+        def whole(grid: Any) -> Any:
+            big = cv2.resize(grid.astype(np.float32), (cols * STEP, rows * STEP), interpolation=cv2.INTER_LINEAR)
+            return big[STEP:STEP + y1 - y0, STEP:STEP + x1 - x0]
+
+        x, y, w = (whole(p) for p in parts)
+        places = cv2.merge((cv2.divide(x, w), cv2.divide(y, w)))
+        mask = cv2.inRange(places, (0.0, 0.0), (source.width - 1e-3, source.height - 1e-3))
+        if front is not None:
+            mask = cv2.bitwise_and(mask, cv2.compare(whole(front), 0.0, cv2.CMP_GT))
+        if clip is not None:
+            mask = cv2.bitwise_and(mask, _filled(clip, box))
+        got = cv2.remap(source.view, cv2.subtract(places, (0.5, 0.5, 0.0, 0.0)), None, cv2.INTER_LINEAR,
+                        borderMode=cv2.BORDER_REPLICATE)
+        cv2.copyTo(got, mask, target.view[y0:y1, x0:x1])
+        return
+    with np.errstate(divide="ignore", invalid="ignore"):
+        u, v = parts[0] / parts[2], parts[1] / parts[2]
+        inside = (u >= 0) & (u < source.width) & (v >= 0) & (v < source.height)
+    if front is not None:
+        inside &= front > 0.0
+    if clip is not None:
+        shape = np.zeros((target.height, target.width), bool)
+        for y, a, b in polygon_spans(clip, target.width, target.height):
+            shape[y, a:b] = True
+        inside &= shape[y0:y1, x0:x1]
+    target.view[y0:y1, x0:x1][inside] = _read(source, u[inside], v[inside])
 
 
 # --- light ------------------------------------------------------------------------------------------
