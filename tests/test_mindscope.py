@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -409,6 +410,9 @@ def test_many_readers_do_not_disturb_the_staff(server):
         t.join()
     assert not wrong
     server.console.do(lambda: None)
+    until = time.monotonic() + 10.0  # a new picture of everything comes five times a second. The readers may be quicker
+    while server.console.shot["time"] <= before and time.monotonic() < until:
+        time.sleep(0.02)
     assert server.console.shot["time"] > before
     faults = [e for e in server.console.shot["events"] if "HOST" in e["text"] or "BEAT" in e["text"]]
     assert not faults

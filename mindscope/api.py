@@ -17,6 +17,7 @@ from hardware.electrical.interlock_logic import FAULTS
 from runtime import bench, firmware
 from runtime.board import Board
 from runtime.projection_engine import Mode, Surface
+from runtime.sharp_part import STEERS
 
 from . import draw
 from .console import RULES, Console, Refused
@@ -175,6 +176,14 @@ def rule(c: Console, rule: str) -> Any:
     return {"rule": rule}
 
 
+@route("POST", "/steer", "which part of the picture gets full detail",
+       body={"steer": Field(str, "off: all of it; gaze: where someone looks; detail: what the scene has to look at; "
+                            "hybrid: both, weighed", choices=STEERS)})
+def steer(c: Console, steer: str) -> Any:
+    c.do(lambda: c.set_steer(steer))
+    return {"steer": steer}
+
+
 @route("POST", "/aim", "turn the beam to a place in the room",
        body={k: Field(float, f"{k} in metres from the staff's foot", least=-30, most=30) for k in "xyz"})
 def aim(c: Console, x: float, y: float, z: float) -> Any:
@@ -217,7 +226,8 @@ def drop_surface(c: Console, name: str) -> Any:
     return c.do(lambda: c.drop_surface(name))
 
 
-@route("GET", "/scenes", "names of the stored scenes. A scene is the map, the mode, the sharing rule and the aim")
+@route("GET", "/scenes", "names of the stored scenes. A scene is the map, the mode, the sharing rule, the steering "
+                         "and the aim")
 def scenes(c: Console) -> Any:
     return c.scenes()
 

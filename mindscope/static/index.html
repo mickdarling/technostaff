@@ -108,6 +108,12 @@
     <fieldset><legend>Two people, one wall</legend>
       <label><input type="radio" name="rule" value="seam"> soft edge between them</label>
       <label><input type="radio" name="rule" value="lock"> one wall, one person</label></fieldset>
+    <fieldset><legend>Full detail</legend>
+      <label><input type="radio" name="steer" value="off"> everywhere</label>
+      <label><input type="radio" name="steer" value="gaze"> where someone looks</label>
+      <label><input type="radio" name="steer" value="detail"> on what there is to see</label>
+      <label><input type="radio" name="steer" value="hybrid"> both, weighed</label></fieldset>
+    <p id="sharp" class="soft"></p>
     <p><label>Beam follows <select id="follow"></select></label></p>
   </section>
   <section>
@@ -127,7 +133,7 @@
   </section>
   <section>
     <h2>Scenes</h2>
-    <p class="soft">A scene keeps the map, the mode and the aim.</p>
+    <p class="soft">A scene keeps the map, the mode, the steering and the aim.</p>
     <ul id="scenes"></ul>
     <form id="save-scene"><label>Name <input name="name" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]*"></label>
       <button>Store what is set now</button></form>

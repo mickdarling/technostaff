@@ -128,6 +128,12 @@ function showLive(s) {
 function showRoom(s) {
   for (const e of all("input[name=mode]")) e.checked = e.value === s.picture.mode;
   for (const e of all("input[name=rule]")) e.checked = e.value === s.picture.rule;
+  for (const e of all("input[name=steer]")) e.checked = e.value === s.picture.steer;
+  const h = s.picture.sharp;
+  put("sharp", s.picture.steer === "off" ? "" : !h ? "Nobody to steer by, or nothing on this wall to look at."
+    : `On ${h.surface} for ${h.person}: ${h.why}. It reaches ${h.radius_deg}° to each side`
+      + (h.wanted_deg > h.radius_deg ? ` and would need ${h.wanted_deg}° to be sure of the gaze.` : ".")
+      + ` A mirror for a second projector would stand at ${h.mirror_deg[0]}° sideways and ${h.mirror_deg[1]}° up or down.`);
   options($("follow"), [["", "nobody"], ...s.people.map((p) => [p.name.split(" ").pop(), p.name])]);
   if (document.activeElement !== $("follow")) $("follow").value = s.follow === null ? "" : String(s.follow);
   const surfaces = s.room.surfaces, body = $("surfaces");
@@ -337,6 +343,7 @@ for (const b of all("nav button")) b.addEventListener("click", () => openPage(b.
 $("dark").addEventListener("click", () => order("POST", "/dark", { dark: !(shot && shot.asked_dark) }));
 for (const e of all("input[name=mode]")) e.addEventListener("change", () => order("POST", "/mode", { mode: e.value }));
 for (const e of all("input[name=rule]")) e.addEventListener("change", () => order("POST", "/rule", { rule: e.value }));
+for (const e of all("input[name=steer]")) e.addEventListener("change", () => order("POST", "/steer", { steer: e.value }));
 for (const e of all("input[name=key]")) e.addEventListener("change", () => order("POST", "/simulator", { key: e.value }));
 for (const e of all("[data-sim]")) {
   e.addEventListener("change", () => order("POST", "/simulator", { [e.dataset.sim]: e.checked }));

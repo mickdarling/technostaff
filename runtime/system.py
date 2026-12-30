@@ -239,6 +239,19 @@ class Runtime:
             return self._want_dark() or WAITS[s.hold]
         return self._want_dark() or (p.reason if p and p.black else "lit")
 
+    def set_steer(self, mode: str) -> None:
+        self.engine.sharp_part.set(mode)
+        self.command("full detail everywhere" if mode == "off" else f"full detail steered by {mode}")
+
+    def _sharp(self) -> dict | None:
+        x = self.engine.sharp
+        if x is None:
+            return None
+        turn, tilt = (round(math.degrees(a), 1) for a in x.glass)
+        return {"person": f"person {x.person}", "surface": x.surface, "spot": [round(c, 3) for c in x.spot],
+                "why": x.aim.why, "radius_deg": round(math.degrees(x.radius), 1),
+                "wanted_deg": round(math.degrees(x.wanted), 1), "mirror_deg": [turn, tilt]}
+
     def telemetry(self) -> dict:
         """Everything a screen needs, as plain JSON types."""
         now, s, e, p = self.devices.clock.now(), self.status, self.engine, self.engine.last
@@ -275,6 +288,7 @@ class Runtime:
                         "shares": {k: round(v, 3) for k, v in e.shares().items()},
                         "layers": [] if p is None else [{"surface": x.surface, "viewer": x.viewer, "eye": list(x.eye)}
                                                         for x in p.layers],
+                        "steer": e.sharp_part.mode, "sharp": self._sharp(),
                         "viewers": [{"name": v.name, "eye": list(v.eye), "target": list(v.target)}
                                     for v in e.seen_by()],
                         "camera": None if e.film is None else asdict(e.film),

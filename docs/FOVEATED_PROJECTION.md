@@ -104,6 +104,8 @@ This is a simulated person who looks at one of six details 70% of the time and a
 
 ![Sharpness, delay, and how often the patch is in the right place](figures/foveated_numbers.svg)
 
+The demo runs all three (`--steer`, or `g` while it runs). So does the staff's own program: the operator's screen has a [switch for them](MINDSCOPE.md), and says where the mirror of a second projector would have to stand.
+
 ---
 
 ## 5. The mirror

@@ -35,7 +35,11 @@ On the simulated staff there is one more panel, *Hands*. It turns the key, press
 
 A smaller surface wins over the wall it lies on, and `never` wins over everything. To show the scene only inside a window frame, set the wall to `plain` and add a `picture` rectangle.
 
-*Mode* switches between a window for each person and a background for one film camera. A *scene* stores the map, the mode, the sharing rule and the aim under a name.
+*Mode* switches between a window for each person and a background for one film camera.
+
+*Full detail* chooses which part of the picture is drawn in full: all of it, where someone looks, what the scene has to look at, or the last two weighed against each other. The rest is drawn with a quarter of the detail along each side, and appears dimmed among the tiles on the live page. That is the software half of the [steered second projector](FOVEATED_PROJECTION.md). The page also says how far its mirror would have to turn. **No such projector is built, and the staff's cameras see only which way a head is turned.** So *where someone looks* needs a larger part than the narrow picture has, and the page says that too. Steer by what there is to see.
+
+A *scene* stores the map, the mode, the sharing rule, the steering and the aim under a name.
 
 **Calibration.** Starts the room scan and shows its progress. The laser has to be on, so a person has to stand at the staff. If the scan fails or is stopped, the old profile stays in use.
 
@@ -78,12 +82,13 @@ curl -s -X POST -H 'X-Mindscope: 1' -H 'Content-Type: application/json' -d '{"da
 | `POST /api/v1/dark` | Black picture on request, or no longer. It is not the emergency stop: that is the red button | `dark`: true for black |
 | `POST /api/v1/mode` | A window for each person, or a background for one film camera | `mode`: personal or camera |
 | `POST /api/v1/rule` | How two people share a wall | `rule`: seam: a soft edge between two people's windows; lock: one person has a whole wall at a time |
+| `POST /api/v1/steer` | Which part of the picture gets full detail | `steer`: off: all of it; gaze: where someone looks; detail: what the scene has to look at; hybrid: both, weighed |
 | `POST /api/v1/aim` | Turn the beam to a place in the room | `x`: x in metres from the staff's foot<br>`y`: y in metres from the staff's foot<br>`z`: z in metres from the staff's foot |
 | `POST /api/v1/follow` | Let the beam go where one person looks | `person`: the person's number, or null to stop |
 | `GET /api/v1/room` | All surfaces with their corners in metres |  |
 | `PUT /api/v1/room/surfaces/{name}` | A window, door or frame on a wall; or a new use for something that is there | `use`: picture, plain (light, no picture) or never<br>`on` (optional): the wall it lies on. Leave it out to change only the use<br>`left` (optional): metres from the wall's left end, seen from inside<br>`bottom` (optional): metres above the wall's lower edge<br>`width` (optional): metres<br>`height` (optional): metres |
 | `DELETE /api/v1/room/surfaces/{name}` | Forget a surface |  |
-| `GET /api/v1/scenes` | Names of the stored scenes. A scene is the map, the mode, the sharing rule and the aim |  |
+| `GET /api/v1/scenes` | Names of the stored scenes. A scene is the map, the mode, the sharing rule, the steering and the aim |  |
 | `PUT /api/v1/scenes/{name}` | Store what is set now under this name |  |
 | `POST /api/v1/scenes/{name}/use` | Go back to a stored scene |  |
 | `DELETE /api/v1/scenes/{name}` | Delete a stored scene |  |

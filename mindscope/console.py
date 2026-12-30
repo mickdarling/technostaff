@@ -25,6 +25,7 @@ from runtime import bench
 from runtime.calibration_pipeline import FULL, QUICK, CalibrationError, calibrate_staff
 from runtime.mock import MockStaff, walking
 from runtime.projection_engine import Mode, RoomMap, Surface
+from runtime.sharp_part import STEERS
 from runtime.system import Runtime
 from sim.vec import add, scale
 
@@ -169,7 +170,9 @@ class Console:
             if viewer not in names:
                 names.append(viewer)
             cells.append(str(min(9, names.index(viewer))) if light > 0 else "#")
-        return {"cols": p.cols, "rows": p.rows, "names": names[:10], "cells": "".join(cells)}
+        fine = "".join("1" if light > 0 and layer >= 0 and detail >= 1.0 else "0"
+                       for light, layer, detail in zip(p.light, p.layer, p.detail))
+        return {"cols": p.cols, "rows": p.rows, "names": names[:10], "cells": "".join(cells), "fine": fine}
 
     def _simulated(self) -> dict[str, Any] | None:
         s = self.simulator
@@ -200,6 +203,12 @@ class Console:
             raise Refused(f"the rules are {', '.join(RULES)}")
         self.run.engine.rule = rule
         self.run.command(f"sharing: {rule}")
+
+    def set_steer(self, steer: str) -> None:
+        self._idle()
+        if steer not in STEERS:
+            raise Refused(f"steering is one of {', '.join(STEERS)}")
+        self.run.set_steer(steer)
 
     def aim(self, point: tuple[float, float, float]) -> dict[str, float]:
         self._idle()
@@ -266,6 +275,7 @@ class Console:
         path = self._scenes / f"{named(name)}.json"
         turned = self.run.devices.gimbal.read()
         write(path, {"version": 1, "mode": self.run.engine.mode.value, "rule": self.run.engine.rule,
+                     "steer": self.run.engine.sharp_part.mode,
                      "azimuth": turned.azimuth, "elevation": turned.elevation, "room": self.run.engine.room.to_dict()})
 
     def use_scene(self, name: str) -> None:
@@ -274,7 +284,9 @@ class Console:
             d = json.loads((self._scenes / f"{named(name)}.json").read_text())
             room, mode, rule = RoomMap.from_dict(d["room"]), Mode(d["mode"]), d["rule"]
             az, el = float(d["azimuth"]), float(d["elevation"])
-            if d["version"] != 1 or rule not in RULES or not (math.isfinite(az) and -1.1 <= el <= 1.35):
+            steer = d.get("steer", "off")  # scenes stored before there was such a thing
+            allowed = rule in RULES and steer in STEERS and math.isfinite(az) and -1.1 <= el <= 1.35
+            if d["version"] != 1 or not allowed:
                 raise ValueError("values out of range")
         except FileNotFoundError:
             raise Refused(f"no scene {name!r}", 404) from None
@@ -283,6 +295,7 @@ class Console:
         self.run.set_room(room)
         self.run.set_mode(mode)
         self.run.engine.rule, self.run.follow = rule, None
+        self.run.set_steer(steer)
         self.run.devices.gimbal.move(az, el)
         self.run.command(f"scene {name}")
 

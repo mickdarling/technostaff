@@ -29,10 +29,12 @@ from sim.staff import Optics, Staff, aim, tilted
 from sim.vec import Rigid, Vec, add, along, azel, dist, scale, sub, unit
 
 from . import hal
+from .sharp_part import Sharp, SharpPart
 
 HOME = Rigid()
 REACH = 8.0  # m
 GEN1_DELAY = 2 / 60  # s from handing over a picture to its light: assumed, to be measured
+RING_DELAY = 0.045  # s from the camera ring's exposure to its result: assumed, to be measured
 OUTER = volume.OUTER
 
 
@@ -154,7 +156,7 @@ class DrawList:
     light: tuple[float, ...] = ()  # for each tile, 0 to 1, after the mask
     layer: tuple[int, ...] = ()  # for each tile, an index into ``layers``, or -1 for no picture
     depth: tuple[float, ...] = ()  # share of the scene's depth in this tile
-    detail: tuple[float, ...] = ()  # 1 where it matters, less in the outer picture of camera mode
+    detail: tuple[float, ...] = ()  # 1 where it matters, less in camera mode's outer picture and beside a sharp part
     layers: tuple[Layer, ...] = ()
     beam: tuple = ()  # 3 x 4: a place in the room to a pixel of the raster, mirror and lean included
     pilot: bool = False  # the strip at the raster's edge that the photodiodes watch
@@ -209,6 +211,8 @@ class Engine:
         self.asked_dark = ""
         self.may_show = False  # the vision layer's verdict on the last picture, whatever else keeps it dark
         self.brightness = 1.0
+        self.sharp_part = SharpPart(delay + RING_DELAY)
+        self.sharp: Sharp | None = None  # in the last picture
         self._steady: dict[int, Vec] = {}
         self._motion_at: float | None = None
         self._rays: tuple = (None, None, [])
@@ -248,6 +252,7 @@ class Engine:
             found.append(Detection(h.person, origin, bearing, h.range, look.captured))
             heads.append((h.person, along(origin, bearing, h.range), h.facing))
         self.heads = tuple(heads)
+        self.sharp_part.see(look.captured, self.heads)
         for person, head, _ in heads:  # steadier than the raw reading, for the picture only; the mask uses the raw one
             old = self._steady.get(person)
             jumped = old is None or dist(old, head) >= 0.5
@@ -311,11 +316,23 @@ class Engine:
         hit = self.room.hit(o, d)
         return hit[1] if hit else along(o, d, 3.0)
 
+    def choose_sharp(self, now: float) -> Sharp | None:
+        """The part that gets full detail: for whoever's window the beam's middle shows, else for the first."""
+        viewers = self.seen_by() if self.mode is Mode.PERSONAL and self.sharp_part.mode != "off" else []
+        crown = (0.0, 0.0, self.staff.params.mirror_height)
+        hit = self.room.hit(crown, sub(self._beam_middle(), crown)) if viewers else None
+        if hit is None or hit[0].use != "picture":
+            return None
+        owner = split_room.RULES[self.rule](viewers, hit[1], hit[0].name).owner
+        who = next((v for v in viewers if v.name == owner), viewers[0])
+        return self.sharp_part.choose(now, int(who.name.split()[-1]), who.eye, hit[0].name, hit[0].wall, crown)
+
     def plan(self, place: Rigid, rays: Sequence) -> tuple:
         """For each tile: which layer, how much depth, how much detail, how much light. Redone when something moves."""
         viewers = self.seen_by() if self.mode is Mode.PERSONAL else []
-        film = self.film
+        film, sharp = self.film, self.sharp
         key = (id(rays), self.room, self.mode, self.rule, self.brightness,
+               sharp and (sharp.person, tuple(round(c / 0.02) for c in sharp.spot), round(sharp.radius / 0.005)),
                tuple((v.name, *(round(c / 0.02) for c in (*v.eye, *v.gaze))) for v in viewers),
                film and self.mode is Mode.CAMERA and tuple(round(c, 3) for c in (*film.eye, *film.target)),
                tuple(round(a / 0.003) for a in self.lean()))
@@ -346,6 +363,8 @@ class Engine:
                     patch = rule(viewers, x, surface.name)
                     if patch.owner and patch.drawn_for:
                         which, deep, fine = index(surface, patch.owner, patch.drawn_for), patch.depth, 1.0
+                        if sharp and not sharp.covers(x):
+                            fine = OUTER
                         shine = self.brightness
             layer.append(which)
             depth.append(deep)
@@ -373,6 +392,7 @@ class Engine:
         self.zones, self.may_show = order.zones, order.beam_on
         optics, rays = self.rays(turned)
         place = self.place(self.delay)
+        self.sharp = self.choose_sharp(now)
         if self.asked_dark or not order.beam_on:
             picture = DrawList(self.number, now, True, self.asked_dark or order.reason, mask_number=self.masks,
                                mask_captured=captured)

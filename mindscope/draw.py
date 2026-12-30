@@ -25,7 +25,7 @@ RULES = """
 .f3{fill:var(--series-3)} .f4{fill:var(--series-4)} .f5{fill:var(--series-5)} .f0{fill:var(--other)}
 .floor{fill:var(--surface-2)} .plain{fill:var(--grid)} .dark{fill:var(--text-primary)} .hole{fill:var(--surface-1)}
 .wall{stroke:var(--text-primary)} .soft-line{stroke:var(--text-secondary)} .stop{stroke:var(--serious)}
-.beam{fill:var(--series-4);fill-opacity:.16} .cone{fill:var(--text-primary);fill-opacity:.22}
+.coarse{fill-opacity:.35} .beam{fill:var(--series-4);fill-opacity:.16} .cone{fill:var(--text-primary);fill-opacity:.22}
 text{font-family:system-ui,sans-serif}
 """.strip()
 
@@ -116,6 +116,13 @@ def room_map(shot: Mapping[str, Any]) -> str:
                        'stroke-width="0.015" stroke-dasharray="0.06 0.05"/>')
         out.append(f'<circle cx="{x:.3f}" cy="{-y:.3f}" r="0.13" class="f{viewer_slot(person["name"])}"/>')
         out.append(_text(x, -y + 0.32, person["name"], 0.15, "ink", "middle"))
+    sharp = shot["picture"].get("sharp")
+    if sharp:
+        x, y = sharp["spot"][:2]
+        x, y = (c + (0.45 if c < -0.6 else -0.45 if c > 0.6 else 0.0) for c in (x, y))  # the name goes inside the wall
+        out.append(f'<circle cx="{sharp["spot"][0]:.3f}" cy="{-sharp["spot"][1]:.3f}" r="0.11" class="none wall" '
+                   f'stroke-width="0.035"><title>full detail here: {escape(sharp["why"])}</title></circle>')
+        out.append(_text(x, -y, "sharp", 0.13, "ink", "middle"))
     film = shot["picture"]["camera"]
     if film:
         (x, y), (tx, ty) = film["eye"][:2], film["target"][:2]
@@ -148,11 +155,14 @@ def raster(shot: Mapping[str, Any]) -> str:
     cols, rows, out = tiles["cols"], tiles["rows"], ['<rect width="640" height="360" rx="4" class="dark"/>']
     w, h = 640 / cols, 360 / rows
     words = {".": "plain light", "#": "kept dark for eyes", " ": "nothing to draw on"}
+    fine = tiles["fine"] if shot["picture"].get("sharp") else ""
     for k, cell in enumerate(tiles["cells"]):
         if cell in "# ":
             continue
         kind = "plain" if cell == "." else f"f{viewer_slot(tiles['names'][int(cell)])}"
         what = words.get(cell) or tiles["names"][int(cell)]
+        if fine and cell.isdigit():
+            kind, what = (kind, f"{what}, full detail") if fine[k] == "1" else (f"{kind} coarse", f"{what}, coarse")
         out.append(f'<rect x="{k % cols * w + 1:.1f}" y="{k // cols * h + 1:.1f}" width="{w - 2:.1f}" '
                    f'height="{h - 2:.1f}" class="{kind}"><title>{escape(what)}</title></rect>')
     x = 0.0
@@ -164,6 +174,9 @@ def raster(shot: Mapping[str, Any]) -> str:
             out += [f'<rect x="{x:.0f}" y="372" width="12" height="12" rx="2" class="{kind}"/>',
                     _text(x + 18, 383, text, 14)]
             x += 40 + 7.4 * len(text)
+    if fine:
+        out.append(_text(640, 383, f"full detail {100 * fine.count('1') / (cols * rows):.0f}%, the rest dimmed", 14,
+                         "soft", "end"))
     return _svg("0 0 640 392", "The picture's tiles and who sees them", out)
 
 

@@ -85,6 +85,7 @@ th { font-weight: 600; font-size: 13px; color: var(--text-secondary); }
 .f4 { fill: var(--series-4); } .f5 { fill: var(--series-5); } .f0 { fill: var(--other); }
 .floor { fill: var(--surface-2); } .plain { fill: var(--grid); } .dark { fill: var(--text-primary); }
 .hole { fill: var(--surface-1); }
+.coarse { fill-opacity: .35; }
 .wall { stroke: var(--text-primary); } .soft-line { stroke: var(--text-secondary); } .stop { stroke: var(--serious); }
 .beam { fill: var(--series-4); fill-opacity: .16; } .cone { fill: var(--text-primary); fill-opacity: .22; }
 @media (prefers-reduced-motion: no-preference) { nav button, button { transition: background .1s; } }
