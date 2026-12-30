@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 SOURCE = Path(__file__).resolve().parents[1] / "firmware" / "interlock_mcu"
 LOGIC = ("interlock_fsm.c", "sense.c", "link.c", "main.c", "port_host/port.c")
@@ -150,7 +151,7 @@ class Interlock:
     def config_ok(self) -> bool:
         return bool(self.lib.ilk_config_ok(ct.byref(self.config)))
 
-    def step(self) -> Outputs:
+    def step(self) -> Any:
         self.lib.ilk_step(ct.byref(self.memory), ct.byref(self.inputs), ct.byref(self.out))
         return self.out
 

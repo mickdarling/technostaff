@@ -1,0 +1,41 @@
+# The program on the staff's computer
+
+It runs from start to finish today, but only on a simulated staff. **There are no drivers for real hardware yet**, because
+there is no hardware to write them against. Everything that touches a part goes through one interface in `hal.py`, and the
+drivers go there.
+
+```
+python3 -m runtime preflight                   may the staff be used today?
+python3 -m runtime selftest                    works every part once, laser off
+python3 -m runtime calibrate                   scans the room, stores a profile
+python3 -m runtime run-mock --seconds 5        a reader and a walker in the room; prints what happened
+python3 -m runtime bench-protocol              the hand tests with their pass marks
+python3 -m runtime mindscope                   the operator's screen
+```
+
+Profile and bench results go to `out/runtime`; `--store FOLDER` before the command changes that. `--seed N` gives another
+staff, with other building errors, sway and noise.
+
+| Module | What it does |
+|---|---|
+| `hal.py` | One small interface for each part, and `mock_staff()` |
+| `mock.py` | The simulated staff: a wrongly built one that sways, in a room with people. It follows every real light ray and measures how close it comes to a head |
+| `board.py`, `firmware.py` | The simulated interlock board. It runs the real C program from `firmware/interlock_mcu` |
+| `link.py` | Messages between the computer and the board |
+| `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
+| `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
+| `calibration_pipeline.py` | Start-up test, room scan, solution, stored profile. A profile that is damaged, old, simulated or from another staff is refused |
+| `thermal_power.py` | Charge, heat, dock. Does less when parts get warm, stops before the board has to |
+| `bench.py` | The hand tests in five stages and the record of their results |
+
+## What it does not do
+
+- **It is not the safety system.** The filter keeps the light within Class 2, by calculation until someone measures it. The
+  interlock board cuts the laser. The masks here keep light out of people's eyes for comfort, and as a second line.
+- **It is not fast enough for the real staff.** Python takes about 25 ms for one picture on a laptop's slow cores, and a
+  picture is due every 16.7 ms. `projection_engine.py` says what to compute, and is the reference for the version in C++ and
+  shaders. `to_json` writes exactly what that version has to receive.
+- **One loop here, three programs there.** Linux may pause any program for longer than the 15 ms that the board waits. The
+  answer to the board needs a program of its own with real-time priority. Whether that is enough is bench test E12.
+- **It draws no scene.** Each picture is a list: which view, which matrix, how bright, for each tile. What is shown there
+  comes from a scene program that does not exist yet.

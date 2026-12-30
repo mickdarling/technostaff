@@ -37,7 +37,8 @@ class Reader:
         self.bad = 0
 
     def feed(self, data: bytes) -> list[tuple[int, bytes]]:
-        buf, out = self._buffer, []
+        buf = self._buffer
+        out: list[tuple[int, bytes]] = []
         buf += data
         while True:
             start = buf.find(START)

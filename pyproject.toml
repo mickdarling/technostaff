@@ -15,6 +15,10 @@ packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime"]
 testpaths = ["tests"]
 pythonpath = ["."]
 
+[tool.mypy]
+files = ["runtime"]
+follow_imports = "silent"  # the older design code in sim, cad and hardware is not checked
+
 [tool.ruff]
 line-length = 120
 

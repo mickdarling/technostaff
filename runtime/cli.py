@@ -1,0 +1,198 @@
+"""``python3 -m runtime <command>``
+
+    preflight       may the staff be used today? Self-test, profile, last bench results
+    selftest        works every part once, laser off
+    calibrate       scans the room and stores a profile
+    run-mock        runs the simulated staff and prints what happens
+    bench-protocol  the hand tests: list them, record results, write the page
+    mindscope       the operator's screen in a browser (http://127.0.0.1:8765)
+
+There are no drivers for real hardware yet, so every command uses the simulated staff and says so.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+from . import bench, hal
+from .calibration_pipeline import (
+    FULL,
+    QUICK,
+    CalibrationError,
+    calibrate_staff,
+    load,
+    self_test,
+)
+from .mock import MockStaff, standing, walking
+from .projection_engine import Mode, RoomMap
+from .system import Runtime
+
+STORE = Path("out/runtime")
+SIMULATED = "SIMULATED STAFF: these results say nothing about real hardware."
+
+
+def new_staff(args: argparse.Namespace, people: bool = True) -> tuple[MockStaff, Runtime]:
+    who = [standing("reader", -1.2, -1.0, looks_at=(-0.6, 2.8, 1.4)),
+           walking("walker", (1.4, 1.2), (-1.8, 1.5))] if people else []
+    staff = hal.mock_staff(seed=args.seed, people=who)
+    run = Runtime(staff.devices, room=RoomMap.box(staff.base_xy, staff.scene.shell.size, "simulated room"))
+    return staff, run
+
+
+def person_arms(staff: MockStaff, run: Runtime) -> bool:
+    """What the person at the key does: run, wait, arm."""
+    staff.board.key = "run"
+    run.run_for(1.0)
+    staff.board.key = "arm"
+    return run.run_until(lambda: run.lit, 5.0)
+
+
+def selftest(args: argparse.Namespace) -> int:
+    staff, run = new_staff(args)
+    for name in args.break_part:
+        staff.board.break_part(name)
+    staff.board.key = "run"
+    checks = self_test(run)
+    for c in checks:
+        print(c.line())
+    return 0 if all(c.ok for c in checks if c.needed) else 1
+
+
+def preflight(args: argparse.Namespace) -> int:
+    staff, run = new_staff(args)
+    staff.board.key = "run"
+    checks, problems = self_test(run), []
+    for c in checks:
+        print(c.line())
+    problems += [c.name for c in checks if c.needed and not c.ok]
+    try:
+        profile = load(args.store / "profile.json", run.staff_id, time.time(), simulated=True)
+        print(f"ok    calibration: rays miss by {profile.miss_mrad:.2f} mrad")
+    except CalibrationError as e:
+        print(f"FAIL  calibration: {e}")
+        problems.append("calibration")
+    path = args.store / "bench.json"
+    session = bench.Session.load(path) if path.exists() else bench.Session()
+    stage = session.open_stage()
+    ready = stage >= 3 and not session.simulated
+    print(f"{'ok  ' if ready else 'FAIL'}  bench tests: "
+          + ("all stages needed for light have passed" if ready else f"stage {stage}, {bench.STAGES[min(stage, 4)]!r}, "
+             "is still open on real hardware"))
+    if not ready:
+        problems.append("bench tests")
+    print("GO" if not problems else "NO GO: " + ", ".join(problems))
+    return 0 if not problems else 1
+
+
+def calibrate(args: argparse.Namespace) -> int:
+    staff, run = new_staff(args, people=False)
+    staff.stride = 15 if args.full else 32
+    if not person_arms(staff, run):
+        print(f"no light: {run.why_dark()}")
+        return 1
+    try:
+        report = calibrate_staff(run, poses=FULL if args.full else QUICK, path=args.store / "profile.json",
+                                 wall_clock=time.time(), progress=lambda text: print(f"  {text}"),
+                                 seconds=None if args.full else 0.05)
+    except CalibrationError as e:
+        print(f"FAILED: {e}")
+        return 1
+    if report.solution:
+        print(f"usual miss {report.solution.before_mrad:.2f} mrad with the drawing's numbers, "
+              f"{report.solution.after_mrad:.2f} mrad now")
+    print(f"stored in {args.store / 'profile.json'}")
+    return 0
+
+
+def run_mock(args: argparse.Namespace) -> int:
+    staff, run = new_staff(args)
+    run.set_mode(Mode(args.mode))
+    if args.mode == "camera":
+        staff.dolly = lambda t: hal.CameraPose(t, (-1.5 + 0.2 * math.sin(t), -1.0, 1.5), (-0.6, 2.8, 1.3))
+    run.look_at((-0.6, 2.8, 1.4))
+    if not person_arms(staff, run):
+        print(f"no light: {run.why_dark()}")
+        return 1
+    run.run_for(args.seconds)
+    if args.json:
+        print(json.dumps(run.telemetry(), indent=1))
+        return 0
+    for e in run.events:
+        print(f"{e.time:8.3f}  {e.kind:<12} {e.text}")
+    t = run.telemetry()
+    print(f"picture {t['picture']['number']}, {t['picture']['dropped']} dropped, shares {t['picture']['shares']}")
+    if staff.checked_rays:
+        print(f"nearest that light came to a head: {1000 * staff.closest:.0f} mm")
+    return 0 if staff.closest > 0 else 1
+
+
+def bench_protocol(args: argparse.Namespace) -> int:
+    path = args.store / "bench.json"
+    if args.page:
+        print(bench.markdown(bench.Session.load(path) if path.exists() else None))
+        return 0
+    session = bench.Session.load(path) if path.exists() else bench.Session(simulated=args.simulated, path=path)
+    if args.record:
+        step, text = args.record
+        value: bool | float | str = {"yes": True, "no": False}.get(text.lower(), text)
+        if step in bench.BY_ID and bench.BY_ID[step].kind == "number":
+            value = float(text)
+        try:
+            made = session.record(step, value, args.by, time.time(), args.note)
+        except (KeyError, ValueError, PermissionError) as e:
+            print(f"not recorded: {e.args[0]}")
+            return 1
+        print(f"{step}: {'pass' if made.passed else 'FAIL'}")
+        return 0 if made.passed else 1
+    done = session.latest()
+    for s in bench.PROTOCOL:
+        r = done.get(s.id)
+        state = "    " if r is None else "pass" if r.passed else "FAIL"
+        print(f"{state}  {s.id:<8} {s.title}  [{s.mark}]{'' if s.gate else ' (not a gate)'}")
+    summary = session.summary()
+    print(f"next: {summary['next']}")
+    return 0
+
+
+def mindscope(args: argparse.Namespace) -> int:
+    from mindscope.server import serve
+
+    return serve(port=args.port, seed=args.seed, store=args.store)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python3 -m runtime", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--seed", type=int, default=1, help="another seed is another staff, room noise and sway")
+    parser.add_argument("--store", type=Path, default=STORE, help="folder for the profile and the bench results")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("preflight").set_defaults(do=preflight)
+    p = sub.add_parser("selftest")
+    p.add_argument("--break-part", action="append", default=[], metavar="NAME", help="simulate a broken part")
+    p.set_defaults(do=selftest)
+    p = sub.add_parser("calibrate")
+    p.add_argument("--full", action="store_true", help="all 60 directions with full pattern times")
+    p.set_defaults(do=calibrate)
+    p = sub.add_parser("run-mock")
+    p.add_argument("--seconds", type=float, default=5.0)
+    p.add_argument("--mode", choices=[m.value for m in Mode], default="personal")
+    p.add_argument("--json", action="store_true", help="print the telemetry instead of the log")
+    p.set_defaults(do=run_mock)
+    p = sub.add_parser("bench-protocol")
+    p.add_argument("--record", nargs=2, metavar=("STEP", "VALUE"))
+    p.add_argument("--by", default="", help="who did the test")
+    p.add_argument("--note", default="")
+    p.add_argument("--simulated", action="store_true", help="mark a new record file as practice")
+    p.add_argument("--page", action="store_true", help="print the protocol as Markdown")
+    p.set_defaults(do=bench_protocol)
+    p = sub.add_parser("mindscope")
+    p.add_argument("--port", type=int, default=8765)
+    p.set_defaults(do=mindscope)
+    args = parser.parse_args(argv)
+    if args.command not in ("bench-protocol",):
+        print(SIMULATED, file=sys.stderr)
+    return args.do(args)

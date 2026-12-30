@@ -93,6 +93,7 @@ class Board:
         self._noise = 0
         self._node = 0
         self._pack = [0.0] * 4
+        self.sent = b""  # to the computer, in this millisecond
         self.light = False  # is any light leaving the projector?
 
     # --- wiring ------------------------------------------------------------------------------------------------
@@ -121,6 +122,7 @@ class Board:
     # --- one millisecond ----------------------------------------------------------------------------------------
     def tick(self) -> None:
         self.now += 1
+        self.sent = b""
         if not self.main_on:
             if self._alive:  # the supply has gone: everything forgets
                 self._powered = False
@@ -143,7 +145,7 @@ class Board:
             out.pump = 0
             return
         self._pins()
-        sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring())
+        sent = self.sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring())
         del self.to_board[:23]  # 230,400 baud
         for kind, payload in self.reader.feed(sent):
             if kind == link.STATUS:
