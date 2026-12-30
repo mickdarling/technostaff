@@ -387,12 +387,12 @@ def test_light_adds_up_to_the_projectors_lumens():
 def test_masks_agree_in_every_backend():
     p = patch()
     seen = RIG.mirror.mirrored(RIG.narrow, *RIG.mirror.aim(RIG.narrow, FRONT.point(2.1, 1.3)))
-    tile = replace(seen, width=160, height=90)
+    tile = replace(seen, width=320, height=180)
     masks = [m.soft_mask(p, tile, lambda u, v: 0.5, b) for b in BACKENDS]
     masks.append(m.soft_mask(p, replace(tile, width=30, height=17), lambda u, v: 0.5, "python"))
     back = m.invert(wall_to_pixel(tile, FRONT))
     for mask in masks[:-1]:
-        for x, y in ((80, 45), (20, 45), (55, 30), (100, 70), (3, 3)):
+        for x, y in ((160, 90), (40, 90), (110, 60), (200, 140), (6, 6)):
             want = 0.5 * p.share(*apply(back, (x + 0.5, y + 0.5)))
             assert mask.at(x, y) == pytest.approx(want, abs=0.02)
     assert masks[-1].at(15, 8) == pytest.approx(0.5, abs=1e-6)
@@ -577,8 +577,12 @@ def test_prose_on_the_page_matches():
         "stays at 0.30 of it": R["hazard"]["small"]["blue_ratio_to_group_1"],
         "is 4.2 m wide": t["wide_width_m"], "**30 pixels per degree**": t["wide_ppd_seen"],
         "is 1.4 m wide": t["narrow_width_m"], "**77 pixels per degree**": t["narrow_ppd_seen"],
-        "2.5 times as sharp": t["sharper"], "turn it ±38° sideways": t["pan_deg"], "and ±12° up": t["tilt_deg"],
-        "density 0.75": t["filter_density"],
+        "2.5 times as sharp": t["sharper"],
+        "turn it 45° to the left": t["pan_deg"][0], "left, 29° to the right": t["pan_deg"][1],
+        "and ±12° up": t["tilt_deg"],
+        "It stands 40 cm to": 100 * f.MIRROR_ASIDE, "With density 0.6 the": f.FILTER,
+        "up to 3.9 times": t["needed"][1] / t["needed"][0], "full share over 80% of": 100 * t["full_patch"],
+        "it carries 58%": 100 * t["weakest_patch"],
         "it is 5.6 times too bright": t["brighter"], "may be 7.3° in radius": t["radius_with_edge_deg"],
         "up to 3 mm out": t["servo_misplaced_mm"], "ripples by 2.9%": 100 * t["servo_ripple"],
         "stay under 18 lumens": R["hazard"]["scanner_class2_lumens"],

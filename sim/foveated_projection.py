@@ -33,6 +33,7 @@ from mapping.foveated_renderer import (
     eased,
     jump_seconds,
     jump_speed,
+    light_of,
 )
 from mapping.scene import Detail
 
@@ -502,25 +503,48 @@ def servo_seconds(turn: float) -> float:
     return 2.0 * top / push + max(0.0, turn - top**2 / push) / top
 
 
+FILTER = 0.6  # density of the grey filter on the narrow one: a sheet that lets a quarter through
+MIRROR_ASIDE = 0.4  # m to the right of the wall's middle, clear of the wide projector's light
+
+
 def tripod() -> dict:
     width = 2.0 * WIDE_AWAY * math.tan(0.5 * SHORT_THROW.fov_h)
     got = gain(SHORT_THROW, PLAIN, WIDE_AWAY, VIEWER_AWAY, PATH)
     # The projector looks straight up into the mirror. Panning turns the glass about the incoming beam, and
     # the outgoing one swings along with it, one for one. Tilting counts double, as usual.
-    pan = math.atan(0.5 * (width - got["narrow_width_m"]) / (PATH - TO_GLASS))
+    travel = 0.5 * (width - got["narrow_width_m"])  # m that the middle of the narrow picture may move each way
+    pan = [math.degrees(math.atan((travel + s * MIRROR_ASIDE) / (PATH - TO_GLASS))) for s in (1.0, -1.0)]
     lift = math.atan(0.5 * (width * 9.0 / 16.0 - got["narrow_height_m"]) / (PATH - TO_GLASS))
     seen = 2.0 * SERVO_STEP * 0.5 * PATH / VIEWER_AWAY  # the glass is known to half a step, and doubles it
     beam_turn = math.radians(10.0) * VIEWER_AWAY / PATH
     along, across = footprint(PLAIN, TO_GLASS)
-    return {**got, "wide_width_m": width, "wide_height_m": width * 9.0 / 16.0, "pan_deg": math.degrees(pan),
+    return {**got, "wide_width_m": width, "wide_height_m": width * 9.0 / 16.0, "pan_deg": pan,
             "tilt_deg": math.degrees(0.5 * lift),
             "radius_with_edge_deg": math.degrees(math.atan(0.5 * got["narrow_height_m"] / VIEWER_AWAY)),
             "footprint_mm": [1e3 * along, 1e3 * across],
             "servo_misplaced_deg": math.degrees(seen), "servo_misplaced_mm": 1e3 * seen * VIEWER_AWAY,
             "servo_ripple": ripple(seen), "servo_ms_for_10_deg": 1e3 * servo_seconds(beam_turn),
             "grey_frame": grey_frame(SHORT_THROW, PLAIN, False, LAMP_LIGHT, WIDE_AWAY, PATH),
-            "grey_frame_filtered": grey_frame(SHORT_THROW, PLAIN, True, LAMP_LIGHT, WIDE_AWAY, PATH),
-            "filter_density": math.log10(got["brighter"])}
+            "grey_frame_filtered": grey_frame(SHORT_THROW, PLAIN, False, LAMP_LIGHT, WIDE_AWAY, PATH) * 10.0 ** -FILTER,
+            **slanting(tripod_rig(), travel)}
+
+
+def slanting(rig: FoveatedRig, travel: float, density: float = FILTER) -> dict:
+    """What share of its light the narrow projector needs as its picture moves over the wall.
+
+    Toward the ends its light falls slantwise, on more wall. With a filter the share grows. Where it passes 1, the
+    patch carries only a part of the light, and the wide picture under it the rest.
+    """
+    wall, needed = rig.wall, []
+    full = light_of(rig.wide, rig.wide_lumens, wall)
+    for k in range(101):
+        u = 0.5 * wall.width + travel * (k / 50.0 - 1.0)
+        seen = rig.mirror.mirrored(rig.narrow, *rig.mirror.aim(rig.narrow, wall.point(u, 0.5 * wall.height)))
+        needed.append(full.lux(u, 0.5 * wall.height) / light_of(seen, rig.narrow_lumens, wall).lux(
+            u, 0.5 * wall.height))
+    through = [n * 10.0**density for n in needed]
+    return {"needed": [min(needed), max(needed)], "full_patch": sum(n <= 1.0 for n in through) / len(through),
+            "weakest_patch": 1.0 / max(1.0, *through)}
 
 
 def tripod_rig(wall: Wall = FRONT, wide: Engine = SHORT_THROW, narrow: Engine = PLAIN) -> FoveatedRig:
@@ -529,7 +553,7 @@ def tripod_rig(wall: Wall = FRONT, wide: Engine = SHORT_THROW, narrow: Engine = 
         return add(wall.point(across, high), scale(wall.normal, away))
 
     middle = 0.5 * wall.width
-    pivot = out(middle + 0.7, PATH - TO_GLASS, 0.95)
+    pivot = out(middle + MIRROR_ASIDE, PATH - TO_GLASS, 0.95)
     up = add(sub(pivot, (0.0, 0.0, TO_GLASS)), scale(wall.normal, 1e-9))  # a hair off, so that "right" is defined
     return FoveatedRig(
         wall, tile_toward(out(middle - 0.3, WIDE_AWAY, 0.5 * wall.height), wall.point(middle, 0.5 * wall.height),

@@ -80,7 +80,7 @@ def test_the_numbers_in_the_text():
     both = tiers.cost("small") + tiers.cost("medium")
     assert f"costs ${both:,.0f} at most" in PAGE
     assert f"${tiers.steered_cost():,.0f} mirror kit" in PAGE and f"plus ${tiers.steered_cost():,.0f} for the" in PAGE
-    assert round(ITEMS["pan_tilt"].price / tiers.steered_cost()) == 12
+    assert round(ITEMS["pan_tilt"].price / tiers.steered_cost()) == 13
     fan = next(x for x in master.lines() if x.part_id == "gen2_projector")
     assert f"Three LG CineBeam Q, ${fan.quantity * fan.unit_usd:,.0f}" in PAGE and fan.quantity == 3
     assert "$11,460" in PAGE and "**11,460**" in pages.tables()["waves"]

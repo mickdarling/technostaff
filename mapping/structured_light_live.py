@@ -173,6 +173,15 @@ def decode(patterns: PatternSet, pictures: dict[str, Grey], stride: int = 1, con
 
 # --- a real projector and camera ------------------------------------------------------------------------------
 
+class Patterns(Protocol):
+    """Pictures to show one after another, each with a name."""
+
+    @property
+    def names(self) -> list[str]: ...
+
+    def picture(self, name: str) -> Raster: ...
+
+
 class Screen(Protocol):
     """Something that shows a picture on the wall."""
 
@@ -188,7 +197,7 @@ class Eye(Protocol):
     def read(self) -> tuple[float, Raster]: ...
 
 
-def capture(patterns: PatternSet, screen: Screen, eye: Eye, settle: float = 0.25, average: int = 2,
+def capture(patterns: Patterns, screen: Screen, eye: Eye, settle: float = 0.25, average: int = 2,
             wait: Callable[[float], None] = time.sleep, progress: Callable[[str], None] | None = None
             ) -> dict[str, Grey]:
     """Show every pattern and photograph it. ``settle`` must be longer than projector and camera lag together."""

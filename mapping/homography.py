@@ -9,10 +9,27 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from typing import Protocol
 
 from sim.parallax import Tile, Wall
 from sim.solve import solve_linear
 from sim.vec import Vec, dot, sub
+
+
+class Projector(Protocol):
+    """What ``corners_of`` asks of a projector: ``Tile`` and ``lens.Beam`` both know it."""
+
+    @property
+    def origin(self) -> Vec: ...
+
+    @property
+    def width(self) -> int: ...
+
+    @property
+    def height(self) -> int: ...
+
+    def ray(self, u: float, v: float, /) -> Vec: ...
+
 
 Matrix = tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]
 Point = tuple[float, float]
@@ -142,7 +159,7 @@ def metres_to_texture(width: float, height: float, columns: int, rows: int) -> M
     return ((columns / width, 0.0, 0.0), (0.0, -rows / height, float(rows)), (0.0, 0.0, 1.0))
 
 
-def corners_of(tile: Tile, wall: Wall) -> list[Point] | None:
+def corners_of(tile: Projector, wall: Wall) -> list[Point] | None:
     """Where the four corners of the picture land on the wall's plane, in metres. None if one misses it."""
     out = []
     for u, v in ((0, 0), (tile.width, 0), (tile.width, tile.height), (0, tile.height)):

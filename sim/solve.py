@@ -70,10 +70,14 @@ def levenberg_marquardt(
             columns.append([(b - a) / steps[j] for a, b in zip(r, residuals(xp))])
         jtj = [[0.0] * n for _ in range(n)]
         jtr = [0.0] * n
+        # A parameter that touches few residuals leaves the rest of its column at zero: skip those.
+        where = [[k for k, c in enumerate(column) if c] for column in columns]
         for i in range(n):
             weighted = [wi * ci for wi, ci in zip(w, columns[i])]
             for j in range(i, n):
-                jtj[i][j] = jtj[j][i] = sum(a * b for a, b in zip(weighted, columns[j]))
+                some, column = min(where[i], where[j], key=len), columns[j]
+                jtj[i][j] = jtj[j][i] = (sum(weighted[k] * column[k] for k in some) if 3 * len(some) < len(r) else
+                                         sum(a * b for a, b in zip(weighted, column)))
             jtr[i] = sum(a * b for a, b in zip(weighted, r)) + info[i] * (x[i] - centre[i])
             jtj[i][i] += info[i]
         gain = 0.0

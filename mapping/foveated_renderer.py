@@ -19,15 +19,17 @@ import math
 from array import array
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
-from typing import Any
+from typing import Any, TypeVar
 
 from sim.antimap import keyhole_spans, mirror_image
 from sim.parallax import Tile, Wall, drawn_at
 from sim.staff import Projector
-from sim.vec import Mat, Vec, add, angle_between, cross, dist, dot, matvec, norm, rotation, scale, sub, unit
+from sim.vec import Mat, Vec, add, angle_between, cross, dist, dot, matvec, norm, rotation, scale, sub, transpose, unit
 
+from .blackout import cone_spans
 from .homography import Matrix, Point, apply, corners_of, edge_distance, invert, wall_to_pixel, weight
-from .raster import BACKENDS, Mask, Raster, cv2, darken, dim, light, np
+from .lens import Beam
+from .raster import BACKENDS, Mask, Raster, colour, cv2, darken, dim, light, np
 from .scene import Detail, VirtualScene
 
 # --- 1. how eyes jump -------------------------------------------------------------------------------
@@ -293,6 +295,19 @@ class Steering:
 
 # --- 3. the mirror ----------------------------------------------------------------------------------
 
+AnyTile = TypeVar("AnyTile", bound="Tile | Beam")  # from a data sheet, or measured
+
+
+def ahead_of(source: Tile | Beam) -> Vec:
+    """The way the light in the middle of the picture leaves."""
+    return source.axes[2] if isinstance(source, Tile) else source.ray(0.5 * source.width, 0.5 * source.height)
+
+
+def onto(source: Tile | Beam, wall: Wall) -> Matrix:
+    """Metres on the wall to the projector's pixels."""
+    return wall_to_pixel(source, wall) if isinstance(source, Tile) else source.wall_to_pixel(wall)
+
+
 @dataclass(frozen=True)
 class SteeringMirror:
     """A flat mirror on two axes. The outer axis (yaw) is fixed; the inner one (pitch) turns with it."""
@@ -301,6 +316,7 @@ class SteeringMirror:
     rest: Vec  # the way the glass faces with both angles at zero
     yaw_axis: Vec = (0.0, 0.0, 1.0)
     offset: float = 0.0  # m from the pivot forward to the reflecting face
+    skew: tuple[float, float] = (0.0, 0.0)  # rad: how far the inner axis leans to the outer one, and out of the glass
     yaw_limit: float = math.radians(25.0)
     pitch_limit: float = math.radians(25.0)
     speed: float = math.radians(2000.0)  # rad/s of the glass
@@ -308,7 +324,8 @@ class SteeringMirror:
 
     @property
     def pitch_axis(self) -> Vec:
-        return unit(cross(self.yaw_axis, self.rest))
+        square, n0 = unit(cross(self.yaw_axis, self.rest)), unit(self.rest)
+        return unit(add(square, add(scale(unit(self.yaw_axis), self.skew[0]), scale(n0, self.skew[1]))))
 
     def _turn(self, yaw: float) -> Mat:
         return rotation(scale(unit(self.yaw_axis), yaw))
@@ -320,7 +337,8 @@ class SteeringMirror:
         """The yaw and pitch at which the glass faces along ``normal``."""
         y, n0, side = unit(self.yaw_axis), unit(self.rest), self.pitch_axis
         ahead = cross(side, n0)  # the way the face moves as pitch grows
-        a, b, want = dot(n0, y), dot(ahead, y), dot(normal, y)
+        stays = dot(side, y) * dot(side, n0)  # nothing if the axes are square to each other and to the glass
+        a, b, want = dot(n0, y) - stays, dot(ahead, y), dot(normal, y) - stays
         size = math.hypot(a, b)
         if abs(want) > size + 1e-12:
             raise ValueError("no setting of this mirror faces that way")
@@ -330,16 +348,22 @@ class SteeringMirror:
         yaw = math.atan2(dot(cross(tilted, normal), y), dot(tilted, normal) - dot(tilted, y) * dot(normal, y))
         return yaw, pitch
 
-    def mirrored(self, source: Tile, yaw: float, pitch: float) -> Tile:
+    def mirrored(self, source: AnyTile, yaw: float, pitch: float) -> AnyTile:
         """``source`` as it appears in the glass. The wall cannot tell it from a real projector there."""
         n = self.normal(yaw, pitch)
         face = add(self.pivot, scale(n, self.offset))
-        r, d, f = (sub(a, scale(n, 2.0 * dot(a, n))) for a in source.axes)
-        return replace(source, origin=mirror_image(source.origin, face, n), axes=(r, d, f))
 
-    def aim(self, source: Tile, target: Vec) -> tuple[float, float]:
+        def turned(columns: Sequence[Vec]) -> Any:
+            return tuple(sub(a, scale(n, 2.0 * dot(a, n))) for a in columns)
+
+        origin = mirror_image(source.origin, face, n)
+        new: Any = {"rays": transpose(turned(transpose(source.rays)))} if isinstance(source, Beam) else {
+            "axes": turned(source.axes)}
+        return replace(source, origin=origin, **new)
+
+    def aim(self, source: Tile | Beam, target: Vec) -> tuple[float, float]:
         """The angles that send the middle of ``source``'s picture to ``target``."""
-        forward = source.axes[2]
+        forward = ahead_of(source)
         spot = self.pivot
         n = unit(self.rest)
         for _ in range(8):
@@ -476,8 +500,8 @@ def steadiness(slip: float, feather: float) -> float:
 class Light:
     """How brightly one evenly lit projector lights the wall's plane, picture edges ignored.
 
-    A spot ``far`` along the lens axis gets light in proportion to ``1 / far ** 3``, and ``far`` is the
-    bottom row of the wall-to-pixel matrix. Slant and distance are both in it already.
+    Every pixel sends out the same light. How much wall it covers is in the wall-to-pixel matrix: the third
+    power of its bottom row over its determinant. Slant and distance are both in it already.
     """
 
     strength: float
@@ -488,13 +512,12 @@ class Light:
         return self.strength / (self.row[0] * u + self.row[1] * v + self.row[2]) ** 3
 
 
-def light_of(tile: Tile, lumens: float, wall: Wall) -> Light:
-    chip = 4.0 * math.tan(0.5 * tile.fov_h) * math.tan(0.5 * tile.fov_v)
-    away = dot(sub(tile.origin, wall.corner), wall.normal)
-    return Light(lumens / chip * away, wall_to_pixel(tile, wall)[2])
+def light_of(tile: Tile | Beam, lumens: float, wall: Wall) -> Light:
+    a, b, c = onto(tile, wall)
+    return Light(lumens / (tile.width * tile.height) * abs(dot(a, cross(b, c))), c)
 
 
-def illuminance(tile: Tile, lumens: float, wall: Wall, u: float, v: float) -> float:
+def illuminance(tile: Tile | Beam, lumens: float, wall: Wall, u: float, v: float) -> float:
     """Lux at a spot on the wall. 0 outside the picture."""
     p = tile.pixel(wall.point(u, v))
     if p is None or not (0.0 <= p[0] <= tile.width and 0.0 <= p[1] <= tile.height):
@@ -507,7 +530,7 @@ def illuminance(tile: Tile, lumens: float, wall: Wall, u: float, v: float) -> fl
 CELL = 8  # pixels: the soft masks are worked out on a grid this coarse and stretched
 
 
-def soft_mask(patch: Patch, tile: Tile, gain: Callable[[Any, Any], Any] | None = None,
+def soft_mask(patch: Patch, tile: Tile | Beam, gain: Callable[[Any, Any], Any] | None = None,
               backend: str | None = None) -> Mask:
     """The patch in a projector's own pixels.
 
@@ -517,7 +540,7 @@ def soft_mask(patch: Patch, tile: Tile, gain: Callable[[Any, Any], Any] | None =
     def level(share: Any, u: Any, v: Any) -> Any:
         return 1.0 - share if gain is None else share * gain(u, v)
 
-    return mask_of(patch, tile.width, tile.height, wall_to_pixel(tile, patch.wall), level, backend)
+    return mask_of(patch, tile.width, tile.height, onto(tile, patch.wall), level, backend)
 
 
 def mask_of(patch: Patch, w: int, h: int, to_pixel: Matrix, level: Callable[[Any, Any, Any], Any],
@@ -591,11 +614,13 @@ class _Lens:
     v_axes: tuple[Vec, Vec, Vec]
 
 
-def dark_spans(tile: Tile, eyes: Iterable[tuple[Vec, float]]) -> list[tuple[int, float, float]]:
+def dark_spans(tile: Tile | Beam, eyes: Iterable[tuple[Vec, float]]) -> list[tuple[int, float, float]]:
     """``(row, from, to)``: every pixel whose light would pass within a radius of an eye.
 
     For the narrow projector give the mirrored tile. A flat mirror changes nothing in the sum.
     """
+    if isinstance(tile, Beam):
+        return cone_spans(tile, eyes)
     lens = _Lens(Projector(width=tile.width, height=tile.height, fov_h=tile.fov_h, fov_v=tile.fov_v),
                  tile.origin, tile.axes)
     return list(keyhole_spans(lens, list(eyes)))  # type: ignore[arg-type]
@@ -608,11 +633,12 @@ class FoveatedRig:
     """Two projectors, one of them looking into a mirror, and a wall."""
 
     wall: Wall
-    wide: Tile
-    narrow: Tile  # as it stands, before the mirror
+    wide: Tile | Beam
+    narrow: Tile | Beam  # as it stands, before the mirror
     mirror: SteeringMirror
     wide_lumens: float
     narrow_lumens: float
+    tint: tuple[float, float, float] = (1.0, 1.0, 1.0)  # share of its red, green and blue that makes both whites alike
 
 
 @dataclass
@@ -624,7 +650,7 @@ class FoveatedFrame:
     order: tuple[float, float]  # mirror angles asked for
     glass: tuple[float, float]  # mirror angles the pictures were drawn for
     patch: Patch
-    seen: Tile  # the narrow projector as it appears in the glass
+    seen: Tile | Beam  # the narrow projector as it appears in the glass
     aim: Aim | None
     gain: float  # the largest share of its light the narrow projector needs to match the wide one; over 1: too dim
 
@@ -650,10 +676,12 @@ class FoveatedRenderer:
     def __post_init__(self) -> None:
         self.drive = MirrorDrive(self.rig.mirror)
 
-    def _sized(self, tile: Tile, size: tuple[int, int] | None) -> Tile:
-        return replace(tile, width=size[0], height=size[1]) if size else tile
+    def _sized(self, tile: Tile | Beam, size: tuple[int, int] | None) -> Tile | Beam:
+        if size is None:
+            return tile
+        return tile.scaled(*size) if isinstance(tile, Beam) else replace(tile, width=size[0], height=size[1])
 
-    def match(self, seen: Tile) -> Callable[[Any, Any], Any]:
+    def match(self, seen: Tile | Beam) -> Callable[[Any, Any], Any]:
         """Share of its light the narrow projector needs, spot by spot, to equal the wide one."""
         wide = light_of(self.rig.wide, self.rig.wide_lumens, self.rig.wall)
         narrow = light_of(seen, self.rig.narrow_lumens, self.rig.wall)
@@ -695,19 +723,20 @@ class FoveatedRenderer:
                 patch = replace(patch, strength=1.0 / gain)
         big, small = Raster(wide.width, wide.height), Raster(narrow.width, narrow.height)
         if not blank:
-            self.scene.draw(big, wall, eye, wall_to_pixel(wide, wall), self.backend)
+            self.scene.draw(big, wall, eye, onto(wide, wall), self.backend)
         if patch.strength > 0.0:
-            self.scene.draw(small, wall, eye, wall_to_pixel(seen, wall), self.backend, patch.outline())
+            self.scene.draw(small, wall, eye, onto(seen, wall), self.backend, patch.outline())
             boost = max(1.0, min(self.highlight, 1.0 / (gain * patch.strength)))
             dim(small, soft_mask(patch, seen, lambda u, v: boost * needed(u, v), self.backend), self.backend)
+            colour(small, rig.tint)
             dim(big, soft_mask(patch, wide, backend=self.backend), self.backend)
         darken(big, dark_spans(wide, eyes))
         darken(small, dark_spans(seen, eyes))
         return FoveatedFrame(big, small, order, glass, patch, seen, aim, gain)
 
-    def _slip(self, eye: Vec, now: Tile, then: Tile) -> float:
+    def _slip(self, eye: Vec, now: Tile | Beam, then: Tile | Beam) -> float:
         """How far the middle of the narrow picture slides between two settings, as seen."""
-        a, b = (self.rig.wall.meet(t.origin, t.axes[2]) for t in (now, then))
+        a, b = (self.rig.wall.meet(t.origin, ahead_of(t)) for t in (now, then))
         return angle_between(sub(a, eye), sub(b, eye)) if a and b else math.pi
 
     def _rim(self, patch: Patch, shape: Sequence[Point]) -> list[Point]:
@@ -729,16 +758,18 @@ class FoveatedRenderer:
         wall = self.rig.wall
         wide = self._sized(self.rig.wide, self.wide_size)
         full = light_of(wide, self.rig.wide_lumens, wall)
-        pairs = ((frame.wide, wall_to_pixel(wide, wall), full),
-                 (frame.narrow, wall_to_pixel(frame.seen, wall), light_of(frame.seen, self.rig.narrow_lumens, wall)))
+        # ``tint`` holds back the colours of which the narrow projector has more.
+        pairs = ((frame.wide, onto(wide, wall), full, (1.0, 1.0, 1.0)),
+                 (frame.narrow, onto(frame.seen, wall), light_of(frame.seen, self.rig.narrow_lumens, wall),
+                  self.rig.tint))
         out = []
         for u, v in spots:
             total = [0.0, 0.0, 0.0]
-            for picture, h, lit in pairs:
+            for picture, h, lit, own in pairs:
                 p = apply(h, (u, v)) if weight(h, (u, v)) > 0.0 else None
                 if p is not None and 0.0 <= p[0] < picture.width and 0.0 <= p[1] < picture.height:
                     share = lit.lux(u, v) / full.lux(u, v)
                     for c, n in enumerate(picture.pixel(int(p[0]), int(p[1]))):
-                        total[c] += share * light(n)
+                        total[c] += share * light(n) / own[c]
             out.append((total[0], total[1], total[2]))
         return out

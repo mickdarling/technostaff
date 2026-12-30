@@ -8,7 +8,7 @@
 | | **Small** | **Medium** | **Large** |
 |---|---|---|---|
 | **The cart, before tax and shipping** | **$807** | **$1,627** | **$8,384** |
-| Optional on the same sheet | $223 | $1,129 | $4,335 |
+| Optional on the same sheet | $223 | $1,116 | $4,335 |
 | Picture | 1.7 × 0.96 m | 2.2 × 1.24 m | 3.4 × 1.91 m |
 | Projector stands | 2.7 m from the wall | 1.2 m from the wall | 3.6 m from the wall |
 | Eyes tracked by | webcam, 60 Hz | global-shutter camera, 100 Hz | stereo camera, 90 Hz |
@@ -108,10 +108,10 @@ You do not need one. The projector stands still, and the program bends the pictu
 | | **Small** | **Medium** | **Large** |
 |---|---|---|---|
 | What moves | nothing: the sharp part moves in software | a mirror on two servos | [Salrayworks MT-PT60B](https://avlgear.com/products/salrayworks-mt-pt60b-indoor-pan-tilt-head), which carries the whole projector |
-| Price | $0 | $210, optional | $2,599, optional |
+| Price | $0 | $197, optional | $2,599, optional |
 | Speed | the next picture | a jump of 10° in about 0.1 s | not stated |
 | For it | Shows what a steered inset would look like, for nothing | Turns the small and the medium projector together into the rig of the [study](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod) | Carries 10 kg |
-| Against it | Gains no sharpness | Needs its own calibration, which is not written yet | Twelve times the price of the mirror; no program here drives it |
+| Against it | Gains no sharpness | The program that measures it in has met only a made-up one, and nothing drives the servos yet | Thirteen times the price of the mirror; no program here drives it |
 <!-- end -->
 
 ## Safety interlock and light meter
@@ -134,13 +134,13 @@ A lux meter weighs light the way the eye sees it. It tells you whether the dark 
 
 | You bought | In the next size it becomes |
 |---|---|
-| HD146X (small) | The sharp, narrow projector of the two-projector rig, by way of the $210 mirror kit |
+| HD146X (small) | The sharp, narrow projector of the two-projector rig, by way of the $197 mirror kit |
 | C922 or C920x (small) | The guard that looks along the beam |
 | Stand, cables, tape, foam board | The same thing again, up to the 8 kg of the large projector: that one needs a sturdy table |
 | B0332 (medium) | The guard camera of the large rig, and spare parts for the staff's turret experiments |
 | Stop button, relay, power meter (large) | The staff's own parts. They are the same lines of its [shopping list](ORDERING_PLAYBOOK.md): buy them once |
 
-Small first and medium later costs $2,434 at most, plus $210 for the mirror kit. That is the path I would take.
+Small first and medium later costs $2,434 at most, plus $197 for the mirror kit. That is the path I would take.
 
 ## Two people on the sofa
 

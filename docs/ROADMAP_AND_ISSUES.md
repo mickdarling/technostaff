@@ -145,7 +145,7 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 | [#58](https://github.com/mickdarling/technostaff/issues/58) | The face finder was measured on one portrait | Other faces, glasses, beards and dim rooms are unknown |
 | [#53](https://github.com/mickdarling/technostaff/issues/53) | Distance from two cameras instead of the size of a face | Written, for two webcams or a RealSense D455. Has met only made-up cameras |
 | [#52](https://github.com/mickdarling/technostaff/issues/52) | Draw the demo on the graphics card | The processor draws 720 lines. The large cart's card would stand idle |
-| [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | What the $210 mirror kit needs before it is worth buying |
+| [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | Written: `foveate --calibrate`. Has met only a made-up camera, and nothing drives the servos yet |
 | [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Written: `run --split`. Nobody has looked at it on a real wall |
 | [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff |
 | [#60](https://github.com/mickdarling/technostaff/issues/60) | Which way an eye points, from three metres | Webcams manage it within 1 to 2 m. Until then detail steers the sharp part |

@@ -510,6 +510,14 @@ def fade(target: Raster, share: float) -> None:
         target.data[:] = target.data.translate(bytes(int(n * g + 0.5) for n in range(256)))
 
 
+def colour(target: Raster, shares: Sequence[float]) -> None:
+    """Red, green and blue each at a share of their light."""
+    for c, share in enumerate(shares):
+        if share < 1.0:
+            g = max(0.0, share) ** (1.0 / GAMMA)
+            target.data[c::3] = target.data[c::3].translate(bytes(int(n * g + 0.5) for n in range(256)))
+
+
 def darken(target: Raster, spans: Iterable[tuple[int, float, float]]) -> None:
     """Switch pixels off: ``(row, from, to)``, rounded outward. Nothing drawn later may undo this."""
     w, d = target.width, target.data

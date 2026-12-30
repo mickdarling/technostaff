@@ -299,7 +299,10 @@
       "eye_content_beyond_deg": 2.051,
       "wide_width_m": 4.234,
       "wide_height_m": 2.382,
-      "pan_deg": 37.83,
+      "pan_deg": [
+        44.79,
+        29.26
+      ],
       "tilt_deg": 11.8,
       "radius_with_edge_deg": 7.269,
       "footprint_mm": [
@@ -311,8 +314,13 @@
       "servo_ripple": 0.0293,
       "servo_ms_for_10_deg": 42.26,
       "grey_frame": 0.6559,
-      "grey_frame_filtered": 0.1175,
-      "filter_density": 0.7469
+      "grey_frame_filtered": 0.1648,
+      "needed": [
+        0.109,
+        0.4299
+      ],
+      "full_patch": 0.802,
+      "weakest_patch": 0.5843
     },
     "jump": {
       "2": {

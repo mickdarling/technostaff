@@ -14,6 +14,7 @@
     python -m demos.living_room_demo run                  the demo
 
     python -m demos.living_room_demo foveate              pictures for two projectors, one with a steered mirror
+    python -m demos.living_room_demo foveate --calibrate  how a camera measures the two into one picture
 
 While it runs: Escape ends it. ``s`` draws only what you look at in full, ``g`` changes how that is steered
 (gaze, detail, hybrid), ``c`` shows a cross to look at, which takes out the gaze's steady error. Space holds
@@ -520,6 +521,8 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--tracker", choices=TRACKERS, default="webcam 60")
     c.add_argument("--seconds", type=float, default=4.0)
     c.add_argument("--out", type=Path, default=Path("out/foveate"))
+    c.add_argument("--calibrate", action="store_true", help="first measure where the second projector and its mirror "
+                   "stand, with a made-up camera (about a minute, needs numpy)")
     return top
 
 
@@ -566,6 +569,11 @@ def _do(args: argparse.Namespace, gear: Gear, say: steps.Say) -> int:
         simulate(rig, args.out, args.seconds, args.width, args.film, gear, say)
         return 0
     if command == "foveate":
+        if args.calibrate:
+            from .second_projector import second_projector
+
+            second_projector(args.out, say=say)
+            return 0
         foveate(args.out, args.steer, args.tracker, args.seconds, say=say)
         return 0
     if command == "doctor":

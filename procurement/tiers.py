@@ -157,9 +157,6 @@ def items() -> dict[str, Item]:
         "grey_210": _item(4, "Grey filter 0.6, sheet 21 x 24 inch", "LEE", "210S", "LEE Filters Direct USA", "210S",
                           "https://usa.leefiltersdirect.com/products/210-6nd", "12.00", "page", "in stock",
                           "In front of the narrow projector, with an air gap. Feel it after ten minutes."),
-        "grey_298": _item(4, "Grey filter 0.15, sheet 21 x 24 inch", "LEE", "298S", "Unique Photo", "298S",
-                          "https://leefilters.com/colour/298-0-15nd/", "13.00", "search", "1 to 3 weeks",
-                          "The link shows the filter; the price is the shop's, by a search."),
         "pan_tilt": _item(
             4, "Pan-tilt head for 10 kg, by RS-485", "Salrayworks", "MT-PT60B", "AVLGear", "MT-PT60B",
             "https://avlgear.com/products/salrayworks-mt-pt60b-indoor-pan-tilt-head", "2599.00", "page", "in stock",
@@ -228,15 +225,15 @@ CARTS: dict[str, tuple[Row, ...]] = {
                ("mac_mini", 1, "option"), ("servo", 2, "option"), ("servo_usb", 1, "option"),
                ("servo_hub", 1, "option"), ("servo_hinge", 1, "option"), ("servo_side", 1, "option"),
                ("servo_supply", 1, "option"), ("mirror", 1, "option"), ("grey_210", 1, "option"),
-               ("grey_298", 1, "option"), ("usb_hdmi", 1, "option")),
+               ("usb_hdmi", 1, "option")),
     "large": (("titan", 1, "cart"), ("d455_room", 1, "cart"), ("d455_eyes", 1, "cart"), ("gpu_pc", 1, "cart"),
               ("foam", 1, "cart"), ("lux_good", 1, "cart"), ("paddle", 1, "cart"), ("stop_button", 1, "cart"),
               ("relay", 1, "cart"), ("mini_tripod", 2, "cart"), ("hdmi", 1, "cart"), ("usb_long", 1, "cart"),
               ("tape", 1, "cart"), ("distance", 1, "cart"), ("power_meter", 1, "option"), ("vive", 1, "option"),
               ("vive_base", 2, "option"), ("pan_tilt", 1, "option"), ("jetset", 1, "option")),
 }
-STEERED = ("servo", "servo_usb", "servo_hub", "servo_hinge", "servo_side", "servo_supply", "mirror", "grey_210",
-           "grey_298")  # what turns the small and the medium projector into the study's two-projector rig
+STEERED = ("servo", "servo_usb", "servo_hub", "servo_hinge", "servo_side", "servo_supply", "mirror",
+           "grey_210")  # what turns the small and the medium projector into the study's two-projector rig
 
 
 def cost(size: str, need: str = "cart", category: str | None = None) -> Decimal:
@@ -394,8 +391,9 @@ def tables() -> dict[str, str]:
             ("For it", ["Shows what a steered inset would look like, for nothing",
                         "Turns the small and the medium projector together into the rig of the "
                         "[study](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod)", "Carries 10 kg"]),
-            ("Against it", ["Gains no sharpness", "Needs its own calibration, which is not written yet",
-                            "Twelve times the price of the mirror; no program here drives it"])]),
+            ("Against it", ["Gains no sharpness", "The program that measures it in has met only a made-up one, and "
+                            "nothing drives the servos yet",
+                            "Thirteen times the price of the mirror; no program here drives it"])]),
         "demo safety": _three([
             ("To stop the light", ["black board, and *blank* on the remote", "the same, and a mains paddle",
                                    "the same, and the staff's stop button and relay"]),
