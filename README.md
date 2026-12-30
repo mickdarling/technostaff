@@ -24,7 +24,7 @@ Film studios put actors inside a **volume**: a hall of curved LED walls, redrawn
 ![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
 
 ## Where it stands
-A design study, a simulator, a sourced parts list and a full set of part drawings for Gen 1. Gen 2 is a costed roadmap. No hardware has been built, and no laser has been measured.
+Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).
 
 ![The staff, its head, and the head with the shroud off](cad/renders/overview.png)
 
@@ -41,6 +41,18 @@ A design study, a simulator, a sourced parts list and a full set of part drawing
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
+
+And to build it:
+
+| Read | For |
+|---|---|
+| [docs/ROADMAP_AND_ISSUES.md](docs/ROADMAP_AND_ISSUES.md) | Every open question, sorted by what it holds up |
+| [procurement/ORDERING_PLAYBOOK.md](procurement/ORDERING_PLAYBOOK.md) | What to order, when, from whom, and when to stop. An order sheet for each seller |
+| [docs/BUILD_AND_COMMISSIONING_MANUAL.md](docs/BUILD_AND_COMMISSIONING_MANUAL.md) | From the bench rig to the first picture, with a pass mark for every step |
+| [docs/ELECTRICAL_AND_HARNESS.md](docs/ELECTRICAL_AND_HARNESS.md) | Battery, laser interlock, boards, every wire |
+| [manufacturing/](manufacturing/cnc_rfq_package.md) | What to send to the shops: [machined parts](manufacturing/cnc_rfq_package.md), [carbon tube](manufacturing/cfrp_tube_and_galvanic_spec.md), [printed parts](manufacturing/3d_print_sls_package.md), [optics](manufacturing/optics_and_filter_spec.md) |
+| [firmware/interlock_mcu/](firmware/interlock_mcu/README.md) | The program that may cut the laser, and its 29 faults |
+| [runtime/](runtime/README.md) and [docs/MINDSCOPE.md](docs/MINDSCOPE.md) | The program on the staff's computer, and the operator's screen |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
@@ -85,7 +97,7 @@ And from the studies of the turret, the legless staff and the window:
 ![Three views of one wall, the plan, and the error while walking](docs/figures/holodeck_parallax_view.svg)
 
 - **A wall can be a window that follows your eyes.** With prediction, an object 1 m behind the wall stays within 1.4 mm of its place while the viewer walks past. That takes a small eye camera below the picture. The staff's own cameras alone give 9 mm.
-- **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror, and a flash short enough to freeze it is too dim to find an eye. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
+- **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror. A strong pulsed laser could freeze it, but the camera would still see an eye only once a turn, five times a second and not 120. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
 - **The staff cannot usefully balance itself.** A 5° lean and a small knock take about 10 kg of gyroscopes. A heavy rim on the mirror's spindle removes less than 0.002% of the sway; the same weight on a soft spring works far better.
 
 ![The staff in its dock, the dock, and the ferrule from below](cad/renders/legless.png)
@@ -117,7 +129,18 @@ python3 -m sim balance    # about 2 s; the legless staff, balancing and flywheel
 python3 -m sim parallax   # about 3 s; the wall as a window
 python3 -m sim volume     # about 2 s; several viewers, and a film camera
 python3 -m sim spine      # under a second; heat pipes and fins through carbon
-python3 -m pytest         # the tests, about 3 minutes
+```
+
+The tests need pytest: `python3 -m venv .venv && .venv/bin/pip install -e ".[test]"`, then `.venv/bin/python -m pytest`. Those that rebuild the solids are slow, so allow an hour or more for all of them. `-k "not cad"` leaves most of those out.
+
+## Run the staff
+The staff's own program runs from start to finish on a simulated staff, with the real interlock firmware inside it. That needs a C compiler (`cc`).
+
+```
+python3 -m runtime mindscope                then open http://127.0.0.1:8765
+python3 -m runtime run-mock --seconds 5     # two people in the room; prints what happened
+python3 -m runtime bench-protocol           # the hand tests with their pass marks
+python3 -m procurement                      # is the shopping list still one with the design?
 ```
 
 | Module | What it does |

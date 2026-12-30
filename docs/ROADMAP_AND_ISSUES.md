@@ -1,0 +1,134 @@
+# Roadmap and issues
+
+**In short:** the staff is designed, programmed, priced and simulated. Nothing is built or measured. Some work can go on without parts: [section 3](#3-design-work-left). The next step that teaches something new is one bench rig for about $3,800. It answers whether the light is safe, whether the picture is worth having and whether the staff is worth carrying. Nothing else should be bought before it has.
+
+Each line below is an issue on GitHub with the problem, the reason and what counts as done. This page puts them in the order they matter.
+
+| Milestone | Issues | Opens when |
+|---|---:|---|
+| [1 Solved in Phase 8](#1-solved-in-phase-8) | 11 | — |
+| [2 Bench gates](#2-bench-gates) | 22 | Mick orders wave 1 |
+| [3 Design work left](#3-design-work-left) | 5 | Now |
+| [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
+| [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
+
+## The way from here
+
+```text
+questions to makers, two free tests ......... no money
+        |
+wave 1: bench rig, $3,800 ................... stage 0, issue #6
+        |-- light over Class 2, standing beam, or nobody wants it --> stop, sell the meter
+        v
+waves 2 and 3, $7,700 ....................... boards need layout and review first
+        |
+stage 1 mechanical -> stage 2 electrical -> stage 3 first light -> stage 4 first picture
+        |                                        |
+        |                                        +-- Class 2 gate on the finished head
+        v
+Gen 2, $5,500 and more ...................... only after stage 4
+```
+
+Prices are budgets from the [ordering playbook](../procurement/ORDERING_PLAYBOOK.md). The steps and pass marks of each stage are in the [build manual](BUILD_AND_COMMISSIONING_MANUAL.md).
+
+## 1 Solved in Phase 8
+
+These can be closed once the commits are on `main` at GitHub.
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#1](https://github.com/mickdarling/technostaff/issues/1) | GitHub Actions for tests, CAD and documents | Written: one quick job, six slow ones side by side. It has not run on GitHub yet. [Pull request 7](https://github.com/mickdarling/technostaff/pull/7) holds an older version |
+| [#2](https://github.com/mickdarling/technostaff/issues/2) | Volume in a Stick, two modes, several viewers | Delivered in Phase 7, now also in the runtime |
+| [#3](https://github.com/mickdarling/technostaff/issues/3) | Thermal spine through a carbon shaft | Delivered in Phase 7, now with real wiring, bonding and cost |
+| [#4](https://github.com/mickdarling/technostaff/issues/4) | Film of the staff in a room | Delivered in Phase 7. [Pull request 8](https://github.com/mickdarling/technostaff/pull/8) is an older draft of it |
+| [#5](https://github.com/mickdarling/technostaff/issues/5) | Spinning turret with a pulsed laser flash | Answered: the light can be had, the looks cannot. [Section 4.6](MULTISENSOR_TURRET.md#46-a-pulsed-laser-instead-of-the-lamp) |
+| [#9](https://github.com/mickdarling/technostaff/issues/9) | Parts chosen for the shaft did not fit its 46 mm bore | Battery board, relay, controller, fuse and wiring overlapped; switch nuts out of reach; heat pipes too long |
+| [#10](https://github.com/mickdarling/technostaff/issues/10) | 5 V sagged to 4.2 V on its way to the projector | The projector's 5 V is now made in the head, from battery voltage |
+| [#11](https://github.com/mickdarling/technostaff/issues/11) | One ribbon could not carry 40 signals to the turning head | Three 20-way ribbons, with pins arranged so that no wrong plug can feed the projector |
+| [#12](https://github.com/mickdarling/technostaff/issues/12) | Whoever arms the staff stands inside the zone that keeps it dark | Fifteen seconds to step back, then the key has to be turned again |
+| [#13](https://github.com/mickdarling/technostaff/issues/13) | No radio on the chosen computer, and a carbon tube round it | Wireless version of the module, antenna in the plastic camera ring |
+| [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,500 with tests, shipping and reserve; the staff weighs 4.36 kg |
+
+## 2 Bench gates
+
+No calculation can close these. Each needs a part on a table and somebody to measure it.
+
+### Stage 0: before any metal is cut
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#6](https://github.com/mickdarling/technostaff/issues/6) | The bench protocol itself | Twenty tests with pass marks in `python3 -m runtime bench-protocol`. Its four first experiments are R13 to R19 |
+| [#15](https://github.com/mickdarling/technostaff/issues/15) | Class 2 is only a calculation until a calibrated meter says so | The gate for all other spending: 1.00 mW or less through 7 mm, with the filter in |
+| [#16](https://github.com/mickdarling/technostaff/issues/16) | What does the HD309 do when its video, supply or scan fails? | Standing beam, start-up picture, automatic restart, stored charge and `POWER_OFF` are all unknown |
+| [#17](https://github.com/mickdarling/technostaff/issues/17) | Measure the time from a face to a dark patch | 77 ms budgeted; the masks grow by 2.5 mm for each millisecond more |
+| [#18](https://github.com/mickdarling/technostaff/issues/18) | Does 720p60 survive 0.9 m of cable and 0.8 m of ribbon, and how long do the ribbons live? | Nobody publishes the flex life, and the video path is longer than advised |
+| [#19](https://github.com/mickdarling/technostaff/issues/19) | Relay release time is a guess, and its stock is thin | 15 ms assumed; the only part with these contacts on this footprint |
+| [#20](https://github.com/mickdarling/technostaff/issues/20) | Charging contacts in salt water, and 3 mm of spring travel | Bare contacts at the bottom of a walking stick |
+| [#21](https://github.com/mickdarling/technostaff/issues/21) | Bench trial of a pulsed 850 nm laser flash for the eye camera | What is left of #5: a 167 µs flash with the mirror standing still |
+
+### Stage 1: mechanical
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#22](https://github.com/mickdarling/technostaff/issues/22) | Measure what arrives before ordering what fits round it | Projector holes, switch threads, motor bolts, tube bore, filter thickness |
+| [#23](https://github.com/mickdarling/technostaff/issues/23) | Sixteen slots in a carbon tube, and two collars bonded blind | The scarcest service in the build and the joint nobody can see |
+| [#24](https://github.com/mickdarling/technostaff/issues/24) | The projector is rated to 35 °C and sits in a closed head | Air inside runs about 6 K over the room, the metal round the module about 25 K |
+| [#25](https://github.com/mickdarling/technostaff/issues/25) | Fuse, battery and plugs cannot be reached once the staff is closed | A blown 10 A fuse means taking the ferrule off and sliding the battery out |
+
+### Stage 2: electrical, laser off
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#26](https://github.com/mickdarling/technostaff/issues/26) | The controller's own code has never run on the chip | The logic is tested; the registers, seven solder bridges and the timing are not |
+| [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | 15 ms of silence turns the laser off, and Linux may pause any program for longer |
+| [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | 12° for 100 ms cuts the laser; a walking stick swings more than that |
+| [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers have no program yet, and one encoder comes only from marketplaces | Pan and tilt on two B-G431B-ESC1 boards; pan encoder on three wires; tilt encoder MT6835 from eBay |
+| [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |
+| [#31](https://github.com/mickdarling/technostaff/issues/31) | Four-camera kit on a CM5, over HDMI adapters, is not confirmed | Arducam B0267, $309, 0.85 m from the computer |
+| [#32](https://github.com/mickdarling/technostaff/issues/32) | The lamps in the ring need their own eye-safety sum | 850 nm is invisible, so nobody looks away |
+
+### Stages 3 and 4: light and calibration
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window |
+| [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, motors, projector output, distance sensors, power monitor |
+| [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | Python needs about 25 ms for one picture; one is due every 16.7 ms. No scene program exists |
+
+## 3 Design work left
+
+Nobody has to buy anything for these.
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
+| [#37](https://github.com/mickdarling/technostaff/issues/37) | The camera ring's small processor has no program | Eight distance sensors, all with the same address, each needing 84 kB of code at every start |
+| [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
+| [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
+| [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
+
+## 4 Buying and rules
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#41](https://github.com/mickdarling/technostaff/issues/41) | Import of a laser module, and only one maker | FDA form 2877 has no clean answer for a private buyer; sold by one shop in Japan |
+| [#42](https://github.com/mickdarling/technostaff/issues/42) | The laser meter costs a third of wave 1, and no goggles are confirmed for this blue | $997 to buy, rental prices asked for; goggles' weak band is where the projector's blue may be |
+| [#43](https://github.com/mickdarling/technostaff/issues/43) | What the finished staff is allowed to do outside Mick's home | Class 2 by the builder's own measurement is not a certificate |
+
+## 5 Gen 2
+
+Studied in [HOLODECK_HIRES.md](HOLODECK_HIRES.md), not designed. The [order sheet](../procurement/orders/README.md) for wave 4 only says what it would cost.
+
+| Issue | Problem | In a line |
+|---|---|---|
+| [#44](https://github.com/mickdarling/technostaff/issues/44) | Three stacked 4K projectors in one head, and 195 W to get rid of | One $999 projector for bench tests is the only sensible first step |
+| [#45](https://github.com/mickdarling/technostaff/issues/45) | Three 4K pictures, each warped and masked, from something that fits a base | No small board was confirmed to drive three 4K outputs; a live scene takes about 160 W |
+| [#46](https://github.com/mickdarling/technostaff/issues/46) | A wider base, a stiffer shaft and a 600 Wh battery on the floor | On the Gen 1 dock it would tip at 12° |
+| [#47](https://github.com/mickdarling/technostaff/issues/47) | Masks the size of an eye need a faster loop and a proof nobody has | Eye-sized masks need under 13 ms at a walk, and 342 years of testing to call them a safety function |
+
+## What no issue will fix
+
+- **The filter is the safety part.** A beam that stops moving passes the Class 2 limit in about a microsecond. No interlock, camera or program is that fast.
+- **It is a picture for dark rooms.** 34 lumens, less the filter, matches a dim living room at 3 m and no more.
+- **Two people who look at the same wall share one view.** Each gets their own only while they look at different walls.
+- **It does not stand by itself.** It needs a hand or its dock.

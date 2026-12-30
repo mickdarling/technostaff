@@ -157,6 +157,18 @@ The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
    - Strength of slotted carbon, corrosion against aluminium, and parts, drawings and assembly.
 18. **Animated Walkthrough (`cad/render_walkthrough.py`):**
    - A film of the staff in a room, made from the CAD shapes and the same projection mathematics as the simulator.
+19. **Laser Interlock Firmware (`firmware/interlock_mcu/`):**
+   - A small C program that alone may let the laser on: 29 faults, each with its own time limit, tested on a computer.
+20. **The Staff's Own Program (`runtime/`) and the Operator's Screen (`mindscope/`, `docs/MINDSCOPE.md`):**
+   - Self-test, room scan, picture, masks, heat, battery and dock, run from end to end on a simulated staff with the real firmware inside.
+   - A page to watch it, aim it, map the room and walk through the hand tests.
+21. **Electrical Package (`hardware/electrical/`, `docs/ELECTRICAL_AND_HARNESS.md`):**
+   - Schematics, netlist, power budget, every wire with its length and plugs, and the specification of five boards.
+22. **Manufacturing, Orders and Build Manual (`manufacturing/`, `procurement/`, `docs/BUILD_AND_COMMISSIONING_MANUAL.md`):**
+   - What to send to each shop, order sheets in four waves, and a proof that list, CAD and wiring agree to the cent and the gram.
+   - Five stages from the bench rig to the first picture, with a gate before money is spent on metal.
+23. **Open Questions (`docs/ROADMAP_AND_ISSUES.md`):**
+   - Every issue on GitHub, sorted by what it holds up.
 
 ## Where the Design Settled
 The studies above changed parts of the first idea. The current Gen 1 design is:

@@ -31,7 +31,10 @@ PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHT
          "docs/HOLODECK_HIRES.md", "docs/EYE_SAFE_ANTIMAP.md", "docs/EYETAP_COAXIAL.md",
          "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
          "docs/HOLODECK_PARALLAX.md", "docs/THERMAL_SPINE.md", "docs/MINDSCOPE.md", "runtime/README.md",
-         "procurement/ORDERING_PLAYBOOK.md",
+         "procurement/ORDERING_PLAYBOOK.md", "docs/ELECTRICAL_AND_HARNESS.md",
+         "docs/BUILD_AND_COMMISSIONING_MANUAL.md", "docs/ROADMAP_AND_ISSUES.md",
+         *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "manufacturing").glob("*.md")),
+         "hardware/electrical/pcb_spec.md",
          "firmware/interlock_mcu/README.md"]
 
 
