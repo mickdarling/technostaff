@@ -58,8 +58,10 @@ void ilk_defaults(ilk_config_t *cfg) {
 #undef X
 }
 
+static int within(uint32_t value, uint32_t least, uint32_t most) { return value >= least && value <= most; }
+
 int ilk_config_ok(const ilk_config_t *cfg) {
-#define X(name, least, usual, most, text) if (cfg->name < (least) || cfg->name > (most)) return 0;
+#define X(name, least, usual, most, text) if (!within(cfg->name, least, most)) return 0;
     ILK_SETTINGS_TABLE(X)
 #undef X
     return cfg->edges_min < cfg->edges_max && cfg->mask_ms < cfg->mask_lost_ms && cfg->node_ms < cfg->node_lost_ms;
