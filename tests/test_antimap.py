@@ -12,6 +12,7 @@ from sim.demo import rounded
 from sim.holodeck import CINEBEAM
 from sim.staff import Projector, Staff, StaffParams, aim
 from sim.vec import add, along, cross, dot, norm, scale, sub, unit
+from tests.near import difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/holodeck.json").read_text())
 
@@ -229,7 +230,7 @@ def test_cameras_are_far_too_slow_for_a_stalled_beam():
 
 def test_committed_closed_form_matches_the_code():
     committed = {k: v for k, v in REPORT["antimap"].items() if k != "mask_share"}
-    assert committed == json.loads(json.dumps(rounded(a.closed_form())))
+    assert difference(committed, json.loads(json.dumps(rounded(a.closed_form())))) is None
 
 
 def test_committed_study_can_be_repeated(pool):

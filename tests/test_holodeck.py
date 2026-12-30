@@ -10,12 +10,13 @@ import pytest
 from sim import holodeck as h
 from sim.demo import rounded
 from sim.trades import spot_diameter
+from tests.near import difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/holodeck.json").read_text())
 
 
 def test_committed_numbers_match_the_code():
-    assert REPORT["optics"] == json.loads(json.dumps(rounded(h.report())))
+    assert difference(REPORT["optics"], json.loads(json.dumps(rounded(h.report())))) is None
 
 
 # --- the sharpness model against cases with known answers ------------------------

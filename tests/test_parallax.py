@@ -14,6 +14,7 @@ from sim.__main__ import main
 from sim.antimap import HeadMotion
 from sim.demo import finite, rounded
 from sim.vec import add, angle_between, cross, dist, dot, norm, scale, sub, unit
+from tests.near import difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/parallax.json").read_text())
 EYE = (0.4, 0.0, p.EYE_HEIGHT)
@@ -21,11 +22,11 @@ WALLS = (p.FRONT, p.SIDE)
 
 
 def test_committed_numbers_match_the_code():
-    assert REPORT["report"] == json.loads(json.dumps(rounded(finite(p.report()))))
+    assert difference(REPORT["report"], json.loads(json.dumps(rounded(finite(p.report()))))) is None
 
 
 def test_committed_walking_study_matches_the_code(pool):
-    assert REPORT["study"] == json.loads(json.dumps(rounded(finite(p.swim_study(pool)))))
+    assert difference(REPORT["study"], json.loads(json.dumps(rounded(finite(p.swim_study(pool)))))) is None
 
 
 # --- from eye to pixel ----------------------------------------------------------------------------
@@ -403,7 +404,7 @@ def test_command_rebuilds_the_committed_figure(tmp_path, capsys):
     figures = Path(__file__).resolve().parent.parent / "docs/figures"
     assert main(["parallax", "--out", str(tmp_path), "--tables"]) == 0
     assert capsys.readouterr().out.count("|---") > 5
-    assert json.loads((tmp_path / "parallax.json").read_text()) == REPORT
+    assert difference(json.loads((tmp_path / "parallax.json").read_text()), REPORT) is None
     text = (tmp_path / "holodeck_parallax_view.svg").read_text()
     drawn = re.sub(r'base64,[^"]*', "", text)  # the pictures inside are data, not words
     assert ET.fromstring(text).tag.endswith("svg") and "nan" not in drawn

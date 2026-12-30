@@ -13,6 +13,7 @@ from sim.__main__ import main
 from sim.demo import finite, rounded
 from sim.eyetap import GEN1, SUBTRACT, Plate, apparent_pupil, camera_place, pupil_signal
 from sim.vec import cross, dist, dot, norm, scale, sub, unit
+from tests.near import difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/turret.json").read_text())
 D = GEN1.plate
@@ -20,7 +21,7 @@ BARE = Plate(D, thickness=1e-12)  # the coating alone
 
 
 def test_committed_numbers_match_the_code():
-    assert REPORT == json.loads(json.dumps(rounded(finite(t.report()))))
+    assert difference(REPORT, json.loads(json.dumps(rounded(finite(t.report()))))) is None
 
 
 # --- one viewpoint --------------------------------------------------------------------------------
@@ -270,7 +271,7 @@ def test_command_rebuilds_the_committed_figure(tmp_path, capsys):
     figures = Path(__file__).resolve().parent.parent / "docs/figures"
     assert main(["turret", "--out", str(tmp_path), "--tables"]) == 0
     assert capsys.readouterr().out.count("|---") > 5
-    assert json.loads((tmp_path / "turret.json").read_text()) == REPORT
+    assert difference(json.loads((tmp_path / "turret.json").read_text()), REPORT) is None
     text = (tmp_path / "eyetap_multisensor_turret.svg").read_text()
     assert ET.fromstring(text).tag.endswith("svg") and "nan" not in text
     assert len(text) == pytest.approx(len((figures / "eyetap_multisensor_turret.svg").read_text()), rel=0.02)

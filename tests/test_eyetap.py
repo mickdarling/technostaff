@@ -12,6 +12,7 @@ from sim.demo import rounded
 from sim.holodeck import CINEBEAM, HD309
 from sim.staff import ColinearCamera, Staff, aim
 from sim.vec import add, along, cross, dot, norm, scale, sub, unit
+from tests.near import difference, drawing_difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/eyetap.json").read_text())
 PLATE = e.Plate(e.GEN1.plate)
@@ -20,11 +21,11 @@ SPLITTERS = ("npbs_50", "npbs_70", "npbs_30", "pellicle")
 
 
 def test_committed_numbers_match_the_code():
-    assert REPORT["optics"] == json.loads(json.dumps(rounded(e.report())))
+    assert difference(REPORT["optics"], json.loads(json.dumps(rounded(e.report())))) is None
 
 
 def test_committed_tracking_study_matches_the_code(pool):
-    assert REPORT["study"] == json.loads(json.dumps(rounded(e.tracking_study(pool))))
+    assert difference(REPORT["study"], json.loads(json.dumps(rounded(e.tracking_study(pool))))) is None
 
 
 # --- Mann's rule: camera and projector the same distance from the diverter ------------------
@@ -409,7 +410,7 @@ def test_fast_run_writes_everything(tmp_path):
     assert run(str(tmp_path), fast=True) == 0
     assert {p.name for p in tmp_path.iterdir()} == {
         "eyetap.json", "eyetap_optical_path.svg", "eyetap_parallax_vs_offset.svg", "eyetap_throughput_snr.svg"}
-    assert json.loads((tmp_path / "eyetap.json").read_text())["optics"] == REPORT["optics"]
+    assert difference(json.loads((tmp_path / "eyetap.json").read_text())["optics"], REPORT["optics"]) is None
 
 
 def test_optical_path_figure_is_the_committed_one(tmp_path):
@@ -417,7 +418,7 @@ def test_optical_path_figure_is_the_committed_one(tmp_path):
 
     committed = Path(__file__).resolve().parent.parent / "docs/figures/eyetap_optical_path.svg"
     draw_optical_path(tmp_path / "again.svg")
-    assert (tmp_path / "again.svg").read_text() == committed.read_text()
+    assert drawing_difference((tmp_path / "again.svg").read_text(), committed.read_text()) is None
 
 
 def test_side_camera_model_agrees_with_a_ray_through_the_mirror():

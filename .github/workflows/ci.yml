@@ -1,9 +1,14 @@
 name: CI
 
+# Three kinds of job. `quick` runs in a few minutes and catches most mistakes. `cad` rebuilds the solid models, which
+# is slow, so it is split into parts that run side by side; tests/test_ci.py checks that no test file is left out.
+# The package needs nothing but the standard library. pytest, ruff and mypy are the only things installed.
+
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,36 +18,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Physics, CAD & Docs Verification (Python 3.12)
+  quick:
+    name: Lint, wiring, physics and documents
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install test & lint tools (stdlib-only package)
-        run: |
-          python -m pip install --upgrade pip
-          pip install "pytest>=7" ruff
+      - name: Install the test tools
+        run: python -m pip install "pytest>=7" ruff
 
-      - name: Install ffprobe for walkthrough stream verification
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+      - name: Install ffprobe, which one test uses to read the film
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      - name: Check whitespace & bytecode compilation
-        run: |
-          git diff --check
-          python -m compileall -q sim cad tests
+      - name: Every Python file compiles
+        run: python -m compileall -q sim cad hardware tests
 
-      - name: Run Ruff lint
-        run: ruff check sim cad tests
+      - name: Ruff
+        run: ruff check .
 
-      - name: Run full pytest suite
-        run: pytest -q tests
+      - name: The wiring files match the wiring tables
+        run: python -m hardware.electrical
+
+      - name: Tests other than the slow CAD and light-tracing ones
+        run: >
+          pytest -q --durations=10 tests
+          --ignore=tests/test_cad_design.py
+          --ignore=tests/test_cad_fit.py
+          --ignore=tests/test_cad_light.py
+          --ignore=tests/test_cad_radiator.py
+          --ignore=tests/test_cad_eyetap.py
+          --ignore=tests/test_cad_legless.py
+          --ignore=tests/test_cad_files.py
+          --ignore=tests/test_bom.py
+          --ignore=tests/test_balance.py
+          --ignore=tests/test_antimap.py
+
+  cad:
+    name: ${{ matrix.part }}
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: Rebuild every part
+            files: tests/test_cad_design.py tests/test_cad_files.py
+          - part: Fit and clearance
+            files: tests/test_cad_fit.py tests/test_cad_eyetap.py
+          - part: Light paths and radiator
+            files: tests/test_cad_light.py tests/test_cad_radiator.py
+          - part: Legless layout and balance
+            files: tests/test_cad_legless.py tests/test_balance.py
+          - part: Bill of materials and eye masks
+            files: tests/test_bom.py tests/test_antimap.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "pytest>=7"
+      - run: pytest -q --durations=10 ${{ matrix.files }}

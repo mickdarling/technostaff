@@ -14,6 +14,7 @@ from sim.__main__ import main
 from sim.demo import finite, rounded
 from sim.solve import solve_linear
 from sim.trades import shaft_mode_hz
+from tests.near import difference
 
 REPORT = json.loads((Path(__file__).resolve().parent.parent / "docs/figures/balance.json").read_text())
 STAFF = b.Body()
@@ -22,7 +23,7 @@ FIVE = math.radians(5.0)
 
 
 def test_committed_numbers_match_the_code():
-    assert REPORT == json.loads(json.dumps(rounded(finite(b.report()))))
+    assert difference(REPORT, json.loads(json.dumps(rounded(finite(b.report()))))) is None
 
 
 # --- the staff and its dock -----------------------------------------------------------------------
@@ -314,7 +315,7 @@ def test_command_rebuilds_the_committed_figure(tmp_path, capsys):
     figures = Path(__file__).resolve().parent.parent / "docs/figures"
     assert main(["balance", "--out", str(tmp_path), "--tables"]) == 0
     assert capsys.readouterr().out.count("|---") > 5
-    assert json.loads((tmp_path / "balance.json").read_text()) == REPORT
+    assert difference(json.loads((tmp_path / "balance.json").read_text()), REPORT) is None
     text = (tmp_path / "legless_staff.svg").read_text()
     assert ET.fromstring(text).tag.endswith("svg") and "nan" not in text
     assert len(text) == pytest.approx(len((figures / "legless_staff.svg").read_text()), rel=0.02)

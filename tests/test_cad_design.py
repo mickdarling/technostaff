@@ -2,7 +2,6 @@
 
 import json
 import math
-import re
 from pathlib import Path
 
 import pytest
@@ -14,6 +13,7 @@ from cad.kernel import read_stl
 from cad.parts import BY_NAME, PARTS
 from sim import drawings as figures
 from sim.staff import Projector, RingCamera, StaffParams
+from tests.near import drawing_difference
 
 ROOT = Path(__file__).resolve().parent.parent
 CAD = ROOT / "cad"
@@ -33,9 +33,6 @@ def rebuilt(pool, tmp_path_factory):
     return out, {name: job.result() for name, job in jobs.items()}
 
 
-NUMBER = re.compile(r"-?\d+\.?\d*")
-
-
 def test_manifest_lists_every_part():
     assert list(MANIFEST) == NAMES
 
@@ -52,9 +49,7 @@ def test_rebuilding_gives_the_committed_files(rebuilt, name):
         assert len(a.triangles) == len(b.triangles)
         assert a.centroid() == pytest.approx(b.centroid(), abs=1e-3)
     fresh, kept = ((d / "drawings" / f"{name}.svg").read_text(encoding="utf-8") for d in (out, CAD))
-    assert NUMBER.sub("#", fresh) == NUMBER.sub("#", kept)
-    assert [float(x) for x in NUMBER.findall(fresh)] == pytest.approx(
-        [float(x) for x in NUMBER.findall(kept)], abs=0.02)
+    assert drawing_difference(fresh, kept) is None
 
 
 def test_drawing_marks_all_land_on_the_part(pool):

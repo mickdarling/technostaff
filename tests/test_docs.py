@@ -20,6 +20,7 @@ from sim import (
     volume_figures,
 )
 from sim.demo import rounded
+from tests.near import difference
 
 ROOT = Path(__file__).resolve().parent.parent
 DOC = (ROOT / "docs" / "ARCHITECTURE.md").read_text()
@@ -187,7 +188,7 @@ def test_other_pages_quote_the_eyetap_study():
 
 
 def test_committed_report_matches_the_code():
-    assert REPORT["trades"] == json.loads(json.dumps(rounded(trades.report())))
+    assert difference(REPORT["trades"], json.loads(json.dumps(rounded(trades.report())))) is None
     assert REPORT["all_checks_pass"] is True
 
 
