@@ -1,0 +1,161 @@
+# A crown that stands still, with fins and one turning mirror
+
+> "Do **not** rotate the entire outer head assembly. Only the internal steering mirror(s) rotate inside the open optical zone." "Replace solid/half-closed housing walls with thin **radially oriented structural fins**." "A clean, easy-to-access **top mounting deck/platform** above the optical zone capable of carrying **cameras and/or sensors**." (Mick, 2026-12-30, [issue #63](https://github.com/mickdarling/technostaff/issues/63))
+
+**It works, and four fins are the right number.** The projector is bolted into the neck and shines straight up. One mirror on two axes hangs from a fixed deck and throws the picture out between the fins. The deck, its cameras and every cable to them stand still.
+
+- **Fins cost little light but cast a hard bar.** Four fins of 2 mm steel take 4.5% on average. The laser starts from a point, so a fin does not blur away as it does in a telescope: it leaves a black bar 7 to 12 cm wide on a wall 3 m off.
+- **Four fins suit a room with four walls.** Set toward the corners of the room, they leave the middle of every wall clear. With three, one wall is always spoiled.
+- **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
+- **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
+- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at 55 Hz. The staff itself rings at about 8 Hz.
+
+**What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
+
+> **Status:** calculated and traced on a computer. Nothing is built. The parts list, order sheets, wiring and interlock still describe the old turning head ([section 8](#8-what-has-to-follow)).
+
+[![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
+
+Every calculated number comes from [`sim/open_crown.py`](../sim/open_crown.py):
+
+```
+python3 -m sim crown --tables    # about 10 s; the figure, open_crown.json and the tables below
+```
+
+---
+
+## 1. How many fins
+
+| Fins | Light lost, average | Worst direction | Directions without any shadow | Walls clear at their middle |
+|---|---|---|---|---|
+| 3 | 3.4% | 8% | 35% | 3 of 4 |
+| **4** | 4.5% | 8% | 17% | 4 of 4 |
+| 5 | 5.6% | 14% | 1% | 0 of 4 |
+| 6 | 6.7% | 15% | 0% | 0 of 4 |
+
+- **Point the fins at the corners of the room.** Turned an eighth of a turn, the same four fins spoil all four walls.
+- **At a wall there is a little room to move:** 2.75° each way in front and behind, 12° on the side walls, where the picture stands on end. The walls stay clear from 20° down to 20° up.
+- **If you use only one wall, take three fins.** Then there are almost 15° to spare each way.
+
+**Lighting a spot behind a fin.** The light seems to start 60 mm behind the axis, and that point moves when the mirror turns. So a fin hides a spot from one mirror angle and not from the next:
+
+| The spot you want to light is | Turn the mirror aside by | Clean picture round it, at least 3° to each side |
+|---|---|---|
+| straight behind a fin | 8.2° | 14° |
+| 5° beside it | 2.5° | 17° |
+| 10° beside it | 2.5° | 26° |
+| 20° beside it | 12.5° | 35° |
+
+A picture that sweeps round the room will show each bar as it passes. The program should switch off the pixels that would hit a fin, so that the fin does not glow.
+
+---
+
+## 2. What a fin looks like
+
+**Radial fins point at the axis, and the light does not come from there.** A fin straight ahead is seen edge-on. One further round shows some of its side:
+
+| Edge of the fin | Fin straight ahead | Fin 10° beside the beam | Fin 20° beside the beam | Fin 30° beside the beam | Fin 40° beside the beam |
+|---|---|---|---|---|---|
+| plate | 1.4° | 1.9° | 2.5° | 3.1° | 3.7° |
+| round | 1.4° | 1.8° | 2.3° | 2.8° | 3.4° |
+| knife | 1.3° | 1.3° | 1.3° | 1.8° | 2.4° |
+
+- **Chosen: flat steel, 2 × 15 mm, with rounded edges.** Any laser-cutting shop can make it. The cables lie flat on its faces under a matt black film, 2.8 mm over all.
+- **A knife edge is the better second version.** Thick enough to be as stiff, 2.8 mm in the middle, it loses 3.6% and not 4.5%. It has to be milled, and a flat cable does not lie on it.
+- **A wider crown helps as well.** At 160 mm across the loss is 3.8%, at 180 mm 3.2%. 144 mm keeps the size of today's head.
+
+| Four fins of | Light lost | Deck twists at, Hz | Deck sways at, Hz | A fin gives under 50 N, mm | Of its yield point | All fins, g |
+|---|---|---|---|---|---|---|
+| 1.5 mm stainless steel 304 | 4.0% | 36 | 157 | 0.9 | 76% | 99 |
+| **2 mm stainless steel 304** | 4.5% | 55 | 180 | 0.4 | 43% | 130 |
+| 3 mm stainless steel 304 | 5.3% | 100 | 218 | 0.1 | 20% | 193 |
+| 2 mm aluminium 6061-T6 | 4.5% | 33 | 108 | 1.1 | 34% | 44 |
+| 3 mm aluminium 6061-T6 | 5.3% | 60 | 130 | 0.3 | 15% | 65 |
+| 4 mm aluminium 6061-T6 | 6.2% | 91 | 150 | 0.1 | 9% | 85 |
+
+- **Radial fins are weakest when the deck twists,** because all of them then bend the thin way. Steel is worth its 86 g for that.
+- **Cables on the faces, not in grooves.** Grooves for them, 0.5 mm deep, would take more than half the stiffness out of a 3 mm fin.
+- **Do not lift the staff by the crown.** A fin starts to bend for good at about 116 N on its middle, a firm grab.
+- **It will not survive a fall.** The head lands at 6.7 m/s with about 150 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
+
+---
+
+## 3. The picture rolls
+
+A projector that stands still sees the mirror turn above it. The picture comes out turned by the same angle: upright in front, on its side at the side walls. The program can draw everything upright, but only inside the turned frame.
+
+| Mirror turned by | 0° | 15° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|
+| Widest upright 16:9 picture | 39° | 29° | 23° | 21° | 20° | 23° |
+
+Three ways to live with it:
+
+1. **As you asked, mirror only.** Front and back get the wide picture. A quarter turn of the staff in its dock gives it to the side walls. The fins are the same after a quarter turn, so nothing else changes.
+2. **Later: the projector turns too, inside the still crown.** A frame looks the same after half a turn, so it never needs more than 90° each way. A cable can twist that far; no slip ring. The picture is then 39° wide everywhere.
+3. **Three small mirrors that turn the picture back** do not fit. They could take a picture that widens by 0.60 mm for each mm of path. This one widens by 0.82.
+
+A still projector also needs a larger mirror and loses more at steep angles, because its corners swing round:
+
+|  | −50° | −40° | −30° | −20° | −10° | 0° | 10° | 20° | 30° | 40° | At least 90% |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mirror only | 65% | 80% | 92% | 98% | 100% | 100% | 99% | 96% | 90% | 73% | −31° to +30° |
+| Projector turns too | 73% | 90% | 100% | 100% | 100% | 100% | 100% | 100% | 99% | 86% | −40° to +38° |
+
+Today's head keeps 90% from −40° to +36°. These figures leave out the fins and average over the roll.
+
+---
+
+## 4. The mirror
+
+- **80 × 60 × 3 mm, corners cut by 14 mm.** With square corners it would hit the fins. No shop has it in stock. [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) cuts 3 mm glass to size within 1.6 mm. Ask whether they cut corners, and how flat the glass is.
+- **It hangs from the deck.** The motor that turns it sits in the deck, the one that tilts it on the yoke. Nothing stands between projector and mirror.
+- **Only the tilt motor's wires have to turn.** A loose spiral of one flat cable allows 200° each way, as today. Today three ribbons turn, with HDMI and the laser's supply in them.
+
+---
+
+## 5. What goes up the fins
+
+Four flat cables, one for each fin. The other face of each fin is free for four more.
+
+| Flat cable | Carries | Ways | Wide, mm |
+|---|---|---|---|
+| Camera A | first deck camera, four data lanes | 22 | 11.5 |
+| Camera B | second deck camera | 22 | 11.5 |
+| Power and motors | battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4 | 22 | 11.5 |
+| Sensors | 3.3 V, two I2C buses, interrupts, shutter pulse, microphones | 22 | 11.5 |
+
+- **They fit:** 11.5 mm on a flat face of 13 mm.
+- **Power has eight times what it needs.** The deck draws about 6 W by estimate, half an ampere. Each way carries [0.5 A](https://uk.rs-online.com/web/p/ribbon-cable/2193379).
+- **Motor drivers move into the deck,** so no motor wire goes up a fin.
+- **Not known:** the thickness of the cable, taken as 0.3 mm, and whether camera pictures survive the length down to the computer. Both can be tried on a table.
+
+---
+
+## 6. The deck
+
+A flat round plate, 144 mm across, about 0.1 m above the mirror's axis. Four screws hold it to the fins from above. On top: eight M3 holes, and a 1/4-20 thread in the middle, as on any camera.
+
+- **It may carry 300 g.** The stiffness above includes that.
+- **Its cameras see the whole room without a fin in the way,** because they stand above the fins.
+- **Good first use: two or four wide cameras.** They stand 325 mm above the ones in the collar, not 230 mm as mirror and collar do now. That cuts the depth error at 3 m from 18 mm to 12 mm for a single point.
+- **A motion sensor belongs here too.** It then feels what the mirror feels.
+- **Keep the weight down.** Everything on the deck is at the top of the staff, 1.75 m up.
+
+---
+
+## 7. An open crown and safety
+
+- **The bare laser stays closed in.** The filter becomes the window of a sealed lid over the projector. Only filtered light, inside Class 2 by calculation, enters the open part.
+- **The cover switches move to that lid.** Today they watch the shell round the head, which will be gone. Whoever opens the lid must find the laser off.
+- **Nobody can get an eye closer than the rule assumes.** At the fins, light has travelled 132 mm from the scanner. The rule starts at 100 mm.
+- **Fingers can get in.** They meet filtered light and a light mirror that turns slowly. The mirror's edge needs a rim.
+- **Dust is the daily nuisance.** The filter now looks up, 8 mm from the scanner, where a hair can cover a pixel. Wipe it, and put a cap over the crown when the staff is not in use.
+- **The camera beside the projector stands still as well,** so its view through the mirror swings round the picture as the mirror turns. How much it sees is not worked out yet.
+
+---
+
+## 8. What has to follow
+
+These still describe the head that turns: parts list, order sheets, wiring, circuit boards, interlock, build manual, the staff's own program. **Do not order the head's parts from them** if you want this crown.
+
+The bench rig of wave 1 does not change. It tests the projector, its filter, the motors and the laser cut-off, and all of them stay.

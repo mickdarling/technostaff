@@ -12,6 +12,7 @@ from sim import (
     balance_figures,
     eyetap_tables,
     holodeck_tables,
+    open_crown_figures,
     parallax_figures,
     spine_figures,
     thermal_tables,
@@ -32,7 +33,7 @@ PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHT
          "docs/THERMAL_RADIATOR.md", "docs/MULTISENSOR_TURRET.md", "docs/LEGLESS_STAFF.md",
          "docs/HOLODECK_PARALLAX.md", "docs/FOVEATED_PROJECTION.md", "docs/WEEKEND_DEMO_QUICKSTART.md",
          "docs/OPEN_SOURCE_STACK.md", "docs/THIRD_PARTY_LICENSES.md",
-         "docs/THERMAL_SPINE.md", "docs/MINDSCOPE.md", "runtime/README.md",
+         "docs/THERMAL_SPINE.md", "docs/OPEN_CROWN.md", "docs/MINDSCOPE.md", "runtime/README.md",
          "procurement/ORDERING_PLAYBOOK.md", "procurement/TIERS_SML.md", "docs/ELECTRICAL_AND_HARNESS.md",
          "docs/BUILD_AND_COMMISSIONING_MANUAL.md", "docs/ROADMAP_AND_ISSUES.md",
          *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "manufacturing").glob("*.md")),
@@ -306,7 +307,8 @@ STUDIES = (("MULTISENSOR_TURRET.md", "turret", turret_figures, TURRET),
            ("LEGLESS_STAFF.md", "balance", balance_figures, BALANCE),
            ("HOLODECK_PARALLAX.md", "parallax", parallax_figures, WINDOW),
            ("HOLODECK_PARALLAX.md", "volume", volume_figures, VOLUME),
-           ("THERMAL_SPINE.md", "spine", spine_figures, SPINE))
+           ("THERMAL_SPINE.md", "spine", spine_figures, SPINE),
+           ("OPEN_CROWN.md", "crown", open_crown_figures, numbers("open_crown.json")))
 
 
 @pytest.mark.parametrize("name, command, make, data", [

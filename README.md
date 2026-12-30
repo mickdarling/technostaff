@@ -54,6 +54,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
+| [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | A crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 
 And to build it:
 
@@ -144,6 +145,7 @@ python3 -m sim parallax   # about 3 s; the wall as a window
 python3 -m sim foveated --fast  # about 15 s; the steered sharp inset
 python3 -m sim volume     # about 2 s; several viewers, and a film camera
 python3 -m sim spine      # under a second; heat pipes and fins through carbon
+python3 -m sim crown      # about 10 s; the crown that stands still
 ```
 
 The tests need pytest: `python3 -m venv .venv && .venv/bin/pip install -e ".[test]"`, then `.venv/bin/python -m pytest`. Those that rebuild the solids are slow, so allow an hour or more for all of them. `-k "not cad"` leaves most of those out.
@@ -179,6 +181,7 @@ python3 -m procurement                      # is the shopping list still one wit
 | `split_room.py` | Which wall belongs to whose eyes, what happens when gazes meet, and a mask for every eye |
 | `volume.py`, `volume_figures.py` | Eyes or a lens: inner and outer picture, shutter, exposure, moiré, shadows |
 | `spine.py`, `spine_figures.py` | Bars, heat pipes and pumped water in the shaft; slotted carbon; corrosion |
+| `open_crown.py`, `open_crown_figures.py` | The crown that stands still: shadows of its fins, the picture's roll, stiffness, cables |
 | `airflow.c`, `airflow.py` | Solved airflow past fins, which the heat formulas are fitted to. `python3 -m sim airflow` reruns it, with a C compiler, in about ten minutes |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 

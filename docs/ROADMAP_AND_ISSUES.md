@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved in Phase 8](#1-solved-in-phase-8) | 13 | — |
 | [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 5 | Now |
+| [3 Design work left](#3-design-work-left) | 6 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
@@ -41,7 +41,7 @@ These can be closed once the commits are on `main` at GitHub.
 
 | Issue | Problem | In a line |
 |---|---|---|
-| [#1](https://github.com/mickdarling/technostaff/issues/1) | GitHub Actions for tests, CAD and documents | Written: one quick job, six slow ones side by side. It has not run on GitHub yet. [Pull request 7](https://github.com/mickdarling/technostaff/pull/7) holds an older version |
+| [#1](https://github.com/mickdarling/technostaff/issues/1) | GitHub Actions for tests, CAD and documents | Written: one quick job, six slow ones side by side. On its first run, 1,823 tests passed and one failed, so the slow jobs did not start. That fault is fixed and waits for a push. [Pull request 7](https://github.com/mickdarling/technostaff/pull/7) holds an older version |
 | [#2](https://github.com/mickdarling/technostaff/issues/2) | Volume in a Stick, two modes, several viewers | Delivered in Phase 7, now also in the runtime |
 | [#3](https://github.com/mickdarling/technostaff/issues/3) | Thermal spine through a carbon shaft | Delivered in Phase 7, now with real wiring, bonding and cost |
 | [#4](https://github.com/mickdarling/technostaff/issues/4) | Film of the staff in a room | Delivered in Phase 7. [Pull request 8](https://github.com/mickdarling/technostaff/pull/8) is an older draft of it |
@@ -112,6 +112,7 @@ Nobody has to buy anything for these.
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
+| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out in [OPEN_CROWN.md](OPEN_CROWN.md). Order sheets, wiring and interlock still describe the head that turns |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

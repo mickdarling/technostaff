@@ -1,0 +1,248 @@
+"""A crown that stands still: shadows of the fins, the picture's shape, stiffness and cables."""
+
+import json
+import math
+import random
+import xml.etree.ElementTree as ET
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from sim import open_crown as oc
+from sim.__main__ import main
+from sim.demo import finite, rounded
+from sim.staff import Projector, aim
+from tests.near import difference
+
+ROOT = Path(__file__).resolve().parent.parent
+REPORT = json.loads((ROOT / "docs/figures/open_crown.json").read_text())
+GEN1 = oc.GEN1
+
+
+def test_command_rebuilds_the_committed_figure_and_numbers(tmp_path, capsys):
+    """If this fails, run: python3 -m sim crown --out docs/figures"""
+    assert main(["crown", "--out", str(tmp_path), "--tables"]) == 0
+    assert capsys.readouterr().out.count("|---") > 5
+    assert difference(json.loads((tmp_path / "open_crown.json").read_text()), REPORT) is None
+    text = (tmp_path / "open_crown.svg").read_text()
+    assert ET.fromstring(text).tag.endswith("svg") and "nan" not in text
+    assert len(text) == pytest.approx(len((ROOT / "docs/figures/open_crown.svg").read_text()), rel=0.02)
+
+
+# --- shadows ------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("shape", ["plate", "round", "knife"])
+@pytest.mark.parametrize("pan", [20.0, 38.0, 45.0, 57.0, 200.0])
+def test_shadow_by_tracing_every_pixel(shape, pan):
+    """The plan formula against rays that leave the scanner, meet the glass and run into a fin."""
+    crown = replace(GEN1, fin=replace(GEN1.fin, shape=shape))
+    optics = crown.staff().at(aim(math.radians(pan), 0.0))
+    got = [oc.obstacle(crown, optics, 8.0 * i + 4.0, 8.0 * j + 4.0) for i in range(160) for j in range(90)]
+    assert got.count("fins") / len(got) == pytest.approx(oc.in_shadow(crown, math.radians(pan)), abs=0.002)
+
+
+@pytest.mark.parametrize("pan", [0.0, 30.0, 61.0, 90.0])
+def test_eye_level_edges_by_walking_along_the_line(pan):
+    optics = GEN1.staff().at(aim(math.radians(pan), 0.0))
+    lo, hi = oc.level_edges(GEN1, math.radians(pan))
+    for angle, inside in ((lo - 0.002, False), (lo + 0.002, True), (hi - 0.002, True), (hi + 0.002, False)):
+        a = math.radians(pan) + angle
+        far = tuple(optics.v_origin[k] + 3.0 * x for k, x in enumerate((math.cos(a), math.sin(a), 0.0)))
+        u, v, _ = optics.project(far)
+        assert (0 <= u <= 1280 and 0 <= v <= 720) is inside
+
+
+def test_only_a_fin_straight_ahead_is_edge_on():
+    """The light starts behind the axis, so a radial fin further round shows some of its side."""
+    widths = [b - a for off in (0, 10, 20, 30) for a, b in [oc.shadow(GEN1.fin, math.radians(off), GEN1.throw)]]
+    assert widths == sorted(widths) and widths[-1] > 2.0 * widths[0]
+    centred = [b - a for off in (0, 10, 20, 30) for a, b in [oc.shadow(GEN1.fin, math.radians(off), 0.0)]]
+    assert max(centred) == pytest.approx(min(centred))  # if it started on the axis, none would
+
+
+def test_four_fins_suit_four_walls():
+    count = REPORT["count"]
+    assert [count[n]["clear_walls"] for n in "3456"] == [3, 4, 0, 0]
+    assert count["3"]["lost"] < count["4"]["lost"] < 0.05
+    askew = replace(GEN1, first=0.0)
+    assert oc.round_trip(askew, 5.0)["clear_walls"] == 0  # the same fins, an eighth of a turn round
+    for wall in (0, 90, 180, 270):
+        for el in (-20, -10, 0, 10, 20):
+            assert oc.light(GEN1, math.radians(wall), math.radians(el))["fins"] == 0.0
+
+
+def test_no_spot_in_the_room_is_always_dark():
+    for off in range(0, 91, 3):
+        room = math.radians(off)
+        best = oc.look_round(GEN1, room)
+        assert best["clean"] > 13.0
+        optics = GEN1.staff().at(aim(room + math.radians(best["pan"]), 0.0))
+        for beside in (-2.5, 0.0, 2.5):
+            a = room + math.radians(beside)
+            u, v, _ = optics.project((3.0 * math.cos(a), 3.0 * math.sin(a), 0.0))
+            assert 0 <= u <= 1280 and 0 <= v <= 720 and oc.obstacle(GEN1, optics, u, v) is None
+
+
+def test_straight_at_a_fin_is_dark():
+    a = GEN1.azimuths[0]
+    optics = GEN1.staff().at(aim(a, 0.0))
+    u, v, _ = optics.project((3.0 * math.cos(a), 3.0 * math.sin(a), 0.0))
+    assert oc.obstacle(GEN1, optics, u, v) == "fins"
+
+
+# --- the picture --------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("pan", [0.0, 25.0, 90.0, 140.0])
+def test_a_fixed_projector_rolls_the_picture_by_the_turn(pan):
+    def roll(turning):
+        optics = replace(GEN1, turning=turning).staff().at(aim(math.radians(pan), 0.0))
+        right = optics.v_axes[0]
+        level = right[1] * math.cos(math.radians(pan)) - right[0] * math.sin(math.radians(pan))
+        return abs(math.degrees(math.atan2(right[2], level))) % 180.0
+    assert min(roll(False), 180.0 - roll(False)) == pytest.approx(min(pan, 180.0 - pan), abs=1e-6)
+    assert min(roll(True), 180.0 - roll(True)) == pytest.approx(0.0, abs=1e-6)
+
+
+def test_a_quarter_turn_of_the_staff_swaps_the_wide_walls():
+    assert REPORT["upright_deg"]["0"] == 39.0 and REPORT["upright_deg"]["90"] == 23.0
+    assert min(REPORT["upright_deg"].values()) == pytest.approx(20.05)
+    quarter = replace(GEN1, first=GEN1.first + 90.0)
+    assert sorted(a % math.tau for a in quarter.azimuths) == pytest.approx(sorted(GEN1.azimuths))
+
+
+def test_what_is_lost_adds_up():
+    rng = random.Random(3)
+    for _ in range(12):
+        got = oc.light(GEN1, rng.uniform(0, math.tau), math.radians(rng.uniform(-55, 55)), (12, 7))
+        assert sum(got.values()) == pytest.approx(1.0)
+
+
+def test_three_mirrors_cannot_straighten_the_picture():
+    room, widens = oc.k_mirror_fits()
+    assert room == pytest.approx(0.60, abs=0.01) and widens == pytest.approx(0.82, abs=0.01) and widens > room
+    narrow = Projector(fov_h=math.radians(20.0), fov_v=math.radians(11.0))
+    assert oc.k_mirror_fits(narrow)[1] < room  # it is the wide picture that rules them out
+
+
+def test_glass_clears_the_fins_and_the_lid():
+    s = oc.swept(GEN1)
+    assert s["radius"] < GEN1.fin.inner - 2.0
+    assert s["low"] > GEN1.lid[0][1] + 15.0 and s["high"] < GEN1.top[0][1] - 5.0
+
+
+# --- stiffness ------------------------------------------------------------------------------------------------------
+
+def test_moments_of_a_plain_bar():
+    b, h = 7.0, 3.0
+    weak, strong = oc.moments([(1.0, 2.0), (1.0 + b, 2.0), (1.0 + b, 2.0 + h), (1.0, 2.0 + h)])
+    assert (weak, strong) == pytest.approx((b * h**3 / 12, h * b**3 / 12))
+
+
+@pytest.mark.parametrize("shape", ["round", "knife"])
+def test_section_by_counting_little_squares(shape):
+    fin = replace(GEN1.fin, shape=shape)
+    n, h = 0.02, 0.5 * fin.thick
+    area = weak = strong = 0.0
+    middle = 0.5 * (fin.inner + fin.outer)
+    for i in range(round(fin.deep / n)):
+        x = fin.inner + (i + 0.5) * n
+        edge = min(x - fin.inner, fin.outer - x)
+        if shape == "knife":
+            y = h * edge / (0.5 * fin.deep)
+        else:
+            y = h if edge >= h else math.sqrt(h * h - (h - edge) ** 2)
+        area += 2 * y * n
+        weak += 2 * y**3 / 3 * n
+        strong += 2 * y * n * (x - middle) ** 2
+    assert fin.section() == pytest.approx((area, weak, strong), rel=0.01)
+
+
+def test_a_post_by_adding_up_its_bends():
+    """The guided-post formula against integrating the curvature of one fin twice."""
+    frame = oc.Frame(replace(GEN1, fins=4))
+    h, steps = GEN1.fin_length, 4000
+    stiff = GEN1.fin.metal.stretch * sum(0.5 * i for i in GEN1.fin.section()[1:]) * GEN1.fins
+    force, slope, moved = 100.0, 0.0, 0.0
+    for k in range(steps):
+        z = h * (k + 0.5) / steps
+        slope += force * (0.5 * h - z) / stiff * h / steps
+        moved += slope * h / steps
+    assert slope == pytest.approx(0.0, abs=1e-6)  # the deck stays level
+    assert moved == pytest.approx(frame.push(force)[0], rel=1e-3)
+
+
+def test_deck_holds_still_and_does_not_survive_a_fall():
+    frame = REPORT["frame"]
+    assert frame["twist_hz"] < frame["sway_hz"]  # radial fins are weakest in twist
+    assert frame["twist_hz"] > 5 * 7.6  # well above the note of the staff itself: docs/LEGLESS_STAFF.md
+    assert frame["push_100N"][1] < 0.3 and frame["pinch_50N"][1] < 0.5
+    assert frame["grab_n"] == pytest.approx(50.0 / frame["pinch_50N"][1], rel=1e-3)
+    assert frame["fall"] > 100
+
+
+def test_a_knife_edge_is_better_only_if_it_is_milled():
+    knife = oc.knife_as_stiff()
+    assert oc.Frame(knife).twist() == pytest.approx(oc.Frame().twist(), rel=1e-6)
+    assert REPORT["knife"]["lost"] < 0.85 * REPORT["count"]["4"]["lost"]
+    assert knife.fin.flat == 0.0 and not oc.ribbons_fit(knife)
+
+
+# --- cables -----------------------------------------------------------------------------------------------------------
+
+def test_flat_cables_fit_on_the_fins():
+    assert oc.ribbons_fit() and len(oc.RIBBONS) == 4
+    assert {r.wide for r in oc.RIBBONS} == {11.5} and GEN1.fin.flat == 13.0
+    assert oc.power_margin() > 4  # for motors that start and lamps that flash
+    assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=60.0)))
+
+
+def test_grooves_would_cost_more_than_half_the_stiffness():
+    fin = replace(GEN1.fin, thick=3.0)
+    whole = fin.section()[1]
+    wide, deep = oc.RIBBONS[0].wide, 0.5
+    grooves = 2 * (wide * deep**3 / 12 + wide * deep * (0.5 * fin.thick - 0.5 * deep) ** 2)
+    assert whole - grooves < 0.5 * whole
+
+
+# --- the page ------------------------------------------------------------------------------------------------
+
+def test_page_quotes_the_model():
+    text = (ROOT / "docs/OPEN_CROWN.md").read_text().replace("*", "")
+    r, frame, up = REPORT, REPORT["frame"], REPORT["upright_deg"]
+    bars = [3000.0 * math.tan(math.radians(r["shadow_deg"]["round"][off])) / 10.0 for off in ("0", "20")]
+    metres = {pan: 6.0 * math.tan(math.radians(0.5 * up[pan])) for pan in ("0", "90")}
+    three = oc.free_each_side(replace(GEN1, fins=3, first=60.0), 0.0)
+    free, lost, k = r["free_each_side_deg"], r["count"]["4"]["lost"], r["k_mirror"]
+    knife, wide, sigma = r["knife"], r["wider_crown"], r["deck_cameras"]["depth_sigma_mm"]
+    steel, light = (r["sheet"][f"2 mm {m.name}"]["grams"] for m in (oc.STEEL, oc.ALUMINIUM))
+    for quote in (
+        f"take {100 * r['count']['4']['lost']:.1f}% on average",
+        f"a black bar {bars[0]:.0f} to {bars[1]:.0f} cm wide on a wall 3 m off",
+        f"picture is {up['0']:.0f}°, as today. On the side walls it is {up['90']:.0f}°: "
+        f"{metres['90']:.1f} m wide at 3 m and not {metres['0']:.1f} m",
+        f"With {1e3 * frame['sensors_kg']:.0f} g of sensors on it, its slowest shake is at {frame['twist_hz']:.0f} Hz",
+        f"{free['0']:g}° each way in front and behind, {free['90']:.0f}° on the side walls",
+        f"{2 * GEN1.fin.cover + GEN1.fin.thick:g} mm over all",
+        f"{knife['thick_mm']:.1f} mm in the middle, it loses {100 * knife['lost']:.1f}% and not {100 * lost:.1f}%",
+        f"At 160 mm across the loss is {100 * wide['160']:.1f}%, at 180 mm {100 * wide['180']:.1f}%",
+        f"Steel is worth its {steel - light:.0f} g",
+        f"at about {frame['grab_n']:.0f} N on its middle",
+        f"widens by {k['may_widen']:.2f} mm for each mm of path. This one widens by {k['widens']:.2f}",
+        f"{GEN1.mirror_long:.0f} × {GEN1.mirror_wide:.0f} × 3 mm, corners cut by {GEN1.corner:.0f} mm",
+        f"{r['ribbons']['wide_mm']} mm on a flat face of {r['ribbons']['flat_mm']:.0f} mm",
+        f"draws about {r['ribbons']['deck_w']:.0f} W",
+        f"depth error at 3 m from {sigma['collar']['3']:.0f} mm to {sigma['deck']['3']:.0f} mm",
+        f"light has travelled {GEN1.throw + GEN1.fin.outer:.0f} mm from the scanner",
+        "| " + " | ".join(f"{up[p]:.0f}°" for p in ("0", "15", "30", "45", "60", "90")) + " |",
+    ):
+        assert quote in text, quote
+    assert 14.5 <= three < 15.0 and frame["fall"] == pytest.approx(150, rel=0.02)
+    assert r["ribbons"]["power_margin"] == pytest.approx(8.0)
+    for wall in ("0", "90"):
+        assert all(r["fins_at_walls"][wall][el] == 0 for el in ("-20", "-10", "0", "10", "20"))
+
+
+def test_committed_report_is_the_model():
+    frame = json.loads(json.dumps(rounded(finite({"x": oc.Frame().hertz()}))))["x"]
+    assert frame == pytest.approx([REPORT["frame"]["sway_hz"], REPORT["frame"]["twist_hz"]])
