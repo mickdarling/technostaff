@@ -7,7 +7,7 @@ import math
 import time
 from pathlib import Path
 
-from . import turret
+from . import strobe, turret
 from .demo import finite, rounded
 from .eyetap import FRAME, GEN1, HD309_ACTIVE, STROBE
 from .eyetap_figures import GLASS_FILL
@@ -195,14 +195,35 @@ def parts(r: dict) -> list[str]:
     return _table(["Part", "$, estimated", "g"], rows)
 
 
-TABLES = (stations, smear, sensors, colour, windows, parts)
+def spinning(r: dict) -> list[str]:
+    rows = [[f"{int(rpm):,}", f"{s['looks_per_s']:.0f}", f"{s['head_moves_m']:.2f}", _n(s["flash_us"]),
+             f"{math.ceil(s['modules']):,}", f"{s['peak_w']:,.0f}", f"{100 * s['class1_flash']:.1g}%"]
+            for rpm, s in r["strobe"]["spinning"].items()]
+    return _table(["Spin, rpm", "Eye pictures a second", "Walking head moves between two, m",
+                   "Longest sharp flash, µs", "Laser modules for today's light", "Light at the peak, W",
+                   "Of the Class 1 limit, one flash"], rows)
+
+
+def schemes(r: dict) -> list[str]:
+    rows = [[f"**{name}**" if n < 2 else name, f"{s['looks']:.0f}", _n(s["flash_us"]), f"{s['smear']:g}",
+             f"{s['snr']:.1f}", f"{s['modules']:,}" if s["modules"] else "—", f"{s['places']}"]
+            for n, (name, s) in enumerate(r["strobe"]["options"].items())]
+    return _table(["Scheme", "Eye pictures a second", "Flash, µs", "Smear from turning, pixels",
+                   "Signal to noise, eye at 3 m", "Laser modules", "Places a sensor can stand"], rows)
+
+
+TABLES = (stations, smear, sensors, colour, windows, parts, spinning, schemes)
+
+
+def report() -> dict:
+    return turret.report() | {"strobe": strobe.report()}
 
 
 def run(out: str, tables: bool = False) -> int:
     started = time.time()
     folder = Path(out)
     folder.mkdir(parents=True, exist_ok=True)
-    result = rounded(finite(turret.report()))
+    result = rounded(finite(report()))
     draw(folder / "eyetap_multisensor_turret.svg")
     (folder / "turret.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     if tables:

@@ -29,6 +29,8 @@ Contents: [1 Summary](#1-summary) · [2 One viewpoint](#2-one-viewpoint-at-every
 | 180° | Photodiode that checks the beam | Works, and needs no turning: the waste light already lands there | **Yes, in the light trap** |
 | 270° | Thermal or range sensor | A gold mirror would reflect body heat, but the staff's glass front window stops it | **Yes, but in the camera collar**, with its own hole |
 
+**A pulsed laser instead of the lamp does fix the light, but not the rest.** At 300 rpm some 52 small laser modules would freeze the view. But the camera behind the mirror then sees an eye five times a second, not 120. The same laser is worth having with the mirror standing still: [4.6](#46-a-pulsed-laser-instead-of-the-lamp).
+
 **What to keep from the timing idea.** Locking the camera shutter and the infrared flash to the laser's 3 ms dark gap is right, and it needs no moving part. The flash decides when the picture is taken, and the mirror stays put.
 
 **A stepping version is worth building once, on the bench.** It is the cheapest way to compare mirrors and sensors at one viewpoint. In a finished staff it could move only while the picture is dark.
@@ -125,6 +127,46 @@ At 3,600 rpm a quarter of a pixel is 0.4 µs. A hardware timer can do that. The 
 **Turn the plate about its own face instead of about the beam, like a colour wheel.** The face never tilts, so the view stands perfectly still. Only the coating that passes through the beam changes: hot mirror, then clear, then polariser.
 
 It has two limits. Every sector sends its light the same way, so it chooses between coatings, not between places. And it is large: with two sectors, a 97 mm disc is clean for 54% of the time, and a 135 mm disc for 73%. The rest is joints crossing the beam. Any wobble counts double: 1 mrad moves the view 3.3 pixels.
+
+### 4.6 A pulsed laser instead of the lamp
+
+> Re-evaluate the spinning turret with microsecond pulsed 850 nm laser strobes. ([Issue #5](https://github.com/mickdarling/technostaff/issues/5))
+
+Section 4.2 ruled out the lamp. Laser arrays, called VCSELs, are stronger for their size, and the light they need is not dangerous when it comes from a broad enough face. This section uses a real part, the [EGA2000-850-N](https://look.ams-osram.com/m/5c8c3bb3d2585f97/original/EGA2000-850-N-Industrial-High-Power-Flood-Illuminator.pdf): 4.1 mm square, with its own diffuser, 3.6 to 4.8 W at 5 A in pulses of 100 µs. One shop [asks about $6](https://dasenic.com/product/ams-osram-asbx-00). The numbers come from [`sim/strobe.py`](../sim/strobe.py).
+
+| Spin, rpm | Eye pictures a second | Walking head moves between two, m | Longest sharp flash, µs | Laser modules for today's light | Light at the peak, W | Of the Class 1 limit, one flash |
+|---|---|---|---|---|---|---|
+| 300 | 5 | 0.28 | 9.8 | 52 | 216 | 4% |
+| 600 | 10 | 0.14 | 4.9 | 103 | 431 | 2% |
+| 1,800 | 30 | 0.05 | 1.6 | 307 | 1,294 | 0.5% |
+| 3,600 | 60 | 0.02 | 0.81 | 614 | 2,588 | 0.3% |
+| 7,200 | 120 | 0.01 | 0.41 | 1,227 | 5,176 | 0.1% |
+
+**The light can be had.** Today's flash puts out 2 mJ for each steradian. In 10 µs that takes 52 modules, a patch about 30 mm square that costs some $310. Eye safety does not forbid it: one flash is 4% of the Class 1 limit, because the light comes from many broad faces and not from a point.
+
+**The looks cannot.** A mirror that turns shows an eye to its camera once a turn, however bright the flash is. At 300 rpm that is five times a second, and a walking head moves 0.28 m between two looks. The dark disc round a head is 0.17 m in radius. For 120 looks a second the mirror has to turn at 7,200 rpm, where the flash may last 0.41 µs and takes 1,227 modules.
+
+**No other sensor gains from it.** The colour camera watches the projector's own light, which no flash can hurry: at 300 rpm its picture would smear by 853 pixels. The thermal camera cannot be strobed. The photodiode needs no picture. So the flash would help only the one sensor that is best served by a mirror standing still.
+
+**And the picture would flicker.** All of the projector's light passes through the turning plate. A coating at 45° passes the two directions of polarisation differently, and laser light is polarised, so the brightness would rise and fall twice a turn. At 300 rpm that is 10 times a second, near where eyes are most sensitive to it. How much is not known: the HD309's polarisation is not published.
+
+| Scheme | Eye pictures a second | Flash, µs | Smear from turning, pixels | Signal to noise, eye at 3 m | Laser modules | Places a sensor can stand |
+|---|---|---|---|---|---|---|
+| **Mirror stands still, today's lamp** | 120 | 2,000 | 0 | 7.1 | — | 1 |
+| **Mirror stands still, laser flash** | 120 | 167 | 0 | 5.6 | 2 | 1 |
+| Disc turning in its own plane | 60 | 2,000 | 0 | 7.1 | — | 1 |
+| 45° mirror spinning at 300 rpm, laser flash | 5 | 9.8 | 0.5 | 7.1 | 52 | 4 |
+| 45° mirror spinning at 600 rpm, laser flash | 10 | 4.9 | 0.5 | 7.1 | 103 | 4 |
+| 45° mirror spinning at 7,200 rpm, laser flash | 120 | 0.41 | 0.5 | 7.1 | 1,227 | 4 |
+
+**Use the laser with the mirror standing still.** Two modules, one each side of the window where the lamps are now, give 67% of today's light in a flash of 167 µs instead of 2 ms. That buys two things:
+
+- **Sharp eyes while the head turns.** Today's flash smears an eye by half a pixel once the head pans faster than 9° per second. The short one allows 106° per second.
+- **12 times less room light.** The camera's shutter can close with the flash. The [camera's data sheet](https://community.infineon.com/gfawx74859/attachments/gfawx74859/jpusbsuperspeed/235/2/OmniVision_OV9281.pdf) allows exposures down to one row of the picture, about 9 µs at 120 pictures a second.
+
+The price is a signal-to-noise ratio of 5.6 instead of 7.1, and a laser more in the safety case. By our estimate it is far inside Class 1: 8% of the limit for one flash, 6% for the average, and a driver that sticks on needs 2.6 s to reach it. That is arithmetic, not a classification. The driver should still store only one flash in a capacitor, so that it cannot stick on at all.
+
+**Verdict on issue #5:** the spinning turret stays out, now because of the looks and no longer because of the light. Try the two modules on the EyeTap bench rig before the lamps are bought for the crown.
 
 ---
 
@@ -256,6 +298,7 @@ The first two rows are recommended. The other four are the turret: about $805 an
 - **Stray light is the largest unknown.** It depends on dust and polish. The figures use the EyeTap study's values for clean, ordinary optics.
 - **Moving parts are estimates:** the weight of the carrier, its 40 mN·m of spare torque, 20 ms to settle and a notch that repeats to 10 µm.
 - **The lamp is assumed to brighten in step with its current.** It really brightens less, so the short flashes are flattered.
+- **The laser modules** are taken at the middle of their stated power. Their glowing face, 2.1 mm, is scaled from a drawing. We assume 80% of their light lands in the stated field and 81% gets past the steering mirror and the window. No data sheet states their power for flashes shorter than 100 µs. Looking at them through a magnifier was not worked out.
 - **Uncoated crystal windows** are worked out from their index alone. Coated ones pass more, at a price.
 - **The crown fit uses blocks,** not finished parts, and leaves out screws and wires.
 - **A silicon photodiode's response** is a typical figure for each colour, not a measured part.

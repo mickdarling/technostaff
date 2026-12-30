@@ -135,6 +135,7 @@ python3 -m pytest         # the tests, about 3 minutes
 | `thermal.py` | Heat from the computer to the room: fins, shaft, touch temperature, joint strength |
 | `thermal_figures.py`, `thermal_tables.py` | The pictures and tables of the radiator document |
 | `turret.py`, `turret_figures.py` | Sensors round a turning diverter: paths, smear, stepping, thermal windows |
+| `strobe.py` | A pulsed laser flash for the eye camera: light, Class 1 limits, spinning and still mirrors |
 | `balance.py`, `balance_figures.py` | The legless staff: falling, catching, gyroscopes, flywheel rims, bending |
 | `parallax.py`, `parallax_figures.py` | Drawing for a moving eye: projection, warp, delay, corners, one shared view |
 | `split_room.py` | Which wall belongs to whose eyes, what happens when gazes meet, and a mask for every eye |

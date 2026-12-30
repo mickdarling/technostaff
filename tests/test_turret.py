@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from sim import strobe, turret_figures
 from sim import turret as t
 from sim.__main__ import main
 from sim.demo import finite, rounded
@@ -21,7 +22,7 @@ BARE = Plate(D, thickness=1e-12)  # the coating alone
 
 
 def test_committed_numbers_match_the_code():
-    assert difference(REPORT, json.loads(json.dumps(rounded(finite(t.report()))))) is None
+    assert difference(REPORT, json.loads(json.dumps(rounded(finite(turret_figures.report()))))) is None
 
 
 # --- one viewpoint --------------------------------------------------------------------------------
@@ -145,6 +146,76 @@ def test_colour_wheel_disc_by_turning_it():
         got = t.disc_wheel(hub)
         assert got["clean_share"] == pytest.approx(clean / count, abs=0.002)
         assert got["diameter"] == pytest.approx(2 * max(math.hypot(*c) for c in corners))
+
+
+# --- a laser flash (issue #5) ----------------------------------------------------------------------
+
+def test_module_beam_by_adding_up_small_squares():
+    a, b = (math.tan(0.5 * x) for x in strobe.MODULE_FIELD)
+    n, total = 200, 0.0
+    for i in range(n):
+        for j in range(n):
+            x, y = a * (2 * (i + 0.5) / n - 1), b * (2 * (j + 0.5) / n - 1)
+            total += 4 * a * b / n**2 / (1 + x * x + y * y) ** 1.5
+    assert strobe.pyramid(*strobe.MODULE_FIELD) == pytest.approx(total, rel=1e-3)
+    # All of the light that lands in the beam, put back together.
+    assert strobe.intensity() * total == pytest.approx(4.22 * 0.80 * 0.81, rel=1e-3)
+
+
+@pytest.mark.parametrize("rpm", [300, 1800, 7200])
+def test_a_spinning_mirror_needs_todays_light_in_less_time(rpm):
+    got = strobe.spinning(rpm)
+    assert got["modules"] * strobe.intensity() * got["flash_us"] * 1e-6 == pytest.approx(2e-3)  # J/sr
+    assert t.smear(rpm, 1e-6 * got["flash_us"]) == pytest.approx(0.5)
+    assert got["head_moves_m"] == pytest.approx(1.4 * 60 / rpm)
+    assert got["looks_per_s"] * got["modules"] ** -1 == pytest.approx(5 / strobe.spinning(300)["modules"])
+
+
+def test_enough_looks_and_few_enough_modules_never_meet():
+    for rpm in range(100, 10000, 100):
+        got = strobe.spinning(rpm)
+        assert got["looks_per_s"] < 60 or got["modules"] > 500
+
+
+def test_class1_share_by_hand():
+    """A short flash from one broad face: 0.77 uJ times 3.33 for size, doubled for 850 nm, times 0.4 for repeats."""
+    strength, seconds = 100.0, 1e-6  # W/sr, s
+    into_pupil = strength * seconds * math.pi * 3.5**2 / 100**2
+    counted = into_pupil * (math.pi / 4 * 0.5**2) / 2.1**2  # a 0.5 mm disc of the 2.1 mm square
+    limit = 7.7e-8 * 1.995 * (5 / 1.5) * 0.4
+    got = strobe.class1_share(strength, seconds, 120.0)
+    assert got["flash"] == pytest.approx(counted / limit, rel=0.01)
+    assert got["pupil_uj"] == pytest.approx(1e6 * into_pupil, rel=1e-3)
+    steady = 7e-4 * 1.995 * 14 * (10 * 10 ** (19.5 / 98.5)) ** -0.25
+    assert got["average"] == pytest.approx(into_pupil * 120 / steady, rel=0.01)
+
+
+def test_the_same_light_from_a_point_would_not_be_safe():
+    """The broad face is what makes it safe: from 0.1 mm the flash at 300 rpm would be far over."""
+    got = strobe.spinning(300)
+    everything = strobe.intensity(got["modules"])
+    assert strobe.class1_share(everything, 1e-6 * got["flash_us"], 5.0, face=1e-4)["flash"] > 5.0
+    assert got["class1_flash"] < 0.1
+
+
+def test_a_stuck_driver_reaches_the_limit_late():
+    strength = strobe.intensity(2)
+    late = strobe.stuck_on(strength, 2)
+
+    def share(seconds):
+        """One flash alone, so without the factor for repeats."""
+        return 0.2 * strobe.class1_share(strength, seconds, 0.0, modules=2)["flash"]
+
+    assert share(0.99 * late) < 1.0 < share(1.01 * late)
+    assert late > 1000 * strobe.still_flash()
+
+
+def test_a_still_mirror_with_two_modules():
+    got = strobe.still()
+    assert got["flash_us"] * 1e-6 * 120 == pytest.approx(strobe.MODULE_DUTY)
+    assert 4.0 < got["snr"] < got["snr_lamp"]
+    assert got["pan_deg_s"] / got["pan_lamp_deg_s"] == pytest.approx(got["room_light"])
+    assert got["lamp_5a_light"] < 0.1 < got["light"]  # the lamp cannot do the same trick
 
 
 # --- stepping -------------------------------------------------------------------------------------

@@ -323,6 +323,7 @@ def test_turret_prose_matches_the_model():
            for rpm in limit}
     wheel = TURRET["disc_wheel"]
     turning = [row for row in TURRET["bom"][2:]]
+    slow, fast, still = (*(TURRET["strobe"]["spinning"][k] for k in ("300", "7200")), TURRET["strobe"]["still"])
     quotes = (
         f"In Gen 1 that is {TURRET['stations'][0]['camera_to_plate_mm']:.1f} mm",
         f"slides the viewpoint by {TURRET['misaim']['1']['viewpoint']:.3f} mm",
@@ -364,6 +365,17 @@ def test_turret_prose_matches_the_model():
         f"Gen 2, the same | {TURRET['ring_mm']['gen2']:.0f} mm, where the projectors stack every "
         f"{TURRET['ring_mm']['gen2_pitch']:.0f} mm",
         f"about ${sum(r[1] for r in turning)} and {sum(r[3] for r in turning)} g",
+        f"some {math.ceil(slow['modules'])} small laser modules", f"costs some ${round(slow['usd'], -1):.0f}",
+        f"one flash is {100 * slow['class1_flash']:.0f}% of the Class 1 limit",
+        f"a walking head moves {slow['head_moves_m']:.2f} m between two looks",
+        f"the flash may last {fast['flash_us']:.2f} µs and takes {math.ceil(fast['modules']):,} modules",
+        f"smear by {TURRET['strobe']['colour_smear_300']:.0f} pixels",
+        f"give {100 * still['light']:.0f}% of today's light in a flash of {still['flash_us']:.0f} µs",
+        f"faster than {still['pan_lamp_deg_s']:.0f}° per second. The short one allows {still['pan_deg_s']:.0f}°",
+        f"{still['room_light']:.0f} times less room light",
+        f"ratio of {still['snr']:.1f} instead of {still['snr_lamp']:.1f}",
+        f"{100 * still['class1_flash']:.0f}% of the limit for one flash, {100 * still['class1_average']:.0f}% for the "
+        f"average, and a driver that sticks on needs {still['stuck_ms'] / 1e3:.1f} s",
     )
     assert [q for q in quotes if q not in text] == []
 

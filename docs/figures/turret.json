@@ -630,5 +630,137 @@
       "estimate",
       20
     ]
-  ]
+  ],
+  "strobe": {
+    "module": {
+      "watts": 4.22,
+      "w_per_sr": 4.007,
+      "field_sr": 0.6824,
+      "usd": 6.0
+    },
+    "needed_mj_per_sr": 2.0,
+    "spinning": {
+      "300": {
+        "looks_per_s": 5.0,
+        "blind_ms": 200.0,
+        "head_moves_m": 0.28,
+        "flash_us": 9.766,
+        "modules": 51.11,
+        "peak_w": 215.7,
+        "usd": 306.7,
+        "class1_flash": 0.04131,
+        "class1_average": 0.003922
+      },
+      "600": {
+        "looks_per_s": 10.0,
+        "blind_ms": 100.0,
+        "head_moves_m": 0.14,
+        "flash_us": 4.883,
+        "modules": 102.2,
+        "peak_w": 431.4,
+        "usd": 613.3,
+        "class1_flash": 0.0164,
+        "class1_average": 0.007845
+      },
+      "1800": {
+        "looks_per_s": 30.0,
+        "blind_ms": 33.33,
+        "head_moves_m": 0.04667,
+        "flash_us": 1.628,
+        "modules": 306.7,
+        "peak_w": 1294.0,
+        "usd": 1840.0,
+        "class1_flash": 0.005449,
+        "class1_average": 0.02353
+      },
+      "3600": {
+        "looks_per_s": 60.0,
+        "blind_ms": 16.67,
+        "head_moves_m": 0.02333,
+        "flash_us": 0.8138,
+        "modules": 613.3,
+        "peak_w": 2588.0,
+        "usd": 3680.0,
+        "class1_flash": 0.002729,
+        "class1_average": 0.04707
+      },
+      "7200": {
+        "looks_per_s": 120.0,
+        "blind_ms": 8.333,
+        "head_moves_m": 0.01167,
+        "flash_us": 0.4069,
+        "modules": 1227.0,
+        "peak_w": 5176.0,
+        "usd": 7360.0,
+        "class1_flash": 0.001363,
+        "class1_average": 0.09414
+      }
+    },
+    "colour_smear_300": 853.3,
+    "still": {
+      "flash_us": 166.7,
+      "light": 0.6678,
+      "snr": 5.605,
+      "snr_lamp": 7.14,
+      "pan_deg_s": 105.5,
+      "pan_lamp_deg_s": 8.789,
+      "room_light": 12.0,
+      "optical_w": 0.1688,
+      "class1_flash": 0.08378,
+      "class1_average": 0.06287,
+      "stuck_ms": 2585.0,
+      "lamp_5a_flash_us": 33.33,
+      "lamp_5a_light": 0.08333
+    },
+    "options": {
+      "Mirror stands still, today's lamp": {
+        "looks": 120.0,
+        "flash_us": 2000.0,
+        "smear": 0.0,
+        "snr": 7.14,
+        "modules": 0,
+        "places": 1
+      },
+      "Mirror stands still, laser flash": {
+        "looks": 120.0,
+        "flash_us": 166.7,
+        "smear": 0.0,
+        "snr": 5.605,
+        "modules": 2,
+        "places": 1
+      },
+      "Disc turning in its own plane": {
+        "looks": 60.0,
+        "flash_us": 2000.0,
+        "smear": 0.0,
+        "snr": 7.14,
+        "modules": 0,
+        "places": 1
+      },
+      "45\u00b0 mirror spinning at 300 rpm, laser flash": {
+        "looks": 5.0,
+        "flash_us": 9.766,
+        "smear": 0.5,
+        "snr": 7.14,
+        "modules": 52,
+        "places": 4
+      },
+      "45\u00b0 mirror spinning at 600 rpm, laser flash": {
+        "looks": 10.0,
+        "flash_us": 4.883,
+        "smear": 0.5,
+        "snr": 7.14,
+        "modules": 103,
+        "places": 4
+      },
+      "45\u00b0 mirror spinning at 7,200 rpm, laser flash": {
+        "looks": 120.0,
+        "flash_us": 0.4069,
+        "smear": 0.5,
+        "snr": 7.14,
+        "modules": 1227,
+        "places": 4
+      }
+    }
+  }
 }
