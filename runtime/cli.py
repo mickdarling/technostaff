@@ -167,19 +167,23 @@ def mindscope(args: argparse.Namespace) -> int:
 
 
 def watch_board(args: argparse.Namespace) -> int:
+    from .heartbeat import SharedLine
     from .serial_line import SerialLine, watch
 
     if args.answer:
         print("PRETENDING that masks are made and nobody is near. Only with a resistor in place of the projector.",
               file=sys.stderr)
     try:
-        with SerialLine(args.port) as line:
+        with SharedLine(args.port) if args.helper else SerialLine(args.port) as line:
             node = SerialLine(args.node) if args.node else None
             try:
                 return watch(line, node, args.answer, args.seconds)
             finally:
                 if node:
                     node.close()
+                if isinstance(line, SharedLine) and line.timing():
+                    print("the heartbeat program: {answers} answers, slowest {slowest_ms:.1f} ms, longest time between "
+                          "two {longest_gap_ms:.1f} ms".format(**line.timing()))
     except KeyboardInterrupt:
         return 0
     except (OSError, ValueError) as e:
@@ -219,6 +223,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("port", help="the serial adapter on plug J8, for example /dev/ttyUSB0 or /dev/cu.usbserial-1")
     p.add_argument("--answer", action="store_true", help="stand in for the staff's computer. Never with a projector")
     p.add_argument("--node", metavar="PORT", help="a second adapter that stands in for the distance sensors")
+    p.add_argument("--helper", action="store_true", help="the heartbeat program has the line, and PORT is the memory "
+                   "it shares, usually /dev/shm/technostaff-heartbeat")
     p.add_argument("--seconds", type=float, help="stop by itself")
     p.set_defaults(do=watch_board)
     args = parser.parse_args(argv)

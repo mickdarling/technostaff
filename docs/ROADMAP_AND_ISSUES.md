@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved in Phase 8](#1-solved-in-phase-8) | 12 | — |
+| [1 Solved in Phase 8](#1-solved-in-phase-8) | 13 | — |
 | [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -49,6 +49,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#13](https://github.com/mickdarling/technostaff/issues/13) | No radio on the chosen computer, and a carbon tube round it | Wireless version of the module, antenna in the plastic camera ring |
 | [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,500 with tests, shipping and reserve; the staff weighs 4.36 kg |
 | [#48](https://github.com/mickdarling/technostaff/issues/48) | A spike could break the switch that turns the laser off | It stood 20 V behind a clamp that lets through 39 V. Now 40 V behind 24 V, and a test compares every part |
+| [#49](https://github.com/mickdarling/technostaff/issues/49) | The interlock counted the age of a repeated face mask twice | Light dropped out after 100 ms and not after the 150 ms that the design allows |
 
 ## 2 Bench gates
 
@@ -81,7 +82,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 | Issue | Problem | In a line |
 |---|---|---|
 | [#26](https://github.com/mickdarling/technostaff/issues/26) | The controller's own code has never run on the chip | The logic is tested; the registers, seven solder bridges and the timing are not |
-| [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | 15 ms of silence turns the laser off, and Linux may pause any program for longer |
+| [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | Written: a small real-time program that answers in its place. It has never run on the staff's computer |
 | [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | 12° for 100 ms cuts the laser; a walking stick swings more than that |
 | [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers have no program yet, and one encoder comes only from marketplaces | Pan and tilt on two B-G431B-ESC1 boards; pan encoder on three wires; tilt encoder MT6835 from eBay |
 | [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |

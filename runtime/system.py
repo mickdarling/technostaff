@@ -7,7 +7,8 @@ real one the three jobs have to be separate programs, because Linux may pause an
 * the pictures and masks, 60 times a second;
 * everything slow.
 
-The answer needs the number of the newest face mask, so the first job stops being accepted when the second one hangs.
+The first is written: ``runtime/heartbeat_c``, reached through ``heartbeat.SharedLine``. It passes on the number and the
+true age of the newest face mask, and orders black when the second has been silent for 50 ms.
 """
 from __future__ import annotations
 

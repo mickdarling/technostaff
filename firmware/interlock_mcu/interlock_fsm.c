@@ -183,6 +183,11 @@ static void read_sensors(ilk_t *s, const ilk_in_t *in) {
     }
 }
 
+static uint32_t mask_age(const ilk_t *s) {
+    uint32_t waited = age(s, s->mask_at);
+    return waited > 0xffffffu ? waited : waited + (s->mask_age > 0xffffu ? 0xffffu : s->mask_age);
+}
+
 static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
     if (age(s, s->challenge_at) >= 20) {
         s->last_challenge = s->challenge;
@@ -194,20 +199,18 @@ static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
     if (in->beat_answer != ilk_answer(s->challenge, in->mask_seq)
         && in->beat_answer != ilk_answer(s->last_challenge, in->mask_seq))
         return; /* a wrong answer counts as silence */
-    if (!s->beats || in->mask_seq != s->mask_seq) s->mask_at = s->now;
+    /* A mask seen before keeps the older of two ages: the one it has here, and the one the computer reports now. */
+    if (!s->beats || in->mask_seq != s->mask_seq || in->mask_age_ms > mask_age(s)) {
+        s->mask_at = s->now;
+        s->mask_age = in->mask_age_ms;
+    }
     s->mask_seq = in->mask_seq;
-    s->mask_age = in->mask_age_ms;
     s->beat_flags = in->beat_flags;
     s->beat_at = s->now;
     s->beats++;
 }
 
 /* --- judging them --------------------------------------------------------------------------------------- */
-
-static uint32_t mask_age(const ilk_t *s) {
-    uint32_t waited = age(s, s->mask_at);
-    return waited > 0xffffffu ? waited : waited + (s->mask_age > 0xffffu ? 0xffffu : s->mask_age);
-}
 
 /* Tests with a memory have to run every time, so all of them run before the first finding is returned. */
 static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {

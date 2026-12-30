@@ -30,16 +30,19 @@ class Rig:
         self.beating = self.masking = self.answering = True
         self.dark = False
         self.obeys = True  # goes black when light_ok drops
+        self.honest = False  # reports how old the mask has become, and not always 30 ms
+        self.mask_at = 0
 
     def tick(self, n: int = 1) -> None:
         b = self.board
         for _ in range(n):
             if b.now % 16 == 0 and self.masking:
-                self.mask += 1
+                self.mask, self.mask_at = self.mask + 1, b.now
             s = b.status
             if s and self.beating and b.now % 5 == 0:
                 challenge = s.challenge if self.answering else s.challenge ^ 1
-                b.to_board += link.heartbeat(b.now, challenge, self.mask, 0.030, dark=self.dark)
+                age = 0.030 + (b.now - self.mask_at) / 1000 * self.honest
+                b.to_board += link.heartbeat(b.now, challenge, self.mask, age, dark=self.dark)
             if s:
                 b.projector.lit = s.outs["light_ok"] and not self.dark or not self.obeys
             b.tick()
@@ -431,6 +434,18 @@ def test_a_repeated_heartbeat_does_not_keep_the_laser_on():
             rig.board.to_board += same
         rig.tick()
     assert rig.board.program.fault == "HEARTBEAT"
+
+
+@pytest.mark.parametrize("honest", [True, False])
+def test_a_mask_grows_old_at_the_speed_of_the_clock(honest):
+    """Once per millisecond: not twice when the computer counts too, and not never when it does not."""
+    rig = Rig().lit()
+    rig.honest = honest
+    rig.until(lambda b: b.now == rig.mask_at + 1, 40)
+    rig.masking = False
+    took = rig.until(lambda b: b.program.hold == "mask", 300)
+    limit = firmware.settings()["mask_ms"]["usual"]
+    assert limit - 30 - 6 <= took <= limit - 30 + 6
 
 
 def test_noise_on_the_line_neither_arms_nor_blocks():

@@ -180,6 +180,7 @@ Use 14.4 V with the limit at 0.5 A. **No battery yet.**
 4. Put a 27 Ω, 10 W resistor on the ring board's end of the laser supply, W09. It takes the projector's place for the whole stage.
 5. To arm without the staff's computer, add `--answer`, and `--node PORT` with a second adapter for the distance sensors. The laptop then pretends that nobody is near. **Only with the resistor in place.**
 6. A resistor does not scan. The board waits 15 seconds for light, with the supply on, then gives up with `NO_BEAM`. E7 and E8 fit into that time. For longer tests, such as E12, imitate the scan: shine an LED on each photodiode, switched at 50 kHz by a spare microcontroller.
+7. For E12, the staff's own computer answers. Run `make` and `sudo make install` in `runtime/heartbeat_c`, keep core 3 free as its service file says, and start `technostaff-heartbeat`. Then run `python3 -m runtime watch-board /dev/shm/technostaff-heartbeat --helper --answer --node PORT --seconds 3600`. At the end it prints the longest time between two answers. **15 ms is the limit; more than 10 ms is a warning.**
 
 ### Battery pack
 
@@ -221,7 +222,7 @@ Do them on the bench first, then again with everything in the shaft.
 | E9 | Interlock: every fault | Each row of the firmware's fault table that a hand can bring about. All of them latched? | yes | yes |
 | E10 | Interlock: wired gate | Try to arm with the cover off, then with the stop button in. Both proofs on the screen? | yes | yes |
 | E11 | Interlock: controller held in reset | Armed, then hold the reset button. Does the laser line go dead? | yes | yes |
-| E12 | Heartbeat under load | The computer at full load for an hour, laser line on the resistor. Heartbeat faults. *Linux may be too slow for 15 ms. If so, change the design, not the limit.* | 0 faults or less | yes |
+| E12 | Heartbeat under load | The heartbeat program answers the board. The computer at full load for an hour, laser line on the resistor. Heartbeat faults. *Linux may be too slow for 15 ms. If so, change the design, not the limit.* | 0 faults or less | yes |
 | E13 | Battery's own protection | Discharge through a load until the protection board cuts off. Voltage at that moment. | 9.6 to 10.8 V | yes |
 | E14 | Charge once, watched | A full charge on the dock with a thermometer on the pack. Hottest place. | 40 °C or less | yes |
 | E15 | Hot battery is refused | Warm the thermostat past 45 °C. Do the dock's pins go dead? | yes | yes |

@@ -12,6 +12,7 @@ python3 -m runtime run-mock --seconds 5        a reader and a walker in the room
 python3 -m runtime bench-protocol              the hand tests with their pass marks
 python3 -m runtime mindscope                   the operator's screen
 python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks
+make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
 ```
 
 Profile and bench results go to `out/runtime`; `--store FOLDER` before the command changes that. `--seed N` gives another
@@ -24,6 +25,7 @@ staff, with other building errors, sway and noise.
 | `board.py`, `firmware.py` | The simulated interlock board. It runs the real C program from `firmware/interlock_mcu` |
 | `link.py` | Messages between the computer and the board |
 | `serial_line.py` | The real serial port, and the bench tool that watches the board through it |
+| `heartbeat.py`, `heartbeat_c/` | A small C program that answers the board while the main loop is busy, and the memory they share |
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
 | `calibration_pipeline.py` | Start-up test, room scan, solution, stored profile. A profile that is damaged, old, simulated or from another staff is refused |
@@ -37,7 +39,9 @@ staff, with other building errors, sway and noise.
 - **It is not fast enough for the real staff.** Python takes about 25 ms for one picture on a laptop's slow cores, and a
   picture is due every 16.7 ms. `projection_engine.py` says what to compute, and is the reference for the version in C++ and
   shaders. `to_json` writes exactly what that version has to receive.
-- **One loop here, three programs there.** Linux may pause any program for longer than the 15 ms that the board waits. The
-  answer to the board needs a program of its own with real-time priority. Whether that is enough is bench test E12.
+- **One loop here, three programs there.** Linux may pause any program for longer than the 15 ms that the board waits. So
+  the answer to the board has [a program of its own](heartbeat_c/main.c) with real-time priority. In the simulation it
+  carries the light through a pause of 40 ms that would otherwise cut the laser. On the staff's computer it has never run;
+  that is bench test E12. Pictures and slow work still share one loop.
 - **It draws no scene.** Each picture is a list: which view, which matrix, how bright, for each tile. What is shown there
   comes from a scene program that does not exist yet.

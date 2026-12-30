@@ -178,9 +178,9 @@ def _steps() -> list[Step]:
         "on the screen?", "confirm")
     add("E11", 2, "Interlock: controller held in reset", "Armed, then hold the reset button. Does the "
         "laser line go dead?", "confirm")
-    add("E12", 2, "Heartbeat under load", "The computer at full load for an hour, laser line on the resistor. "
-        "Heartbeat faults.", "number", "faults", None, 0, why="Linux may be too slow for 15 ms. If so, "
-        "change the design, not the limit")
+    add("E12", 2, "Heartbeat under load", "The heartbeat program answers the board. The computer at full load for an "
+        "hour, laser line on the resistor. Heartbeat faults.", "number", "faults", None, 0, why="Linux may be too slow "
+        "for 15 ms. If so, change the design, not the limit")
     add("E13", 2, "Battery's own protection", "Discharge through a load until the protection board cuts off. Voltage "
         "at that moment.", "number", "V", 9.6, 10.8)
     add("E14", 2, "Charge once, watched", "A full charge on the dock with a thermometer on the pack. Hottest place.",

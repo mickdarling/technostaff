@@ -1,0 +1,22 @@
+# Never tried on the staff's computer. Core 3 is kept free for it by "isolcpus=3" in /boot/firmware/cmdline.txt.
+[Unit]
+Description=Answers the laser interlock board of the staff
+StartLimitIntervalSec=0
+# At shutdown it has to go last. Two seconds after the last answer the board takes the computer's supply away.
+DefaultDependencies=no
+After=sysinit.target
+
+[Service]
+ExecStart=/usr/local/bin/technostaff-heartbeat /dev/ttyAMA0 /dev/shm/technostaff-heartbeat --cpu 3 --real-time
+User=staff
+Group=dialout
+UMask=0077
+AmbientCapabilities=CAP_SYS_NICE CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_SYS_NICE CAP_IPC_LOCK
+LimitRTPRIO=80
+LimitMEMLOCK=infinity
+Restart=always
+RestartSec=0.1
+
+[Install]
+WantedBy=multi-user.target

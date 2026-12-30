@@ -76,9 +76,17 @@ One gap is known. If the key's *arm* contact welds, turning the key back to *run
 
 ## The computer's part
 
-Every 5 ms the board sends its state and a number. The computer has to answer with a sum made from that number and the count of face masks computed so far. A program that hangs, or a last message sent again and again, cannot do that. After 15 ms without a right answer the laser is off.
+Every 5 ms the board sends its state and a number. The computer has to answer with a sum made from that number and the count of face masks computed so far. A last message sent again and again cannot do that. After 15 ms without a right answer the laser is off.
 
-Linux is not a real-time system. Whether it can answer every 5 ms under full load has to be measured.
+Linux is not a real-time system and may pause a large program for longer than 15 ms. So a [small program](../../runtime/heartbeat_c/heartbeat.h) gives the answers, with priority over everything else and a processor core to itself. It does not hide a picture program that hangs:
+
+- It makes up no masks. It passes on the number and the true age of the last one.
+- When the picture program has written nothing for 50 ms, it orders black.
+- If the picture does not go black within 70 ms, the laser is cut. That is 120 ms after the hang.
+
+**The price:** without the small program, a hang would cut the laser after 15 ms. With it, the mask on the wall can be up to 220 ms old when the light goes, counted from its camera frame: 150 ms until the board orders black, 70 ms to obey. That is the limit for every other delay too.
+
+It has run on a desktop computer against the simulated board, never on the staff's. Whether it keeps up for an hour at full load is bench test E12.
 
 ## Settings
 
