@@ -222,7 +222,7 @@ def test_someone_in_front_of_the_projector_keeps_both_eyes_dark(traits):
         assert max(f.picture.data) == 255  # and the rest of the picture is still there
     assert hidden == 420
     # What it costs to stand in the beam, half way to the wall: with a webcam nearly the whole picture.
-    assert 0.75 < worst < 0.90 if traits is wt.WEBCAM else 0.30 < worst < 0.45
+    assert 0.75 < worst < 0.90 if traits is wt.WEBCAM else 0.40 < worst < 0.55
 
 
 def test_a_new_viewer_does_not_make_the_picture_jump():

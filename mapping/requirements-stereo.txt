@@ -1,0 +1,7 @@
+# Only for a RealSense D455 as the eye camera ("tracker": "stereo camera"). Two webcams need nothing from here.
+# There are ready-made files for Linux and Windows, none for the Mac. On Linux it also wants the system's libusb:
+#   apt install libusb-1.0-0
+# Exact versions, looked at on 2026-12-30 and not yet tried with a real camera. Licences: docs/THIRD_PARTY_LICENSES.md
+numpy==2.4.6
+opencv-contrib-python==5.1.0.95
+pyrealsense2==2.59.2.11152

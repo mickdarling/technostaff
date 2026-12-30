@@ -424,6 +424,9 @@ def doctor(rig_file: Path, gear: Gear, say: steps.Say = print, display: int | No
     if rig and rig.finder == "mediapipe":
         line(importlib.util.find_spec("mediapipe") is not None, "MediaPipe (mapping/requirements-faces.txt)")
         line(isolation() is not None, "a way to cut MediaPipe off from the network")
+    if rig and "stereo camera" in (rig.tracker, rig.guard):
+        line(importlib.util.find_spec("pyrealsense2") is not None, "the stereo camera's library "
+             "(mapping/requirements-stereo.txt; there is none for the Mac)")
     line(True if shutil.which("ffmpeg") else None, "ffmpeg, only for --film")
     found = gear.displays()
     for d in found:

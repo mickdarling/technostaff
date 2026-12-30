@@ -36,6 +36,8 @@ Two rules keep this simple:
 | Fill the projector, read keys | OpenCV window | Pictures into a folder, a film, or OSC |
 | Find the projector among the displays | macOS's own library, `xrandr` on Linux | `--display N` |
 | Find faces across a room | OpenCV with YuNet | MediaPipe, or eyes by OSC from any tracker |
+| Two-lens camera that knows its own calibration | RealSense's library, `pyrealsense2` | Two webcams side by side, `webcam pair` |
+| Distance from two pictures | our own | The size of the face |
 | Find irises, close up | MediaPipe | The turn of the head stands in for the gaze |
 | Marks on the wall | OpenCV's ArUco tags | Four corners by arrow keys (`align`) |
 | Stripe patterns, decoding, wall and corner finding, mesh | our own | — |
@@ -55,6 +57,7 @@ Each licence was read from its file and each project's activity checked on 2026-
 | MediaPipe | 38,453 | 2026-12-30 | Apache-2.0 |
 | NumPy | 33,793 | 2026-12-30 | BSD-3-Clause |
 | Open3D | 14,415 | 2026-12-13 | MIT |
+| librealsense | about 9,200 | 2026-11-15, a release | Apache-2.0 |
 
 Small or unlicensed projects were read for ideas at most. No code came from them.
 
@@ -76,7 +79,17 @@ One public-domain portrait was drawn at known places in a simulated webcam pictu
 - **Distance is off by a few per cent because faces differ.** `stand` measures yours and removes most of it.
 - **The portrait seemed to nod by 17°** although it looks straight ahead. So the turn of a head is a poor guide to the gaze until you have looked at the cross once (key `c`).
 
-What that does to the window, in simulation: someone who walks about at 1 m/s is placed within 10 cm by a 30 Hz webcam, 95% of the time, and within 9 cm by a 60 Hz one. Without the guess ahead the first would be 15 cm. An infrared stereo camera would do it within 4 cm.
+**Two cameras get the distance without knowing the face** ([`mapping/stereo.py`](../mapping/stereo.py)). The same portrait, enlarged to a head with pupils 68 mm apart, was drawn into both pictures and found by YuNet:
+
+| | Pictures | Distance jitters by | Steadily off by |
+|---|---|---|---|
+| One webcam | 1920 × 1080 | 1.3 to 3.5% | 8%, until `stand` has measured you |
+| Two webcams, 0.5 m apart | 1280 × 720 | 0.3 to 0.6% up to 5 m | under 2% |
+| RealSense D455, 95 mm apart | 848 × 480 | 0.9 to 1.6% up to 3 m, 2.2 to 2.6% at 4 m, **nobody found at 5 m** | under 2% |
+
+Two pictures take 9 to 10 ms on this Mac, and 40 to 60 ms while it is busy with other work. If one camera loses you, the other carries on with the size of your head. If the two pictures are exchanged, or a camera has been knocked, the demo notices and stops.
+
+What that does to the window, in simulation: someone who walks about at 1 m/s is placed within 10 cm by a 30 Hz webcam, 95% of the time, and within 9 cm by a 60 Hz one. Without the guess ahead the first would be 15 cm. A stereo camera at 90 Hz would do it within 6 cm.
 
 ## 5. Connecting other programs
 
@@ -111,6 +124,7 @@ And port 9001 listens for `/technostaff/eyes person age rx ry rz lx ly lz [gx gy
 | [RoomAlive](https://github.com/microsoft/RoomAliveToolkit) | MIT | The nearest thing to this project. Unmaintained since 2022, and needs Kinect cameras |
 | [procam-calibration](https://github.com/kamino410/procam-calibration) | MIT | Does our scan with a printed chessboard. Unmaintained since 2022 |
 | single-shot-pro-cam-calib | **research only, no commercial use** | Not touched |
+| [depthai](https://pypi.org/project/depthai/), for the Luxonis OAK-D Pro | MIT, but **parts of the package are proprietary**, and its firmware may run only on Luxonis hardware | The better camera on paper: 120 Hz and its own rated lamp. 370 stars, and it reports usage unless told not to. Using it would be an exception to this project's rule, and that is Mick's to make |
 | pygame-ce | **LGPL** | OpenCV's window does the job |
 | [python-osc](https://github.com/attwad/python-osc) | public domain | Sixty lines of our own do it |
 | [moderngl](https://github.com/moderngl/moderngl) with [GLFW](https://github.com/glfw/glfw) | MIT, zlib | **The likely next one,** for drawing on the graphics card |
@@ -122,4 +136,5 @@ And port 9001 listens for `/technostaff/eyes person age rx ry rz lx ly lz [gx gy
 - **Drawing is on the processor.** A full-size picture took about 75 ms on a busy laptop-class machine, so the demo draws 720 lines and lets the projector enlarge them.
 - **Holding a webcam's exposure** depends on the camera and the system. On a Mac it is untested.
 - **The Linux side** has been read and is tested by CI, but no Linux machine with a projector has run it.
+- **The stereo camera's driver has never met a camera.** It was written from the maker's headers. Its library's file names no address to report to. Its traffic was not watched.
 - **Versions move.** These are right for 2026-12-30. The pins do not change by themselves, so neither do security fixes arrive by themselves.

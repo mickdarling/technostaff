@@ -164,6 +164,35 @@ def test_what_is_not_known_is_said(rig):
     assert "delays" not in text and "align" not in text
 
 
+# --- two eye cameras -------------------------------------------------------------------------------------------
+
+def test_a_pair_of_webcams_needs_to_be_told_about_the_second():
+    rig = DemoRig(tracker="webcam pair")
+    assert len(rig.mistakes()) == 1 and "second" in rig.mistakes()[0]
+    rig.eye_camera["second"] = {"index": 1, "at": [1.4, 0.4, -0.2]}
+    assert rig.mistakes() == []
+    rig.guard = "webcam pair"
+    assert "room_camera" in rig.mistakes()[0]
+    assert DemoRig(tracker="stereo camera").mistakes() == []  # that one is a single box
+
+
+def test_the_second_camera_is_like_the_first_in_all_it_does_not_say():
+    rig = DemoRig(tracker="webcam pair")
+    rig.eye_camera |= {"second": {"index": 1, "at": [1.4, 0.4, -0.2]}, "axes": [[1, 0, 0], [0, 0, -1], [0, -1, 0]],
+                       "lens": {}}
+    other = rig.second(rig.eye_camera)
+    assert (other["width"], other["field"], other["index"]) == (1280, 78.0, 1)
+    assert other["toward"] == rig.eye_camera["toward"] and "axes" not in other and "lens" not in other
+    assert rig.second({**rig.eye_camera, "second": {"axes": [[1, 0, 0]]}})["axes"] == [[1, 0, 0]]
+
+
+def test_a_camera_that_says_when_it_looked_needs_no_margin():
+    plain, told = DemoRig(tracker="infrared"), DemoRig(tracker="stereo camera", camera_delay=0.09)
+    assert plain.delay() == pytest.approx(wt.INFRARED.delay + dr.UNMEASURED)
+    assert told.delay() == wt.STEREO.delay  # and what was once measured for a webcam does not count
+    assert "with 30 ms on top" in " ".join(plain.cautions()) and "on top" not in " ".join(told.cautions())
+
+
 # --- another tracker is one word ------------------------------------------------------------------------------
 
 def test_from_a_webcam_to_an_infrared_tracker_is_one_word(tmp_path):

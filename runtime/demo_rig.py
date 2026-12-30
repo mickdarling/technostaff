@@ -24,7 +24,7 @@ from mapping.lens import Beam, Lens, View
 from mapping.projector_output import OffAxisRenderer, Show
 from mapping.scene import living_room
 from mapping.structured_light_live import rectangle
-from mapping.webcam_eye_tracker import SPAN, TRACKERS, EyeTrackerBackend, Traits
+from mapping.webcam_eye_tracker import SPAN, TELLS_WHEN, TRACKERS, EyeTrackerBackend, Traits
 from sim.parallax import Wall
 from sim.vec import Vec, sub, unit
 
@@ -82,7 +82,8 @@ LARGE_PROJECTOR = Projector("XGIMI TITAN Noir Max", 3840, 2160, 0.98, 0.85, 5105
 C920 = Camera("Logitech C920x", 1280, 720, 30.0, 78.0)
 C922 = Camera("Logitech C922", 1280, 720, 60.0, 78.0)
 B0332 = Camera("Arducam B0332", 1280, 800, 100.0, 79.1)  # 70 degrees across
-D455F = Camera("RealSense D455f", 1280, 800, 60.0, 96.5)  # 87 degrees across; its colour camera
+D455 = Camera("RealSense D455", 1280, 800, 30.0, 96.5)  # 87 degrees across; its colour camera
+D455_PAIR = Camera("RealSense D455, its two grey cameras", 848, 480, 90.0, 95.0)  # 87 degrees across as well
 
 
 @dataclass(frozen=True)
@@ -106,8 +107,8 @@ TIERS = {
                   "webcam 60", 1.7, 1.00, False, 120),
     "medium": Tier("medium", "a careful bench for the Gen 1 staff: short throw, faster camera", MEDIUM_PROJECTOR, B0332,
                    B0332, "global shutter", 2.2, 1.05, False, 180),
-    "large": Tier("large", "bright, 4K, tracked at 120 Hz, ready for a film camera", LARGE_PROJECTOR, D455F,
-                  D455F, "infrared", 3.4, 0.45, True, 480),
+    "large": Tier("large", "bright, 4K, tracked by two lenses at 90 Hz, ready for a film camera", LARGE_PROJECTOR, D455,
+                  D455_PAIR, "stereo camera", 3.4, 0.45, True, 480),
 }
 PROJECTORS = {p.name: p for p in (SMALL_PROJECTOR, MEDIUM_PROJECTOR, LARGE_PROJECTOR)}
 
@@ -217,6 +218,10 @@ class DemoRig:
             out.append(f"steer must be one of {', '.join(MODES)}")
         if self.guard not in (None, *TRACKERS):
             out.append(f"guard must be null or one of {', '.join(TRACKERS)}")
+        for user, name, camera in (("tracker", self.tracker, "eye_camera"), ("guard", self.guard, "room_camera")):
+            if name == "webcam pair" and not {"index", "at"} <= set(getattr(self, camera).get("second", ())):
+                out.append(f'{user} is a webcam pair, so {camera} needs a "second": {{"index": 1, "at": [...], '
+                           '"toward": [...]}')
         if self.finder not in ("yunet", "mediapipe"):
             out.append("finder must be yunet or mediapipe")
         if self.custom is None and self.projector not in PROJECTORS:
@@ -262,12 +267,18 @@ class DemoRig:
         if p.hazard in ("RG2", "Class 2"):
             out.append("do not stare into the lens, and keep small children out of the beam: the dark patch is a "
                        "comfort, not a protection")
+        used = {"eye_camera": self.tracker, "room_camera": self.guard}
+        for camera, name in used.items():
+            if name == "stereo camera" and "device" not in getattr(self, camera):
+                out.append(f'{camera} has no "device": if two RealSense cameras are plugged in, write its serial '
+                           "number there, or the first one found is taken")
         if self.guard is None:
             out.append("no camera looks along the beam, so nothing goes dark for someone who steps in front of the "
                        "projector and looks back at it. Stay behind the projector, or leave the room camera beside it "
                        "and name a tracker under guard")
-        if self.camera_delay is None or self.projector_lag is None:
-            out.append(f"delays are assumed, with {1e3 * UNMEASURED:.0f} ms on top. Run lag to measure them")
+        if self.projector_lag is None or (self.camera_delay is None and self.tracker not in TELLS_WHEN):
+            margin = "" if self.tracker in TELLS_WHEN else f", with {1e3 * UNMEASURED:.0f} ms on top"
+            out.append(f"delays are assumed{margin}. Run lag to measure them")
         if self.to_pixel is None:
             out.append("the picture has not been fitted to the marks yet. Run align or scan")
         return out
@@ -306,6 +317,12 @@ class DemoRig:
             return View(lens, at, (r, d, f))
         return View.toward(lens, at, placed(camera["toward"]))
 
+    def second(self, camera: dict[str, Any]) -> dict[str, Any]:
+        """The other camera of a pair of webcams. What it does not say about itself is as with the first."""
+        own = ("index", "at", "toward", "axes", "lens", "second")
+        toward = {} if "axes" in camera["second"] else {"toward": camera.get("toward", self.sofa)}
+        return {**{k: v for k, v in camera.items() if k not in own}, **toward, **camera["second"]}
+
     def traits(self) -> Traits:
         from dataclasses import replace
 
@@ -313,7 +330,9 @@ class DemoRig:
         return replace(t, delay=self.delay())
 
     def delay(self) -> float:
-        """Of the eye camera: measured, or assumed with a margin."""
+        """Of the eye camera: measured, or assumed with a margin. Some cameras say themselves when they looked."""
+        if self.tracker in TELLS_WHEN:
+            return TRACKERS[self.tracker].delay
         return self.camera_delay if self.camera_delay is not None else TRACKERS[self.tracker].delay + UNMEASURED
 
     def renderer(self, backend: str | None = None) -> OffAxisRenderer:

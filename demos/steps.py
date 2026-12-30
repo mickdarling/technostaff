@@ -23,7 +23,7 @@ from mapping.webcam_eye_tracker import HEAD, SPAN, camera_from_spots, solve_head
 from runtime.demo_rig import DemoRig, camera_entry, placed
 from sim.vec import Vec, add, norm, scale
 
-from .gear import Gear, Screen
+from .gear import Gear, Screen, eye_cameras
 
 Say = Callable[[str], None]
 
@@ -227,7 +227,9 @@ def lag(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, seconds: flo
     p = rig.the_projector()
     size = (320, 180)
     dark, bright = Raster(*size), Raster(*size, fill=(255, 255, 255))
-    camera = gear.camera(rig.eye_camera)
+    camera, *others = (c for c, _ in eye_cameras(rig, gear))
+    for other in others:
+        other.close()
     try:
         camera.hold_exposure(1 / 100)
         say("The eye camera must see the projected picture now. Turn it to the wall and back again afterwards.")
@@ -253,6 +255,9 @@ def lag(rig: DemoRig, screen: Screen, gear: Gear, say: Say = print, seconds: flo
     if fits < 0.7:
         raise ValueError(f"the flicker was seen too faintly to be measured (fit {fits:.2f} of 1). Darken the room, "
                          "and let the picture fill the camera's view")
+    if getattr(camera, "exposed", False):  # it says when it looked, so all of this is the projector's
+        rig.projector_lag = round(max(0.002, whole), 4)
+        return whole, fits
     # The camera's picture reaches the program ``delay`` after the middle of its exposure.
     rig.projector_lag = round(p.lag, 4)
     rig.camera_delay = round(max(0.002, whole - p.lag), 4)
@@ -287,10 +292,9 @@ def stand(rig: DemoRig, spots: Sequence[Vec], screen: Screen | None, gear: Gear,
 
     ``spots`` say where the middle between the eyes is, in the room's axes.
     """
-    finder = gear.finder(rig.finder)
-    guess = rig.view(rig.eye_camera)
-    camera = gear.camera(rig.eye_camera)
-    pairs = []
+    cameras = eye_cameras(rig, gear)
+    finders = [gear.finder(rig.finder) for _ in cameras]
+    pairs: list[list[tuple[Vec, Vec]]] = [[] for _ in cameras]
     try:
         for k, spot in enumerate(spots):
             say(f"Place {k + 1} of {len(spots)}: {spot[0]:.2f} m to the right of the lower left mark, {-spot[1]:.2f} m "
@@ -301,33 +305,45 @@ def stand(rig: DemoRig, spots: Sequence[Vec], screen: Screen | None, gear: Gear,
                 write(sign, "LOOK AT THE CAMERA", 80, 160, 3, (255, 255, 255))
                 screen.show(sign)
             gear.wait(pause)
-            seen: list[Vec] = []
+            seen: list[list[Vec]] = [[] for _ in cameras]
             for _ in range(4 * looks):
-                picture = camera.read()[1]
-                faces = finder(picture)
-                if len(faces) == 1:
-                    lens = guess.lens.scaled(picture.width, picture.height)
-                    pose = solve_head(lens, faces[0], 1e-3 * rig.pupils)
-                    if pose is not None and pose.error < 5.0:
-                        seen.append(scale(add(pose.place(HEAD["right eye"]), pose.place(HEAD["left eye"])), 0.5))
-                if len(seen) >= looks:
+                for (camera, guess), finder, places in zip(cameras, finders, seen):
+                    picture = camera.read()[1]
+                    faces = finder(picture)
+                    if len(faces) == 1:
+                        lens = guess.lens.scaled(picture.width, picture.height)
+                        pose = solve_head(lens, faces[0], 1e-3 * rig.pupils)
+                        if pose is not None and pose.error < 5.0:
+                            places.append(scale(add(pose.place(HEAD["right eye"]), pose.place(HEAD["left eye"])), 0.5))
+                if all(len(places) >= looks for places in seen):
                     break
-            if len(seen) < looks:
-                raise ValueError(f"at place {k + 1} no single face was seen for long enough. More light on the face?")
-            middle = sorted(seen, key=norm)[len(seen) // 2]
-            pairs.append((middle, spot))
+            for j, places in enumerate(seen):
+                if len(places) < looks:
+                    which = f" by camera {j + 1}" if len(cameras) > 1 else ""
+                    raise ValueError(f"at place {k + 1} no single face was seen{which} for long enough. More light on "
+                                     "the face?")
+                pairs[j].append((sorted(places, key=norm)[len(places) // 2], spot))
     finally:
-        camera.close()
-        if hasattr(finder, "close"):
-            finder.close()
-    view, size, worst = camera_from_spots(guess, pairs)
-    pupils = rig.pupils * size
+        for camera, _ in cameras:
+            camera.close()
+        for finder in finders:
+            if hasattr(finder, "close"):
+                finder.close()
+    found = [camera_from_spots(guess, mine) for (_, guess), mine in zip(cameras, pairs)]
+    sizes = [size for _, size, _ in found]
+    if max(sizes) > 1.05 * min(sizes):
+        raise ValueError(f"the two cameras' distances differ by {100 * (max(sizes) / min(sizes) - 1):.0f} %. Are their "
+                         "places right, and their angles of view?")
+    pupils = rig.pupils * sum(sizes) / len(sizes)
     if not 50.0 <= pupils <= 75.0:
         raise ValueError(f"these places would need pupils {pupils:.0f} mm apart (usual is {1e3 * SPAN:.0f}). Is the "
                          "camera's place right, and its angle of view?")
-    rig.eye_camera = {**rig.eye_camera, **camera_entry(view)}
+    # A camera that knows its own lens keeps that to itself, so only its place is written down.
+    rig.eye_camera = {**rig.eye_camera, **camera_entry(found[0][0])}
+    if len(found) > 1:
+        rig.eye_camera["second"] = {**rig.eye_camera["second"], **camera_entry(found[1][0])}
     rig.pupils = round(pupils, 1)
-    return worst
+    return max(worst for _, _, worst in found)
 
 
 def save_mesh(mesh: sl.Mesh, path: Path, tidy: bool = False) -> sl.Mesh:

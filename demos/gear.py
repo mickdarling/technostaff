@@ -13,8 +13,18 @@ from mapping.adapters.displays import Display, displays, projector_among
 from mapping.homography import Point
 from mapping.lens import Beam, View
 from mapping.raster import Raster
+from mapping.stereo import First, PairSource, Together
 from mapping.synthetic import FakeCamera, FakeRoom, FakeScreen, Surface
-from mapping.webcam_eye_tracker import TRACKERS, EyeTrackerBackend, Face, InBackground, PictureSource, open_tracker
+from mapping.webcam_eye_tracker import (
+    PAIRS,
+    TELLS_WHEN,
+    TRACKERS,
+    EyeTrackerBackend,
+    Face,
+    InBackground,
+    PictureSource,
+    open_tracker,
+)
 from runtime.demo_rig import UNMEASURED, DemoRig, placed
 from sim.parallax import Wall
 from sim.vec import Vec, add, scale
@@ -37,6 +47,12 @@ class Camera(PictureSource, Protocol):
     def read(self) -> tuple[float, Raster]: ...
 
     def hold_exposure(self, seconds: float | None = None) -> bool: ...
+
+
+class Pair(PairSource, Protocol):
+    """One box with two cameras that knows how they stand to each other."""
+
+    def views(self, left: View) -> tuple[View, View]: ...
 
 
 class Gear:
@@ -63,10 +79,16 @@ class Gear:
 
         return Webcam(entry["index"], entry["width"], entry["height"], entry["rate"])
 
-    def finder(self, name: str) -> Callable[[Raster], list[Face]]:
+    def pair(self, entry: dict[str, Any]) -> Pair:
+        from mapping.adapters.realsense import RealSensePair
+
+        return RealSensePair(entry["width"], entry["height"], entry["rate"], entry.get("device"))
+
+    def finder(self, name: str, quick: bool = False) -> Callable[[Raster], list[Face]]:
+        """``quick`` is for a pair of cameras, which has two pictures to look at and gets distance another way."""
         from mapping.adapters.opencv import FaceFinder
 
-        first = FaceFinder(models.path("yunet"))
+        first = FaceFinder(models.path("yunet"), close=224 if quick else 320, beside=quick)
         if name == "yunet":
             return first
         from mapping.adapters.mediapipe_faces import MediaPipeFinder
@@ -110,14 +132,47 @@ def passer(rig: DemoRig, share: float = 0.6) -> Callable[[float], tuple[Vec, Vec
     return lambda t: ((x - 0.0315, y, z), (x + 0.0315, y, z), lens)
 
 
+def eye_cameras(rig: DemoRig, gear: Gear) -> list[tuple[Camera, View]]:
+    """Every eye camera that has to be told where it stands, and where the file has it.
+
+    Of two webcams, both. A box with two cameras knows how they stand to each other, so its left one will do.
+    """
+    view = rig.view(rig.eye_camera)
+    if rig.tracker == "stereo camera":
+        pair = gear.pair(rig.eye_camera)
+        return [(First(pair, gear.wait), pair.views(view)[0])]
+    out: list[tuple[Camera, View]] = [(gear.camera(rig.eye_camera), view)]
+    if rig.tracker == "webcam pair":
+        second = rig.second(rig.eye_camera)
+        out.append((gear.camera(second), rig.view(second)))
+    return out
+
+
+def _tracker(name: str, finder: str, rig: DemoRig, gear: Gear, entry: dict[str, Any], delay: float
+             ) -> EyeTrackerBackend:
+    # The finder first, because a missing file is found out sooner than a missing camera.
+    pupils, view = 1e-3 * rig.pupils, rig.view(entry)
+    if name not in PAIRS:
+        find = gear.finder(finder)
+        return gear.aside(open_tracker(name, source=gear.camera(entry), finder=find, view=view, pupils=pupils,
+                                       delay=delay))
+    finders = gear.finder(finder, True), gear.finder(finder, True)
+    source: PairSource
+    if name == "stereo camera":
+        source = box = gear.pair(entry)
+        views = box.views(view)
+    else:
+        second = rig.second(entry)
+        source, views = Together(gear.camera(entry), gear.camera(second)), (view, rig.view(second))
+    return gear.aside(open_tracker(name, source=source, finders=finders, views=views, pupils=pupils, delay=delay))
+
+
 def guard_for(rig: DemoRig, gear: Gear) -> list[EyeTrackerBackend]:
     """The room camera, still beside the projector after the scan, watching for eyes in the beam."""
     if rig.guard is None:
         return []
-    finder = gear.finder("yunet")
-    return [gear.aside(open_tracker(rig.guard, source=gear.camera(rig.room_camera), finder=finder,
-                                    view=rig.view(rig.room_camera), pupils=1e-3 * rig.pupils,
-                                    delay=TRACKERS[rig.guard].delay + UNMEASURED))]
+    delay = TRACKERS[rig.guard].delay + (0.0 if rig.guard in TELLS_WHEN else UNMEASURED)
+    return [_tracker(rig.guard, "yunet", rig, gear, rig.room_camera, delay)]
 
 
 def tracker_for(rig: DemoRig, gear: Gear) -> EyeTrackerBackend:
@@ -127,9 +182,7 @@ def tracker_for(rig: DemoRig, gear: Gear) -> EyeTrackerBackend:
         return open_tracker("synthetic", path=stroll(rig), seen_from=seen_from)
     if rig.tracker == "osc":
         return open_tracker("osc", seen_from=seen_from, delay=rig.camera_delay)
-    finder = gear.finder(rig.finder)  # first, because a missing file is found out sooner than a missing camera
-    return gear.aside(open_tracker(rig.tracker, source=gear.camera(rig.eye_camera), finder=finder,
-                                   view=rig.view(rig.eye_camera), pupils=1e-3 * rig.pupils, delay=rig.delay()))
+    return _tracker(rig.tracker, rig.finder, rig, gear, rig.eye_camera, rig.delay())
 
 
 # --- a room that does not exist ------------------------------------------------------------------------------

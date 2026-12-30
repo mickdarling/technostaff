@@ -64,11 +64,14 @@ class Traits:
 # A webcam's delay is taken as 60 ms at 30 pictures per second and 35 ms at 60. People who measured whole chains,
 # with a screen in them, found 75 to 112 ms. So these are starting values only: ``living_room_demo lag`` measures
 # the real delay, and until then the demo adds a margin. The errors come from OpenCV's face finder on a portrait
-# at known places (docs/OPEN_SOURCE_STACK.md, section 4).
+# at known places (docs/OPEN_SOURCE_STACK.md, section 4). An infrared camera sends 120 pictures a second, but
+# finding the face takes a good laptop 10 ms, for one picture or for a pair of them. So ``rate`` counts on 90.
 WEBCAM = Traits("webcam, 30 Hz", 30.0, 0.060, 5e-4, 0.020, False, 0.015)
 WEBCAM_60 = Traits("webcam, 60 Hz", 60.0, 0.035, 8e-4, 0.025, False, 0.015)
 SHUTTER = Traits("global-shutter camera, 100 Hz", 100.0, 0.030, 8e-4, 0.025, False, 0.015)
-INFRARED = Traits("infrared camera, 120 Hz", 120.0, 0.010, 4e-4, 0.010, True, 0.002)
+INFRARED = Traits("infrared camera, 120 Hz", 90.0, 0.010, 5e-4, 0.020, True, 0.010)
+STEREO = Traits("stereo camera, 90 Hz", 90.0, 0.015, 4e-4, 0.020, False, 0.010)  # it needs light in the room
+WEBCAM_PAIR = Traits("two webcams, 30 Hz", 30.0, 0.060, 4e-4, 0.015, False, 0.015)
 # Nobody here can vouch for a program outside, so its mask is never relied on for strong light.
 OUTSIDE = Traits("tracker outside, by OSC", 120.0, 0.010, 4e-4, 0.005, False, 0.002)
 
@@ -95,6 +98,7 @@ class Sighting:
     seen_from: Vec  # the camera. Distance from here is known less well than direction
     gaze: Gaze | None = None
     person: int = 0
+    deep: float | None = None  # this distance's one sigma as a share of it, where it is worse than the traits say
 
     @property
     def middle(self) -> Vec:
@@ -286,14 +290,35 @@ class PictureSource(Protocol):
 FaceFinder = Callable[[Raster], list[Face]]
 
 
+class Names:
+    """Gives everybody a number, which they keep for as long as they do not jump by half a metre."""
+
+    def __init__(self) -> None:
+        self.last: dict[int, tuple[float, Vec]] = {}
+        self._next = 0
+
+    def give(self, t: float, places: Sequence[Vec]) -> list[int]:
+        """One number for every place, in the same order."""
+        self.last = {k: v for k, v in self.last.items() if t - v[0] < 1.0}
+        free, out = dict(self.last), [0] * len(places)
+        for i in sorted(range(len(places)),
+                        key=lambda i: min((dist(places[i], p) for _, p in self.last.values()), default=0.0)):
+            near = min(free, key=lambda k: dist(places[i], free[k][1]), default=None)
+            if near is None or dist(places[i], free[near][1]) > 0.5:
+                near, self._next = self._next, self._next + 1
+            free.pop(near, None)
+            self.last[near] = (t, places[i])
+            out[i] = near
+        return out
+
+
 class WebcamTracker:
-    """An ordinary camera, or an infrared one: the same steps, other traits."""
+    """One camera, ordinary or infrared: the same steps, other traits."""
 
     def __init__(self, source: PictureSource, finder: FaceFinder, view: View, traits: Traits = WEBCAM,
                  pupils: float = SPAN):
         self.source, self.finder, self.view, self.traits, self.pupils = source, finder, view, traits, pupils
-        self.last: dict[int, tuple[float, Vec]] = {}
-        self._next = 0
+        self.names = Names()
         self._taken = -math.inf
 
     def poll(self, now: float) -> list[Sighting]:
@@ -312,21 +337,7 @@ class WebcamTracker:
             right, left = (self.view.place(pose.place(HEAD[n])) for n in ("right eye", "left eye"))
             gaze = replace(gaze, direction=self.view.room(gaze.direction))
             out.append(Sighting(t, right, left, self.view.origin, gaze))
-        return self._named(t, out)
-
-    def _named(self, t: float, seen: list[Sighting]) -> list[Sighting]:
-        """The same person keeps the same number for as long as they do not jump by half a metre."""
-        self.last = {k: v for k, v in self.last.items() if t - v[0] < 1.0}
-        out = []
-        free = dict(self.last)
-        for s in sorted(seen, key=lambda s: min((dist(s.middle, p) for _, p in free.values()), default=0.0)):
-            near = min(free, key=lambda k: dist(s.middle, free[k][1]), default=None)
-            if near is None or dist(s.middle, free[near][1]) > 0.5:
-                near, self._next = self._next, self._next + 1
-            free.pop(near, None)
-            self.last[near] = (t, s.middle)
-            out.append(replace(s, person=near))
-        return out
+        return [replace(s, person=n) for s, n in zip(out, self.names.give(t, [s.middle for s in out]))]
 
     def close(self) -> None:
         self.source.close()
@@ -444,13 +455,17 @@ class SyntheticTracker:
 
 
 TRACKERS: dict[str, Traits] = {"webcam": WEBCAM, "webcam 60": WEBCAM_60, "global shutter": SHUTTER,
-                               "infrared": INFRARED, "osc": OUTSIDE, "synthetic": WEBCAM}
+                               "infrared": INFRARED, "webcam pair": WEBCAM_PAIR, "stereo camera": STEREO,
+                               "osc": OUTSIDE, "synthetic": WEBCAM}
+PAIRS = ("webcam pair", "stereo camera")
+TELLS_WHEN = ("stereo camera",)  # it sends the moment of its exposure along with the picture
 
 
 def open_tracker(name: str, **parts: Any) -> EyeTrackerBackend:
     """The tracker of that name. ``parts`` are what it is made of; whatever it does not need is ignored.
 
     webcam, webcam 60, global shutter, infrared:  ``source``, ``finder``, ``view``, ``pupils``
+    webcam pair, stereo camera:                   ``source``, ``finders``, ``views``, ``pupils``
     osc:                                          ``port``, ``seen_from``
     synthetic:                                    ``path``, ``traits``, ``seen_from``, ``seed``
 
@@ -469,6 +484,10 @@ def open_tracker(name: str, **parts: Any) -> EyeTrackerBackend:
         traits = replace(traits, delay=parts["delay"])
     if name == "osc":
         return OscTracker(traits=traits, **pick("port", "seen_from", "host"))
+    if name in PAIRS:
+        from .stereo import StereoTracker
+
+        return StereoTracker(traits=traits, **pick("source", "finders", "views", "pupils"))
     return WebcamTracker(traits=traits, **pick("source", "finder", "view", "pupils"))
 
 
@@ -558,7 +577,7 @@ class Audience:
             far = norm(line)
             # Distance from the camera is the weak direction. From the projector it may look sideways.
             slant = math.sin(angle_between(line, beam))
-            sigma = far * math.hypot(self.traits.sideways, self.traits.deep * slant)
+            sigma = far * math.hypot(self.traits.sideways, max(self.traits.deep, t.last.deep or 0.0) * slant)
             loop = v.age + ahead + hold
             if t.count >= 0.1 * self.traits.rate and v.age < self.traits.late + 2.5 / self.traits.rate:
                 r = predicted_radius(loop, sigma=sigma) + self.slack + path

@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 from collections.abc import Callable, Sequence
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,7 @@ class Webcam:
                 self._ask(name, key, value)
         self._new = threading.Condition()
         self._shot: tuple[float, Any] | None = None
+        self._made: tuple[float, Raster] | None = None
         self._error = ""
         self._stop = False
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -98,13 +100,21 @@ class Webcam:
     @staticmethod
     def _raster(picture: Any) -> Raster:
         out = Raster(picture.shape[1], picture.shape[0])
-        out.view[:] = picture[:, :, ::-1]  # OpenCV keeps blue first
+        if cv2 is not None:
+            cv2.cvtColor(picture, cv2.COLOR_BGR2RGB, dst=out.view)  # ten times as fast as turning it with NumPy
+        else:
+            out.view[:] = picture[:, :, ::-1]  # OpenCV keeps blue first
         return out
 
     def newest(self) -> tuple[float, Raster] | None:
+        """Raises once the camera has fallen silent: a dead camera must not look like an empty room."""
         with self._new:
-            shot = self._shot
-        return (shot[0], self._raster(shot[1])) if shot else None
+            shot, error = self._shot, self._error
+        if error:
+            raise RuntimeError(error)
+        if shot and (self._made is None or self._made[0] != shot[0]):
+            self._made = shot[0], self._raster(shot[1])
+        return self._made
 
     def read(self) -> tuple[float, Raster]:
         """The second picture from now: the next one may have been half exposed already."""
@@ -167,19 +177,72 @@ Box = tuple[float, float, float]  # middle and half width of a face, camera pixe
 
 
 class FaceFinder:
-    """YuNet. It looks at the whole picture now and then, and in between only where the faces were."""
+    """YuNet. It searches the picture now and then, and in between looks only where the faces were.
 
-    def __init__(self, model: Path | str, sure: float = 0.7, whole: int = 640, close: int = 320, every: int = 15):
+    A search goes over the whole picture made small, and in turn over one quarter of it left as sharp as it is.
+    The quarters find faces across a room, which are lost in the small picture.
+
+    A search takes several times as long as a look. With ``beside`` it is done in a thread of its own, and the
+    looks go on meanwhile. ``close`` is how large every face is cut out, in pixels: 224 takes half the time of 320
+    and is about a third less steady.
+    """
+
+    def __init__(self, model: Path | str, sure: float = 0.7, whole: int = 640, close: int = 320, every: int = 15,
+                 beside: bool = False):
         need_cv()
-        self.net = cv2.FaceDetectorYN.create(str(model), "", (whole, whole), sure, 0.3, 50)
+
+        def net() -> Any:
+            return cv2.FaceDetectorYN.create(str(model), "", (whole, whole), sure, 0.3, 50)
+
+        self.net = net()
+        self.searcher = net() if beside else self.net
         self.whole, self.cut, self.every = whole, close, every
         self.boxes: list[Box] = []
-        self.count = 0
+        self.count = self.searches = 0
+        self._beside = ThreadPoolExecutor(1) if beside else None
+        self._job: Future[list[Box]] | None = None
 
-    def _look(self, picture: Any) -> list[Any]:
-        self.net.setInputSize((picture.shape[1], picture.shape[0]))
-        found = self.net.detect(picture)[1]
+    @staticmethod
+    def _look(net: Any, picture: Any) -> list[Any]:
+        net.setInputSize((picture.shape[1], picture.shape[0]))
+        found = net.detect(picture)[1]
         return [] if found is None else list(found)
+
+    def _search(self, image: Any, turn: int, room: float) -> list[Box]:
+        """The whole picture if ``turn`` is even, else a quarter and a little more. ``room`` widens what is found."""
+        high, wide = image.shape[:2]
+        x0 = y0 = 0
+        if turn % 2:
+            w, h = round(QUARTER * wide), round(QUARTER * high)
+            x0, y0 = (wide - w) * (turn // 2 % 2), (high - h) * (turn // 4 % 2)
+            image, wide, high = image[y0:y0 + h, x0:x0 + w], w, h
+        # A quarter of a small picture is made larger: YuNet misses a face of 20 pixels and finds one of 30.
+        k = min(2.0, 2.0 * QUARTER * self.whole / wide) if turn % 2 else min(1.0, self.whole / wide)
+        if k != 1.0:
+            image = cv2.resize(image, (round(k * wide), round(k * high)),
+                               interpolation=cv2.INTER_AREA if k < 1.0 else cv2.INTER_LINEAR)
+        boxes = (self._box(f, k, x0, y0) for f in self._look(self.searcher, np.ascontiguousarray(image)))
+        return [(x, y, room * half) for x, y, half in boxes]
+
+    def _add(self, found: list[Box]) -> None:
+        for box in found:
+            if not any(_same(box, b) for b in self.boxes):
+                self.boxes.append(box)
+
+    def _renew(self, image: Any) -> None:
+        """Search if it is time to. All the time while nobody is there."""
+        if self._job is not None:
+            if not self._job.done():
+                return
+            self._add(self._job.result())
+            self._job = None
+        if self.boxes and self.count % max(1, self.every // 2):
+            return
+        turn, self.searches = self.searches, self.searches + 1
+        if self._beside is None:
+            self._add(self._search(image, turn, 1.0))
+        else:  # whoever is found has walked on a little by the time it is known
+            self._job = self._beside.submit(self._search, image, turn, 1.3)
 
     @staticmethod
     def _box(f: Any, k: float, x0: float, y0: float) -> Box:
@@ -188,12 +251,8 @@ class FaceFinder:
                 0.65 * float(max(f[2], f[3])) / k)
 
     def __call__(self, picture: Raster) -> list[Face]:
-        image = np.ascontiguousarray(picture.view[:, :, ::-1])
-        if self.count % self.every == 0 or not self.boxes:
-            k = min(1.0, self.whole / picture.width)
-            size = (round(k * picture.width), round(k * picture.height))
-            small = cv2.resize(image, size, interpolation=cv2.INTER_AREA) if k < 1.0 else image
-            self.boxes = [self._box(f, k, 0.0, 0.0) for f in self._look(small)]
+        image = cv2.cvtColor(picture.view, cv2.COLOR_RGB2BGR)
+        self._renew(image)
         self.count += 1
         faces: list[Face] = []
         boxes: list[Box] = []
@@ -202,14 +261,14 @@ class FaceFinder:
             # face make the distance between the eyes steady to 1 %; 160 pixels with twice the room, to 3 %.
             k = 0.5 * self.cut / half
             x0, y0 = cx - half, cy - half
-            found = self._look(cv2.warpAffine(
+            found = self._look(self.net, cv2.warpAffine(
                 image, np.array([[k, 0.0, -k * x0], [0.0, k, -k * y0]]), (self.cut, self.cut),
                 flags=cv2.INTER_AREA if k < 1.0 else cv2.INTER_LINEAR))
             if not found:
                 continue
             f = max(found, key=lambda f: float(f[14]))
             box = self._box(f, k, x0, y0)
-            if any(abs(box[0] - b[0]) + abs(box[1] - b[1]) < 0.5 * b[2] for b in boxes):
+            if any(_same(box, b) for b in boxes):
                 continue  # two boxes have slid onto one face
             boxes.append(box)
             faces.append(Face({name: (float(f[4 + 2 * j]) / k + x0, float(f[5 + 2 * j]) / k + y0)
@@ -219,6 +278,15 @@ class FaceFinder:
 
     def close(self) -> None:
         self.boxes = []
+        if self._beside is not None:
+            self._beside.shutdown(cancel_futures=True)
+
+
+QUARTER = 0.5625  # a quarter's share of the width and the height: they overlap, so that no face lies between two
+
+
+def _same(a: Box, b: Box) -> bool:
+    return abs(a[0] - b[0]) + abs(a[1] - b[1]) < 0.5 * max(a[2], b[2])
 
 
 # --- tags -------------------------------------------------------------------------------------------------

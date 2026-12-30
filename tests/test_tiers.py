@@ -40,7 +40,7 @@ def test_every_line_can_be_ordered(size):
         assert r["Need"] in tiers.NEEDS.values() and r["Checked"] == tiers.CHECKED
 
 
-@pytest.mark.parametrize("size, total", [("small", "807"), ("medium", "1,627"), ("large", "8,340")])
+@pytest.mark.parametrize("size, total", [("small", "807"), ("medium", "1,627"), ("large", "8,384")])
 def test_the_sums(size, total):
     rows = [r for r in cart(size) if r["Need"] == "needed"]
     assert f"{sum(Decimal(r['Extended USD']) for r in rows):,.0f}" == total
@@ -99,7 +99,7 @@ def test_what_the_page_says_was_only_searched_was_only_searched():
 
 @pytest.mark.parametrize("size, projector, room, eyes", [
     ("small", "hd146x", "c920x", "c922"), ("medium", "gt2400hdr", "b0332_room", "b0332_eyes"),
-    ("large", "titan", "d455f", "oak_d_pro")])
+    ("large", "titan", "d455_room", "d455_eyes")])
 def test_the_program_knows_what_is_on_the_cart(size, projector, room, eyes):
     tier, on = TIERS[size], {k for k, _, _ in tiers.CARTS[size]}
     assert {projector, room, eyes} <= on and {projector, eyes} <= needed(size)
@@ -113,7 +113,7 @@ def test_the_program_knows_what_is_on_the_cart(size, projector, room, eyes):
 
 def test_the_small_cart_needs_no_eye_tracker_and_no_new_computer():
     on = needed("small")
-    assert "own" in on and not on & {"oak_d_pro", "vive", "gpu_pc", "mac_mini"}
+    assert "own" in on and not on & {"d455_eyes", "vive", "gpu_pc", "mac_mini"}
     assert not TRACKERS[TIERS["small"].tracker].guards
     assert not any(ITEMS[k].category == "Pan-tilt mount" for k in on)
 

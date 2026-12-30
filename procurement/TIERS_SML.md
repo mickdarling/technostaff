@@ -2,16 +2,16 @@
 
 **Nothing has been ordered.** No part of this waits for a machinist, and none of it is the staff.
 
-**In short: buy the small one.** For $807 and the computer you have, a wall turns into a window that follows your head. It needs no special eye tracker: an ordinary webcam does it. Allow an afternoon. If you like what you see, the medium cart ($1,627) buys a short throw, so that nobody walks into the beam, and the small projector then becomes the sharp half of the [two-projector rig](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod). **Do not buy the large one yet** ($8,340). Its infrared camera has no adapter in this program, and its graphics card would stand idle.
+**In short: buy the small one.** For $807 and the computer you have, a wall turns into a window that follows your head. It needs no special eye tracker: an ordinary webcam does it. Allow an afternoon. If you like what you see, the medium cart ($1,627) buys a short throw, so that nobody walks into the beam, and the small projector then becomes the sharp half of the [two-projector rig](../docs/FOVEATED_PROJECTION.md#9-on-a-tripod). **Do not buy the large one yet** ($8,384). Its graphics card would stand idle, and nobody has tried its stereo camera with this program.
 
 <!-- table: demo totals -->
 | | **Small** | **Medium** | **Large** |
 |---|---|---|---|
-| **The cart, before tax and shipping** | **$807** | **$1,627** | **$8,340** |
+| **The cart, before tax and shipping** | **$807** | **$1,627** | **$8,384** |
 | Optional on the same sheet | $223 | $1,129 | $4,335 |
 | Picture | 1.7 × 0.96 m | 2.2 × 1.24 m | 3.4 × 1.91 m |
 | Projector stands | 2.7 m from the wall | 1.2 m from the wall | 3.6 m from the wall |
-| Eyes tracked by | webcam, 60 Hz | global-shutter camera, 100 Hz | infrared camera, 120 Hz |
+| Eyes tracked by | webcam, 60 Hz | global-shutter camera, 100 Hz | stereo camera, 90 Hz |
 | From unpacking to running, my guess | 2 h | 3 h | 8 h |
 | Cart | [CSV](orders/demo_tier_small.csv) | [CSV](orders/demo_tier_medium.csv) | [CSV](orders/demo_tier_large.csv) |
 <!-- end -->
@@ -53,9 +53,9 @@ It looks at the wall while the projector shows stripes. Afterwards it stands bes
 <!-- table: demo room camera -->
 | | **Small** | **Medium** | **Large** |
 |---|---|---|---|
-| Model | [Logitech C920x](https://shopsavvy.com/products/logitech-c920x-webcam), optional | [Arducam B0332](https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens) | [RealSense D455f](https://store.realsenseai.com/buy-intel-realsense-depth-camera-d455f.html) |
-| Price | $70 | $63 | $525 |
-| Picture | 1920 × 1080, 30 Hz, colour | 1280 × 800, 100 Hz, grey | 1280 × 800, 60 Hz, colour and depth |
+| Model | [Logitech C920x](https://shopsavvy.com/products/logitech-c920x-webcam), optional | [Arducam B0332](https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens) | [RealSense D455](https://store.realsenseai.com/buy-realsense-depth-camera-d455.html) |
+| Price | $70 | $63 | $499 |
+| Picture | 1920 × 1080, 30 Hz, colour | 1280 × 800, 100 Hz, grey | 1280 × 800, 30 Hz, colour; and depth |
 | Shutter | rolling | global | global |
 | Sees | 70° across | 70° across | 87° across |
 | For it | You can do without: *align* needs no camera | Quick, so it can also guard the beam | Measures depth by itself, so furniture shows up too |
@@ -64,24 +64,27 @@ It looks at the wall while the projector shows stripes. Afterwards it stands bes
 
 ## Eye-tracking camera
 
-It stands under the picture and looks at the sofa. Changing it later is one word in the set-up file, `"tracker": "webcam 60"` to `"infrared"`: the window and the dark patches read their delay and their margins from it.
+It stands under the picture and looks at the sofa. Changing it later is one word in the set-up file, `"tracker": "webcam 60"` to `"webcam pair"` or `"stereo camera"`, the new camera's picture size, and `stand` once more. The window and the dark patches read their delay and their margins from that word.
+
+One camera guesses your distance from the size of your face, and faces differ. Two of them see it from two sides, as your own eyes do.
 
 <!-- table: demo eye camera -->
 | | **Small** | **Medium** | **Large** |
 |---|---|---|---|
-| Model | [Logitech C922](https://www.logitech.com/en-us/shop/p/c922-pro-stream-webcam), or your laptop's own | [Arducam B0332](https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens) | [Luxonis OAK-D Pro](https://shop.luxonis.com/products/oak-d-pro) |
-| Price | $120 | $63 | $429 |
-| Rate and shutter | 60 Hz at 720p, rolling | 100 Hz, global | up to 129 Hz, global, infrared |
-| Late by, camera and face finder | 50 ms | 45 ms | 12 ms |
-| The same until measured | 80 ms | 75 ms | 42 ms |
-| Distance comes from | the size of the face, good to 6 % | the size of the face, good to 6 % | two lenses, good to 2 % below 4 m |
-| Dark patch it needs for a viewer in the beam | 0.72 m across | 0.72 m across | 0.54 m across |
-| Works in the dark | no: leave a lamp on | no: leave a lamp on | yes, by its own lamp |
-| For it | Nothing else to buy | No smear when you move | The only one whose infrared lamp a laboratory has rated |
-| Against it | Fine up to Class 2 or Risk Group 2, and no further | Still a face finder on the computer, still no guard for a strong laser | **Needs an adapter that is not written yet** |
+| Model | [Logitech C922](https://www.logitech.com/en-us/shop/p/c922-pro-stream-webcam), or your laptop's own | [Arducam B0332](https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens) | a second [RealSense D455](https://store.realsenseai.com/buy-realsense-depth-camera-d455.html) |
+| Price | $120 | $63 | $499 |
+| Rate and shutter | 60 Hz at 720p, rolling | 100 Hz, global | 90 Hz at 848 × 480, global, twice |
+| Late by, camera and face finder | 50 ms | 45 ms | 25 ms |
+| The same until measured | 80 ms | 75 ms | 25 ms |
+| Distance comes from | the size of the face, good to 6 % | the size of the face, good to 6 % | two lenses, good to about 2 % up to 4 m |
+| Dark patch it needs for a viewer in the beam | 0.72 m across | 0.72 m across | 0.65 m across |
+| Works in the dark | no: leave a lamp on | no: leave a lamp on | no: leave a lamp on |
+| For it | Nothing else to buy | No smear when you move | Knows how far away you are whoever you are, and says itself when it looked |
+| Against it | Fine up to Class 2 or Risk Group 2, and no further | Still a face finder on the computer, still no guard for a strong laser | Linux or Windows only; its driver here has only met a made-up camera; no guard for a strong laser either |
+| Instead | Two webcams half a metre apart, `webcam pair`: distance good to 1.5 % | The same | Luxonis OAK-D Pro, $429, 120 Hz and its own lamp. **Left out:** its library has parts under a proprietary licence and reports usage unless told not to |
 <!-- end -->
 
-**No tracker here protects anybody from a strong laser.** Up to Class 2 or Risk Group 2 the light is harmless unless you stare into it, and the dark patches are a comfort. For more light than that, only the infrared camera **together with** the staff's tested interlock may guard, and the program refuses to start without both.
+**No tracker here protects anybody from a strong laser.** Up to Class 2 or Risk Group 2 the light is harmless unless you stare into it, and the dark patches are a comfort. For more light than that, only the staff's own infrared cameras **together with** its tested interlock may guard, and the program refuses to start without both.
 
 ## Compute
 

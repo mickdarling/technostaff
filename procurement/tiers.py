@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal
 
-from mapping.webcam_eye_tracker import TRACKERS, Audience, SyntheticTracker, Traits
+from mapping.webcam_eye_tracker import TELLS_WHEN, TRACKERS, Audience, SyntheticTracker, Traits
 from runtime.demo_rig import SPARE, TIERS, UNMEASURED, DemoRig, Tier
 
 from . import master
@@ -88,9 +88,9 @@ def items() -> dict[str, Item]:
             "RobotShop", "RB-Adu-256",
             "https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens",
             "63.12", "page", "on backorder, no date", "A bare board: it needs a small box or a printed case."),
-        "d455f": _item(
-            1, "Depth camera, global shutter, 87 degrees across", "RealSense", "D455f", "RealSense store", "D455f",
-            "https://store.realsenseai.com/buy-intel-realsense-depth-camera-d455f.html", "525.00", "page",
+        "d455_room": _item(
+            1, "Depth camera, global shutter, 87 degrees across", "RealSense", "D455", "RealSense store", "D455",
+            "https://store.realsenseai.com/buy-realsense-depth-camera-d455.html", "499.00", "page",
             "in stock, ships in 2 business days", "A tariff surcharge comes on top; the page does not say how much."),
         "c922": _item(
             2, "Webcam, 720p at 60 Hz, 78 degrees corner to corner", "Logitech", "C922 Pro Stream", "Logitech", "C922",
@@ -101,11 +101,11 @@ def items() -> dict[str, Item]:
             "https://www.robotshop.com/products/arducam-120fps-global-shutter-usb-camera-board-1mp-ov9281-uvc-m12-lens",
             "63.12", "page", "on backorder, no date",
             "It has no infrared filter, so a rated infrared lamp could light the face unseen."),
-        "oak_d_pro": _item(
-            2, "Infrared stereo camera with its own lamp, 1280 x 800, up to 129 Hz, 80 degrees across", "Luxonis",
-            "OAK-D Pro", "Luxonis", "A00546", "https://shop.luxonis.com/products/oak-d-pro", "429.00", "page",
-            "not stated", "An accredited laboratory put a prototype's infrared lamp in the Exempt Group and its dot "
-            "laser in Class 1."),
+        "d455_eyes": _item(
+            2, "The same depth camera again, for the eyes: two lenses, 848 x 480 at 90 Hz", "RealSense", "D455",
+            "RealSense store", "D455", "https://store.realsenseai.com/buy-realsense-depth-camera-d455.html", "499.00",
+            "page", "in stock, ships in 2 business days",
+            "Its library comes ready-made for Linux and Windows, not for the Mac. A tariff surcharge comes on top."),
         "vive": _item(
             2, "Tracker worn on a cap", "HTC", "VIVE Tracker 3.0", "Target", "A-86077481",
             "https://www.target.com/p/htc-vive-tracker-3-0/-/A-86077481", "159.99", "page", "in stock",
@@ -229,7 +229,7 @@ CARTS: dict[str, tuple[Row, ...]] = {
                ("servo_hub", 1, "option"), ("servo_hinge", 1, "option"), ("servo_side", 1, "option"),
                ("servo_supply", 1, "option"), ("mirror", 1, "option"), ("grey_210", 1, "option"),
                ("grey_298", 1, "option"), ("usb_hdmi", 1, "option")),
-    "large": (("titan", 1, "cart"), ("d455f", 1, "cart"), ("oak_d_pro", 1, "cart"), ("gpu_pc", 1, "cart"),
+    "large": (("titan", 1, "cart"), ("d455_room", 1, "cart"), ("d455_eyes", 1, "cart"), ("gpu_pc", 1, "cart"),
               ("foam", 1, "cart"), ("lux_good", 1, "cart"), ("paddle", 1, "cart"), ("stop_button", 1, "cart"),
               ("relay", 1, "cart"), ("mini_tripod", 2, "cart"), ("hdmi", 1, "cart"), ("usb_long", 1, "cart"),
               ("tape", 1, "cart"), ("distance", 1, "cart"), ("power_meter", 1, "option"), ("vive", 1, "option"),
@@ -302,7 +302,8 @@ def _figures(t: Tier) -> dict[str, str]:
         "throw": f"{p.throw:g}", "lumens": f"{p.lumens:,.0f}", "lux": f"{p.lumens / (SPARE**2 * wide * high):,.0f} lux",
         "sharp": f"{math.degrees(size / rig.sofa[1]) * 60:.1f}′ per pixel from {rig.sofa[1]:.1f} m",
         "lag": f"{1e3 * p.lag:.0f} ms", "eyes": eyes.name, "late": f"{1e3 * eyes.late:.0f} ms",
-        "margin": f"{1e3 * (eyes.late + UNMEASURED):.0f} ms", "dark": f"{2.0 * _dark_radius(eyes):.2f} m across",
+        "margin": f"{1e3 * (eyes.late + (0.0 if t.tracker in TELLS_WHEN else UNMEASURED)):.0f} ms",
+        "dark": f"{2.0 * _dark_radius(eyes):.2f} m across",
         "minutes": f"{t.minutes / 60:.0f} h"}
 
 
@@ -348,9 +349,9 @@ def tables() -> dict[str, str]:
                          "Epson LS12000, $5,999, under 20 ms rated"])]),
         "demo room camera": _three([
             ("Model", [link("c920x", "Logitech C920x") + ", optional", link("b0332_room", "Arducam B0332"),
-                       link("d455f", "RealSense D455f")]),
-            ("Price", [_money(have[k].price) for k in ("c920x", "b0332_room", "d455f")]),
-            ("Picture", ["1920 × 1080, 30 Hz, colour", "1280 × 800, 100 Hz, grey", "1280 × 800, 60 Hz, colour and "
+                       link("d455_room", "RealSense D455")]),
+            ("Price", [_money(have[k].price) for k in ("c920x", "b0332_room", "d455_room")]),
+            ("Picture", ["1920 × 1080, 30 Hz, colour", "1280 × 800, 100 Hz, grey", "1280 × 800, 30 Hz, colour; and "
                          "depth"]),
             ("Shutter", ["rolling", "global", "global"]), ("Sees", ["70° across", "70° across", "87° across"]),
             ("For it", ["You can do without: *align* needs no camera", "Quick, so it can also guard the beam",
@@ -359,19 +360,23 @@ def tables() -> dict[str, str]:
                             "The program uses it as a plain camera; its depth is not read yet"])]),
         "demo eye camera": _three([
             ("Model", [link("c922", "Logitech C922") + ", or your laptop's own", link("b0332_eyes", "Arducam B0332"),
-                       link("oak_d_pro", "Luxonis OAK-D Pro")]),
-            ("Price", [_money(have[k].price) for k in ("c922", "b0332_eyes", "oak_d_pro")]),
-            ("Rate and shutter", ["60 Hz at 720p, rolling", "100 Hz, global", "up to 129 Hz, global, infrared"]),
+                       "a second " + link("d455_eyes", "RealSense D455")]),
+            ("Price", [_money(have[k].price) for k in ("c922", "b0332_eyes", "d455_eyes")]),
+            ("Rate and shutter", ["60 Hz at 720p, rolling", "100 Hz, global", "90 Hz at 848 × 480, global, twice"]),
             ("Late by, camera and face finder", got("late")), ("The same until measured", got("margin")),
             ("Distance comes from", ["the size of the face, good to 6 %", "the size of the face, good to 6 %",
-                                     "two lenses, good to 2 % below 4 m"]),
+                                     "two lenses, good to about 2 % up to 4 m"]),
             ("Dark patch it needs for a viewer in the beam", got("dark")),
-            ("Works in the dark", ["no: leave a lamp on", "no: leave a lamp on", "yes, by its own lamp"]),
+            ("Works in the dark", ["no: leave a lamp on", "no: leave a lamp on", "no: leave a lamp on"]),
             ("For it", ["Nothing else to buy", "No smear when you move",
-                        "The only one whose infrared lamp a laboratory has rated"]),
+                        "Knows how far away you are whoever you are, and says itself when it looked"]),
             ("Against it", ["Fine up to Class 2 or Risk Group 2, and no further",
                             "Still a face finder on the computer, still no guard for a strong laser",
-                            "**Needs an adapter that is not written yet**"])]),
+                            "Linux or Windows only; its driver here has only met a made-up camera; no guard for a "
+                            "strong laser either"]),
+            ("Instead", ["Two webcams half a metre apart, `webcam pair`: distance good to 1.5 %", "The same",
+                         "Luxonis OAK-D Pro, $429, 120 Hz and its own lamp. **Left out:** its library has parts under "
+                         "a proprietary licence and reports usage unless told not to"])]),
         "demo compute": _three([
             ("Model", ["your own Mac or Linux computer", "the same, or a " + link("mac_mini", "Mac mini M6"),
                        "PC with a " + link("gpu_pc", "GeForce RTX 5070 Ti")]),

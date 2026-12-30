@@ -222,10 +222,22 @@ def still(t):
     return (*pair((1.0, -2.5, 1.2)), (1.0, 0.0, 1.0))
 
 
+class Nothing:
+    exposed = True
+
+    def newest(self):
+        return None
+
+    def close(self):
+        pass
+
+
 def test_every_name_opens_the_same_kind_of_thing():
-    parts = {"source": Photos(), "finder": lambda p: [], "view": CAMERA, "path": still, "port": 0}
+    parts = {"source": Photos(), "finder": lambda p: [], "view": CAMERA, "path": still, "port": 0,
+             "finders": (lambda p: [], lambda p: []), "views": (CAMERA, CAMERA)}
     for name, traits in wt.TRACKERS.items():
-        tracker = wt.open_tracker(name, **parts)
+        blind = {"source": Nothing()} if name in wt.PAIRS else {}
+        tracker = wt.open_tracker(name, **{**parts, **blind})
         assert tracker.traits == traits and tracker.poll(0.0) == []
         for method in ("poll", "close"):
             assert list(inspect.signature(getattr(tracker, method)).parameters) == list(
@@ -241,12 +253,12 @@ def test_a_tracker_in_the_background_hands_everything_over_once():
     tracker = wt.InBackground(inner, clock=lambda: now[0], pause=0.0005)
     got, tries = [], 0
     now[0] = 1.0
-    while len(got) < 118 and tries < 2000:
+    while len(got) < 88 and tries < 2000:
         got += tracker.poll(now[0])
         time.sleep(0.001)
         tries += 1
     tracker.close()
-    assert len(got) == 119 and [s.time for s in got] == sorted(s.time for s in got)
+    assert len(got) == 89 and [s.time for s in got] == sorted(s.time for s in got)
 
 
 def test_a_tracker_that_breaks_down_says_so_instead_of_showing_an_empty_room():
@@ -265,7 +277,8 @@ def test_a_tracker_that_breaks_down_says_so_instead_of_showing_an_empty_room():
 def test_only_fast_trackers_may_guard_eyes_from_strong_light():
     assert not wt.WEBCAM.guards and not wt.WEBCAM_60.guards
     assert not wt.SHUTTER.guards and not wt.OUTSIDE.guards
-    assert wt.INFRARED.guards and wt.INFRARED.rate == 120.0
+    assert not wt.WEBCAM_PAIR.guards and not wt.STEREO.guards  # that one is quick enough, but needs light in the room
+    assert wt.INFRARED.guards and wt.INFRARED.late <= 0.020
 
 
 def test_a_measured_delay_replaces_the_assumed_one():
@@ -307,7 +320,8 @@ def run(traits, path, seconds=8.0, ahead=0.035, hold=1 / 30, lens=(1.0, -1.0, 0.
     return max(outside), sum(radii) / len(radii), errors[int(0.95 * len(errors))]
 
 
-@pytest.mark.parametrize("traits", [wt.WEBCAM, wt.WEBCAM_60, wt.INFRARED], ids=lambda t: t.name)
+@pytest.mark.parametrize("traits", [wt.WEBCAM, wt.WEBCAM_60, wt.WEBCAM_PAIR, wt.INFRARED, wt.STEREO],
+                         ids=lambda t: t.name)
 @pytest.mark.parametrize("speed", [0.0, 0.6, 1.2])
 def test_both_eyes_stay_wholly_dark(traits, speed):
     outside, _, _ = run(traits, walking(speed))
@@ -315,8 +329,8 @@ def test_both_eyes_stay_wholly_dark(traits, speed):
 
 
 def test_a_slower_tracker_gives_a_wider_patch_by_itself():
-    slow, medium, fast = (run(t, still, 3.0)[1] for t in (wt.WEBCAM, wt.WEBCAM_60, wt.INFRARED))
-    assert slow > 1.05 * medium and medium > 1.15 * fast
+    slow, medium, fast = (run(t, still, 3.0)[1] for t in (wt.WEBCAM, wt.WEBCAM_60, wt.STEREO))
+    assert slow > 1.05 * medium and medium > 1.10 * fast
 
 
 def test_the_guess_ahead_pays_for_the_delay(monkeypatch):
@@ -327,7 +341,7 @@ def test_the_guess_ahead_pays_for_the_delay(monkeypatch):
     assert foreseen < 0.10 and late > 0.13  # metres, 95 % of the time
     monkeypatch.undo()
     page = (Path(__file__).resolve().parent.parent / "docs" / "OPEN_SOURCE_STACK.md").read_text()
-    faster, best = (run(t, walking(1.0))[2] for t in (wt.WEBCAM_60, wt.INFRARED))
+    faster, best = (run(t, walking(1.0))[2] for t in (wt.WEBCAM_60, wt.STEREO))
     assert f"within {1e2 * foreseen:.0f} cm by a 30 Hz webcam" in page
     assert f"within {1e2 * faster:.0f} cm by a 60 Hz one" in page
     assert f"would be {1e2 * late:.0f} cm" in page and f"would do it within {1e2 * best:.0f} cm" in page

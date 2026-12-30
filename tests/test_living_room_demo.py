@@ -2,19 +2,20 @@
 
 import json
 import math
+import sys
 import xml.etree.ElementTree as ET
 
 import pytest
 
 from demos import living_room_demo as demo
 from demos import steps
-from demos.gear import MadeUpGear, passer, stroll, tracker_for
+from demos.gear import MadeUpGear, MadeUpScreen, passer, stroll, tracker_for
 from mapping import structured_light_live as sl
 from mapping import webcam_eye_tracker as wt
 from mapping.adapters import osc
 from mapping.foveated_renderer import Steering
 from mapping.homography import apply
-from mapping.lens import turned_by
+from mapping.lens import View, turned_by
 from mapping.projector_output import Latest
 from mapping.raster import Raster
 from runtime.demo_rig import SMALL_PROJECTOR, DemoRig, placed
@@ -221,15 +222,14 @@ class Portrait(MadeUpGear):
 
     def __init__(self, rig, true_view, eyes, pupils=0.063):
         super().__init__(rig, size=(16, 9))
-        self.true_view, self.eyes, self.pupils = true_view, eyes, pupils
+        self.true_view, self.eyes, self.pupils, self.faces = true_view, eyes, pupils, true_view.origin
 
-    def finder(self, name):
+    def finder(self, name, quick=False):
         view, size = self.true_view, self.pupils / wt.SPAN
 
         def find(picture):
             x, y, z = self.eyes(self.now())
-            faces = view.origin  # the face is turned to the camera
-            out = sub(faces, (x, y, z))
+            out = sub(self.faces, (x, y, z))  # the face is turned to the camera
             across = (-out[1], out[0], 0.0)
             n = math.hypot(*across)
             left = (across[0] / n, across[1] / n, 0.0)
@@ -261,6 +261,130 @@ def test_standing_on_two_marks_shows_where_the_eye_camera_faces(file, at):
     assert turned_by(rig.view(rig.eye_camera).axes, true.axes) > math.radians(7)
     assert turned_by(after.view(after.eye_camera).axes, true.axes) < math.radians(0.3)
     assert after.pupils == pytest.approx(66.0, abs=0.5)
+
+
+class TwoEyed(Portrait):
+    """The same viewer before two eye cameras: two webcams, or one box that knows how its two stand."""
+
+    def __init__(self, rig, views, eyes, pupils=0.063):
+        super().__init__(rig, views[0], eyes, pupils)
+        self.true_views, self.asked, self.boxes = views, 0, []
+
+    def finder(self, name, quick=False):
+        self.true_view = self.true_views[self.asked % 2]
+        self.asked += 1
+        return super().finder(name)
+
+    def pair(self, entry):
+        self.boxes.append(Box(self, entry))
+        return self.boxes[-1]
+
+
+class Box:
+    """Stands in for a stereo camera: two pictures of the same moment, and the camera says which."""
+
+    exposed, closed = True, False
+
+    def __init__(self, gear, entry):
+        self.gear, self.camera, self.entry = gear, gear.camera(entry), entry
+
+    def newest(self):
+        t, picture = self.camera.newest()
+        return ((t - self.gear.camera_lag, picture),) * 2
+
+    def views(self, left):
+        a, b = self.gear.true_views
+        step = sub(b.origin, a.origin)
+        at = tuple(sum(p * q for p, q in zip(step, axis)) for axis in a.axes)
+        return left, View(left.lens, left.place(at), left.axes)
+
+    def close(self):
+        self.closed = True
+
+
+def beside(view, step):
+    """A second camera to the right of the first, looking the same way."""
+    return View(view.lens, view.place((step, 0.0, 0.0)), view.axes)
+
+
+SECOND = {"index": 1, "at": [1.35, 0.4, -0.203]}  # half a metre to the right of the first, along the wall
+
+
+@pytest.mark.parametrize("name", ["stereo camera", "webcam pair"])
+def test_a_pair_places_somebody_whose_pupils_nobody_has_measured(name):
+    rig = room(tracker=name)
+    first = rig.view(rig.eye_camera)
+    rig.eye_camera["second"] = SECOND
+    views = (first, beside(first, 0.075)) if name == "stereo camera" else (first, rig.view(rig.second(rig.eye_camera)))
+    gear = TwoEyed(rig, views, lambda t: placed(rig.sofa), pupils=0.068)
+    tracker = tracker_for(rig, gear)
+    seen = []
+    for _ in range(40):
+        gear.wait(1 / 30)
+        seen += tracker.poll(gear.now())
+    assert len(seen) == 40 and dist(seen[-1].middle, placed(rig.sofa)) < 0.03  # one webcam: 22 cm
+    assert tracker.traits.delay == rig.delay()
+    age = gear.now() - seen[-1].time
+    assert age == pytest.approx(gear.camera_lag if name == "stereo camera" else rig.delay(), abs=0.018)
+
+
+@pytest.mark.parametrize("name", ["stereo camera", "webcam pair"])
+def test_standing_on_two_marks_shows_where_both_eye_cameras_face(file, name):
+    rig = DemoRig.load(file)
+    rig.tracker = name
+    rig.eye_camera["second"] = SECOND
+    rig.save(file)
+    first = rig.view({**rig.eye_camera, "toward": [1.20, 3.3, 0.35]})
+    other = beside(first, 0.075)
+    if name == "webcam pair":
+        other = rig.view({**rig.second(rig.eye_camera), "toward": [0.7, 3.3, 0.2]})
+    spots = demo.places(None, rig)
+    gear = TwoEyed(rig, (first, other), lambda t: spots[0] if t < 6.5 else spots[1], pupils=0.066)
+    code, text = play(file, "stand", gear=gear)
+    assert code == 0, text
+    after = DemoRig.load(file)
+    assert turned_by(after.view(after.eye_camera).axes, first.axes) < math.radians(0.3)
+    assert after.pupils == pytest.approx(66.0, abs=0.5)
+    if name == "webcam pair":
+        assert turned_by(after.view(after.second(after.eye_camera)).axes, other.axes) < math.radians(0.3)
+    else:
+        assert after.eye_camera["second"] == SECOND and gear.boxes[0].closed
+
+
+def test_two_webcams_that_disagree_about_the_distance_are_not_believed(file):
+    """The second one's angle of view is wrong in the file, so its viewer stands somewhere else."""
+    rig = DemoRig.load(file)
+    rig.tracker, rig.eye_camera["second"] = "webcam pair", {**SECOND, "field": 60.0}
+    rig.save(file)
+    true = {**rig.second(rig.eye_camera), "field": 78.0}
+    spots = demo.places(None, rig)
+    gear = TwoEyed(rig, (rig.view(rig.eye_camera), rig.view(true)), lambda t: spots[0] if t < 6.5 else spots[1])
+    code, text = play(file, "stand", gear=gear)
+    assert code == 2 and "distances differ by" in text and "axes" not in DemoRig.load(file).eye_camera
+
+
+def test_a_camera_that_says_when_it_looked_measures_the_projector_alone(file):
+    rig = DemoRig.load(file)
+    rig.tracker = "stereo camera"
+    rig.save(file)
+    view = rig.view(rig.eye_camera)
+    gear = TwoEyed(rig, (view, beside(view, 0.075)), lambda t: placed(rig.sofa))
+    gear.size, gear.camera_lag, gear.lit = (32, 18), 0.052, MadeUpScreen(160, 90, gear.now, 0.041)
+    gear.lit.keys = []
+    gear.view = View(gear.view.lens.scaled(32, 18), gear.view.origin, gear.view.axes)
+    code, text = play(file, "lag", gear=gear)
+    assert code == 0, text
+    after = DemoRig.load(file)
+    assert after.projector_lag == pytest.approx(0.041, abs=0.012) and after.camera_delay is None
+    assert "delays" not in " ".join(after.cautions())
+
+
+def test_the_doctor_asks_for_the_cameras_library_without_loading_it(file):
+    rig = DemoRig.load(file)
+    rig.tracker = "stereo camera"
+    rig.save(file)
+    _, text = play(file, "doctor")
+    assert "requirements-stereo.txt" in text and "pyrealsense2" not in sys.modules
 
 
 def test_places_to_stand_are_read_as_a_tape_gives_them():
@@ -295,7 +419,7 @@ def test_the_camera_beside_the_projector_darkens_the_picture_for_whoever_looks_i
     class Two(Portrait):
         asked = 0
 
-        def finder(self, name):
+        def finder(self, name, quick=False):
             self.asked += 1
             return super().finder(name) if self.asked == 2 else lambda picture: []
 

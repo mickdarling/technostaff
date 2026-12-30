@@ -4,6 +4,7 @@ No camera is opened, no window appears and nothing is fetched here.
 """
 
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -13,15 +14,18 @@ import struct
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 import pytest
 
-from mapping.adapters import displays, ffmpeg, mediapipe_faces, models, opencv
+from mapping.adapters import displays, ffmpeg, mediapipe_faces, models, opencv, realsense
 from mapping.adapters import open3d as o3d
 from mapping.homography import apply, from_points
+from mapping.lens import Lens, View
 from mapping.raster import Raster, cv2, np
 from mapping.structured_light_live import Mesh
 from mapping.webcam_eye_tracker import Face
+from sim.vec import dist
 
 needs_cv = pytest.mark.skipif(cv2 is None, reason="OpenCV is not installed")
 WHERE = os.environ.get("TECHNOSTAFF_MODELS")
@@ -313,3 +317,231 @@ def test_the_real_finder_sees_no_face_in_an_empty_room():
     room = Raster(640, 360, fill=(90, 80, 70))
     room.fill(100, 80, 200, 150, (180, 170, 160))
     assert finder(room) == [] and finder(room) == []
+
+
+# --- the stereo camera --------------------------------------------------------------------------------------------
+
+class RealSense:
+    """Stands in for the library ``pyrealsense2`` and a D455, as far as ``realsense.py`` asks about them.
+
+    ``now`` is the camera's clock. The calendar clock runs 1.7 thousand million seconds ahead of it.
+    """
+
+    CALENDAR = 1.7e9
+
+    def __init__(self, turned=0.0, step=0.095, readout=0.006, focal=447.0, bent=0.0, apart=0.0, dead=False,
+                 says=True, missing=False,
+                 options=("emitter_enabled", "auto_exposure_limit", "auto_exposure_limit_toggle")):
+        self.now, self.readout, self.focal, self.bent, self.apart = 50.0, readout, focal, bent, apart
+        self.dead, self.says, self.missing, self.has = dead, says, missing, options
+        self.log, self.set, self.running = [], {}, False
+        c, s = math.cos(turned), math.sin(turned)
+        self.turn = [[c, 0.0, -s], [0.0, 1.0, 0.0], [s, 0.0, c]]  # to the right one's axes: x' = R x + t
+        self.t = [-(r[0] * step) for r in self.turn]
+        self.last = -1
+        rs = self
+        names = ("emitter_enabled", "auto_exposure_limit", "auto_exposure_limit_toggle", "global_time_enabled")
+        self.option = SimpleNamespace(**{n: n for n in names})
+        self.stream, self.format = SimpleNamespace(infrared="infrared"), SimpleNamespace(y8="y8")
+        self.frame_metadata_value = SimpleNamespace(frame_timestamp="sent", sensor_timestamp="middle")
+        self.timestamp_domain = SimpleNamespace(global_time="global", system_time="system")
+
+        class config:
+            def enable_device(self, number):
+                rs.log.append(("device", number))
+
+            def enable_stream(self, *what):
+                rs.log.append(what)
+
+            def resolve(self, wrapped):
+                assert wrapped == ("wrapped", True)
+                if rs.missing:
+                    raise RuntimeError("No device connected")
+                sensor = SimpleNamespace(supports=lambda o: o in rs.has, set_option=rs.choose)
+                return SimpleNamespace(get_device=lambda: SimpleNamespace(first_depth_sensor=lambda: sensor))
+
+        class pipeline:
+            def start(self, config):
+                rs.running = True
+                return SimpleNamespace(get_stream=Stream)
+
+            def stop(self):
+                rs.running = False
+
+            def poll_for_frames(self):
+                n = math.floor((rs.now - rs.readout - 50.0) * 90.0)
+                if rs.dead or n <= rs.last:
+                    return Frames(None)
+                rs.last = n
+                return Frames(n)
+
+        class Stream:
+            def __init__(self, kind, number):
+                assert kind == "infrared"
+                self.number = number
+
+            def as_video_stream_profile(self):
+                return self
+
+            def get_intrinsics(self):
+                return SimpleNamespace(width=848, height=480, fx=rs.focal, fy=rs.focal, ppx=423.5, ppy=239.5,
+                                       coeffs=[rs.bent, 0.0, 0.0, 0.0, 0.0])
+
+            def get_extrinsics_to(self, other):
+                assert (self.number, other.number) == (1, 2)
+                return SimpleNamespace(rotation=[rs.turn[i][j] for j in range(3) for i in range(3)], translation=rs.t)
+
+        class Frames:
+            def __init__(self, n):
+                self.n = n
+
+            def __bool__(self):
+                return self.n is not None
+
+            def get_infrared_frame(self, number):
+                return Frame(self.n, number)
+
+        class Frame:
+            """Its exposure's middle is ``n / 90`` s after the start. It is sent 2 ms after that."""
+
+            def __init__(self, n, number):
+                self.number, self.middle = number, 50.0 + n / 90.0 + (rs.apart if number == 2 else 0.0)
+
+            def get_frame_timestamp_domain(self):
+                return "global" if rs.says else "system"
+
+            def supports_frame_metadata(self, what):
+                return rs.says
+
+            def get_frame_metadata(self, what):
+                return round(1e6 * self.middle) + (2000 if what == "sent" else 0)
+
+            def get_timestamp(self):
+                return 1e3 * (RealSense.CALENDAR + self.middle + 0.002)
+
+        self.config, self.pipeline, self.pipeline_wrapper = config, pipeline, lambda p: ("wrapped", bool(p))
+
+    def choose(self, option, value):
+        assert not self.running  # a limit on the exposure would count only from the next start
+        self.set[option] = value
+
+    def wait(self, seconds):
+        self.now += seconds
+
+
+@pytest.fixture
+def plugged_in(monkeypatch):
+    """A made-up camera and what the adapter makes of it. The computer's own clock is 40 s ahead of the camera's."""
+    monkeypatch.setattr(realsense, "_raster", lambda frame: Raster(4, 2, fill=(frame.number, 0, 0)))
+
+    def plug(device=None, **more):
+        rs = RealSense(**more)
+        return rs, lambda: realsense.RealSensePair(rs=rs, device=device, clock=lambda: rs.now + 40.0, pause=rs.wait,
+                                                   wall_clock=lambda: rs.CALENDAR + rs.now)
+    return plug
+
+
+def test_the_stereo_camera_hands_over_both_pictures_with_the_moment_they_were_taken(plugged_in):
+    rs, open_it = plugged_in()
+    pair = open_it()
+    assert rs.running and rs.log == [("infrared", n, 848, 480, "y8", 90) for n in (1, 2)]
+    assert rs.set == {"emitter_enabled": 0.0, "auto_exposure_limit_toggle": 1.0, "auto_exposure_limit": 4000.0}
+    rs.wait(0.5)
+    (t, left), (u, right) = pair.newest()
+    assert (left.pixel(0, 0)[0], right.pixel(0, 0)[0]) == (1, 2)
+    age = rs.now + 40.0 - t
+    assert t == pytest.approx(u) and rs.readout - 1e-5 <= age < rs.readout + 1 / 90 + 1e-5  # not the arrival
+    assert pair.newest()[0][1] is left  # nothing new
+    pair.close()
+    assert not rs.running
+
+
+def test_a_camera_that_does_not_say_when_gets_a_usual_delay(plugged_in):
+    rs, open_it = plugged_in(says=False)
+    pair = open_it()
+    rs.wait(0.5)
+    assert rs.now + 40.0 - pair.newest()[0][0] == pytest.approx(realsense.UNSAID)
+
+
+def test_pictures_of_different_moments_are_not_a_pair(plugged_in):
+    rs, open_it = plugged_in(apart=0.005)
+    with pytest.raises(RuntimeError, match="no pair of pictures"):
+        open_it()
+    assert not rs.running
+
+
+def test_a_stereo_camera_that_falls_silent_is_not_an_empty_room(plugged_in):
+    rs, open_it = plugged_in()
+    pair = open_it()
+    rs.dead = True
+    rs.wait(0.9)
+    pair.newest()
+    rs.wait(0.2)
+    with pytest.raises(RuntimeError, match="stopped sending"):
+        pair.newest()
+
+
+@pytest.mark.parametrize("turned", [0.0, 0.03])
+def test_where_the_right_eye_is_comes_from_the_cameras_own_calibration(plugged_in, turned):
+    rs, open_it = plugged_in(turned=turned)
+    left = View.toward(Lens(848, 480, 1.0, 1.0, 0.0, 0.0), (1.0, -0.4, 0.5), (1.0, -3.0, 1.0))
+    a, b = open_it().views(left)
+    assert (a.origin, a.axes) == (left.origin, left.axes)
+    assert (a.lens.fx, a.lens.cx, a.lens.cy) == (447.0, 424.0, 240.0)  # and not what the set-up file says
+    assert dist(b.origin, left.place((0.095, 0.0, 0.0))) < 1e-9
+    # The same spot, by way of the matrix that the library hands out.
+    spot = (0.2, -0.1, 2.0)
+    x, y, z = (sum(r[k] * spot[k] for k in range(3)) + t for r, t in zip(rs.turn, rs.t))
+    assert b.pixel(left.place(spot)) == pytest.approx(b.lens.to_pixel(x / z, y / z))
+
+
+@pytest.mark.parametrize("wrong,words", [({"step": 0.0}, "for its pair"), ({"step": -0.095}, "exchanged"),
+                                         ({"focal": 0.0}, "for its lenses"), ({"bent": 0.1}, "bent pictures"),
+                                         ({"missing": True}, "No device connected. It needs a USB 3 port")])
+def test_a_camera_that_cannot_be_used_is_refused_and_let_go(plugged_in, wrong, words):
+    rs, open_it = plugged_in(**wrong)
+    with pytest.raises(RuntimeError, match=words):
+        open_it()
+    assert not rs.running
+
+
+def test_one_of_two_stereo_cameras_is_chosen_by_its_number(plugged_in):
+    rs, open_it = plugged_in(device=219323070441)
+    open_it()
+    assert rs.log[0] == ("device", "219323070441")
+
+
+def test_without_the_cameras_library_the_message_says_where_it_runs(monkeypatch):
+    def missing(name):
+        raise ImportError
+
+    monkeypatch.setattr(realsense.importlib, "import_module", missing)
+    with pytest.raises(RuntimeError, match="on Linux or Windows.*requirements-stereo"):
+        realsense.library()
+
+
+@needs_cv
+def test_a_grey_picture_becomes_three_equal_colours():
+    grey = np.arange(8, dtype=np.uint8).reshape(2, 4)
+    picture = realsense._raster(SimpleNamespace(get_data=lambda: grey))
+    grey[:] = 0  # the library uses its memory again
+    assert (picture.width, picture.height) == (4, 2) and picture.pixel(3, 1) == (7, 7, 7)
+
+
+@pytest.mark.skipif(importlib.util.find_spec("pyrealsense2") is None, reason="the camera's library is not installed")
+def test_the_real_library_has_everything_the_made_up_one_has():
+    rs = realsense.library()
+    for path in ("config.enable_device", "config.enable_stream", "config.resolve", "pipeline_wrapper",
+                 "pipeline.start", "pipeline.stop", "pipeline.poll_for_frames", "pipeline_profile.get_device",
+                 "pipeline_profile.get_stream", "device.first_depth_sensor", "sensor.supports", "sensor.set_option",
+                 "stream.infrared", "format.y8", "option.emitter_enabled", "option.auto_exposure_limit",
+                 "option.auto_exposure_limit_toggle", "option.global_time_enabled",
+                 "stream_profile.as_video_stream_profile", "stream_profile.get_extrinsics_to",
+                 "video_stream_profile.get_intrinsics", "extrinsics.rotation", "extrinsics.translation",
+                 "intrinsics.fx", "intrinsics.ppx", "intrinsics.coeffs", "composite_frame.get_infrared_frame",
+                 "frame.get_timestamp", "frame.get_frame_timestamp_domain", "frame.supports_frame_metadata",
+                 "frame.get_frame_metadata", "frame.get_data", "frame_metadata_value.frame_timestamp",
+                 "frame_metadata_value.sensor_timestamp", "timestamp_domain.global_time"):
+        thing = rs
+        for part in path.split("."):
+            thing = getattr(thing, part)

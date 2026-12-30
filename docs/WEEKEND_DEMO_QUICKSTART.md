@@ -61,7 +61,8 @@ python -m demos.living_room_demo run
 | Dark patches for people in the beam | Leave that second webcam there and set `"guard": "webcam"` |
 | Your laptop's own camera | Laptop under the picture, facing the sofa, screen dimmed, `"tracker": "webcam"` and `"rate": 30` |
 | A film of it | `run --film demo.mp4` |
-| A faster or an infrared camera later | One word: `"tracker": "global shutter"` or `"infrared"` |
+| Your distance right without measuring your face | A second webcam half a metre beside the first, a `"second"` entry under `"eye_camera"`, `"tracker": "webcam pair"`, then `stand` |
+| A faster camera later | One word, and its picture size: `"tracker": "global shutter"`, `"stereo camera"` or `"infrared"` |
 | The two-projector version | `foveate` shows it in simulation; [what to buy and why](FOVEATED_PROJECTION.md#9-on-a-tripod) |
 
 ## If it looks wrong

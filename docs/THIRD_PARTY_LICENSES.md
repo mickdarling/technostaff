@@ -24,8 +24,9 @@ Only for the live demo. The staff's own programs, the simulations and the tests 
 | [numpy](https://pypi.org/project/numpy/) | 2.4.6 | BSD-3-Clause | OpenCV and quick drawing | Yes, `requirements-live.txt` |
 | [mediapipe](https://pypi.org/project/mediapipe/) | 1.5.0 | Apache-2.0 | Irises, close to the camera | No, `requirements-faces.txt` |
 | [open3d](https://github.com/isl-org/Open3D) | 0.20.0 | MIT | Tidying a scanned mesh | No, `requirements-scan.txt` |
+| [pyrealsense2](https://github.com/realsenseai/librealsense) | 2.59.2.11152 | Apache-2.0 | Two-lens eye camera | No, `requirements-stereo.txt` |
 
-`pip` checks the SHA-256 of the first two by itself, for every file PyPI has for macOS and Linux. The other two files are pinned by version only. These were downloaded, checked and opened:
+`pip` checks the SHA-256 of the first two by itself, for every file PyPI has for macOS and Linux. The other files are pinned by version only. These were downloaded, checked and opened:
 
 | File | SHA-256 |
 |---|---|
@@ -36,6 +37,7 @@ Only for the live demo. The staff's own programs, the simulations and the tests 
 | mediapipe 1.5.0, macOS arm64 | `bc0e7f2d19f75b8ff87ec6f160d7957e86ad6c03dc798ca1bb71700014605e72` |
 | mediapipe 1.5.0, Linux x86_64 | `1d1b1ef3be8037627342b19cfb8b16e482a406850d8c3f8439664b59774b6223` |
 | open3d 0.20.0, macOS arm64, Python 3.12 | `4732b5ae90a5183792c8c45280c1dd6299cb2a87726a21e0cd2ec3408bd54bb9` |
+| pyrealsense2 2.59.2.11152, Linux x86_64, Python 3.11 | `26fda8dac66ba838916e4457b2a639199c494ac876a9748008ca18668f0adf78` |
 
 ### Two small neural networks
 
@@ -68,6 +70,7 @@ This project calls none of these. Versions are in the requirement files.
 | **libquadmath** | inside OpenCV and NumPy for Linux | LGPL-2.1-or-later | The same |
 | **libzmq** | inside Open3D | LGPL-3.0 with an exception for linking | Changes to libzmq itself |
 | Eigen; certifi | inside MediaPipe and Open3D; beside both | MPL-2.0 | Changes to those very files |
+| libusb | **beside** pyrealsense2 on Linux: the system's own copy | LGPL-2.1-or-later | Nothing, as long as it comes from the system |
 | GCC runtime | inside several Linux packages | GPL-3.0 with the runtime exception | Nothing, for normal use |
 
 **So do not put these packages into a download, an app or a disk image.** A requirements file that lets each person fetch them avoids the whole subject, and that is how this project does it.
