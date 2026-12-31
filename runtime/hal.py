@@ -82,7 +82,8 @@ class ProjectorOut(Protocol):
     """The video output. ``show`` hands over the next frame; light follows a frame or two later.
 
     An output that draws the pixels looks at them first. If they are wrong it shows black and says why. It has a mark
-    ``draws = True``, and then the engine leaves out the tiles.
+    ``draws = True``, and then the engine leaves out the tiles. ``making`` is how many seconds may pass until a picture
+    is handed over. The masks are made larger by what a head can move in that time, and a later picture is not shown.
     """
 
     def show(self, picture: DrawList) -> str | None: ...

@@ -10,6 +10,8 @@ from ..projection_engine import DrawList, Order
 from . import numbers, proof
 
 FAILED = "the picture could not be drawn"
+LATE = "the picture came too late for its mask"
+MAKING = 0.012  # s to work a picture out, draw it and look at it. One is due every 16.7 ms
 STEPS = (("mask",), ("scene",), ("last", "scene", "mask"), ("small", "last"))  # each step, and the pictures it reads
 SAMPLERS = (("last", "scene", 0), ("last", "mask", 1), ("small", "shown", 0))  # step, name in the shader, place
 
@@ -62,12 +64,15 @@ class Screen:
     """The projector's video output, up to its last step: ``onward`` gets every picture that may be shown.
 
     Pictures are also drawn and looked at while the laser is off, so the light only comes on for one that is right.
+    ``clock`` is the one that the engine's ``now`` comes from. A mask is only good for the moment it was made for.
     """
 
     draws = True
 
-    def __init__(self, painter: Painter, onward: Callable[[DrawList], object]):
-        self.painter, self.onward, self.stamp, self.refused, self.small = painter, onward, 0, 0, b""
+    def __init__(self, painter: Painter, onward: Callable[[DrawList], object], clock: Callable[[], float],
+                 making: float = MAKING):
+        self.painter, self.onward, self.clock, self.making = painter, onward, clock, making
+        self.stamp, self.refused, self.small = 0, 0, b""
 
     def check(self, picture: DrawList) -> str:
         """Draws it. Returns why it may not be shown, or nothing."""
@@ -80,7 +85,8 @@ class Screen:
         except Exception as e:  # noqa: BLE001 - drivers fail in every way there is, and then it has to be dark
             return f"{FAILED}: {e}"
         self.small = small
-        return proof.wrong(picture.order, small, self.stamp, self.painter.cell)
+        why = proof.wrong(picture.order, small, self.stamp, self.painter.cell)
+        return why or (LATE if self.clock() > picture.made + self.making + 1e-9 else "")
 
     def show(self, picture: DrawList) -> str:
         why = self.check(picture)

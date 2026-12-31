@@ -70,8 +70,8 @@ that, four shaders draw:
 4. **The small copy.** The brightest pixel of every square.
 
 Then the processor looks at the small copy. It puts every head into the picture by another way of calculating, and if
-anything is lit there, the picture stays black. The same happens if the strip is missing, if a step did not run, or if the
-graphics driver fails. The board is told, so the laser goes off without a fault and comes back once the pictures are right.
+anything is lit there, the picture stays black. The same happens if the strip is missing, if a step did not run, if the
+graphics driver fails, or if a picture takes longer than 12 ms. The masks allow for what a head can move in that time. The board is told, so the laser goes off without a fault and comes back once the pictures are right.
 In the simulation the judge follows the light of the cells that were really drawn.
 
 **What has been checked.** The scene agrees with a reference that follows each ray over the mirror, pixel for pixel and

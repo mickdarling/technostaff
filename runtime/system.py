@@ -139,6 +139,7 @@ class Runtime:
         e.asked_dark = self._want_dark() or ("" if s and s.outs["light_ok"] else "interlock")
         e.brightness = self.power.orders.brightness
         e.tiles = not getattr(d.projector, "draws", False)
+        e.allow(getattr(d.projector, "making", 0.0))
         motion = d.motion.read()
         self.motion_count += len(motion)
         turned = d.gimbal.read()

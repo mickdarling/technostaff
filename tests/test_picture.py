@@ -17,7 +17,7 @@ from mapping.adapters import graphics_card
 from runtime import edge_strip, hal
 from runtime.mock import standing, walking
 from runtime.picture import card, es, exact, numbers, proof
-from runtime.picture.screen import FAILED, Screen
+from runtime.picture.screen import FAILED, LATE, MAKING, Screen
 from runtime.projection_engine import Engine, Mode, Order, Surface
 from sim.open_crown import GEN1 as CROWN
 from sim.parallax import through
@@ -269,7 +269,7 @@ class Pretend:
 
 
 def with_screen(s, painter) -> Screen:
-    s.devices.projector = Screen(painter, s.devices.projector.show)
+    s.devices.projector = Screen(painter, s.devices.projector.show, s.devices.clock.now)
     return s.devices.projector
 
 
@@ -286,6 +286,33 @@ def test_the_light_does_not_come_on_for_a_picture_that_would_light_a_head():
     assert screen.refused > 100 and painter.drawn >= screen.refused, "tried again for every picture"
     painter.wrong = ""
     assert r.run_until(lambda: r.lit, 3.0), "and comes on by itself once the pictures are right"
+
+
+def test_the_masks_allow_for_the_time_that_drawing_takes():
+    """They used to end with the two frames until light comes, as if a picture were made in no time."""
+    quick, slow = engine(), engine()
+    slow.allow(MAKING)
+    slow.allow(MAKING)  # told again before every picture
+    a, b = run(quick, ALICE), run(slow, ALICE)
+    speed = quick.vision.cfg.max_head_speed
+    assert b.order.zones[0].radius - a.order.zones[0].radius == pytest.approx(speed * MAKING) == pytest.approx(0.03)
+    s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
+    with_screen(s, Pretend())
+    r.run_for(0.1)
+    assert r.engine.making == MAKING
+
+
+def test_a_picture_that_took_too_long_is_not_shown():
+    s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
+    screen, now = with_screen(s, Pretend()), s.devices.clock.now
+    r.run_for(0.3)
+    screen.clock = lambda: now() + MAKING
+    r.run_for(0.3)
+    assert r.lit and screen.refused == 0
+    screen.clock = lambda: now() + MAKING + 0.002
+    assert goes_dark(s, r, 0.2) < 0.06 and r.why_dark() == LATE and r.status.fault == "NONE"
+    screen.clock = now
+    assert r.run_until(lambda: r.lit and s.board.light, 3.0)
 
 
 def test_without_tiles_a_picture_is_the_same_and_little_work():

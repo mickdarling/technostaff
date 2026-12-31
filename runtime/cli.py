@@ -91,7 +91,7 @@ def picture(args: argparse.Namespace) -> int:
         return 1
     staff, run = new_staff(args)
     painter: Painter = ways[able[0]][1](detail=args.detail)
-    screen = staff.devices.projector = Screen(painter, staff.devices.projector.show)
+    screen = staff.devices.projector = Screen(painter, staff.devices.projector.show, staff.devices.clock.now)
     person_arms(staff, run)
     run.run_for(args.seconds)
     args.out.parent.mkdir(parents=True, exist_ok=True)

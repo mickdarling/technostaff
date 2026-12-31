@@ -220,6 +220,7 @@ class Engine:
         self.viewers: tuple[int, ...] | None = None  # people who get a window; None for everybody
         self.lens_margin = math.radians(2.0)
         self.filters = (LeanFilter(), LeanFilter())
+        self.making = 0.0  # s from this engine's clock reading until the finished picture is handed over
         self.vision = Interlock(safety, frame_time=1 / rate + delay)
         self.vision.arm()
         self.look: hal.Look | None = None
@@ -243,6 +244,11 @@ class Engine:
         self._ends: tuple = (None, [], [])  # the same for the strip
         self._plan_key: tuple | None = None
         self._plan: tuple = ()
+
+    def allow(self, making: float) -> None:
+        """So much time may pass while a picture is worked out and drawn. Heads move meanwhile, and the staff leans."""
+        self.vision.frame_time += making - self.making
+        self.making = making
 
     # --- taking in ----------------------------------------------------------------------------------------------
     def take_motion(self, samples: Iterable[hal.MotionSample]) -> None:
@@ -457,13 +463,13 @@ class Engine:
         found = self.take_look(look)
         self.eyes = eyes or (self.eyes if self.eyes and now - self.eyes.captured < 0.1 else None)
         self.film = film or self.film
-        lean = self.lean(self.delay)
+        lean = self.lean(self.delay + self.making)
         captured = self.look.captured if self.look else -math.inf
         if self.vision.state in (State.OFF, State.FAULT):
             self.vision.arm()  # this layer never latches; the interlock board does
         order = self.vision.update(Inputs(now, captured, found, turned.rate, math.hypot(*lean), nearest, temperature))
         optics = self.optics(turned)
-        place = self.place(self.delay)
+        place = self.place(self.delay + self.making)
         self.strip = self.edges(place, optics, order.zones)
         # Without the strip the board would take the scan for lost, and wait for somebody to turn the key.
         scan = edge_strip.enough(self.strip)
