@@ -111,14 +111,15 @@ def smooth(x: float) -> float:
 def split(viewers: Sequence[Viewer], x: Vec, wall: str, place: Wall | None = None) -> Patch:
     """The nearest gaze owns the patch. Its depth flattens toward another viewer's zone, to nothing at the seam.
 
-    A picture without depth is the same for everybody, so the two pictures meet there without a jump.
+    A picture without depth is the same for everybody, so the two pictures meet there without a jump. The depth is back
+    in full after ``SEAM``, or sooner: where the other's view ends. Or that edge would tear the owner's picture.
     """
     got = claims(viewers, x)
     if not got:
         return Patch(wall, x, None, None)
     near, owner = got[0]
     margin = got[1][0] - near if len(got) > 1 else math.inf
-    return Patch(wall, x, owner.name, owner.eye, smooth(margin / SEAM))
+    return Patch(wall, x, owner.name, owner.eye, smooth(margin / max(1e-6, min(SEAM, CORE + FADE - near))))
 
 
 def lock(viewers: Sequence[Viewer], x: Vec, wall: str, place: Wall | None = None) -> Patch:

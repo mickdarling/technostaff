@@ -255,14 +255,14 @@ Two people stand 1.2 m apart, 2.2 m from one wall, and what they look at comes c
 | 4 m | 0% | 0.0° · 100% | 0° and 0.0° · 100% | 1.9° · 32% |
 | 3.5 m | 0% | 0.0° · 100% | 0° and 0.0° · 100% | 2.0° · 32% |
 | 3 m | 0% | 0.0° · 100% | 0° and 0.0° · 100% | 2.0° · 32% |
-| 2.5 m | 0% | 0.0° · 97% | 0° and 0.0° · 100% | 2.0° · 32% |
-| 2 m | 7% | 0.0° · 87% | 0° and 9.6° · 100% | 2.0° · 32% |
-| 1.5 m | 27% | 4.0° · 74% | 0° and 9.6° · 100% | 2.0° · 32% |
-| 1 m | 56% | 6.8° · 51% | 0° and 9.6° · 100% | 2.0° · 32% |
-| 0.5 m | 89% | 3.0° · 13% | 0° and 9.6° · 100% | 2.0° · 32% |
-| 0 m | 81% | 1.1° · 6% | 0° and 9.6° · 100% | 2.0° · 32% |
+| 2.5 m | 0% | 0.0° · 99% | 0° and 0.0° · 100% | 2.0° · 32% |
+| 2 m | 7% | 0.0° · 91% | 0° and 9.6° · 100% | 2.0° · 32% |
+| 1.5 m | 27% | 4.4° · 78% | 0° and 9.6° · 100% | 2.0° · 32% |
+| 1 m | 56% | 6.8° · 60% | 0° and 9.6° · 100% | 2.0° · 32% |
+| 0.5 m | 89% | 3.0° · 18% | 0° and 9.6° · 100% | 2.0° · 32% |
+| 0 m | 81% | 2.1° · 16% | 0° and 9.6° · 100% | 2.0° · 32% |
 
-- **Split, with a flat seam.** Each keeps their own side. Toward the other's side the depth fades away, over 25° of gaze, until at the seam both see a flat picture on the wall itself. A flat picture is the same for everybody, so the two halves meet without a jump. It costs nothing until the gazes are 2.5 m apart, and a good deal below 1.5 m.
+- **Split, with a flat seam.** Each keeps their own side. Toward the other's side the depth fades away, over 25° of gaze, until at the seam both see a flat picture on the wall itself. A flat picture is the same for everybody, so the two halves meet without a jump. Where the other's view ends sooner, the depth is back in full there, or the picture would be torn along that edge. It costs nothing until the gazes are 2.5 m apart, and a good deal below 1.5 m.
 - **First come, first served.** The first viewer notices nothing. The second sees things up to 9.6° out of place, moving when somebody else moves, and lines that jump by 8.5° at the border.
 - **One shared picture.** Both see the same thing, never more than 2° wrong, with a third of the depth.
 

@@ -194,13 +194,13 @@
 <text x="860.0" y="267.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
 <path d="M560.0 225.2L597.5 224.6L635.0 224.4L672.5 224.3L710.0 224.3L747.5 224.3L785.0 224.3L822.5 224.3L860.0 224.3" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
 <path d="M560.0 250.0L597.5 250.0L635.0 250.0L672.5 250.0L710.0 125.1L747.5 124.8L785.0 124.8L822.5 124.8L860.0 125.1" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
-<path d="M560.0 250.0L597.5 250.0L635.0 250.0L672.5 250.0L710.0 250.0L747.5 197.5L785.0 161.4L822.5 211.5L860.0 235.7" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
+<path d="M560.0 250.0L597.5 250.0L635.0 250.0L672.5 250.0L710.0 250.0L747.5 192.7L785.0 161.4L822.5 211.5L860.0 223.1" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
 <text x="868.0" y="228.3" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">one shared picture</text>
 <circle cx="860.0" cy="224.3" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
 <text x="868.0" y="129.1" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">first viewer keeps it all</text>
 <circle cx="860.0" cy="125.1" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
-<text x="868.0" y="239.7" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">split, flat at the seam</text>
-<circle cx="860.0" cy="235.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="868.0" y="227.1" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">split, flat at the seam</text>
+<circle cx="860.0" cy="223.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
 <text x="536.0" y="297.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Depth the second viewer keeps, %</text>
 <line x1="560.0" y1="445.0" x2="860.0" y2="445.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
 <text x="552.0" y="449.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">0</text>
@@ -215,13 +215,13 @@
 <text x="860.0" y="462.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
 <path d="M560.0 403.0L597.5 403.0L635.0 403.0L672.5 403.0L710.0 403.0L747.5 403.0L785.0 403.0L822.5 403.0L860.0 403.0" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
 <path d="M560.0 315.0L597.5 315.0L635.0 315.0L672.5 315.0L710.0 315.0L747.5 315.0L785.0 315.0L822.5 315.0L860.0 315.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
-<path d="M560.0 315.0L597.5 315.0L635.0 315.0L672.5 318.3L710.0 331.8L747.5 349.1L785.0 378.8L822.5 428.3L860.0 436.9" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
+<path d="M560.0 315.0L597.5 315.0L635.0 315.0L672.5 315.8L710.0 326.9L747.5 343.1L785.0 366.9L822.5 421.8L860.0 424.6" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" opacity="1.0"/>
 <text x="868.0" y="407.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">one shared picture</text>
 <circle cx="860.0" cy="403.0" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
 <text x="868.0" y="319.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">first viewer keeps it all</text>
 <circle cx="860.0" cy="315.0" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
-<text x="868.0" y="440.9" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">split, flat at the seam</text>
-<circle cx="860.0" cy="436.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="868.0" y="428.6" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">split, flat at the seam</text>
+<circle cx="860.0" cy="424.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
 <text x="710.0" y="481.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">metres between the two places they look at</text>
 <text x="24.0" y="500.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Charts: two people 1.2 m apart, 2.2 m from one wall, looking at things 1 m behind it.</text>
 </svg>

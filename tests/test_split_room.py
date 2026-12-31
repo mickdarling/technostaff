@@ -99,10 +99,23 @@ def test_the_seam_never_jumps_and_the_lock_does():
         assert m["lock"]["jump_deg"] > 4.5
 
 
+@pytest.mark.parametrize("gap", [3.0, 2.5, 1.5, 1.0, 0.5, 0.0])
+def test_no_tear_inside_anybodys_picture(gap):
+    """The other person used to drop out of the sum all at once, 40 degrees from their gaze."""
+    pair, wall = s.converging(gap), s.ROOM["west"]
+    by, most = {v.name: v for v in pair}, 0.0
+    for height in (0.8, 1.45):
+        line = [s.split(pair, wall.point(0.004 * k, height), "west") for k in range(int(wall.width / 0.004))]
+        for p, q in zip(line, line[1:]):
+            if p.owner and p.owner == q.owner and by[p.owner].off_gaze(p.at) < s.CORE + 0.7 * s.FADE:
+                most = max(most, abs(p.depth - q.depth))
+    assert 0.0 < most < 0.08  # over 4 mm of wall
+
+
 def test_what_each_rule_costs_as_the_gazes_close_in():
     got = {g: s.meeting(g) for g in (3.0, 2.0, 1.0, 0.0)}
     depths = [m["seam"]["B"]["depth"] for m in got.values()]
-    assert depths == sorted(depths, reverse=True) and depths[0] == 1.0 and depths[-1] < 0.1
+    assert depths == sorted(depths, reverse=True) and depths[0] == 1.0 and depths[-1] < 0.2
     for m in got.values():
         assert m["lock"]["A"]["worst_deg"] < 1e-6  # the first one never notices
         for who in "AB":

@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 24 | — |
+| [1 Solved](#1-solved) | 25 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -65,6 +65,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#71](https://github.com/mickdarling/technostaff/issues/71) | The ribbons to the head would have joined every signal to the wrong pin | The ribbons on the order list turn the pins round. The ring board's sockets now allow for it |
 | [#72](https://github.com/mickdarling/technostaff/issues/72) | A picture shared by two people had the wrong depth | It was worked out for the wall of the study's room. Now it knows the wall that was mapped |
 | [#73](https://github.com/mickdarling/technostaff/issues/73) | Anybody walking past the picture's edge would have switched the staff off | The strip that the photodiodes watch now changes to the other end of the line. The picture goes dark, without a fault, only if somebody fills it |
+| [#74](https://github.com/mickdarling/technostaff/issues/74) | When two people share a wall, the depth jumped inside each one's picture | It now comes back in full just where the other person's view ends |
 
 ## 2 Bench gates
 
