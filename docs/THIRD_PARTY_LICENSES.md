@@ -4,7 +4,7 @@
 
 Read from the licence files themselves on 2026-12-30. This is an engineer's reading, not legal advice.
 
-> **This project has no licence of its own yet.** Until it gets one, nobody else may copy or use it, even if the repository becomes public. That is for Mick to decide.
+> **Project licenses:** Copyright (c) 2026 Mick Darling. Software, firmware, simulations, scripts, and documentation in this repository are licensed under **AGPL-3.0-only** ([LICENSE](../LICENSE)). Hardware designs (CAD, OpenSCAD, STEP, DXF, STL, PCB layouts, schematics, and mechanical drawings) are licensed under **CERN-OHL-S-2.0** ([LICENSE-HARDWARE](../LICENSE-HARDWARE)). Both require attribution and strongly reciprocal sharing of modifications.
 
 ## 1. What is in this repository
 

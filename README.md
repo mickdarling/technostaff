@@ -224,3 +224,12 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
 | `render_walkthrough.py`, `render_spine.py`, `render_crown.py`, `render_crown_room.py`, `studio.py` | The film and the pictures of spine and open crown, drawn in Blender from the same parts |
+
+## License
+
+Copyright (c) 2026 Mick Darling.
+
+- **Software, firmware, simulations, scripts, and documentation:** licensed under the **GNU Affero General Public License v3.0** (`AGPL-3.0-only`). See [LICENSE](LICENSE).
+- **Hardware designs (CAD, OpenSCAD, STEP, DXF, STL, PCB layouts, schematics, and mechanical drawings):** licensed under the **CERN Open Hardware Licence Version 2 — Strongly Reciprocal** (`CERN-OHL-S-2.0`). See [LICENSE-HARDWARE](LICENSE-HARDWARE).
+
+Both licenses require **attribution** (preserving copyright and license notices) and **strong reciprocity** (sharing modifications under the same license when redistributed or made available). Third-party notices and dependency licenses are documented in [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
