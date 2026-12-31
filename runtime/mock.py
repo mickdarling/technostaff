@@ -287,6 +287,7 @@ class _Out(_Driver):
     def show(self, picture) -> None:
         self.staff.shown.append((self.staff.now(), picture))
         self.staff.board.projector.lit = picture.pilot and not picture.black
+        self.staff.board.projector.strip = picture.strip
 
 
 class _Gimbal(_Driver):

@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 23 | — |
+| [1 Solved](#1-solved) | 24 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -64,6 +64,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock saw a fall too late, and a nudge as a lean | A [gyroscope](../firmware/interlock_mcu/README.md#leaning-and-falling), tested at every start. A toppling staff goes dark at 14°, and it was 28° to 32°. In simulation; the bench is #28 |
 | [#71](https://github.com/mickdarling/technostaff/issues/71) | The ribbons to the head would have joined every signal to the wrong pin | The ribbons on the order list turn the pins round. The ring board's sockets now allow for it |
 | [#72](https://github.com/mickdarling/technostaff/issues/72) | A picture shared by two people had the wrong depth | It was worked out for the wall of the study's room. Now it knows the wall that was mapped |
+| [#73](https://github.com/mickdarling/technostaff/issues/73) | Anybody walking past the picture's edge would have switched the staff off | The strip that the photodiodes watch now changes to the other end of the line. The picture goes dark, without a fault, only if somebody fills it |
 
 ## 2 Bench gates
 
@@ -108,7 +109,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 
 | Issue | Problem | In a line |
 |---|---|---|
-| [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window |
+| [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window. Test it at both edges |
 | [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, projector output, distance sensors, power monitor. The [motors](../runtime/drives.py) are done |
 | [#68](https://github.com/mickdarling/technostaff/issues/68) | The tilt encoder leaves the factory with one pulse a turn | [A small program](../runtime/tilt_encoder.py) sets it, bench test M9. It has never met a real chip |
 | [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | Python needs about 25 ms for one picture; one is due every 16.7 ms. No scene program exists |

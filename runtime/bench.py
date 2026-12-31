@@ -241,7 +241,8 @@ def _steps() -> list[Step]:
             why="Class 2 gate. If one reading fails, nobody uses the staff")
     add("L4", 3, "Moving mirror", "The same opening while the head turns at its fastest.", "number", "mW", None, near,
         why="a mirror that turns with the scan makes the light denser")
-    add("L5", 3, "Photodiodes see the scan", "Counts on the telemetry screen for both diodes, the lower one.", "number",
+    add("L5", 3, "Photodiodes see the scan", "Counts on the telemetry screen for both diodes, the lower one. Again "
+        "with a hat on a stand before the left edge of the picture: the strip then moves to the right one.", "number",
         "per 17 ms", 300, 1600)
     add("L6", 3, "Cover off, light off", "Lift the cover while it projects.", "confirm")
     add("L7", 3, "Fall", "Tip the staff over into your hand. Dark before 20°? First with the "

@@ -35,6 +35,7 @@ projector does not turn.
 | `heartbeat.py`, `heartbeat_c/` | A small C program that answers the board while the main loop is busy, and the memory they share |
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
+| `edge_strip.py` | The lit strip by which the interlock board sees the scan: at the end of each line that no head hides |
 | `calibration_pipeline.py` | Start-up test, room scan, solution, stored profile. A profile that is damaged, old, simulated or from another staff is refused |
 | `thermal_power.py` | Charge, heat, dock. Does less when parts get warm, stops before the board has to |
 | `bench.py` | The hand tests in five stages and the record of their results |

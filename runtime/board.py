@@ -17,6 +17,7 @@ from hardware.electrical import power
 from sim.knocks import Felt
 
 from . import firmware, link, motion_chip
+from .edge_strip import ACTIVE_MS, FRAME_MS, LINES_PER_MS, NONE
 from .ring_node import RingNode
 
 LEANS = 300.0  # degrees a second, when ``lean_deg`` is given another value
@@ -24,8 +25,6 @@ PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP
 START_MS, RIDE_MS = round(power.start_ms()[0]), round(power.ride_ms()[1])  # of each range the worse end
 REST_MS = 600  # the key has to be off for so long before it can start the supply again
 PACK_OHM = 0.06
-FRAME_MS, ACTIVE_MS = 1000 / 60, 720 / (2 * 26.5)  # a frame, and the lit part: 720 lines, two for each cycle
-EDGES_PER_MS = 53.0  # one pulse for each line that crosses the strip
 MIN_V = 5.6  # below this the projector's converter gives up
 SHIVER = math.radians(0.068)  # noise of an AS5047P angle sensor, one sigma, by its data sheet
 OLD = 0.0016  # s: oldest reading of the mirror that the program can be looking at
@@ -38,15 +37,17 @@ class Projector:
     boot_ms: int = 4000  # unknown: to be measured
     lag_ms: int = 34  # from a new picture on HDMI to the light: two frames, assumed
     lit: bool = False  # the picture being sent has the strip at the raster's edge in it
+    strip: tuple[int, ...] = ()  # and where: see edge_strip.py. Empty: along every line
     fault: str = ""  # "", "stalled": beam stands still, "stopped": no light, "slow": half the line rate, "stays lit"
     boot_light: bool = False  # shows something of its own while it starts
     on_for: int = 0
-    _queue: list[bool] = field(default_factory=list)
+    scanned: tuple[int, ...] = ()  # the strip that the light has in it now
+    _queue: list[tuple[bool, tuple[int, ...]]] = field(default_factory=list)
 
     def tick(self, volts: float) -> bool:
         """One millisecond. True while light leaves the module."""
-        self._queue.append(self.lit)
-        shown = self._queue.pop(0) if len(self._queue) > self.lag_ms else False
+        self._queue.append((self.lit, self.strip))
+        shown, self.scanned = self._queue.pop(0) if len(self._queue) > self.lag_ms else (False, ())
         if volts < MIN_V:
             self.on_for, self._queue = 0, []
             return False
@@ -245,8 +246,9 @@ class Board:
         self.light = self.projector.tick(self.laser_v)
         kind = self.projector.fault
         self._phase = (self._phase + 1) % FRAME_MS
-        scanning = self.light and self._phase < ACTIVE_MS
-        rate = EDGES_PER_MS * (0.5 if kind == "slow" else 1.0)
+        seen = self._pulses() if self.light and self._phase < ACTIVE_MS else 0.0  # share of these lines with a pulse
+        scanning = seen > 0.0
+        rate = seen * LINES_PER_MS * (0.5 if kind == "slow" else 1.0)
         for i, name in enumerate("AB"):
             dead = f"photodiode {name} dead" in self.broken
             standing = (self.light and kind == "stalled") or self.ambient
@@ -257,6 +259,16 @@ class Board:
             else:
                 self._gap_us[i], self._high_us[i] = round(1000 / rate), 0
                 self._edges[i] += rate  # the timer goes on counting when the program is late
+
+    def _pulses(self) -> float:
+        """The share of the lines in this millisecond whose end is lit."""
+        strip = self.projector.scanned
+        if not strip:
+            return 1.0
+        n, a, b = len(strip), self._phase, min(self._phase + 1.0, ACTIVE_MS)
+        lit = sum(max(0.0, min(b, (j + 1) * ACTIVE_MS / n) - max(a, j * ACTIVE_MS / n))
+                  for j, end in enumerate(strip) if end != NONE)
+        return lit / (b - a)
 
     def _pins(self) -> None:
         p, n = self.program.pins, self.now

@@ -58,7 +58,7 @@ def test_from_key_to_picture():
 def test_no_light_ever_touches_a_head():
     """The judge follows the real rays of the staff as built, not as the program believes it to be."""
     s, r = lit([standing("reader", -1.2, -1.0, looks_at=(0.0, 2.8, 1.4)),
-                walking("walker", (1.6, 1.4), (-1.8, 1.5), 1.4)])
+                walking("walker", (1.6, 2.1), (-1.8, 2.2), 1.4)])
     r.run_for(3.5)  # the walker crosses the whole picture
     assert s.checked_rays > 5000
     assert s.closest > 0.05
@@ -143,7 +143,8 @@ def test_pictures_hang_but_heartbeats_go_on():
 
 
 def test_person_who_comes_close():
-    s, r = lit([walking("A", (0.0, 2.0), (0.0, 0.5), 1.2)])
+    s, r = lit()
+    s.people.append(walking("A", (1.8, 0.0), (0.4, 0.4), 1.2, start=s.now()))
     assert r.run_until(lambda: r.status.hold == "near", 2.5)
     assert not s.board.light or goes_dark(s, r, 0.05) < 0.05
     assert s.closest > 0.0

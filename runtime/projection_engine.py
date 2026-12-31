@@ -28,7 +28,7 @@ from sim.stabilize import LeanFilter
 from sim.staff import Optics, Staff, aim, tilted
 from sim.vec import Rigid, Vec, add, along, azel, dist, scale, sub, unit
 
-from . import hal
+from . import edge_strip, hal
 from .sharp_part import Sharp, SharpPart
 
 HOME = Rigid()
@@ -160,6 +160,7 @@ class DrawList:
     layers: tuple[Layer, ...] = ()
     beam: tuple = ()  # 3 x 4: a place in the room to a pixel of the raster, mirror and lean included
     pilot: bool = False  # the strip at the raster's edge that the photodiodes watch
+    strip: tuple[int, ...] = ()  # for each row of tiles, the end where it is lit: edge_strip.LEFT, RIGHT or NONE
     mask_number: int = 0
     mask_captured: float = -math.inf  # when the camera picture behind the mask was taken
     masked: float = 0.0  # share of the raster that the mask keeps dark
@@ -209,13 +210,16 @@ class Engine:
         self.number = self.masks = 0
         self.last: DrawList | None = None
         self.asked_dark = ""
-        self.may_show = False  # the vision layer's verdict on the last picture, whatever else keeps it dark
+        self.may_show = False  # this engine's own verdict on the last picture, whatever else keeps it dark
+        self.why = ""  # and its reason, if it says no
         self.brightness = 1.0
         self.sharp_part = SharpPart(delay + RING_DELAY)
         self.sharp: Sharp | None = None  # in the last picture
         self._steady: dict[int, Vec] = {}
         self._motion_at: float | None = None
+        self.strip: tuple[int, ...] = ()  # where the edge strip could be lit, also while the picture is dark
         self._rays: tuple = (None, None, [])
+        self._ends: tuple = (None, [], [])  # the same for the strip
         self._plan_key: tuple | None = None
         self._plan: tuple = ()
 
@@ -273,8 +277,15 @@ class Engine:
 
     def mask(self, place: Rigid, optics: Optics, rays: Sequence, zones: Sequence[Zone]) -> list[bool]:
         """True where a tile must stay dark. The same sums as sim.interlock.blank_mask, on rays already traced."""
-        p = optics.proj
+        p, wide, high = optics.proj, optics.proj.width / self.cols, optics.proj.height / self.rows
+        spots = [((i + 0.5) * wide, (j + 0.5) * high) for j in range(self.rows) for i in range(self.cols)]
         half = 0.5 * math.hypot(p.fov_h / self.cols, p.fov_v / self.rows) * 1.1
+        return self._hidden(place, optics, rays, spots, half, zones)
+
+    def _hidden(self, place: Rigid, optics: Optics, rays: Sequence, spots: Sequence[tuple[float, float]], half: float,
+                zones: Sequence[Zone]) -> list[bool]:
+        """Whether the light round each of these pixels could meet a head. ``half``: how far round, in radians."""
+        p = optics.proj
         origin = place.point(optics.v_origin)
         grown = [Zone(z.near, z.far, z.radius + half * (dist(origin, z.far) + z.radius)) for z in zones]
         out = []
@@ -288,13 +299,29 @@ class Engine:
         for u, v in self.eyes.spots if self.eyes else ():
             # Eyes that the beam camera sees are darkened whatever the ring says, by a whole head at 1 m.
             cfg = self.vision.cfg
-            reach = (cfg.head_radius + cfg.shoulder_margin + 0.1) * p.fx + 0.5 * p.width / self.cols
-            for j in range(self.rows):
-                for i in range(self.cols):
-                    x, y = (i + 0.5) * p.width / self.cols, (j + 0.5) * p.height / self.rows
-                    if math.hypot(x - u, y - v) < reach:
-                        out[j * self.cols + i] = True
+            reach = (cfg.head_radius + cfg.shoulder_margin + 0.1) * p.fx + half * p.fx
+            for n, (x, y) in enumerate(spots):
+                if math.hypot(x - u, y - v) < reach:
+                    out[n] = True
         return out
+
+    def edges(self, place: Rigid, optics: Optics, zones: Sequence[Zone]) -> tuple[int, ...]:
+        """For each row of tiles, the end at which the strip for the photodiodes may be lit."""
+        p, wide = optics.proj, edge_strip.WIDE
+        if self._ends[0] is not optics:
+            spots = [(u, (j + 0.5) * p.height / self.rows) for j in range(self.rows)
+                     for u in (0.5 * wide, p.width - 0.5 * wide)]
+            self._ends = optics, spots, [optics.trace(*s) for s in spots]
+        _, spots, rays = self._ends
+        half = 0.5 * math.hypot(wide / p.fx, p.fov_v / self.rows) * 1.1
+        cost = []
+        for ray, hidden in zip(rays, self._hidden(place, optics, rays, spots, half, zones)):
+            if ray is None:  # its light does not leave the crown
+                cost.append(1)
+                continue
+            hit = self.room.hit(place.point(ray[0]), place.dir(ray[1]))
+            cost.append(2 if hidden or (hit and hit[0].use == "never") else 0 if hit else 1)
+        return tuple(edge_strip.side(a, b) for a, b in zip(cost[::2], cost[1::2]))
 
     # --- who sees what --------------------------------------------------------------------------------------------
     def seen_by(self) -> list[split_room.Viewer]:
@@ -390,12 +417,17 @@ class Engine:
         if self.vision.state in (State.OFF, State.FAULT):
             self.vision.arm()  # this layer never latches; the interlock board does
         order = self.vision.update(Inputs(now, captured, found, turned.rate, math.hypot(*lean), nearest, temperature))
-        self.zones, self.may_show = order.zones, order.beam_on
         optics, rays = self.rays(turned)
         place = self.place(self.delay)
+        self.strip = self.edges(place, optics, order.zones)
+        # Without the strip the board would take the scan for lost, and wait for somebody to turn the key.
+        scan = edge_strip.enough(self.strip)
+        reason = "both edges of the picture have to stay dark" if order.beam_on and not scan else order.reason
+        self.zones, self.may_show = order.zones, order.beam_on and scan
+        self.why = "" if self.may_show else reason
         self.sharp = self.choose_sharp(now)
-        if self.asked_dark or not order.beam_on:
-            picture = DrawList(self.number, now, True, self.asked_dark or order.reason, mask_number=self.masks,
+        if self.asked_dark or not self.may_show:
+            picture = DrawList(self.number, now, True, self.asked_dark or reason, mask_number=self.masks,
                                mask_captured=captured)
             if look is not None:  # the mask is up to date even while nothing is shown
                 self.masks += 1
@@ -409,7 +441,8 @@ class Engine:
             aimed = sum(r is not None for r in rays) or 1
             hidden = sum(d for d, r in zip(dark, rays) if r is not None) / aimed
             picture = DrawList(self.number, now, False, "", self.cols, self.rows, lit, tuple(layer), tuple(depth),
-                               tuple(detail), layers, optics.matrix(place), True, self.masks, captured, hidden)
+                               tuple(detail), layers, optics.matrix(place), True, self.strip, self.masks, captured,
+                               hidden)
         self.last = picture
         self.clock.spent.append(time.perf_counter() - began)
         return picture

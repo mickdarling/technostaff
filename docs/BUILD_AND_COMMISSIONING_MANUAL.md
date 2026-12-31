@@ -271,7 +271,7 @@ Do them on the bench first, then again with everything in the shaft.
 | L3+18 | Power through the finished head, tilt +18° | 7 mm opening as near as a face can get, but 100 mm or more from the scanning mirror along the light's path. *Class 2 gate. If one reading fails, nobody uses the staff.* | 0.74 mW or less | yes |
 | L3+38 | Power through the finished head, tilt +38° | 7 mm opening as near as a face can get, but 100 mm or more from the scanning mirror along the light's path. *Class 2 gate. If one reading fails, nobody uses the staff.* | 0.74 mW or less | yes |
 | L4 | Moving mirror | The same opening while the head turns at its fastest. *A mirror that turns with the scan makes the light denser.* | 0.74 mW or less | yes |
-| L5 | Photodiodes see the scan | Counts on the telemetry screen for both diodes, the lower one. | 300 to 1600 per 17 ms | yes |
+| L5 | Photodiodes see the scan | Counts on the telemetry screen for both diodes, the lower one. Again with a hat on a stand before the left edge of the picture: the strip then moves to the right one. | 300 to 1600 per 17 ms | yes |
 | L6 | Cover off, light off | Lift the cover while it projects. | yes | yes |
 | L7 | Fall | Tip the staff over into your hand. Dark before 20°? First with the resistor in place: `watch-board --log`, then `lean-watch --falls --log`. | yes | yes |
 <!-- end -->

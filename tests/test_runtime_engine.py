@@ -185,7 +185,8 @@ def test_camera_mode_without_a_tracker_shows_plain_light():
 
 def test_nothing_is_drawn_on_forbidden_or_unknown_places():
     door = Surface("door", (-2.6, 2.8, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), 6.0, 2.7, "never")
-    assert max(run(engine(room=RoomMap((door,)))).light) == 0.0
+    p = run(engine(room=RoomMap((door,))))
+    assert p.black and "both edges" in p.reason, "not even the strip for the photodiodes"
     assert max(run(engine(room=RoomMap())).light) == 0.0
     plain = Surface("wall", (-2.6, 2.8, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), 6.0, 2.7, "plain")
     p = run(engine(room=RoomMap((plain,))), ALICE)

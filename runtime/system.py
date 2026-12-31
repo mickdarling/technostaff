@@ -237,7 +237,7 @@ class Runtime:
         if s.state in ("safe", "start"):
             return "turn the key back to run, then to arm again" if s.pins["key_arm"] else "the key is not on arm"
         if s.hold != "none":
-            return self._want_dark() or WAITS[s.hold]
+            return self._want_dark() or (self.engine.why if s.hold == "asked" else "") or WAITS[s.hold]
         return self._want_dark() or (p.reason if p and p.black else "lit")
 
     def set_steer(self, mode: str) -> None:
