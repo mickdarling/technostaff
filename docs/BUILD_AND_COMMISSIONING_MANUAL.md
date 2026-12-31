@@ -41,7 +41,7 @@ The program judges the reading. A failed test stays on record after it has been 
 | For | Tool |
 |---|---|
 | Laser | Calibrated power meter, 7.0 mm opening, goggles, matt black beam stop, door sign |
-| Electronics | Bench supply with current limit, multimeter, two-channel oscilloscope with a fast photodiode, soldering station, crimp tool for Micro-Fit |
+| Electronics | Bench supply with current limit, multimeter, two-channel oscilloscope with a fast photodiode, soldering station, crimp tool for Micro-Fit. Any Raspberry Pi with a row of pins, for test M9: the staff's own computer comes only in the third order |
 | Battery | Spot welder, fish paper, non-conducting tools, metal bin |
 | Mechanics | Hex drivers 0.9 to 3 mm, calipers, 0.001 mm micrometer, dial gauge, spring scale, heat-set tip, 8 H7 and 16 mm reamers |
 | Carbon | Fitted P100 mask, goggles, gloves, vacuum with a HEPA filter |
