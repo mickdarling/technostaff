@@ -7,7 +7,7 @@
 
 static const char *const STATE_NAMES[ILK_STATES] = {"start", "safe", "proof", "prove", "warm",
                                                     "lit",   "hold", "fault", "halt"};
-static const char *const HOLD_NAMES[ILK_HOLDS] = {"none", "mask", "near", "node", "asked", "settling"};
+static const char *const HOLD_NAMES[ILK_HOLDS] = {"none", "mask", "near", "node", "asked", "mirror", "settling"};
 
 typedef struct {
     const char *name, *text;
@@ -111,6 +111,19 @@ static int lasting(const ilk_t *s, uint32_t *since, int bad, uint32_t ms) {
     return bad && age(s, *since) >= ms;
 }
 
+static uint32_t axes(const ilk_t *s) { return s->cfg.mirror_axes < ILK_AXES ? s->cfg.mirror_axes : ILK_AXES; }
+
+/* From one angle to another by the shorter way round. */
+static int32_t apart(uint32_t from, uint32_t to) {
+    uint32_t d = (to - from) & 0xffffu;
+    return d < 0x8000u ? (int32_t)d : (int32_t)d - 0x10000;
+}
+
+static void forget_swing(ilk_t *s) {
+    s->swung = 0;
+    for (uint32_t i = 0; i < ILK_AXES; i++) s->swing_from[i] = s->turn[i][0], s->swing_low[i] = s->swing_high[i] = 0;
+}
+
 void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed) {
     uint8_t *bytes = (uint8_t *)s;
     for (size_t i = 0; i < sizeof *s; i++) bytes[i] = 0;
@@ -201,6 +214,12 @@ static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
     if (in->beat_answer != ilk_answer(s->challenge, in->mask_seq)
         && in->beat_answer != ilk_answer(s->last_challenge, in->mask_seq))
         return; /* a wrong answer counts as silence */
+    /* Both sides have to agree whether there is a mirror. If only one of them knows of it, nobody watches it. */
+    if (!in->beat_window != !axes(s)) return;
+    for (uint32_t i = 0; i < ILK_AXES; i++) {
+        s->window_at[i] = in->window_at[i] & 0xffffu;
+        s->window_half[i] = in->window_half[i] > ILK_ANYWHERE ? ILK_ANYWHERE : in->window_half[i];
+    }
     /* A mask seen before keeps the older of two ages: the one it has here, and the one the computer reports now. */
     if (!s->beats || in->mask_seq != s->mask_seq || in->mask_age_ms > mask_age(s)) {
         s->mask_at = s->now;
@@ -210,6 +229,65 @@ static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
     s->beat_flags = in->beat_flags;
     s->beat_at = s->now;
     s->beats++;
+}
+
+/* Where the glass really is, whatever its drive believes. */
+static void read_mirror(ilk_t *s, const ilk_in_t *in) {
+    uint32_t n = axes(s), need = (1u << n) - 1u;
+    if (!n || !in->mirror_new || (in->mirror_good & need) != need) return;
+    if (s->turns && in->mirror_count == s->mirror_count) return; /* the same message again counts as silence */
+    s->mirror_count = in->mirror_count;
+    for (uint32_t k = 2; k; k--) {
+        s->turn_at[k] = s->turn_at[k - 1];
+        for (uint32_t i = 0; i < ILK_AXES; i++) s->turn[i][k] = s->turn[i][k - 1];
+    }
+    s->turn_at[0] = s->now;
+    for (uint32_t i = 0; i < n; i++) {
+        int32_t off, tight = (int32_t)(s->cfg.mirror_swing / 3);
+        s->turn[i][0] = in->mirror_turn[i] & 0xffffu;
+        if (!s->turns || s->turn[i][0] != s->turn[i][1]) s->turned_at[i] = s->now;
+        /* Before arming the glass is led to and fro in a narrow window. Only a sensor that sits on this axis, runs the
+         * right way and moves with the glass can stay inside. */
+        off = apart(s->window_at[i], s->turn[i][0]);
+        if ((int32_t)s->window_half[i] > tight || off > (int32_t)s->window_half[i] || off < -(int32_t)s->window_half[i]) {
+            s->swing_from[i] = s->turn[i][0];
+            s->swing_low[i] = s->swing_high[i] = 0;
+        }
+        off = apart(s->swing_from[i], s->turn[i][0]);
+        if (off < s->swing_low[i]) s->swing_low[i] = off;
+        if (off > s->swing_high[i]) s->swing_high[i] = off;
+        if (s->swing_high[i] - s->swing_low[i] >= (int32_t)s->cfg.mirror_swing) s->swung |= 1u << i;
+    }
+    if (s->turns < 3) s->turns++;
+}
+
+/* Outside its window, or turning so fast that it will be before the light is off? */
+static int astray(const ilk_t *s, uint32_t i) {
+    int32_t half = (int32_t)s->window_half[i], off = apart(s->window_at[i], s->turn[i][0]), then = off;
+    uint32_t took = s->turn_at[0] - s->turn_at[2];
+    if (half >= (int32_t)ILK_ANYWHERE) return 0;
+    if (s->turns == 3 && took && took <= 2 * s->cfg.mirror_ms)
+        then += apart(s->turn[i][2], s->turn[i][0]) * (int32_t)s->cfg.mirror_lead_ms / (int32_t)took;
+    return off > half || off < -half || then > half || then < -half;
+}
+
+static uint32_t mirror_trouble(const ilk_t *s) {
+    uint32_t n = axes(s);
+    if (!n) return ILK_F_NONE;
+    if (!s->turns || age(s, s->turn_at[0]) >= s->cfg.mirror_ms) return ILK_F_MIRROR_SILENT;
+    for (uint32_t i = 0; i < n; i++)
+        if (astray(s, i)) return ILK_F_MIRROR;
+    for (uint32_t i = 0; i < n; i++) /* a live sensor always trembles in its last digits */
+        if (age(s, s->turned_at[i]) >= 500) return ILK_F_MIRROR_FROZEN;
+    return ILK_F_NONE;
+}
+
+/* May there be light at all? The board cannot see where the eyes are. But it does not let a computer allow every angle:
+ * that would be the same as no watch. */
+static int mirror_led(const ilk_t *s) {
+    for (uint32_t i = 0; i < axes(s); i++)
+        if (!(s->swung >> i & 1u) || s->window_half[i] > s->cfg.mirror_wide) return 0;
+    return 1;
 }
 
 /* --- judging them --------------------------------------------------------------------------------------- */
@@ -231,6 +309,7 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     int flat_long = lasting(s, &s->battery_at, s->powers && s->pack_mv < (int32_t)c->pack_mv, 2000);
     int amps_long = lasting(s, &s->current_at, s->powers && s->laser_ma > (int32_t)c->laser_ma, 20);
     int pair_long = lasting(s, &s->pair_at, s->level[ARM] && s->level[STOP1] != s->level[STOP2], 20);
+    uint32_t mirror = mirror_trouble(s);
 
     if (s->level[ARM]) { /* both stop contacts are fed through the arming key */
         if (!s->level[STOP1] && !s->level[STOP2]) return ILK_F_STOP;
@@ -249,6 +328,7 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     if (!s->beats || age(s, s->beat_at) >= c->heartbeat_ms) return ILK_F_HEARTBEAT;
     if (!s->nodes || age(s, s->node_at) >= c->node_lost_ms) return ILK_F_NODE;
     if (mask_age(s) >= c->mask_lost_ms) return ILK_F_MASK;
+    if (mirror) return mirror;
     if (in->light[0].high_us > c->stuck_us || in->light[1].high_us > c->stuck_us) return ILK_F_BEAM_STUCK;
     return ILK_F_NONE;
 }
@@ -260,6 +340,7 @@ static uint32_t hold_reason(ilk_t *s) {
     else if (!s->nodes || age(s, s->node_at) >= c->node_ms) why = ILK_H_NODE;
     else if (s->node_mm < c->near_mm) why = ILK_H_NEAR;
     else if (s->beat_flags & ILK_BEAT_DARK) why = ILK_H_ASKED;
+    else if (!mirror_led(s)) why = ILK_H_MIRROR;
     if (why) {
         s->clear_at = s->now;
         return why;
@@ -312,6 +393,7 @@ static void safe(ilk_t *s, const ilk_in_t *in, uint32_t found) {
     if (found == ILK_F_NONE) {
         s->wanted = 1;
         s->wanted_at = s->now;
+        forget_swing(s); /* the mirror has to be seen to turn, every time */
     }
 }
 
@@ -435,6 +517,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
     read_light(s, in, dt);
     read_sensors(s, in);
     read_heartbeat(s, in);
+    read_mirror(s, in);
     found = trouble(s, in);
     s->hold = hold_reason(s);
     if (age(s, s->born) >= 100) s->settled = 1; /* the switches' first readings are in */

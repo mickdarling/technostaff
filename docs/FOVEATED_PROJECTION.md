@@ -180,7 +180,23 @@ How soon? In [one careful test](https://www.k-state.edu/psych/vcl/documents/Losc
 
 **Eyes stay dark in both pictures.** The [eye mask](EYE_SAFE_ANTIMAP.md) works on the mirrored projector as on any other. It is applied last, after all blending. It matters *more* here: at 1 m, a 500-lumen projector squeezed into 34° exceeds the no-hazard blue-light limit (Risk Group 1) by a factor of 2.0. The small one proposed for the crown stays at 0.30 of it.
 
-**A moving mirror needs its own watchdog.** If the glass stops answering, nobody knows where the beam points, and the mask is worthless. The rule is: no fresh angle, no narrow picture. This is not in the [interlock's fault list](ELECTRICAL_AND_HARNESS.md) yet.
+**A moving mirror needs its own watchdog.** If the glass sticks, slips or runs away, the light goes where nobody planned it, and the dark spots lie beside the eyes. On tripods, with a shop projector, that is a nuisance. In the staff it would be a hazard. So the [interlock](../firmware/interlock_mcu/README.md#a-steered-mirror) now has a watch for it:
+
+- **The computer says where the glass may be,** two hundred times a second. The interlock looks with two sensors of its own on the glass, and cuts the light when the two disagree.
+- **It is in time, in simulation.** The interlock's real program was run against a glass that breaks in nine ways. The worst is a drive that runs away. In 500 tries, at random moments, the light was off before the glass had got 2.3° too far. 2.5° are kept free for that.
+- **The price is distance.** The sharp picture goes black while anybody's eyes are within 14° of its light, or of its way. The wide picture is whole again at that moment. Whoever stands behind the staff and looks at the wall costs nothing.
+- **A fast mirror costs more than it brings.** This is how much room it needs between its light and the nearest eye:
+
+| 5° of glass in | Room round an eye |
+|---|---|
+| 10 ms | 29° |
+| 15 ms | 18° |
+| 20 ms | 13° |
+| 30 ms | 10° |
+
+So take 20 ms, not the 10 ms of [section 5](#5-the-mirror), and set the drive's current limit so that the glass cannot be pushed more than half as hard again. **None of this has been built.** The sensors on the glass have no board, no part number and no bench test yet.
+
+**One gap in the demo.** There the glass starts at once, while a picture drawn for its old place may still be on the wall for a fiftieth of a second. A watched mirror waits for the new picture if anybody is near. The tripod rig does not, so its dark spots can lag behind the glass. It is one more reason to use harmless projectors there.
 
 ---
 

@@ -29,6 +29,7 @@ from .thermal_power import Dock, PowerManager
 BEAT_EVERY, SLOW_EVERY = 0.005, 0.1
 WAITS = {"none": "starting", "mask": "the face masks are too old", "near": "somebody is within 0.6 m of the staff",
          "node": "the distance sensors do not answer", "asked": "the picture is not ready",
+         "mirror": "the steered mirror has not shown that it moves as told",
          "settling": "all clear, half a second more"}
 TELEMETRY_VERSION = 1
 

@@ -19,7 +19,7 @@
 #include "../../firmware/interlock_mcu/link.h"
 
 #define HB_MAGIC 0x42485354u /* "TSHB" */
-#define HB_VERSION 1u
+#define HB_VERSION 2u
 #define HB_PAGE 4096u
 #define HB_ENGINE_AT 64u
 #define HB_BOARD_AT 192u
@@ -28,9 +28,10 @@
 
 typedef struct {
     uint32_t count; /* 0: never written */
-    uint32_t mask, flags, spare;
+    uint32_t mask, flags, windowed; /* windowed: this projector looks into a steered mirror, and the window counts */
     uint64_t captured_us, written_us; /* CLOCK_MONOTONIC; captured 0: there is no mask yet */
-    uint32_t spare2, crc;
+    uint16_t window[2 * ILK_AXES]; /* where the glass may be, as in link.h. It stays good for as long as the picture does */
+    uint32_t spare, crc;
 } hb_engine_t;
 
 typedef struct {

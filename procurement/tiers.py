@@ -408,5 +408,5 @@ def tables() -> dict[str, str]:
                             "passed its bench tests"]),
             ("Against it", ["Rests on a label nobody has read yet", "Stops the fan too: last resort",
                             "Two parts are not an interlock: the board, its program and "
-                            "[29 fault tests](../firmware/interlock_mcu/README.md#faults) come with the staff"])]),
+                            "[32 fault tests](../firmware/interlock_mcu/README.md#faults) come with the staff"])]),
     }

@@ -172,7 +172,7 @@ The study is in [`docs/OPEN_CROWN.md`](docs/OPEN_CROWN.md), with the parts drawn
 18. **Animated Walkthrough (`cad/render_walkthrough.py`):**
    - A film of the staff in a room, made from the CAD shapes and the same projection mathematics as the simulator.
 19. **Firmware (`firmware/interlock_mcu/`, `firmware/ring_node/`):**
-   - A small C program that alone may let the laser on: 29 faults, each with its own time limit, tested on a computer.
+   - A small C program that alone may let the laser on: 32 faults, each with its own time limit, tested on a computer.
    - Another in the camera ring that watches eight distance sensors and tells the first one how near the nearest person is.
 20. **The Staff's Own Program (`runtime/`) and the Operator's Screen (`mindscope/`, `docs/MINDSCOPE.md`):**
    - Self-test, room scan, picture, masks, heat, battery and dock, run from end to end on a simulated staff with the real firmware inside.

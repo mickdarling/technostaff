@@ -53,10 +53,16 @@ uint32_t link_frame(uint8_t type, const uint8_t *payload, uint32_t length, uint8
 
 static uint32_t get16(const uint8_t *p) { return (uint32_t)p[0] | (uint32_t)p[1] << 8; }
 
-/* Payload: number, flags, answer, mask number, mask age. */
+/* Payload: number, flags, answer, mask number, mask age. With a steered mirror also the angles for which the face masks
+ * now in the light are good: middle and half width of each axis. */
 void link_read_beat(const link_rx_t *rx, ilk_in_t *in) {
-    if (rx->length != LINK_BEAT_BYTES) return;
+    if (rx->length != LINK_BEAT_BYTES && rx->length != LINK_AIMED_BEAT_BYTES) return;
     in->beat_new = 1;
+    in->beat_window = rx->length == LINK_AIMED_BEAT_BYTES;
+    for (uint32_t i = 0; i < ILK_AXES; i++) {
+        in->window_at[i] = in->beat_window ? get16(rx->payload + 8 + 4 * i) : 0;
+        in->window_half[i] = in->beat_window ? get16(rx->payload + 10 + 4 * i) : 0;
+    }
     in->beat_flags = rx->payload[1];
     in->beat_answer = get16(rx->payload + 2);
     in->mask_seq = get16(rx->payload + 4);
@@ -69,6 +75,15 @@ void link_read_node(const link_rx_t *rx, ilk_in_t *in) {
     if (rx->length != LINK_NODE_BYTES || rx->payload[1] != 8) return;
     in->node_new = 1;
     in->node_mm = get16(rx->payload + 2);
+}
+
+/* Payload: number, a bit for each axis whose sensor gave a good reading, both angles. */
+void link_read_mirror(const link_rx_t *rx, ilk_in_t *in) {
+    if (rx->length != LINK_MIRROR_BYTES) return;
+    in->mirror_new = 1;
+    in->mirror_count = rx->payload[0];
+    in->mirror_good = rx->payload[1];
+    for (uint32_t i = 0; i < ILK_AXES; i++) in->mirror_turn[i] = get16(rx->payload + 2 + 2 * i);
 }
 
 static uint8_t *put16(uint8_t *p, int32_t v) {

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 from array import array
+from collections import deque
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
@@ -30,6 +31,7 @@ from sim.vec import Mat, Vec, add, angle_between, cross, dist, dot, matvec, norm
 from .blackout import cone_spans
 from .homography import Matrix, Point, apply, corners_of, edge_distance, invert, wall_to_pixel, weight
 from .lens import Beam, View
+from .mirror_window import Watch, Window, clearance, widest, window_for
 from .raster import BACKENDS, CARD, Mask, Raster, colour, cv2, darken, dim, empty, finished, light, np
 from .scene import Detail, VirtualScene
 
@@ -473,17 +475,26 @@ class MirrorDrive:
     goal: tuple[float, float] = (0.0, 0.0)
     began: float = -math.inf
     lasts: float = 0.0
+    before: MirrorDrive | None = None  # the move under way until this one begins
 
-    def send(self, now: float, yaw: float, pitch: float) -> None:
+    def send(self, now: float, yaw: float, pitch: float, wait: float = 0.0) -> None:
+        """``wait``: s until the glass may leave."""
         goal = self.mirror.within(yaw, pitch)
         if math.dist(goal, self.goal) < 1e-6:
             return
-        here = self.at(now)
-        self.start, self.goal, self.began = here, goal, now
+        here = self.at(now + wait)
+        if wait > 0.0:
+            older = self.before if now < self.began else None
+            self.before = MirrorDrive(self.mirror, self.start, self.goal, self.began, self.lasts, older)
+        else:
+            self.before = None
+        self.start, self.goal, self.began = here, goal, now + wait
         self.lasts = self.mirror.settle + PEAK * math.dist(here, goal) / self.mirror.speed
 
     def at(self, now: float) -> tuple[float, float]:
         """The measured angles."""
+        if self.before is not None and now < self.began:
+            return self.before.at(now)
         s = eased((now - self.began) / self.lasts) if self.lasts > 0 else 1.0
         return (self.start[0] + s * (self.goal[0] - self.start[0]), self.start[1] + s * (self.goal[1] - self.start[1]))
 
@@ -766,6 +777,7 @@ class FoveatedFrame:
     seen: Tile | Beam  # the narrow projector as it appears in the glass
     aim: Aim | None
     gain: float  # the largest share of its light the narrow projector needs to match the wide one; over 1: too dim
+    window: Window | None = None  # where the glass has to stay while this picture is up; only with a ``watch``
 
 
 @dataclass
@@ -783,8 +795,10 @@ class FoveatedRenderer:
     backend: str | None = None
     wide_size: tuple[int, int] | None = None  # draw smaller than the projectors, for tests
     narrow_size: tuple[int, int] | None = None
+    watch: Watch | None = None  # what the safety circuit that looks after the mirror can do, if there is one
     drive: MirrorDrive = field(init=False)
     _shown: tuple[float, tuple[float, float]] | None = None
+    _windows: deque[tuple[float, Window]] = field(default_factory=lambda: deque(maxlen=16))  # until when each counts
 
     def __post_init__(self) -> None:
         self.drive = MirrorDrive(self.rig.mirror)
@@ -815,7 +829,7 @@ class FoveatedRenderer:
         if aim is not None:
             toward = unit(sub(aim.at, eye))
             order = rig.mirror.within(*rig.mirror.aim(narrow, drawn_at(wall, eye, aim.at)))
-            self.drive.send(now, *order)
+            self.drive.send(now, *order, self._wait(now, order))
         if glass is None:
             glass, next_glass = self.drive.at(now + self.lag), self.drive.at(now + self.lag + self.hold)
         else:
@@ -831,6 +845,14 @@ class FoveatedRenderer:
             slip = self._slip(eye, seen, rig.mirror.mirrored(narrow, *next_glass))
             patch = replace(patch, core=grown(self.core, aim, self.late),
                             strength=steadiness(slip, self.feather)).fitted(shape)
+        window = None
+        if self.watch is not None:
+            window = window_for(self.drive.at, now + self.lag, now + self.lag + self.hold, self.watch)
+            free = self._free(narrow, window, eyes)
+            if free is None:  # somebody is in its light, or could be. The wide picture is whole again without it
+                patch = replace(patch, strength=0.0)
+            window = free or window
+            self._windows.append((now + self.lag + self.hold, window))
         if patch.strength > 0.0:
             # The most the narrow one is asked for, over the wall the patch covers.
             gain = max(needed(u, v) for u, v in self._rim(patch, shape or []))
@@ -847,11 +869,34 @@ class FoveatedRenderer:
             dim(far, soft_mask(patch, wide, backend=self.backend), self.backend)
         big, small = finished(far), finished(near)  # and nothing but the switching off comes after this
         darken(big, dark_spans(wide, eyes))
-        if patch.strength > 0.0:  # an eye must stay dark wherever the glass sends the light while this picture is up
+        # An eye must stay dark wherever the glass sends the light while this picture is up. A window sees to that.
+        if patch.strength > 0.0 and self.watch is None:
             half = 0.5 * (glass[0] + next_glass[0]), 0.5 * (glass[1] + next_glass[1])
             for angles in dict.fromkeys((glass, half, next_glass)):
                 darken(small, dark_spans(rig.mirror.mirrored(narrow, *angles), eyes))
-        return FoveatedFrame(big, small, order, glass, patch, seen, aim, gain)
+        return FoveatedFrame(big, small, order, glass, patch, seen, aim, gain, window)
+
+    def _wait(self, now: float, order: tuple[float, float]) -> float:
+        """s until a watched glass may leave for ``order``. At once, if every picture on its way is good for that place
+        too. Otherwise when this one, which is, has arrived and the safety circuit has heard of it."""
+        if self.watch is None:
+            return 0.0
+        margin = self.watch.margin
+        room = [Window(w.at, (w.half[0] - margin, w.half[1] - margin)) for until, w in self._windows if until >= now]
+        if room and all(w.holds(place) for w in room for place in (order, self.drive.at(now), self.drive.goal)):
+            return 0.0
+        return self.lag + self.watch.wait
+
+    def _free(self, narrow: Tile | Beam, window: Window, eyes: Sequence[tuple[Vec, float]]) -> Window | None:
+        """``window``, made as wide as the eyes in the room allow. None if even as it is somebody is too near."""
+        assert self.watch is not None
+        mirror = self.rig.mirror
+        seen = mirror.mirrored(narrow, *window.at)
+        beam = seen if isinstance(seen, Beam) else Beam.from_tile(seen)
+        w, h = float(beam.width), float(beam.height)
+        corners = [beam.ray(x, y) for x, y in ((0.0, 0.0), (w, 0.0), (w, h), (0.0, h))]
+        free = clearance(corners, beam.origin, eyes, mirror.pivot, mirror.offset)
+        return widest(window, free, self.watch, mirror.skew)
 
     def _slip(self, eye: Vec, now: Tile | Beam, then: Tile | Beam) -> float:
         """How far the middle of the narrow picture slides between two settings, as seen."""

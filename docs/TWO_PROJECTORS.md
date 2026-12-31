@@ -70,7 +70,7 @@ python -m demos.living_room_demo mirror run          # s, g, space and escape as
 ## Safety
 
 - **Nobody looks into either lens or into a mirror.** The dark patches follow eyes in front of the wall. **They do not protect anyone who puts their head between the lens and the mirrors.** Put cardboard round that space, open toward the wall and away from the exhaust.
-- **Only Class 1 or 2, or Risk Group 0 to 2.** Nothing but the servos themselves says where the glass points ([#55](https://github.com/mickdarling/technostaff/issues/55)). The program refuses anything stronger here. Neither maker states a risk group for these two, so read the labels.
+- **Only Class 1 or 2, or Risk Group 0 to 2.** Nothing but the servos themselves says where the glass points. The [watch for a steered mirror](FOVEATED_PROJECTION.md#8-warping-and-eye-safety) needs sensors that this rig does not have ([#55](https://github.com/mickdarling/technostaff/issues/55)). The program refuses anything stronger here. Neither maker states a risk group for these two, so read the labels.
 - **If a servo falls silent, the sharp picture goes black with the next frame.** If the program dies, the servos stop within half a second, **but the last picture may stay on the wall**. The switch is the black board.
 - **The servos push with a finger's force and no more.** They hold to that by themselves. The angle is limited only by the program, so leave the glass room to swing, and take the 5 V away before you reach in.
 

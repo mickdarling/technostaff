@@ -12,6 +12,7 @@ python3 -m runtime run-mock --seconds 5        a reader and a walker in the room
 python3 -m runtime bench-protocol              the hand tests with their pass marks
 python3 -m runtime mindscope                   the operator's screen
 python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks
+python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
 ```
 

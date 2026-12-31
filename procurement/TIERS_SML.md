@@ -123,7 +123,7 @@ You do not need one. The projector stands still, and the program bends the pictu
 | To measure it | nothing: read the label | [Senit LX1010B](https://shop.hollandcomputers.com/?p=391), lux only | [Extech LT300](https://www.extech.com/products/lt300/); a laser power meter only above Class 2 |
 | Price | $4 | $63 | $339 |
 | Enough for | Class 1 and 2, Risk Group 0 to 2 | the same | the same, **until** the interlock has passed its bench tests |
-| Against it | Rests on a label nobody has read yet | Stops the fan too: last resort | Two parts are not an interlock: the board, its program and [29 fault tests](../firmware/interlock_mcu/README.md#faults) come with the staff |
+| Against it | Rests on a label nobody has read yet | Stops the fan too: last resort | Two parts are not an interlock: the board, its program and [32 fault tests](../firmware/interlock_mcu/README.md#faults) come with the staff |
 <!-- end -->
 
 A lux meter weighs light the way the eye sees it. It tells you whether the dark patch is dark. It cannot tell you whether a laser is safe.

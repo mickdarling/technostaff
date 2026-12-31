@@ -8,6 +8,8 @@ bounce, and anything faster than a millisecond.
 from __future__ import annotations
 
 import math
+import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from hardware.electrical import interlock_logic as wiring
@@ -21,6 +23,8 @@ PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP
 FRAME_MS, ACTIVE_MS = 1000 / 60, 720 / (2 * 26.5)  # a frame, and the lit part: 720 lines, two for each cycle
 EDGES_PER_MS = 53.0  # one pulse for each line that crosses the strip
 MIN_V = 5.6  # below this the projector's converter gives up
+SHIVER = math.radians(0.068)  # noise of an AS5047P angle sensor, one sigma, by its data sheet
+OLD = 0.0016  # s: oldest reading of the mirror that the program can be looking at
 
 
 @dataclass
@@ -72,13 +76,15 @@ class Board:
     broken: set[str] = field(default_factory=set)
     projector: Projector = field(default_factory=Projector)
     ring: RingNode | None = None  # the camera ring's own program; without one, its frames are made up here
+    glass: Callable[[float], tuple[float, float]] | None = None  # s -> angles of a steered mirror in front of it, rad
 
     SENSOR_FAULTS = ("lean sensor silent", "lean sensor frozen", "power monitor silent", "distance sensors silent",
                      "one distance sensor missing", "controller stopped", "photodiode A dead", "photodiode B dead",
-                     "projector draws too much", "main loop late")
+                     "projector draws too much", "main loop late", "mirror sensors silent", "mirror sensors frozen",
+                     "one mirror sensor in error", "mirror message repeated")
 
     def __post_init__(self) -> None:
-        self.program = firmware.Program(self.seed)
+        self.program = self._new_program(self.seed)
         self.now = 0  # ms
         self.reader = link.Reader()
         self.status: link.Status | None = None
@@ -93,10 +99,15 @@ class Board:
         self._gap_us = [10 ** 6, 10 ** 6]
         self._high_us = [0, 0]
         self._noise = 0
-        self._node = 0
+        self._node = self._glances = 0
+        self._told, self._seen = b"", (0.0, 0.0)
+        self._shiver = random.Random(self.seed)
         self._pack = [0.0] * 4
         self.sent = b""  # to the computer, in this millisecond
         self.light = False  # is any light leaving the projector?
+
+    def _new_program(self, seed: int) -> firmware.Program:
+        return firmware.Program(seed, 2 if self.glass else 0)
 
     # --- wiring ------------------------------------------------------------------------------------------------
     def break_part(self, name: str) -> None:
@@ -128,7 +139,7 @@ class Board:
         if not self.main_on:
             if self._alive:  # the supply has gone: everything forgets
                 self._powered = False
-                self.program = firmware.Program(self.seed + self.now)
+                self.program = self._new_program(self.seed + self.now)
             self._electrics(False, False)
             self._light()
             self.status = None
@@ -136,7 +147,7 @@ class Board:
             return
         if not self._alive:
             self._powered = True
-            self.program = firmware.Program(self.seed + self.now)
+            self.program = self._new_program(self.seed + self.now)
         out = self.program.out
         self._electrics(bool(out.solid), bool(out.pump))
         self._light()
@@ -147,7 +158,7 @@ class Board:
             out.pump = 0
             return
         self._pins()
-        sent = self.sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring())
+        sent = self.sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring() + self._mirror())
         del self.to_board[:23]  # 230,400 baud
         for kind, payload in self.reader.feed(sent):
             if kind == link.STATUS:
@@ -240,6 +251,20 @@ class Board:
         p.battery_dc = firmware.TEMP_BAD if self.battery_c is None else round(10 * self.battery_c)
         p.head_dc = firmware.TEMP_BAD if self.head_c is None else round(10 * self.head_c)
         self.program.host.dock_mv = round(1000 * self.dock_volts)
+
+    def _mirror(self) -> bytes:
+        """Two sensors on the glass itself. A reading is between 0.6 and 1.6 ms old when it counts: 0.1 in the sensor,
+        0.5 on the line, and up to 1 until the program looks. The worst of that is assumed here."""
+        if self.glass is None or "mirror sensors silent" in self.broken:
+            return b""
+        if "mirror message repeated" in self.broken and self._told:
+            return self._told
+        self._glances += 1
+        if "mirror sensors frozen" not in self.broken or not self._told:
+            turn = self.glass(max(0.0, self.now / 1000 - OLD))
+            self._seen = turn[0] + self._shiver.gauss(0.0, SHIVER), turn[1] + self._shiver.gauss(0.0, SHIVER)
+        self._told = link.mirror(self._glances, self._seen, 1 if "one mirror sensor in error" in self.broken else 3)
+        return self._told
 
     def _ring(self) -> bytes:
         """The camera ring's own processor reports the nearest distance 50 times a second."""

@@ -313,6 +313,11 @@ uint32_t board_wait_tick(void) {
 
 uint32_t board_seed(void) { return CHIP_ID(0) ^ CHIP_ID(1) ^ T_CNT(TIM2) ^ adc_read(ADC1, 4) << 5; }
 
+#ifndef MIRROR_AXES /* make target MIRROR_AXES=2 for a projector behind a steered mirror */
+#define MIRROR_AXES 0u
+#endif
+uint32_t board_mirror_axes(void) { return MIRROR_AXES; }
+
 int32_t board_dock_mv(void) { return (int32_t)(dock_counts * 3300u / 4096u * 118u / 18u); } /* 100k over 18k */
 
 void board_read(ilk_in_t *in) {

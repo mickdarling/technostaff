@@ -71,6 +71,11 @@ Times are from the event to both outputs off. The projector's supply is gone abo
 | `BATTERY` | Battery empty | 2012 | Key |
 | `RELAY_DEAD` | Relay does not pull in | while arming | Key |
 | `NO_SUPPLY` | Laser supply does not come up | while arming | Key |
+| `MIRROR` | Steered mirror outside the angles its face mask was made for | 3 | Key |
+| `MIRROR_SILENT` | The mirror's own angle sensors silent | 8 | Key |
+| `MIRROR_FROZEN` | The mirror's own angle sensors frozen | 502 | Key |
+
+The last three exist only for [a projector behind a steered mirror](#a-steered-mirror). The Gen 1 staff has none.
 
 One gap is known. If the key's *arm* contact welds, turning the key back to *run* does not stop the laser. *Off* and the stop button do. See [ELECTRICAL_AND_HARNESS.md](../../docs/ELECTRICAL_AND_HARNESS.md#1-the-laser-chain).
 
@@ -87,6 +92,21 @@ Linux is not a real-time system and may pause a large program for longer than 15
 **The price:** without the small program, a hang would cut the laser after 15 ms. With it, the mask on the wall can be up to 220 ms old when the light goes, counted from its camera frame: 150 ms until the board orders black, 70 ms to obey. That is the limit for every other delay too.
 
 It has run on a desktop computer against the simulated board, never on the staff's. Whether it keeps up for an hour at full load is bench test E12.
+
+## A steered mirror
+
+A second, narrow projector can [throw its picture at a mirror](../../docs/FOVEATED_PROJECTION.md) that carries it to where somebody looks. Its picture leaves the eyes dark at some angles of the glass and not at others. So a mirror that sticks, slips or runs away is a danger that no camera sees in time.
+
+Such a projector gets an interlock board of its own, with this program built as `make target MIRROR_AXES=2`. Then:
+
+- **The computer says where the glass may be.** Every heartbeat carries the middle and the width of that range for both axes. It is the range where [no picture on the wall can reach an eye](../../mapping/mirror_window.py). A heartbeat without it counts as silence. So does one *with* it on a board that knows of no mirror.
+- **The board looks for itself,** a thousand times a second, with two sensors on the glass. The drive has others, on the motors. A slipped coupling or a lying sensor makes the two disagree.
+- **It looks 4 ms ahead.** A glass that will have left its range by then counts as outside already.
+- **Before every arming the glass swings in the dark,** 6° on each axis, inside a narrow range that moves along with it. A sensor that is loose, swapped or runs the wrong way cannot follow, and the laser does not start.
+
+`python3 -m runtime mirror-watch` breaks the mirror in nine ways and measures how far it gets. The worst is a drive that runs away. In 500 tries, at random moments, the light was off before the glass was 2.3° outside its range. 2.5° are kept free for that.
+
+**Not there yet:** the two sensors, and a small processor that reads them. Every pin of the interlock's controller is taken, so their readings have to come in on the camera ring's line. No board for that is drawn, no part ordered and no such mirror built. The board also expects a scanning laser. A lamp or chip projector would need other limits for the two photodiodes.
 
 ## Settings
 
@@ -122,6 +142,11 @@ A setting outside its limits stops the board at power-up. The limits belong to t
 | `hot_dc` | 300 | **600** | 600 | Greatest temperature, in tenths of a degree Celsius |
 | `pack_mv` | 11,000 | **11,600** | 13,000 | Battery counts as empty below this |
 | `halt_ms` | 2,000 | **25,000** | 60,000 | Longest time the supply is held up for Linux |
+| `mirror_axes` | 0 | **0** | 2 | Axes of a steered mirror to watch; 0 without one |
+| `mirror_ms` | 2 | **5** | 10 | Silence allowed from the mirror's own sensors |
+| `mirror_lead_ms` | 0 | **4** | 5 | How far ahead the glass's turning is followed |
+| `mirror_wide` | 182 | **4,551** | 6,372 | The most the computer may allow the glass to either side; 182 is one degree |
+| `mirror_swing` | 546 | **1,092** | 3,640 | How far each axis has to turn in the dark before the laser starts |
 
 ## Prepare the controller board
 

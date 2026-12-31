@@ -149,7 +149,7 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 | [#56](https://github.com/mickdarling/technostaff/issues/56) | Measure two projectors and a mirror into one picture | Written: `mirror measure`. Has met only a made-up camera |
 | [#62](https://github.com/mickdarling/technostaff/issues/62) | Drive the mirror and run two projectors for real | Written: `mirror run`, [on one page](TWO_PROJECTORS.md). No real servo has moved, and the lamp projector has to stand level |
 | [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Written: `run --split`. Nobody has looked at it on a real wall |
-| [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff |
+| [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff. The interlock's program can do it now, tested in simulation. The sensors on the glass and their board are still to be drawn |
 | [#60](https://github.com/mickdarling/technostaff/issues/60) | Which way an eye points, from three metres | Webcams manage it within 1 to 2 m. Until then detail steers the sharp part |
 | [#61](https://github.com/mickdarling/technostaff/issues/61) | The project has no licence of its own | Mick's decision. Until then nobody else may use it |
 

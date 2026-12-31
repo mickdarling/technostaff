@@ -11,7 +11,7 @@ import os
 import struct
 import time
 import zlib
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from . import link
@@ -19,10 +19,10 @@ from . import link
 SOURCE = Path(__file__).resolve().parent / "heartbeat_c"
 LOGIC = ("heartbeat.c", "../../firmware/interlock_mcu/link.c", "../../firmware/interlock_mcu/interlock_fsm.c")
 PAGE = Path("/dev/shm/technostaff-heartbeat")
-HEAD = struct.pack("<2I", 0x42485354, 1)  # "TSHB", version
+HEAD = struct.pack("<2I", 0x42485354, 2)  # "TSHB", version
 SIZE, SLOT = 4096, 64
 ENGINE_AT, BOARD_AT = 64, 192
-ENGINE = struct.Struct("<4I2QI")  # count, mask, flags, spare, captured, written, spare; then the check sum
+ENGINE = struct.Struct("<4I2Q4HI")  # count, mask, flags, windowed, captured, written, window, spare; then the check sum
 BOARD = struct.Struct("<4IQ32sI")  # count, answers, slowest, gap, time, message, spare; then the check sum
 CRC = struct.Struct("<I")
 
@@ -76,13 +76,14 @@ class SharedLine:
     def write(self, data: bytes) -> None:
         for kind, payload in self._reader.feed(data):
             if kind == link.BEAT:
-                _, flags, _, mask, age_ms = struct.unpack("<BBHHH", payload)
-                self.publish(mask, age_ms, flags)
+                _, flags, _, mask, age_ms = struct.unpack("<BBHHH", payload[:8])
+                self.publish(mask, age_ms, flags, struct.unpack("<4H", payload[8:]) if len(payload) == 16 else ())
 
-    def publish(self, mask: int, age_ms: int, flags: int) -> None:
+    def publish(self, mask: int, age_ms: int, flags: int, window: Sequence[int] = ()) -> None:
         now = self.clock_us()
         self._count = self._count % 0xFFFFFFFF + 1
-        body = ENGINE.pack(self._count, mask, flags, 0, max(1, now - 1000 * age_ms) if age_ms < 65535 else 0, now, 0)
+        body = ENGINE.pack(self._count, mask, flags, bool(window), max(1, now - 1000 * age_ms) if age_ms < 65535 else 0,
+                           now, *(window or (0, 0, 0, 0)), 0)
         at = ENGINE_AT + (self._count & 1) * SLOT
         self.page[at:at + len(body) + 4] = body + CRC.pack(zlib.crc32(body))
 

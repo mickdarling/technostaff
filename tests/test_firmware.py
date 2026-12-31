@@ -279,8 +279,9 @@ def test_arming_finds_a_broken_switch_before_any_light(fault):
 
 def test_every_fault_in_the_table_is_tested():
     covered = {*WHILE_LIT, *AFTER_HOLD, *WHILE_ARMING}
+    mirror = {n for f in interlock_logic.MIRROR_FAULTS.values() for n in f.named}  # tests/test_mirror_watch.py
     others = {"NONE", "CONFIG", "CORRUPT", "GATE_STUCK", "SUPPLY_STUCK", "NO_BEAM"}  # each has its own test below
-    assert covered | others == set(FAULTS) and not covered & others
+    assert covered | others | mirror == set(FAULTS) and not covered & others and not mirror & (covered | others)
 
 
 def test_a_projector_that_never_scans():
@@ -643,6 +644,7 @@ def test_no_undefined_behaviour_under_random_input(tmp_path):
     counts = json.loads(done.stdout)
     assert counts["ticks"] == 400000 and counts["broken_rules"] == 0
     assert min(counts["states"]) > 0  # every state was visited
+    assert counts["lit_with_mirror"] > 1000
 
 
 def test_the_port_uses_the_pins_of_the_board():

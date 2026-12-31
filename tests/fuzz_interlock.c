@@ -11,6 +11,7 @@ typedef struct {
     uint32_t link_n, node_n, sent_n, fed;
     uint8_t link[256], node[64], sent[128];
     ilk_out_t out;
+    uint32_t mirror_axes;
 } host_t;
 
 uint32_t host_sizeof(uint32_t which);
@@ -28,17 +29,20 @@ int main(void) {
     static host_t h;
     unsigned long states[ILK_STATES] = {0}, broken = 0, ticks = 0;
     uint32_t relay = 0, scanning = 0;
+    unsigned long mirrored = 0;
     if (host_sizeof(0) != sizeof h || host_sizeof(1) != sizeof p) return 2;
     for (int run = 0; run < 20; run++) {
         uint32_t now = rnd(0xffffffffu), wild = (uint32_t)run % 4; /* a quarter of the runs is fully random */
         memset(&h, 0, sizeof h);
         h.fed = rnd(65536);
+        uint32_t steered = run % 5 > 2, astray = 0, away = 0; /* two runs of five have a steered mirror */
+        h.mirror_axes = 2 * steered;
         host_start(&p, &h);
         ilk_in_t *in = &h.in;
         in->key_run = in->cover_ok = in->filter_ok = 1;
         in->battery_dc = in->head_dc = 250;
         for (int t = 0; t < 20000; t++, ticks++) {
-            uint8_t body[8], frame[LINK_FRAME_MAX];
+            uint8_t body[16], frame[LINK_FRAME_MAX];
             uint32_t mask = now / 16 & 0xffff, answer = ilk_answer(h.out.challenge, mask);
             uint32_t act = rnd(wild == 3 ? 40 : 6000);
             now += 1;
@@ -71,11 +75,27 @@ int main(void) {
             body[0] = (uint8_t)now, body[1] = (uint8_t)(act == 26 || t % 5000 > 4800);
             body[2] = (uint8_t)answer, body[3] = (uint8_t)(answer >> 8);
             body[4] = (uint8_t)mask, body[5] = (uint8_t)(mask >> 8), body[6] = 30, body[7] = 0;
-            h.link_n = link_frame(LINK_BEAT, body, LINK_BEAT_BYTES, frame);
+            uint32_t swing = (uint32_t)(t % 1200 < 600 ? t % 1200 : 1200 - t % 1200) * 3, half = 300;
+            for (int i = 0; i < 2; i++) {
+                body[8 + 4 * i] = (uint8_t)swing, body[9 + 4 * i] = (uint8_t)(swing >> 8);
+                body[10 + 4 * i] = (uint8_t)half, body[11 + 4 * i] = (uint8_t)(half >> 8);
+            }
+            h.link_n = link_frame(LINK_BEAT, body, steered ? LINK_AIMED_BEAT_BYTES : LINK_BEAT_BYTES, frame);
             memcpy(h.link, frame, h.link_n);
             body[0] = 1, body[1] = 8, body[2] = 0, body[3] = 9;
             h.node_n = link_frame(LINK_NODE, body, LINK_NODE_BYTES, frame);
             memcpy(h.node, frame, h.node_n);
+            if (act == 27) astray = 30;
+            uint32_t glass = swing + (astray ? 5000 : 0) + now * 7 % 20;
+            away = astray ? away + 1 : 0;
+            astray -= astray > 0;
+            body[0] = (uint8_t)now, body[1] = 3;
+            body[2] = body[4] = (uint8_t)glass, body[3] = body[5] = (uint8_t)(glass >> 8);
+            if (steered) {
+                uint32_t n = link_frame(LINK_MIRROR, body, LINK_MIRROR_BYTES, frame);
+                memcpy(h.node + h.node_n, frame, n);
+                h.node_n += n;
+            }
             if (act >= 30 && act < 40) h.link[rnd(h.link_n)] ^= (uint8_t)rnd(256), h.node[rnd(h.node_n)] = (uint8_t)rnd(256);
             host_tick(&p, &h, now);
             states[h.out.state]++;
@@ -88,9 +108,12 @@ int main(void) {
                       && (h.out.solid || h.out.pump);
             broken += state == ILK_PROOF && h.out.pump;
             broken += h.out.waiting && state != ILK_SAFE;
+            /* A glass that has been out of its window for longer than its sensors may be silent has no light. */
+            broken += steered && away > 8 && (h.out.light_ok || (h.out.solid && h.out.pump));
+            mirrored += steered && state == ILK_LIT;
         }
     }
-    printf("{\"ticks\": %lu, \"broken_rules\": %lu, \"states\": [", ticks, broken);
+    printf("{\"ticks\": %lu, \"broken_rules\": %lu, \"lit_with_mirror\": %lu, \"states\": [", ticks, broken, mirrored);
     for (int i = 0; i < ILK_STATES; i++) printf("%s%lu", i ? ", " : "", states[i]);
     printf("]}\n");
     return 0;

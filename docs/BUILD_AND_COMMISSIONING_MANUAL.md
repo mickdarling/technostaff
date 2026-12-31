@@ -232,7 +232,7 @@ Do them on the bench first, then again with everything in the shaft.
 | E19 | Infrared lamps | Meter set to 850 nm, 7 mm opening, 100 mm in front of each lamp at full current. Highest reading. *Calculated: 1.34 mW. Nobody blinks at light they cannot see.* | 3.8 mW or less | yes |
 <!-- end -->
 
-**E9 is the heart of the build.** The firmware has [a table of 29 faults](../firmware/interlock_mcu/README.md#faults). Cause every one that a hand can bring about: lift the cover, pull the filter, open a plug, tip the staff, stop the computer. A sound board cannot show two of them by itself: bridge the solid-state switch with a clip, then the relay's contact, and see that the staff refuses to arm. `CONFIG`, `CORRUPT` and `TICK` are inside the program, and only the tests on a computer cover them.
+**E9 is the heart of the build.** The firmware has [a table of 32 faults](../firmware/interlock_mcu/README.md#faults). Cause every one that a hand can bring about: lift the cover, pull the filter, open a plug, tip the staff, stop the computer. A sound board cannot show two of them by itself: bridge the solid-state switch with a clip, then the relay's contact, and see that the staff refuses to arm. `CONFIG`, `CORRUPT` and `TICK` are inside the program, and only the tests on a computer cover them.
 
 ---
 

@@ -12,6 +12,7 @@ import time
 
 import pytest
 
+from mapping.mirror_window import Window
 from runtime import firmware, hal, heartbeat, link
 from runtime.board import Board
 from runtime.cli import main
@@ -33,7 +34,7 @@ class Answerer:
 
     def engine(self):
         raw = (ct.c_uint8 * 4096).from_buffer_copy(self.page)
-        slot = ct.create_string_buffer(40)
+        slot = ct.create_string_buffer(48)
         return slot if self.lib.hb_engine_read(raw, slot) else None
 
     def answer(self, status: bytes, now_us: int) -> bytes:
@@ -75,6 +76,16 @@ def test_it_says_what_the_engine_would_have_said(pair):
     now[0] += 7000
     expected = link.heartbeat(1, 0xBEEF, 4711, 0.037)
     assert c.answer(asked(0xBEEF), now[0]) == expected
+
+
+def test_it_passes_on_where_a_steered_mirror_may_be(pair):
+    line, c, now = pair
+    window = Window((0.3, -0.2), (0.05, 0.04))
+    line.write(link.heartbeat(1, 0, 4711, 0.030, window=window))
+    now[0] += 7000
+    assert c.answer(asked(0xBEEF), now[0]) == link.heartbeat(1, 0xBEEF, 4711, 0.037, window=window)
+    line.write(link.heartbeat(2, 0, 4712, 0.030))  # and says nothing of one where there is none
+    assert c.answer(asked(7), now[0]) == link.heartbeat(2, 7, 4712, 0.030)
 
 
 def test_silence_until_the_engine_has_spoken(pair):

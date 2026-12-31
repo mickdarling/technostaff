@@ -196,6 +196,12 @@ def watch_board(args: argparse.Namespace) -> int:
         return 1
 
 
+def mirror_watch(args: argparse.Namespace) -> int:
+    from . import mirror_watch as watch
+    print("\n".join(watch.report(args.tries)))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m runtime", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -234,6 +240,9 @@ def main(argv: list[str] | None = None) -> int:
                    "it shares, usually /dev/shm/technostaff-heartbeat")
     p.add_argument("--seconds", type=float, help="stop by itself")
     p.set_defaults(do=watch_board)
+    p = sub.add_parser("mirror-watch", help="break a steered mirror in every way, and time the interlock")
+    p.add_argument("--tries", type=int, default=10, help="of each failure, every time at another moment")
+    p.set_defaults(do=mirror_watch)
     args = parser.parse_args(argv)
     if args.command not in ("bench-protocol", "watch-board"):
         print(SIMULATED, file=sys.stderr)

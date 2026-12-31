@@ -82,6 +82,37 @@ def signals(want: Wants, fault: str = "none") -> dict[str, bool]:
     return out
 
 
+# --- a projector behind a steered mirror ----------------------------------------------------------------------
+#
+# Its interlock is a second board like the first, with ``mirror_axes`` set to 2 in its program. The face mask is good for
+# certain angles of the glass only, and the computer says which. The board compares them with two sensors on the glass
+# itself. The drive has sensors of its own, on the motors. The two never share a part.
+
+@dataclass(frozen=True)
+class MirrorFault:
+    text: str
+    seen_by: str
+    named: tuple[str, ...]  # in the firmware's table; where there are two, whichever comes first
+
+
+OWN, SILENCE = "the angles from the sensors on the glass", "no good message from the sensors on the glass"
+MIRROR_FAULTS = {
+    "runs away": MirrorFault("The drive pushes with all it has, whatever it is told", OWN, ("MIRROR",)),
+    "sticks": MirrorFault("The glass stands still while the plan goes on", OWN, ("MIRROR",)),
+    "goes to the wrong place": MirrorFault("The drive gets a wrong order, or takes a right one wrongly", OWN,
+                                           ("MIRROR",)),
+    "slips on its shaft": MirrorFault("The motor arrives and says so. The glass does not", OWN, ("MIRROR",)),
+    "is measured wrongly by its drive": MirrorFault("The motor's sensor drifts, and the drive follows it", OWN,
+                                                    ("MIRROR",)),
+    "own sensors silent": MirrorFault("A cut wire", SILENCE, ("MIRROR_SILENT", "MIRROR")),
+    "one own sensor in error": MirrorFault("Its magnet is gone, or too far away", SILENCE, ("MIRROR_SILENT", "MIRROR")),
+    "own sensors repeat themselves": MirrorFault("Their processor sends its last message for ever", SILENCE,
+                                                 ("MIRROR_SILENT", "MIRROR")),
+    "own sensors frozen": MirrorFault("They always give the same angle", "the window moving on, or half a second "
+                                      "without the usual tremble", ("MIRROR", "MIRROR_FROZEN")),
+}
+
+
 READY = Wants()
 DEMANDS = {
     "stop button pressed": replace(READY, stop_pressed=True),

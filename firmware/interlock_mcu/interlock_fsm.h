@@ -60,7 +60,10 @@ typedef enum {
     X(THERMISTOR, 1002, 1, "temperature sensor open or shorted")                                                       \
     X(BATTERY, 2012, 1, "battery empty")                                                                               \
     X(RELAY_DEAD, 0, 1, "relay does not pull in")                                                                      \
-    X(NO_SUPPLY, 0, 1, "laser supply does not come up")
+    X(NO_SUPPLY, 0, 1, "laser supply does not come up")                                                                \
+    X(MIRROR, 3, 1, "steered mirror outside the angles its face mask was made for")                                    \
+    X(MIRROR_SILENT, 8, 1, "the mirror's own angle sensors silent")                                                    \
+    X(MIRROR_FROZEN, 502, 1, "the mirror's own angle sensors frozen")
 
 typedef enum {
 #define X(name, ms, release, text) ILK_F_##name,
@@ -76,6 +79,7 @@ typedef enum {
     ILK_H_NEAR,     /* someone nearer than near_mm */
     ILK_H_NODE,     /* no distance for node_ms */
     ILK_H_ASKED,    /* the computer asks: turning fast, no picture, tracking lost */
+    ILK_H_MIRROR,   /* the mirror has not been seen to turn yet, or may turn too far for any face mask */
     ILK_H_SETTLING, /* all clear, but not yet for clear_ms */
     ILK_HOLDS
 } ilk_hold_t;
@@ -110,7 +114,12 @@ typedef enum {
     X(laser_ma, 300, 1000, 1500, "greatest supply current, at battery voltage")                                        \
     X(hot_dc, 300, 600, 600, "greatest temperature, in tenths of a degree Celsius")                                    \
     X(pack_mv, 11000, 11600, 13000, "battery counts as empty below this")                                              \
-    X(halt_ms, 2000, 25000, 60000, "longest time the supply is held up for Linux")
+    X(halt_ms, 2000, 25000, 60000, "longest time the supply is held up for Linux")                                     \
+    X(mirror_axes, 0, 0, 2, "axes of a steered mirror to watch; 0 without one")                                        \
+    X(mirror_ms, 2, 5, 10, "silence allowed from the mirror's own sensors")                                            \
+    X(mirror_lead_ms, 0, 4, 5, "how far ahead the glass's turning is followed")                                        \
+    X(mirror_wide, 182, 4551, 6372, "the most the computer may allow the glass to either side; 182 is one degree")      \
+    X(mirror_swing, 546, 1092, 3640, "how far each axis has to turn in the dark before the laser starts")
 
 typedef struct {
 #define X(name, least, usual, most, text) uint32_t name;
@@ -125,6 +134,8 @@ typedef struct {
 } ilk_light_t;
 
 #define ILK_TEMP_BAD INT32_MIN
+#define ILK_AXES 2u
+#define ILK_ANYWHERE 32767u /* a window that allows every angle: only for a picture that is black all over */
 
 /* Flags in a heartbeat. */
 #define ILK_BEAT_DARK 1u   /* the computer wants black */
@@ -149,6 +160,11 @@ typedef struct {
     uint32_t beat_flags;
     uint32_t node_new;
     uint32_t node_mm;
+    /* A steered mirror. All its angles are 65,536ths of a turn of the glass, so that differences wrap by themselves. */
+    uint32_t beat_window;                         /* the heartbeat says where the glass may be ... */
+    uint32_t window_at[ILK_AXES], window_half[ILK_AXES]; /* ... for the face masks now in the light: middle, half width */
+    uint32_t mirror_new, mirror_good, mirror_count; /* from sensors on the glass that the drive does not use */
+    uint32_t mirror_turn[ILK_AXES];
 } ilk_in_t;
 
 typedef struct {
@@ -185,6 +201,10 @@ typedef struct {
     uint32_t window[2][17], total[2], slot;
     uint32_t learned[2], steady_at, booted;
     uint32_t proved, release_ms;
+    uint32_t window_at[ILK_AXES], window_half[ILK_AXES];
+    uint32_t turn[ILK_AXES][3], turn_at[3], turned_at[ILK_AXES], turns, mirror_count; /* newest first */
+    int32_t swing_low[ILK_AXES], swing_high[ILK_AXES];
+    uint32_t swing_from[ILK_AXES], swung; /* a bit for each axis that was seen to turn since the key was turned */
 } ilk_t;
 
 void ilk_defaults(ilk_config_t *cfg);

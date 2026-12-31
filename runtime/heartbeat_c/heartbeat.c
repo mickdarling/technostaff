@@ -35,7 +35,7 @@ uint32_t hb_answer(const hb_engine_t *e, const uint8_t status[LINK_STATUS_BYTES]
                    uint8_t frame[LINK_FRAME_MAX]) {
     uint32_t challenge = (uint32_t)status[0] | (uint32_t)status[1] << 8, mask = e->mask & 0xffffu, age = 65535u;
     uint32_t flags = e->flags & (ILK_BEAT_DARK | ILK_BEAT_HALTED);
-    uint8_t body[LINK_BEAT_BYTES], *p = body;
+    uint8_t body[LINK_AIMED_BEAT_BYTES], *p = body;
     if (!e->count) return 0;
     /* A time from the future is a fault, and counts as the oldest there is. */
     if (e->captured_us && e->captured_us <= now_us && (now_us - e->captured_us) / 1000u < 65535u)
@@ -45,8 +45,10 @@ uint32_t hb_answer(const hb_engine_t *e, const uint8_t status[LINK_STATUS_BYTES]
     *p++ = (uint8_t)flags;
     p = put16(p, ilk_answer(challenge, mask));
     p = put16(p, mask);
-    put16(p, age);
-    return link_frame(LINK_BEAT, body, LINK_BEAT_BYTES, frame);
+    p = put16(p, age);
+    if (!e->windowed) return link_frame(LINK_BEAT, body, LINK_BEAT_BYTES, frame);
+    for (uint32_t i = 0; i < 2 * ILK_AXES; i++) p = put16(p, e->window[i]);
+    return link_frame(LINK_BEAT, body, LINK_AIMED_BEAT_BYTES, frame);
 }
 
 void hb_board_write(uint8_t *page, const hb_news_t *news) {

@@ -42,6 +42,24 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 
 **Two times are guesses until measured:** how much charge the projector's board stores (470 µF assumed; with 2,200 µF the first row becomes 3 ms), and how fast the relay lets go (15 ms assumed).
 
+### A projector behind a steered mirror
+
+The Gen 1 staff has none. A [second, narrow projector](FOVEATED_PROJECTION.md) would get an interlock board of its own, with the same parts and the same chain. Its program also [watches the glass](../firmware/interlock_mcu/README.md#a-steered-mirror), with sensors that share no part with the drive's:
+
+| One thing breaks | Who sees it | Fault |
+|---|---|---|
+| The drive pushes with all it has, whatever it is told | Sensors on the glass | `MIRROR` |
+| The glass stands still while the plan goes on | Sensors on the glass | `MIRROR` |
+| The drive gets a wrong order, or takes a right one wrongly | Sensors on the glass | `MIRROR` |
+| The motor arrives and says so. The glass does not | Sensors on the glass | `MIRROR` |
+| The motor's sensor drifts, and the drive follows it | Sensors on the glass | `MIRROR` |
+| A cut wire | No message | `MIRROR_SILENT` |
+| Its magnet is gone, or too far away | No good message | `MIRROR_SILENT` |
+| Their processor sends its last message for ever | The message's number | `MIRROR_SILENT` |
+| They always give the same angle | The range moves on, or the usual tremble is missing | `MIRROR` or `MIRROR_FROZEN` |
+
+**Still to be drawn:** a small board with a processor of its own. It reads the two sensors, passes on what the camera ring says about distances, and adds its angles on the same line. Every pin of the interlock's controller is taken. At a thousand messages a second the line would be half full.
+
 ## 2. Power
 
 | State | Projector | 5 V computer side | Motors, lamps | Safety board | From the battery, W | A at 14.4 V | A when nearly flat | Hours |

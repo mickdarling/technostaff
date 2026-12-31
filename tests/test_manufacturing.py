@@ -197,7 +197,7 @@ def test_optics_follow_the_eye_safety_model():
 def test_the_manual_has_a_class_2_gate_before_anyone_steps_in():
     gate, people = MANUAL.index("Class 2 gate. Measure"), MANUAL.index("Then one person, who knows")
     assert gate < people and "nobody uses the staff" in MANUAL
-    assert "29 faults" in MANUAL
+    assert "32 faults" in MANUAL
     assert f"{8 * 71} g" in MANUAL and next(r["mass_g"] for r in weights.bom() if r["id"] == "cell") == 71
     for stage in range(5):
         assert f"## Stage {stage}:" in MANUAL

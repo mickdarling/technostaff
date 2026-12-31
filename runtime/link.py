@@ -5,13 +5,16 @@ from __future__ import annotations
 
 import math
 import struct
+from collections.abc import Sequence
 from dataclasses import dataclass
+
+from mapping.mirror_window import Window
 
 from . import firmware
 
 BAUD = 230_400
 START, LONGEST = 0xA5, 32
-BEAT, STATUS, NODE, RING, MOTION, LAMP = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50
+BEAT, STATUS, NODE, RING, MOTION, LAMP, MIRROR = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50, 0x60
 PINS = ("key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_open", "docked")
 OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting")
 
@@ -112,14 +115,32 @@ def read_status(payload: bytes) -> Status:
                   _degrees(battery), _degrees(head), dock_mv / 1000, nearest / 1000, (count_a, count_b))
 
 
+COUNT = 65536 / (2 * math.pi)  # counts of a steered mirror's angle in one radian
+ANYWHERE = 32767
+
+
+def window_counts(window: Window) -> tuple[int, ...]:
+    """Middle and half width of each axis as the board counts them. Rounded so that a window never grows."""
+    return tuple(n for at, half in zip(window.at, window.half)
+                 for n in (round(at * COUNT) & 0xFFFF, min(ANYWHERE, max(0, math.floor(half * COUNT - 0.5)))))
+
+
 def heartbeat(number: int, challenge: int, mask_number: int, mask_age_s: float, dark: bool = False,
-              halted: bool = False) -> bytes:
-    """``mask_number`` counts face masks, so only a running mask program can answer the board's challenge."""
+              halted: bool = False, window: Window | None = None) -> bytes:
+    """``mask_number`` counts face masks, so only a running mask program can answer the board's challenge.
+
+    ``window``: only for a projector behind a steered mirror, and then always. See mapping/mirror_window.py."""
     flags = (firmware.BEAT_DARK if dark else 0) | (firmware.BEAT_HALTED if halted else 0)
     mask_number &= 0xFFFF
     age = min(65535, max(0, round(mask_age_s * 1000)))
-    return frame(BEAT, struct.pack("<BBHHH", number & 0xFF, flags, firmware.answer(challenge, mask_number),
-                                   mask_number, age))
+    body = struct.pack("<BBHHH", number & 0xFF, flags, firmware.answer(challenge, mask_number), mask_number, age)
+    return frame(BEAT, body if window is None else body + struct.pack("<4H", *window_counts(window)))
+
+
+def mirror(number: int, turn: Sequence[float], good: int = 3) -> bytes:
+    """What the sensors on the glass itself tell the interlock board, a thousand times a second. ``good`` has a bit for
+    each axis whose sensor answered without an error."""
+    return frame(MIRROR, struct.pack("<BBHH", number & 0xFF, good, *(round(a * COUNT) & 0xFFFF for a in turn)))
 
 
 def distances(number: int, sensors: int, nearest_m: float) -> bytes:
