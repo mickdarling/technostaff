@@ -18,11 +18,11 @@ from runtime.mock import standing
 from runtime.projection_engine import RoomMap
 from runtime.system import Runtime
 from sim import open_crown as oc
+from tests.strict_c import STRICT
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "firmware" / "motor_drive"
 README = (SOURCE / "README.md").read_text(encoding="utf-8")
-STRICT = ["-std=c99", "-Wall", "-Wextra", "-Wpedantic", "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Werror"]
 SET = {name: value for name, (value, _) in drives.settings().items()}
 DEG = math.pi / 180.0
 
@@ -442,7 +442,7 @@ def _compile(tmp_path, *arguments):
 
 def test_compiles_without_a_single_warning(tmp_path):
     for name in drives.LOGIC:
-        _compile(tmp_path, *STRICT, "-c", str(SOURCE / name), "-o", "x.o")
+        _compile(tmp_path, "-std=c99", *STRICT, "-c", str(SOURCE / name), "-o", "x.o")
 
 
 def test_no_undefined_behaviour_under_random_input(tmp_path):

@@ -6,12 +6,12 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 25 | — |
+| [1 Solved](#1-solved) | 26 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 4 | Now |
+| [3 Design work left](#3-design-work-left) | 6 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
-| [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
+| [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
 
 ## The way from here
 
@@ -66,6 +66,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#72](https://github.com/mickdarling/technostaff/issues/72) | A picture shared by two people had the wrong depth | It was worked out for the wall of the study's room. Now it knows the wall that was mapped |
 | [#73](https://github.com/mickdarling/technostaff/issues/73) | Anybody walking past the picture's edge would have switched the staff off | The strip that the photodiodes watch now changes to the other end of the line. The picture goes dark, without a fault, only if somebody fills it |
 | [#74](https://github.com/mickdarling/technostaff/issues/74) | When two people share a wall, the depth jumped inside each one's picture | It now comes back in full just where the other person's view ends |
+| [#61](https://github.com/mickdarling/technostaff/issues/61) | The project had no licence of its own | Mick's choice: [AGPL-3.0](../LICENSE) for programs and pages, [CERN-OHL-S](../LICENSE-HARDWARE) for the hardware |
 
 ## 2 Bench gates
 
@@ -121,6 +122,8 @@ Nobody has to buy anything for these.
 
 | Issue | Problem | In a line |
 |---|---|---|
+| [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | Wanted: the room demo, the sharp part, the dark patch over the eyes, the interlock. Every frame out of the real program |
+| [#76](https://github.com/mickdarling/technostaff/issues/76) | Project along the staff, like a giant flashlight | An idea of Mick's for the open crown. To be worked out: where the mirror goes, the cameras' deck, and how a level staff differs from a falling one |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Its small board has its files. Open: somebody to review them, and every test on real parts |
@@ -162,7 +165,6 @@ Ordinary projector, ordinary webcam, no staff. What to buy is in [three sizes](.
 | [#59](https://github.com/mickdarling/technostaff/issues/59) | A wall shared by two viewers | Written: `run --split`. Nobody has looked at it on a real wall |
 | [#55](https://github.com/mickdarling/technostaff/issues/55) | Nothing watches the mirror of a second projector | Only matters above Risk Group 2, or in the staff. The interlock's program can do it now, tested in simulation. The sensors on the glass and their board are still to be drawn |
 | [#60](https://github.com/mickdarling/technostaff/issues/60) | Which way an eye points, from three metres | Webcams manage it within 1 to 2 m. Until then detail steers the sharp part |
-| [#61](https://github.com/mickdarling/technostaff/issues/61) | The project has no licence of its own | Mick's decision. Until then nobody else may use it |
 
 ## What no issue will fix
 

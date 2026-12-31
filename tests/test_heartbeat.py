@@ -19,8 +19,8 @@ from runtime.cli import main
 from runtime.heartbeat import SharedLine
 from runtime.projection_engine import RoomMap
 from runtime.system import Runtime
+from tests.strict_c import STRICT
 
-STRICT = ["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Wshadow", "-Wconversion", "-Wsign-conversion", "-Werror"]
 SILENT_US = 50_000
 
 
@@ -234,7 +234,7 @@ def test_an_engine_that_hangs_for_good_loses_the_laser():
 def program(tmp_path_factory):
     out = tmp_path_factory.mktemp("heartbeat") / "heartbeat"
     sources = [heartbeat.SOURCE / f for f in ("main.c", *heartbeat.LOGIC)]
-    done = subprocess.run([shutil.which("cc"), *STRICT, "-O1", "-g", "-fsanitize=undefined,address",
+    done = subprocess.run([shutil.which("cc"), "-std=c11", *STRICT, "-O1", "-g", "-fsanitize=undefined,address",
                            *map(str, sources), "-o", str(out)], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     return out

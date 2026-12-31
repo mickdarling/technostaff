@@ -200,7 +200,7 @@ static uint32_t magnets(const drive_t *d) {
 /* Pushes the shaft toward its plan. */
 static void push(drive_t *d, const drive_in_t *in, drive_out_t *out) {
     const drive_axis_t *a = d->a;
-    float w = a->stiff, off = d->want - d->at, gain, most = 1e-3f * DRIVE_MOST_MV, volts;
+    float w = a->stiff, off = d->want - d->at, gain, most = 1e-3f * (float)DRIVE_MOST_MV, volts;
     float way = d->want_rate / (size(d->want_rate) + 0.02f);
     int resting = d->want_rate == 0.0f && size(off) < 0.25f * a->settled;
     if (!resting) d->sum += a->creep * w * w * w * off * DT;
@@ -215,7 +215,7 @@ static void push(drive_t *d, const drive_in_t *in, drive_out_t *out) {
     }
     d->push = volts;
     d->steady += 5.0f * DT * (volts - d->steady);
-    if (size(volts - d->steady) > 1e-3f * DRIVE_SHAKE_MV && (volts > d->steady) != (d->side > 0)) {
+    if (size(volts - d->steady) > 1e-3f * (float)DRIVE_SHAKE_MV && (volts > d->steady) != (d->side > 0)) {
         d->shakes = d->now - d->shook_at < MS(DRIVE_SHAKE_MS) ? d->shakes + 1 : 1;
         d->shook_at = d->now;
         d->side = volts > d->steady ? 1 : -1;
@@ -245,7 +245,8 @@ static void align(drive_t *d, const drive_in_t *in, drive_out_t *out) {
     static const int8_t BASE[] = {0, 0, -1, 1, -2, 2}, WAY[] = {1, -1, -1, 1, -1, 1};
     const uint32_t WALK = MS(DRIVE_WALK_MS), REST = MS(DRIVE_REST_MS);
     int32_t base = BASE[d->trial], way = WAY[d->trial], quarter = (int32_t)((1u << d->a->bits) / (4u * d->a->pairs));
-    float share, volts = 1e-3f * DRIVE_ALIGN_MV;
+    const float ALIGN_MV = (float)DRIVE_ALIGN_MV;
+    float share, volts = 1e-3f * ALIGN_MV;
     uint32_t time = d->leg_at++, phase = (uint32_t)base * QUARTER;
     if (d->leg == 0) { /* bring it up, and measure the winding */
         uint32_t ramp = MS(DRIVE_RAMP_MS);
@@ -256,9 +257,9 @@ static void align(drive_t *d, const drive_in_t *in, drive_out_t *out) {
             d->amp_n += 1.0f;
         }
         if (time >= ramp + 2 * REST) {
-            float amps = d->amp_sum / d->amp_n;
+            float amps = d->amp_sum / d->amp_n, least = (float)DRIVE_OHM_LEAST_MOHM, most = (float)DRIVE_OHM_MOST_MOHM;
             if (d->trial == 0) {
-                if (amps * DRIVE_OHM_MOST_MOHM < DRIVE_ALIGN_MV || amps * DRIVE_OHM_LEAST_MOHM > DRIVE_ALIGN_MV) {
+                if (amps * most < ALIGN_MV || amps * least > ALIGN_MV) {
                     fail(d, DRIVE_FAULT_WINDING);
                     return;
                 }

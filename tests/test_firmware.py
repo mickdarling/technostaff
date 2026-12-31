@@ -13,11 +13,11 @@ import pytest
 from hardware.electrical import boards, interlock_logic, power
 from runtime import firmware, link
 from runtime.board import Board
+from tests.strict_c import STRICT
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "firmware" / "interlock_mcu"
 FAULTS = firmware.faults()
-STRICT = ["-std=c99", "-Wall", "-Wextra", "-Wpedantic", "-Wshadow", "-Wconversion", "-Wsign-conversion", "-Werror"]
 
 
 class Rig:
@@ -784,7 +784,7 @@ def _compile(tmp_path, *arguments):
 
 def test_compiles_without_a_single_warning(tmp_path):
     for name in firmware.LOGIC:
-        _compile(tmp_path, *STRICT, "-c", str(SOURCE / name), "-o", "x.o")
+        _compile(tmp_path, "-std=c99", *STRICT, "-c", str(SOURCE / name), "-o", "x.o")
 
 
 def test_the_chip_port_compiles_for_the_chip(tmp_path):
