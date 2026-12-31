@@ -379,7 +379,8 @@ def test_a_camera_that_says_when_it_looked_measures_the_projector_alone(file):
     assert "delays" not in " ".join(after.cautions())
 
 
-def test_the_doctor_asks_for_the_cameras_library_without_loading_it(file):
+def test_the_doctor_asks_for_the_cameras_library_without_loading_it(file, monkeypatch):
+    monkeypatch.delitem(sys.modules, "pyrealsense2", raising=False)  # another file's tests may have loaded it
     rig = DemoRig.load(file)
     rig.tracker = "stereo camera"
     rig.save(file)
