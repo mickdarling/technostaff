@@ -120,7 +120,7 @@ python3 -m runtime steer /dev/ttyUSB0 --axis pan --middle 1234 --to 10 -10 --log
 0. **Boot pin.** The encoder's third wire, PB8, is also the pin that can start the chip's own loader. [ST switches that off](https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/normal-boot-when-boot0-pull-up-in-b-g431b-esc1-board-30606) on this board: `nSWBOOT0` = 0 and `nBOOT0` = 1. Read both with STM32CubeProgrammer before anything else.
 1. **Pins, motor unplugged.** Oscilloscope on the three phases: 20 kHz, and never both transistors of one phase on. The gap between them should be about 0.8 µs. With a debugger, read `longest`: a step should take less than 7,200 cycles, half of its time.
 2. **Pan sensor.** Turn the shaft by hand. The angle in the report follows, and the count of bad readings stays at zero for ten minutes. Then again with the motor running.
-3. **Tilt sensor.** [Program it first](https://github.com/mickdarling/technostaff/issues/68). One turn is 65,536 counts, and the zero pulse comes inside the mirror's travel.
+3. **Tilt sensor.** Program it first, on a table: it leaves its factory with one pulse a turn. [`python3 -m runtime tilt-encoder`](../../runtime/tilt_encoder.py) does it over the SPI port of a Raspberry Pi and says which wire goes where. Then one turn is 65,536 counts, and the zero pulse comes inside the mirror's travel.
 4. **Bare motor.** It finds its magnets five times out of five, and the winding it reports is within 10% of a multimeter's.
 5. **Middle of the travel.** With `--free`, turn the mirror by hand to both stops. It takes the mean.
 6. **With the mirror.** Moves of 1°, 10° and 100°. Record the reports: they are the first real data for the simulation.

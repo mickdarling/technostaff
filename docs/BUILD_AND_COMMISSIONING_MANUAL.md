@@ -137,7 +137,7 @@ Details and screw sizes are in [DRAWINGS.md](DRAWINGS.md#7-assembly-order). A dr
 |---|---|---|
 | **A. Shaft** | Slots, collars, blades, saddles, as in the [carbon page](../manufacturing/cfrp_tube_and_galvanic_spec.md) | The rod through both collars before the glue sets. It is the one chance to line up the heat pipes |
 | **B. Pan stage** | Camera core, ring, pan motor, housing, bearings, spindle | Ream the printed seats first. Bearings go in by thumb, never by hammer |
-| **C. Head** | Base, cradle, filter holder, yoke, mirror carrier, shroud | Fit a dummy projector. Leave the real mirror and glass in their boxes until stage 3 |
+| **C. Head** | Base, cradle, filter holder, yoke, mirror carrier, shroud | **Program the tilt encoder first,** test M9: once it is built in, nothing can reach it. Fit a dummy projector. Leave the real mirror and glass in their boxes until stage 3 |
 | **D. Ferrule and dock** | Rubber tip, dock base, socket, rubber ring | The staff has to drop in and lift out with one hand |
 | **E. Heat path** | Shoe, two heat pipes | Solder below 140 °C, or the pipes burst. Test them [on the bench first](THERMAL_SPINE.md#11-build-and-test) |
 
@@ -156,6 +156,7 @@ Then join A, B, C and D without wires. In place of the cells put steel rod of th
 | M6 | Balance | Height of the point where it balances on an edge. *Calculated: 0.95 m.* | 0.9 to 1 m | yes |
 | M7 | Dock holds it | Pull at 1.5 m with a spring scale until it lifts. The least of eight directions. | 9 N or more | yes |
 | M8 | Bump and drop | Tip it 10 cm against a door frame, five times. Is everything still tight? | yes | yes |
+| M9 | Tilt encoder set up | **Before the yoke is closed.** The module wired to a Raspberry Pi: `python3 -m runtime tilt-encoder /dev/spidev0.0`. With its magnet on the shaft and the mirror held in the middle of its travel: the same with `--zero`. Power off and on. Does `--check` say it is ready? *It leaves its factory with one pulse a turn, and the staff has no wires to change that.* | yes | yes |
 <!-- end -->
 
 M2 cannot be repaired after the glue has set. Measure it while the glue is still soft.

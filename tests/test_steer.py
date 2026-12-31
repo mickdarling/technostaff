@@ -88,7 +88,10 @@ def test_the_command_on_a_serial_port(capsys, tmp_path):
             except BlockingIOError:
                 pass
             d.run(max(0.0, time.monotonic() - start - d.now))
-            os.write(far, d.read())
+            try:
+                os.write(far, d.read())
+            except BlockingIOError:  # a busy computer reads late; a real wire loses such bytes too
+                pass
             time.sleep(0.002)
 
     thread = threading.Thread(target=board, daemon=True)

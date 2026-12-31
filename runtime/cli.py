@@ -8,10 +8,11 @@
     mindscope       the operator's screen in a browser (http://127.0.0.1:8765)
     watch-board     reads a REAL interlock board through a serial adapter, for the electrical bench tests
     steer           moves one REAL motor through a serial adapter, for the bench tests of the steering
+    tilt-encoder    programs the REAL angle sensor of the tilt axis, before it is built in
     mirror-watch    breaks a steered mirror in every way, and times the interlock
     lean-watch      lets the staff fall, and bumps into it, and looks at what the interlock does
 
-``watch-board`` and ``steer`` are the only commands that talk to hardware. All the rest use the
+``watch-board``, ``steer`` and ``tilt-encoder`` are the only commands that talk to hardware. All the rest use the
 simulated staff and say so.
 """
 from __future__ import annotations
@@ -183,6 +184,8 @@ def watch_board(args: argparse.Namespace) -> int:
         print("PRETENDING that masks are made and nobody is near. Only with a resistor in place of the projector.",
               file=sys.stderr)
     try:
+        if args.helper and args.log:
+            raise ValueError("the heartbeat program passes on no motion: stop it, and record without --helper")
         with SharedLine(args.port) if args.helper else SerialLine(args.port) as line:
             node = SerialLine(args.node) if args.node else None
             try:
@@ -214,6 +217,20 @@ def steer(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as e:
         print(f"cannot go on: {e}")
         return 1
+
+
+def tilt_encoder(args: argparse.Namespace) -> int:
+    from .tilt_encoder import LinuxSpi, run
+
+    try:
+        spi = LinuxSpi(args.port)
+    except OSError as e:
+        print(f"cannot use the port: {e}")
+        return 1
+    try:
+        return run(spi, args.zero, args.check)
+    finally:
+        spi.close()
 
 
 def lean_watch(args: argparse.Namespace) -> int:
@@ -290,6 +307,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seconds", type=float, default=20.0, help="time to turn it by hand")
     p.add_argument("--log", type=Path, help="write every report to this file")
     p.set_defaults(do=steer)
+    p = sub.add_parser("tilt-encoder", help="program the REAL angle sensor of the tilt axis, before it is built in")
+    p.add_argument("port", help="the SPI port of a Raspberry Pi, usually /dev/spidev0.0")
+    p.add_argument("--zero", action="store_true", help="the zero pulse comes where the mirror is held now")
+    p.add_argument("--check", action="store_true", help="change nothing, only look")
+    p.set_defaults(do=tilt_encoder)
     p = sub.add_parser("lean-watch", help="let the staff fall, bump into it, and look at what the interlock does")
     p.add_argument("--log", type=Path, metavar="FILE", help="play a recording of a real motion sensor (CSV)")
     p.add_argument("--falls", action="store_true", help="the recording is of a fall: the light has to go out")
@@ -298,6 +320,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tries", type=int, default=10, help="of each failure, every time at another moment")
     p.set_defaults(do=mirror_watch)
     args = parser.parse_args(argv)
-    if args.command not in ("bench-protocol", "watch-board", "steer"):
+    if args.command not in ("bench-protocol", "watch-board", "steer", "tilt-encoder"):
         print(SIMULATED, file=sys.stderr)
     return args.do(args)

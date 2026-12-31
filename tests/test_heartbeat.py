@@ -173,6 +173,12 @@ def test_somebody_elses_file_is_left_alone(tmp_path, capsys):
     assert "cannot use the port" in capsys.readouterr().out
 
 
+def test_no_empty_recording_is_made(tmp_path, capsys):
+    """The heartbeat program keeps the motion sensor's readings to itself."""
+    assert main(["watch-board", str(tmp_path / "page"), "--helper", "--log", str(tmp_path / "log.csv")]) == 1
+    assert "without --helper" in capsys.readouterr().out and not list(tmp_path.iterdir())
+
+
 # --- the whole staff --------------------------------------------------------------------------------------------------
 
 def _staff(answered_by_c: bool):
@@ -185,7 +191,8 @@ def _staff(answered_by_c: bool):
         def millisecond():
             one_ms()
             for kind, payload in reader.feed(bytes(s._from_board)):
-                assert kind == link.STATUS
+                if kind != link.STATUS:         # what the motion sensor feels: the C program drops it too
+                    continue
                 c.news(payload, line.clock_us())
                 s.board.to_board += c.answer(payload, line.clock_us())
             s._from_board.clear()

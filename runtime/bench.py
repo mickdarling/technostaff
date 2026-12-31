@@ -155,6 +155,10 @@ def _steps() -> list[Step]:
         "number", "N", 9)
     add("M8", 1, "Bump and drop", "Tip it 10 cm against a door frame, five times. Is everything still tight?",
         "confirm")
+    add("M9", 1, "Tilt encoder set up", "**Before the yoke is closed.** The module wired to a Raspberry Pi: "
+        "`python3 -m runtime tilt-encoder /dev/spidev0.0`. With its magnet on the shaft and the mirror held in the "
+        "middle of its travel: the same with `--zero`. Power off and on. Does `--check` say it is ready?", "confirm",
+        why="it leaves its factory with one pulse a turn, and the staff has no wires to change that")
     # --- 2: electrical ----------------------------------------------------------------------------------------------
     add("E1", 2, "Schematics reviewed", "Someone who designs boards has been through the schematics, and their points "
         "are closed.", "confirm")

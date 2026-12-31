@@ -13,6 +13,7 @@ python3 -m runtime bench-protocol              the hand tests with their pass ma
 python3 -m runtime mindscope                   the operator's screen
 python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks; --log FILE keeps its motion
 python3 -m runtime steer /dev/ttyUSB0 --axis pan --to 10 -10    moves one real motor on the bench, and times it
+python3 -m runtime tilt-encoder /dev/spidev0.0 programs the tilt axis's angle sensor, before it is built in
 python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 python3 -m runtime lean-watch                  lets the staff fall, bumps into it, and looks at what the interlock does
 make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
@@ -30,6 +31,7 @@ projector does not turn.
 | `link.py` | Messages between the computer and the board |
 | `serial_line.py` | The real serial port, and the bench tool that watches the board through it |
 | `drives.py`, `steer.py` | The [two motor drivers](../firmware/motor_drive/README.md): the real driver behind `hal.Gimbal`, both boards on simulated motors, and the bench tool |
+| `tilt_encoder.py` | Sets that sensor's resolution and zero pulse for good, over the SPI port of a Raspberry Pi |
 | `heartbeat.py`, `heartbeat_c/` | A small C program that answers the board while the main loop is busy, and the memory they share |
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
