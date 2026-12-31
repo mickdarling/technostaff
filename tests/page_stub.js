@@ -131,6 +131,7 @@ const open = (page) => pick(`nav button[data-page=${page}]`).fire("click");
   await until("first status", () => $("light-word").textContent === "Dark");
   await pick("input[name=key][value=run]").fire("change");
   await until("safe", () => pick("#states li[aria-current=step]")?.dataset.state === "safe");
+  await until("nothing amiss", () => $("light-why").textContent === "the key is not on arm");
   await pick("input[name=key][value=arm]").fire("change");
   await until("light", () => $("light-word").textContent === "Light");
   await until("drawings", () => pick(".chart[data-picture=room] .drawing").markup?.includes("<svg"));

@@ -11,7 +11,7 @@ python3 -m runtime calibrate                   scans the room, stores a profile
 python3 -m runtime run-mock --seconds 5        a reader and a walker in the room; prints what happened
 python3 -m runtime bench-protocol              the hand tests with their pass marks
 python3 -m runtime mindscope                   the operator's screen
-python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks
+python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks; --log FILE keeps its motion
 python3 -m runtime steer /dev/ttyUSB0 --axis pan --to 10 -10    moves one real motor on the bench, and times it
 python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 python3 -m runtime lean-watch                  lets the staff fall, bumps into it, and looks at what the interlock does

@@ -217,6 +217,14 @@ def _steps() -> list[Step]:
     add("E25", 2, "Steering: lets go", "Hold the mirror while it moves, five times on each axis. Then pull the "
         "sensor's plug, and the serial plug. Does the motor give up within a second every time, and stay off?",
         "confirm")
+    add("E26", 2, "Motion sensor: which way is up", "`python3 -m runtime watch-board PORT`. Wait ten seconds. Then "
+        "lean the staff by 10° to the front, back, left and right, with a phone's level on the shaft. Largest error.",
+        "number", "degrees",
+        None, 1.5, why="the sensor's axes and the board's place in the sled are known from drawings only")
+    add("E27", 2, "Motion sensor: an hour of life", "`watch-board PORT --log day.csv` while the staff is set down, "
+        "nudged, turned, leaned on and carried, never beyond 10°. Then `python3 -m runtime lean-watch --log day.csv`. "
+        "Would the light have stayed on all the time?", "confirm", why="the motions behind the limits are "
+        "calculated")
     # --- 3: first light -----------------------------------------------------------------------------------------------
     add("L1", 3, "Everything above, today", "Stop button, cover and key tried again with the projector "
         "still unplugged.", "confirm")
@@ -232,7 +240,9 @@ def _steps() -> list[Step]:
     add("L5", 3, "Photodiodes see the scan", "Counts on the telemetry screen for both diodes, the lower one.", "number",
         "per 17 ms", 300, 1600)
     add("L6", 3, "Cover off, light off", "Lift the cover while it projects.", "confirm")
-    add("L7", 3, "Fall", "Tip the staff over into your hand. Dark before 20°?", "confirm")
+    add("L7", 3, "Fall", "Tip the staff over into your hand. Dark before 20°? First with the "
+        "resistor in place: `watch-board --log`, then "
+        "`lean-watch --falls --log`.", "confirm")
     # --- 4: calibration --------------------------------------------------------------------------------------------
     add("C1", 4, "Self-test", "python3 -m runtime selftest. Everything ok?", "confirm")
     add("C2", 4, "Calibration", "python3 -m runtime calibrate. How far the rays miss each other.", "number", "mrad",

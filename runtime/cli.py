@@ -21,6 +21,7 @@ import json
 import math
 import sys
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from sim.open_crown import GEN1
@@ -185,7 +186,8 @@ def watch_board(args: argparse.Namespace) -> int:
         with SharedLine(args.port) if args.helper else SerialLine(args.port) as line:
             node = SerialLine(args.node) if args.node else None
             try:
-                return watch(line, node, args.answer, args.seconds)
+                with open(args.log, "w", newline="", encoding="utf-8") if args.log else nullcontext() as log:
+                    return watch(line, node, args.answer, args.seconds, log=log)
             finally:
                 if node:
                     node.close()
@@ -217,14 +219,18 @@ def steer(args: argparse.Namespace) -> int:
 def lean_watch(args: argparse.Namespace) -> int:
     from . import lean_watch as watch
 
+    if not args.log:
+        outcomes = watch.watch(seed=args.seed)
+        print("\n".join(watch.report(outcomes)))
+        return 0 if all(o.right for o in outcomes) else 1
     try:
-        motions = (watch.recording(args.log, args.falls),) if args.log else watch.MOTIONS
+        motion = watch.recording(args.log, args.falls)
     except (OSError, ValueError) as e:
         print(e, file=sys.stderr)
         return 2
-    outcomes = watch.watch(motions, args.seed)
-    print("\n".join(watch.report(outcomes)))
-    return 0 if all(o.right for o in outcomes) else 1
+    cuts = watch.Bench(args.seed).replay(motion)
+    print("\n".join(watch.log_report(motion, cuts)))
+    return 0 if (bool(cuts) and cuts[0].right if args.falls else not cuts) else 1
 
 
 def mirror_watch(args: argparse.Namespace) -> int:
@@ -270,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--helper", action="store_true", help="the heartbeat program has the line, and PORT is the memory "
                    "it shares, usually /dev/shm/technostaff-heartbeat")
     p.add_argument("--seconds", type=float, help="stop by itself")
+    p.add_argument("--log", type=Path, metavar="FILE", help="write what the motion sensor feels to this file, "
+                   "for lean-watch")
     p.set_defaults(do=watch_board)
     p = sub.add_parser("steer", help="move one REAL motor on the bench, and time it")
     p.add_argument("port", help="the serial adapter on the motor driver")

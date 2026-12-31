@@ -201,7 +201,8 @@ typedef struct {
     int32_t zero[3];    /* what the gyroscope says when nothing turns, in 65,536ths of a count */
     int32_t felt[3];    /* the accelerometer alone, smoothed. 2^24 is 1 g */
     int32_t force[3], turning[3]; /* the last reading */
-    uint32_t motion_at, moved_at, turned_last, motions, oriented, lean_at, felt_at, fall_at;
+    uint32_t oriented;  /* 0: does not know up yet. Then the ms since, up to a limit */
+    uint32_t motion_at, moved_at, turned_last, motions, lean_at, felt_at, fall_at;
     uint32_t power_at, powers;
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
     uint32_t current_at, battery_at, flat_at, live_at, hot_at, bad_temp_at, pair_at;

@@ -27,7 +27,7 @@ start -> safe -> prove -> warm -> lit <-> hold
          proof                     halt (from anywhere: key off, battery flat, Linux closing down)
 ```
 
-- **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing. Whoever turns the key stands within reach of the staff, so within the 0.6 m where nobody may be. The board gives them 15 seconds to step back. After that the key has to be turned again.
+- **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing, and neither does one that gets there within the first second, while the motion sensor still tests itself. Whoever turns the key stands within reach of the staff, so within the 0.6 m where nobody may be. The board gives them 15 seconds to step back. After that the key has to be turned again.
 - **prove.** Works the switch and the relay one at a time and looks for one that is stuck. Until its last step, the projector's line never has a voltage.
 - **warm.** Supply on. Waits up to 15 seconds for a steady scan on both photodiodes.
 - **lit.** Everything in the table is watched.
@@ -115,12 +115,12 @@ So the board has a gyroscope as well. It turns the sense of "up" from reading to
 
 | The staff | | Light | True lean when it is gone | Fault |
 |---|---|---|---:|---|
-| topples from upright | let go at 0.5°, foot stays | off after 1.47 s | 14° | `LEAN` |
-| is knocked over | 57° a second to begin with | off after 0.23 s | 15° | `LEAN` |
-| slides away | smooth floor, let go at 3° | off after 0.44 s | 15° | `LEAN` |
-| goes over with its dock | a hard push at shoulder height | off after 0.17 s | 14° | `LEAN` |
+| topples from upright | let go at 0.5°, foot stays | off after 1.46 s | 14° | `LEAN` |
+| is knocked over | 57° a second to begin with | off after 0.22 s | 14° | `LEAN` |
+| slides away | smooth floor, let go at 3° | off after 0.43 s | 14° | `LEAN` |
+| goes over with its dock | a hard push at shoulder height | off after 0.17 s | 13° | `LEAN` |
 | is dropped | 0.4 m, onto a cushion | off after 0.04 s | 0° | `FALL` |
-| is leaned over slowly | 20° in 3 s, by hand | off after 1.76 s | 13° | `LEAN` |
+| is leaned over slowly | 20° in 3 s, by hand | off after 1.73 s | 12° | `LEAN` |
 | stands in its dock | sways by 0.35° | stays on | – |  |
 | is nudged a little | rocks by 1° | stays on | – |  |
 | is nudged hard | rocks by 3° | stays on | – |  |
@@ -130,7 +130,11 @@ So the board has a gyroscope as well. It turns the sense of "up" from reading to
 | is turned by hand | once round in a second | stays on | – |  |
 | is carried upright | walking, swings by 5° | stays on | – |  |
 
-`python3 -m runtime lean-watch` makes this table. With `--log FILE` it plays a recording of a real sensor instead.
+`python3 -m runtime lean-watch` makes this table.
+
+**Real motion can be recorded and played back.** The board sends every reading to the computer, 200 a second. `python3 -m runtime watch-board PORT --log FILE` writes them down, and `lean-watch --log FILE` plays them through this program and lists every moment when the light would have gone. That is bench test E27.
+
+**It needs five seconds after power comes** to learn the gyroscope's zero. In the first two its lean can be wrong by up to 2°.
 
 **If the sensor breaks:**
 

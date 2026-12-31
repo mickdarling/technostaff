@@ -135,13 +135,34 @@ def test_a_recording_gives_what_the_motion_gave(tmp_path, outcomes, capsys):
     mine = watch.watch((watch.recording(tmp_path / "slide.csv", True),))[0]
     assert mine.fault == outcomes["slides away"].fault
     assert mine.after == pytest.approx(outcomes["slides away"].after, abs=0.02)
-    assert (code == 0) == mine.right and f"after {mine.after:.2f} s" in shown.out and "SIMULATED" in shown.err
+    assert code == 0 and mine.right and f"{mine.after:.2f} s  LEAN, at a lean of" in shown.out
+    assert "SIMULATED" in shown.err
 
 
 def test_a_recording_without_the_true_lean_says_so(tmp_path):
     _write(tmp_path / "drop.csv", next(m for m in MOTIONS if m.name == "is dropped"), lean=False)
     [o] = watch.watch((watch.recording(tmp_path / "drop.csv", True),))
     assert o.fault == "FALL" and math.isnan(o.lean) and "| – | `FALL` |" in watch.report([o])[-1]
+
+
+def test_a_long_recording_lists_every_time_the_light_goes(tmp_path):
+    """Nudged, leaned over, upright again, nudged, dropped. In between somebody arms again."""
+    def at(t: float):
+        if 4.0 <= t < 6.0:
+            return felt(20 * DEG * math.sin(math.pi * (t - 4.0) / 2) ** 2,
+                        10 * DEG * math.pi * math.sin(math.pi * (t - 4.0)))
+        if 16.0 <= t < 16.3:
+            return felt(0.0, up=-G)
+        return knocks.nudged(3 * DEG)(t % 8.0)
+
+    day = Motion("day", False, 18.0, at)
+    _write(tmp_path / "day.csv", day)
+    played = watch.recording(tmp_path / "day.csv")
+    cuts = watch.Bench().replay(played)
+    assert [o.fault for o in cuts] == ["LEAN", "FALL"]
+    assert 4.5 < cuts[0].after < 5.0 and 16.03 < cuts[1].after < 16.08
+    assert "goes 2 times" in watch.log_report(played, cuts)[0]
+    assert main(["lean-watch", "--log", str(tmp_path / "day.csv")]) == 1
 
 
 @pytest.mark.parametrize("text, says", [

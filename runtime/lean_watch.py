@@ -7,7 +7,8 @@ its motion sensor. What comes out is how far the staff really leaned when the li
 
 ``--log FILE`` plays a real recording instead, once there is one: a CSV file with a line for each sample. Its columns
 are t (seconds), ax, ay, az (g), gx, gy, gz (degrees a second), and lean (degrees) if something better than the sensor
-measured it. x is the way it leans, z points to the head, and turning about y makes it lean towards x.
+measured it. ``python3 -m runtime watch-board PORT --log FILE`` writes one. x is the way it leans, z points to the
+head, and turning about y makes it lean towards x.
 """
 from __future__ import annotations
 
@@ -50,7 +51,7 @@ class Bench:
         self.board = Board(seed=seed)
         self.board.projector.boot_ms = 60
         self.board.key = "run"
-        self.tick(12_000)  # long enough for the sensor's own error to be learned
+        self.tick(7000)  # long enough for the sensor's own error to be learned
         self.board.key = "arm"
         for _ in range(6000):
             if self.board.program.state == "lit":
@@ -80,6 +81,24 @@ class Bench:
                 return Outcome(m.name, m.dark, self.board.program.fault, after, abs(m.at(after).lean), m.what)
             self.tick()
         return Outcome(m.name, m.dark, "", math.inf, most, m.what)
+
+
+    def replay(self, m: Motion) -> list[Outcome]:
+        """Plays a long recording to its end, and lists every time the light went. Somebody turns the key each time."""
+        start, cuts, dark = self.board.now, [], None
+        self.board.moved = lambda ms: m.at((ms - start) / 1000)
+        for ms in range(round(1000 * m.seconds)):
+            lit = bool(self.board.program.out.solid and self.board.program.out.pump)
+            if not lit and dark is None:
+                dark = ms
+                cuts.append(Outcome(m.name, m.dark, self.board.program.fault, ms / 1000 + GONE,
+                                    abs(m.at(ms / 1000 + GONE).lean), m.what))
+            elif dark is not None:
+                self.board.key = "run" if (ms - dark) % 4000 < 500 else "arm"
+                if self.board.program.state == "lit":
+                    dark = None
+            self.tick()
+        return cuts
 
 
 def watch(motions: tuple[Motion, ...] = MOTIONS, seed: int = 1) -> list[Outcome]:
@@ -121,6 +140,14 @@ def report(outcomes: list[Outcome]) -> list[str]:
         lean = f"{math.degrees(o.lean):.0f}°" if o.fault and not math.isnan(o.lean) else "–"
         flag = "" if o.right else " **wrong**"
         out.append(f"| {o.name} | {o.note} | {light}{flag} | {lean} | {f'`{o.fault}`' if o.fault else ''} |")
+    return out
+
+
+def log_report(m: Motion, cuts: list[Outcome]) -> list[str]:
+    out = [f"{m.name}: {m.seconds:.1f} s of motion, and the light goes {len(cuts)} times"]
+    for o in cuts:
+        lean = "" if math.isnan(o.lean) else f", at a lean of {math.degrees(o.lean):.0f} degrees"
+        out.append(f"{o.after:9.2f} s  {o.fault}{lean}")
     return out
 
 

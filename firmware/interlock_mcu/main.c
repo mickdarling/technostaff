@@ -28,6 +28,7 @@ void program_tick(program_t *p, uint32_t now) {
     board_write(&p->out);
     if (now % 5 == 0)
         board_link_send(frame, link_write_status(&p->in, &p->out, &p->fsm, board_dock_mv(), frame));
+    if (p->in.motion_new) board_link_send(frame, link_write_felt(&p->in, &p->fsm, frame));
     board_feed_watchdog();
 }
 

@@ -61,7 +61,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#66](https://github.com/mickdarling/technostaff/issues/66) | The open crown's mirror could be turned round and round until its wires tear | A lug on the yoke and one under the hub stop it after 350°. The program turns round 2° before that |
 | [#67](https://github.com/mickdarling/technostaff/issues/67) | Rubber seals in the steering bearings would drag more than the motor pushes | All three sizes now have metal shields |
 | [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first only raises a warning. One line in the [program](../firmware/motor_drive/README.md) switches the pull-downs off |
-| [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock saw a fall too late, and a nudge as a lean | A [gyroscope](../firmware/interlock_mcu/README.md#leaning-and-falling), tested at every start. A toppling staff goes dark at 13° to 15°, and it was 28° to 32°. In simulation; the bench is #28 |
+| [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock saw a fall too late, and a nudge as a lean | A [gyroscope](../firmware/interlock_mcu/README.md#leaning-and-falling), tested at every start. A toppling staff goes dark at 14°, and it was 28° to 32°. In simulation; the bench is #28 |
 
 ## 2 Bench gates
 
@@ -95,7 +95,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 |---|---|---|
 | [#26](https://github.com/mickdarling/technostaff/issues/26) | The controller's own code has never run on the chip | The logic is tested; the registers, seven solder bridges and the timing are not |
 | [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | Written: a small real-time program that answers in its place. It has never run on the staff's computer |
-| [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | In simulation, bumps, knocks and walking no longer put the light out. Swinging it by more than 12° still does. Needs recordings of a real staff |
+| [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | In simulation, bumps, knocks and walking no longer put the light out. Swinging it by more than 12° still does. `watch-board --log` records a real staff, `lean-watch --log` plays it back |
 | [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers' program has never turned a motor, and one encoder comes only from marketplaces | [Written](../firmware/motor_drive/README.md), and tested on simulated motors and a simulated chip. Tilt encoder MT6835 from eBay |
 | [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |
 | [#31](https://github.com/mickdarling/technostaff/issues/31) | Four-camera kit on a CM5, over HDMI adapters, is not confirmed | Arducam B0267, $309, 0.85 m from the computer |

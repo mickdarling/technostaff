@@ -1,4 +1,6 @@
 """The real serial driver, tried on a pseudo terminal with the simulated interlock board at the other end."""
+import csv
+import math
 import os
 import pty
 
@@ -72,6 +74,38 @@ def test_watching_shows_pins_and_never_arms(wire):
     assert code == 0 and "+cover_ok" in text and "-cover_ok" in text and "+key_arm" in text
     assert not wire.board.relay and wire.board.laser_v < 0.1  # nobody answered, so nothing was switched on
     assert not any("drives solid pump" in s for s in said)
+
+
+def test_the_boards_motion_can_be_recorded_and_played_back(wire, tmp_path, capsys):
+    wire.board.key = "run"
+    wire.script = {4000: lambda: setattr(wire.board, "lean_deg", 5.0),
+                   5000: lambda: setattr(wire.board, "lean_deg", 30.0)}
+    with open(tmp_path / "log.csv", "w", newline="") as f:
+        code, said = run(wire, 6.0, log=f)
+    with open(tmp_path / "log.csv", newline="") as f:
+        rows = [{k: float(v or "nan") for k, v in r.items()} for r in csv.DictReader(f)]
+    told = [int(s.split()[3]) for s in said if "leans by" in s]
+    assert code == 0 and told[-1] == pytest.approx(30, abs=1) and "readings of the motion sensor" in said[-1]
+    assert len(rows) == pytest.approx(200 * (6.0 - 0.5), abs=30)  # after the sensor's own test
+    assert all(b["t"] - a["t"] == pytest.approx(0.005) for a, b in zip(rows, rows[1:]))
+    quiet = rows[600]
+    assert quiet["az"] == pytest.approx(1.0, abs=0.01) and abs(quiet["gy"]) < 2 and quiet["board_lean"] < 1.0
+    assert rows[-1]["board_lean"] == pytest.approx(30.0, abs=1.0)
+    assert -math.degrees(math.atan2(rows[-1]["ax"], rows[-1]["az"])) == pytest.approx(30.0, abs=0.3)
+    assert main(["lean-watch", "--falls", "--log", str(tmp_path / "log.csv")]) == 0
+    assert "the light goes 1 times" in capsys.readouterr().out
+
+
+def test_both_messages_fit_on_the_line():
+    """230,400 baud carries 115 bytes in the 5 ms between two reports."""
+    board = Board()
+    board.key = "run"
+    board.run(1000)
+    sizes = []
+    for _ in range(200):
+        board.tick()
+        sizes.append(len(board.sent))
+    assert max(sum(sizes[k:k + 5]) for k in range(195)) < 0.6 * link.BAUD / 10 * 0.005
 
 
 def test_answering_arms_a_healthy_board(wire):

@@ -239,6 +239,8 @@ Do them on the bench first, then again with everything in the shaft.
 | E23 | Steering: angle sensors | `python3 -m runtime steer`, first pan, then tilt, moving to and fro for ten minutes each. Bad readings, both together. *One in a million does no harm. The pan sensor is read on three wires, which its maker does not show.* | 12 readings or less | yes |
 | E24 | Steering: a move | The slowest of ten moves of 10° on each axis, with the mirror fitted, until it stands. *Simulated: 0.3 to 1.1 s. No figure of these motors has been measured.* | 1.5 s or less | yes |
 | E25 | Steering: lets go | Hold the mirror while it moves, five times on each axis. Then pull the sensor's plug, and the serial plug. Does the motor give up within a second every time, and stay off? | yes | yes |
+| E26 | Motion sensor: which way is up | `python3 -m runtime watch-board PORT`. Wait ten seconds. Then lean the staff by 10° to the front, back, left and right, with a phone's level on the shaft. Largest error. *The sensor's axes and the board's place in the sled are known from drawings only.* | 1.5 degrees or less | yes |
+| E27 | Motion sensor: an hour of life | `watch-board PORT --log day.csv` while the staff is set down, nudged, turned, leaned on and carried, never beyond 10°. Then `python3 -m runtime lean-watch --log day.csv`. Would the light have stayed on all the time? *The motions behind the limits are calculated.* | yes | yes |
 <!-- end -->
 
 **E23 to E25 come after the [bench steps of the motor drive](../firmware/motor_drive/README.md#on-the-bench).** Load each program onto its own board, mark the boards, and read the pins with an oscilloscope before a motor is connected.
@@ -269,7 +271,7 @@ Do them on the bench first, then again with everything in the shaft.
 | L4 | Moving mirror | The same opening while the head turns at its fastest. *A mirror that turns with the scan makes the light denser.* | 0.74 mW or less | yes |
 | L5 | Photodiodes see the scan | Counts on the telemetry screen for both diodes, the lower one. | 300 to 1600 per 17 ms | yes |
 | L6 | Cover off, light off | Lift the cover while it projects. | yes | yes |
-| L7 | Fall | Tip the staff over into your hand. Dark before 20°? | yes | yes |
+| L7 | Fall | Tip the staff over into your hand. Dark before 20°? First with the resistor in place: `watch-board --log`, then `lean-watch --falls --log`. | yes | yes |
 <!-- end -->
 
 **If one reading of L3 or L4 is over its mark, nobody uses the staff.** Unplug the projector and go back to stage 0.
@@ -286,7 +288,7 @@ Write the highest reading, the date, the meter's serial number and its calibrati
 
 1. `python3 -m runtime preflight` says whether today's staff may be used.
 2. `python3 -m runtime selftest` works every part once, laser off.
-3. Turn the key from *run* to *arm* and step back more than 0.6 m within 15 seconds.
+3. Leave the key on *run* for five seconds with the staff standing still: its motion sensor tests itself. Then turn it to *arm* and step back more than 0.6 m within 15 seconds.
 4. `python3 -m runtime calibrate` paints striped patterns, finds the walls and the errors of the build, and stores a profile.
 5. In Mindscope, mark doors, mirrors and real windows as *never*. Mark the wall for the picture.
 6. First without people: walk the dummy head through the picture (C4).

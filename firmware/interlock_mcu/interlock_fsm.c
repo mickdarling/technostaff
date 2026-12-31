@@ -178,10 +178,12 @@ static int32_t clip(int32_t v) { return v > 32767 ? 32767 : v < -32768 ? -32768 
  * An accelerometer feels a push as a lean, and a fall as almost none. A gyroscope feels neither, but its zero is off by
  * a degree a second or so, and that adds up. So the gyroscope turns ``up`` from reading to reading, and the
  * accelerometer pulls it straight over two seconds. If the pull always goes the same way, that is the gyroscope's zero.
+ * In the first six seconds it pulls four times as fast, so that the zero is known before anybody can want light.
  * sim/knocks.py has the falls and the knocks, and firmware/interlock_mcu/README.md what becomes of them. */
 
 #define UP_ONE (1 << 24)
 #define PULL_MS 2000
+#define START_MS 6000
 #define ZERO_MOST (286 << 16) /* 5 degrees a second. A good sensor stays under 1 or 2 */
 
 static int64_t square(const int32_t v[3]) {
@@ -203,6 +205,7 @@ static int32_t carried(const int32_t v[3], const int32_t w[3], int32_t ms, int i
 static void orient(ilk_t *s, int32_t ms) {
     int64_t g2 = square(s->force), long2;
     int32_t was[3] = {s->up[0], s->up[1], s->up[2]}, half[3], w[3];
+    int32_t hurry = s->oriented < START_MS ? 4 : 1;
     int calm = g2 > 2048 * 2048 && g2 < 6144 * 6144; /* half a g to one and a half: there is a down to be felt */
     if (!s->oriented) {
         if (!calm) return;
@@ -217,12 +220,13 @@ static void orient(ilk_t *s, int32_t ms) {
     if (calm) {
         for (int i = 0; i < 3; i++) {
             /* The zero follows a sixteenth of the pull for each second: as fast as it can without swinging. In the units
-             * here that is 13,410 / 2^36. */
-            int64_t zero = s->zero[i] + cross(was, s->force, i) / (1 << 20) * ms * 13410 / (1 << 16);
+             * here that is 13,410 / 2^36, and more by the square of the hurry. */
+            int64_t zero = s->zero[i] + cross(was, s->force, i) / (1 << 20) * ms * (13410 * hurry * hurry) / (1 << 16);
             s->zero[i] = (int32_t)(zero > ZERO_MOST ? ZERO_MOST : zero < -ZERO_MOST ? -ZERO_MOST : zero);
-            s->up[i] += (int32_t)(((int64_t)s->force[i] * 4096 - was[i]) * ms / PULL_MS);
+            s->up[i] += (int32_t)(((int64_t)s->force[i] * 4096 - was[i]) * ms * hurry / PULL_MS);
         }
     }
+    if (s->oriented < START_MS) s->oriented += (uint32_t)ms;
     long2 = square(s->up) / UP_ONE - UP_ONE; /* back to a length of 1 */
     if (long2 > UP_ONE) long2 = UP_ONE;
     for (int i = 0; i < 3; i++) s->up[i] -= (int32_t)(s->up[i] * long2 / (2 * (int64_t)UP_ONE));

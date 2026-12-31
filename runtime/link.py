@@ -14,7 +14,7 @@ from . import firmware
 
 BAUD = 230_400
 START, LONGEST = 0xA5, 32
-BEAT, STATUS, NODE, RING, MOTION, LAMP, MIRROR = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50, 0x60
+BEAT, STATUS, NODE, RING, MOTION, LAMP, MIRROR, FELT = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50, 0x60, 0x70
 PINS = ("key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_open", "docked")
 OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting")
 
@@ -98,6 +98,23 @@ class Status:
     @property
     def laser_powered(self) -> bool:
         return self.outs["solid"] and self.outs["pump"]
+
+
+@dataclass(frozen=True)
+class Reading:
+    """What the board's motion sensor said, along and about the staff's own axes. z points to the head."""
+
+    ms: int  # by the board's clock, which begins again after 65,536
+    force: tuple[float, ...]  # g
+    turning: tuple[float, ...]  # degrees a second
+    lean: float | None  # degrees, as the board sees it, or None if it does not know yet
+
+
+def read_felt(payload: bytes) -> Reading:
+    ms, *n = struct.unpack("<H9h", payload)
+    up, long = n[6:], math.hypot(*n[6:])
+    lean = math.degrees(math.acos(max(-1.0, min(1.0, up[2] / long)))) if long else None
+    return Reading(ms, tuple(v / 4096 for v in n[:3]), tuple(0.0175 * v for v in n[3:6]), lean)
 
 
 def _degrees(raw: int) -> float | None:

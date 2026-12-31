@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime import firmware, motion_chip
+from runtime import firmware, link, motion_chip
 from runtime import lean_watch as watch
 from runtime.board import Board
 from runtime.motion_chip import MotionChip, Talk, converse
@@ -207,6 +207,19 @@ def test_a_gyroscope_out_of_tune_is_learned_or_refused():
     good, bad = _with_zero((4.0, -4.0, 4.0)), _with_zero((6.0, 0.0, 0.0), 20_000)
     assert good.program.fault == "HEARTBEAT"  # the next thing it misses: no computer answers here
     assert bad.program.fault == "MOTION" and good.program.state == bad.program.state == "safe"
+
+
+def test_up_is_right_ten_seconds_after_the_start():
+    for zero in ((1.5, 1.5, 0.0), (-1.5, 0.0, 1.5)):
+        board, leans = _with_zero(zero, 0), {}
+        reader = link.Reader()
+        for _ in range(12_000):
+            board.tick()
+            for kind, payload in reader.feed(board.sent):
+                if kind == link.FELT:
+                    leans[board.now] = link.read_felt(payload).lean
+        assert max(leans.values()) < 2.0 and "wrong by up to 2°" in README
+        assert max(a for ms, a in leans.items() if ms > 5_000) < 0.6
 
 
 def test_a_deaf_gyroscope_is_found_before_anyone_can_arm():

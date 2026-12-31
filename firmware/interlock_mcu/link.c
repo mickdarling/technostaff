@@ -123,3 +123,12 @@ uint32_t link_write_status(const ilk_in_t *in, const ilk_out_t *out, const ilk_t
     put16(p, (int32_t)s->total[1]);
     return link_frame(LINK_STATUS, body, LINK_STATUS_BYTES, frame);
 }
+
+uint32_t link_write_felt(const ilk_in_t *in, const ilk_t *s, uint8_t frame[LINK_FRAME_MAX]) {
+    uint8_t body[LINK_FELT_BYTES], *p = body;
+    p = put16(p, (int32_t)(in->now_ms & 0xffffu));
+    for (int i = 0; i < 3; i++) p = put16(p, s->force[i]);
+    for (int i = 0; i < 3; i++) p = put16(p, s->turning[i]);
+    for (int i = 0; i < 3; i++) p = put16(p, s->oriented ? s->up[i] / 1024 : 0); /* 16,384 is 1 */
+    return link_frame(LINK_FELT, body, LINK_FELT_BYTES, frame);
+}
