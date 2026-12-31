@@ -148,7 +148,7 @@ class Runtime:
                           motion=motion, nearest=s.nearest_m if s else 0.0, temperature=min(temperature, 59.0))
         refused = d.projector.show(picture)
         if refused:  # drawn wrongly, or not at all: the board is told to keep the light off until that has changed
-            e.may_show, e.why = False, refused
+            e.may_show, e.why = False, e.why or refused  # the engine's own reason comes first
             e.last = picture = replace(picture, black=True, reason=picture.reason or refused, pilot=False)
         if picture.black != self._was_black:
             self._was_black = picture.black

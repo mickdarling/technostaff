@@ -302,6 +302,16 @@ def test_the_masks_allow_for_the_time_that_drawing_takes():
     assert r.engine.making == MAKING
 
 
+def test_the_engines_own_reason_comes_first():
+    s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
+    with_screen(s, Pretend()).painter.wrong = "breaks"
+    r.run_for(0.2)
+    assert r.engine.why.startswith(FAILED)
+    s.blind = True
+    r.run_for(0.5)
+    assert r.engine.why == "vision stale"
+
+
 def test_a_picture_that_took_too_long_is_not_shown():
     s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
     screen, now = with_screen(s, Pretend()), s.devices.clock.now

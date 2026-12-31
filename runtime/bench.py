@@ -139,8 +139,9 @@ def _steps() -> list[Step]:
         "ms",
         None, 30, why=f"{power.PUMP_MS + power.RELAY_OFF_MS:.0f} ms estimated")
     add("R21", 0, "Time to draw a picture", "On the staff's computer, or a Raspberry Pi 5, which has the same chip: "
-        "`python3 -m runtime picture --by es --detail 2 --time 500`. The time for 99% of the pictures.", "number", "ms",
-        None, 8, why="counted: about 5 ms, if 30% of the chip's peak can be used. A picture is due every 16.7 ms")
+        "`python3 -m runtime picture --by es --detail 2 --time 500`. The time for 99% of the pictures. "
+        "It has to name V3D, not llvmpipe.", "number", "ms", None, 8,
+        why="counted: about 5 ms, if 30% of the chip's peak can be used. A picture is due every 16.7 ms")
     # --- 1: mechanical --------------------------------------------------------------------------------------------
     add("M1", 1, "Parts match the drawings", "Every machined part against its drawing. Write down what is out of "
         "tolerance.", "confirm")

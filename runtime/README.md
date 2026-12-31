@@ -88,3 +88,6 @@ for a picture. So plan with `--detail 2`. Bench test R21 measures it, and any Ra
 sudo apt install libegl1 libgles2
 python3 -m runtime picture --by es --detail 2 --time 500
 ```
+
+It has to name "V3D", the Pi's graphics unit. If it names "llvmpipe", the processor did the drawing, and the time means
+nothing.
