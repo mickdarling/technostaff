@@ -8,6 +8,8 @@
     mindscope       the operator's screen in a browser (http://127.0.0.1:8765)
     watch-board     reads a REAL interlock board through a serial adapter, for the electrical bench tests
     steer           moves one REAL motor through a serial adapter, for the bench tests of the steering
+    mirror-watch    breaks a steered mirror in every way, and times the interlock
+    lean-watch      lets the staff fall, and bumps into it, and looks at what the interlock does
 
 ``watch-board`` and ``steer`` are the only commands that talk to hardware. All the rest use the
 simulated staff and say so.
@@ -212,6 +214,19 @@ def steer(args: argparse.Namespace) -> int:
         return 1
 
 
+def lean_watch(args: argparse.Namespace) -> int:
+    from . import lean_watch as watch
+
+    try:
+        motions = (watch.recording(args.log, args.falls),) if args.log else watch.MOTIONS
+    except (OSError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    outcomes = watch.watch(motions, args.seed)
+    print("\n".join(watch.report(outcomes)))
+    return 0 if all(o.right for o in outcomes) else 1
+
+
 def mirror_watch(args: argparse.Namespace) -> int:
     from . import mirror_watch as watch
     print("\n".join(watch.report(args.tries)))
@@ -267,6 +282,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seconds", type=float, default=20.0, help="time to turn it by hand")
     p.add_argument("--log", type=Path, help="write every report to this file")
     p.set_defaults(do=steer)
+    p = sub.add_parser("lean-watch", help="let the staff fall, bump into it, and look at what the interlock does")
+    p.add_argument("--log", type=Path, metavar="FILE", help="play a recording of a real motion sensor (CSV)")
+    p.add_argument("--falls", action="store_true", help="the recording is of a fall: the light has to go out")
+    p.set_defaults(do=lean_watch)
     p = sub.add_parser("mirror-watch", help="break a steered mirror in every way, and time the interlock")
     p.add_argument("--tries", type=int, default=10, help="of each failure, every time at another moment")
     p.set_defaults(do=mirror_watch)

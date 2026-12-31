@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved](#1-solved) | 20 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 4 | Now |
+| [3 Design work left](#3-design-work-left) | 5 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
@@ -119,6 +119,7 @@ Nobody has to buy anything for these.
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Open: the copper of its small board, and every test on real parts |
+| [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock sees a fall too late, and a nudge as a lean | An accelerometer alone cannot tell the two apart. `python3 -m runtime lean-watch` shows it; a sensor with a gyroscope is next |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 from hardware.electrical import interlock_logic as wiring
 from hardware.electrical import power
+from sim.knocks import Felt
 
 from . import firmware, link
 from .ring_node import RingNode
@@ -80,6 +81,7 @@ class Board:
     projector: Projector = field(default_factory=Projector)
     ring: RingNode | None = None  # the camera ring's own program; without one, its frames are made up here
     glass: Callable[[float], tuple[float, float]] | None = None  # s -> angles of a steered mirror in front of it, rad
+    moved: Callable[[int], Felt] | None = None  # ms -> what its motion sensor feels, instead of ``lean_deg``
 
     SENSOR_FAULTS = ("lean sensor silent", "lean sensor frozen", "power monitor silent", "distance sensors silent",
                      "one distance sensor missing", "controller stopped", "photodiode A dead", "photodiode B dead",
@@ -271,6 +273,9 @@ class Board:
             p.ax = round(G * size * math.sin(math.radians(self.lean_deg))) + self._noise % 7 - 3
             p.ay = self._noise // 7 % 7 - 3
             p.az = round(G * size * math.cos(math.radians(self.lean_deg))) + self._noise // 49 % 7 - 3
+            if self.moved:
+                force = (round(G * min(max(f, -2.0), 2.0)) for f in self.moved(n).force)
+                p.ax, p.ay, p.az = (f + self._noise // k % 7 - 3 for f, k in zip(force, (1, 7, 49)))
         p.power_new = n % 5 == 4 and "power monitor silent" not in self.broken
         if n % 5 == 1:
             self._pack = [self.pack_v, self.switch_v, self.laser_v, self.laser_a, self.pack_a]

@@ -185,6 +185,15 @@ class Program:
         self.pins, self.out = self.host.pins, self.host.out
         self.lib.host_start(ct.byref(self.memory), ct.byref(self.host))
 
+    def __deepcopy__(self, memo: dict) -> "Program":
+        """Another board in the same state. The program keeps no pointers in its memory."""
+        twin = object.__new__(Program)
+        twin.lib = self.lib
+        twin.memory = type(self.memory).from_buffer_copy(self.memory)
+        twin.host = Host.from_buffer_copy(self.host)
+        twin.pins, twin.out = twin.host.pins, twin.host.out
+        return twin
+
     def tick(self, now_ms: int, from_computer: bytes = b"", from_ring: bytes = b"") -> bytes:
         """One millisecond. Returns what the board sent to the computer."""
         h = self.host
