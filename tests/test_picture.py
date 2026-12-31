@@ -16,7 +16,8 @@ import pytest
 from mapping.adapters import graphics_card
 from runtime import edge_strip, hal
 from runtime.mock import standing, walking
-from runtime.picture import card, exact, numbers, proof
+from runtime.picture import card, es, exact, numbers, proof
+from runtime.picture.screen import FAILED, Screen
 from runtime.projection_engine import Engine, Mode, Order, Surface
 from sim.open_crown import GEN1 as CROWN
 from sim.parallax import through
@@ -189,7 +190,7 @@ def test_each_shader_knows_only_its_own_business(name):
 @pytest.mark.skipif(CHECKER is None, reason="glslangValidator is not installed")
 @pytest.mark.parametrize("kind", numbers.HEADS)
 def test_khronos_own_checker_takes_every_shader(kind, tmp_path):
-    """The staff's computer speaks OpenGL ES 3.1. A desktop card would let mistakes pass that it refuses."""
+    """The staff's computer speaks OpenGL ES. A desktop card would let mistakes pass that it refuses."""
     paths = [tmp_path / "corners.vert", *(tmp_path / f"{name}.frag" for name in numbers.SHADERS)]
     for path, text in zip(paths, (numbers.corners(kind), *(numbers.shader(n, kind) for n in numbers.SHADERS))):
         path.write_text(text)
@@ -267,8 +268,8 @@ class Pretend:
         return bytes((255 if self.wrong == "lights everything" else 0, 255, 0, stamp)) * (COLS * ROWS)
 
 
-def with_screen(s, painter) -> card.Screen:
-    s.devices.projector = card.Screen(painter, s.devices.projector.show)
+def with_screen(s, painter) -> Screen:
+    s.devices.projector = Screen(painter, s.devices.projector.show)
     return s.devices.projector
 
 
@@ -328,7 +329,7 @@ def test_a_card_that_breaks_puts_out_the_light_in_good_order():
     painter.wrong = "breaks"
     assert goes_dark(s, r, 0.2) < 0.06
     r.run_for(1.0)
-    assert r.why_dark() == f"{card.FAILED}: the graphics card hangs" and r.status.fault == "NONE"
+    assert r.why_dark() == f"{FAILED}: the graphics card hangs" and r.status.fault == "NONE"
     painter.wrong = ""
     assert r.run_until(lambda: r.lit and s.board.light, 3.0)
 
@@ -336,8 +337,8 @@ def test_a_card_that_breaks_puts_out_the_light_in_good_order():
 # --- the card draws what the reference says -------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def painter() -> card.Painter:
-    return card.Painter()
+def painter() -> card.CardPainter:
+    return card.CardPainter()
 
 
 @lru_cache(maxsize=2)  # each is 7 MB
@@ -564,7 +565,7 @@ def test_a_step_that_did_not_run_is_noticed():
 @needs_card
 def test_half_the_detail_is_the_same_picture_a_little_softer():
     name = "a head in the picture"
-    o, p, full = order(name), card.Painter(detail=2), drawn(name)
+    o, p, full = order(name), card.CardPainter(detail=2), drawn(name)
     assert proof.wrong(o, p.draw(o, 9), 9) == "" and p.read("mask") == full["mask"]
     soft, rng, odd = p.read("last"), random.Random(7), 0
     for _ in range(1500):
@@ -580,8 +581,41 @@ def test_half_the_detail_is_the_same_picture_a_little_softer():
 
 @needs_card
 def test_the_older_dialect_compiles_on_a_real_driver():
-    p = card.Painter(kind="old")
+    p = card.CardPainter(kind="old")
     assert p.draw(order("two, split"), 9) == drawn("two, split")["small"]
+
+
+NO_ES = es.missing()
+needs_es = pytest.mark.skipif(NO_ES is not None, reason=str(NO_ES))
+
+
+@needs_es
+@pytest.mark.parametrize("detail", [1, 2])
+def test_opengl_es_draws_the_same(detail):
+    p = es.EsPainter(detail=detail)
+    for name in ("one person", "two, split", "a head in the picture", "a door", "the open crown"):
+        o = order(name)
+        assert proof.wrong(o, p.draw(o, 9), 9) == "", name
+        mask, hidden = p.read("mask"), dark(name)
+        if name != "a door":
+            assert sum((mask[4 * k + 1] == 0) != hidden[k] for k in range(COLS * ROWS)) <= 2
+        if detail == 1 and name != "a door":
+            scene = p.read("scene")
+            states = [differs(o, at(scene, x, y), x, y) for y in range(3, 720, 41) for x in range(5, 1280, 41)]
+            assert 2 not in states and states.count(1) < 0.01 * len(states), name
+
+
+@needs_es
+def test_opengl_es_says_what_it_does_not_like():
+    unit = es.Unit()
+    with pytest.raises(es.NoGraphics, match="refuses a shader"):
+        unit.program(numbers.corners("es"), numbers.shader("scene", "es").replace("share = one.w", "share = 1"))
+    unit.close()
+
+
+def test_without_opengl_es_it_says_what_to_install(monkeypatch, tmp_path):
+    monkeypatch.setenv("TECHNOSTAFF_GLES", str(tmp_path))
+    assert "sudo apt install" in es.missing()
 
 
 @needs_card

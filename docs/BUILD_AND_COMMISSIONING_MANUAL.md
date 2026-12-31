@@ -98,6 +98,7 @@ What each costs, and what can be borrowed, is in the [Wave 1 sheet](../procureme
 | R18 | Carry it for an hour | A 4.4 kg dummy that balances 0.95 m from the floor. Still happy with it? *Before the shaft, the collar and the ferrule are cut.* | yes | yes |
 | R19 | Contacts in salt water | Ferrule and rings in 5 mm of salt water for a minute, with 16.8 V behind the ideal diode. Current through the water. | 1 mA or less | yes |
 | R20 | Relay lets go | Time from the last pulse to both contacts open, on an oscilloscope. *22 ms estimated.* | 30 ms or less | yes |
+| R21 | Time to draw a picture | On the staff's computer, or a Raspberry Pi 5, which has the same chip: `python3 -m runtime picture --by es --detail 2 --time 500`. The time for 99% of the pictures. *Counted: about 5 ms, if 30% of the chip's peak can be used. A picture is due every 16.7 ms.* | 8 ms or less | yes |
 <!-- end -->
 
 ### If it fails

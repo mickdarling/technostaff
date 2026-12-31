@@ -59,8 +59,8 @@ projector does not turn.
 
 ![The hall behind the wall, drawn for one person. On the left the thin strip for the photodiodes. It is a little crooked because the staff leans, and on the wall it is straight](../docs/figures/drawn_hall.png)
 
-`python3 -m runtime picture` made this one. It needs [moderngl](../docs/THIRD_PARTY_LICENSES.md) and a graphics card with
-OpenGL 3.3. For each picture the engine hands over an `Order`: the staff's lean, the mirror, the walls, the people. From
+`python3 -m runtime picture` made this one. On a desktop it needs [moderngl](../docs/THIRD_PARTY_LICENSES.md) and OpenGL
+3.3. On a Raspberry Pi it needs no package: `--by es` goes straight to the OpenGL ES library of the system. For each picture the engine hands over an `Order`: the staff's lean, the mirror, the walls, the people. From
 that, four shaders draw:
 
 1. **The mask.** For each square of 8 × 8 pixels: would its light go near a head, a door or a window, or not leave the crown?
@@ -76,10 +76,15 @@ In the simulation the judge follows the light of the cells that were really draw
 
 **What has been checked.** The scene agrees with a reference that follows each ray over the mirror, pixel for pixel and
 within half a pixel at edges, on 15 made-up and 8 recorded poses. The mask agrees with the engine's own. Leaving out a
-head, a mask from an earlier picture, a mirror that is 4° off and a scene that lights everything are all caught. Khronos'
-own checker accepts the shaders as OpenGL ES 3.1, which is what the staff's computer speaks.
+head, a mask from an earlier picture, a mirror that is 4° off and a scene that lights everything are all caught. OpenGL ES
+draws the same pictures, tried with the driver ANGLE on a Mac.
 
 **What has not.** The program has never run on the staff's computer, and the last step onto its video output is not written.
 A count of the compiled shaders' arithmetic gives about 360 operations for a pixel at full detail and 130 at half. If 30%
 of the CM5's peak can be used, as [the plan assumes](../docs/HOLODECK_PARALLAX.md#7-the-computer), that is 14 ms and 5 ms
-for a picture. So plan with `--detail 2`, and measure.
+for a picture. So plan with `--detail 2`. Bench test R21 measures it, and any Raspberry Pi 5 will do for that:
+
+```
+sudo apt install libegl1 libgles2
+python3 -m runtime picture --by es --detail 2 --time 500
+```

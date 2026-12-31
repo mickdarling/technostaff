@@ -78,21 +78,36 @@ def selftest(args: argparse.Namespace) -> int:
 def picture(args: argparse.Namespace) -> int:
     from mapping.adapters import graphics_card
 
-    from .picture.card import Painter, Screen
+    from .picture import es
+    from .picture.card import CardPainter
+    from .picture.screen import Painter, Screen
 
-    why = graphics_card.missing()
-    if why:
-        print(why, file=sys.stderr)
+    ways = {"es": (es.missing, es.EsPainter), "card": (graphics_card.missing, CardPainter)}
+    names = [args.by] if args.by else ["card", "es"]
+    why = {name: ways[name][0]() for name in names}
+    able = [name for name in names if why[name] is None]
+    if not able:
+        print("\n".join(f"{name}: {reason}" for name, reason in why.items()), file=sys.stderr)
         return 1
     staff, run = new_staff(args)
-    painter = Painter(detail=args.detail)
+    painter: Painter = ways[able[0]][1](detail=args.detail)
     screen = staff.devices.projector = Screen(painter, staff.devices.projector.show)
     person_arms(staff, run)
     run.run_for(args.seconds)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     painter.picture().save(args.out)
-    print(f"{args.out}: {run.why_dark()}. Drawn on {painter.ctx.info['GL_RENDERER']}, "
-          f"{screen.refused} pictures refused")
+    print(f"{args.out}: {run.why_dark()}. {screen.refused} pictures refused. Drawn on {painter.name}")
+    order = run.engine.last.order if run.engine.last else None
+    if args.time and order:
+        took = []
+        for k in range(args.time):
+            start = time.perf_counter()
+            painter.draw(order, k % 255 + 1)
+            took.append(1000 * (time.perf_counter() - start))
+        took.sort()
+        print(f"{args.time} pictures, each with its small copy read back: half of them within "
+              f"{took[len(took) // 2]:.1f} ms, 99% within {took[int(0.99 * (len(took) - 1))]:.1f} ms. "
+              "The goal is 8 ms on the staff's computer")
     return 0
 
 
@@ -341,6 +356,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("picture", help="draw what the simulated staff projects, into a PNG file")
     p.add_argument("--seconds", type=float, default=1.0, help="how long after the light comes on")
     p.add_argument("--detail", type=int, choices=(1, 2), default=1, help="2 draws the scene at half the detail")
+    p.add_argument("--by", choices=("card", "es"), help="moderngl on a desktop, or OpenGL ES as on a Raspberry Pi. "
+                   "Without this: whichever is there")
+    p.add_argument("--time", type=int, default=0, metavar="N", help="then draw it N times more and time it")
     p.add_argument("--out", type=Path, default=Path("out/picture.png"))
     p.set_defaults(do=picture)
     p = sub.add_parser("mirror-watch", help="break a steered mirror in every way, and time the interlock")

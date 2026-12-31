@@ -52,7 +52,7 @@ for _name, (_many, _each) in PARTS.items():
 NOBODY, SPLIT, LOCK, ONE, ALWAYS = range(5)  # how a surface chooses whose eyes it is drawn for
 HERE = Path(__file__).resolve().parent
 SHADERS = ("mask", "scene", "last", "small")
-HEADS = {"desktop": "#version 330", "old": "#version 140", "es": "#version 310 es"}
+HEADS = {"desktop": "#version 330", "old": "#version 140", "es": "#version 300 es"}
 
 
 class DoesNotFit(ValueError):
