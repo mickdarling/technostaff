@@ -77,10 +77,11 @@ class MockStaff:
     stride: int = 32  # camera pixels between two samples of a scan; 15 is the careful setting
     boot_ms: int = 400
     scene: Scene = field(default_factory=default_room)
+    design: StaffParams = field(default_factory=StaffParams)  # as drawn. For the open crown: GEN1.params
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
-        self.nominal = Staff(StaffParams())
+        self.nominal = Staff(self.design)
         self.truth = Staff(random_build(self.nominal.params, self.seed, self.spread))
         self.ring_model = RingCamera(self.nominal.params)
         self.base = upright(self.base_xy)

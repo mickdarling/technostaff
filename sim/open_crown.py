@@ -117,12 +117,19 @@ class Crown:
         """Free length of a fin, from the ear on the neck to the hub."""
         return self.top[-1][1] - self.held
 
-    def staff(self, proj: Projector = Projector()) -> Staff:
-        return Staff(StaffParams(
-            mirror_height=0.0, proj_distance=self.throw / MM, co_rotating=self.turning,
-            neck_radius=0.0, ring_radius=-1.0,
+    @property
+    def params(self) -> StaffParams:
+        """The whole staff with this crown on it, as the simulator and the staff's own program know it."""
+        return StaffParams(
+            proj_distance=self.throw / MM, co_rotating=self.turning, neck_radius=self.lid[-1][0] / MM,
             mirror_half_len=0.5 * self.mirror_long / MM, mirror_half_wid=0.5 * self.mirror_wide / MM,
-            mirror_shift=self.mirror_shift / MM), proj)
+            mirror_shift=self.mirror_shift / MM, mirror_corner=self.corner / MM, fins=self.fins,
+            fin_inner=self.fin.inner / MM, fin_outer=self.fin.outer / MM,
+            fin_thick=(self.fin.thick + 2.0 * self.fin.cover) / MM)
+
+    def staff(self, proj: Projector = Projector()) -> Staff:
+        """Projector and mirror alone, heights from the tilt axis. ``obstacle`` knows what stands round them."""
+        return Staff(replace(self.params, mirror_height=0.0, neck_radius=0.0, ring_radius=-1.0, fins=0), proj)
 
 
 GEN1 = Crown()
@@ -236,21 +243,48 @@ def look_round(crown: Crown, room: float, distance: float = 3000.0, step: float 
     best = {"pan": 0.0, "clean": 0.0}
     for k in range(-round(20.0 / step), round(20.0 / step) + 1):
         pan = room + math.radians(k * step)
-        image = (-crown.throw * math.cos(pan), -crown.throw * math.sin(pan))
-        at = math.remainder(math.atan2(spot[1] - image[1], spot[0] - image[0]) - pan, math.tau)
-        lo, hi = level_edges(crown, pan)
-        if not lo <= at <= hi:
-            continue
-        for a, b in shadows(crown, pan):
-            if a <= at <= b:
-                lo = hi = at
-            elif b < at:
-                lo = max(lo, b)
-            else:
-                hi = min(hi, a)
+        at, lo, hi = _view(crown, pan, spot)
         if math.degrees(min(at - lo, hi - at)) >= inside and math.degrees(hi - lo) > best["clean"]:
             best = {"pan": math.degrees(math.remainder(pan - room, math.tau)), "clean": math.degrees(hi - lo)}
     return best
+
+
+@lru_cache(maxsize=2048)
+def step_aside(crown: Crown, room_deg: float, distance: float = 3000.0, want: float = 8.0, step: float = 0.5) -> float:
+    """How far to turn the mirror away from the direction ``room_deg``, in degrees, so that no fin spoils the view.
+
+    The smallest turn that leaves ``want`` degrees of clean picture on both sides of the spot, or, close to a fin,
+    the turn that leaves most.
+    """
+    room = math.radians(room_deg)
+    spot = (distance * math.cos(room), distance * math.sin(room))
+    best, turn = -1.0, 0.0
+    for k in sorted(range(-round(20.0 / step), round(20.0 / step) + 1), key=abs):
+        at, lo, hi = _view(crown, room + math.radians(k * step), spot)
+        clear = min(want, math.degrees(min(at - lo, hi - at)))
+        if clear > best + 1e-9:
+            best, turn = clear, k * step
+    return turn
+
+
+def _view(crown: Crown, pan: float, spot: Point) -> tuple[float, float, float]:
+    """Where a spot (mm, in plan) lies in the picture at eye level, and the ends of the clean stretch round it.
+
+    All three are the same if the spot is dark or outside the picture.
+    """
+    image = (-crown.throw * math.cos(pan), -crown.throw * math.sin(pan))
+    at = math.remainder(math.atan2(spot[1] - image[1], spot[0] - image[0]) - pan, math.tau)
+    lo, hi = level_edges(crown, pan)
+    if not lo <= at <= hi:
+        return at, at, at
+    for a, b in shadows(crown, pan):
+        if a <= at <= b:
+            return at, at, at
+        if b < at:
+            lo = max(lo, b)
+        else:
+            hi = min(hi, a)
+    return at, lo, hi
 
 
 # --- every way a ray can be lost -----------------------------------------------------------------------------
@@ -267,18 +301,10 @@ def _standing(crown: Crown) -> tuple[tuple[Point, ...], ...]:
                        for x, y in crown.fin.outline()) for a in crown.azimuths)
 
 
-def past_corner(crown: Crown, optics: Optics, q: tuple) -> bool:
-    """Does a point of the uncut glass (metres) lie on a corner that is cut off?"""
-    rel = [MM * (q[k] - optics.mirror_point[k]) for k in range(3)]
-    a = abs(sum(rel[k] * optics.mirror_long[k] for k in range(3)) - crown.mirror_shift)
-    b = abs(sum(rel[k] * optics.mirror_wide[k] for k in range(3)))
-    return a + b > 0.5 * (crown.mirror_long + crown.mirror_wide) - crown.corner
-
-
 def obstacle(crown: Crown, optics: Optics, u: float, v: float) -> str | None:
     """What stops the light of one pixel on its way out, or None."""
     got = optics.trace(u, v)
-    if got is None or past_corner(crown, optics, got[0]):
+    if got is None:
         return "mirror"
     q, d = tuple(MM * x for x in got[0]), got[1]
     flat = math.hypot(d[0], d[1])

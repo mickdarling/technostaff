@@ -55,7 +55,9 @@ python3 -m sim crown --tables    # about 10 s; the figure, open_crown.json and t
 
 Both are drawn in Blender, with the real parts throwing the shadows: `python3 cad/render_crown_room.py`. The room is 6 m square, the staff stands in its middle, and the bars then fall into its four corners. The brightness is chosen by eye. The real picture is dim and wants a dark room.
 
-A picture that sweeps round the room will show each bar as it passes. The program should switch off the pixels that would hit a fin, so that the fin does not glow.
+A picture that sweeps round the room will show each bar as it passes.
+
+**The staff's program knows the fins.** It switches off what would hit one, so that the fin does not glow. Ask it for a spot behind a fin, and it turns the mirror aside until the spot has clean picture round it. In simulation it calibrates this crown as well as today's head, without the camera beside the projector. Try it: `python3 -m runtime --crown still run-mock`.
 
 ---
 
@@ -230,6 +232,6 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 ## 9. What has to follow
 
-These still describe the head that turns: order sheets, wiring, circuit boards, interlock, build manual, the staff's own program. The parts list has the new parts, marked "Crown:", in no build's count. **Do not order the head's parts from the order sheets** if you want this crown.
+These still describe the head that turns: order sheets, wiring, circuit boards, interlock, build manual. The parts list has the new parts, marked "Crown:", in no build's count. **Do not order the head's parts from the order sheets** if you want this crown.
 
 The bench rig of wave 1 does not change. It tests the projector, its filter, the motors and the laser cut-off, and all of them stay.

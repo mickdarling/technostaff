@@ -20,6 +20,9 @@ import sys
 import time
 from pathlib import Path
 
+from sim.open_crown import GEN1
+from sim.staff import StaffParams
+
 from . import bench, hal
 from .calibration_pipeline import (
     FULL,
@@ -35,13 +38,15 @@ from .system import Runtime
 
 STORE = Path("out/runtime")
 SIMULATED = "SIMULATED STAFF: these results say nothing about real hardware."
+CROWNS = {"turning": StaffParams(), "still": GEN1.params}  # docs/OPEN_CROWN.md
 
 
 def new_staff(args: argparse.Namespace, people: bool = True) -> tuple[MockStaff, Runtime]:
     who = [standing("reader", -1.2, -1.0, looks_at=(-0.6, 2.8, 1.4)),
            walking("walker", (1.4, 1.2), (-1.8, 1.5))] if people else []
-    staff = hal.mock_staff(seed=args.seed, people=who)
-    run = Runtime(staff.devices, room=RoomMap.box(staff.base_xy, staff.scene.shell.size, "simulated room"))
+    staff = hal.mock_staff(seed=args.seed, people=who, design=CROWNS[args.crown])
+    run = Runtime(staff.devices, room=RoomMap.box(staff.base_xy, staff.scene.shell.size, "simulated room"),
+                  nominal=staff.nominal)
     return staff, run
 
 
@@ -72,7 +77,7 @@ def preflight(args: argparse.Namespace) -> int:
         print(c.line())
     problems += [c.name for c in checks if c.needed and not c.ok]
     try:
-        profile = load(args.store / "profile.json", run.staff_id, time.time(), simulated=True)
+        profile = load(args.store / "profile.json", run.staff_id, time.time(), run.nominal.params, simulated=True)
         print(f"ok    calibration: rays miss by {profile.miss_mrad:.2f} mrad")
     except CalibrationError as e:
         print(f"FAIL  calibration: {e}")
@@ -163,7 +168,7 @@ def bench_protocol(args: argparse.Namespace) -> int:
 def mindscope(args: argparse.Namespace) -> int:
     from mindscope.server import serve
 
-    return serve(port=args.port, seed=args.seed, store=args.store)
+    return serve(port=args.port, seed=args.seed, store=args.store, design=CROWNS[args.crown])
 
 
 def watch_board(args: argparse.Namespace) -> int:
@@ -195,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m runtime", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--seed", type=int, default=1, help="another seed is another staff, room noise and sway")
+    parser.add_argument("--crown", choices=CROWNS, default="turning",
+                        help="the head that turns, or the open crown that stands still")
     parser.add_argument("--store", type=Path, default=STORE, help="folder for the profile and the bench results")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("preflight").set_defaults(do=preflight)

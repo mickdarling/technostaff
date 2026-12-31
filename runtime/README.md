@@ -16,7 +16,8 @@ make -C runtime/heartbeat_c                    builds the program that answers t
 ```
 
 Profile and bench results go to `out/runtime`; `--store FOLDER` before the command changes that. `--seed N` gives another
-staff, with other building errors, sway and noise.
+staff, with other building errors, sway and noise. `--crown still` puts on the [open crown](../docs/OPEN_CROWN.md), whose
+projector does not turn.
 
 | Module | What it does |
 |---|---|

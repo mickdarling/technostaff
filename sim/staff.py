@@ -56,6 +56,31 @@ class Projector:
 
 
 @dataclass(frozen=True)
+class Plate:
+    """An upright plate that points at the pan axis, such as a fin of the open crown. Metres, in the staff's frame."""
+
+    name: str
+    azimuth: float
+    inner: float
+    outer: float
+    thick: float
+
+    def hit(self, p: Vec, d: Vec, reach: float) -> bool:
+        """Does the ray from ``p`` along ``d`` meet the plate within ``reach``? Its height does not matter."""
+        c, s = math.cos(self.azimuth), math.sin(self.azimuth)
+        near, far = 0.0, reach
+        for at, way, low, high in ((p[0] * c + p[1] * s, d[0] * c + d[1] * s, self.inner, self.outer),
+                                   (p[1] * c - p[0] * s, d[1] * c - d[0] * s, -0.5 * self.thick, 0.5 * self.thick)):
+            if abs(way) < 1e-12:
+                if not low <= at <= high:
+                    return False
+                continue
+            a, b = (low - at) / way, (high - at) / way
+            near, far = max(near, min(a, b)), min(far, max(a, b))
+        return near < far
+
+
+@dataclass(frozen=True)
 class StaffParams:
     """Geometry of the crown. The second block is what calibration estimates."""
 
@@ -67,6 +92,11 @@ class StaffParams:
     ring_radius: float = 0.035
     neck_radius: float = 0.0254  # 2 inch shaft and optical-head neck
     co_rotating: bool = True  # projector rides the pan stage
+    mirror_corner: float = 0.0  # cut off each corner of the glass
+    fins: int = 0  # plates round a crown that stands still, the first at 45 degrees: docs/OPEN_CROWN.md
+    fin_inner: float = 0.060
+    fin_outer: float = 0.075
+    fin_thick: float = 0.0028  # with the cables on it
 
     proj_distance: float = 0.060  # MEMS pivot to tilt axis
     decentre: tuple[float, float] = (0.0, 0.0)
@@ -105,6 +135,7 @@ class Optics:
     half_len: float
     half_wid: float
     shift: float
+    corner: float = 0.0
     occluders: tuple = ()
     v_origin: Vec = field(init=False)
     v_axes: tuple[Vec, Vec, Vec] = field(init=False)
@@ -159,10 +190,8 @@ class Optics:
 
     def on_mirror(self, q: Vec) -> bool:
         rel = sub(q, self.mirror_point)
-        return (
-            abs(dot(rel, self.mirror_long) - self.shift) <= self.half_len
-            and abs(dot(rel, self.mirror_wide)) <= self.half_wid
-        )
+        a, b = abs(dot(rel, self.mirror_long) - self.shift), abs(dot(rel, self.mirror_wide))
+        return a <= self.half_len and b <= self.half_wid and a + b <= self.half_len + self.half_wid - self.corner
 
     def project(self, x: Vec) -> tuple[float, float, float] | None:
         """Closed-form inverse of :meth:`trace`: staff-frame point -> (u, v, depth)."""
@@ -244,6 +273,7 @@ class Staff:
             half_len=p.mirror_half_len,
             half_wid=p.mirror_half_wid,
             shift=p.mirror_shift,
+            corner=p.mirror_corner,
             occluders=self.occluders(),
         )
 
@@ -254,6 +284,8 @@ class Staff:
         return (
             Cylinder("neck", (0.0, 0.0), p.neck_radius, 0.0, top),
             Cylinder("ring", (0.0, 0.0), p.ring_radius + 0.012, p.ring_height - 0.02, p.ring_height + 0.02),
+            *(Plate(f"fin {k + 1}", math.radians(45.0) + math.tau * k / p.fins, p.fin_inner, p.fin_outer, p.fin_thick)
+              for k in range(p.fins)),
         )
 
 

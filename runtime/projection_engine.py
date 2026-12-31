@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass, field, replace
 from enum import Enum
 from typing import Any
 
-from sim import split_room, volume
+from sim import open_crown, split_room, volume
 from sim.interlock import Detection, Inputs, Interlock, SafetyConfig, State, Zone
 from sim.parallax import FRONT, Matrix, Wall, off_axis
 from sim.stabilize import LeanFilter
@@ -423,8 +423,16 @@ class Engine:
         return out
 
     def aim_for(self, point: Vec) -> tuple[float, float]:
-        """Azimuth and elevation that put the middle of the picture on a point of the room."""
-        return azel(sub(point, (0.0, 0.0, self.staff.params.mirror_height)))
+        """Azimuth and elevation that put a point of the room in the middle of the picture.
+
+        With a crown that stands still, a fin may be in the way. Then the mirror turns a little to one side, so that
+        the point is lit and has clean picture round it.
+        """
+        az, el = azel(sub(point, (0.0, 0.0, self.staff.params.mirror_height)))
+        if self.staff.params.fins:
+            far = 1000.0 * max(0.3, round(math.hypot(point[0], point[1]), 1))
+            az += math.radians(open_crown.step_aside(open_crown.GEN1, round(math.degrees(az)), far))
+        return math.remainder(az, math.tau), el
 
     def cones(self) -> list[dict]:
         """The space kept dark round each head, as the staff sees it."""

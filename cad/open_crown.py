@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from functools import lru_cache
 from itertools import combinations
 
-from sim.open_crown import GEN1, Crown, past_corner
+from sim.open_crown import GEN1, Crown
 from sim.staff import RingCamera, aim
 from sim.vec import cross, dot, sub, unit
 
@@ -147,7 +147,7 @@ def beam(el: float, pan: float = 0.0, grid: tuple[int, int] = (13, 9), spread: f
     w, h = staff.proj.width, staff.proj.height
     total = grid[0] * grid[1]
     spots = [optics.trace(i * w / (grid[0] - 1), j * h / (grid[1] - 1)) for i in range(grid[0]) for j in range(grid[1])]
-    good = [s for s in spots if s is not None and not past_corner(crown, optics, s[0])]
+    good = [s for s in spots if s is not None]
     blocked = {"mirror size": total - len(good)} if len(good) < total else {}
     hits = _hits(_legs(optics, good, spread), el, pan)
     clean = 0
@@ -180,7 +180,7 @@ def beam_camera(el: float, pan: float = 0.0, distance: float = 2.5, grid: tuple[
             t = dot(sub(m, behind), n) / dot(way, n)
             q = tuple(behind[k] + t * way[k] for k in range(3))
             at = (q[0] / checks.MM, q[1] / checks.MM, (q[2] - asm.dims()["tilt_z"]) / checks.MM)
-            if optics.on_mirror(at) and not past_corner(crown, optics, at):
+            if optics.on_mirror(at):
                 back = sub(lens, q)
                 legs.append((tuple(q[k] + 0.3 * way[k] for k in range(3)), way, checks.REACH))
                 legs.append((q, unit(back), math.hypot(*back) - 6.0))

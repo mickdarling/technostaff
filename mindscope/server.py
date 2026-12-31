@@ -9,6 +9,7 @@ from runtime import hal
 from runtime.mock import standing, walking
 from runtime.projection_engine import RoomMap
 from runtime.system import Runtime
+from sim.staff import StaffParams
 
 from .api import LONGEST_BODY, Answer, handle
 from .console import Console
@@ -67,17 +68,19 @@ class Server(ThreadingHTTPServer):
         return f"http://{ADDRESS}:{self.server_address[1]}"
 
 
-def simulated_console(seed: int = 1, store: Path = Path("out/runtime"), pace: float = 1.0) -> Console:
+def simulated_console(seed: int = 1, store: Path = Path("out/runtime"), pace: float = 1.0,
+                      design: StaffParams = StaffParams()) -> Console:
     """A console for the simulated staff in the usual room, with a reader and somebody who walks along one wall."""
-    staff = hal.mock_staff(seed=seed, people=[standing("reader", -1.2, -1.0, looks_at=(-0.6, 2.8, 1.4)),
-                                              walking("walker", (2.3, -1.4), (2.1, 1.9))])
-    run = Runtime(staff.devices, cols=16, rows=9,
+    staff = hal.mock_staff(seed=seed, design=design, people=[standing("reader", -1.2, -1.0, looks_at=(-0.6, 2.8, 1.4)),
+                                                             walking("walker", (2.3, -1.4), (2.1, 1.9))])
+    run = Runtime(staff.devices, cols=16, rows=9, nominal=staff.nominal,
                   room=RoomMap.box(staff.base_xy, staff.scene.shell.size, "simulated room"))
     return Console(run, store, staff, pace)
 
 
-def serve(port: int = 8765, seed: int = 1, store: Path = Path("out/runtime")) -> int:
-    console = simulated_console(seed, store)
+def serve(port: int = 8765, seed: int = 1, store: Path = Path("out/runtime"),
+          design: StaffParams = StaffParams()) -> int:
+    console = simulated_console(seed, store, design=design)
     server = Server(console, port)
     console.start()
     print(f"Mindscope is at {server.url}  (Ctrl-C ends it)")
