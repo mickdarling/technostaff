@@ -11,6 +11,7 @@
     tilt-encoder    programs the REAL angle sensor of the tilt axis, before it is built in
     mirror-watch    breaks a steered mirror in every way, and times the interlock
     lean-watch      lets the staff fall, and bumps into it, and looks at what the interlock does
+    picture         draws what the simulated staff projects, on this computer's graphics card, into a PNG file
 
 ``watch-board``, ``steer`` and ``tilt-encoder`` are the only commands that talk to hardware. All the rest use the
 simulated staff and say so.
@@ -72,6 +73,27 @@ def selftest(args: argparse.Namespace) -> int:
     for c in checks:
         print(c.line())
     return 0 if all(c.ok for c in checks if c.needed) else 1
+
+
+def picture(args: argparse.Namespace) -> int:
+    from mapping.adapters import graphics_card
+
+    from .picture.card import Painter, Screen
+
+    why = graphics_card.missing()
+    if why:
+        print(why, file=sys.stderr)
+        return 1
+    staff, run = new_staff(args)
+    painter = Painter(detail=args.detail)
+    screen = staff.devices.projector = Screen(painter, staff.devices.projector.show)
+    person_arms(staff, run)
+    run.run_for(args.seconds)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    painter.picture().save(args.out)
+    print(f"{args.out}: {run.why_dark()}. Drawn on {painter.ctx.info['GL_RENDERER']}, "
+          f"{screen.refused} pictures refused")
+    return 0
 
 
 def preflight(args: argparse.Namespace) -> int:
@@ -316,6 +338,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--log", type=Path, metavar="FILE", help="play a recording of a real motion sensor (CSV)")
     p.add_argument("--falls", action="store_true", help="the recording is of a fall: the light has to go out")
     p.set_defaults(do=lean_watch)
+    p = sub.add_parser("picture", help="draw what the simulated staff projects, into a PNG file")
+    p.add_argument("--seconds", type=float, default=1.0, help="how long after the light comes on")
+    p.add_argument("--detail", type=int, choices=(1, 2), default=1, help="2 draws the scene at half the detail")
+    p.add_argument("--out", type=Path, default=Path("out/picture.png"))
+    p.set_defaults(do=picture)
     p = sub.add_parser("mirror-watch", help="break a steered mirror in every way, and time the interlock")
     p.add_argument("--tries", type=int, default=10, help="of each failure, every time at another moment")
     p.set_defaults(do=mirror_watch)

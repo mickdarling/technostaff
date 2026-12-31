@@ -94,10 +94,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Libraries that OpenCV's window functions load, a graphics card made of software, and ffmpeg
+      - name: Libraries for OpenCV's windows, a graphics card made of software, ffmpeg, and Khronos' shader checker
         run: >
           sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0 libusb-1.0-0 libegl1
-          libgl1-mesa-dri ffmpeg
+          libgl1-mesa-dri ffmpeg glslang-tools
       - run: python -m pip install pytest==9.2.0
       - name: Exact versions, checked against their SHA-256
         run: python -m pip install -r mapping/requirements-live.txt -r mapping/requirements-card.txt
@@ -110,7 +110,7 @@ jobs:
           tests/test_stereo.py tests/test_shared_wall.py tests/test_mirror_calibration.py tests/test_adapters.py
           tests/test_dynamixel.py tests/test_two_projectors.py
           tests/test_mapping.py tests/test_structured_light_live.py tests/test_demo_rig.py tests/test_living_room_demo.py
-          tests/test_quickstart.py tests/test_graphics_card.py tests/test_crown_grip.py
+          tests/test_quickstart.py tests/test_graphics_card.py tests/test_picture.py tests/test_crown_grip.py
 
   cad:
     name: ${{ matrix.part }}

@@ -7,8 +7,8 @@ puts it in order and keeps the state between frames.
 The last step is always the mask. Nothing is lit unless a mask was computed for this very frame, from a camera picture
 that is fresh enough. When in doubt the frame is black.
 
-This is a reference, not the final program. Python draws no pixels and is too slow for 60 pictures a second with the
-full grid; the real one has to do the same sums on the CM5's graphics unit.
+This is a reference. Python draws no pixels and is too slow for 60 pictures a second with the full grid. The program in
+``runtime/picture`` does the same sums for every pixel on a graphics unit, from the ``Order`` that comes with each list.
 """
 from __future__ import annotations
 
@@ -146,6 +146,24 @@ class Layer:
 
 
 @dataclass(frozen=True)
+class Order:
+    """All that one picture depends on, as the engine knew it. A program that draws pixels starts from this, not from
+    the tiles: it works out for every pixel what the engine works out for the middle of a tile."""
+
+    optics: Optics
+    place: Rigid  # the staff as it will lean when the light comes
+    room: RoomMap
+    zones: tuple[Zone, ...]  # heads
+    spots: tuple[tuple[float, float], ...]  # eyes that the camera in the beam sees, in pixels
+    around: float  # pixels that stay dark round each of those
+    viewers: tuple[split_room.Viewer, ...]
+    rule: str
+    mode: Mode
+    lens: volume.Camera | None
+    brightness: float
+
+
+@dataclass(frozen=True)
 class DrawList:
     number: int
     made: float
@@ -164,6 +182,7 @@ class DrawList:
     mask_number: int = 0
     mask_captured: float = -math.inf  # when the camera picture behind the mask was taken
     masked: float = 0.0  # share of the raster that the mask keeps dark
+    order: Order | None = field(default=None, repr=False)  # for the program that draws the pixels
 
 
 @dataclass
@@ -298,12 +317,16 @@ class Engine:
             out.append(any(z.blocks(a, b) for z in grown))
         for u, v in self.eyes.spots if self.eyes else ():
             # Eyes that the beam camera sees are darkened whatever the ring says, by a whole head at 1 m.
-            cfg = self.vision.cfg
-            reach = (cfg.head_radius + cfg.shoulder_margin + 0.1) * p.fx + half * p.fx
+            reach = self.around(optics) + half * p.fx
             for n, (x, y) in enumerate(spots):
                 if math.hypot(x - u, y - v) < reach:
                     out[n] = True
         return out
+
+    def around(self, optics: Optics) -> float:
+        """Pixels that stay dark round an eye that the camera in the beam sees: a head and its shoulders at 1 m."""
+        cfg = self.vision.cfg
+        return (cfg.head_radius + cfg.shoulder_margin + 0.1) * optics.proj.fx
 
     def edges(self, place: Rigid, optics: Optics, zones: Sequence[Zone]) -> tuple[int, ...]:
         """For each row of tiles, the end at which the strip for the photodiodes may be lit."""
@@ -354,6 +377,16 @@ class Engine:
         who = next((v for v in viewers if v.name == owner), viewers[0])
         return self.sharp_part.choose(now, int(who.name.split()[-1]), who.eye, hit[0].name, hit[0].wall, crown)
 
+    def lens(self) -> volume.Camera | None:
+        film = self.film
+        return volume.Camera(film.eye, film.target, film.focal, margin=self.lens_margin) if film else None
+
+    def order(self, place: Rigid, optics: Optics, zones: Sequence[Zone]) -> Order:
+        viewers = self.seen_by() if self.mode is Mode.PERSONAL else ()
+        spots = tuple((float(x), float(y)) for x, y in self.eyes.spots) if self.eyes else ()
+        return Order(optics, place, self.room, tuple(zones), spots, self.around(optics), tuple(viewers), self.rule,
+                     self.mode, self.lens(), self.brightness)
+
     def plan(self, place: Rigid, rays: Sequence) -> tuple:
         """For each tile: which layer, how much depth, how much detail, how much light. Redone when something moves."""
         viewers = self.seen_by() if self.mode is Mode.PERSONAL else []
@@ -365,7 +398,7 @@ class Engine:
                tuple(round(a / 0.003) for a in self.lean()))
         if key == self._plan_key:
             return self._plan
-        lens = volume.Camera(film.eye, film.target, film.focal, margin=self.lens_margin) if film else None
+        lens = self.lens()
         rule = split_room.RULES[self.rule]
         layers: dict[tuple[str, str], tuple[int, Layer]] = {}
         layer, depth, detail, light = [], [], [], []
@@ -426,9 +459,10 @@ class Engine:
         self.zones, self.may_show = order.zones, order.beam_on and scan
         self.why = "" if self.may_show else reason
         self.sharp = self.choose_sharp(now)
+        pixels = self.order(place, optics, order.zones)
         if self.asked_dark or not self.may_show:
             picture = DrawList(self.number, now, True, self.asked_dark or reason, mask_number=self.masks,
-                               mask_captured=captured)
+                               mask_captured=captured, order=pixels)
             if look is not None:  # the mask is up to date even while nothing is shown
                 self.masks += 1
                 picture = replace(picture, mask_number=self.masks)
@@ -442,7 +476,7 @@ class Engine:
             hidden = sum(d for d, r in zip(dark, rays) if r is not None) / aimed
             picture = DrawList(self.number, now, False, "", self.cols, self.rows, lit, tuple(layer), tuple(depth),
                                tuple(detail), layers, optics.matrix(place), True, self.strip, self.masks, captured,
-                               hidden)
+                               hidden, pixels)
         self.last = picture
         self.clock.spent.append(time.perf_counter() - began)
         return picture
@@ -495,11 +529,11 @@ class Engine:
 
 
 def to_json(picture: DrawList) -> str:
-    """Exactly what a graphics program would be sent."""
+    """The tiles of one picture, for a log or a screen. What the graphics program is sent is in runtime/picture."""
     def plain(v):
         return None if isinstance(v, float) and not math.isfinite(v) else v
 
-    return json.dumps({k: plain(v) for k, v in asdict(picture).items()})
+    return json.dumps({k: plain(v) for k, v in asdict(replace(picture, order=None)).items() if k != "order"})
 
 
 FRONT_SURFACE = Surface("front", FRONT.corner, FRONT.right, FRONT.up, FRONT.width, FRONT.height)

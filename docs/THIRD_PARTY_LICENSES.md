@@ -89,6 +89,7 @@ This project calls none of these. Versions are in the requirement files.
 | ruff | 0.17.8 | MIT |
 | mypy | 2.5.0 | MIT |
 | actions/checkout, actions/setup-python | v4, v5 | MIT |
+| [glslang](https://github.com/KhronosGroup/glslang), only its checker for shaders | the one in Ubuntu's `glslang-tools` | BSD-3-Clause, parts Apache-2.0 and MIT |
 
 Blender, FFmpeg and `cc` are separate programs that must be installed by hand. They are used by way of their command line, or in Blender's case by scripts that run inside it, and nothing of them is in this repository. Blender is under the GPL, and so are many builds of FFmpeg. How the other mapping programs are licensed is in [the open-source page](OPEN_SOURCE_STACK.md#6-looked-at-and-left-out).
 

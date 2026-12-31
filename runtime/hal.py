@@ -79,9 +79,12 @@ class Clock(Protocol):
 
 @runtime_checkable
 class ProjectorOut(Protocol):
-    """The video output. ``show`` hands over the next frame; light follows a frame or two later."""
+    """The video output. ``show`` hands over the next frame; light follows a frame or two later.
 
-    def show(self, picture: DrawList) -> None: ...
+    An output that draws the pixels looks at them first. If they are wrong it shows black and says why.
+    """
+
+    def show(self, picture: DrawList) -> str | None: ...
 
 
 @runtime_checkable

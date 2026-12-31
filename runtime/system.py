@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 from collections import deque
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 
 from sim.staff import Staff, StaffParams
 from sim.structured_light import scan_seconds
@@ -144,7 +144,10 @@ class Runtime:
         temperature = max((v for v in self.temperatures.values() if v is not None), default=25.0)
         picture = e.frame(now, turned, look=d.ring.look(), eyes=d.beam_camera.look(), film=d.tracker.look(),
                           motion=motion, nearest=s.nearest_m if s else 0.0, temperature=min(temperature, 59.0))
-        d.projector.show(picture)
+        refused = d.projector.show(picture)
+        if refused:  # drawn wrongly, or not at all: the board is told to keep the light off until that has changed
+            e.may_show, e.why = False, refused
+            e.last = picture = replace(picture, black=True, reason=picture.reason or refused, pilot=False)
         if picture.black != self._was_black:
             self._was_black = picture.black
             self.log(now, "dark" if picture.black else "light", picture.reason or "picture on")
@@ -233,7 +236,8 @@ class Runtime:
         if s.fault != "NONE":
             return self.fault_text(s.fault)
         if s.outs["waiting"]:
-            return f"armed, but {WAITS[s.hold]}"
+            why = self.engine.why if s.hold == "asked" else ""
+            return f"armed, but {WAITS[s.hold]}" + (f": {why}" if why else "")
         if s.state in ("safe", "start"):
             return "turn the key back to run, then to arm again" if s.pins["key_arm"] else "the key is not on arm"
         if s.hold != "none":

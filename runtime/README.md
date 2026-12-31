@@ -16,6 +16,7 @@ python3 -m runtime steer /dev/ttyUSB0 --axis pan --to 10 -10    moves one real m
 python3 -m runtime tilt-encoder /dev/spidev0.0 programs the tilt axis's angle sensor, before it is built in
 python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 python3 -m runtime lean-watch                  lets the staff fall, bumps into it, and looks at what the interlock does
+python3 -m runtime picture                     draws what the simulated staff projects, into out/picture.png
 make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
 ```
 
@@ -36,6 +37,7 @@ projector does not turn.
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |
 | `edge_strip.py` | The lit strip by which the interlock board sees the scan: at the end of each line that no head hides |
+| `picture/` | The program that draws: four small shaders, and a second look at every finished picture. See [below](#the-program-that-draws) |
 | `calibration_pipeline.py` | Start-up test, room scan, solution, stored profile. A profile that is damaged, old, simulated or from another staff is refused |
 | `thermal_power.py` | Charge, heat, dock. Does less when parts get warm, stops before the board has to |
 | `bench.py` | The hand tests in five stages and the record of their results |
@@ -45,11 +47,37 @@ projector does not turn.
 - **It is not the safety system.** The filter keeps the light within Class 2, by calculation until someone measures it. The
   interlock board cuts the laser. The masks here keep light out of people's eyes for comfort, and as a second line.
 - **It is not fast enough for the real staff.** Python takes about 25 ms for one picture on a laptop's slow cores, and a
-  picture is due every 16.7 ms. `projection_engine.py` says what to compute, and is the reference for the version in C++ and
-  shaders. `to_json` writes exactly what that version has to receive.
+  picture is due every 16.7 ms. Most of that goes into tiles that the shaders in `picture/` do not need.
 - **One loop here, three programs there.** Linux may pause any program for longer than the 15 ms that the board waits. So
   the answer to the board has [a program of its own](heartbeat_c/main.c) with real-time priority. In the simulation it
   carries the light through a pause of 40 ms that would otherwise cut the laser. On the staff's computer it has never run;
   that is bench test E12. Pictures and slow work still share one loop.
-- **It draws no scene.** Each picture is a list: which view, which matrix, how bright, for each tile. What is shown there
-  comes from a scene program that does not exist yet.
+- **It draws one plain scene only,** a hall behind the wall, and only on a laptop so far.
+
+## The program that draws
+
+![The hall behind the wall, drawn for one person. On the left the thin strip for the photodiodes. It is a little crooked because the staff leans, and on the wall it is straight](../docs/figures/drawn_hall.png)
+
+`python3 -m runtime picture` made this one. It needs [moderngl](../docs/THIRD_PARTY_LICENSES.md) and a graphics card with
+OpenGL 3.3. For each picture the engine hands over an `Order`: the staff's lean, the mirror, the walls, the people. From
+that, four shaders draw:
+
+1. **The mask.** For each square of 8 × 8 pixels: would its light go near a head, a door or a window, or not leave the crown?
+2. **The scene.** For each pixel: where on which wall it lands, whose eyes that place is drawn for, and what they would see
+   through it. It knows nothing about heads.
+3. **The last step.** Scene times mask, and the strip for the photodiodes. No scene can get past it.
+4. **The small copy.** The brightest pixel of every square.
+
+Then the processor looks at the small copy. It puts every head into the picture by another way of calculating, and if
+anything is lit there, the picture stays black. The same happens if the strip is missing, if a step did not run, or if the
+graphics driver fails. The board is told, so the laser goes off without a fault and comes back once the pictures are right.
+
+**What has been checked.** The scene agrees with a reference that follows each ray over the mirror, pixel for pixel and
+within half a pixel at edges, on 15 made-up and 8 recorded poses. The mask agrees with the engine's own. Leaving out a
+head, a mask from an earlier picture, a mirror that is 4° off and a scene that lights everything are all caught. Khronos'
+own checker accepts the shaders as OpenGL ES 3.1, which is what the staff's computer speaks.
+
+**What has not.** The program has never run on the staff's computer, and the last step onto its video output is not written.
+A count of the compiled shaders' arithmetic gives about 360 operations for a pixel at full detail and 130 at half. If 30%
+of the CM5's peak can be used, as [the plan assumes](../docs/HOLODECK_PARALLAX.md#7-the-computer), that is 14 ms and 5 ms
+for a picture. So plan with `--detail 2`, and measure.

@@ -113,7 +113,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 | [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window. Test it at both edges |
 | [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, projector output, distance sensors, power monitor. The [motors](../runtime/drives.py) are done |
 | [#68](https://github.com/mickdarling/technostaff/issues/68) | The tilt encoder leaves the factory with one pulse a turn | [A small program](../runtime/tilt_encoder.py) sets it, bench test M9. It has never met a real chip |
-| [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | Python needs about 25 ms for one picture; one is due every 16.7 ms. No scene program exists |
+| [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | [Shaders](../runtime/README.md#the-program-that-draws) now draw one scene, and agree with the reference pixel for pixel. They have never run on the staff's computer; by count they need 5 ms there at half detail |
 
 ## 3 Design work left
 
