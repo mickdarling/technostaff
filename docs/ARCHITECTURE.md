@@ -242,6 +242,8 @@ The fixed projector looks simpler, but it needs a mirror at least twice as long.
 
 This also keeps the yoke, wiring and shroud permanently beside or *behind* the beam. Only the steepest tilts lose a corner of the picture to the window's edge (section 4.8). The crown turning to follow the magic is a free piece of theatre.
 
+**The other way round is drawn as well.** In the [open crown](OPEN_CROWN.md) the projector stands still and one mirror of 80 × 60 mm turns above it, between four thin fins. It accepts the roll, and in return the cables and the cameras on top never turn.
+
 ### 4.4 Mirror
 
 - **Size:** 72 × 72 mm of good surface, offset 10 mm toward its far edge. A stock 75 × 75 × 3 mm mirror has a guaranteed 71 mm clear area, so nothing needs cutting. Enhanced aluminium goes on the front face; a rear-surface mirror would add a ghost image.
@@ -257,6 +259,8 @@ This also keeps the yoke, wiring and shroud permanently beside or *behind* the b
 | Open crown | No optical effect; dust on the mirror, fingers in the mechanism, and nothing for the cover interlock to sense |
 | Fixed clear cylinder | Bends rays that miss its axis. A 3 mm acrylic wall at 65 mm radius turns a ray 20 mm off-axis by **5.5 mrad**, about 50 times the calibrated pointing error |
 | **Flat window that pans with the head** | **Chosen.** Shifts rays sideways by about a millimetre and does not bend them |
+
+The [open crown](OPEN_CROWN.md#7-an-open-crown-and-safety) is an option by now. It moves the cover switches down to a sealed lid over the projector. The dust stays.
 
 Use anti-reflection picture glass, flat and upright. Tilting it 5° was considered and dropped: the mirror already turns the beam through every angle, so for some tilt the reflection always comes back. With under 1% reflected twice, the faint ghost is masked in software where it matters. The filter does keep its 5° tilt, because the beam always meets it squarely. If the look demands a cylinder, put its two radii into the calibration model.
 

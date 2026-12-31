@@ -128,7 +128,7 @@ def test_three_mirrors_cannot_straighten_the_picture():
 def test_glass_clears_the_fins_and_the_lid():
     s = oc.swept(GEN1)
     assert s["radius"] < GEN1.fin.inner - 2.0
-    assert s["low"] > GEN1.lid[0][1] + 15.0 and s["high"] < GEN1.top[0][1] - 5.0
+    assert s["low"] > GEN1.lid[0][1] + 10.0 and s["high"] < GEN1.top[0][1] - 5.0
 
 
 # --- stiffness ------------------------------------------------------------------------------------------------------
@@ -194,7 +194,7 @@ def test_flat_cables_fit_on_the_fins():
     assert oc.ribbons_fit() and len(oc.RIBBONS) == 4
     assert {r.wide for r in oc.RIBBONS} == {11.5} and GEN1.fin.flat == 13.0
     assert oc.power_margin() > 4  # for motors that start and lamps that flash
-    assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=60.0)))
+    assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=63.0)))
 
 
 def test_grooves_would_cost_more_than_half_the_stiffness():
@@ -226,7 +226,7 @@ def test_page_quotes_the_model():
         f"{2 * GEN1.fin.cover + GEN1.fin.thick:g} mm over all",
         f"{knife['thick_mm']:.1f} mm in the middle, it loses {100 * knife['lost']:.1f}% and not {100 * lost:.1f}%",
         f"At 160 mm across the loss is {100 * wide['160']:.1f}%, at 180 mm {100 * wide['180']:.1f}%",
-        f"Steel is worth its {steel - light:.0f} g",
+        f"Steel is worth its {round(steel) - round(light)} g",
         f"at about {frame['grab_n']:.0f} N on its middle",
         f"widens by {k['may_widen']:.2f} mm for each mm of path. This one widens by {k['widens']:.2f}",
         f"{GEN1.mirror_long:.0f} × {GEN1.mirror_wide:.0f} × 3 mm, corners cut by {GEN1.corner:.0f} mm",
@@ -237,7 +237,7 @@ def test_page_quotes_the_model():
         "| " + " | ".join(f"{up[p]:.0f}°" for p in ("0", "15", "30", "45", "60", "90")) + " |",
     ):
         assert quote in text, quote
-    assert 14.5 <= three < 15.0 and frame["fall"] == pytest.approx(150, rel=0.02)
+    assert 15.5 <= three < 16.0 and frame["fall"] == pytest.approx(170, rel=0.02)
     assert r["ribbons"]["power_margin"] == pytest.approx(8.0)
     for wall in ("0", "90"):
         assert all(r["fins_at_walls"][wall][el] == 0 for el in ("-20", "-10", "0", "10", "20"))

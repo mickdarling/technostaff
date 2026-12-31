@@ -21,14 +21,14 @@ from pathlib import Path
 from sim import balance, spine, thermal, trades
 
 from . import fasteners
-from .assembly import dims
+from .assembly import CROWN_OUT, dims
 from .parts import BY_NAME, MATERIALS, PARTS
 
 ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "docs" / "bom.csv"
 MANIFEST = ROOT / "cad" / "manifest.json"
 PAGES = tuple(ROOT / "docs" / n for n in ("BOM_AND_WEIGHTS.md", "ARCHITECTURE.md", "DRAWINGS.md",
-                                       "LEGLESS_STAFF.md", "THERMAL_SPINE.md"))
+                                       "LEGLESS_STAFF.md", "THERMAL_SPINE.md", "OPEN_CROWN.md"))
 
 VARIANTS = ("light", "balanced", "heavy")
 NAMES = {"light": "Lightweight Handheld", "balanced": "Balanced Everyday", "heavy": "Heavy-Duty Long-Runtime"}
@@ -205,8 +205,8 @@ def with_tube(variant: str, tube: Tube) -> dict[str, tuple[float, float]]:
 
 
 # How the parts list marks the rows that the three builds do not count.
-OPTION, LEGLESS, DOCK, SPINE = "Option: ", "Legless: ", "Dock: ", "Spine: "
-MARKS = {"radiator": OPTION, "legless": LEGLESS, "dock": DOCK, "spine": SPINE}  # by ``Part.option``
+OPTION, LEGLESS, DOCK, SPINE, CROWN = "Option: ", "Legless: ", "Dock: ", "Spine: ", "Crown: "
+MARKS = {"radiator": OPTION, "legless": LEGLESS, "dock": DOCK, "spine": SPINE, "crown": CROWN}  # by ``Part.option``
 
 
 def marked(mark: str) -> list[dict]:
@@ -265,6 +265,29 @@ def spine_cost(variant: str = "balanced") -> float:
     shoe = next(r["price_usd"] for r in bom() if r["id"] == "heat_shoe")
     new = sum(r["price_usd"] * pieces(r) for r in marked(SPINE))
     return cost(variant) - TUBES[SHAFT[variant]].price - shoe + new
+
+
+# --- the crown that stands still --------------------------------------------------------------
+
+def with_crown(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
+    """The same staff with the open crown for a head. Nothing is on its deck yet."""
+    d = dims("crown")
+    hub = d["tilt_z"] + d["oc_floor"]
+    moved = {"pan_motor": hub - 0.5 * d["motor_h_enc"], "motor_driver": hub + 8.0,
+             "top_bearing": d["tilt_z"] + d["oc_brg_z"] + 0.5 * d["top_brg"][2]}
+    left = {k: (kg, 1e-3 * moved[k] if k in moved else z) for k, (kg, z) in parts.items() if k not in CROWN_OUT}
+    return left | weighed(CROWN)
+
+
+def crown_prices() -> tuple[float, float]:
+    """Dollars for the open crown's own parts, and for the parts it replaces."""
+    return (sum(r["price_usd"] * pieces(r) for r in marked(CROWN)),
+            sum(r["price_usd"] * r["balanced"] for r in bom() if r["id"] in CROWN_OUT))
+
+
+def above_the_collar(parts: dict[str, tuple[float, float]]) -> float:
+    """Kilograms above the camera ring."""
+    return sum(kg for kg, z in parts.values() if z > 1e-3 * dims()["pan_z"])
 
 
 # --- without legs -------------------------------------------------------------------------
@@ -611,15 +634,29 @@ def spine_table() -> str:
                   "Parts, $"], rows)
 
 
-def spine_parts_table() -> str:
-    """The spine's rows of the parts list, for one staff."""
+def spine_parts_table(mark: str = SPINE) -> str:
+    """The spine's rows of the parts list, or the open crown's, for one staff."""
     rows, dollars, grams = [], 0.0, 0.0
-    for r, cells in zip(marked(SPINE), marked_rows(SPINE)):
+    for r, cells in zip(marked(mark), marked_rows(mark)):
         n = pieces(r)
         dollars, grams = dollars + n * r["price_usd"], grams + n * r["mass_g"]
         rows.append([cells[0], str(n), *cells[1:]])
     return table(["Item", "Qty", "Source", "$ each", "g each", "Size, mm", "Notes"],
                  [*rows, ["**Total**", "", "", f"**{dollars:,.0f}**", f"**{grams:,.0f}**", "", ""]])
+
+
+def crown_table() -> str:
+    """The staff to build with either head."""
+    today, spent = to_build(), legless_cost()[0] + spine_cost() - cost("balanced")
+    new, old = crown_prices()
+    rows = []
+    for name, parts, dollars in (("Head that turns, as today", today, spent),
+                                 ("**Open crown**, nothing on its deck", with_crown(today), spent + new - old)):
+        h = carrying(parts, "spine")
+        rows.append([name, f"{1e3 * above_the_collar(parts):,.0f}", f"{h['mass_kg']:.2f}", f"{h['cg_m']:.2f}",
+                     f"{h['lean_torque_Nm']:.0f}", f"{h['swing_inertia_kgm2']:.2f}", money(dollars)])
+    return table(["Head", "Above the camera ring, g", "Staff, kg", "CG, m", f"Wrist torque at {LEAN:.0f}°, N·m",
+                  "Swing inertia, kg·m²", "Parts, $"], rows)
 
 
 def option_table() -> str:
@@ -668,9 +705,11 @@ def tables() -> dict[str, str]:
             "legless": legless_table(), "ferrule": ferrule_table(LEGLESS), "dock": ferrule_table(DOCK),
             "legless fasteners": fasteners.table(fasteners.LEGLESS_SCREWS),
             "spine": spine_table(), "spine parts": spine_parts_table(),
-            "spine fasteners": fasteners.table(fasteners.SPINE_SCREWS)} | {
+            "spine fasteners": fasteners.table(fasteners.SPINE_SCREWS),
+            "crown": crown_table(), "crown parts": spine_parts_table(CROWN),
+            "crown fasteners": fasteners.table(fasteners.CROWN_SCREWS)} | {
                 f"parts: {n}": parts_table(n) for n in names} | {
-                f"drawn: {g}": drawn_table(g) for g in "abcdefghi"}
+                f"drawn: {g}": drawn_table(g) for g in "abcdefghij"}
 
 
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)

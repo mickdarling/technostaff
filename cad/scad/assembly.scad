@@ -39,6 +39,16 @@ use <switch_saddle.scad>
 use <ferrule.scad>
 use <dock_base.scad>
 use <dock_socket.scad>
+use <crown_neck.scad>
+use <crown_lid.scad>
+use <crown_cradle.scad>
+use <crown_shelf.scad>
+use <crown_fin.scad>
+use <crown_hub.scad>
+use <crown_deck.scad>
+use <crown_post.scad>
+use <crown_yoke.scad>
+use <crown_tray.scad>
 
 el = 0;
 pan = 0;
@@ -65,7 +75,10 @@ module at_module_clamps() {
         rotate([90, 0, 90]) translate([0, 0, 3]) mirror([0, 0, 1]) module_clamp();
 }
 module at_projector() { translate([0, 0, scanner_z]) projector_module(); }
-module at_video_board() { translate([-mod_pivot_base - 5, -5.5, deck_z + 16]) video_board(); }
+module at_video_board() {
+    move = crown ? oc_video : [0, 0];
+    translate([-mod_pivot_base - 5, -5.5 + move[0], deck_z + 16 + move[1]]) video_board();
+}
 module at_filter_holder() { translate([0, 0, deck_z + mod_top - 0.52]) filter_holder(); }
 module at_filter_glass() {
     translate([0, filter_y, deck_z + mod_top - 0.52 + filter_h]) rotate([0, filter_tilt, 0]) filter_glass();
@@ -76,20 +89,26 @@ module at_photodiodes() { translate([0, filter_y + 9.6, deck_z + mod_top - 0.52 
 module at_filter_eye() {
     translate([-filter_d / 2 - 0.3 - eye_size[0], filter_y, deck_z + mod_top - 0.52 + filter_h]) filter_eye();
 }
-module at_reed_switches() { translate([-shell_bolt_r + 2, 0, deck_z - 1.4]) reed_switches(); }
+module at_reed_switches() {
+    if (crown) rotate(155) translate([36, 0, tilt_z + oc_rim - 11.5]) rotate([0, 90, 0]) rotate(90) reed_switches();
+    else translate([-shell_bolt_r + 2, 0, deck_z - 1.4]) reed_switches();
+}
 module at_head_electronics() { translate([head_board_x, 0, deck_z + 4]) interface_board(head_board, -8, 1); }
 module at_yoke_motor_arm() { translate([0, 0, deck_z]) yoke_motor_arm(); }
 module at_yoke_bearing_arm() { translate([0, 0, deck_z]) yoke_bearing_arm(); }
 module at_mirror_carrier(el = el) { on_mirror(el) mirror_carrier(); }
 module at_mirror(el = el) { on_mirror(el) mirror_glass(); }
-module at_trunnion_pin() { translate([0, -cheek_y1, tilt_z]) rotate([90, 0, 0]) trunnion_pin(); }
-module at_trunnion_bearing() { translate([0, -cheek_y1 - 2.7, tilt_z]) rotate([90, 0, 0]) ball_bearing([8, 16, 5]); }
-module at_tilt_motor() { translate([0, cheek_y1, tilt_z]) rotate([90, 0, 0]) gimbal_motor(motor_h); }
+module at_trunnion_pin() { translate([0, -tilt_y, tilt_z]) rotate([90, 0, 0]) trunnion_pin(); }
+module at_trunnion_bearing() { translate([0, -tilt_y - 2.7, tilt_z]) rotate([90, 0, 0]) ball_bearing([8, 16, 5]); }
+module at_tilt_motor() { translate([0, tilt_y, tilt_z]) rotate([90, 0, 0]) gimbal_motor(motor_h); }
 
 // ---- fixed ----
 module at_low_bearing() { translate([0, 0, low_brg_z]) ball_bearing(low_brg); }
-module at_top_bearing() { translate([0, 0, top_brg_z]) ball_bearing(top_brg); }
-module at_pan_motor() { translate([0, 0, pan_z + pan_floor + motor_h_enc]) gimbal_motor(motor_h_enc); }
+module at_top_bearing() { translate([0, 0, crown ? tilt_z + oc_brg_z : top_brg_z]) ball_bearing(top_brg); }
+module at_pan_motor() {
+    if (crown) translate([0, 0, tilt_z + oc_rotor]) rotate([180, 0, 0]) gimbal_motor(motor_h_enc);
+    else translate([0, 0, pan_z + pan_floor + motor_h_enc]) gimbal_motor(motor_h_enc);
+}
 module at_tof_boards() { for (a = [22.5:45:337.5]) rotate(a) translate([32.6, 0, tof_z]) tof_board(); }
 module at_bearing_cap() { translate([0, 0, top_brg_z + top_brg[2]]) bearing_cap(); }
 module at_pan_housing() { translate([0, 0, pan_z]) pan_housing(); }
@@ -114,6 +133,31 @@ module at_heat_pipes() {
     for (s = [-1, 1]) rotate(s * sp_pipe_a) translate([sp_pipe_r, 0, sp_compute_z + 14]) heat_pipe();
 }
 module at_spine_shoe() { translate([0, 0, sp_compute_z + 13]) spine_shoe(); }
+
+// ---- the open crown, an option. Only the tray, its mirror and the yoke move ----
+module at_crown_tray(el = el) { on_mirror(el) crown_tray(); }
+module at_crown_mirror(el = el) { on_mirror(el) crown_glass(); }
+module at_crown_yoke() { translate([0, 0, tilt_z]) crown_yoke(); }
+module at_crown_neck() { translate([0, 0, pan_z]) crown_neck(); }
+module at_crown_lid() { translate([0, 0, tilt_z + oc_rim]) crown_lid(); }
+module at_crown_cradle() { translate([0, 0, deck_z]) crown_cradle(); }
+module at_crown_shelf() { translate([0, 0, deck_z]) crown_shelf(); }
+module at_crown_fins() { for (k = [0:3]) rotate(oc_fin_a + 90 * k) translate([0, 0, oc_foot_z]) crown_fin(); }
+module at_crown_hub() { translate([0, 0, tilt_z + oc_floor]) crown_hub(); }
+module at_crown_deck() { translate([0, 0, oc_deck_z]) crown_deck(); }
+module at_crown_posts() { for (a = [0, 180]) rotate(a) translate([oc_post_x, 0, oc_deck_z + oc_deck_t]) crown_post(); }
+module at_deck_cameras() {
+    for (a = [0, 180]) rotate(a) translate([oc_post_x, 0, oc_deck_z + oc_deck_t + 16]) rotate([0, 90, 0]) board_camera(25, 19);
+}
+module at_crown_drives() { translate([0, 0, tilt_z + oc_floor + oc_floor_t]) crown_drives(); }
+module at_crown_electronics() { translate([-12, 0, pan_z + 38]) interface_board(head_board, -8, 1); }
+// Flat cable and black film on both faces of each fin, from the slit in the neck to the hub.
+module at_crown_films() {
+    low = tilt_z + oc_rim - 24;
+    for (k = [0:3], s = [-1, 1]) rotate(oc_fin_a + 90 * k)
+        translate([oc_fin_in + oc_fin_t / 2 + 0.6, s * (oc_fin_t + oc_film) / 2 - oc_film / 2, low])
+            cube([oc_across / 2 - oc_fin_in - oc_fin_t - 1.2, oc_film, tilt_z + oc_floor - low]);
+}
 
 module on_back(z, r) { translate([-r, 0, z]) rotate([0, -90, 0]) children(); }
 module at_switch_saddles() {
@@ -191,13 +235,13 @@ module head() {
 }
 
 module body() {
-    color("#c9ccd0") { at_pan_housing(); at_camera_ring(); if (!radiator && !spine) at_shaft_tube(); }
+    color("#c9ccd0") { if (!crown) at_pan_housing(); at_camera_ring(); if (!radiator && !spine) at_shaft_tube(); }
     if (radiator) color("#26282c") { at_lower_tube(); at_radiator_collar(); }
     if (spine) color("#26282c") { at_spine_tube(); at_spine_blades(); }
     if (spine) color("#b87333") at_heat_pipes();
     if (spine) color("#a9acb0") { at_spine_collars(); at_spine_shoe(); }
-    color("#7a7d82") { at_low_bearing(); at_top_bearing(); at_pan_motor(); at_relay(); if (!legless) at_ballast(); }
-    color("#a9acb0") { at_bearing_cap(); if (!spine) at_heat_shoe(); if (legless) at_ferrule(); }
+    color("#7a7d82") { if (!crown) { at_low_bearing(); at_top_bearing(); at_pan_motor(); } at_relay(); if (!legless) at_ballast(); }
+    color("#a9acb0") { if (!crown) at_bearing_cap(); if (!spine) at_heat_shoe(); if (legless) at_ferrule(); }
     if (legless) color("#1b1e22") { at_tip_ring(); at_contact_board(); }
     color("#3a3d42") { at_camera_core(); at_compute_sled(); at_safety_sled(); at_battery_sleds(); at_switch_saddles(); if (!legless) { at_foot_hub(); at_foot_lid(); at_service_endcap(); at_foot_legs(); } }
     color("#2f6b45") { at_tof_boards(); at_ring_cameras(); at_camera_board(); at_processor(); at_accelerator(); at_ring_electronics(); at_ribbon_couplers(); at_supply_and_fan(); at_interlock_board(); at_protection_board(); }
@@ -208,11 +252,31 @@ module body() {
     color("#7a7d82") at_key_switch();
 }
 
+module still_crown() {
+    color("#26282c") { at_crown_neck(); at_crown_lid(); at_crown_films(); }
+    color("#b9bcc0") { at_crown_fins(); at_crown_cradle(); }
+    color("#c9ccd0") { at_crown_hub(); at_crown_deck(); }
+    color("#3a3d42") { at_crown_shelf(); at_crown_posts(); at_module_clamps(); }
+    color("#5c6670") at_projector();
+    color("#2f6b45") { at_video_board(); at_beam_camera(); at_crown_electronics(); at_crown_drives(); at_deck_cameras(); }
+    color("#1b1e22") { at_photodiodes(); at_filter_eye(); at_reed_switches(); }
+    color("#54506b") at_filter_glass();
+    color("#7a7d82") { at_pan_motor(); at_top_bearing(); }
+}
+
+module crown_mirror_head() {
+    color("#3a3d42") { at_crown_yoke(); at_crown_tray(); }
+    color("#dfe9f2") at_crown_mirror();
+    color("#a9acb0") at_trunnion_pin();
+    color("#7a7d82") { at_trunnion_bearing(); at_tilt_motor(); }
+}
+
 module dock() {
     color("#3a3d42") { at_dock_base(); at_dock_socket(); }
     color("#1b1e22") { at_dock_contacts(); at_dock_mat(); }
 }
 
-rotate(pan) head();
+rotate(pan) if (crown) crown_mirror_head(); else head();
+if (crown) still_crown();
 body();
 if (legless) dock();

@@ -1,6 +1,6 @@
 # Technostaff: drawings and how to make the parts
 
-Thirty-five custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other eleven are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), two a [finned radiator](#g-finned-radiator-an-option), and four a [thermal spine](#i-thermal-spine-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
+Forty-five custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other 21 are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), two a [finned radiator](#g-finned-radiator-an-option), four a [thermal spine](#i-thermal-spine-an-option), and ten a [crown that stands still](#j-open-crown-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
 
 ![General arrangement](../cad/drawings/assembly.svg)
 
@@ -27,7 +27,7 @@ This needs Python only. The generator reads the `.scad` files itself, builds the
 
 For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resize themselves to the thinner tube. The number of battery sleds and ballast rings is set at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
-For the finned radiator, set `radiator = 1`, and for the thermal spine `spine = 1`. The computer, grip and emergency stop move to suit. Fit one or the other. Both are off in everything drawn below except groups g and i.
+For the finned radiator, set `radiator = 1`, and for the thermal spine `spine = 1`. The computer, grip and emergency stop move to suit. Fit one or the other. For the crown that stands still, set `crown = 1`. All three are off in everything drawn below except groups g, i and j.
 
 The staff is drawn without legs, in its home dock. For the foot with folding legs, set `legless = 0` at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
@@ -198,6 +198,35 @@ What they weigh, how they charge the battery and how steady the dock is: [LEGLES
 
 Why the parts are this shape, how carbon and aluminium are kept apart, and the order of assembly: [THERMAL_SPINE.md](THERMAL_SPINE.md#9-the-parts).
 
+### j. Open crown, an option
+
+<!-- table: drawn: j -->
+| Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
+| --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
+| Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | PA12-CF nylon | 3D print, upright, 50% infill | 84 × 84 × 158 | 195 | Bore +0.1/0, ears' gaps +0.1/0 | 6061, turned, with a 2.5 mm wall |
+| Crown lid, OD 0.5 window | [drawing](../cad/drawings/crown_lid.svg) · [stl](../cad/stl/crown_lid.stl) · [scad](../cad/scad/crown_lid.scad) | 1 | ASA, matt black | 3D print, upside down, on its flat top, 100% infill, support under the cone | 84 × 84 × 22 | 32.2 | Glass seat +0.2/0 | — |
+| Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.5 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
+| Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 28.5 × 43.4 | 4.4 | Lens axis ±0.3 | — |
+| Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [scad](../cad/scad/crown_fin.scad) | 4 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
+| Crown hub | [drawing](../cad/drawings/crown_hub.svg) · [stl](../cad/stl/crown_hub.stl) · [scad](../cad/scad/crown_hub.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 50% infill, support inside the drum | 150 × 150 × 45.5 | 99.1 | Bearing seat +0.05/0 | 6061, turned |
+| Crown sensor deck | [drawing](../cad/drawings/crown_deck.svg) · [stl](../cad/stl/crown_deck.stl) · [scad](../cad/scad/crown_deck.scad) | 1 | 6061-T6 aluminium | CNC | 150 × 150 × 8 | 143 | ±0.2 | — |
+| Deck camera post | [drawing](../cad/drawings/crown_post.svg) · [stl](../cad/stl/crown_post.stl) · [scad](../cad/scad/crown_post.scad) | 2 | PA12-CF nylon | 3D print, on its face, 100% infill | 30 × 32 × 11.4 | 2.8 | ±0.2 | — |
+| Crown yoke | [drawing](../cad/drawings/crown_yoke.svg) · [stl](../cad/stl/crown_yoke.stl) · [scad](../cad/scad/crown_yoke.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 60% infill, support under the ends of the bar | 48 × 98.7 × 90 | 35.1 | Bearing seats +0.03/0, tilt axis ±0.1 | 6061 |
+| Crown mirror tray | [drawing](../cad/drawings/crown_tray.svg) · [stl](../cad/stl/crown_tray.stl) · [scad](../cad/scad/crown_tray.scad) | 1 | PA12-CF nylon | 3D print, on its near edge, tray upright, 40% infill, with a brim | 33 × 72.9 × 83.1 | 21.1 | Mirror pocket +0.2/0, cheeks parallel within 0.2 | — |
+<!-- end -->
+
+![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)
+
+These ten take the place of all of groups a, b and c except the clamp bars and the trunnion pin. The projector, neck, fins and deck stand still. Only the yoke, the tray and its mirror turn.
+
+- **Neck:** goes where the pan housing was, on the same four screws. The projector stands inside it.
+- **Lid:** a safety part, like the filter holder. Bond the glass all round, fit both pins, and check in the dark that nothing leaks.
+- **Fins:** four alike, cut from 2 mm stainless sheet. Order six. They are what bends when the staff falls.
+- **Hub and deck:** the hub holds the pan motor and both motor drivers. The deck is its cover, with eight pairs of M3 holes and a 1/4-20 thread.
+- **Yoke and tray:** check the 2.2 mm between yoke and fins by turning the mirror by hand, after every knock.
+
+Why there are four fins, how much light they cost, and what else would have to change: [OPEN_CROWN.md](OPEN_CROWN.md).
+
 ---
 
 ## 4. Printing
@@ -219,7 +248,7 @@ Infill and orientation are in the tables above. These settings are the middle of
 
 Carbon-filled nylon can conduct a little. Leave the cells' sleeves on, and put a fibre ring under each positive end.
 
-Only the service cap needs support, inside its socket well. The tall sleds and the two thin upright parts want a brim. The largest print is the crown shroud at 140 × 121 × 196 mm.
+In the staff itself only the service cap needs support, inside its socket well. In the open crown the lid needs it under its cone, the hub inside its drum, the yoke under the ends of its bar, and the camera shelf under its tray. The tall sleds and the two thin upright parts want a brim. The largest print is the crown shroud at 140 × 121 × 196 mm.
 
 ### Tolerances to design and check by
 
@@ -246,7 +275,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
 
 | | |
 |---|---|
@@ -274,6 +303,8 @@ Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and th
 **Dock.** The base is a 280 mm disc of 5/8 in mild steel plate, waterjet or flame cut, with both edges broken 1.5 mm. Turn the socket from 4¼ in bar, or print it solid in PA12-CF with inserts.
 
 **Cut parts for the foot.** Legs are 8 mm mild steel and ballast rings are 3/8 in plate, both ±0.2 mm. The pivot holes are Ø6.1; ream them if the cutter leaves a taper. Paint or powder-coat the legs and allow for the thickness in the 8.6 mm slots.
+
+**Crown fins.** Laser cut from 2 mm 304 sheet, flat within 0.3 mm. Round both long edges to R1 with a file or a linisher, and countersink two holes on the side of the cable. A sharp edge cuts the cable and throws a harder glint.
 
 **Lower tube, carbon.** Cut to 1075 mm and drill it wet, with a diamond or carbide tool, a wooden plug inside and a dust mask on. Seal every cut edge with thin epoxy.
 
@@ -328,6 +359,8 @@ With the radiator, two of these change and the foot hub's screws are replaced by
 | 2 | Camera ring to the radiator | M4 × 12 countersunk | 3 | tapped 6061 |
 <!-- end -->
 
+With the open crown, steps 2 to 13 are replaced by [13 of its own](OPEN_CROWN.md#8-the-parts).
+
 The thermal spine keeps the staff's own screws, except that the shoe's two pass through [plastic sleeves in the carbon](THERMAL_SPINE.md#8-carbon-eats-aluminium).
 
 Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 on the video board, 4 × M2.5 from the mirror carrier to the tilt motor (use a short hex key, before the mirror goes in), one M3 through the carrier into the trunnion pin, the M3 battery tie rod, and five 6 × 40 mm pivot pins with M5 grub screws. Use blue threadlocker only where metal meets metal: the spindle, head base and heat shoe. **Keep it off ASA, which it can crack**, and away from the mirror. For screws that pass through plastic, use nylon-patch screws or a dab of nail varnish on the head.
@@ -367,6 +400,16 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 **With the thermal spine,** follow [its own seven steps](THERMAL_SPINE.md#assembly).
 
+**With the open crown,** steps 2 to 9 become these:
+
+1. Screw the neck to the camera ring. Put the head's board in, and lead all four flat cables out through their slits.
+2. On the bench, fit projector, video board and clamp bars to the cradle, and the camera shelf if you want it. Lower the cradle onto the ledge and screw it down.
+3. Bond the filter into the lid and check it in the dark. Screw the lid on.
+4. Screw the fins to the neck's ears. Lay the cables on the fins and cover them with the black film.
+5. On the bench, bond the thin bearing into the hub, fit the pan motor, then the yoke with the tilt motor, then the tray, and the mirror last.
+6. Lower the hub over the fins' tabs, drive the four screws through its wall, and plug the cables in.
+7. Turn the mirror by hand, all the way round and to both stops. It must touch nothing. Then fit the deck.
+
 **Do not fit the projector's supply until the safety controller passes its wire-pull test** in [section 8 of the architecture](ARCHITECTURE.md#8-build-plan-and-bom).
 
 ---
@@ -377,7 +420,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 | Check | Result |
 |---|---|
-| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 32 |
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 42 |
 | Every printed part fits a 220 × 220 × 220 mm printer | Yes |
 | Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
 | No two parts occupy the same space, with the mirror and head at several angles | Yes |
@@ -387,6 +430,8 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 | With the finned radiator fitted, nothing collides and a driver still reaches every screw | Yes |
 | The same for the ferrule, alone and standing in the dock | Yes |
 | The same with the thermal spine: blades pass through their slots without touching the carbon | Yes |
+| The same with the open crown: mirror and yoke pass the fins at every angle tried | Yes, by 2.2 mm |
+| The open crown's fins leave the middle of all four walls clear, in the real meshes | Yes |
 | The beam leaves the head | 100% of the picture from −22° to +18°, at least 90% from −40° to +36° |
 | The four ring cameras see past the staff | Clear to ±71.9° |
 | Boards, sensors, fuse, fan and both wiring bundles fit, in the plain shaft and with the spine | Yes, and either bundle could be 1 mm thicker, except where the computer's passes the fan |

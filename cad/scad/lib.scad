@@ -27,6 +27,12 @@ module slot(from, to, w, h) {
     }
 }
 
+// Plate outline with its four corners cut at 45 degrees, centred.
+module cut_plate(l, w, c) {
+    polygon([[l / 2, c - w / 2], [l / 2, w / 2 - c], [l / 2 - c, w / 2], [c - l / 2, w / 2],
+             [-l / 2, w / 2 - c], [-l / 2, c - w / 2], [c - l / 2, -w / 2], [l / 2 - c, -w / 2]]);
+}
+
 // Ring sector.
 module sector(r0, r1, h, a0, a1) {
     rotate(a0) rotate_extrude(angle = a1 - a0, $fn = fn_big) translate([r0, 0]) square([r1 - r0, h]);

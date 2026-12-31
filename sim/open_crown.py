@@ -53,8 +53,8 @@ class Fin:
 
     thick: float = 2.0  # the metal
     cover: float = 0.4  # on each face: cable 0.3, film 0.1. Assumed, no maker gives the cable's thickness
-    inner: float = 57.0
-    outer: float = 72.0
+    inner: float = 60.0
+    outer: float = 75.0
     shape: str = "round"
     metal: Metal = STEEL
 
@@ -100,8 +100,9 @@ class Crown:
     mirror_wide: float = 60.0
     mirror_shift: float = 15.0  # its middle, up the slope from the axis
     corner: float = 14.0  # cut off each corner of the glass
-    lid: tuple[Point, ...] = ((16.0, -43.5), (33.0, -47.5), (38.0, -52.0))  # rims (radius, height) under the light
-    top: tuple[Point, ...] = ((24.0, 58.0), (72.0, 88.0))  # and over it: pan motor's housing, deck
+    lid: tuple[Point, ...] = ((15.5, -37.0), (33.0, -46.5), (42.0, -51.2))  # rims (radius, height) under the light
+    top: tuple[Point, ...] = ((12.0, 58.2), (24.0, 62.0), (31.0, 64.5), (75.0, 92.0))  # over it: yoke, motor, hub
+    held: float = -59.0  # height at which the neck lets go of a fin
     fins: int = 4
     first: float = 45.0  # azimuth of the first fin, degrees
     fin: Fin = field(default_factory=Fin)
@@ -113,8 +114,8 @@ class Crown:
 
     @property
     def fin_length(self) -> float:
-        """Free length of a fin, from the lid's outer rim to the deck."""
-        return self.top[-1][1] - self.lid[-1][1]
+        """Free length of a fin, from the ear on the neck to the hub."""
+        return self.top[-1][1] - self.held
 
     def staff(self, proj: Projector = Projector()) -> Staff:
         return Staff(StaffParams(
@@ -266,17 +267,20 @@ def _standing(crown: Crown) -> tuple[tuple[Point, ...], ...]:
                        for x, y in crown.fin.outline()) for a in crown.azimuths)
 
 
+def past_corner(crown: Crown, optics: Optics, q: tuple) -> bool:
+    """Does a point of the uncut glass (metres) lie on a corner that is cut off?"""
+    rel = [MM * (q[k] - optics.mirror_point[k]) for k in range(3)]
+    a = abs(sum(rel[k] * optics.mirror_long[k] for k in range(3)) - crown.mirror_shift)
+    b = abs(sum(rel[k] * optics.mirror_wide[k] for k in range(3)))
+    return a + b > 0.5 * (crown.mirror_long + crown.mirror_wide) - crown.corner
+
+
 def obstacle(crown: Crown, optics: Optics, u: float, v: float) -> str | None:
     """What stops the light of one pixel on its way out, or None."""
     got = optics.trace(u, v)
-    if got is None:
+    if got is None or past_corner(crown, optics, got[0]):
         return "mirror"
     q, d = tuple(MM * x for x in got[0]), got[1]
-    rel = [q[k] - MM * optics.mirror_point[k] for k in range(3)]
-    a = abs(sum(rel[k] * optics.mirror_long[k] for k in range(3)) - crown.mirror_shift)
-    b = abs(sum(rel[k] * optics.mirror_wide[k] for k in range(3)))
-    if a + b > 0.5 * (crown.mirror_long + crown.mirror_wide) - crown.corner:
-        return "mirror"
     flat = math.hypot(d[0], d[1])
     if flat < 1e-9:
         return "deck" if d[2] > 0 else "neck"
@@ -341,11 +345,13 @@ def k_mirror_fits(proj: Projector = Projector()) -> tuple[float, float]:
 
 # --- does it hold still? -----------------------------------------------------------------------------------------
 
-DECK = {  # kg, everything the fins carry
-    "deck plate and motor housing": 0.150, "pan motor and encoder": 0.072, "tilt motor": 0.064,
-    "yoke and mirror holder": 0.045, "mirror": 0.033, "deck board with motor drivers": 0.030,
+DECK = {  # kg, everything the fins carry, from the CAD model and docs/bom.csv
+    "hub and deck": 0.242, "pan motor and encoder": 0.072, "thin bearing": 0.038, "tilt motor": 0.064,
+    "yoke, mirror tray and their small parts": 0.065, "mirror": 0.033, "motor drivers": 0.020,
+    "cables, posts and screws": 0.020,
 }
 SENSORS = 0.300  # kg, the most the deck is meant to carry on top
+DECK_CAMERAS, COLLAR_CAMERA = 0.359, 0.230  # m, lens of a deck camera, and the tilt axis, above the collar's cameras
 HEAD_FALLS = 6.7  # m/s, when the staff tips over: docs/LEGLESS_STAFF.md
 
 @dataclass(frozen=True)
@@ -492,7 +498,7 @@ def report(step: float = 1.0) -> dict:
                                    for el in (-30, -20, -10, 0, 10, 20, 30)} for w in (0, 90)},
         "wider_crown": {str(across): round_trip(replace(GEN1, fin=replace(
             GEN1.fin, inner=0.5 * across - GEN1.fin.deep, outer=0.5 * across)), step)["lost"]
-            for across in (144, 160, 180)},
+            for across in (150, 160, 180)},
         "knife": {"thick_mm": knife.fin.thick, "lost": round_trip(knife, step)["lost"]},
         "round_a_fin": {str(off): look_round(GEN1, math.radians(GEN1.first - off)) for off in (0, 5, 10, 20)},
         "aim": {name: {"limits_deg": aims(crown), "out": {str(el): without_fins(crown, el) for el in TILTS}}
@@ -505,6 +511,7 @@ def report(step: float = 1.0) -> dict:
                   "fall": frame.knock(HEAD_FALLS), "fins_g": frame.fins_grams()},
         "ribbons": {"fit": ribbons_fit(), "wide_mm": RIBBONS[0].wide, "flat_mm": GEN1.fin.flat,
                     "deck_w": sum(DECK_WATTS.values()), "power_margin": power_margin()},
-        "deck_cameras": {"baseline_mm": 325.0, "depth_sigma_mm": {
-            b: {str(z): 1e3 * depth_sigma(z, m) for z in (2, 3, 4)} for b, m in (("collar", 0.23), ("deck", 0.325))}},
+        "deck_cameras": {"baseline_mm": MM * DECK_CAMERAS, "depth_sigma_mm": {
+            b: {str(z): 1e3 * depth_sigma(z, m) for z in (2, 3, 4)}
+            for b, m in (("collar", COLLAR_CAMERA), ("deck", DECK_CAMERAS))}},
     }

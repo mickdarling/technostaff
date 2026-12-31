@@ -73,6 +73,7 @@ jobs:
           --ignore=tests/test_cad_legless.py
           --ignore=tests/test_cad_files.py
           --ignore=tests/test_cad_spine.py
+          --ignore=tests/test_cad_open_crown.py
           --ignore=tests/test_cad_wiring.py
           --ignore=tests/test_bom.py
           --ignore=tests/test_balance.py
@@ -123,6 +124,8 @@ jobs:
             files: tests/test_cad_light.py tests/test_cad_radiator.py
           - part: Thermal spine and wiring
             files: tests/test_cad_spine.py tests/test_cad_wiring.py
+          - part: Open crown
+            files: tests/test_cad_open_crown.py
           - part: Legless layout and balance
             files: tests/test_cad_legless.py tests/test_balance.py
           - part: Bill of materials and eye masks

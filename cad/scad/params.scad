@@ -19,6 +19,7 @@ fit_press = 0.00;   // reamed or test-fitted seats
 // ---- options -----------------------------------------------------------------
 radiator = 0;       // 1 fits the finned top section and moves the computer and stop to suit
 spine = 0;          // 1 fits blades through a carbon shaft and moves the computer and key to suit
+crown = 0;          // 1 fits the open crown that stands still, instead of the turning head
 
 // ---- optics: docs/ARCHITECTURE.md section 4 ---------------------------------
 tilt_z = 1650;          // tilt axis, eye level
@@ -195,6 +196,28 @@ sp_pipe_wall = 1.2;
 sp_pipe_a = 22.5;       // degrees either side of the front, half way between two blades
 sp_pipe_r = 19.0;
 
+// ---- open crown, an option: docs/OPEN_CROWN.md ---------------------------------------------------
+// Heights beginning with oc_ count from the tilt axis, except oc_foot_z.
+oc_across = 150;        // over the fins and the deck
+oc_fin_a = 45;          // the first fin; the others follow every 90 degrees
+oc_fin_t = 2.0;         // stainless sheet; edges are full half-rounds, R1.0
+oc_fin_in = 60;         // inner edge: the turning yoke passes inside it
+oc_film = 0.4;          // flat cable and black film on each face
+oc_foot_z = 1535;       // lowest corner of a fin
+oc_neck_od = 84;        // wide enough for the beam camera beside the projector
+oc_neck_wall = 4;
+oc_rim = -52;           // top of the neck
+oc_mirror = [80, 60];   // cut from stock glass: along the slope, along the axis
+oc_corner = 14;         // cut off each corner, so that the mirror turns inside the fins
+oc_shift = 15;          // its centre, up the slope from the axis
+oc_floor = 92;          // underside of the hub, where the fins' shoulders meet it
+oc_floor_t = 3;
+oc_hub_h = 18;          // to the underside of the deck
+oc_deck_t = 3;
+oc_brg_z = 65;          // underside of the thin bearing round the pan motor, a 6809-2RS
+oc_video = [-3, -5];    // the video board moves this far in y and z, to fit the round neck
+oc_post_x = 52;         // front of a deck camera's board
+
 // ---- foot --------------------------------------------------------------------------------------
 hub_z = 6;
 hub_od = 164;
@@ -253,6 +276,11 @@ axis_h = tilt_z - deck_z;                      // tilt axis above the deck
 mod_top = pivot_h + mod_pivot_end;             // exit end of the module above the deck
 cheek_y0 = mirror_size / 2 + 0.25;             // mirror carrier, inside of its cheeks
 cheek_y1 = cheek_y0 + 4.55;                               // and outside, where the motor bolts on
+oc_cheek_y0 = oc_mirror[1] / 2 + 0.25;         // the same for the open crown
+oc_cheek_y1 = oc_cheek_y0 + 4.3;
+oc_rotor = oc_floor - motor_h_enc;             // rotor face of the pan motor, which hangs from the hub
+oc_deck_z = tilt_z + oc_floor + oc_hub_h;      // underside of the deck
+tilt_y = crown ? oc_cheek_y1 : cheek_y1;       // face that the tilt motor bolts to
 
 assert(mod_top - mod_len > 1, "the projector would touch the head base");
 assert(tube_id / 2 - sled_r > 0.4, "sleds need clearance in the tube");

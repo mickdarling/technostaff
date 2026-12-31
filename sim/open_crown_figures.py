@@ -57,7 +57,7 @@ def _plan(svg: Svg, cx: float, cy: float, k: float, pan: float) -> None:
     svg.circle(*at(*image), 5, SURFACE, BLUE, 2.2)
     if not dark:
         x, y = at(*image)
-        svg.text(x, y + 22, "where the light seems to start", 11.5, INK, "middle", halo=True)
+        svg.text(x, y + 36, "where the light seems to start", 11.5, INK, "middle", halo=True)
         svg.text(*at(8, 0), "mirror", 11.5, INK, "middle")
         x, y = polar(crown.fin.outer, crown.azimuths[3])
         svg.text(x + 8, y + 2, "fin", 11.5, INK, halo=True)
@@ -73,7 +73,8 @@ def draw(path: Path) -> None:
               "Two plans of the crown, with the beam between two fins and across one, a chart of the light the fins "
               "take against the mirror's turn for three and four fins, and a chart of the widest upright picture.")
     svg.heading("Four fins leave every wall clear. Between walls, one of them casts a hard bar",
-                "Above: the crown from above, to scale, 144 mm across. Blue: the picture. Grey: a fin's shadow.")
+                f"Above: the crown from above, to scale, {2 * oc.GEN1.top[-1][0]:.0f} mm across. Blue: the picture. "
+                "Grey: a fin's shadow.")
     for cx, pan, title, line in ((250, 0.0, "At a wall", "nothing in the way"),
                                  (750, 38.0, "Toward a corner", "a bar 7 to 12 cm wide, 3 m away")):
         _plan(svg, cx, 268, 1.02, pan)

@@ -2,7 +2,8 @@
 
 The slow tests build every part and measure real clearances. These rules only catch a number that cannot be right:
 parts stacked through each other along the shaft, a board wider than the bore, a wall too thin to make, or a height
-that the simulator does not share. All three shafts are checked: plain, finned radiator and thermal spine.
+that the simulator does not share. The plain staff is checked, and each option: finned radiator, thermal spine and
+open crown.
 """
 
 from __future__ import annotations
@@ -10,11 +11,12 @@ from __future__ import annotations
 import math
 from collections.abc import Iterator
 
+from sim import open_crown
 from sim.staff import StaffParams
 
 from .assembly import dims
 
-SHAFTS = {"plain shaft": "", "radiator": "radiator", "thermal spine": "spine"}
+BUILDS = {"plain staff": "", "radiator": "radiator", "thermal spine": "spine", "open crown": "crown"}
 PRINTED_WALL = 1.2  # mm: two lines of a 0.6 mm nozzle, and more than the least a laser-sintering service accepts
 METAL_WALL = 1.0
 
@@ -96,11 +98,43 @@ def rules(option: str) -> Iterator[tuple[str, bool]]:
     yield "the mirror is no smaller than the simulator's", d["mirror_size"] >= 2000 * sim.mirror_half_len
     yield "slots are wider than the blades", d["sp_slot"] >= d["sp_t"] + 2 * d["sp_glue"]
     yield "the pins still press when the staff is docked", 0 < d["pin_squeeze"] < d["pin_travel"]
+    if option == "crown":
+        yield from crown_rules(d)
+
+
+def crown_rules(d: dict) -> Iterator[tuple[str, bool]]:
+    """The open crown's numbers, against each other and against the study that says how much light gets out."""
+    study = open_crown.GEN1
+    room = open_crown.swept(study)
+    fins = d["oc_fin_in"]
+    yield f"the mirror turns inside the fins: {room['radius']:.1f} mm of {fins:g}", room["radius"] + 2.0 <= fins
+    bar = d["oc_rotor"] - 8.0  # underside of the yoke: 4 mm of disc and 4 mm of bar under the motor
+    yield f"the mirror tilts under the yoke's bar: {room['high']:.1f} mm of {bar:.1f}", room["high"] + 5.0 <= bar
+    yield "that bar is where the study has it", math.isclose(bar, study.top[0][1], abs_tol=1e-6)
+    reach = math.hypot(d["oc_cheek_y1"] + d["motor_h"], d["motor_d"] / 2)
+    yield f"the tilt motor turns inside the fins: {reach:.1f} mm of {fins:g}", reach + 2.0 <= fins
+    yield "the camera beside the projector fits the neck", (
+        d["beam_cam_offset"] + 12.5 <= d["oc_neck_od"] / 2 - d["oc_neck_wall"])
+    yield "a flat cable fits on a fin", open_crown.ribbons_fit(study)
+    for name, drawn, assumed in (
+        ("crown's width", d["oc_across"], 2 * study.fin.outer),
+        ("fin's inner edge", fins, study.fin.inner),
+        ("fin's thickness", d["oc_fin_t"], study.fin.thick),
+        ("film on a fin", d["oc_film"], study.fin.cover),
+        ("first fin's angle", d["oc_fin_a"], study.first),
+        ("mirror's length", d["oc_mirror"][0], study.mirror_long),
+        ("mirror's width", d["oc_mirror"][1], study.mirror_wide),
+        ("mirror's cut corner", d["oc_corner"], study.corner),
+        ("open crown's mirror shift", d["oc_shift"], study.mirror_shift),
+        ("neck's rim", d["oc_neck_od"] / 2, study.lid[-1][0]),
+        ("hub's underside", d["oc_floor"], study.top[-1][1]),
+    ):
+        yield f"{name} is the study's: {drawn:g}", math.isclose(drawn, assumed, abs_tol=1e-6)
 
 
 def main() -> int:
     wrong = 0
-    for name, option in SHAFTS.items():
+    for name, option in BUILDS.items():
         found = list(rules(option))
         bad = [text for text, ok in found if not ok]
         wrong += len(bad)

@@ -17,6 +17,11 @@ module mirror_glass() {
     translate([mirror_shift - mirror_size / 2, -mirror_size / 2, -mirror_t]) cube([mirror_size, mirror_size, mirror_t]);
 }
 
+// The open crown's mirror, its four corners cut off.
+module crown_glass() {
+    translate([oc_shift, 0, -mirror_t]) linear_extrude(mirror_t) cut_plate(oc_mirror[0], oc_mirror[1], oc_corner);
+}
+
 module filter_glass() {
     translate([0, 0, -filter_t / 2]) cylinder(h = filter_t, d = filter_d, $fn = fn_hole);
 }
@@ -126,6 +131,11 @@ module photodiodes() {
 
 module filter_eye() {
     translate([0, -eye_size[1] / 2, -eye_size[2] / 2]) cube(eye_size);
+}
+
+// Two motor drivers lying in the open crown's hub.
+module crown_drives() {
+    for (s = [-1, 1]) translate([s * 33 - esc_size[1] / 2, -esc_size[2] / 2, 0]) cube([esc_size[1], esc_size[2], esc_size[0] + 1]);
 }
 
 module reed_switches() {

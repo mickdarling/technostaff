@@ -45,7 +45,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Trade study, eye safety, mathematics, build plan |
 | [docs/BOM_AND_WEIGHTS.md](docs/BOM_AND_WEIGHTS.md) | What to buy, what it weighs, and the material choices |
-| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 24 custom parts of the staff and its dock, and 11 optional ones: drawings, STL files, tolerances, assembly |
+| [docs/DRAWINGS.md](docs/DRAWINGS.md) | The 24 custom parts of the staff and its dock, and 21 optional ones: drawings, STL files, tolerances, assembly |
 | [docs/HOLODECK_HIRES.md](docs/HOLODECK_HIRES.md) | The road to high resolution: three architectures compared, Gen 1 to Gen 2 |
 | [docs/EYE_SAFE_ANTIMAP.md](docs/EYE_SAFE_ANTIMAP.md) | Tracking eyes and keeping them dark: design, simulation, and what it cannot promise |
 | [docs/EYETAP_COAXIAL.md](docs/EYETAP_COAXIAL.md) | Camera and projector looking out through one point, after Steve Mann's EyeTap |
@@ -129,6 +129,14 @@ And from the latest ones, on two people, film cameras and a thermal spine:
 
 ![The spine: whole, cut open, and without its carbon](cad/renders/thermal_spine.png)
 
+And from the crown that stands still:
+
+![The open crown taken apart on the left, and throwing a picture on the right](cad/renders/open_crown.png)
+
+- **The outside of the head need not turn.** One mirror of 80 × 60 mm hangs inside four steel fins, 2 mm thick, and 160 g turn instead of 949 g.
+- **The fins cost 4% of the light on average.** Pointed at the corners of the room, they leave the middle of all four walls clear. Toward a corner, one casts a hard black bar.
+- **The price is the picture on the side walls,** 23° wide there and not 39°, because the picture rolls as the mirror turns.
+
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
 
@@ -197,6 +205,8 @@ The film and the picture of the spine need [Blender](https://www.blender.org) as
 
 ```
 python3 cad/render_spine.py        # about 20 s
+python3 cad/render_crown.py        # about 40 s
+python3 cad/render_crown_room.py   # about 5 minutes
 python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --share 0.4 for a small draft in half that
 ```
 
@@ -208,4 +218,4 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
-| `render_walkthrough.py`, `render_spine.py`, `studio.py` | The film and the spine's picture, drawn in Blender from the same parts |
+| `render_walkthrough.py`, `render_spine.py`, `render_crown.py`, `render_crown_room.py`, `studio.py` | The film and the pictures of spine and open crown, drawn in Blender from the same parts |

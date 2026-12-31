@@ -31,6 +31,7 @@ class Screws:
     toward: tuple | None  # where the driver is
     fitted: tuple[str, ...]
     reach: float = 160.0  # clear length needed, mm
+    times: int = 1  # drawn once, fitted this often
 
     @property
     def thread(self) -> str:
@@ -70,7 +71,7 @@ def _tilt_motor(d):
 
 SCREWS = (
     Screws("Ring cameras to the camera core", "M2 × 6", "self-tapping", "plastic", _camera_boards, (1.0, 0.0, 0.0),
-           ("camera_core", "ring_cameras")),
+           ("camera_core", "ring_cameras"), times=4),
     Screws("Pan motor to the pan housing", "M3 × 8", "pan head", "motor",
            lambda d: around(11.0, (45, 135, 225, 315), d["pan_z"]), DOWN, HOUSING),
     Screws("Pan housing and camera core to the camera ring", "M3 × 16", "countersunk", "heat-set insert",
@@ -146,6 +147,58 @@ LEGLESS_SCREWS = (
            ("dock_base", "dock_socket", "dock_contacts", "dock_mat")),
 )
 
+# The open crown instead of the turning head. One fin stands for all four: the one at ``oc_fin_a``.
+BESIDE = (-math.sqrt(0.5), math.sqrt(0.5), 0.0)  # away from that fin's cable side
+NECK = ("crown_neck", "camera_core", "camera_ring", "ring_cameras", "tof_boards")
+ENGINE = ("crown_cradle", "projector", "module_clamps", "video_board")
+HUB = ("crown_hub", "pan_motor", "top_bearing")
+
+
+def _by_fin(d, x, y, z):
+    c, s = (f(math.radians(d["oc_fin_a"])) for f in (math.cos, math.sin))
+    return x * c - y * s, x * s + y * c, z
+
+
+def _yoke_motor(d):
+    y, r = values("crown_yoke").inner + values("crown_yoke").arm_t, d["motor_bolt_r0"] + 2.0
+    return [(px, y, d["tilt_z"] + pz) for px, pz, _ in around(r, (45, 135, 225, 315), 0.0)]
+
+
+CROWN_SCREWS = (
+    Screws("Crown neck and camera core to the camera ring", "M3 × 16", "countersunk", "heat-set insert",
+           lambda d: around(d["collar_bolt_r"], (45, 135, 225, 315), d["pan_z"] + d["pan_floor"]), UP, NECK),
+    Screws("Clamp bars over the projector", "M2.5 × 10", "pan head", "tapped 6061", _cradle, (1.0, 0.0, 0.0), ENGINE),
+    Screws("Camera shelf to the cradle", "M3 × 8", "socket head, washer", "tapped 6061",
+           lambda d: [(24.0, y, d["deck_z"] + 5.0) for y in (-24.0, -13.0)], UP, (*ENGINE, "crown_shelf")),
+    Screws("Cradle to the neck's ledge", "M3 × 10", "countersunk", "heat-set insert",
+           lambda d: around(34.0, (20, 160, 200, 340), d["deck_z"]), UP,
+           (*NECK, *ENGINE, "crown_shelf", "beam_camera")),
+    Screws("Lid to the neck", "M2.5 × 8", "self-tapping, countersunk", "plastic",
+           lambda d: around(d["oc_neck_od"] / 2, (0, 90, 180, 270), d["tilt_z"] + d["oc_rim"] - 4.0), OUT,
+           (*NECK, *ENGINE, "crown_lid")),
+    Screws("Fins to the neck, through both ears", "M3 × 16", "pan head", "heat-set insert",
+           lambda d: [_by_fin(d, d["oc_neck_od"] / 2 + 5.5, 7.05, d["oc_foot_z"] + z) for z in (12, 28)], BESIDE,
+           ("crown_neck", "crown_fins", "crown_lid"), times=4),
+    Screws("Fins to the tall ears, under the cable", "M3 × 8", "countersunk", "heat-set insert",
+           lambda d: [_by_fin(d, d["oc_neck_od"] / 2 + 5.5, 1.0, d["oc_foot_z"] + 47)], BESIDE,
+           ("crown_neck", "crown_fins", "crown_lid"), times=4),
+    Screws("Pan motor to the hub", "M3 × 8", "pan head", "motor",
+           lambda d: around(11.0, (45, 135, 225, 315), d["tilt_z"] + d["oc_floor"] + d["oc_floor_t"]), UP, HUB),
+    Screws("Yoke to the pan motor's rotor", "M2.5 × 8", "socket head", "motor",
+           lambda d: around(11.0, (0, 90, 180, 270), d["tilt_z"] + d["oc_rotor"] - 4.0), DOWN, (*HUB, "crown_yoke")),
+    Screws("Tilt motor to the yoke", "M3 × 6", "pan head", "motor", _yoke_motor, (0.0, 1.0, 0.0),
+           ("crown_yoke", "tilt_motor", "crown_tray", "crown_hub")),
+    Screws("Fins to the hub, through its wall", "M3 × 8", "countersunk", "heat-set insert",
+           lambda d: [_by_fin(d, (d["oc_fin_in"] + d["oc_across"] / 2) / 2, 1.0, d["tilt_z"] + d["oc_floor"] + 11)],
+           BESIDE, (*HUB, "crown_fins", "crown_neck"), times=4),
+    Screws("Deck to the hub", "M3 × 8", "countersunk", "heat-set insert",
+           lambda d: around(68.5, (0, 90, 180, 270), d["oc_deck_z"] + d["oc_deck_t"]), UP,
+           (*HUB, "crown_fins", "crown_deck")),
+    Screws("Camera posts to the deck", "M3 × 6", "pan head, washer", "tapped 6061",
+           lambda d: [(s * (d["oc_post_x"] - 8.0), y, d["oc_deck_z"] + d["oc_deck_t"] + 3.0) for s in (1, -1)
+                      for y in (-10.0, 10.0)], UP, ("crown_deck", "crown_posts", "deck_cameras")),
+)
+
 
 @lru_cache(maxsize=None)
 def _disc(d: float) -> tuple:
@@ -170,7 +223,8 @@ def driver(at: tuple, toward: tuple | None, d: float, length: float) -> Solid:
 def blocked(screws: Screws) -> dict[str, float]:
     """Parts in the driver's way, with the shared volume in mm3."""
     found: dict[str, float] = {}
-    option = "radiator" if screws in RADIATOR_SCREWS else "spine" if screws in SPINE_SCREWS else ""
+    option = next((o for o, group in (("radiator", RADIATOR_SCREWS), ("spine", SPINE_SCREWS), ("crown", CROWN_SCREWS))
+                   if screws in group), "")
     # A socket head is narrower than a countersunk one, and its key narrower still.
     wide = 7.0 if screws.kind == "socket head" and screws.thread == "M4" else HEAD_MM[screws.thread]
     for at in screws.heads(asm.dims(option)):
@@ -183,8 +237,8 @@ def blocked(screws: Screws) -> dict[str, float]:
 
 
 def count(screws: Screws, d: dict) -> int:
-    """Pieces of one step. The camera boards are drawn once and fitted four times."""
-    return len(screws.heads(d)) * (4 if screws.heads is _camera_boards else 1)
+    """Pieces of one step."""
+    return len(screws.heads(d)) * screws.times
 
 
 def table(screws: tuple[Screws, ...] = SCREWS, first: int = 1) -> str:

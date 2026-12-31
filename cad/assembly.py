@@ -37,9 +37,21 @@ MOVED = ("compute_sled", "processor", "accelerator", "heat_shoe", "switch_saddle
 # Blades through a carbon shaft, on two bonded collars. The computer goes below them, the key between them.
 SPINE = ("spine_tube", "spine_collars", "spine_blades", "heat_pipes", "spine_shoe")
 SPINE_MOVED = ("compute_sled", "processor", "accelerator", "switch_saddles", "key_switch", *LOOMS)
+# A crown that stands still, on four fins. Only the tray, the yoke and what is on them turn.
+CROWN_TILT = ("crown_tray", "crown_mirror")
+CROWN_PAN = ("crown_yoke", "trunnion_pin", "trunnion_bearing", "tilt_motor")
+CROWN_FIXED = ("crown_neck", "crown_lid", "crown_cradle", "crown_shelf", "crown_fins", "crown_hub", "crown_deck",
+               "crown_posts", "crown_films", "crown_drives", "crown_electronics", "deck_cameras")
+CROWN = CROWN_TILT + CROWN_PAN[:1] + CROWN_FIXED
+CROWN_OUT = ("mirror_carrier", "mirror", "crown_shell", "window_glass", "head_base", "spindle", "projector_cradle",
+             "filter_holder", "camera_bracket", "yoke_motor_arm", "yoke_bearing_arm", "head_electronics",
+             "low_bearing", "bearing_cap", "pan_housing")
+CROWN_MOVED = ("video_board", "reed_switches", "trunnion_pin", "trunnion_bearing", "tilt_motor", "pan_motor",
+               "top_bearing")
 # option -> (items it takes out, items it brings, items it moves)
 OPTIONS = {"radiator": (("shaft_tube",), RADIATOR, MOVED),
-           "spine": (("shaft_tube", "heat_shoe"), SPINE, SPINE_MOVED)}
+           "spine": (("shaft_tube", "heat_shoe"), SPINE, SPINE_MOVED),
+           "crown": (CROWN_OUT, CROWN, CROWN_MOVED)}
 
 
 # The staff to build has no legs: a ferrule closes the shaft, and a dock holds it up at home.
@@ -50,8 +62,10 @@ LEGLESS = tuple(i for i in ITEMS if i not in LEGS) + FERRULE
 
 
 def fixed(option: str = "") -> tuple[str, ...]:
-    """Everything below the pan bearing."""
+    """Everything below the pan bearing. The open crown has most of its own items there as well."""
     out, new, _ = OPTIONS.get(option, ((), (), ()))
+    if option == "crown":
+        new = tuple(i for i in PAN if i not in out + CROWN_PAN) + CROWN_FIXED
     return tuple(i for i in FIXED if i not in out) + new
 
 
@@ -83,12 +97,12 @@ def place(item: str, el: float | None = None, option: str = "") -> Solid:
         return place(item, el)
     if option:
         return program(option=option).solid(f"at_{item}")
-    if item in TILT and el:
+    if item in TILT + CROWN_TILT and el:
         # The mirror turns by half the beam's angle about the tilt axis.
         half, z = math.radians(0.5 * el), dims()["tilt_z"]
         c, s = math.cos(half), math.sin(half)
         return place(item).transform(((c, 0.0, -s, s * z), (0.0, 1.0, 0.0, 0.0), (s, 0.0, c, z - c * z)))
-    return program().solid(f"at_{item}", **({"el": 0.0} if item in TILT else {}))
+    return program().solid(f"at_{item}", **({"el": 0.0} if item in TILT + CROWN_TILT else {}))
 
 
 def turned(solid: Solid, pan: float) -> Solid:

@@ -112,7 +112,7 @@ Nobody has to buy anything for these.
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
-| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out in [OPEN_CROWN.md](OPEN_CROWN.md). Order sheets, wiring and interlock still describe the head that turns |
+| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out and drawn in [OPEN_CROWN.md](OPEN_CROWN.md). Order sheets, wiring and interlock still describe the head that turns |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

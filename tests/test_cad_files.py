@@ -107,8 +107,8 @@ def test_mesh_fits_the_printer_and_stands_on_the_bed(name):
     assert lo[2] == pytest.approx(0.0, abs=1e-3)
     if entry["process"] == "print":
         assert max(size) <= PRINTER
-    else:  # cut from plate and turned from bar: the only three longer than a printer bed
-        assert max(size) <= PRINTER or name in ("foot_leg", "radiator_collar", "dock_base")
+    else:  # cut from plate and turned from bar: the only four longer than a printer bed
+        assert max(size) <= PRINTER or name in ("foot_leg", "radiator_collar", "dock_base", "crown_fin")
 
 
 @pytest.mark.parametrize("name", MESHED)

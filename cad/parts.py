@@ -32,6 +32,7 @@ MATERIALS = {
     "al6061": Material("6061-T6 aluminium", 2.70),
     "steel": Material("A36 mild steel plate", 7.85),
     "carbon": Material("Carbon tube, roll-wrapped", 1.57),
+    "inox": Material("304 stainless sheet", 8.0),
 }
 
 
@@ -79,7 +80,7 @@ class Sheet:
 @dataclass(frozen=True)
 class Part:
     name: str
-    group: str  # a to i, as in docs/DRAWINGS.md
+    group: str  # a to j, as in docs/DRAWINGS.md
     title: str
     material: str
     process: str  # print, cnc, cut or stock
@@ -798,6 +799,198 @@ def _dock_socket(p):
                f"Screwed to the base from below, 4 × M5 × 20. The staff goes in {top:g}."))
 
 
+# --- j. open crown, an option --------------------------------------------------------------------------
+
+def _crown_neck(p):
+    out, bore, low = p.outer, p.bore, p.body_r
+    ear = out + p.ear
+    return Sheet(
+        views=(("top", "bottom", "iso"), ("A", "right")), cuts={"A": ("y", 0)},
+        marks=(
+            Dim("top", (0, -out, 60), (0, out, 60), "v", "left", "Ø{}"),
+            Hole("top", at(p.flange_bolt_r, 20, p.ledge), 4.0, (44, 12), "4 × Ø4.0 × 8, M3 insert"),
+            Hole("bottom", at(p.collar_bolt_r, 45, 0), 3.4, (34, -14), "4 × Ø3.4, countersunk inside, on Ø61"),
+            Dim("A", (-bore, 0, p.top), (bore, 0, p.top), "h", "top", "bore Ø{} +0.1/0"),
+            Dim("A", (-p.ledge_r, 0, p.ledge), (p.ledge_r, 0, p.ledge), "h", "bottom", "Ø{} below the ledge"),
+            Dim("A", (-low + 0.6, 0, 0), (-out, 0, p.top), "v", "left"),
+            Dim("A", (low - 0.6, 0, 0), (bore, 0, p.ledge), "v", "right", "{} to the ledge"),
+            Dim("right", (0, -low + 0.6, 0), (0, low - 0.6, 0), "h", "bottom", "Ø{}"),
+            Hole("right", (out, 0, p.lid_screw), 5.0, (34, 16), "4 × Ø2.7, countersunk, lid"),
+            Note("right", at(low, 22.5, p.tof_z - p.pan_z - 7), (40, -10), "8 cones Ø6 to Ø15, distance sensors"),
+        ),
+        notes=(f"Four pairs of ears at 45°, {p.ear:g} wide and {p.ear_t:g} thick, {2 * p.gap:g} apart: the tall ear "
+               f"has three M3 inserts, the low one two Ø3.4 holes, {p.fin_screws[0]:g}, {p.fin_screws[1]:g} and "
+               f"{p.fin_screws[2]:g} above the fin's lowest corner.",
+               "Matt black: the picture's light passes close above the rim.",
+               f"The ears reach {2 * ear:g} across. All four gaps must stand upright within 0.2 over their height."))
+
+
+def _crown_lid(p):
+    return Sheet(
+        views=(("top", "bottom"), ("A", "right", "iso")), cuts={"A": ("y", p.glass_y)},
+        marks=(
+            Dim("top", (0, -p.outer, 0.4), (0, p.outer, 0.4), "v", "left", "Ø{}"),
+            Hole("top", (0, -p.beam_cam_offset, p.top), 16, (-44, -20), "Ø16, camera window, Ø18.4 × 1.1 below"),
+            Hole("bottom", (0, p.glass_y, p.module_z), 21, (48, -20), "Ø21 clear"),
+            Dim("bottom", (0, -p.plug, -p.skirt), (0, p.plug, -p.skirt), "v", "left", "plug Ø{} +0/-0.2"),
+            Dim("right", (0, -p.outer, 0), (*at(15.5, -120, 0)[:2], p.top), "v", "left"),
+            Dim("right", (0, p.outer, 0), (0, p.plug, -p.skirt), "v", "right", "skirt {}"),
+        ),
+        notes=(f"Seat Ø{p.filter_d + 0.4:g}, tilted {p.filter_tilt:g}°, for the OD 0.5 glass, {p.filter_d:g} × "
+               f"{p.filter_t:g} mm. Bond it all round, then fit two 1.6 mm pins above it.",
+               "The camera's window is 18 × 1 mm cover glass, bonded from below. Behind it is no filter: check that no "
+               "laser light comes out there.",
+               "Print black, 100 % infill: this part must not leak light."))
+
+
+def _crown_cradle(p):
+    f, r = p.face, p.flange_r
+    return Sheet(
+        views=(("top", "iso"), ("right", "left")),
+        marks=(
+            Dim("top", (0, -r, -1), (0, r, -1), "v", "left", "Ø{} +0/-0.1"),
+            Hole("top", at(34, 160, 0), 6.4, (-30, 26), "4 × Ø3.4, countersunk"),
+            Hole("top", (24, -24, 0), 2.5, (30, -12), "2 × M3 tapped"),
+            Dim("right", (f + p.depth, p.near, 0), (f + p.depth, p.far, 0), "h", "bottom", "{} +0.1/0"),
+            Dim("right", (r, 0, -p.base_t), (f, 0, p.wall_h), "v", "right"),
+            Hole("right", (f, p.pin_y, p.pin_z), 2.0, (-26, 14), "2 × Ø2.0 H7, dowel pins"),
+            Dim("right", (f, p.pin_y + 1, p.pin_z), (f, p.pin_y + 1, p.pin_z - p.mod_pin_pitch), "v", "left",
+                "{} ±0.05"),
+            Hole("left", (f - p.back, 23.5 + p.oc_video[0], 52 + p.oc_video[1]), 1.25, (-24, 12),
+                 "4 × M1.6 tapped, video board"),
+        ),
+        notes=("As the projector cradle, on a round flange. Pin position sets the scanner on the staff's axis.",
+               "Thermal pad 0.5 mm between the module's base plate and the back wall.",
+               "The flange has no key: a motor may turn it one day. Mark the front."))
+
+
+def _crown_shelf(p):
+    top = p.tray_z + p.tray_t
+    return Sheet(
+        views=(("top", "iso"), ("front", "right")),
+        marks=(
+            Dim("top", (-10.5, -p.beam_cam_offset, p.tray_z), (10.5, -p.beam_cam_offset, p.tray_z), "h", "top",
+                "{} sq"),
+            Hole("top", (p.half + 1.2, -p.beam_cam_offset + 5, top), 1.6, (18, 14), "4 × Ø1.6, M2 with washer"),
+            Dim("front", (p.column_x, p.column_y[0], 0), (p.column_x, p.column_y[0], top), "v", "right"),
+            Dim("front", (p.column_x, p.column_y[0], 10), (p.column_x + 4, p.column_y[0], 10), "h", "bottom"),
+        ),
+        notes=("Round side follows the neck's bore with 0.6 mm to spare.",
+               "The lens axis is 22 mm from the scanner and level with it. Tighten, calibrate, leave alone."))
+
+
+def _crown_fin(p):
+    hole = (p.foot_hole_x, -p.edge, p.foot_holes[0])
+    return Sheet(
+        views=(("front", "right", "iso"),),
+        marks=(
+            Dim("front", (p.seat_x, -p.edge, 0), (p.tab_x[0], -p.edge, p.tab_top), "v", "left"),
+            Dim("front", (p.out_x - p.edge, -p.edge, p.low_edge), (p.out_x - p.edge, -p.edge, p.shoulder), "v",
+                "right"),
+            Dim("front", (p.seat_x, -p.edge, 0), (p.out_x, 0, p.foot_out), "h", "bottom"),
+            Dim("front", (p.in_x, 0, p.shoulder), (p.out_x, 0, p.shoulder), "h", "top"),
+            Hole("front", hole, 3.2, (-22, -8), "3 × Ø3.2, 12, 28 and 47 up"),
+            Hole("front", ((p.tab_x[0] + p.tab_x[1]) / 2, -p.edge, p.tab_hole), 3.2, (26, 10), "Ø3.2"),
+            Dim("right", (p.out_x - p.edge, -p.edge, 40), (p.out_x - p.edge, p.edge, 40), "h", "bottom"),
+        ),
+        notes=("Laser cut from 2 mm 304 sheet, flat within 0.3. Then round both long edges, R1.0.",
+               "Countersink the hole in the tab and the uppermost in the foot, Ø6.2, on the cable's side: from +y.",
+               "Flat cable on one face, matt black film over both, from the slit in the neck upward.",
+               "Four alike: keep one or two spare, for these are what bends when the staff falls."))
+
+
+def _crown_hub(p):
+    r, cup = p.out_r, p.cup_r
+    return Sheet(
+        views=(("top", "bottom"), ("A", "iso")), cuts={"A": ("y", 0)},
+        marks=(
+            Dim("top", (0, -r, 5), (0, r, 5), "v", "left", "Ø{}"),
+            Hole("top", at(p.screw_r, 0, p.oc_hub_h), 4.0, (30, 20), "4 × Ø4.0 × 8, M3 insert, on Ø137"),
+            Hole("bottom", (0, 0, 0), 9, (52, -34), "Ø9, tilt motor's wires"),
+            Dim("A", (-cup, 0, p.seat - 0.5), (cup, 0, p.seat - 0.5), "h", "bottom", "Ø{}"),
+            Dim("A", (-p.top_brg[1] / 2, 0, p.seat + p.top_brg[2]), (p.top_brg[1] / 2, 0, p.seat + p.top_brg[2]), "h",
+                "top", "Ø{} +0.05/0, 6809 bearing"),
+            Dim("A", (cup, 0, p.seat - 0.5), (r, 0, p.oc_hub_h), "v", "right"),
+            Dim("A", (-r + 0.5, 0, 0), (-r, 0, p.oc_hub_h), "v", "left"),
+        ),
+        notes=("Four slots 12 × 2.8 at 45° for the fins' tabs, each with an ear and an M3 insert, and a hole Ø6.6 in "
+               "the wall for the driver.",
+               "Four slots 3.2 wide for the motor: measure its bolt circle first.",
+               "Print a 10 mm test ring of the bearing seat first. Matt black underneath."))
+
+
+def _crown_deck(p):
+    r = p.out_r
+    return Sheet(
+        views=(("top", "iso"), ("A",)), cuts={"A": ("y", 0)},
+        marks=(
+            Dim("top", (0, -r, 1), (0, r, 1), "v", "left", "Ø{}"),
+            Hole("top", at(68.5, 0, p.oc_deck_t), 6.4, (26, 26), "4 × Ø3.4, countersunk, on Ø137"),
+            Hole("top", (p.oc_post_x - 8, -10, p.oc_deck_t), 2.5, (56, -18), "8 pairs M3, 20 apart, on 45°"),
+            Hole("top", (0, 0, p.oc_deck_t), 5.1, (-40, 44), "1/4-20 tapped through"),
+            Dim("A", (r, 0, 0), (r - 0.8, 0, p.oc_deck_t), "v", "right"),
+            Dim("A", (-9, 0, -p.boss_h), (9, 0, -p.boss_h), "h", "bottom", "boss Ø{}"),
+        ),
+        notes=("Four cable slots 16 × 4. Deburr them well.", "Bead blast, then black anodise."))
+
+
+def _crown_post(p):
+    return Sheet(
+        views=(("right", "iso"), ("top", "front")),
+        marks=(
+            Dim("right", (p.back, -p.wide / 2, 0), (p.back, p.wide / 2, 0), "h", "bottom"),
+            Dim("right", (p.back, p.wide / 2, 0), (p.back, p.wide / 2, p.high), "v", "right"),
+            Hole("right", (p.back, 14.2, 23), 1.6, (22, 14), "4 × Ø1.6, M2 with washer"),
+            Dim("front", (-13, -p.wide / 2, 0), (p.back, -p.wide / 2, 0), "h", "bottom"),
+            Note("top", (-8, 10 - 1.7, 3), (22, 14), "2 slots 3.4 wide, 20 apart"),
+        ),
+        notes=(f"For a 25 mm board camera with an M12 lens. On the deck its front stands {p.oc_post_x:g} mm from the "
+               "staff's axis.",))
+
+
+def _crown_yoke(p):
+    y, far = p.inner + p.arm_t, -p.free - p.free_t
+    rim = p.oc_brg_z + p.top_brg[2] + 1
+    seat = p.top_brg[0] / 2
+    return Sheet(
+        views=(("right", "back", "iso_low"), ("front", "top")),
+        marks=(
+            Dim("right", (0, far, p.low), (0, y, p.low), "h", "bottom"),
+            Dim("right", (0, -seat, rim), (0, far, -17), "v", "left"),
+            Dim("right", (0, -seat, rim), (0, seat, rim), "h", "top", "Ø{} g6, 6809 bearing"),
+            Hole("back", (0, y, 0), 13, (34, 12), "Ø13, wires"),
+            Note("back", (at(p.motor_bolt_r1 + 1.6, 45, 0)[0], y, -at(p.motor_bolt_r1 + 1.6, 45, 0)[1]), (-36, -14),
+                 "4 slots 3.2 wide, motor"),
+            Hole("front", (0, far, 0), 13, (-34, 14), "Ø13, seat Ø16 +0.03/0 × 5.2 inside"),
+            Hole("front", (11, far, -9), 1.7, (26, -6), "2 × Ø1.7, encoder board"),
+            Dim("top", (-24, 0, p.oc_brg_z), (24, 0, p.oc_brg_z), "h", "bottom", "Ø{}"),
+        ),
+        notes=(f"Tilt axis {p.oc_rotor:.1f} below the rotor face, ±0.1. Stop groove 2.4 deep, 67°, as in the turning "
+               "head.",
+               "Screws into the pan motor's rotor go in from below, before the mirror.",
+               "Both rings of the thin bearing are bonded: it carries the mirror if the motor's screws let go."))
+
+
+def _crown_tray(p):
+    long, wide = p.oc_mirror[0] / 2 + p.out, p.oc_mirror[1] / 2
+    low = p.plate_top - p.plate_t
+    return Sheet(
+        views=(("top", "bottom"), ("front", "back", "iso")),
+        marks=(
+            Dim("top", (p.oc_shift - long, 0, -4), (p.oc_shift + long, 0, -4), "h", "bottom"),
+            Dim("top", (p.oc_shift - long + p.rim, 0, p.plate_top), (p.oc_shift + long - p.rim, 0, p.plate_top), "h",
+                "top", "{} +0.2/0, mirror"),
+            Dim("top", (30, -wide - 0.25, p.plate_top), (30, wide + 0.25, p.plate_top), "v", "right", "{} +0.2/0"),
+            Dim("front", (p.oc_shift - long, 0, low), (0, -p.oc_cheek_y1, p.cheek_r), "v", "left"),
+            Hole("front", (0, -p.oc_cheek_y1, 0), 12.6, (34, 20), "Ø12.6, tilt axis"),
+            Hole("back", (0, p.oc_cheek_y1, 0), 8, (-24, 24), "Ø8 H7 spigot seat, Ø3.2 through"),
+        ),
+        notes=(f"Mirror {p.oc_mirror[0]:g} × {p.oc_mirror[1]:g} × {p.mirror_t:g} mm, corners cut {p.oc_corner:g} × "
+               "45°.",
+               "Its silvered face must lie on the axis: 0.4 mm of soft adhesive, set on a flat plate.",
+               "4 slots 2.9 for the motor's rotor: measure first."))
+
+
 PARTS = [
     Part("crown_shell", "a", "Crown head shroud", "asa", "print", _crown_shell, lay=(180, 0), infill=0.25,
          fit="Window opening ±0.3", instead="5.5 × 0.125 in 6061 tube with a bonded 4 mm roof disc",
@@ -870,6 +1063,29 @@ PARTS = [
          instead="two 5/16 in discs, if lighter plate is easier to get"),
     Part("dock_socket", "h", "Dock socket", "al6061", "cnc", _dock_socket, fit="Bore +0.1/0", option="dock",
          instead="PA12-CF print, solid"),
+    Part("crown_neck", "j", "Crown neck", "pa12cf", "print", _crown_neck, infill=0.5, option="crown",
+         fit="Bore +0.1/0, ears' gaps +0.1/0", instead="6061, turned, with a 2.5 mm wall", bed="upright"),
+    Part("crown_lid", "j", "Crown lid, OD 0.5 window", "asa_black", "print", _crown_lid, infill=1.0, option="crown",
+         lay=(180, 0), supports="under the cone", fit="Glass seat +0.2/0", bed="upside down, on its flat top"),
+    Part("crown_cradle", "j", "Crown projector cradle", "al6061", "cnc", _crown_cradle, option="crown",
+         fit="Pin holes Ø2.0 H7, pitch ±0.05", instead="PA12-CF print, short bench tests only: it traps heat"),
+    Part("crown_shelf", "j", "Crown camera shelf", "pa12cf", "print", _crown_shelf, infill=0.6, option="crown",
+         lay=(0, 90), supports="under the tray", fit="Lens axis ±0.3", bed="on its column"),
+    Part("crown_fin", "j", "Crown fin", "inox", "cut", _crown_fin, qty=4, option="crown", lay=(90, 0),
+         fit="2.0 sheet, holes +0.1/0"),
+    Part("crown_hub", "j", "Crown hub", "pa12cf", "print", _crown_hub, infill=0.5, option="crown",
+         lay=(180, 0), supports="inside the drum", fit="Bearing seat +0.05/0", instead="6061, turned",
+         bed="upside down, on its rim"),
+    Part("crown_deck", "j", "Crown sensor deck", "al6061", "cnc", _crown_deck, option="crown", lay=(180, 0),
+         fit="±0.2"),
+    Part("crown_post", "j", "Deck camera post", "pa12cf", "print", _crown_post, qty=2, infill=1.0, option="crown",
+         lay=(0, 90), fit="±0.2", bed="on its face"),
+    Part("crown_yoke", "j", "Crown yoke", "pa12cf", "print", _crown_yoke, infill=0.6, option="crown", lay=(180, 0),
+         supports="under the ends of the bar", fit="Bearing seats +0.03/0, tilt axis ±0.1", instead="6061",
+         bed="upside down, on its rim"),
+    Part("crown_tray", "j", "Crown mirror tray", "pa12cf", "print", _crown_tray, infill=0.4, option="crown",
+         lay=(0, -90), supports="brim only", fit="Mirror pocket +0.2/0, cheeks parallel within 0.2",
+         bed="on its near edge, tray upright"),
 ]
 BY_NAME = {p.name: p for p in PARTS}
 

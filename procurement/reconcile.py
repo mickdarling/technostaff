@@ -114,14 +114,15 @@ def docs_rows() -> list[dict[str, str]]:
 def design() -> list[str]:
     """No orphans: every part of the staff is ordered, and everything ordered is a part of the staff."""
     needed, ordered = set(weights.to_order()), set(master.by_design())
+    crown = {r["id"] for r in weights.marked(weights.CROWN)}  # an option without order sheets: docs/OPEN_CROWN.md
     bad = [f"{k}: in the staff, but not on the shopping list" for k in sorted(needed - ordered)]
     bad += [f"{k}: on the shopping list, but not in the staff" for k in sorted(ordered - needed)]
     for r in weights.bom():
         k = r["id"]
-        skipped = k.startswith("alt_") or weights.is_foot(r) or k in NOT_ORDERED
+        skipped = k.startswith("alt_") or weights.is_foot(r) or k in NOT_ORDERED or k in crown
         if k not in needed and not skipped:
             bad.append(f"{k}: neither ordered nor explained")
-        if k in needed and k in NOT_ORDERED:
+        if k in needed and (k in NOT_ORDERED or k in crown):
             bad.append(f"{k}: explained as not ordered, but needed")
     return bad
 
