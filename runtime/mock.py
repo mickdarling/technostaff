@@ -25,6 +25,7 @@ from sim.vec import Rigid, Vec, along, azel, direction, dist, segment_distance, 
 
 from . import hal
 from .board import Board
+from .drives import SimulatedSteering
 
 HEAD_RADIUS = 0.12
 RING_LATENCY = 0.045  # exposure, readout, detection, tracking
@@ -79,6 +80,7 @@ class MockStaff:
     boot_ms: int = 400
     scene: Scene = field(default_factory=default_room)
     design: StaffParams = field(default_factory=StaffParams)  # as drawn. For the open crown: GEN1.params
+    steering: str = "sum"  # "program" turns the open crown's mirror with the motor drivers' own C: runtime/drives.py
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -91,6 +93,10 @@ class MockStaff:
         self.ms = 0
         self.az, self.el, self.goal, self.speed = 0.0, 0.1, (0.0, 0.1), 0.0
         self.stuck_axis = False
+        self.motors: SimulatedSteering | None = None
+        if self.steering == "program":
+            self.motors = SimulatedSteering((-0.3, 0.05), self.seed)
+            self.az, self.el = self.motors.beam
         self.blind = False
         self.miss_rate = 0.0
         self.shown: deque[tuple[float, hal.DrawList]] = deque(maxlen=8)  # type: ignore[name-defined]
@@ -110,8 +116,8 @@ class MockStaff:
         self.closest = math.inf  # least distance so far from a lit ray to the surface of a head
         self.checked_rays = 0
         self.devices = hal.Devices(
-            clock=self, projector=_Out(self), gimbal=_Gimbal(self), ring=_Ring(self),
-            beam_camera=_Beam(self), scanner=_Patterns(self), motion=_Motion(self),
+            clock=self, projector=_Out(self), gimbal=self.motors.gimbal if self.motors else _Gimbal(self),
+            ring=_Ring(self), beam_camera=_Beam(self), scanner=_Patterns(self), motion=_Motion(self),
             safety=_Port(self), thermometers=_Heat(self), fan=_Fan(self), tracker=_Tracker(self), wait=self.advance,
             simulated=True)
 
@@ -166,6 +172,11 @@ class MockStaff:
         return pan, self.goal[1] - self.el
 
     def _turn(self) -> None:
+        if self.motors:
+            self.motors.wait(1e-3)
+            was, (self.az, self.el) = (self.az, self.el), self.motors.beam
+            self.speed = 1e3 * math.hypot(self.az - was[0], self.el - was[1])
+            return
         if self.stuck_axis:
             self.speed = 0.0
             return

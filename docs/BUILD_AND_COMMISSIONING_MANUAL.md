@@ -236,7 +236,12 @@ Do them on the bench first, then again with everything in the shaft.
 | E20 | Interlock: last resort | Computer unplugged, resistor in place, key on run. Bridge both relay contacts, then the solid-state switch. From the second bridge to dead rails, by oscilloscope. Do they stay dead? Take both bridges out again. *Calculated: 214 ms or less. With both switches broken this is all that is left.* | 300 ms or less | yes |
 | E21 | Relay coil's kick | Oscilloscope on COIL_P. Armed, then stop pressed, ten times. Lowest voltage. *Calculated: -15 V. Without its clamp the coil strains the contacts and the controller's pin.* | -20 V or more | yes |
 | E22 | Only the key wakes it | Key off. A USB cable from a laptop into the controller for a minute. Is every other rail dead all the time? *The chip has to tell a power cut from a mere reset, by a register that was typed from the manual.* | yes | yes |
+| E23 | Steering: angle sensors | `python3 -m runtime steer`, first pan, then tilt, moving to and fro for ten minutes each. Bad readings, both together. *One in a million does no harm. The pan sensor is read on three wires, which its maker does not show.* | 12 readings or less | yes |
+| E24 | Steering: a move | The slowest of ten moves of 10° on each axis, with the mirror fitted, until it stands. *Simulated: 0.3 to 1.1 s. No figure of these motors has been measured.* | 1.5 s or less | yes |
+| E25 | Steering: lets go | Hold the mirror while it moves, five times on each axis. Then pull the sensor's plug, and the serial plug. Does the motor give up within a second every time, and stay off? | yes | yes |
 <!-- end -->
+
+**E23 to E25 come after the [bench steps of the motor drive](../firmware/motor_drive/README.md#on-the-bench).** Load each program onto its own board, mark the boards, and read the pins with an oscilloscope before a motor is connected.
 
 **E9 is the heart of the build.** The firmware has [a table of 32 faults](../firmware/interlock_mcu/README.md#faults). Cause every one that a hand can bring about: lift the cover, pull the filter, open a plug, tip the staff, stop the computer. A sound board cannot show two of them by itself: bridge the solid-state switch with a clip, then the relay's contact, and see that the staff refuses to arm. `CONFIG`, `CORRUPT` and `TICK` are inside the program, and only the tests on a computer cover them.
 
@@ -277,7 +282,7 @@ Write the highest reading, the date, the meter's serial number and its calibrati
 
 **Goal: a window on the wall that stays put.** Allow a day. The room should be dark, about 3 m from staff to wall.
 
-**The programs for this stage exist, but only on a simulated staff.** The drivers for the real cameras, motors and board still have to be written, as does the program that draws a scene ([issue list](ROADMAP_AND_ISSUES.md)). Until then this stage cannot start.
+**The programs for this stage exist, but only on a simulated staff.** The drivers for the real cameras and the projector still have to be written, as does the program that draws a scene ([issue list](ROADMAP_AND_ISSUES.md)). Until then this stage cannot start.
 
 1. `python3 -m runtime preflight` says whether today's staff may be used.
 2. `python3 -m runtime selftest` works every part once, laser off.

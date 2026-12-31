@@ -38,7 +38,7 @@ PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHT
          "docs/BUILD_AND_COMMISSIONING_MANUAL.md", "docs/ROADMAP_AND_ISSUES.md",
          *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "manufacturing").glob("*.md")),
          "hardware/electrical/pcb_spec.md",
-         "firmware/interlock_mcu/README.md"]
+         "firmware/interlock_mcu/README.md", "firmware/motor_drive/README.md"]
 
 
 def anchors(text):

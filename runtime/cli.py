@@ -7,8 +7,9 @@
     bench-protocol  the hand tests: list them, record results, write the page
     mindscope       the operator's screen in a browser (http://127.0.0.1:8765)
     watch-board     reads a REAL interlock board through a serial adapter, for the electrical bench tests
+    steer           moves one REAL motor through a serial adapter, for the bench tests of the steering
 
-``watch-board`` is the only command that talks to hardware. There are no other drivers yet, so the rest use the
+``watch-board`` and ``steer`` are the only commands that talk to hardware. All the rest use the
 simulated staff and say so.
 """
 from __future__ import annotations
@@ -196,6 +197,21 @@ def watch_board(args: argparse.Namespace) -> int:
         return 1
 
 
+def steer(args: argparse.Namespace) -> int:
+    from .serial_line import SerialLine
+    from .steer import steer as run
+
+    print("THE MOTOR WILL MOVE. Laser unplugged, supply limited to 1 A, fingers out of the head.", file=sys.stderr)
+    try:
+        with SerialLine(args.port) as line:
+            return run(line, args.axis, args.to * args.times, args.middle, args.free, args.hold, args.seconds, args.log)
+    except KeyboardInterrupt:
+        return 0
+    except (OSError, ValueError) as e:
+        print(f"cannot go on: {e}")
+        return 1
+
+
 def mirror_watch(args: argparse.Namespace) -> int:
     from . import mirror_watch as watch
     print("\n".join(watch.report(args.tries)))
@@ -240,10 +256,21 @@ def main(argv: list[str] | None = None) -> int:
                    "it shares, usually /dev/shm/technostaff-heartbeat")
     p.add_argument("--seconds", type=float, help="stop by itself")
     p.set_defaults(do=watch_board)
+    p = sub.add_parser("steer", help="move one REAL motor on the bench, and time it")
+    p.add_argument("port", help="the serial adapter on the motor driver")
+    p.add_argument("--axis", choices=("pan", "tilt"), required=True)
+    p.add_argument("--to", type=float, nargs="+", default=[0.0], metavar="DEG", help="places, in degrees of the shaft")
+    p.add_argument("--times", type=int, default=1, help="go through the places so many times")
+    p.add_argument("--middle", type=int, default=0, help="what the sensor says in the middle; --free finds it")
+    p.add_argument("--free", action="store_true", help="hold nothing: turn it by hand from stop to stop")
+    p.add_argument("--hold", type=float, default=1.0, help="seconds to stand at each place")
+    p.add_argument("--seconds", type=float, default=20.0, help="time to turn it by hand")
+    p.add_argument("--log", type=Path, help="write every report to this file")
+    p.set_defaults(do=steer)
     p = sub.add_parser("mirror-watch", help="break a steered mirror in every way, and time the interlock")
     p.add_argument("--tries", type=int, default=10, help="of each failure, every time at another moment")
     p.set_defaults(do=mirror_watch)
     args = parser.parse_args(argv)
-    if args.command not in ("bench-protocol", "watch-board"):
+    if args.command not in ("bench-protocol", "watch-board", "steer"):
         print(SIMULATED, file=sys.stderr)
     return args.do(args)

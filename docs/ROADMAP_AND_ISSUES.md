@@ -6,8 +6,8 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 19 | — |
-| [2 Bench gates](#2-bench-gates) | 25 | Mick orders wave 1 |
+| [1 Solved](#1-solved) | 20 | — |
+| [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
@@ -60,6 +60,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#65](https://github.com/mickdarling/technostaff/issues/65) | The relay coil's current had nowhere to go when the stop button or the key opened | A clamp across the coil, for both ways, and a diode. To be measured in step E21 |
 | [#66](https://github.com/mickdarling/technostaff/issues/66) | The open crown's mirror could be turned round and round until its wires tear | A lug on the yoke and one under the hub stop it after 350°. The program turns round 2° before that |
 | [#67](https://github.com/mickdarling/technostaff/issues/67) | Rubber seals in the steering bearings would drag more than the motor pushes | All three sizes now have metal shields |
+| [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first only raises a warning. One line in the [program](../firmware/motor_drive/README.md) switches the pull-downs off |
 
 ## 2 Bench gates
 
@@ -94,7 +95,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 | [#26](https://github.com/mickdarling/technostaff/issues/26) | The controller's own code has never run on the chip | The logic is tested; the registers, seven solder bridges and the timing are not |
 | [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | Written: a small real-time program that answers in its place. It has never run on the staff's computer |
 | [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | 12° for 100 ms cuts the laser; a walking stick swings more than that |
-| [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers have no program yet, and one encoder comes only from marketplaces | Pan and tilt on two B-G431B-ESC1 boards; pan encoder on three wires; tilt encoder MT6835 from eBay |
+| [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers' program has never turned a motor, and one encoder comes only from marketplaces | [Written](../firmware/motor_drive/README.md), and tested on simulated motors and a simulated chip. Tilt encoder MT6835 from eBay |
 | [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |
 | [#31](https://github.com/mickdarling/technostaff/issues/31) | Four-camera kit on a CM5, over HDMI adapters, is not confirmed | Arducam B0267, $309, 0.85 m from the computer |
 | [#32](https://github.com/mickdarling/technostaff/issues/32) | The lamps in the ring need their own eye-safety sum | Summed: stuck on, they give 35% of the limit at 10 cm. Left to do: measure it |
@@ -105,9 +106,8 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 | Issue | Problem | In a line |
 |---|---|---|
 | [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window |
-| [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, motors, projector output, distance sensors, power monitor |
+| [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, projector output, distance sensors, power monitor. The [motors](../runtime/drives.py) are done |
 | [#68](https://github.com/mickdarling/technostaff/issues/68) | The tilt encoder leaves the factory with one pulse a turn | It has to be programmed on the bench, before it is built in |
-| [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first can be lived with. The second needs one line in the program |
 | [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | Python needs about 25 ms for one picture; one is due every 16.7 ms. No scene program exists |
 
 ## 3 Design work left

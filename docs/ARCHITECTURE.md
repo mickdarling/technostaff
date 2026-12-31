@@ -355,6 +355,8 @@ The mirror's 10 mm offset leaves it slightly out of balance: 5 mN·m with the ca
 
 **No rubber seals near these motors.** The bearings on both axes are shielded with metal (ZZ). Rubber seals (2RS) on the pan bearings would drag with over 200 mN·m by [SKF's sum](https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7), four times what the motor is counted on for here. The first parts list had them.
 
+**The [program for both motors](../firmware/motor_drive/README.md) is written** and runs on simulated motors, from half to twice as strong as assumed. Its figures are for the [crown that stands still](OPEN_CROWN.md). The head that turns as a whole is much heavier and needs its own.
+
 ### 5.4 Sway
 
 The picture does not need moving parts to stay still. When the staff leans, only the warp changes. A gyro supplies fast motion, the ring camera supplies slow truth, and the estimate is projected forward to when the light leaves (section 6.7).

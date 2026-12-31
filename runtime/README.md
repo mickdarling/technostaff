@@ -12,6 +12,7 @@ python3 -m runtime run-mock --seconds 5        a reader and a walker in the room
 python3 -m runtime bench-protocol              the hand tests with their pass marks
 python3 -m runtime mindscope                   the operator's screen
 python3 -m runtime watch-board /dev/ttyUSB0    shows what a real interlock board thinks
+python3 -m runtime steer /dev/ttyUSB0 --axis pan --to 10 -10    moves one real motor on the bench, and times it
 python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
 ```
@@ -27,6 +28,7 @@ projector does not turn.
 | `board.py`, `firmware.py` | The simulated interlock board. It runs the real C program from `firmware/interlock_mcu` |
 | `link.py` | Messages between the computer and the board |
 | `serial_line.py` | The real serial port, and the bench tool that watches the board through it |
+| `drives.py`, `steer.py` | The [two motor drivers](../firmware/motor_drive/README.md): the real driver behind `hal.Gimbal`, both boards on simulated motors, and the bench tool |
 | `heartbeat.py`, `heartbeat_c/` | A small C program that answers the board while the main loop is busy, and the memory they share |
 | `system.py` | The main loop: answers the board every 5 ms, makes a picture 60 times a second, looks at heat and battery 10 times a second |
 | `projection_engine.py` | Sway correction, the view for each person or for a film camera, sharing the wall between people, dark masks round heads |

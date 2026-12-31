@@ -209,6 +209,14 @@ def _steps() -> list[Step]:
     add("E22", 2, "Only the key wakes it", "Key off. A USB cable from a laptop into the controller for a "
         "minute. Is every other rail dead all the time?", "confirm", why="the chip has to tell a power cut "
         "from a mere reset, by a register that was typed from the manual")
+    add("E23", 2, "Steering: angle sensors", "`python3 -m runtime steer`, first pan, then tilt, moving to and fro "
+        "for ten minutes each. Bad readings, both together.", "number", "readings", None, 12, why="one in a "
+        "million does no harm. The pan sensor is read on three wires, which its maker does not show")
+    add("E24", 2, "Steering: a move", "The slowest of ten moves of 10° on each axis, with the mirror fitted, until it "
+        "stands.", "number", "s", None, 1.5, why="simulated: 0.3 to 1.1 s. No figure of these motors has been measured")
+    add("E25", 2, "Steering: lets go", "Hold the mirror while it moves, five times on each axis. Then pull the "
+        "sensor's plug, and the serial plug. Does the motor give up within a second every time, and stay off?",
+        "confirm")
     # --- 3: first light -----------------------------------------------------------------------------------------------
     add("L1", 3, "Everything above, today", "Stop button, cover and key tried again with the projector "
         "still unplugged.", "confirm")

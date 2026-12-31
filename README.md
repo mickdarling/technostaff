@@ -67,6 +67,7 @@ And to build it:
 | [manufacturing/](manufacturing/cnc_rfq_package.md) | What to send to the shops: [machined parts](manufacturing/cnc_rfq_package.md), [carbon tube](manufacturing/cfrp_tube_and_galvanic_spec.md), [printed parts](manufacturing/3d_print_sls_package.md), [optics](manufacturing/optics_and_filter_spec.md) |
 | [firmware/interlock_mcu/](firmware/interlock_mcu/README.md) | The program that may cut the laser, and its 32 faults |
 | [firmware/ring_node/](firmware/ring_node/README.md) | The program in the camera ring: distance sensors, motion sensor, infrared lamps |
+| [firmware/motor_drive/](firmware/motor_drive/README.md) | The program that turns and tips the mirror |
 | [runtime/](runtime/README.md) and [docs/MINDSCOPE.md](docs/MINDSCOPE.md) | The program on the staff's computer, and the operator's screen |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
