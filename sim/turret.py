@@ -229,6 +229,17 @@ DETENT_R = 0.024
 INDEX_LOOKS = 1 / 60  # s, one check that the picture is where it should be
 
 
+def rubber_drag(bore: float, outside: float) -> float:
+    """N m: what two rubber seals (2RS) add to a ball bearing's friction, by SKF's sum for its own RS1 seals.
+
+    They rub on a circle a little wider than the bore, in mm; the bore itself is taken, so it is at least this
+    much. Metal shields (ZZ) touch nothing and add nothing. https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7
+    """
+    if outside > 62.0:
+        raise ValueError("the constants are for bearings up to 62 mm across")
+    return 1e-3 * (0.023 * bore**2.25 + 2.0)
+
+
 def carrier_inertia() -> float:
     return CARRIER_KG * CARRIER_R**2
 

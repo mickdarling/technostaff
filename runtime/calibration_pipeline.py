@@ -114,7 +114,7 @@ def scan(run: Runtime, poses: Iterable[Pose] = FULL, progress: Callable[[int, in
     for n, pose in enumerate(poses, 1):
         az, el = pose.pan, 2 * pose.beta + math.pi / 2
         run.devices.gimbal.move(az, el)
-        if not run.run_until(lambda: run.devices.gimbal.read().settled, 4.0):
+        if not run.run_until(lambda: run.devices.gimbal.read().settled, 6.0):  # it may have to go the long way round
             raise CalibrationError(f"the head did not reach direction {n} of {len(poses)}")
         run.run_for(each)
         if not run.lit and not run.run_until(lambda: run.lit, 5.0):

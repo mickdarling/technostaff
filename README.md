@@ -133,7 +133,7 @@ And from the crown that stands still:
 
 ![The open crown taken apart on the left, and throwing a picture on the right](cad/renders/open_crown.png)
 
-- **The outside of the head need not turn.** One mirror of 80 × 60 mm hangs inside four steel fins, 2 mm thick, and 160 g turn instead of 949 g.
+- **The outside of the head need not turn.** One mirror of 80 × 60 mm hangs inside four steel fins, 2 mm thick, and 161 g turn instead of 949 g.
 - **The fins cost 4% of the light on average.** Pointed at the corners of the room, they leave the middle of all four walls clear. Toward a corner, one casts a hard black bar.
 - **The price is the picture on the side walls,** 23° wide there and not 39°, because the picture rolls as the mirror turns.
 

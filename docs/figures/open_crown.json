@@ -224,48 +224,48 @@
   "sheet": {
     "1.5 mm stainless steel 304": {
       "lost": 0.03777,
-      "sway_hz": 126.2,
-      "twist_hz": 29.4,
+      "sway_hz": 126.1,
+      "twist_hz": 29.38,
       "pinch_mm": 1.15,
       "pinch_yield": 0.8149,
       "grams": 106.3
     },
     "2 mm stainless steel 304": {
       "lost": 0.04192,
-      "sway_hz": 144.7,
-      "twist_hz": 44.99,
+      "sway_hz": 144.6,
+      "twist_hz": 44.97,
       "pinch_mm": 0.4924,
       "pinch_yield": 0.4653,
       "grams": 140.6
     },
     "3 mm stainless steel 304": {
       "lost": 0.05021,
-      "sway_hz": 175.5,
-      "twist_hz": 81.66,
+      "sway_hz": 175.3,
+      "twist_hz": 81.61,
       "pinch_mm": 0.1504,
       "pinch_yield": 0.2132,
       "grams": 207.7
     },
     "2 mm aluminium 6061-T6": {
       "lost": 0.04192,
-      "sway_hz": 86.51,
-      "twist_hz": 26.9,
+      "sway_hz": 86.46,
+      "twist_hz": 26.89,
       "pinch_mm": 1.377,
       "pinch_yield": 0.3624,
       "grams": 47.47
     },
     "3 mm aluminium 6061-T6": {
       "lost": 0.05021,
-      "sway_hz": 104.9,
-      "twist_hz": 48.82,
+      "sway_hz": 104.8,
+      "twist_hz": 48.8,
       "pinch_mm": 0.4207,
       "pinch_yield": 0.1661,
       "grams": 70.11
     },
     "4 mm aluminium 6061-T6": {
       "lost": 0.05849,
-      "sway_hz": 120.5,
-      "twist_hz": 74.23,
+      "sway_hz": 120.4,
+      "twist_hz": 74.19,
       "pinch_mm": 0.1831,
       "pinch_yield": 0.09639,
       "grams": 92.02
@@ -273,10 +273,10 @@
   },
   "frame": {
     "grab_n": 107.5,
-    "load_kg": 0.854,
+    "load_kg": 0.855,
     "sensors_kg": 0.3,
-    "sway_hz": 144.7,
-    "twist_hz": 44.99,
+    "sway_hz": 144.6,
+    "twist_hz": 44.97,
     "push_100N": [
       0.1417,
       0.251
@@ -285,7 +285,7 @@
       0.4924,
       0.4653
     ],
-    "fall": 170.5,
+    "fall": 170.7,
     "fins_g": 140.6
   },
   "ribbons": {

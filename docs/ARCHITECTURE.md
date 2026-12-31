@@ -353,6 +353,8 @@ The bare shaft rings at about 8 Hz with the head on top. Rubber pads at the foot
 
 The mirror's 10 mm offset leaves it slightly out of balance: 5 mN·m with the carrier included. That is under a tenth of the motor's rated torque, and heating goes with the square, so it costs well under 1% of the motor's rated heat. A counterweight was drawn and removed again. It added weight at the very top of the staff to solve a problem that is not there.
 
+**No rubber seals near these motors.** The bearings on both axes are shielded with metal (ZZ). Rubber seals (2RS) on the pan bearings would drag with over 200 mN·m by [SKF's sum](https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7), four times what the motor is counted on for here. The first parts list had them.
+
 ### 5.4 Sway
 
 The picture does not need moving parts to stay still. When the staff leans, only the warp changes. A gyro supplies fast motion, the ring camera supplies slow truth, and the estimate is projected forward to when the light leaves (section 6.7).
@@ -613,7 +615,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 11 | 110 |
 | [OSH Cut](../procurement/orders/wave2/osh-cut.md) | 1 | 95 |
 | [SendCutSend](../procurement/orders/wave2/sendcutsend.md) | 1 | 72 |
-| [Zoro](../procurement/orders/wave2/zoro.md) | 5 | 68 |
+| [Zoro](../procurement/orders/wave2/zoro.md) | 5 | 61 |
 | [Ellsworth Adhesives](../procurement/orders/wave2/ellsworth-adhesives.md) | 1 | 60 |
 | [Edmund Optics](../procurement/orders/wave2/edmund-optics.md) | 1 | 55 |
 | [Frame Destination](../procurement/orders/wave2/frame-destination.md) | 1 | 54 |
@@ -646,8 +648,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,484** |
-| **With 20% contingency** |  | **6,580** |
+| **Total** |  | **5,477** |
+| **With 20% contingency** |  | **6,570** |
 <!-- end -->
 
 On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.

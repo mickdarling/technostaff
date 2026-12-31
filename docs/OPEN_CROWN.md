@@ -9,7 +9,7 @@
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 28 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
-- **It costs no weight, and $39.** The new head weighs 1,238 g and today's 1,287 g, for $562 against $523. Only 160 g turn, not 949 g.
+- **It costs no weight, and $42.** The new head weighs 1,240 g and today's 1,287 g, for $562 against $520. Only 161 g turn, not 949 g.
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
@@ -79,8 +79,8 @@ A picture that sweeps round the room will show each bar as it passes.
 |---|---|---|---|---|---|---|
 | 1.5 mm stainless steel 304 | 3.8% | 29 | 126 | 1.1 | 81% | 106 |
 | **2 mm stainless steel 304** | 4.2% | 45 | 145 | 0.5 | 47% | 141 |
-| 3 mm stainless steel 304 | 5.0% | 82 | 176 | 0.2 | 21% | 208 |
-| 2 mm aluminium 6061-T6 | 4.2% | 27 | 87 | 1.4 | 36% | 47 |
+| 3 mm stainless steel 304 | 5.0% | 82 | 175 | 0.2 | 21% | 208 |
+| 2 mm aluminium 6061-T6 | 4.2% | 27 | 86 | 1.4 | 36% | 47 |
 | 3 mm aluminium 6061-T6 | 5.0% | 49 | 105 | 0.4 | 17% | 70 |
 | 4 mm aluminium 6061-T6 | 5.8% | 74 | 120 | 0.2 | 10% | 92 |
 
@@ -136,9 +136,12 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 - **80 × 60 × 3 mm, corners cut by 14 mm.** With square corners its tray would hit the fins. No shop has it in stock. [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) cuts 3 mm glass to size within 1.6 mm. Ask whether they cut corners, and how flat the glass is.
 - **It hangs from the hub under the deck.** The motor that turns it sits in the hub, the one that tilts it on the yoke. Nothing stands between projector and mirror.
 - **A thin bearing round the motor takes the knocks,** the same size as one that today's head uses. If the motor's screws let go, it still holds the mirror.
+- **That bearing must be a ZZ, with metal shields.** The parts list had a 2RS, with rubber seals. By [SKF's sum](https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7) those drag with at least 122 mN·m, and the motor has about 50 to give: the mirror might never have turned. Corrected in every list. The shielded one costs the same.
 - **The yoke passes the fins with 2.2 mm to spare.** A bent fin will touch it. Turn the mirror by hand after every knock.
 - **The mirror is not balanced about the staff's axis.** Upright, that does not matter. With the staff leaning 30° it asks 12 mN·m of the motor, about a fifth of what it can give.
-- **Only the tilt motor's eight wires have to turn.** They hang loose in the hollow shaft of the pan motor, 3.4 mm thick in a hole of [8.6 mm](https://shop.iflight.com/gimbal-motors-cat44/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155), and twist by 200° each way. That takes up 0.4 mm of their length. Today three ribbons turn, with HDMI and the laser's supply in them.
+- **Only the tilt motor's eight wires have to turn.** They hang loose in the hollow shaft of the pan motor, 3.4 mm thick in a hole of [8.6 mm](https://shop.iflight.com/gimbal-motors-cat44/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155), and twist by 175° each way. That takes up 0.3 mm of their length. Today three ribbons turn, with HDMI and the laser's supply in them.
+- **It turns most of a circle, and then it stops.** A lug on the yoke meets one under the hub after 175° to either side. Without them, anybody turning the mirror by hand could wind those wires up until they tear, and the motor's angle sensor, which starts again after every turn, would not know. The program itself stops 2° earlier.
+- **The stop is behind the rear right fin,** where a picture is spoilt anyway. Every spot in the room can still be lit. Close to that one fin, a spot has 3° of clean picture beside it instead of 5°. From one side of the stop to the other the mirror goes the long way round, close to 4 seconds.
 - **Look into the motor when it arrives.** Its page does not say whether the angle sensor's case leaves that hole open. If not, the wires need a flat spiral in the hub.
 
 ---
@@ -200,8 +203,8 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,539 |
-| **Open crown**, nothing on its deck | 1,238 | 4.31 | 0.96 | 5 | 1.53 | 5,578 |
+| Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,534 |
+| **Open crown**, nothing on its deck | 1,240 | 4.31 | 0.96 | 5 | 1.53 | 5,576 |
 <!-- end -->
 
 <!-- table: crown parts -->
@@ -212,16 +215,16 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 | Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.4 | 75.4 x 75.4 x 59 | Also the projector's heat path |
 | Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
 | Fin, 2 mm stainless | 4 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges and countersink two holes at home. Order six: they bend first |
-| Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 99.2 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
+| Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 100.6 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
 | Sensor deck | 1 | Machine shop, by quote | 70.00 ᵉ | 142.6 | 150 x 150 x 8 | Turned from 6061 plate, drilled, tapped, anodised |
 | Camera post for the deck | 2 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 2.8 | 30 x 32 x 11.4 | For a 25 mm board camera |
-| Yoke | 1 | [JLC3DP](https://jlc3dp.com/) | 12.00 ᵉ | 35.1 | 48 x 98.7 x 90 | One piece: both arms and the seat of the thin bearing |
+| Yoke | 1 | [JLC3DP](https://jlc3dp.com/) | 12.00 ᵉ | 35.5 | 48 x 98.7 x 90 | One piece: both arms and the seat of the thin bearing |
 | Mirror tray | 1 | [JLC3DP](https://jlc3dp.com/) | 8.00 ᵉ | 21.1 | 33 x 72.9 x 83.1 |  |
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
 | Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Not laid out yet |
 | 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
 | Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.25 | — |  |
-| **Total** |  |  | **562** | **950** |  |  |
+| **Total** |  |  | **562** | **952** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
@@ -267,14 +270,14 @@ Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place
 3. **Cradle.** Projector, clamp bars and video board as in today's head. The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
 4. **Neck.** Ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
 5. **Fins.** Ribbon W, yellow ends, comes out of the slit at the front left and lies flat on that fin. Black film over both faces of all four.
-6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
+6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Turn the yoke half way between its two stops: the mirror then faces the front left fin. Now its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
 7. **Join.** Hub on the fins, ribbon W into the crown board, then mirror and deck.
 
 Then try these, together with the manual's own tests:
 
 | Step | Try | Pass mark |
 |---|---|---|
-| C1 | Turn the mirror by hand from stop to stop, ten times. Look at the wires in the motor and at the gap to each fin | Nothing catches, and 2 mm of air at every fin |
+| C1 | Turn the mirror by hand from stop to stop, ten times. Look at the wires in the motor and at the gap to each fin | It stops on both sides of the rear right fin. Nothing catches, and 2 mm of air at every fin |
 | C2 | Armed, with a resistor in the projector's place: lift the lid slowly, with a ruler beside it | Off before the lid has risen 7 mm |
 | C3 | Pull ribbon W while armed | The motors stop. The supply on the resistor does not change |
 | C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |

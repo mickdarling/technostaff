@@ -24,7 +24,7 @@ module yoke_bearing_arm() {
         for (x = [-9, 9]) translate([x, -55.5, -1]) hole(4.0, 8);
         translate([0, -inner + 1, axis_h]) rotate([90, 0, 0]) {
             hole(13, arm_t + 2);
-            hole(16, 1 + 5.2);                     // 688-2RS
+            hole(16, 1 + 5.2);                     // 688ZZ
             // Hard stops: the lug runs in this groove and no further.
             sector(9.6, 13.4, 1 + 2.4, 90 - stop_b, 90 - stop_a);
         }

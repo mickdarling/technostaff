@@ -8,9 +8,9 @@
 | Wave | What | Parts of the staff, $ | Test gear, $ | Shipping, duty, tax, $ | Reserve, $ | **Budget, $** | Tools if you have none, $ | Optional, $ | Slowest line |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,043 | 1,779 | 560 | 420 | **3,800** | 729 | 302 | 1-17 weeks |
-| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,722 | 147 | 570 | 570 | **4,010** | 250 | 0 | 3-6 weeks |
+| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,715 | 147 | 570 | 570 | **4,000** | 250 | 0 | 3-6 weeks |
 | [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,581 | 35 | 520 | 520 | **3,660** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,346** | **1,961** | **1,650** | **1,510** | **11,470** | **1,116** | **760** |  |
+|  | **Together** | **6,339** | **1,961** | **1,650** | **1,510** | **11,460** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -97,7 +97,7 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 | [JLC3DP](orders/wave2/jlc3dp.md) | 11 | 109.61 | — | 1-2 weeks |
 | [OSH Cut](orders/wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
 | [SendCutSend](orders/wave2/sendcutsend.md) | 1 | 72.00 | — | 1-2 weeks |
-| [Zoro](orders/wave2/zoro.md) | 5 | 68.09 | — | 1-2 weeks |
+| [Zoro](orders/wave2/zoro.md) | 5 | 60.87 | — | 1-2 weeks |
 | [Ellsworth Adhesives](orders/wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
 | [Edmund Optics](orders/wave2/edmund-optics.md) | 1 | 55.00 | — | 1-2 weeks |
 | [Frame Destination](orders/wave2/frame-destination.md) | 1 | 54.22 | — | 1-2 weeks |
@@ -113,7 +113,7 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 | [Prusa Research](orders/wave2/prusa-research.md) | 1 | 10.99 | — | 1-2 weeks |
 | [US Plastic](orders/wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Printed at home](orders/wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **77** | **2,869.16** | **250.00** |  |
+| **Sum** | **77** | **2,861.94** | **250.00** |  |
 <!-- end -->
 
 Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need except STEP files, which this project cannot make: some shops will ask for them.
@@ -125,10 +125,10 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 <!-- table: crown -->
 |  | $ |
 | --- | ---: |
-| Waves 1 to 3, with today's head | 8,306.35 |
-| [Leave out](orders/crown/README.md#leave-out), 15 lines | −577.92 |
+| Waves 1 to 3, with today's head | 8,299.13 |
+| [Leave out](orders/crown/README.md#leave-out), 15 lines | −574.92 |
 | [Buy instead](orders/crown/README.md#buy), 23 lines | 585.78 |
-| **Waves 1 to 3, with the crown that stands still** | **8,314.21** |
+| **Waves 1 to 3, with the crown that stands still** | **8,309.99** |
 <!-- end -->
 
 **This can wait until the gate.** The bench rig is the same for both heads. Before wave 1, only the flat HDMI ribbon depends on the choice, $28. Shipping, duty and tax are not in this table.
@@ -300,9 +300,8 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | OMNI-BLOK holder with 3 A very-fast Nano2 451 fuse | 3 | 7.50 |
 | Step-down regulator, 5 V, 0.6 A, for the safety board | 1 | 6.95 |
 | Socket, JST GH, 4 ways, side entry | 23 | 6.90 |
-| Miniature bearing, 8 x 16 x 5, sealed | 1 | 5.15 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **491.48** |
+| **All spares, with the small ones** |  | **489.52** |
 <!-- end -->
 
 ## How this is kept right

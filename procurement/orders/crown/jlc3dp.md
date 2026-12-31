@@ -3,7 +3,7 @@
 **Nothing on this sheet has been ordered.** Only for the [crown that stands still](README.md), in place of today's head. After the bench rig has passed stage 0.
 
 - To order: **$123.00** for 6 lines. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 360 g, without packing.
+- Weight of the staff's own parts on this sheet: 362 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
 - Upload the STL files named below, with the parts of wave 2 that stay. What to ream and which inserts go in: the crown's [print schedule](../../../manufacturing/crown_print_schedule.csv).

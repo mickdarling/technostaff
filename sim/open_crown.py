@@ -107,6 +107,25 @@ class Crown:
     first: float = 45.0  # azimuth of the first fin, degrees
     fin: Fin = field(default_factory=Fin)
     turning: bool = False  # the projector turns with the mirror, inside the still crown
+    stop: float = 225.0  # behind a rear fin, two lugs meet: the mirror cannot face this way, nor go on past it
+    stop_half: float = 7.0  # degrees to each side that it keeps clear of; the lugs touch at 5
+
+    @property
+    def swing(self) -> tuple[float, float]:
+        """The two ends of the mirror's travel, in degrees. Its middle is where the tilt motor's wires hang straight."""
+        return self.stop + self.stop_half - 360.0, self.stop - self.stop_half
+
+    def reach(self, azimuth: float, now: float | None = None) -> float:
+        """Where the mirror goes, in radians within its travel, to face ``azimuth``: there, or as near as it can.
+
+        Behind the stop both ends are near. ``now`` is where it stands: it then stays on its side."""
+        low, high = (math.radians(e) for e in self.swing)
+        turned = (azimuth - low) % math.tau
+        if turned <= high - low:
+            return low + turned
+        if now is not None:
+            return high if now > 0.5 * (low + high) else low
+        return high if turned - (high - low) < math.tau - turned else low
 
     @property
     def azimuths(self) -> tuple[float, ...]:
@@ -243,10 +262,16 @@ def look_round(crown: Crown, room: float, distance: float = 3000.0, step: float 
     best = {"pan": 0.0, "clean": 0.0}
     for k in range(-round(20.0 / step), round(20.0 / step) + 1):
         pan = room + math.radians(k * step)
+        if not _faces(crown, pan):
+            continue
         at, lo, hi = _view(crown, pan, spot)
         if math.degrees(min(at - lo, hi - at)) >= inside and math.degrees(hi - lo) > best["clean"]:
             best = {"pan": math.degrees(math.remainder(pan - room, math.tau)), "clean": math.degrees(hi - lo)}
     return best
+
+
+def _faces(crown: Crown, pan: float) -> bool:
+    return abs(math.remainder(pan - crown.reach(pan), math.tau)) < 1e-9
 
 
 @lru_cache(maxsize=2048)
@@ -254,12 +279,14 @@ def step_aside(crown: Crown, room_deg: float, distance: float = 3000.0, want: fl
     """How far to turn the mirror away from the direction ``room_deg``, in degrees, so that no fin spoils the view.
 
     The smallest turn that leaves ``want`` degrees of clean picture on both sides of the spot, or, close to a fin,
-    the turn that leaves most.
+    the turn that leaves most. Never a turn that the stop does not allow.
     """
     room = math.radians(room_deg)
     spot = (distance * math.cos(room), distance * math.sin(room))
     best, turn = -1.0, 0.0
     for k in sorted(range(-round(20.0 / step), round(20.0 / step) + 1), key=abs):
+        if not _faces(crown, room + math.radians(k * step)):
+            continue
         at, lo, hi = _view(crown, room + math.radians(k * step), spot)
         clear = min(want, math.degrees(min(at - lo, hi - at)))
         if clear > best + 1e-9:
@@ -372,7 +399,7 @@ def k_mirror_fits(proj: Projector = Projector()) -> tuple[float, float]:
 # --- does it hold still? -----------------------------------------------------------------------------------------
 
 DECK = {  # kg, everything the fins carry, from the CAD model and docs/bom.csv
-    "hub and deck": 0.242, "pan motor and encoder": 0.072, "thin bearing": 0.038, "tilt motor": 0.064,
+    "hub and deck": 0.243, "pan motor and encoder": 0.072, "thin bearing": 0.038, "tilt motor": 0.064,
     "yoke, mirror tray and their small parts": 0.065, "mirror": 0.033, "motor drivers": 0.020,
     "cables, posts and screws": 0.020,
 }

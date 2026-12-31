@@ -6,8 +6,8 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 17 | — |
-| [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
+| [1 Solved](#1-solved) | 19 | — |
+| [2 Bench gates](#2-bench-gates) | 25 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
@@ -58,6 +58,8 @@ These can be closed once the commits are on `main` at GitHub.
 | [#64](https://github.com/mickdarling/technostaff/issues/64) | Two tapped holes of the projector cradle ran into each other | The filter holder's screw moved by 4.6 mm. A test now looks for this in every machined part |
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board could not do | The key only starts the staff, and the controller can end it, even with both laser switches broken. Charging is measured. A welded *arm* contact is [lived with in Gen 1](ELECTRICAL_AND_HARNESS.md#1-the-laser-chain), by decision |
 | [#65](https://github.com/mickdarling/technostaff/issues/65) | The relay coil's current had nowhere to go when the stop button or the key opened | A clamp across the coil, for both ways, and a diode. To be measured in step E21 |
+| [#66](https://github.com/mickdarling/technostaff/issues/66) | The open crown's mirror could be turned round and round until its wires tear | A lug on the yoke and one under the hub stop it after 350°. The program turns round 2° before that |
+| [#67](https://github.com/mickdarling/technostaff/issues/67) | Rubber seals in the steering bearings would drag more than the motor pushes | All three sizes now have metal shields |
 
 ## 2 Bench gates
 
@@ -104,6 +106,8 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 |---|---|---|
 | [#33](https://github.com/mickdarling/technostaff/issues/33) | Do the photodiodes see enough of the scan? | They watch a thin lit strip at the picture's edge, by scattered light under the window |
 | [#34](https://github.com/mickdarling/technostaff/issues/34) | Every driver behind `hal.py` except the serial line still has to be written | Cameras, motors, projector output, distance sensors, power monitor |
+| [#68](https://github.com/mickdarling/technostaff/issues/68) | The tilt encoder leaves the factory with one pulse a turn | It has to be programmed on the bench, before it is built in |
+| [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first can be lived with. The second needs one line in the program |
 | [#35](https://github.com/mickdarling/technostaff/issues/35) | The projection engine as a real-time program, and something to show | Python needs about 25 ms for one picture; one is due every 16.7 ms. No scene program exists |
 
 ## 3 Design work left

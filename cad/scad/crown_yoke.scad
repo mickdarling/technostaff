@@ -2,7 +2,8 @@
 //
 // One piece, so nothing has to be lined up. The disc is screwed to the motor's rotor from below;
 // the rim above it sits in the thin bearing. The tilt motor bolts to the arm on +y; the other arm
-// has the small bearing, the hard stops and the encoder, as in the turning head. The tilt motor's
+// has the small bearing, the hard stops and the encoder, as in the turning head. The lug on the bar
+// meets one under the hub, so nobody can wind the tilt motor's wires round and round. Those
 // wires go up through the middle. z = 0 is the tilt axis. Print it disc down, with support under
 // the ends of the bar.
 include <lib.scad>
@@ -16,6 +17,7 @@ half = 12;                              // of the bar
 bar_t = 4;
 disc = oc_rotor - 4;                    // underside of the disc
 low = disc - bar_t;
+rim = oc_brg_z + top_brg[2] + 1;
 lug_half = 6;                           // of the lug on the mirror's tray
 stop_a = (90 - tilt_stop_up) / 2 - lug_half;
 stop_b = (90 - tilt_stop_down) / 2 + lug_half;
@@ -33,11 +35,14 @@ module crown_yoke() {
         union() {
             translate([0, 0, 0]) rotate_extrude($fn = fn_big) polygon([
                 [0, disc - 0.5], [24, disc - 0.5], [24, oc_brg_z], [top_brg[0] / 2, oc_brg_z],
-                [top_brg[0] / 2, oc_brg_z + top_brg[2] + 1], [motor_d / 2 + 0.7, oc_brg_z + top_brg[2] + 1],
+                [top_brg[0] / 2, rim], [motor_d / 2 + 0.7, rim],
                 [motor_d / 2 + 0.7, oc_rotor], [0, oc_rotor]]);
             translate([-half, -free - free_t, low]) cube([2 * half, free + free_t + inner + arm_t, bar_t]);
             arm(inner, arm_t, arm_r);
             arm(-free - free_t, free_t, 17);
+            // Pan stop, over the motor's arm.
+            translate([0, 0, disc - 0.5])
+                sector(oc_stop_r[0], oc_stop_r[1], rim - disc + 0.5, 90 - oc_stop[1] / 2, 90 + oc_stop[1] / 2);
             // Corners between the bar and the arms.
             translate([-half, 0, 0]) rotate([90, 0, 90]) linear_extrude(2 * half) {
                 polygon([[inner - 9, low + 0.5], [inner + 0.5, low + 0.5], [inner + 0.5, low - 9]]);
@@ -54,7 +59,7 @@ module crown_yoke() {
         translate([0, inner - 1, 33]) rotate([-90, 0, 0]) rotate(90) slot(-7, 7, 10, arm_t + 2);
         translate([0, -free + 1, 0]) rotate([90, 0, 0]) {
             hole(13, free_t + 2);
-            hole(16, 1 + 5.2);                     // 688-2RS
+            hole(16, 1 + 5.2);                     // 688ZZ
             // Hard stops: the lug runs in this groove and no further.
             sector(9.6, 13.4, 1 + 2.4, 90 - stop_b, 90 - stop_a);
         }

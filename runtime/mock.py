@@ -15,6 +15,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from sim.calibration import random_build
+from sim.open_crown import GEN1 as CROWN
 from sim.room import Scene, default_room
 from sim.stabilize import Sway
 from sim.staff import Pose, RingCamera, Staff, StaffParams, aim, tilted, upright
@@ -109,9 +110,10 @@ class MockStaff:
         self.closest = math.inf  # least distance so far from a lit ray to the surface of a head
         self.checked_rays = 0
         self.devices = hal.Devices(
-            clock=self, projector=_Out(self), gimbal=_Gimbal(self), ring=_Ring(self), beam_camera=_Beam(self),
-            scanner=_Patterns(self), motion=_Motion(self), safety=_Port(self), thermometers=_Heat(self), fan=_Fan(self),
-            tracker=_Tracker(self), wait=self.advance, simulated=True)
+            clock=self, projector=_Out(self), gimbal=_Gimbal(self), ring=_Ring(self),
+            beam_camera=_Beam(self), scanner=_Patterns(self), motion=_Motion(self),
+            safety=_Port(self), thermometers=_Heat(self), fan=_Fan(self), tracker=_Tracker(self), wait=self.advance,
+            simulated=True)
 
     # --- time --------------------------------------------------------------------------------------------------
     def now(self) -> float:
@@ -155,11 +157,19 @@ class MockStaff:
         if self.shown and self.ms % 17 == 8:
             self._judge(t, heads)
 
+    def left(self) -> tuple[float, float]:
+        """How far pan and tilt still have to go. In the open crown the mirror's travel has two ends."""
+        pan = math.remainder(self.goal[0] - self.az, 2 * math.pi)
+        if self.design.fins:
+            at = CROWN.reach(self.az)
+            pan = CROWN.reach(self.goal[0], at) - at
+        return pan, self.goal[1] - self.el
+
     def _turn(self) -> None:
         if self.stuck_axis:
             self.speed = 0.0
             return
-        left = [math.remainder(self.goal[0] - self.az, 2 * math.pi), self.goal[1] - self.el]
+        left = self.left()
         far = max(abs(left[0]), abs(left[1]))
         top = min(math.radians(110), math.sqrt(2 * math.radians(1500) * far), self.speed + math.radians(1.5))
         self.speed = top if far > 1e-6 else 0.0
@@ -275,8 +285,7 @@ class _Gimbal(_Driver):
     def read(self) -> hal.Turned:
         s, step = self.staff, 2 * math.pi / 16384  # 14-bit encoders; tilt moves the beam twice as far
         az, el = round(s.az / step) * step, round(s.el / (2 * step)) * 2 * step
-        left = max(abs(math.remainder(s.goal[0] - s.az, 2 * math.pi)), abs(s.goal[1] - s.el))
-        return hal.Turned(az, el, s.speed, left < 1e-3)
+        return hal.Turned(az, el, s.speed, max(map(abs, s.left())) < 1e-3)
 
 
 class _Ring(_Driver):

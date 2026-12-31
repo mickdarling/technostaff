@@ -64,7 +64,8 @@ def test_it_turns_aside_only_near_a_fin():
     assert all(turns[wall] == 0.0 for wall in (0, 90, 180, 270))
     assert max(map(abs, turns.values())) < 20.0
     for deg, turn in turns.items():  # the crown is the same after half a turn, and so is the picture's frame
-        assert abs(turn) == abs(oc.step_aside(oc.GEN1, (deg + 180) % 360))
+        if min(abs(deg - 45), abs(deg - 225)) > 15:  # but only one fin has the mirror's stop behind it
+            assert abs(turn) == abs(oc.step_aside(oc.GEN1, (deg + 180) % 360))
 
 
 @pytest.mark.parametrize("distance", [1000.0, 3000.0, 6000.0])
@@ -72,10 +73,40 @@ def test_every_direction_gets_clean_picture_round_the_spot(distance):
     for deg in range(0, 360, 7):
         turn = oc.step_aside(oc.GEN1, deg, distance)
         optics = STILL.at(aim(math.radians(deg + turn), 0.0))
-        for beside in (-4.0, -2.0, 0.0, 2.0, 4.0):
+        near = 2.8 if abs(deg - 225) < 10 else 4.0  # the stop is behind this fin
+        for beside in (-near, -2.0, 0.0, 2.0, near):
             a = math.radians(deg + beside)
             u, v, _ = optics.project((1e-3 * distance * math.cos(a), 1e-3 * distance * math.sin(a), 1.65))
             assert 0.0 <= u <= 1280.0 and 0.0 <= v <= 720.0 and optics.trace(u, v) is not None, (deg, beside)
+
+
+def test_the_mirror_turns_most_of_a_circle_and_comes_back():
+    low, high = oc.GEN1.swing
+    assert (low, high) == (-128.0, 218.0) and 0.5 * (low + high) == oc.GEN1.first  # the wires hang straight there
+    for deg in range(-720, 720, 3):
+        at = math.degrees(oc.GEN1.reach(math.radians(deg)))
+        assert low - 1e-9 <= at <= high + 1e-9
+        off = abs(math.remainder(at - deg, 360.0))
+        assert off < 1e-6 or (off <= oc.GEN1.stop_half and at == pytest.approx(low if at < 0 else high))
+
+
+def test_the_long_way_round():
+    """From one side of the stop to the other the mirror goes back through the front, and arrives."""
+    s = hal.mock_staff(design=oc.GEN1.params)
+    g = s.devices.gimbal
+    g.move(math.radians(210.0), 0.0)
+    s.advance(4.0)
+    assert g.read().settled and math.degrees(s.az) == pytest.approx(210.0, abs=0.1)
+    g.move(math.radians(235.0), 0.0)
+    seen = []
+    while not seen or not g.read().settled:
+        s.advance(0.05)
+        seen.append(math.degrees(s.az))
+    assert min(abs(a - 45.0) for a in seen) < 6.0 and seen[-1] == pytest.approx(-125.0, abs=0.1)
+    assert 2.9 < 0.05 * len(seen) < 3.5
+    g.move(math.radians(225.0), 0.0)  # behind the fin: it stops short, and says that it is there
+    s.advance(0.5)
+    assert g.read().settled and math.degrees(s.az) == pytest.approx(-128.0, abs=0.1)
 
 
 def test_a_spot_behind_a_fin_is_lit():

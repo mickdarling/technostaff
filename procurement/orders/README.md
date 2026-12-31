@@ -44,7 +44,7 @@ After the bench rig has passed stage 0.
 | [JLC3DP](wave2/jlc3dp.md) | 11 | 109.61 | — | 1-2 weeks |
 | [OSH Cut](wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
 | [SendCutSend](wave2/sendcutsend.md) | 1 | 72.00 | — | 1-2 weeks |
-| [Zoro](wave2/zoro.md) | 5 | 68.09 | — | 1-2 weeks |
+| [Zoro](wave2/zoro.md) | 5 | 60.87 | — | 1-2 weeks |
 | [Ellsworth Adhesives](wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
 | [Edmund Optics](wave2/edmund-optics.md) | 1 | 55.00 | — | 1-2 weeks |
 | [Frame Destination](wave2/frame-destination.md) | 1 | 54.22 | — | 1-2 weeks |
@@ -60,7 +60,7 @@ After the bench rig has passed stage 0.
 | [Prusa Research](wave2/prusa-research.md) | 1 | 10.99 | — | 1-2 weeks |
 | [US Plastic](wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Printed at home](wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **77** | **2,869.16** | **250.00** |  |
+| **Sum** | **77** | **2,861.94** | **250.00** |  |
 
 ## Wave 3: electronics, battery, dock and harness
 

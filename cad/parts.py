@@ -914,12 +914,16 @@ def _crown_hub(p):
             Dim("A", (-p.top_brg[1] / 2, 0, p.seat + p.top_brg[2]), (p.top_brg[1] / 2, 0, p.seat + p.top_brg[2]), "h",
                 "top", "Ø{} +0.05/0, 6809 bearing"),
             Dim("A", (cup, 0, p.seat - 0.5), (r, 0, p.oc_hub_h), "v", "right"),
+            Note("bottom", at(0.5 * sum(p.oc_stop_r), p.oc_stop[0] + 90, p.stop_low), (18, 30),
+                 "pan stop, 5° wide"),
             Dim("A", (-r + 0.5, 0, 0), (-r, 0, p.oc_hub_h), "v", "left"),
         ),
         notes=("Four slots 12 × 2.8 at 45° for the fins' tabs, each with an ear and an M3 insert, and a hole Ø6.6 in "
                "the wall for the driver.",
-               "Four slots 3.2 wide for the motor: measure its bolt circle first.",
-               f"Two posts Ø6 × {p.oc_boss:g} with a blind hole Ø1.6 for the crown board, 31 × 19 apart.",
+               f"Pan stop: a lug from R{p.oc_stop_r[0]:g} to R{p.oc_stop_r[1]:g}, down to {-p.stop_low:g} below the "
+               "floor. The yoke's lug meets it after 175° each way.",
+               f"Two posts Ø6 × {p.oc_boss:g} with a blind hole Ø1.6 for the crown board, 31 × 19 apart. Four slots "
+               "3.2 wide for the motor: measure it first.",
                "Print a 10 mm test ring of the bearing seat first. Matt black underneath."))
 
 
@@ -968,6 +972,7 @@ def _crown_yoke(p):
             Hole("front", (0, far, 0), 13, (-34, 14), "Ø13, seat Ø16 +0.03/0 × 5.2 inside"),
             Hole("front", (11, far, -9), 1.7, (26, -6), "2 × Ø1.7, encoder board"),
             Dim("top", (-24, 0, p.oc_brg_z), (24, 0, p.oc_brg_z), "h", "bottom", "Ø{}"),
+            Note("top", (0, 0.5 * sum(p.oc_stop_r), p.rim), (24, 10), "pan stop, 5° wide"),
         ),
         notes=(f"Tilt axis {p.oc_rotor:.1f} below the rotor face, ±0.1. Stop groove 2.4 deep, 67°, as in the turning "
                "head.",

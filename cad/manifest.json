@@ -639,15 +639,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/crown_hub.stl",
-  "triangles": 5952,
+  "triangles": 5992,
   "size_mm": [
    150.0,
    150.0,
    45.5
   ],
-  "volume_cm3": 93.58,
-  "mass_g": 99.2,
-  "height_mm": 1743.6
+  "volume_cm3": 94.89,
+  "mass_g": 100.6,
+  "height_mm": 1743.4
  },
  "crown_deck": {
   "title": "Crown sensor deck",
@@ -687,15 +687,15 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/crown_yoke.stl",
-  "triangles": 4800,
+  "triangles": 4816,
   "size_mm": [
    48.0,
    98.7,
    90.0
   ],
-  "volume_cm3": 33.15,
-  "mass_g": 35.1,
-  "height_mm": 1693.4
+  "volume_cm3": 33.47,
+  "mass_g": 35.5,
+  "height_mm": 1693.7
  },
  "crown_tray": {
   "title": "Crown mirror tray",

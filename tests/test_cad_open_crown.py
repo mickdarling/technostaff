@@ -12,7 +12,9 @@ from cad import checks, fasteners, weights
 from cad import open_crown as crown
 from cad.parts import BY_NAME, PARTS
 from hardware.electrical import harness
+from procurement import master
 from sim import open_crown as study
+from sim import turret
 
 D = asm.dims("crown")
 PAGE = re.sub(r"[*`]", "", (Path(__file__).resolve().parent.parent / "docs/OPEN_CROWN.md").read_text(encoding="utf-8"))
@@ -153,6 +155,20 @@ def test_little_of_it_turns():
     assert lean < 0.25 * 60 and f"asks {lean:.0f} mN·m of the motor" in PAGE
 
 
+def test_no_bearing_drags_more_than_the_motor_pushes():
+    """Rubber seals would: 0.12 N m round the pan motor, and the motor has 0.05."""
+    lines = {x.part_id: x for x in master.lines()}
+    for part, size in (("top_bearing", D["top_brg"]), ("low_bearing", D["low_brg"])):
+        assert "ZZ" in lines[part].mpn and "shielded" in lines[part].description
+        assert turret.rubber_drag(*size[:2]) > 1.5 * turret.MOTOR
+    assert "ZZ" in lines["trunnion_bearing"].mpn
+    rubber = turret.rubber_drag(*D["top_brg"][:2])
+    assert f"at least {int(1e3 * rubber)} mN·m" in PAGE and f"about {1e3 * turret.MOTOR:.0f} to give" in PAGE
+    t = crown.turning()
+    lean = 1e-3 * t["grams"] * 9.81 * 1e-3 * t["off_mm"] * 0.5
+    assert turret.MOTOR > 1.5 * (turret.DRAG + lean + t["kg_m2"] * math.radians(1500.0))
+
+
 def test_the_study_carries_the_weights_of_the_parts():
     rows = {r["id"]: r["mass_g"] for r in weights.bom()}
     want = {"hub and deck": ("crown_hub", "crown_deck"), "pan motor and encoder": ("pan_motor",),
@@ -198,6 +214,18 @@ def test_page_quotes_weight_and_price():
     assert f"${ours:.0f} against ${theirs:.0f}" in PAGE
     made = [p for p in PARTS if p.option == "crown"]
     assert len(made) == 10 and {p.group for p in made} == {"j"}
+
+
+def test_nobody_can_wind_the_wires_up():
+    """One lug on the yoke and one under the hub: free as far as the program turns, caught 2 degrees after that."""
+    def grip(pan):
+        return asm.overlap(crown.place("crown_yoke", None, pan), crown.place("crown_hub"))
+    low, high = study.GEN1.swing
+    assert D["oc_stop"][0] == study.GEN1.stop and study.GEN1.stop_half == D["oc_stop"][1] + 2.0
+    assert all(grip(pan) == 0.0 for pan in (low, -90.0, 0.0, 45.0, 135.0, 180.0, high))
+    assert all(grip(pan) < 0.05 for pan in (low - 1.9, high + 1.9))
+    assert all(grip(pan) > 5.0 for pan in (low - 2.5, high + 2.5))
+    assert grip(study.GEN1.stop) > 150.0  # the whole of both faces
 
 
 def test_hard_stops_catch_the_mirror():

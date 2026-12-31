@@ -266,7 +266,8 @@ CROWN_CABLES: list[Cable] = [c for c in CABLES if c.id not in _R and c.id != "W2
     replace(_R["W25"], a=E("crown.J2", "gh", "drum"), b=E("tilt_driver.X1", "solder", "drum"), slack=90,
             strain="strapped to the hub with the driver"),
     replace(_R["W26"], a=E("tilt_driver.X1", "solder", "drum"), slack=120, strain="loose inside the hollow pan motor: it twists there "
-            "by 200 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare", note=""),
+            "by 175 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare and the mirror "
+            "half way between its stops, facing the front left fin", note=""),
     replace(_R["W27"], a=E("tilt_driver.X1", "solder", "drum"), slack=140, strain="with W26"),
     replace(_R["W24"], name="Deck camera", a=E("crown.J3", "gh", "drum"), b=E("beam_camera.X1", "camera plug", "deck"), slack=130,
             strain="through a slot in the deck; tie to the camera's post",
@@ -280,7 +281,7 @@ EMPTY = {  # sockets that nothing is plugged into, with the open crown
     "crown.J4": "free, for a sensor of your choice"}
 
 
-def twist_takes(degrees: float = 200.0) -> float:
+def twist_takes(degrees: float = 175.0) -> float:
     """Millimetres by which the tilt motor's bundle gets shorter when the mirror turns this far."""
     return math.hypot(TWIST, math.radians(degrees) * 0.5 * twisting()) - TWIST
 

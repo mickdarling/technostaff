@@ -3,8 +3,8 @@
 **Nothing here has been ordered.** These sheets are for the [open crown](../../../docs/OPEN_CROWN.md), with its four fins and one turning mirror. It takes the place of today's head. **Order one of them, not both.**
 
 - **Buy** what is on these sheets: $585.78, together with wave 2.
-- **Leave out** 15 lines of the other sheets: $577.92.
-- **You can decide late.** Only $28.00 of wave 1 depends on the head. The other $549.92 waits until the bench rig has passed.
+- **Leave out** 15 lines of the other sheets: $574.92.
+- **You can decide late.** Only $28.00 of wave 1 depends on the head. The other $546.92 waits until the bench rig has passed.
 
 ## Buy
 
@@ -49,8 +49,8 @@
 | First-surface mirror, enhanced aluminium, 75 x 75 x 3 mm | [Edmund Optics](../wave2/edmund-optics.md) | 2 | 55.00 | 75 x 75 mm does not turn between the fins |
 | Anti-reflection picture glass, 2.0 mm, 8 x 10 in | [Frame Destination](../wave2/frame-destination.md) | 2 | 54.22 | There is no window |
 | Cutting the glass to 95 x 186 mm and seaming its edges | [Local glazier](../wave2/local-glazier.md) | 2 | 15.00 | The same |
-| Thin bearing, 40 x 52 x 7, sealed | [Zoro](../wave2/zoro.md) | 2 | 10.95 | One thin bearing is enough |
-| **Sum** |  |  | **577.92** |  |
+| Thin bearing, 40 x 52 x 7, shielded | [Zoro](../wave2/zoro.md) | 2 | 7.95 | One thin bearing is enough |
+| **Sum** |  |  | **574.92** |  |
 
 **The filter holder stays.** The crown's lid takes its place in the staff, but the bench rig needs it.
 
