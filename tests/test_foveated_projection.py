@@ -476,6 +476,21 @@ def shown(scene, at, late_glass=None, **options):
     return r, r.frame(1.0, EYE, aim, glass=glass if late_glass is None else late_glass)
 
 
+def test_the_glass_rests_while_the_aim_trembles():
+    at = FRONT.point(0.5 * FRONT.width, 0.5 * FRONT.height)
+    far = dist(at, EYE)
+    places = [add(at, (far * math.tan(math.radians(a)), 0.0, 0.0)) for a in (0.0, 1.0, -1.0, 3.0, 2.0)]
+    orders = {}
+    for rest in (0.0, 2.0):
+        r = m.FoveatedRenderer(scene=blank(FRONT), rest=math.radians(rest), **small_rig())
+        made = [r.frame(0.5 * k, EYE, m.Aim(p, 0.0, 0.0, "test")) for k, p in enumerate(places)]
+        orders[rest] = [frame.order for frame in made]
+        for frame, p in zip(made, places):  # the sharp part goes where it is wanted all the same
+            assert angle_between(frame.patch.toward, sub(p, EYE)) < 1e-9
+    assert len(set(orders[0.0])) == 5
+    assert orders[2.0] == [orders[0.0][k] for k in (0, 0, 0, 3, 3)]
+
+
 EVEN = 0.08  # these coarse pictures are read to the nearest pixel, 0.08 degrees off at worst in the wide one
 SPOTS = [(0.9 + 0.13 * i, 0.4 + 0.12 * j) for i in range(20) for j in range(14)]
 

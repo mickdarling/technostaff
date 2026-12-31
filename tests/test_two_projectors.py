@@ -346,6 +346,24 @@ def test_the_sharp_picture_lands_on_what_it_was_drawn_for():
         assert math.dist(a, b) < 0.003
 
 
+def test_the_mirror_does_not_tremble_with_the_gaze():
+    """A webcam sees the gaze tremble by a degree. A mirror that goes along is never still, and its picture lands beside
+    the other one: 25 mm in the film of the demo, which is how this was found."""
+    moves = {}
+    for rest in (None, 0.0):
+        rig, gear = room()
+        show = show_of(rig, gear, steer="hybrid")
+        if rest is not None:
+            show.pair.rest = rest
+        frames(show, gear, 25)
+        glass = []
+        for _ in range(60):
+            frames(show, gear, 1, 1 / 30)
+            glass.append(gear.glass())
+        moves[rest] = sum(math.dist(a, b) > math.radians(0.1) for a, b in zip(glass, glass[1:]))
+    assert moves[None] < 15 and moves[0.0] > 30, moves
+
+
 def test_a_lost_mirror_is_dark_in_the_next_frame():
     rig, gear = room()
     show = show_of(rig, gear)

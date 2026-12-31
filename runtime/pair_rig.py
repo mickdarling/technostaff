@@ -45,6 +45,7 @@ ASIDE = 0.4  # m from the middle of the picture to the pivot
 NEARER = 0.25  # m that the mirror stands nearer to the wall than the first projector's lens ...
 SPREAD = 0.65  # ... but no nearer than this share of the picture's width, or the glass has to turn too far
 FILTERS = (0.0, 0.3, 0.6, 0.9)  # densities that are sold as sheets
+REST = math.radians(2.5)  # a measured gaze trembles by about a degree, and a moving mirror smears its picture
 PORTS = ("/dev/cu.usbserial*", "/dev/ttyUSB*")  # where the servos' USB adapter turns up on a Mac and on Linux
 
 
@@ -222,7 +223,7 @@ class Second:
         rigged, p = self.pair(rig), self.the_projector()
         wide = drawn(self.draw_width, p.width, 960, backend)
         pair = FoveatedRenderer(rigged, one.scene, backend=backend, wide_size=(one.beam.width, one.beam.height),
-                                narrow_size=(wide, round(wide * p.height / p.width / 2) * 2))
+                                narrow_size=(wide, round(wide * p.height / p.width / 2) * 2), rest=REST)
         first = rig.projector_lag if rig.projector_lag is not None else rig.the_projector().lag
         return PairShow(one, tracker, placed(rig.sofa), lead=max(first, p.lag) + 0.030, for_all=rig.everybody,
                         waiting=0.2, steering=Steering(rig.steer), core=math.radians(4.0), feather=math.radians(3.0),

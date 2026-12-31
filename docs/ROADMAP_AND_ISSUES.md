@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 27 | — |
+| [1 Solved](#1-solved) | 28 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 11 | Now |
+| [3 Design work left](#3-design-work-left) | 12 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -68,6 +68,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#74](https://github.com/mickdarling/technostaff/issues/74) | When two people share a wall, the depth jumped inside each one's picture | It now comes back in full just where the other person's view ends |
 | [#61](https://github.com/mickdarling/technostaff/issues/61) | The project had no licence of its own | Mick's choice: [AGPL-3.0](../LICENSE) for programs and pages, [CERN-OHL-S](../LICENSE-HARDWARE) for the hardware |
 | [#83](https://github.com/mickdarling/technostaff/issues/83) | The motor program took the sensor's noise for shaking | One start in a hundred, with twice the winding resistance. The limit is a current now, not a voltage |
+| [#85](https://github.com/mickdarling/technostaff/issues/85) | The second projector's mirror trembled with the gaze that a webcam measures | Its picture lay 25 mm beside the first one's. Now the glass rests until the look has gone 2.5° further. Found by filming the demo |
 
 ## 2 Bench gates
 
@@ -124,6 +125,7 @@ Nobody has to buy anything for these.
 | Issue | Problem | In a line |
 |---|---|---|
 | [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | Wanted: the room demo, the sharp part, the dark patch over the eyes, the interlock. Every frame out of the real program |
+| [#84](https://github.com/mickdarling/technostaff/issues/84) | The shadows of the crown's fins look too thick | Mick's question. To be answered with the shadow's true width at the wall, and with thinner blades if they are stiff enough |
 | [#76](https://github.com/mickdarling/technostaff/issues/76) | Project along the staff, like a giant flashlight | An idea of Mick's for the open crown. To be worked out: where the mirror goes, the cameras' deck, and how a level staff differs from a falling one |
 | [#77](https://github.com/mickdarling/technostaff/issues/77) | A thumb stick, mouse buttons, two wheels and a touch surface on the grip | Mick's wish, in two price steps. Nothing is chosen yet |
 | [#79](https://github.com/mickdarling/technostaff/issues/79) | It looks like a metal tube | Mick wants a shape with style that a shop can still make |

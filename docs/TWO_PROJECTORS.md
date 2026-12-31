@@ -53,6 +53,7 @@ python -m demos.living_room_demo mirror run          # s, g, space and escape as
 
 - **After `mirror light`,** measure the three places again and correct them in `room.json`. Two centimetres are good enough.
 - **During `mirror measure`** the room is dark, the camera stands still, and nobody walks through the light. At the end it says how well it fits, and what to put right if it does not.
+- **The glass does not follow every glance.** It turns when you look more than 2.5° away from where it points. Until then the sharp patch moves inside its picture. Otherwise the noise of the webcam would keep it trembling.
 - **With more than two displays** the program asks which one is the sharp projector: `"display"` under `"mirror"`.
 - **Whenever something is knocked,** measure again. A degree at the glass is 5 cm on the wall.
 

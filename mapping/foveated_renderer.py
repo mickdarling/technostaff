@@ -792,12 +792,15 @@ class FoveatedRenderer:
     lag: float = 0.020  # s from drawing a picture to its light; the glass moves on meanwhile
     hold: float = 1 / 60  # s one picture stays up
     highlight: float = 1.0  # how much brighter than its surroundings the middle may be
+    rest: float = 0.0  # rad, as seen: the glass stays where it is until the aim has gone further than this from what
+    # the glass was turned to. The patch still goes with the aim, inside the narrow picture
     backend: str | None = None
     wide_size: tuple[int, int] | None = None  # draw smaller than the projectors, for tests
     narrow_size: tuple[int, int] | None = None
     watch: Watch | None = None  # what the safety circuit that looks after the mirror can do, if there is one
     drive: MirrorDrive = field(init=False)
     _shown: tuple[float, tuple[float, float]] | None = None
+    _turned_to: Vec | None = None  # a place on the wall
     _windows: deque[tuple[float, Window]] = field(default_factory=lambda: deque(maxlen=16))  # until when each counts
 
     def __post_init__(self) -> None:
@@ -828,7 +831,9 @@ class FoveatedRenderer:
         toward = unit(sub(wall.point(0.5 * wall.width, 0.5 * wall.height), eye))
         if aim is not None:
             toward = unit(sub(aim.at, eye))
-            order = rig.mirror.within(*rig.mirror.aim(narrow, drawn_at(wall, eye, aim.at)))
+            if self._turned_to is None or angle_between(toward, sub(self._turned_to, eye)) > self.rest:
+                self._turned_to = drawn_at(wall, eye, aim.at)
+            order = rig.mirror.within(*rig.mirror.aim(narrow, self._turned_to))
             self.drive.send(now, *order, self._wait(now, order))
         if glass is None:
             glass, next_glass = self.drive.at(now + self.lag), self.drive.at(now + self.lag + self.hold)
