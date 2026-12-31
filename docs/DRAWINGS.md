@@ -20,6 +20,7 @@ python3 cad/generate_parts.py spindle   # just one
 python3 -m cad.sanity                   # quick rules on params.scad: under a second, no solids built
 python3 -m cad.weights --write          # refresh the tables in these documents
 python3 -m cad.dxf                      # outlines of the flat parts, for a laser or waterjet shop
+python3 -m cad.step                     # exact solids of the machined parts, for a machine shop: a minute or two
 ```
 
 This needs Python only. The generator reads the `.scad` files itself, builds the solids, and stops if any part is not one closed body or is too big for a 220 mm printer.
@@ -63,8 +64,8 @@ The shaft ends in a plain metal ferrule of its own diameter, with a rubber tip. 
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
 | Crown head shroud | [drawing](../cad/drawings/crown_shell.svg) · [stl](../cad/stl/crown_shell.stl) · [scad](../cad/scad/crown_shell.scad) | 1 | ASA, light grey | 3D print, upside down, on its roof, 25% infill | 120.8 × 139.7 × 196 | 278 | Window opening ±0.3 | 5.5 × 0.125 in 6061 tube with a bonded 4 mm roof disc |
-| Head base | [drawing](../cad/drawings/head_base.svg) · [stl](../cad/stl/head_base.stl) · [scad](../cad/scad/head_base.scad) | 1 | 6061-T6 aluminium | CNC | 117.1 × 132.2 × 10 | 168 | Bore and boss ±0.05, flat within 0.1 | PA12-CF print for bench tests |
-| Pan spindle | [drawing](../cad/drawings/spindle.svg) · [stl](../cad/stl/spindle.stl) · [scad](../cad/scad/spindle.scad) | 1 | 6061-T6 aluminium | CNC | 48 × 48 × 66 | 113 | Bearing seats g6 | PA12-CF print for bench tests |
+| Head base | [drawing](../cad/drawings/head_base.svg) · [stl](../cad/stl/head_base.stl) · [step](../cad/step/head_base.step) · [scad](../cad/scad/head_base.scad) | 1 | 6061-T6 aluminium | CNC | 117.1 × 132.2 × 10 | 168 | Bore and boss ±0.05, flat within 0.1 | PA12-CF print for bench tests |
+| Pan spindle | [drawing](../cad/drawings/spindle.svg) · [stl](../cad/stl/spindle.stl) · [step](../cad/step/spindle.step) · [scad](../cad/scad/spindle.scad) | 1 | 6061-T6 aluminium | CNC | 48 × 48 × 66 | 113 | Bearing seats g6 | PA12-CF print for bench tests |
 | Bearing cap | [drawing](../cad/drawings/bearing_cap.svg) · [stl](../cad/stl/bearing_cap.stl) · [scad](../cad/scad/bearing_cap.scad) | 1 | ASA, matt black | 3D print, flat, 100% infill | 66 × 66 × 3 | 3.4 | ±0.2 | 3 mm 6061, laser cut |
 | Pan housing | [drawing](../cad/drawings/pan_housing.svg) · [stl](../cad/stl/pan_housing.stl) · [scad](../cad/scad/pan_housing.scad) | 1 | ASA, light grey | 3D print, upright, 40% infill | 76 × 76 × 100 | 125 | Bearing seats +0.05/0 | 6061, turned |
 <!-- end -->
@@ -76,11 +77,11 @@ The shroud has one flat face, closed by a single sheet of anti-reflection glass 
 <!-- table: drawn: b -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
-| Projector cradle | [drawing](../cad/drawings/projector_cradle.svg) · [stl](../cad/stl/projector_cradle.stl) · [scad](../cad/scad/projector_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 38.9 × 53.2 × 54 | 54.8 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
+| Projector cradle | [drawing](../cad/drawings/projector_cradle.svg) · [stl](../cad/stl/projector_cradle.stl) · [step](../cad/step/projector_cradle.step) · [scad](../cad/scad/projector_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 38.9 × 53.2 × 54 | 54.8 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
 | Projector clamp bar | [drawing](../cad/drawings/module_clamp.svg) · [stl](../cad/stl/module_clamp.stl) · [scad](../cad/scad/module_clamp.scad) | 2 | PA12-CF nylon | 3D print, flat, 100% infill | 45.6 × 7 × 3 | 0.9 | ±0.2 | — |
 | Filter holder, OD 0.5 | [drawing](../cad/drawings/filter_holder.svg) · [stl](../cad/stl/filter_holder.stl) · [scad](../cad/scad/filter_holder.scad) | 1 | ASA, matt black | 3D print, on the side facing the camera, 100% infill, with a brim | 31.5 × 16.4 × 43.7 | 12.2 | Glass seat +0.2/0 | — |
 | Tilt mirror carrier | [drawing](../cad/drawings/mirror_carrier.svg) · [stl](../cad/stl/mirror_carrier.stl) · [scad](../cad/scad/mirror_carrier.scad) | 1 | PA12-CF nylon | 3D print, on its near edge, tray upright, 40% infill, with a brim | 33 × 88.4 × 78.1 | 24.1 | Mirror pocket +0.2/0, cheeks parallel within 0.2 | — |
-| Trunnion pin | [drawing](../cad/drawings/trunnion_pin.svg) · [stl](../cad/stl/trunnion_pin.stl) · [scad](../cad/scad/trunnion_pin.scad) | 1 | 6061-T6 aluminium | CNC | 12 × 12 × 12.2 | 1.8 | Journal g6, spigot h7 | brass |
+| Trunnion pin | [drawing](../cad/drawings/trunnion_pin.svg) · [stl](../cad/stl/trunnion_pin.stl) · [step](../cad/step/trunnion_pin.step) · [scad](../cad/scad/trunnion_pin.scad) | 1 | 6061-T6 aluminium | CNC | 12 × 12 × 12.2 | 1.8 | Journal g6, spigot h7 | brass |
 | Yoke arm, motor side | [drawing](../cad/drawings/yoke_motor_arm.svg) · [stl](../cad/stl/yoke_motor_arm.stl) · [scad](../cad/scad/yoke_motor_arm.scad) | 1 | PA12-CF nylon | 3D print, on its outer face, 60% infill | 31.2 × 119.6 × 18.6 | 14.7 | Tilt axis height ±0.1 | 6061 |
 | Yoke arm, bearing and encoder side | [drawing](../cad/drawings/yoke_bearing_arm.svg) · [stl](../cad/stl/yoke_bearing_arm.stl) · [scad](../cad/scad/yoke_bearing_arm.scad) | 1 | PA12-CF nylon | 3D print, on its inner face, 60% infill | 34 × 121 × 18.5 | 21 | Bearing seat +0.03/0 | 6061 |
 <!-- end -->
@@ -119,7 +120,7 @@ The four cameras are fitted to the core on the bench, so their positions can be 
 | Safety switch sled | [drawing](../cad/drawings/safety_sled.svg) · [stl](../cad/stl/safety_sled.stl) · [scad](../cad/scad/safety_sled.scad) | 1 | PA12-CF nylon | 3D print, upright, on its disc, 40% infill, with a brim | 45.31 × 46.4 × 130 | 30.7 | Outside Ø46.4 +0/-0.3 | — |
 | Compute sled | [drawing](../cad/drawings/compute_sled.svg) · [stl](../cad/stl/compute_sled.stl) · [scad](../cad/scad/compute_sled.scad) | 1 | PA12-CF nylon | 3D print, upright, on its disc, 40% infill, with a brim | 45.91 × 46.4 × 200 | 44.8 | Outside Ø46.4 +0/-0.3 | — |
 | Heat shoe | [drawing](../cad/drawings/heat_shoe.svg) · [stl](../cad/stl/heat_shoe.stl) · [scad](../cad/scad/heat_shoe.scad) | 1 | 6061-T6 aluminium | CNC | 12.55 × 41.64 × 60 | 59.7 | Round face ±0.05 | — |
-| Switch saddle | [drawing](../cad/drawings/switch_saddle.svg) · [stl](../cad/stl/switch_saddle.stl) · [scad](../cad/scad/switch_saddle.scad) | 2 | 6061-T6 aluminium | CNC | 24 × 24 × 6.51 | 3.3 | Thread 6H, underside R25.4 +0.1/0 | — |
+| Switch saddle | [drawing](../cad/drawings/switch_saddle.svg) · [stl](../cad/stl/switch_saddle.stl) · [step](../cad/step/switch_saddle.step) · [scad](../cad/scad/switch_saddle.scad) | 2 | 6061-T6 aluminium | CNC | 24 × 24 × 6.51 | 3.3 | Thread 6H, underside R25.4 +0.1/0 | — |
 | Shaft tube | [drawing](../cad/drawings/shaft_tube.svg) · [scad](../cad/scad/shaft_tube.scad) | 1 | 6061-T6 aluminium | cut and drill | 50.8 × 50.8 × 1318 | 904 | Holes ±0.2 | 2 × 0.049 in tube for the light staff |
 <!-- end -->
 
@@ -166,9 +167,9 @@ The charging socket is underneath on purpose. The staff has to lie down to charg
 <!-- table: drawn: h -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
-| Ferrule | [drawing](../cad/drawings/ferrule.svg) · [stl](../cad/stl/ferrule.stl) · [scad](../cad/scad/ferrule.scad) | 1 | 6061-T6 aluminium | CNC | 50.8 × 50.8 × 36 | 80.5 | Plug Ø47.3 +0/-0.1 | brass, 180 g heavier |
-| Dock base | [drawing](../cad/drawings/dock_base.svg) · [stl](../cad/stl/dock_base.stl) · [scad](../cad/scad/dock_base.scad) | 1 | A36 mild steel plate | laser or waterjet | 280 × 280 × 15.88 | 7,575 | ±0.5 | two 5/16 in discs, if lighter plate is easier to get |
-| Dock socket | [drawing](../cad/drawings/dock_socket.svg) · [stl](../cad/stl/dock_socket.stl) · [scad](../cad/scad/dock_socket.scad) | 1 | 6061-T6 aluminium | CNC | 104 × 104 × 110 | 460 | Bore +0.1/0 | PA12-CF print, solid |
+| Ferrule | [drawing](../cad/drawings/ferrule.svg) · [stl](../cad/stl/ferrule.stl) · [step](../cad/step/ferrule.step) · [scad](../cad/scad/ferrule.scad) | 1 | 6061-T6 aluminium | CNC | 50.8 × 50.8 × 36 | 80.5 | Plug Ø47.3 +0/-0.1 | brass, 180 g heavier |
+| Dock base | [drawing](../cad/drawings/dock_base.svg) · [stl](../cad/stl/dock_base.stl) · [step](../cad/step/dock_base.step) · [scad](../cad/scad/dock_base.scad) | 1 | A36 mild steel plate | laser or waterjet | 280 × 280 × 15.88 | 7,575 | ±0.5 | two 5/16 in discs, if lighter plate is easier to get |
+| Dock socket | [drawing](../cad/drawings/dock_socket.svg) · [stl](../cad/stl/dock_socket.stl) · [step](../cad/step/dock_socket.step) · [scad](../cad/scad/dock_socket.scad) | 1 | 6061-T6 aluminium | CNC | 104 × 104 × 110 | 460 | Bore +0.1/0 | PA12-CF print, solid |
 <!-- end -->
 
 - **Ferrule:** turned from 2 in bar, flush with the shaft. The tube stands on its shoulder, and three M3 screws hold it. Glue the rubber ring to its lower face.
@@ -183,9 +184,9 @@ What they weigh, how they charge the battery and how steady the dock is: [LEGLES
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
 | Slotted carbon shaft | [drawing](../cad/drawings/spine_tube.svg) · [scad](../cad/scad/spine_tube.scad) | 1 | Carbon tube, roll-wrapped | cut and drill | 50.8 × 50.8 × 1318 | 491 | Slots +0.1/0, in line within 0.2 | — |
-| Thermal spine collar | [drawing](../cad/drawings/thermal_spine_collar.svg) · [stl](../cad/stl/thermal_spine_collar.stl) · [scad](../cad/scad/thermal_spine_collar.scad) | 2 | 6061-T6 aluminium | CNC | 47.27 × 47.27 × 200 | 178 | Outside Ø47.3 +0/-0.05 | An extrusion, if several are wanted |
-| Spine blade | [drawing](../cad/drawings/spine_blade.svg) · [stl](../cad/stl/spine_blade.stl) · [scad](../cad/scad/spine_blade.scad) | 16 | 6061-T6 aluminium | laser or waterjet | 16.24 × 2 × 160 | 13.7 | Foot 2.0 +0/-0.05 | — |
-| Spine heat shoe | [drawing](../cad/drawings/spine_shoe.svg) · [stl](../cad/stl/spine_shoe.stl) · [scad](../cad/scad/spine_shoe.scad) | 1 | 6061-T6 aluminium | CNC | 12.55 × 41.64 × 60 | 50.1 | Round face ±0.05 | — |
+| Thermal spine collar | [drawing](../cad/drawings/thermal_spine_collar.svg) · [stl](../cad/stl/thermal_spine_collar.stl) · [step](../cad/step/thermal_spine_collar.step) · [scad](../cad/scad/thermal_spine_collar.scad) | 2 | 6061-T6 aluminium | CNC | 47.27 × 47.27 × 200 | 178 | Outside Ø47.3 +0/-0.05 | An extrusion, if several are wanted |
+| Spine blade | [drawing](../cad/drawings/spine_blade.svg) · [stl](../cad/stl/spine_blade.stl) · [step](../cad/step/spine_blade.step) · [scad](../cad/scad/spine_blade.scad) | 16 | 6061-T6 aluminium | laser or waterjet | 16.24 × 2 × 160 | 13.7 | Foot 2.0 +0/-0.05 | — |
+| Spine heat shoe | [drawing](../cad/drawings/spine_shoe.svg) · [stl](../cad/stl/spine_shoe.stl) · [step](../cad/step/spine_shoe.step) · [scad](../cad/scad/spine_shoe.scad) | 1 | 6061-T6 aluminium | CNC | 12.55 × 41.64 × 60 | 50.1 | Round face ±0.05 | — |
 <!-- end -->
 
 ![The spine: whole, cut open, and without its carbon](../cad/renders/thermal_spine.png)
@@ -206,11 +207,11 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
 | Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | PA12-CF nylon | 3D print, upright, 50% infill | 84 × 84 × 158 | 195 | Bore +0.1/0, ears' gaps +0.1/0 | 6061, turned, with a 2.5 mm wall |
 | Crown lid, OD 0.5 window | [drawing](../cad/drawings/crown_lid.svg) · [stl](../cad/stl/crown_lid.stl) · [scad](../cad/scad/crown_lid.scad) | 1 | ASA, matt black | 3D print, upside down, on its flat top, 100% infill, support under the cone | 84 × 84 × 22 | 32.2 | Glass seat +0.2/0 | — |
-| Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.4 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
+| Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [step](../cad/step/crown_cradle.step) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.4 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
 | Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 28.5 × 43.4 | 4.4 | Lens axis ±0.3 | — |
-| Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [scad](../cad/scad/crown_fin.scad) | 4 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
+| Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [step](../cad/step/crown_fin.step) · [scad](../cad/scad/crown_fin.scad) | 4 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
 | Crown hub | [drawing](../cad/drawings/crown_hub.svg) · [stl](../cad/stl/crown_hub.stl) · [scad](../cad/scad/crown_hub.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 50% infill, support inside the drum | 150 × 150 × 45.5 | 99.2 | Bearing seat +0.05/0 | 6061, turned |
-| Crown sensor deck | [drawing](../cad/drawings/crown_deck.svg) · [stl](../cad/stl/crown_deck.stl) · [scad](../cad/scad/crown_deck.scad) | 1 | 6061-T6 aluminium | CNC | 150 × 150 × 8 | 143 | ±0.2 | — |
+| Crown sensor deck | [drawing](../cad/drawings/crown_deck.svg) · [stl](../cad/stl/crown_deck.stl) · [step](../cad/step/crown_deck.step) · [scad](../cad/scad/crown_deck.scad) | 1 | 6061-T6 aluminium | CNC | 150 × 150 × 8 | 143 | ±0.2 | — |
 | Deck camera post | [drawing](../cad/drawings/crown_post.svg) · [stl](../cad/stl/crown_post.stl) · [scad](../cad/scad/crown_post.scad) | 2 | PA12-CF nylon | 3D print, on its face, 100% infill | 30 × 32 × 11.4 | 2.8 | ±0.2 | — |
 | Crown yoke | [drawing](../cad/drawings/crown_yoke.svg) · [stl](../cad/stl/crown_yoke.stl) · [scad](../cad/scad/crown_yoke.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 60% infill, support under the ends of the bar | 48 × 98.7 × 90 | 35.1 | Bearing seats +0.03/0, tilt axis ±0.1 | 6061 |
 | Crown mirror tray | [drawing](../cad/drawings/crown_tray.svg) · [stl](../cad/stl/crown_tray.stl) · [scad](../cad/scad/crown_tray.scad) | 1 | PA12-CF nylon | 3D print, on its near edge, tray upright, 40% infill, with a brim | 33 × 72.9 × 83.1 | 21.1 | Mirror pocket +0.2/0, cheeks parallel within 0.2 | — |
@@ -276,7 +277,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.** For the flat parts that are cut from sheet, send the DXF outline from [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins. Countersinks and rounded edges are only in the drawing.
+Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing and the STEP file from [`cad/step`](../cad/step). Its holes are true cylinders, but no CAD program has opened these files yet: [look at one yourself first](../manufacturing/cnc_rfq_package.md#step-files). For the flat parts that are cut from sheet, send the DXF outline from [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins. Countersinks and rounded edges are only in the drawing.
 
 | | |
 |---|---|

@@ -1,10 +1,9 @@
 # Machined parts: request for quotation
 
-**Status: ready to quote, not ready to cut.** Eleven different parts, 31 pieces with spares. Three things come first:
+**Status: ready to quote, not ready to cut.** Eleven different parts, 31 pieces with spares. Two things come first:
 
 1. **Bench test passed.** Gate [R4](../docs/BUILD_AND_COMMISSIONING_MANUAL.md#stage-0-bench-rig) decides whether the projector and its filter are usable at all. No metal before that.
-2. **STEP files made.** The CAD gives meshes and drawings. Shops want STEP. See [below](#step-files).
-3. **The carbon tube measured.** Five parts fit in it or on it, and its size is not certain enough to guess.
+2. **The carbon tube measured.** Five parts fit in it or on it, and its size is not certain enough to guess.
 
 Sizes and tolerances of every part: [`cnc_parts_schedule.csv`](cnc_parts_schedule.csv). It is generated from the CAD by `python3 -m manufacturing --write`.
 
@@ -24,7 +23,7 @@ Prices are estimates for one-off quantities from low-cost shops. A US shop may a
 
 ## What to send for each part
 
-- The STEP file. **For flat parts, the DXF file** in [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins.
+- The [STEP file](#step-files) from [`cad/step`](../cad/step). **For flat parts, the DXF file** in [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins.
 - The PDF or SVG drawing from [`cad/drawings`](../cad/drawings). It carries the tolerances, which a STEP file does not.
 - Its row of the schedule: datums, geometry, threads, finish and masking.
 
@@ -91,9 +90,19 @@ An option, in place of the head base, the spindle and the projector cradle: [wha
 
 ## STEP files
 
-The parts are written in OpenSCAD's language, and this repository builds meshes and drawings from them without any CAD program. It writes DXF for the flat parts, but it cannot write true STEP: a mesh turned into STEP has flat facets for holes, and a machinist cannot use it.
+There is one for each of the fourteen parts that a shop makes, in [`cad/step`](../cad/step). Holes are true cylinders of their nominal size, countersinks are true cones, and nothing is made of flats. Format: AP214, millimetres, one solid each.
 
-To make them: open each `.scad` file in FreeCAD with its OpenSCAD workbench, check that holes come in as cylinders, and export STEP. Then compare the volume with [`cad/manifest.json`](../cad/manifest.json), to 0.5%. **Nobody has done this yet.** FreeCAD was not installed on the computer that wrote this page. A shop's own CAD service can also redraw the nine parts that are not flat from the drawings.
+```
+python3 -m cad.step                       # write the files again after a change
+python3 -m cad.step_check cad/step/*.step # read them back and measure them
+```
+
+- **Open one yourself before you send any.** No CAD program has opened these files: none is installed on the computer that wrote them. Any free viewer will do. Look for 1 solid, and measure one bore.
+- **What was checked:** a second program, which shares no code with the first, reads each file. Every outline closes, every edge joins two faces, every curve lies on both within 0.0001 mm. The volume agrees with [`cad/manifest.json`](../cad/manifest.json) to 0.3%, and the rest is the flats of the mesh: with finer flats the difference shrinks as it should.
+- **Threads are plain holes** of the tapping size. The drawing and the schedule name the thread.
+- **Fits are at nominal size.** A 40 g6 seat is 40.000 in the file. The collar's outside is 47.325, its upper limit. The drawing and the schedule govern.
+- **The crown fin is 2.0 mm thick in the file,** as in its drawing, and 1.88 mm as the shop sells it.
+- If a shop cannot open them, its own CAD service can redraw the parts from the drawings.
 
 ## Inspect on arrival
 

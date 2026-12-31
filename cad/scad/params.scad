@@ -49,6 +49,7 @@ filter_t = 2.0;         // Edmund 48-089, from its catalogue table. Measure it: 
 filter_y = 0.9;         // centre of the glass, from the scanner
 filter_h = 8.0;         // and above the end of the cradle
 filter_tilt = 5;        // degrees; sends its reflection off the scanner
+filter_screw_y = [-10.8, 26.6];  // its holder's screws into the cradle
 beam_cam_offset = 22;   // lens axis from the scanner, along -y
 beam_cam_board = 25;    // square board
 beam_cam_pcb = 26;      // board height above the head base

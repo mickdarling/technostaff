@@ -64,17 +64,41 @@ def plane(pid: int) -> tuple[float, float, float, float]:
 
 # --- facets ---------------------------------------------------------------------
 
-class Facet:
-    __slots__ = ("verts", "pid", "lo", "hi")
+@dataclass(frozen=True)
+class Skin:
+    """The round surface that a facet stands for. ``cad.step`` needs it; meshes and drawings do not.
 
-    def __init__(self, verts: Sequence[Point], pid: int = 0):
+    A point at height ``t`` over ``at`` along ``axis`` lies ``radius + slope * t`` from the axis. With a ``tube`` it is
+    a ring: a tube of that radius, bent round the axis at ``radius``. ``x`` points from the axis at a corner of the
+    facets.
+    """
+
+    at: Point
+    axis: Point
+    x: Point
+    radius: float
+    slope: float = 0.0
+    tube: float = 0.0
+
+    def moved(self, m) -> Skin:
+        def turn(v):
+            return tuple(row[0] * v[0] + row[1] * v[1] + row[2] * v[2] for row in m)
+        at = tuple(a + row[3] for a, row in zip(turn(self.at), m))
+        return Skin(at, turn(self.axis), turn(self.x), self.radius, self.slope, self.tube)
+
+
+class Facet:
+    __slots__ = ("verts", "pid", "lo", "hi", "skin")
+
+    def __init__(self, verts: Sequence[Point], pid: int = 0, skin: Skin | None = None):
         self.verts = tuple(verts)
         self.pid = pid or _facet_plane(self.verts)
+        self.skin = skin
         xs, ys, zs = zip(*self.verts)
         self.lo, self.hi = (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
 
     def flipped(self) -> Facet:
-        return Facet(self.verts[::-1], -self.pid)
+        return Facet(self.verts[::-1], -self.pid, self.skin)
 
 
 def _newell(verts):
@@ -136,7 +160,7 @@ def _split(facet: Facet, node_pid: int):
             cut = (a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2]))
             front.append(cut)
             back.append(cut)
-    return False, Facet(front, facet.pid), Facet(back, facet.pid)
+    return False, Facet(front, facet.pid, facet.skin), Facet(back, facet.pid, facet.skin)
 
 
 # --- trees ----------------------------------------------------------------------
@@ -314,10 +338,13 @@ class Solid:
         det = (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0])
                + a[2] * (b[0] * c[1] - b[1] * c[0]))
         out = []
+        skins: dict[Skin | None, Skin | None] = {None: None}
         for f in self.facets:
             v = [(a[0] * x + a[1] * y + a[2] * z + a[3], b[0] * x + b[1] * y + b[2] * z + b[3],
                   c[0] * x + c[1] * y + c[2] * z + c[3]) for x, y, z in f.verts]
-            out.append(Facet(v if det > 0 else v[::-1]))
+            if f.skin not in skins:
+                skins[f.skin] = f.skin.moved(m)
+            out.append(Facet(v if det > 0 else v[::-1], skin=skins[f.skin]))
         return Solid(out, self.colour)
 
     def mesh(self) -> Mesh:
@@ -349,19 +376,54 @@ def box(lo: Point, hi: Point) -> Solid:
     return Solid(_box_facets(lo, hi))
 
 
+ROUND = 12  # a polygon with at least this many corners stands for a circle
+
+
+def _arcs(loop) -> list[tuple[float, float, float] | None]:
+    """For each edge of a polygon the circle it is a chord of, or None: centre and radius.
+
+    Three edges or more of one length, each turned by the same angle from the last, are an arc."""
+    n = len(loop)
+    edge = [(loop[(i + 1) % n][0] - loop[i][0], loop[(i + 1) % n][1] - loop[i][1]) for i in range(n)]
+    size = [math.hypot(*e) for e in edge]
+    turn: list[float | None] = []  # at the end of each edge
+    for i in range(n):
+        a, b = edge[i], edge[(i + 1) % n]
+        angle = math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1])
+        same = abs(size[i] - size[(i + 1) % n]) < 1e-6 * size[i] and 1e-3 < abs(angle) < 2.0 * math.pi / ROUND + 1e-6
+        turn.append(angle if same else None)
+
+    out: list[tuple[float, float, float] | None] = [None] * n
+    for i in range(n):
+        for j in (i - 2, i - 1, i):  # edge i is the last, the middle or the first of three
+            here, after = turn[j], turn[(j + 1) % n]
+            if here is None or after is None or abs(here - after) > 1e-6:
+                continue
+            (x, y), (ex, ey) = loop[j], edge[j]
+            r = 0.5 * size[j] / math.sin(0.5 * here)  # to the left, if the arc turns left
+            deep = r * math.cos(0.5 * here) / size[j]
+            out[i] = (x + 0.5 * ex - deep * ey, y + 0.5 * ey + deep * ex, abs(r))
+            break
+    return out
+
+
 def prism(loop: Sequence[tuple[float, float]], z0: float, z1: float) -> Solid:
     """Extrude a simple polygon, convex or not."""
     loop = _clean_loop(loop)
     n = len(loop)
     convex = all(_cross2(loop[i - 1], loop[i], loop[(i + 1) % n]) >= -1e-9 for i in range(n))
     caps = [tuple(range(n))] if convex else triangulate([loop])
-    facets = []
+    facets, arcs = [], _arcs(loop)
     for cap in caps:
         facets.append(Facet([(*loop[i], z1) for i in cap]))
         facets.append(Facet([(*loop[i], z0) for i in reversed(cap)]))
     for i in range(n):
         (x0, y0), (x1, y1) = loop[i], loop[(i + 1) % n]
-        facets.append(Facet(((x0, y0, z0), (x1, y1, z0), (x1, y1, z1), (x0, y0, z1))))
+        skin = None
+        if (arc := arcs[i]) is not None:
+            cx, cy, r = arc
+            skin = Skin((cx, cy, z0), (0.0, 0.0, 1.0), ((x0 - cx) / r, (y0 - cy) / r, 0.0), r)
+        facets.append(Facet(((x0, y0, z0), (x1, y1, z0), (x1, y1, z1), (x0, y0, z1)), skin=skin))
     return Solid(facets)
 
 
@@ -375,15 +437,33 @@ def cone(h: float, r0: float, r1: float, directions: Sequence[tuple[float, float
         facets.append(Facet(low[::-1]))
     if r1 > 0:
         facets.append(Facet(top))
+    skin = None if n < ROUND else Skin((0.0, 0.0, 0.0), (0.0, 0.0, 1.0), (*directions[0], 0.0), r0, (r1 - r0) / h)
     for i in range(n):
         j = (i + 1) % n
         if r0 <= 0:
-            facets.append(Facet((low[i], top[j], top[i])))
+            facets.append(Facet((low[i], top[j], top[i]), skin=skin))
         elif r1 <= 0:
-            facets.append(Facet((low[i], low[j], top[i])))
+            facets.append(Facet((low[i], low[j], top[i]), skin=skin))
         else:
-            facets.append(Facet((low[i], low[j], top[j], top[i])))
+            facets.append(Facet((low[i], low[j], top[j], top[i]), skin=skin))
     return Solid(facets)
+
+
+def _turned_skins(loop, directions) -> list[Skin | None]:
+    """The surface that each edge of a profile sweeps out: cylinder, cone or ring. None if it is flat."""
+    (c0, s0), (c1, s1) = directions[0], directions[1]
+    if math.atan2(abs(c0 * s1 - s0 * c1), c0 * c1 + s0 * s1) > 2.0 * math.pi / ROUND + 1e-6:
+        return [None] * len(loop)
+    up, x = (0.0, 0.0, 1.0), (c0, s0, 0.0)
+    out: list[Skin | None] = []
+    for arc, (r0, z0), (r1, z1) in zip(_arcs(loop), loop, (*loop[1:], loop[0])):
+        if arc and arc[0] > 1e-6:
+            out.append(Skin((0.0, 0.0, arc[1]), up, x, arc[0], tube=arc[2]))
+        elif abs(z1 - z0) < 1e-9:
+            out.append(None)
+        else:
+            out.append(Skin((0.0, 0.0, z0), up, x, r0, (r1 - r0) / (z1 - z0)))
+    return out
 
 
 def revolve(loop: Sequence[tuple[float, float]], directions, closed: bool = True) -> Solid:
@@ -392,7 +472,7 @@ def revolve(loop: Sequence[tuple[float, float]], directions, closed: bool = True
     if any(r < -1e-9 for r, _ in loop):
         raise CadError("profile crosses the axis of revolution")
     n, k = len(loop), len(directions)
-    facets = []
+    facets, skins = [], _turned_skins(loop, directions)
     for a in range(k if closed else k - 1):
         (c0, s0), (c1, s1) = directions[a], directions[(a + 1) % k]
         for i in range(n):
@@ -405,7 +485,7 @@ def revolve(loop: Sequence[tuple[float, float]], directions, closed: bool = True
                 corners.pop(1)
             elif r1 <= 1e-9:
                 corners.pop(3)
-            facets.append(Facet(corners))
+            facets.append(Facet(corners, skin=skins[i]))
     if not closed:
         for tri in triangulate([loop]):
             for (c, s), order in ((directions[0], tri), (directions[-1], tri[::-1])):

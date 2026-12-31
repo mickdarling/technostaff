@@ -252,7 +252,7 @@ def cnc_rows(some: tuple[Machined, ...] = MACHINED) -> list[dict]:
             "lot_usd_estimate": f"{m.unit_usd * count:.2f}", "order": m.order,
             "inspect_with": "; ".join(dict.fromkeys(f.check for f in m.features)),
             "drawing": f"cad/drawings/{m.part}.svg",
-            "model": f"cad/dxf/{m.part}.dxf" if m.part in FLAT else f"cad/scad/{m.part}.scad"})
+            "model": f"cad/dxf/{m.part}.dxf" if m.part in FLAT else f"cad/step/{m.part}.step"})
     return out
 
 

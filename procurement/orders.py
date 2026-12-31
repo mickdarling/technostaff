@@ -26,8 +26,9 @@ RIGHT = {"#", "Qty", "Spares", "Order", "Unit $", "Extended $", "Wave"}
 HOW = {
     "Machine shop, by quote": "Ask three shops. Send the "
         "[machining package](../../../manufacturing/cnc_rfq_package.md), its "
-        "[schedule](../../../manufacturing/cnc_parts_schedule.csv) and the drawings named below. **Check first which "
-        "parts wait for a measurement**: the schedule's column *order* says so.",
+        "[schedule](../../../manufacturing/cnc_parts_schedule.csv), the drawings named below and the part's file "
+        "from [`cad/step`](../../../cad/step). **Check first which parts wait for a measurement**: the schedule's "
+        "column *order* says so.",
     "JLC3DP": "Upload the STL files named below. Settings and what to ream afterwards are in the "
         "[print package](../../../manufacturing/3d_print_sls_package.md). All in one order, one colour.",
     "Printed at home": "Not an order: a list of print jobs. Settings are in the "

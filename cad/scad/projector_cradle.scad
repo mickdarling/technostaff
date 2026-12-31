@@ -37,8 +37,8 @@ module projector_cradle() {
         // Video board on nylon spacers, M1.6.
         for (y = [-3.5, 23.5], z = [18, 52])
             translate([face - back - 1, y, z]) rotate([0, 90, 0]) hole(1.25, 5);
-        // Filter holder, M2.5.
-        for (y = [-10.8, 22]) translate([face - back / 2, y, wall_h - 8]) hole(2.05, 9);
+        // Filter holder, M2.5. Its thread keeps 1 mm of metal to the video board's nearest one.
+        for (y = filter_screw_y) translate([face - back / 2, y, wall_h - 8]) hole(2.05, 9);
         // Slotted 0.6 mm each way: calibration removes what is left.
         for (y = [-15.5, 15.5, 27]) translate([-22, y, -1]) hole(4.2, 8);
     }

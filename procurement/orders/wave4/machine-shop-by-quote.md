@@ -5,7 +5,7 @@
 - To order: **$0.00** for 0 lines; optional: $750.00. Shipping, duty and tax are not in these sums.
 - Slowest line: 6-10 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- Ask three shops. Send the [machining package](../../../manufacturing/cnc_rfq_package.md), its [schedule](../../../manufacturing/cnc_parts_schedule.csv) and the drawings named below. **Check first which parts wait for a measurement**: the schedule's column *order* says so.
+- Ask three shops. Send the [machining package](../../../manufacturing/cnc_rfq_package.md), its [schedule](../../../manufacturing/cnc_parts_schedule.csv), the drawings named below and the part's file from [`cad/step`](../../../cad/step). **Check first which parts wait for a measurement**: the schedule's column *order* says so.
 
 ## Optional
 

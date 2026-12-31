@@ -200,6 +200,7 @@ Dimensions live in [`cad/scad/params.scad`](cad/scad/params.scad), prices and we
 python3 cad/generate_parts.py     # about 40 s; every STL, drawing and render
 python3 -m cad.weights --write    # recompute the weight, cost and part tables in docs/
 python3 -m cad.dxf                # outlines of the flat parts, for the laser cutter
+python3 -m cad.step               # exact solids of the machined parts, for a machine shop
 ```
 
 The film and the picture of the spine need [Blender](https://www.blender.org) as well, and the film needs ffmpeg:

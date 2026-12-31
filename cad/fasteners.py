@@ -90,8 +90,8 @@ SCREWS = (
     Screws("Clamp bars over the projector", "M2.5 × 10", "pan head", "tapped 6061", _cradle, (1.0, 0.0, 0.0),
            OPTICS),
     Screws("Filter holder to the cradle", "M2.5 × 20", "socket head", "tapped 6061",
-           lambda d: [(-d["mod_pivot_base"] - 2.5, y, d["deck_z"] + d["mod_top"] - 0.52 + 13.4) for y in (-10.8,
-                                                                                                          22.0)],
+           lambda d: [(-d["mod_pivot_base"] - 2.5, y, d["deck_z"] + d["mod_top"] - 0.52 + 13.4)
+                      for y in d["filter_screw_y"]],
            UP, (*OPTICS, "filter_holder", "filter_glass")),
     Screws("Camera bracket to the head base", "M3 × 8", "socket head, washer", "tapped 6061",
            lambda d: [(27.0, y, d["deck_z"] + 5.0) for y in (-31.0, -17.0)], UP,

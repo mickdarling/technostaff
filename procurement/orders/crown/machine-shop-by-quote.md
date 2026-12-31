@@ -6,7 +6,7 @@
 - Weight of the staff's own parts on this sheet: 237 g, without packing.
 - Slowest line: 2-4 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- Ask the shops that quote for wave 2. Send the [machining package](../../../manufacturing/cnc_rfq_package.md#the-crown-that-stands-still), the crown's [schedule](../../../manufacturing/crown_cnc_schedule.csv) and the drawings named below. **The cradle waits until the projector has been measured.**
+- Ask the shops that quote for wave 2. Send the [machining package](../../../manufacturing/cnc_rfq_package.md#the-crown-that-stands-still), the crown's [schedule](../../../manufacturing/crown_cnc_schedule.csv), the drawings named below and the part's file from [`cad/step`](../../../cad/step). **The cradle waits until the projector has been measured.**
 
 ## Parts of the staff
 

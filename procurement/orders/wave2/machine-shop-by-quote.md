@@ -6,7 +6,7 @@
 - Weight of the staff's own parts on this sheet: 1,292 g, without packing.
 - Slowest line: 3-5 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- Ask three shops. Send the [machining package](../../../manufacturing/cnc_rfq_package.md), its [schedule](../../../manufacturing/cnc_parts_schedule.csv) and the drawings named below. **Check first which parts wait for a measurement**: the schedule's column *order* says so.
+- Ask three shops. Send the [machining package](../../../manufacturing/cnc_rfq_package.md), its [schedule](../../../manufacturing/cnc_parts_schedule.csv), the drawings named below and the part's file from [`cad/step`](../../../cad/step). **Check first which parts wait for a measurement**: the schedule's column *order* says so.
 
 ## Parts of the staff
 

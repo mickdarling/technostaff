@@ -46,7 +46,7 @@ module filter_holder() {
         translate([eye_x - 2, glass_y - eye_size[1] / 2 - 0.1, glass_h - eye_size[2] / 2 - 0.1])
             cube([14, eye_size[1] + 0.2, eye_size[2] + 0.2]);
         // Screws into the cradle. The heads stay on top, clear of the ledge that seals the glass.
-        for (y = [-10.8, 22]) translate([-mod_pivot_base - 2.5, y, -1]) hole(2.7, body_h + 2);
+        for (y = filter_screw_y) translate([-mod_pivot_base - 2.5, y, -1]) hole(2.7, body_h + 2);
     }
 }
 

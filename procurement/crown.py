@@ -52,8 +52,8 @@ CHOSEN = {"crown_camera_cable"}  # cables that no wiring table has: they come wi
 HOW = {
     "Machine shop, by quote": "Ask the shops that quote for wave 2. Send the "
         "[machining package](../../../manufacturing/cnc_rfq_package.md#the-crown-that-stands-still), the crown's "
-        "[schedule](../../../manufacturing/crown_cnc_schedule.csv) and the drawings named below. **The cradle waits "
-        "until the projector has been measured.**",
+        "[schedule](../../../manufacturing/crown_cnc_schedule.csv), the drawings named below and the part's file from "
+        "[`cad/step`](../../../cad/step). **The cradle waits until the projector has been measured.**",
     "JLC3DP": "Upload the STL files named below, with the parts of wave 2 that stay. What to ream and which inserts go "
         "in: the crown's [print schedule](../../../manufacturing/crown_print_schedule.csv).",
     "Printed at home": "Not an order: a print job. Black ASA, solid. The filament is on Amazon's sheet in wave 1.",

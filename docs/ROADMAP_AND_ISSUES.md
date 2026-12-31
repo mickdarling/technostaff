@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved in Phase 8](#1-solved-in-phase-8) | 13 | — |
+| [1 Solved](#1-solved) | 15 | — |
 | [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 6 | Now |
+| [3 Design work left](#3-design-work-left) | 5 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
@@ -35,7 +35,7 @@ Gen 2, $5,500 and more ...................... only after stage 4
 
 Prices are budgets from the [ordering playbook](../procurement/ORDERING_PLAYBOOK.md). The steps and pass marks of each stage are in the [build manual](BUILD_AND_COMMISSIONING_MANUAL.md).
 
-## 1 Solved in Phase 8
+## 1 Solved
 
 These can be closed once the commits are on `main` at GitHub.
 
@@ -54,6 +54,8 @@ These can be closed once the commits are on `main` at GitHub.
 | [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,500 with tests, shipping and reserve; the staff weighs 4.36 kg |
 | [#48](https://github.com/mickdarling/technostaff/issues/48) | A spike could break the switch that turns the laser off | It stood 20 V behind a clamp that lets through 39 V. Now 40 V behind 24 V, and a test compares every part |
 | [#49](https://github.com/mickdarling/technostaff/issues/49) | The interlock counted the age of a repeated face mask twice | Light dropped out after 100 ms and not after the 150 ms that the design allows |
+| [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | It can now: [fourteen files](../manufacturing/cnc_rfq_package.md#step-files) with true cylinders. No CAD program has opened them yet |
+| [#64](https://github.com/mickdarling/technostaff/issues/64) | Two tapped holes of the projector cradle ran into each other | The filter holder's screw moved by 4.6 mm. A test now looks for this in every machined part |
 
 ## 2 Bench gates
 
@@ -110,7 +112,6 @@ Nobody has to buy anything for these.
 |---|---|---|
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
-| [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist, and DXF outlines for the flat parts. Nine others need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Open: the copper of its small board, and every test on real parts |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |

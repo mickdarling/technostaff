@@ -687,6 +687,8 @@ def drawn_table(group: str) -> str:
         files = [f"[drawing](../cad/drawings/{p.name}.svg)", f"[scad](../cad/scad/{p.name}.scad)"]
         if "stl" in m:
             files.insert(1, f"[stl](../cad/{m['stl']})")
+        if (ROOT / "cad" / "step" / f"{p.name}.step").exists():
+            files.insert(2, f"[step](../cad/step/{p.name}.step)")
         how = MADE[p.process]
         if p.process == "print":
             how += f", {p.bed}, {100 * p.infill:.0f}% infill"

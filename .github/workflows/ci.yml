@@ -72,6 +72,7 @@ jobs:
           --ignore=tests/test_cad_eyetap.py
           --ignore=tests/test_cad_legless.py
           --ignore=tests/test_cad_files.py
+          --ignore=tests/test_cad_step.py
           --ignore=tests/test_cad_spine.py
           --ignore=tests/test_cad_open_crown.py
           --ignore=tests/test_cad_wiring.py
@@ -128,6 +129,8 @@ jobs:
             files: tests/test_cad_open_crown.py
           - part: Legless layout and balance
             files: tests/test_cad_legless.py tests/test_balance.py
+          - part: Exact files for machine shops
+            files: tests/test_cad_step.py
           - part: Bill of materials and eye masks
             files: tests/test_bom.py tests/test_antimap.py
     steps:

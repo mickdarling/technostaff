@@ -85,7 +85,7 @@
   "process": "cnc",
   "quantity": 1,
   "stl": "stl/projector_cradle.stl",
-  "triangles": 1604,
+  "triangles": 1560,
   "size_mm": [
    38.9,
    53.2,
