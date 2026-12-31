@@ -444,5 +444,5 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 - Nothing has been printed, machined or assembled. The bought parts are stand-ins drawn from data sheets, and some of their sizes are estimates.
 - The long bundles are modelled, and short leads are not. Neither are the three ribbons in the turning joint.
-- The circuit boards are blocks of the size that their [specification](../hardware/electrical/pcb_spec.md) allows. They have not been laid out.
+- The circuit boards are blocks of the size that their [specification](../hardware/electrical/pcb_spec.md) allows. Only the crown board has been laid out.
 - Strength was estimated for three parts only. The [radiator and its glued joint](THERMAL_RADIATOR.md#is-it-strong-enough) have a wide margin. The [slotted carbon](THERMAL_SPINE.md#7-slots-and-strength) has one only with its collar glued in. The foot lid was done by hand: about 13 MPa where a leg presses on it as the Balanced staff tips, 20 MPa on the Heavy one. Printed ASA carries the first. The second is why that staff has a metal lid.

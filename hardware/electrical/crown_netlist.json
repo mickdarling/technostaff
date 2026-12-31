@@ -87,7 +87,7 @@
       "1": "VMOT",
       "2": "GND"
      },
-     "why": "both motors start from this. Polymer, at most 4.3 mm tall"
+     "why": "both motors start from this. Polymer, at most 4.3 mm tall: KEMET T521V476M035ATE100"
     },
     "C2": {
      "part": "smd_passives",

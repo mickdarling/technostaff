@@ -1,0 +1,15 @@
+%TF.GenerationSoftware,technostaff,hardware.pcb,1*%
+%TF.CreationDate,2026-12-31T00:00:00+00:00*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%TF.SameCoordinates,Original*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+%ADD10C,2.3000*%
+D10*
+X3500000Y3500000D03*
+D10*
+X34500000Y22500000D03*
+M02*

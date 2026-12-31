@@ -29,7 +29,7 @@
 | b | Cradle and deck | The projector's measured pin holes |
 | c | Nylon parts, in one order with those of wave 2 | The bolt circles of both motors |
 | d | Lid, printed at home | The filter's measured thickness |
-| e | Crown board | Its layout. Then with the three boards of wave 3 |
+| e | Crown board | A review of its files. Then with the three boards of wave 3 |
 
 ## Leave out
 

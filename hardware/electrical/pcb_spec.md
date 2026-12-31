@@ -1,6 +1,6 @@
 # Circuit boards: what to lay out and order
 
-**Status: schematics and parts lists only. There are no Gerber files.** Someone still has to lay these boards out, in KiCad or as a paid service. This page gives them the connections, sizes, rules and parts. Do not send it to a board maker as it is: a maker needs Gerbers.
+**Status: the crown board has its [Gerber files](#the-crown-boards-files). The five boards of the staff do not.** Someone still has to lay those out, in KiCad, with [`hardware/pcb`](../pcb) or as a paid service. This page gives them the connections, sizes, rules and parts. No board has been made, and nobody else has looked at any of them.
 
 Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom.csv) for parts, [`pcb_pins.csv`](pcb_pins.csv) for pins, and the schematics beside them. The crown board has files of its own: [`crown_netlist.json`](crown_netlist.json), [`crown_pcb_bom.csv`](crown_pcb_bom.csv) and [`crown_pcb_pins.csv`](crown_pcb_pins.csv). All are generated from [`boards.py`](boards.py).
 
@@ -32,7 +32,7 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 - Inner layers of the four-layer boards: ground, then supplies.
 - Tracks for `PACK_F`, `VPACK`, `VPACK_S` and `VSW`: 3 mm wide in 1 oz copper, or a filled area. `VMOT`, `VSYS_F` and the laser path: 1.5 mm.
 - Four-wire connections to the two current shunts.
-- `CAM_DP` and `CAM_DM`: 90 Ω pair, matched within 2 mm.
+- `CAM_DP` and `CAM_DM`: 90 Ω pair, matched within 2 mm. On a two-layer board the ground beside the tracks sets it, not the one on the back: 0.3 mm wide, 0.2 mm apart and 0.25 mm from the ground copper make about 97 Ω.
 - Leave the back of the head and ring boards clear for a motor driver, 41 × 30 mm, on 1 mm foam and two ties.
 - Photodiode loads (`PDK_A`, `PDK_B`): under 10 mm of track, away from the switching supply.
 - Conformal coating on the interlock and ferrule boards, not on the rings or plugs.
@@ -63,9 +63,29 @@ bottom edge, toward the battery
 - Parts and plugs on top only, no higher than 4.6 mm: the wires need the 6.3 mm between them and the metal deck. The back sits 2.5 mm above nylon.
 - Two holes of 2.2 mm at opposite corners, 31 × 19 mm apart.
 - The ribbon's socket faces the short side toward the fin. The plugs for both drivers face the long side toward the motor.
-- `VMOT` and `GND` to both drivers: 1.5 mm wide. The 47 µF capacitor sits between their plugs. Take a flat polymer one: the usual round can is 6 mm tall and stands in the way of the wires.
+- `VMOT` and `GND` to both drivers: 1.5 mm wide. The 47 µF capacitor sits between their plugs. Take a flat polymer one, KEMET T521V476M035ATE100: the usual round can is 6 mm tall and stands in the way of the wires.
 - The camera's data pair keeps its 90 Ω and passes its clamp first. So does the serial pair of the deck's plug.
 - No laser net comes near this board, so the rules above do not touch it.
+
+### The crown board's files
+
+[![Crown board, front and back: the ribbon's socket at the right, both drivers' plugs below, camera and sensor plugs above](../pcb/crown/crown.svg)](../pcb/crown/crown.svg)
+
+They are in [`hardware/pcb/crown`](../pcb/crown). To order:
+
+1. `python3 -m hardware.pcb` compares them with the netlist and with what a maker can make. It has to say that the copper is the netlist.
+2. `python3 -m hardware.pcb --zip crown crown.zip` packs what the maker's page asks for: 2 layers, 1.6 mm, 38 × 26 mm.
+3. For the fitting, upload [`crown-parts.csv`](../pcb/crown/crown-parts.csv) and [`crown-positions.csv`](../pcb/crown/crown-positions.csv). Choose the two capacitors by hand.
+4. **Look at the maker's preview, part by part.** Makers count a part's turn from their own zero. The mouth of every plug has to look off the board, the bar on C1 has to be at the end toward the middle of the board, and pin 1 of D1 and D2 at the printed dot.
+
+**How it is checked.** The check does not trust the program that drew the board. It reads the finished files back, follows the copper through the holes, and compares every pin with the netlist. It also looks for narrow gaps, thin tracks, thin rings, loose copper, a wrong solder mask and print on pads. [`test_pcb.py`](../../tests/test_pcb.py) spoils the files in 14 ways, and the check finds each. Another program, [gerbonara](https://pypi.org/project/gerbonara/) 1.6.3, read the same shapes and holes from them.
+
+**What nobody knows yet**
+
+- **No person has reviewed it.** Let somebody who designs boards look at the files before money is spent. Five boards are cheap; a wrong one costs three weeks.
+- **The ribbon socket's drawing** comes from an old catalogue, and its small triangle was taken for way 1. Lay the real socket on a 1:1 print first.
+- **The camera's pair** has 97 Ω by formula, within the 15 percent that USB allows round 90. Nobody has measured it. The half metre of ribbon before it matters more.
+- **Heat:** 1.5 mm of track carries 3.2 A for 10 K, by the usual chart. Both motors together take less.
 
 ## Controller pins
 

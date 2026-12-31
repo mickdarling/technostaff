@@ -2,7 +2,7 @@
 
 **In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. If both have failed, the controller turns the whole staff off. The staff draws 27.6 W while it projects, so a charge lasts about 4.4 hours.
 
-**Status: designed and checked by calculation. Nothing is built or measured.** No circuit board has been laid out, and the schematics have not been simulated or reviewed by an electrical engineer. Have someone who designs boards look at them before ordering.
+**Status: designed and checked by calculation. Nothing is built or measured.** Of the circuit boards only the small one of the [open crown](OPEN_CROWN.md) has been laid out, and the schematics have not been simulated or reviewed by an electrical engineer. Have someone who designs boards look at them before ordering.
 
 This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [thermal spine](THERMAL_SPINE.md). The wiring is kept as data in [`hardware/electrical/`](../hardware/electrical). Every table, netlist and drawing there is generated from it with `python3 -m hardware.electrical --write`.
 

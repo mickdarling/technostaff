@@ -1,0 +1,17 @@
+%TF.GenerationSoftware,technostaff,hardware.pcb,1*%
+%TF.CreationDate,2026-12-31T00:00:00+00:00*%
+%TF.FileFunction,Profile,NP*%
+%TF.FilePolarity,Positive*%
+%TF.SameCoordinates,Original*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+%ADD10C,0.1000*%
+D10*
+X0Y0D02*
+X38000000Y0D01*
+X38000000Y26000000D01*
+X0Y26000000D01*
+X0Y0D01*
+M02*

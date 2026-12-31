@@ -118,9 +118,9 @@ Nobody has to buy anything for these.
 
 | Issue | Problem | In a line |
 |---|---|---|
-| [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
+| [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
-| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Open: the copper of its small board, and every test on real parts |
+| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Its small board has its files. Open: somebody to review them, and every test on real parts |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

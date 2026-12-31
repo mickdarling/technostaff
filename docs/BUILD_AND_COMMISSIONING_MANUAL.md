@@ -169,7 +169,7 @@ M2 cannot be repaired after the glue has set. Measure it while the glue is still
 
 ### Boards
 
-1. **There are no board files yet.** The [specification](../hardware/electrical/pcb_spec.md) has to be laid out and reviewed (E1) before boards can be ordered.
+1. **There are no board files yet**, except for the open crown's small board. The [specification](../hardware/electrical/pcb_spec.md) has to be laid out and reviewed (E1) before boards can be ordered.
 2. On arrival, look at every joint under a lens. Then E2: resistance from each supply to ground, before anything is plugged in.
 3. Change the controller's solder bridges, then [load its firmware](../firmware/interlock_mcu/README.md) through its own USB plug, on the table. Fit the relay last.
 

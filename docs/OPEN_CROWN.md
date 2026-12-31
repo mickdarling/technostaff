@@ -221,7 +221,7 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 | Yoke | 1 | [JLC3DP](https://jlc3dp.com/) | 12.00 ᵉ | 35.5 | 48 x 98.7 x 90 | One piece: both arms and the seat of the thin bearing |
 | Mirror tray | 1 | [JLC3DP](https://jlc3dp.com/) | 8.00 ᵉ | 21.1 | 33 x 72.9 x 83.1 |  |
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
-| Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Not laid out yet |
+| Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. [Files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) |
 | 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
 | Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.25 | — |  |
 | **Total** |  |  | **562** | **952** |  |  |
@@ -283,4 +283,8 @@ Then try these, together with the manual's own tests:
 | C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |
 | C5 | Both motors at full speed for ten minutes | Ribbon W is no more than hand-warm |
 
-**Not done yet:** the crown board and the head board have no copper drawn. The [board specification](../hardware/electrical/pcb_spec.md) says what they need.
+**The crown board can be made.** Its [files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) agree with the wiring, by a program that reads them back. Have somebody look at them before you order.
+
+[![Crown board, front and back](../hardware/pcb/crown/crown.svg)](../hardware/pcb/crown/crown.svg)
+
+**Not done yet:** the head board has no copper drawn. The [board specification](../hardware/electrical/pcb_spec.md) says what it needs.

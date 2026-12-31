@@ -61,9 +61,9 @@ HOW = {
         "does [not countersink](https://sendcutsend.com/services/countersinking/) steel, and it does not sell "
         "[2.0 mm](https://sendcutsend.com/stainless-steel). At home: round both long edges, then countersink the two "
         "holes that the drawing names.",
-    "JLCPCB": "**Not ready to order:** the wiring is done, the copper is not laid out. Build it to the "
-        "[board specification](../../../hardware/electrical/pcb_spec.md), then order it with the three boards of "
-        "wave 3.",
+    "JLCPCB": "**Have somebody look at it first.** The files are made and pass the project's own check. What to "
+        "upload is in the [board specification](../../../hardware/electrical/pcb_spec.md#the-crown-boards-files). "
+        "Order it with the three boards of wave 3.",
     "First Surface Mirror": "Write first: do they cut corners, and how flat is their 3 mm glass? Ask for a price for "
         "two. The second costs little when it is cut with the first.",
 }
@@ -176,7 +176,7 @@ def index() -> str:
         "| b | Cradle and deck | The projector's measured pin holes |",
         "| c | Nylon parts, in one order with those of wave 2 | The bolt circles of both motors |",
         "| d | Lid, printed at home | The filter's measured thickness |",
-        "| e | Crown board | Its layout. Then with the three boards of wave 3 |",
+        "| e | Crown board | A review of its files. Then with the three boards of wave 3 |",
         "", "## Leave out", "",
         table(["Part", "On the sheet of", "Wave", "$", "Why"], out, {"Wave", "$"}), "",
         "**The filter holder stays.** The crown's lid takes its place in the staff, but the bench rig needs it.", "",

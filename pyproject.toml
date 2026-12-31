@@ -15,7 +15,7 @@ card = ["moderngl==5.13.0", "glcontext==3.3.0"]
 stereo = ["numpy==2.4.6", "opencv-contrib-python==5.1.0.95", "pyrealsense2==2.59.2.11152"]
 
 [tool.setuptools]
-packages = ["sim", "cad", "hardware", "hardware.electrical", "runtime", "mindscope", "manufacturing",
+packages = ["sim", "cad", "hardware", "hardware.electrical", "hardware.pcb", "runtime", "mindscope", "manufacturing",
             "procurement", "mapping", "mapping.adapters", "demos"]
 
 [tool.setuptools.package-data]

@@ -47,6 +47,9 @@ jobs:
       - name: The wiring files match the wiring tables
         run: python -m hardware.electrical
 
+      - name: The board files match the wiring, and a maker can make them
+        run: python -m hardware.pcb
+
       - name: CAD dimensions make sense, for all three shafts
         run: python -m cad.sanity
 

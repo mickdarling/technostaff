@@ -269,7 +269,7 @@ def _crown() -> Board:
     b.plug("J3", "gh_hdr_4", "DECK CAMERA", "5V_SYS CAM_DM CAM_DP GND", "one USB camera, or anything else with a USB plug")
     b.plug("J4", "gh_hdr_4", "DECK SENSOR", "5V_SYS DECK_TX DECK_RX GND",
            "a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here")
-    b.two("C1", "smd_passives", "47u 35V", "VMOT", "GND", "both motors start from this. Polymer, at most 4.3 mm tall")
+    b.two("C1", "smd_passives", "47u 35V", "VMOT", "GND", "both motors start from this. Polymer, at most 4.3 mm tall: KEMET T521V476M035ATE100")
     b.two("C2", "smd_passives", "22u 10V", "5V_SYS", "GND")
     b.add("D1", "esd_usb", "USBLC6-2", IO1="CAM_DP", IO2="CAM_DM", VBUS="5V_SYS", GND="GND")
     b.add("D2", "esd_usb", "USBLC6-2", "a plug that people touch", IO1="DECK_TX", IO2="DECK_RX", VBUS="5V_SYS", GND="GND")

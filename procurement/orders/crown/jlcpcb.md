@@ -6,7 +6,7 @@
 - Weight of the staff's own parts on this sheet: 10 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- **Not ready to order:** the wiring is done, the copper is not laid out. Build it to the [board specification](../../../hardware/electrical/pcb_spec.md), then order it with the three boards of wave 3.
+- **Have somebody look at it first.** The files are made and pass the project's own check. What to upload is in the [board specification](../../../hardware/electrical/pcb_spec.md#the-crown-boards-files). Order it with the three boards of wave 3.
 
 ## Parts of the staff
 
