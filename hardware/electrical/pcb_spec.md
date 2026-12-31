@@ -113,7 +113,7 @@ A cut wire reads as the safe answer on every one of these: pull-down resistors m
 - **What the key starts: C13, C14, D4, D12, R5.** They decide how long the supply lives without the controller. Do not change a value without [`power.py`](power.py), `start_ms()` and `ride_ms()`. C13 loses part of its size under voltage: take X5R or X7R, 10 V or more, 0805 or larger.
 - **Other clamps, SMBJ18A.** They stay under 24 V at the currents of their lines, which are small.
 - **Power monitor, INA3221.** Its inputs break at 26 V. Keep the five 10 Ω resistors beside it.
-- **Ribbon sockets, Hirose FH12, 20-way.** Contacts face the board. Check that the ribbon has its contacts on the matching side at both ends.
+- **Ribbon sockets, Hirose FH12, 20-way.** Contacts face the board. The ribbons have their contacts on the same side at both ends, and such a ribbon joins way 1 to way 20. So the ring board's two sockets have their pins in the opposite order to the head's and the crown's: follow the pin tables. A ribbon of the other kind, with contacts on opposite sides, blows a fuse.
 
 ## First power-up
 

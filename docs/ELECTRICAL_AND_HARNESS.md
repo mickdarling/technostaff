@@ -184,7 +184,9 @@ The head swings ±200°. Three flat ribbons wind up between the pan bearings, 80
 
 **The first plan did not work.** One 20-way ribbon cannot carry all this, and the 40-way ribbon that could is not sold longer than about 300 mm. Three ordinary 20-way ribbons, as used in model aircraft, can.
 
-**S and W look the same, so the pins are arranged for mistakes.** Swap them, or plug one in backwards, and a supply meets ground and a fuse blows. No such mistake can feed the projector past the interlock. The tests try all eight combinations. Inside the shaft, the laser supply runs in a sleeve of its own for the same reason.
+**S and W look the same, so the pins are arranged for mistakes.** Swap them, or buy the kind with contacts on opposite sides, and a supply meets ground and a fuse blows. No such mistake can feed the projector past the interlock. The tests try all eight combinations. Inside the shaft, the laser supply runs in a sleeve of its own for the same reason.
+
+**Way 1 at the ring is way 20 at the head.** Both ends have the same socket, and the ribbon has its contacts on one side, so it arrives turned round. The first plans had way 1 at both ends: every wire would have met the wrong pin ([#71](https://github.com/mickdarling/technostaff/issues/71)).
 
 **Unproven:** nobody publishes how many turns these ribbons last, or whether HDMI survives 0.9 m of cable plus 0.8 m of ribbon. Both are bench tests.
 

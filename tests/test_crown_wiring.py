@@ -65,7 +65,7 @@ def test_every_wire_has_a_pin_at_both_ends_and_a_plug_that_takes_it(c):
 @pytest.mark.parametrize("turned", [False, True])
 def test_the_crown_boards_ribbon_is_safe_in_the_wrong_socket(socket, turned):
     nets = logic.socket("crown", "J20")
-    assert nets == logic.socket("ring", "J20") == boards.RIBBON_WORK
+    assert nets == logic.socket("ring", "J20")[::-1] == boards.RIBBON_WORK
     other = {"S": boards.RIBBON_SAFE, "W": boards.RIBBON_WORK}[socket]
     assert logic.feeds_projector(logic.crossed(nets, other, turned)) in ("", "fuse")
 

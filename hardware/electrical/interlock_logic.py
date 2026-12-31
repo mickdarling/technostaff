@@ -159,7 +159,10 @@ GROUND = "GND"
 
 
 def crossed(from_socket: list[str], to_socket: list[str], turned: bool) -> dict[str, set[str]]:
-    """Plug a ribbon from one socket into another, perhaps back to front: net at the head -> nets that reach it."""
+    """Join two sockets, both written in the order of the head's end: net at the head -> nets that reach it.
+
+    ``turned``: with a ribbon of the wrong kind, whose contacts are on opposite sides at its two ends.
+    """
     source = from_socket[::-1] if turned else from_socket
     out: dict[str, set[str]] = {}
     for a, b in zip(source, to_socket):

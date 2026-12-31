@@ -164,14 +164,25 @@ def _interlock() -> Board:
 
 
 # Two 20-way ribbons turn with the head, beside a third that carries only video. They look alike, so sooner or later
-# one will go into the wrong socket or in back to front. The order of the pins makes every such mistake a short
-# circuit that blows a fuse, never a way to feed the projector round the interlock. The tests try them all.
+# one will go into the wrong socket, or one of the other kind will be bought, with contacts on opposite sides. That
+# kind turns the order of the pins round. Every such mistake is a short circuit that blows a fuse, never a way to
+# feed the projector round the interlock. The tests try them all. This is the order at the head and in the crown.
 # Ribbon W has four signals that today's head has no use for: the pan driver's, and a serial port for the deck of the open
 # crown. So one ring board, one head board and one harness in the shaft serve both heads.
 RIBBON_SAFE = (["GND"] + ["LASER_V"] * 4 + ["GND", "3V3_SAFE", "PD_A", "GND", "PD_B", "COVER_A", "COVER_B",
                                             "FILTER_OK", "HEAD_T", "LASER_ON_N"] + ["GND"] * 5)
 RIBBON_WORK = (["GND"] * 3 + ["PAN_TX", "PAN_RX", "TILT_TX", "TILT_RX", "GND"] + ["VMOT"] * 4
                + ["GND", "CAM_DM", "CAM_DP", "GND", "DECK_TX", "DECK_RX", "GND", "5V_SYS"])
+
+
+def other_end(nets: list[str]) -> list[str]:
+    """The socket at the ribbon's other end: the same nets from way 20 to way 1.
+
+    Lay two of these sockets on a table, mouth to mouth. The second is the first turned round, so its way 1 is
+    opposite the first one's way 20. A flat ribbon with its contacts down at both ends runs straight across. Bending
+    or folding it changes nothing. The ribbons to order are of that kind, with contacts on one side.
+    """
+    return nets[::-1]
 
 
 def _head() -> Board:
@@ -214,8 +225,8 @@ def _head() -> Board:
 
 def _ring() -> Board:
     b = Board("ring", "Ring interface board", (52, 40), 4, "camera ring, in grooves beside the camera hub")
-    b.plug("J1", "ffc20_zif", "RIBBON S", " ".join(RIBBON_SAFE), "laser and safety")
-    b.plug("J20", "ffc20_zif", "RIBBON W", " ".join(RIBBON_WORK), "motors and camera")
+    b.plug("J1", "ffc20_zif", "RIBBON S", " ".join(other_end(RIBBON_SAFE)), "laser and safety")
+    b.plug("J20", "ffc20_zif", "RIBBON W", " ".join(other_end(RIBBON_WORK)), "motors and camera")
     b.plug("J2", "mf_hdr_2", "LASER", "LASER_V GND")
     b.plug("J3", "mf_hdr_2", "MOTORS", "VMOT GND")
     b.plug("J4", "gh_hdr_10", "SAFETY",

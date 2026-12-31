@@ -175,7 +175,8 @@ CABLES: list[Cable] = [
     *[Cable(i, name, E(f"ring.{j}", "ribbon", "ring"), E(f"head.{j}", "ribbon", "head"), (), 610, part="ribbon_20",
             od=0.0, grams=8, group="head", stock_mm=RIBBON_STOCK_MM,
             strain="clamped at the pan housing floor and under the head base; 570 mm of it is the spiral",
-            note=f"20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends {colour}", nets=tuple(nets))
+            note=f"20 ways, 0.5 mm, contacts on the same side at both ends, so way 1 goes to way 20; paint both ends {colour}",
+            nets=tuple(nets))  # as the head counts them
       for i, name, j, nets, colour in (("W20", "Ribbon S: laser and safety", "J1", RIBBON_SAFE, "violet"),
                                        ("W48", "Ribbon W: motors and camera", "J20", RIBBON_WORK, "yellow"))],
     Cable("W21", "Ribbon V: video", E("pan_flex_video", "ribbon", "ring"), E("projector.X1", "ribbon", "head"),

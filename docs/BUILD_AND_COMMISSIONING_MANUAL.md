@@ -205,6 +205,7 @@ Make every cable on the board, from the [cut list](../hardware/electrical/harnes
 
 - Two bundles: the interlock's in one, with the laser supply (W09) in a sleeve of its own, and the computer's in the other. They never share a tie.
 - Paint both ends of ribbon S violet and of ribbon W yellow. Swapped, they short a supply and blow a fuse.
+- **Look at the bare contacts of each ribbon.** They must be on the same side at both ends. Buzz it on the boards before power: way 1 at the ring is way 20 at the head. The other kind of ribbon also blows a fuse.
 - With the open crown, the cables above the camera collar come from [another list](../hardware/electrical/crown_harness.csv). Those in the shaft are the same.
 - Everything is joined on the bench and slides into the shaft as one train ([step 11](DRAWINGS.md#7-assembly-order)).
 

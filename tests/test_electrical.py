@@ -12,6 +12,7 @@ from cad.assembly import dims
 from hardware.electrical import __main__ as build
 from hardware.electrical import boards, harness, power, ratings
 from hardware.electrical import interlock_logic as logic
+from procurement import master
 from sim.trades import LOADS_W
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,7 +68,7 @@ def test_every_board_net_that_leaves_a_board_is_carried_by_a_cable(cables, every
             ends = [f"{e.at}." for e in (c.a, c.b)]
             links.append(tuple(next(p for p in every[net] if p.startswith(e)) for e in ends))
         if c.a.how == "ribbon" and c.id != "W21":
-            links += [(f"{c.a.at}.{i}", f"{c.b.at}.{i}") for i, n in enumerate(c.nets, 1) if n != "NC"]
+            links += [(f"{c.a.at}.{21 - i}", f"{c.b.at}.{i}") for i, n in enumerate(c.nets, 1) if n != "NC"]
     pin_net = {p: n for n, pins in every.items() for p in pins}
     for p, q in links:
         assert pin_net[p] == pin_net[q], (p, q)
@@ -314,10 +315,29 @@ def test_laser_supply_has_a_cable_of_its_own():
     assert {n for n, _ in carriers[0].wires} == {"LASER_V", "GND"} and "own braided sleeve" in carriers[0].strain
 
 
-def test_both_ends_of_the_ribbons_agree():
+def _across(same_side: bool) -> dict[int, int]:
+    """Way at one socket -> way at the other, for two sockets of one kind that feel the ribbon's lower face.
+
+    The first lies on a table with its mouth toward -y and way 1 at the left. The second faces it. If the ribbon has
+    its contacts on opposite faces, the second socket has to hang upside down over the ribbon.
+    """
+    first = {k: 0.5 * (k - 10.5) for k in range(1, 21)}  # x of each way, seen from above
+    second = {k: -x for k, x in first.items()}  # turned by half a turn on the table
+    if not same_side:
+        second = {k: -x for k, x in second.items()}  # and rolled over about the ribbon's length
+    return {k: next(n for n, u in second.items() if u == x) for k, x in first.items()}
+
+
+def test_the_ribbons_that_are_ordered_join_what_belongs_together():
+    """Contacts on one side at both ends: way 1 meets way 20. Both ends once had their pins in one order."""
+    assert _across(False) == {k: k for k in range(1, 21)}
     for ref, nets in (("J1", boards.RIBBON_SAFE), ("J20", boards.RIBBON_WORK)):
-        assert len(nets) == 20
-        assert logic.socket("head", ref) == logic.socket("ring", ref) == nets
+        head, ring = logic.socket("head", ref), logic.socket("ring", ref)
+        assert len(nets) == 20 and head == nets != ring
+        assert all(head[k - 1] == ring[n - 1] for k, n in _across(True).items())
+    lines = {x.part_id: x for x in master.lines()}
+    assert "contacts on one side" in lines["ribbon_20"].description and "type A" in lines["ribbon_20"].substitute
+    assert all("same side at both ends" in harness.BY_ID[c].note for c in ("W20", "W48"))
 
 
 # --- the cut list ---------------------------------------------------------------------------------------------
