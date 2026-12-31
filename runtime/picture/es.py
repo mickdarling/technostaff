@@ -14,13 +14,14 @@ import os
 from pathlib import Path
 from typing import Any
 
+from ..projection_engine import Order
 from . import numbers
 from .screen import SAMPLERS, Painter
 
 EGL_EXTENSIONS, EGL_NONE = 0x3055, 0x3038
 EGL_SURFACELESS_MESA = 0x31DD
 EGL_OPENGL_ES_API, EGL_RENDERABLE_TYPE, EGL_ES3_BIT, EGL_SURFACE_TYPE, EGL_PBUFFER_BIT = 0x30A0, 0x3040, 0x40, 0x3033, 1
-EGL_CLIENT_VERSION, EGL_WIDTH, EGL_HEIGHT = 0x3098, 0x3057, 0x3056
+EGL_CLIENT_VERSION, EGL_WIDTH, EGL_HEIGHT, EGL_DRAW, EGL_READ = 0x3098, 0x3057, 0x3056, 0x3059, 0x305A
 
 VERTEX, FRAGMENT, COMPILED, LINKED, LOG_LENGTH = 0x8B31, 0x8B30, 0x8B81, 0x8B82, 0x8B84
 TEXTURE_2D, TEXTURE0, RGBA8, RGBA, BYTES = 0x0DE1, 0x84C0, 0x8058, 0x1908, 0x1401
@@ -51,11 +52,13 @@ class Unit:
     def __init__(self) -> None:
         self.gl = _library("GLESv2")  # first: ANGLE's libEGL looks for it
         self.egl = egl = _library("EGL")
-        for name in ("eglGetDisplay", "eglGetPlatformDisplay", "eglCreateContext", "eglCreatePbufferSurface"):
+        for name in ("eglGetDisplay", "eglGetPlatformDisplay", "eglCreateContext", "eglCreatePbufferSurface",
+                     "eglGetCurrentDisplay", "eglGetCurrentContext", "eglGetCurrentSurface"):
             getattr(egl, name).restype = ct.c_void_p
         egl.eglQueryString.restype = ct.c_char_p
         self.gl.glGetString.restype = ct.c_char_p
         self.gl.glClearColor.argtypes = [ct.c_float] * 4
+        self.before = self._current()
         self.display = self._display()
         config, count = ct.c_void_p(), ct.c_int()
         wanted = self._list(EGL_RENDERABLE_TYPE, EGL_ES3_BIT, EGL_SURFACE_TYPE, EGL_PBUFFER_BIT)
@@ -89,12 +92,26 @@ class Unit:
                 return ct.c_void_p(display)
         raise NoGraphics(f"no graphics unit answers (EGL error {self.egl.eglGetError():#x})")
 
+    def _current(self) -> tuple[int, list[ct.c_void_p]]:
+        """Who draws in this thread now. There is only one, and it may be somebody else."""
+        egl = self.egl
+        return egl.eglQueryAPI(), [ct.c_void_p(p) for p in (
+            egl.eglGetCurrentDisplay(), egl.eglGetCurrentSurface(EGL_DRAW), egl.eglGetCurrentSurface(EGL_READ),
+            egl.eglGetCurrentContext())]
+
     def use(self) -> None:
+        """From now on this one draws in this thread."""
         surface = ct.c_void_p(self.surface)
         self._ask(self.egl.eglMakeCurrent(self.display, surface, surface, self.context), "drawing in this thread")
 
     def close(self) -> None:
-        self.egl.eglMakeCurrent(self.display, None, None, None)
+        """Lets whoever drew before go on."""
+        if self.egl.eglGetCurrentContext() == self.context.value:
+            api, others = self.before
+            if api:
+                self.egl.eglBindAPI(api)
+            if not (others[0] and others[3] and self.egl.eglMakeCurrent(*others)):
+                self.egl.eglMakeCurrent(self.display, None, None, None)
         self.egl.eglDestroyContext(self.display, self.context)
         if self.surface:
             self.egl.eglDestroySurface(self.display, ct.c_void_p(self.surface))
@@ -157,6 +174,10 @@ class EsPainter(Painter):
             gl.glUniform1i(gl.glGetUniformLocation(self.programs[name], sampler.encode()), place)
         self.targets = {name: unit.target(*size) for name, size in self.sizes.items()}
 
+    def draw(self, order: Order, stamp: int) -> bytes:
+        self.unit.use()
+        return super().draw(order, stamp)
+
     def _run(self, name: str, block: bytes, *sources: str) -> None:
         gl = self.unit.gl
         gl.glUseProgram(self.programs[name])
@@ -172,6 +193,7 @@ class EsPainter(Painter):
     def read(self, name: str) -> bytes:
         width, height = self.sizes[name]
         out = ct.create_string_buffer(4 * width * height)
+        self.unit.use()
         self.unit.gl.glBindFramebuffer(FRAME, self.targets[name][1])
         self.unit.gl.glReadPixels(0, 0, width, height, RGBA, BYTES, out)
         return out.raw

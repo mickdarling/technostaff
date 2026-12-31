@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 28 | — |
+| [1 Solved](#1-solved) | 29 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 12 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -69,6 +69,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#61](https://github.com/mickdarling/technostaff/issues/61) | The project had no licence of its own | Mick's choice: [AGPL-3.0](../LICENSE) for programs and pages, [CERN-OHL-S](../LICENSE-HARDWARE) for the hardware |
 | [#83](https://github.com/mickdarling/technostaff/issues/83) | The motor program took the sensor's noise for shaking | One start in a hundred, with twice the winding resistance. The limit is a current now, not a voltage |
 | [#85](https://github.com/mickdarling/technostaff/issues/85) | The second projector's mirror trembled with the gaze that a webcam measures | Its picture lay 25 mm beside the first one's. Now the glass rests until the look has gone 2.5° further. Found by filming the demo |
+| [#86](https://github.com/mickdarling/technostaff/issues/86) | On Linux, asking for OpenGL ES took the graphics card away from the rest of the program | Each way of drawing now takes its own turn, and gives it back. Found by GitHub's tests |
 
 ## 2 Bench gates
 

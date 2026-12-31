@@ -191,9 +191,15 @@ class Card:
         self.programs.clear()
         self.ctx.release()
 
-    def canvas(self, width: int, height: int) -> Canvas:
+    def take(self) -> None:
+        """From now on this one draws. Another part of the program may have used OpenGL since, or OpenGL ES, and a
+        thread has only one context at a time."""
         if threading.get_ident() != self.thread:
             raise RuntimeError("the graphics card draws only for the thread that asked it first")
+        self.ctx.__enter__()
+
+    def canvas(self, width: int, height: int) -> Canvas:
+        self.take()
         spare = self.free.setdefault((width, height), [])
         if spare:
             texture, frame = spare.pop()

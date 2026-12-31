@@ -14,6 +14,7 @@ from unittest import mock
 import pytest
 
 from mapping.adapters import graphics_card
+from mapping.raster import CARD, empty
 from runtime import edge_strip, hal
 from runtime.mock import standing, walking
 from runtime.picture import card, es, exact, numbers, proof
@@ -648,6 +649,38 @@ def test_opengl_es_says_what_it_does_not_like():
     with pytest.raises(es.NoGraphics, match="refuses a shader"):
         unit.program(numbers.corners("es"), numbers.shader("scene", "es").replace("share = one.w", "share = 1"))
     unit.close()
+
+
+@needs_es
+def test_whoever_drew_before_goes_on():
+    """On Linux both ways of drawing share one EGL. Asking whether there is OpenGL ES took the desktop's card away."""
+    first, one, other = es.EsPainter(), order("one person"), order("two, split")
+    small = first.draw(one, 9)
+    first.draw(other, 9)
+    assert es.missing() is None
+    current = first.unit.egl.eglGetCurrentContext
+    assert current() == first.unit.context.value, "given back"
+    second = es.EsPainter()
+    assert current() == second.unit.context.value
+    assert first.draw(one, 9) == small, "not the picture from before"
+    second.read("small")
+    assert current() == second.unit.context.value
+    second.unit.use()
+    second.unit.close()
+    assert first.unit.program(numbers.corners("es"), numbers.shader("mask", "es")) > 0
+    first.unit.close()
+
+
+@needs_card
+@needs_es
+def test_both_ways_of_drawing_live_together():
+    desktop, o = painter(), order("one person")
+    small = desktop.draw(o, 9)
+    staff_ = es.EsPainter()
+    assert staff_.draw(o, 9)
+    assert desktop.draw(o, 9) == small and desktop.read("small") == small
+    staff_.read("small")
+    assert empty(8, 8, CARD).fetch().data == bytearray(3 * 64)
 
 
 def test_without_opengl_es_it_says_what_to_install(monkeypatch, tmp_path):
