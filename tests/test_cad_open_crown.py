@@ -11,6 +11,7 @@ from cad import assembly as asm
 from cad import checks, fasteners, weights
 from cad import open_crown as crown
 from cad.parts import BY_NAME, PARTS
+from hardware.electrical import harness
 from sim import open_crown as study
 
 D = asm.dims("crown")
@@ -175,11 +176,17 @@ def test_bearing_and_mirror_are_drawn_at_their_listed_size():
 
 
 def test_ready_made_cables_are_long_enough():
-    longest = max(sum(crown.cable_run(fin, camera)) for fin in range(4) for camera in (0, 1))
-    front, back = sum(crown.cable_run(1, 0)), sum(crown.cable_run(2, 1))  # by the two rear fins
-    assert back < front < longest < min(r.long for r in study.RIBBONS) - 100
-    assert f"{front:.0f} mm for the camera that looks forward and {back:.0f} mm for the other" in PAGE
-    assert 400 - front < 40  # the longest cable with 22 ways at both ends would be tight
+    """Ribbon W goes up fin 0, front left. Every other fin is free for a camera's own cable."""
+    ribbon, camera = (r.long for r in study.RIBBONS)
+    up = sum(crown.cable_run(0, None))
+    back = min(sum(crown.cable_run(fin, 180.0)) for fin in (1, 2))
+    front = min(sum(crown.cable_run(fin, 0.0)) for fin in (1, 2, 3))
+    assert up < harness.CROWN_BY_ID["W48"].length("crown") - 60 and ribbon == harness.CROWN_BY_ID["W48"].stock_mm
+    assert up + 100 < ribbon and back + 50 < camera
+    assert front < camera < front + 50  # it would reach, but nobody should count on it
+    for quote in (f"The way is {up:.0f} mm in straight lines", f"A camera that looks back needs {back:.0f} mm of its",
+                  f"One that looks forward needs {front:.0f} mm, which is too tight"):
+        assert quote in PAGE, quote
 
 
 def test_page_quotes_weight_and_price():

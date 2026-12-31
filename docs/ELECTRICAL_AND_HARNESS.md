@@ -12,10 +12,11 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
 | [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
 | Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
-| [`netlist.json`](../hardware/electrical/netlist.json) | 134 nets, every pin |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 136 nets, every pin |
 | [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
 | [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
 | [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
+| [`crown_netlist.json`](../hardware/electrical/crown_netlist.json), [`crown_harness.csv`](../hardware/electrical/crown_harness.csv), [`schematic_crown.svg`](../hardware/electrical/schematic_crown.svg) | What is different [with the open crown](#8-with-the-open-crown) |
 
 ![Block diagram](../hardware/electrical/block_diagram.svg)
 
@@ -166,7 +167,7 @@ The head swings ±200°. Three flat ribbons wind up between the pan bearings, 80
 
 What a layout engineer needs is in the [board specification](../hardware/electrical/pcb_spec.md).
 
-51 cables, 271 g on the staff. The first parts list allowed 150 g. Lengths come from the CAD heights, so they follow when a part moves.
+51 cables, 273 g on the staff. The first parts list allowed 150 g. Lengths come from the CAD heights, so they follow when a part moves.
 
 | Gauge | Metres | Used for |
 |---|---|---|
@@ -174,7 +175,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | 20 | 8.0 | Battery feeds, laser supply, motors, charging |
 | 22 | 0.5 | 5 V to the computer |
 | 26 | 12.2 | Stop, key, motor phases, projector |
-| 28 | 33.4 | Signals |
+| 28 | 34.3 | Signals |
 
 **Plugs.** Molex Micro-Fit for power, JST GH for signals. Both lock. Micro-Fit takes wire no thicker than 1.85 mm over the insulation, which rules out common 18 AWG silicone wire. GH takes 26 to 30 AWG. Buy GH leads ready crimped: the contacts are tiny.
 
@@ -201,6 +202,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | `POWER_OFF` pin not on the video board | Two supply switches instead |
 | Tilt was read by the computer's sensor only | The safety board has its own |
 | A spike could break the solid-state switch: 39 V on a part that stands 20 V | Larger clamp, 40 V switch and transistors |
+| The [cover switches](https://www.littelfuse.com/products/sensors/fluid-level-position-sensors/reed-switches/miti-3v1) are no longer made | Longer ones, 10.5 mm, moved by 0.5 mm. The magnet is worked out in [`cover_switch.py`](../hardware/electrical/cover_switch.py) |
 
 ## 7. To check before the boards are laid out
 
@@ -211,5 +213,22 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 5. Run video through the full length of cable and ribbon for an hour.
 6. Join the battery, its leads, a 5 A fuse and the new clamp on the bench. Short the fuse's far end once, with an oscilloscope on the battery line. It should stay under 25 V.
 7. Have the schematics reviewed.
+
+## 8. With the open crown
+
+The [open crown](OPEN_CROWN.md) keeps projector and filter still, in a closed neck above the camera collar. That makes the wiring simpler and safer.
+
+| | Head that turns | Open crown |
+|---|---|---|
+| Laser supply | Through the turning joint | Ends in the closed neck |
+| Turns with the mirror | Three ribbons | Eight thin wires of the tilt motor |
+| Video | HDMI cable, then a ribbon | One HDMI cable, 6 ft, from computer to projector |
+| Motor drivers | Collar and head | Both in the hub, on a [small board](../hardware/electrical/schematic_crown.svg) of their own |
+| Cover switches | On the shroud | On the lid of the neck |
+
+- **The shaft's harness is the same.** Interlock, ring, ferrule, dock and head board are too. Four sockets stay empty: J4, J5 and J20 on the head board, J17 on the ring board.
+- **One ribbon goes up a fin,** ribbon W. It has no wire that could light the laser. If a fin is knocked and the ribbon tears, motors and deck camera stop.
+- **Two wires of cable W16 are for the crown's deck,** and lead nowhere with today's head. They are cheap now and impossible later.
+- **The interlock does not change,** neither the board nor its program.
 
 Open questions are tracked in the [issue list](ROADMAP_AND_ISSUES.md).

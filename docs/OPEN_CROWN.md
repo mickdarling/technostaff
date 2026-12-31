@@ -9,11 +9,11 @@
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 28 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
-- **It costs no weight and no money.** The parts are drawn: the new head weighs 1,241 g and today's 1,287 g, for $491 against $523. Only 160 g turn, not 949 g.
+- **It costs no weight, and $39.** The new head weighs 1,238 g and today's 1,287 g, for $562 against $523. Only 160 g turn, not 949 g.
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
-> **Status:** ten parts drawn, checked for collisions and traced with light on a computer. Nothing is built. The wiring, circuit boards and interlock still describe the turning head ([section 9](#9-what-has-to-follow)).
+> **Status:** ten parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
 
 [![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
 
@@ -138,27 +138,29 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 - **A thin bearing round the motor takes the knocks,** the same size as one that today's head uses. If the motor's screws let go, it still holds the mirror.
 - **The yoke passes the fins with 2.2 mm to spare.** A bent fin will touch it. Turn the mirror by hand after every knock.
 - **The mirror is not balanced about the staff's axis.** Upright, that does not matter. With the staff leaning 30° it asks 12 mN·m of the motor, about a fifth of what it can give.
-- **Only the tilt motor's wires have to turn.** A loose spiral of one flat cable allows 200° each way, as today. Today three ribbons turn, with HDMI and the laser's supply in them.
+- **Only the tilt motor's eight wires have to turn.** They hang loose in the hollow shaft of the pan motor, 3.4 mm thick in a hole of [8.6 mm](https://shop.iflight.com/gimbal-motors-cat44/ipower-motor-gm3506-brushless-gimbal-motor-w-as5048a-encoder-pro1155), and twist by 200° each way. That takes up 0.4 mm of their length. Today three ribbons turn, with HDMI and the laser's supply in them.
+- **Look into the motor when it arrives.** Its page does not say whether the angle sensor's case leaves that hole open. If not, the wires need a flat spiral in the hub.
 
 ---
 
 ## 5. What goes up the fins
 
-Four flat cables, one for each fin. Each comes out of the neck through a slit, lies on one face of its fin and goes up through a slot in the hub.
+**One flat cable, on one fin.** The first plan had four. The laser's supply and the video now end in the closed neck, because the projector stands there. So nothing on a fin can light the laser, whatever happens to the cable.
 
 | Flat cable | Carries | Ways | Wide, mm | Length sold, mm |
 |---|---|---|---|---|
-| Camera A | first deck camera, four data lanes | 22 | 11.5 | 500 |
-| Camera B | second deck camera | 22 | 11.5 | 500 |
-| Power and motors | battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4 | 20 | 10.5 | 800 |
-| Sensors | 3.3 V, two I2C buses, interrupts, shutter pulse, microphones | 20 | 10.5 | 800 |
+| Ribbon W | battery voltage for both motors and their serial lines, a USB camera, a serial port for a sensor | 20 | 10.5 | 800 |
+| Camera cable, if wanted | one more camera, straight to the four-camera board in the collar | 22 | 11.5 | 500 |
 
-- **They fit:** at most 11.5 mm on a flat face of 13 mm.
-- **They can be bought.** The camera cables are the [500 mm ones for the Raspberry Pi 5](https://www.waveshare.com/Pi5-Camera-Cable.htm), 22 ways at the computer's end and 15 wider ones at the camera's. The other two are the ribbons that today's head uses.
-- **Camera cables go by the two rear fins, from the deck down.** Their wide end does not pass the hub or the slit in the neck, so it stays on top. In straight lines the way is 366 mm for the camera that looks forward and 330 mm for the other. By the front fins the projector is in the way.
-- **Power has eight times what it needs.** The deck draws about 6 W by estimate, half an ampere. Each way carries [0.5 A](https://uk.rs-online.com/web/p/ribbon-cable/2193379).
+- **They fit:** at most 11.5 mm on a flat face of 13 mm. Each comes out of the neck through a slit, lies on one face of its fin, and goes up through a slot in the hub.
+- **Ribbon W is one that today's head needs too.** It runs from the camera collar up a front fin to a small board in the hub. The way is 405 mm in straight lines. The rest is folded in the neck.
+- **The camera beside the projector moves up to the deck.** It is a USB camera, and its wires are in ribbon W. It then watches the picture on every wall.
+- **More cameras: one each for one in the collar.** The computer takes four, through one board. A camera that looks back needs 448 mm of its [500 mm cable](https://www.waveshare.com/Pi5-Camera-Cable.htm). One that looks forward needs 474 mm, which is too tight to promise: give the USB camera the front.
+- **Both motors starting at once draw 2 A,** all that their four ways [may carry](https://uk.rs-online.com/web/p/ribbon-cable/2193379). On average they take a tenth of that. Camera and sensor together may take 0.5 A.
 - **Motor drivers lie in the hub,** so no motor wire goes up a fin.
-- **Not known:** how wide a camera cable is between its ends (more than 12 mm, and it does not pass the hub), how thick it is, taken as 0.3 mm, and whether camera pictures survive the length down to the computer. All three can be tried on a table, for $3.
+- **Not known:** how wide a camera cable is between its ends (more than 12 mm, and it does not pass the hub), how thick it is, taken as 0.3 mm, and whether camera pictures survive the way down to the computer. All three can be tried on a table, for $3.
+
+**Every wire is in [`crown_harness.csv`](../hardware/electrical/crown_harness.csv).** The shaft's harness is the same for both heads, so make it as the [cut list](../hardware/electrical/harness_cutlist.csv) says and choose later.
 
 ---
 
@@ -168,8 +170,8 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 - **It may carry 300 g.** The stiffness above includes that.
 - **Its cameras see the whole room without a fin in the way,** because they stand above the fins.
+- **Ready to plug in:** one USB camera and one serial port with 5 V, both on the board under the deck. A second [ring processor](../firmware/ring_node/README.md) with a motion sensor could use that port.
 - **Good first use: two or four wide cameras.** They stand 359 mm above the ones in the collar, not 230 mm as mirror and collar do now. That cuts the depth error at 3 m from 18 mm to 11 mm for a single point. Two posts for them are drawn.
-- **A motion sensor belongs here too.** It then feels what the mirror feels.
 - **Keep the weight down.** Everything on the deck is at the top of the staff, 1.76 m up.
 
 ---
@@ -178,10 +180,12 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 - **The bare laser stays closed in.** The filter becomes the window of a sealed lid over the projector. Only filtered light, inside Class 2 by calculation, enters the open part.
 - **The cover switches move to that lid.** Today they watch the shell round the head, which will be gone. Whoever opens the lid must find the laser off.
+- **They were drawn wrong, and that is corrected.** A magnet that stands upright over the middle of a reed switch [hardly works it](https://www.kjmagnetics.com/blog/reed-switches-and-hall-effect-sensors): the staff would never have armed. Now the magnet lies along them, 5 mm above.
+- **They let go in time, by calculation.** The laser is off when the lid has risen 5.2 mm. The lid's skirt leaves the neck at 7 mm. The magnet's pull on real switches is uncertain by about half ([`cover_switch.py`](../hardware/electrical/cover_switch.py)), so try both before the glue: closed with the lid down, open at 6 mm. They can sit anywhere from 3 to 7 mm below the magnet.
 - **Nobody can get an eye closer than the rule assumes.** At the fins, light has travelled 135 mm from the scanner. The rule starts at 100 mm.
 - **Fingers can get in.** They meet filtered light and a light mirror that turns slowly. The mirror's edge needs a rim.
 - **Dust is the daily nuisance.** The filter now looks up, 8 mm from the scanner, where a hair can cover a pixel. Wipe it, and put a cap over the crown when the staff is not in use.
-- **Leave out the camera beside the projector.** It stands still as well, so its view through the mirror swings round the picture as the mirror turns. It sees 56% of the picture in front, 30% on one side wall and 66% on the other. Today it sees 77%. Its window is also the one opening in the lid without a filter. Two cameras on the deck see every wall, and watch the picture better. The lid and the shelf are drawn with it, so you can still choose.
+- **No camera beside the projector.** It would stand still as well, so its view through the mirror swings round the picture as the mirror turns. It sees 56% of the picture in front, 30% on one side wall and 66% on the other. Today it sees 77%. Its window is also the one opening in the lid without a filter. On the deck it watches the picture better. The lid and the shelf are still drawn for it: close that window with a black disc.
 
 ---
 
@@ -191,13 +195,13 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`.
 
-Ten new parts take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
+Ten new parts and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
 
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,538 |
-| **Open crown**, nothing on its deck | 1,241 | 4.31 | 0.96 | 5 | 1.53 | 5,506 |
+| **Open crown**, nothing on its deck | 1,238 | 4.31 | 0.96 | 5 | 1.53 | 5,577 |
 <!-- end -->
 
 <!-- table: crown parts -->
@@ -205,18 +209,19 @@ Ten new parts take the place of eleven. Projector, filter, both motors, one of t
 | --- | ---: | --- | ---: | ---: | --- | --- |
 | Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 56.00 ᵉ | 194.7 | 84 x 84 x 158 | The projector stands inside; the fins are screwed to its ears |
 | Lid with the filter's seat | 1 | Printed at home | 0.00 ᵉ | 32.2 | 84 x 84 x 22 | Black ASA from the filament already on the list. Must not leak light |
-| Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.5 | 75.4 x 75.4 x 59 | Also the projector's heat path |
+| Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.4 | 75.4 x 75.4 x 59 | Also the projector's heat path |
 | Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
 | Fin, 2 mm stainless | 4 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges and countersink two holes at home. Order six: they bend first |
-| Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 99.1 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
+| Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 99.2 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
 | Sensor deck | 1 | Machine shop, by quote | 70.00 ᵉ | 142.6 | 150 x 150 x 8 | Turned from 6061 plate, drilled, tapped, anodised |
 | Camera post for the deck | 2 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 2.8 | 30 x 32 x 11.4 | For a 25 mm board camera |
 | Yoke | 1 | [JLC3DP](https://jlc3dp.com/) | 12.00 ᵉ | 35.1 | 48 x 98.7 x 90 | One piece: both arms and the seat of the thin bearing |
 | Mirror tray | 1 | [JLC3DP](https://jlc3dp.com/) | 8.00 ᵉ | 21.1 | 33 x 72.9 x 83.1 |  |
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
-| Two camera cables, 500 mm, and one more flat ribbon, 800 mm | 1 | several | 14.78 ᵉ | 12 | 11.5 wide | One flat cable on each fin. The other ribbon is one of today's. Whether camera pictures survive the length has to be tried |
-| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.3 | — |  |
-| **Total** |  |  | **491** | **933** |  |  |
+| Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Not laid out yet |
+| 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
+| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.25 | — |  |
+| **Total** |  |  | **562** | **950** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
@@ -229,16 +234,18 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 | 1 | Crown neck and camera core to the camera ring | M3 × 16 countersunk | 4 | heat-set insert |
 | 2 | Clamp bars over the projector | M2.5 × 10 pan head | 4 | tapped 6061 |
 | 3 | Camera shelf to the cradle | M3 × 8 socket head, washer | 2 | tapped 6061 |
-| 4 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | heat-set insert |
-| 5 | Lid to the neck | M2.5 × 8 self-tapping, countersunk | 4 | plastic |
-| 6 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | heat-set insert |
-| 7 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | heat-set insert |
-| 8 | Pan motor to the hub | M3 × 8 pan head | 4 | motor |
-| 9 | Yoke to the pan motor's rotor | M2.5 × 8 socket head | 4 | motor |
-| 10 | Tilt motor to the yoke | M3 × 6 pan head | 4 | motor |
-| 11 | Fins to the hub, through its wall | M3 × 8 countersunk | 4 | heat-set insert |
-| 12 | Deck to the hub | M3 × 8 countersunk | 4 | heat-set insert |
-| 13 | Camera posts to the deck | M3 × 6 pan head, washer | 4 | tapped 6061 |
+| 4 | Head board's brackets to the cradle, from below | M3 × 6 pan head | 2 | tapped 6061 |
+| 5 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | heat-set insert |
+| 6 | Lid to the neck | M2.5 × 8 self-tapping, countersunk | 4 | plastic |
+| 7 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | heat-set insert |
+| 8 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | heat-set insert |
+| 9 | Pan motor to the hub | M3 × 8 pan head | 4 | motor |
+| 10 | Crown board to the hub's two posts | M2 × 6 self-tapping | 2 | plastic |
+| 11 | Yoke to the pan motor's rotor | M2.5 × 8 socket head | 4 | motor |
+| 12 | Tilt motor to the yoke | M3 × 6 pan head | 4 | motor |
+| 13 | Fins to the hub, through its wall | M3 × 8 countersunk | 4 | heat-set insert |
+| 14 | Deck to the hub | M3 × 8 countersunk | 4 | heat-set insert |
+| 15 | Camera posts to the deck | M3 × 6 pan head, washer | 4 | tapped 6061 |
 <!-- end -->
 
 - **Nothing collides:** every pair of parts was tried, with the mirror at five tilts and six turns.
@@ -247,10 +254,30 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 ---
 
-## 9. What has to follow
+## 9. Build it
 
 **The order sheets are ready:** [what to buy, and what to leave out](../procurement/orders/crown/README.md). Buy one head, not both. The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins a [file for the laser cutter](../cad/dxf/crown_fin.dxf).
 
-You can decide late. The bench rig of wave 1 is the same for both: it tests the projector, its filter, the motors and the laser cut-off, and all of them stay. Only one $28 cable of it is for today's head.
+**You can decide late.** The bench rig of wave 1 is the same for both: it tests the projector, its filter, the motors and the laser cut-off, and all of them stay. Only one $28 cable of it is for today's head. The shaft and everything in it are the same too. Of its 50 cables, 13 differ, all above the camera collar.
 
-These still describe the head that turns: wiring, circuit boards, interlock, build manual. The parts list has the new parts, marked "Crown:", in no build's count.
+Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place of its head this one:
+
+1. **Before the nylon is ordered:** measure the bolt circles of both motors. Look into the pan motor. Its hole has to be open from end to end, 5 mm or more.
+2. **Lid switches, on the table.** Hold both to the wall of the neck, 5 mm below the magnet. Lid down: both closed. Lid raised on 6 mm spacers: both open. If not, slide them up or down between 3 and 7 mm. Only then glue switches and magnet.
+3. **Cradle.** Projector, clamp bars and video board as in today's head. The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
+4. **Neck.** Ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
+5. **Fins.** Ribbon W, yellow ends, comes out of the slit at the front left and lies flat on that fin. Black film over both faces of all four.
+6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
+7. **Join.** Hub on the fins, ribbon W into the crown board, then mirror and deck.
+
+Then try these, together with the manual's own tests:
+
+| Step | Try | Pass mark |
+|---|---|---|
+| C1 | Turn the mirror by hand from stop to stop, ten times. Look at the wires in the motor and at the gap to each fin | Nothing catches, and 2 mm of air at every fin |
+| C2 | Armed, with a resistor in the projector's place: lift the lid slowly, with a ruler beside it | Off before the lid has risen 7 mm |
+| C3 | Pull ribbon W while armed | The motors stop. The supply on the resistor does not change |
+| C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |
+| C5 | Both motors at full speed for ten minutes | Ribbon W is no more than hand-warm |
+
+**Not done yet:** the crown board and the head board have no copper drawn. The [board specification](../hardware/electrical/pcb_spec.md) says what they need.

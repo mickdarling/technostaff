@@ -89,8 +89,8 @@ The heat shoe column is how warm the shoe gets where it presses on the shaft wal
 <!-- table: matrix -->
 | Shaft | Lightweight Handheld | Balanced Everyday | Heavy-Duty Long-Runtime |
 | --- | ---: | ---: | ---: |
-| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,955 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,097** | **8.4 kg · 0.52 m · 28 N·m · 12.4 N · $4,334** |
-| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,031** | 6.7 kg · 0.56 m · 21 N·m · 10.0 N · $4,173 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,409 |
+| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,955 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,097** | **8.4 kg · 0.52 m · 28 N·m · 12.5 N · $4,334** |
+| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,031** | 6.7 kg · 0.56 m · 21 N·m · 10.0 N · $4,173 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,410 |
 | Carbon, roll-wrapped, 2 × 1/16 in | 4.1 kg · 0.85 m · 7 N·m · 6.1 N · $4,188 | 6.5 kg · 0.56 m · 21 N·m · 9.7 N · $4,330 | 8.0 kg · 0.51 m · 27 N·m · 11.9 N · $4,567 |
 | Titanium grade 2, 2 × 0.035 in | 4.4 kg · 0.84 m · 8 N·m · 6.5 N · $4,310 | 6.9 kg · 0.56 m · 22 N·m · 10.2 N · $4,452 | 8.3 kg · 0.51 m · 28 N·m · 12.3 N · $4,689 |
 | Walnut, bored or staved | 4.7 kg · 0.83 m · 9 N·m · 6.9 N · $4,015 | 7.1 kg · 0.57 m · 22 N·m · 10.5 N · $4,157 | 8.6 kg · 0.52 m · 29 N·m · 12.7 N · $4,394 |
@@ -243,7 +243,7 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Safety relay with force-guided contacts, 5 V coil | SF2D-DC5V (part AG1059) | [Newark](https://www.newark.com/search?st=SF2D-DC5V) | 1 | 41.76 | 37 | 53.3 x 25 x 16 | 0.5 |
 | Emergency stop, two normally-closed contacts, 16 mm hole | E1E19-F620RA-F41 | [DigiKey](https://www.digikey.com/en/products/detail/mean-well-usa-inc/E1E19-F620RA-F41/22534783) | 1 | 12.83 | 20 ᵉ | 16 mm panel | — |
 | Key switch, off, run, arm, 16 mm hole | AS6M-3KT2PG | [DigiKey](https://www.digikey.com/en/products/result?keywords=AS6M-3KT2PG) | 1 | 26.03 ᵉ | 21 ᵉ | 16 mm panel | — |
-| Scan photodiodes, filter sensor, reed switches, thermistor, thermostat | — | several | 1 | 17.40 ᵉ | 3.5 ᵉ | — | — |
+| Scan photodiodes, filter sensor, reed switches, thermistor, thermostat | — | several | 1 | 17.40 ᵉ | 3.35 ᵉ | — | — |
 | Interlock, head and ring boards, with every component | hardware/electrical/pcb_spec.md | [JLCPCB](https://jlcpcb.com/) | 1 | 537.20 ᵉ | 44 ᵉ | — | — |
 | Safety switch sled | cad/scad/safety_sled.scad | [JLC3DP](https://jlc3dp.com/) | 1 | 8.05 ᵉ | 30.7 | 45.31 x 46.4 x 130 | — |
 | Switch saddle | cad/scad/switch_saddle.scad | Machine shop, by quote | 2 | 30.00 ᵉ | 3.3 | 24 x 24 x 6.51 | — |
@@ -257,7 +257,7 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | 6061-T6 tube, 2 x 0.065 in, cut to 1318 | 4604 | [Speedy Metals](https://speedymetals.com/p-4604-2-od-x-065-wall-tube-6061-t6-aluminum.aspx) | 0 / 1 / 1 | 29.86 | 904 | dia 50.8 x 1318 | — |
 | 6061-T6 tube, 2 x 0.049 in, cut to 1318 | 4603 | [Speedy Metals](https://speedymetals.com/p-4603-2-od-x-049-wall-tube-6061-t6-aluminum.aspx) | 1 / 0 / 0 | 105.60 | 687 | dia 50.8 x 1318 | — |
 | Grip wrap, cork or leather, 115 mm of shaft | cork tape, black | [Target](https://www.target.com/p/velo-cork-handlebar-tape-black/-/A-89283869) | 1 | 18.99 | 30 ᵉ | — | — |
-| Wire, plugs, contacts, two thin HDMI cables, sleeve and heat-shrink | — | several | 1 | 171.41 ᵉ | 254.473 ᵉ | — | — |
+| Wire, plugs, contacts, two thin HDMI cables, sleeve and heat-shrink | — | several | 1 | 171.47 ᵉ | 255.903 ᵉ | — | — |
 | Screws, nuts, inserts, dowels and two brackets | — | several | 1 | 154.99 ᵉ | 64.22 ᵉ | — | — |
 <!-- end -->
 
@@ -330,9 +330,9 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Compute | 581 | 186 | 581 | 186 | 581 | 186 |
 | Battery and charging | 185 | 437 | 272 | 806 | 446 | 1,545 |
 | Laser safety | 716 | 173 | 716 | 173 | 716 | 173 |
-| Shaft | 451 | 1,036 | 375 | 1,253 | 375 | 1,253 |
+| Shaft | 451 | 1,037 | 375 | 1,254 | 375 | 1,254 |
 | Foot | 81 | 873 | 136 | 2,941 | 199 | 3,670 |
-| **Total** | **4,031** | **4,278** | **4,097** | **6,933** | **4,334** | **8,400** |
+| **Total** | **4,031** | **4,279** | **4,097** | **6,934** | **4,334** | **8,401** |
 <!-- end -->
 
 This covers one staff with no spares, test gear, shipping, tax or tools. The [ordering playbook](../procurement/ORDERING_PLAYBOOK.md) adds them, and splits the whole into what the bench rig needs first and what comes later. These sums went up by $1,250 when the shopping list was made: circuit boards, real plugs and wire, printing by a service, and whole packs of screws had been guessed far too low.

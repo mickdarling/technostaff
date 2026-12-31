@@ -12,6 +12,7 @@ from pathlib import Path
 
 from cad import fasteners
 from cad.assembly import CROWN_OUT, dims
+from hardware.electrical import harness
 
 from . import master, orders
 from .master import Line
@@ -46,6 +47,7 @@ SCREW_IDS = {("M3 × 16", "pan head"): "m3x16_pan", ("M2.5 × 8", "socket head")
              ("M2.5 × 8", "self-tapping, countersunk"): "m2p5x8_selftap_csk",
              ("M3 × 6", "pan head, washer"): "m3x6_pan"}
 CAMERA_SCREWS = {"m2x6_more": 12}  # four for each deck camera and the one beside the projector: no step in the CAD
+CHOSEN = {"crown_camera_cable"}  # cables that no wiring table has: they come with a camera of your choice
 
 HOW = {
     "Machine shop, by quote": "Ask the shops that quote for wave 2. Send the "
@@ -59,6 +61,9 @@ HOW = {
         "does [not countersink](https://sendcutsend.com/services/countersinking/) steel, and it does not sell "
         "[2.0 mm](https://sendcutsend.com/stainless-steel). At home: round both long edges, then countersink the two "
         "holes that the drawing names.",
+    "JLCPCB": "**Not ready to order:** the wiring is done, the copper is not laid out. Build it to the "
+        "[board specification](../../../hardware/electrical/pcb_spec.md), then order it with the three boards of "
+        "wave 3.",
     "First Surface Mirror": "Write first: do they cut corners, and how flat is their 3 mm glass? Ask for a price for "
         "two. The second costs little when it is cut with the first.",
 }
@@ -109,6 +114,26 @@ def screws(known: dict[tuple[str, str], str]) -> list[str]:
     return bad
 
 
+def wiring() -> list[str]:
+    """Every ready-made cable is bought, and the packs of the waves hold enough wire and plugs for this crown."""
+    need: dict[str, float] = {}
+    for c in harness.CROWN_CABLES:
+        parts: list[tuple[str, float]] = [(f"wire_{gauge}", c.length("crown") / 1000) for _, gauge in c.wires]
+        parts += [(c.part, 1)] if c.part else []
+        parts += [p for end in (c.a, c.b) for p in harness.plug_parts(end, c, harness.CROWN_CABLES)]
+        for k, n in parts:
+            need[k] = need.get(k, 0) + n
+    ours, theirs = ({x.part_id: x for x in some} for some in (lines(), master.lines()))
+    bad = [f"{k}: bought for the crown, but in none of its cables" for k, x in ours.items()
+           if x.design_id == "crown_cables" and k not in need and k not in CHOSEN]
+    for k, n in need.items():
+        if k in ours and ours[k].quantity != n:
+            bad.append(f"{k}: {n} in the crown's cables, {ours[k].quantity} on its list")
+        elif k not in ours and (k not in theirs or n > theirs[k].order_units * theirs[k].pack):
+            bad.append(f"{k}: the crown's cables need {n:g}, more than the waves bring")
+    return bad
+
+
 # --- pages ------------------------------------------------------------------------------------------------------------
 
 def saved() -> Decimal:
@@ -151,14 +176,14 @@ def index() -> str:
         "| b | Cradle and deck | The projector's measured pin holes |",
         "| c | Nylon parts, in one order with those of wave 2 | The bolt circles of both motors |",
         "| d | Lid, printed at home | The filter's measured thickness |",
+        "| e | Crown board | Its layout. Then with the three boards of wave 3 |",
         "", "## Leave out", "",
         table(["Part", "On the sheet of", "Wave", "$", "Why"], out, {"Wave", "$"}), "",
         "**The filter holder stays.** The crown's lid takes its place in the staff, but the bench rig needs it.", "",
         "## Not on these sheets", "",
-        "- **The head's circuit board.** It has to be drawn again to fit the neck, with sockets for the flat cables. "
-        "No board of this staff can be ordered yet.",
-        "- **Wires.** The harness is still cut for today's head. Do not crimp the head's cables before it has been "
-        "changed.",
+        "- **The head's circuit board.** It is the one of wave 3, as it is. Three of its sockets stay empty.",
+        "- **Wires and plugs.** The packs of wave 3 hold enough. Make the shaft's harness as for today's head, and the "
+        "rest by the crown's own [cut list](../../../hardware/electrical/crown_harness.csv).",
         "- **Cameras for the deck.** The posts take 25 mm board cameras. Try one camera on its 500 mm cable first.",
         "",
         "This page is generated from [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.", ""])

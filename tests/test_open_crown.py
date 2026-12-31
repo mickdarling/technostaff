@@ -3,6 +3,7 @@
 import json
 import math
 import random
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import replace
 from pathlib import Path
@@ -200,17 +201,22 @@ def test_a_knife_edge_is_better_only_if_it_is_milled():
 # --- cables -----------------------------------------------------------------------------------------------------------
 
 def test_flat_cables_fit_on_the_fins():
-    assert oc.ribbons_fit() and len(oc.RIBBONS) == 4
-    assert {r.name: r.wide for r in oc.RIBBONS} == {
-        "camera A": 11.5, "camera B": 11.5, "power and motors": 10.5, "sensors": 10.5} and GEN1.fin.flat == 13.0
-    assert oc.power_margin() > 4  # for motors that start and lamps that flash
+    assert oc.ribbons_fit() and GEN1.fin.flat == 13.0
+    assert {r.name: r.wide for r in oc.RIBBONS} == {"ribbon W": 10.5, "camera cable, if wanted": 11.5}
     assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=63.0)))
+
+
+def test_the_ways_of_the_ribbon_carry_what_they_must():
+    """Both motors at once may take all that their four ways carry, for a moment. On average they take a tenth."""
+    motors, deck = (oc.way_share(name) for name in ("motors", "deck camera and sensor"))
+    assert motors[0] < 0.1 and motors[1] <= 1.0
+    assert deck[0] < 0.6 and deck[1] <= 1.0
 
 
 def test_grooves_would_cost_more_than_half_the_stiffness():
     fin = replace(GEN1.fin, thick=3.0)
     whole = fin.section()[1]
-    wide, deep = oc.RIBBONS[0].wide, 0.5
+    wide, deep = max(r.wide for r in oc.RIBBONS), 0.5
     grooves = 2 * (wide * deep**3 / 12 + wide * deep * (0.5 * fin.thick - 0.5 * deep) ** 2)
     assert whole - grooves < 0.5 * whole
 
@@ -218,7 +224,7 @@ def test_grooves_would_cost_more_than_half_the_stiffness():
 # --- the page ------------------------------------------------------------------------------------------------
 
 def test_page_quotes_the_model():
-    text = (ROOT / "docs/OPEN_CROWN.md").read_text().replace("*", "")
+    text = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", (ROOT / "docs/OPEN_CROWN.md").read_text().replace("*", ""))
     r, frame, up = REPORT, REPORT["frame"], REPORT["upright_deg"]
     bars = [3000.0 * math.tan(math.radians(r["shadow_deg"]["round"][off])) / 10.0 for off in ("0", "20")]
     metres = {pan: 6.0 * math.tan(math.radians(0.5 * up[pan])) for pan in ("0", "90")}
@@ -240,15 +246,16 @@ def test_page_quotes_the_model():
         f"at about {frame['grab_n']:.0f} N on its middle",
         f"widens by {k['may_widen']:.2f} mm for each mm of path. This one widens by {k['widens']:.2f}",
         f"{GEN1.mirror_long:.0f} × {GEN1.mirror_wide:.0f} × 3 mm, corners cut by {GEN1.corner:.0f} mm",
-        f"{r['ribbons']['wide_mm']} mm on a flat face of {r['ribbons']['flat_mm']:.0f} mm",
-        f"draws about {r['ribbons']['deck_w']:.0f} W",
+        f"at most {r['ribbons']['wide_mm']} mm on a flat face of {r['ribbons']['flat_mm']:.0f} mm",
+        f"Both motors starting at once draw {oc.SUPPLY['motors'][3]:g} A, all that their four ways may carry",
+        f"Camera and sensor together may take {oc.SUPPLY['deck camera and sensor'][3]:g} A",
         f"depth error at 3 m from {sigma['collar']['3']:.0f} mm to {sigma['deck']['3']:.0f} mm",
         f"light has travelled {GEN1.throw + GEN1.fin.outer:.0f} mm from the scanner",
         "| " + " | ".join(f"{up[p]:.0f}°" for p in ("0", "15", "30", "45", "60", "90")) + " |",
     ):
         assert quote in text, quote
     assert 15.5 <= three < 16.0 and frame["fall"] == pytest.approx(170, rel=0.02)
-    assert r["ribbons"]["power_margin"] == pytest.approx(8.0)
+    assert r["ribbons"]["way_share"] == {k: pytest.approx(oc.way_share(k), abs=0.001) for k in oc.SUPPLY}
     for wall in ("0", "90"):
         assert all(r["fins_at_walls"][wall][el] == 0 for el in ("-20", "-10", "0", "10", "20"))
 

@@ -1,0 +1,45 @@
+board,ref,value,pin,net,note
+crown,J20,RIBBON W,1,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,2,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,3,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,4,PAN_TX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,5,PAN_RX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,6,TILT_TX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,7,TILT_RX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,8,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,9,VMOT,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,10,VMOT,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,11,VMOT,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,12,VMOT,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,13,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,14,CAM_DM,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,15,CAM_DP,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,16,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,17,DECK_TX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,18,DECK_RX,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,19,GND,"up one fin, straight from the ring board"
+crown,J20,RIBBON W,20,5V_SYS,"up one fin, straight from the ring board"
+crown,J1,PAN DRIVER,1,VMOT,
+crown,J1,PAN DRIVER,2,GND,
+crown,J1,PAN DRIVER,3,PAN_TX,
+crown,J1,PAN DRIVER,4,PAN_RX,
+crown,J2,TILT DRIVER,1,VMOT,
+crown,J2,TILT DRIVER,2,GND,
+crown,J2,TILT DRIVER,3,TILT_TX,
+crown,J2,TILT DRIVER,4,TILT_RX,
+crown,J3,DECK CAMERA,1,5V_SYS,"one USB camera, or anything else with a USB plug"
+crown,J3,DECK CAMERA,2,CAM_DM,"one USB camera, or anything else with a USB plug"
+crown,J3,DECK CAMERA,3,CAM_DP,"one USB camera, or anything else with a USB plug"
+crown,J3,DECK CAMERA,4,GND,"one USB camera, or anything else with a USB plug"
+crown,J4,DECK SENSOR,1,5V_SYS,"a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here"
+crown,J4,DECK SENSOR,2,DECK_TX,"a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here"
+crown,J4,DECK SENSOR,3,DECK_RX,"a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here"
+crown,J4,DECK SENSOR,4,GND,"a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here"
+crown,D1,USBLC6-2,IO1,CAM_DP,
+crown,D1,USBLC6-2,IO2,CAM_DM,
+crown,D1,USBLC6-2,VBUS,5V_SYS,
+crown,D1,USBLC6-2,GND,GND,
+crown,D2,USBLC6-2,IO1,DECK_TX,a plug that people touch
+crown,D2,USBLC6-2,IO2,DECK_RX,a plug that people touch
+crown,D2,USBLC6-2,VBUS,5V_SYS,a plug that people touch
+crown,D2,USBLC6-2,GND,GND,a plug that people touch

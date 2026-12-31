@@ -2,7 +2,7 @@
 
 **Status: schematics and parts lists only. There are no Gerber files.** Someone still has to lay these boards out, in KiCad or as a paid service. This page gives them the connections, sizes, rules and parts. Do not send it to a board maker as it is: a maker needs Gerbers.
 
-Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom.csv) for parts, [`pcb_pins.csv`](pcb_pins.csv) for pins, and the schematics beside them. All are generated from [`boards.py`](boards.py).
+Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom.csv) for parts, [`pcb_pins.csv`](pcb_pins.csv) for pins, and the schematics beside them. The crown board has files of its own: [`crown_netlist.json`](crown_netlist.json), [`crown_pcb_bom.csv`](crown_pcb_bom.csv) and [`crown_pcb_pins.csv`](crown_pcb_pins.csv). All are generated from [`boards.py`](boards.py).
 
 ## Boards
 
@@ -13,6 +13,7 @@ Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom
 | Ring interface board | 52 × 40 | 4 | 1.6 | ENIG | Camera ring, in two grooves |
 | Ferrule contact board | ⌀25 | 2 | 1.6 | Hard gold, 0.8 µm or more, on the rings | Ferrule |
 | Dock control board | 32 × 45 | 2 | 1.6 | HASL or ENIG | Box on the charger's lead |
+| Crown board, only for the [open crown](../../docs/OPEN_CROWN.md) | 38 × 26 | 2 | 1.6 | HASL or ENIG | Hub of the crown, on two posts |
 
 Order five of each, which is the usual minimum, with the surface-mount parts fitted on one side. Solder the relay, the controller's sockets and the plugs by hand.
 
@@ -56,6 +57,15 @@ bottom edge, toward the battery
 - Four M2.5 holes, 3.5 mm in from the long edges and 14 mm in from the short ones.
 - The shaft wall curves in. Nothing may reach more than 23.2 mm from the shaft's axis, which lies 0.1 mm behind the board's front. That allows 16.5 mm of height within 16 mm of the centre line and 12 mm at the very edge.
 - The relay stands off centre, from 15.5 mm on one side to 9.5 mm on the other.
+
+## Crown board
+
+- Parts and plugs on top only, no higher than 4.6 mm: the wires need the 6.3 mm between them and the metal deck. The back sits 2.5 mm above nylon.
+- Two holes of 2.2 mm at opposite corners, 31 × 19 mm apart.
+- The ribbon's socket faces the short side toward the fin. The plugs for both drivers face the long side toward the motor.
+- `VMOT` and `GND` to both drivers: 1.5 mm wide. The 47 µF capacitor sits between their plugs. Take a flat polymer one: the usual round can is 6 mm tall and stands in the way of the wires.
+- The camera's data pair keeps its 90 Ω and passes its clamp first. So does the serial pair of the deck's plug.
+- No laser net comes near this board, so the rules above do not touch it.
 
 ## Controller pins
 

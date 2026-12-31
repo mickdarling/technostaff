@@ -18,7 +18,7 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
 from .staff import Optics, Projector, Staff, StaffParams, aim
-from .trades import depth_sigma, upright_window
+from .trades import LOADS_W, depth_sigma, upright_window
 
 MM = 1000.0
 Point = tuple[float, float]
@@ -457,20 +457,21 @@ class Ribbon:
 
 
 WAY_AMPS = 0.5  # each conductor at 0.5 mm pitch
-RIBBONS = (
-    Ribbon("camera A", "first deck camera, four data lanes"),
-    Ribbon("camera B", "second deck camera"),
-    Ribbon("power and motors", "battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4", 20,
-           long=800.0),
-    Ribbon("sensors", "3.3 V, two I2C buses, interrupts, shutter pulse, microphones", 20, long=800.0),
+RIBBONS = (  # hardware/electrical/harness.py has every wire
+    Ribbon("ribbon W", "battery voltage for both motors and their serial lines, a USB camera, "
+           "a serial port for a sensor", 20, long=800.0),
+    Ribbon("camera cable, if wanted", "one more camera, straight to the four-camera board in the collar"),
 )
-DECK_WATTS = {"pan and tilt drives": 2.0, "two cameras": 0.8, "distance and motion sensors": 1.0,
-              "infrared lamps, average": 2.0, "microphones": 0.2}
+SUPPLY = {  # name -> (ways, volts, amps on average, most amps)
+    "motors": (4, 11.6, LOADS_W["pan + tilt gimbal drives"] / 11.6, 2.0),
+    "deck camera and sensor": (1, 5.0, (LOADS_W["beam-side camera (USB)"] + 0.3) / 5.0, 0.5),
+}
 
 
-def power_margin(volts: float = 12.0, ways: int = 8) -> float:
-    """What the supply ways can carry over what the deck draws, at an empty battery."""
-    return ways * WAY_AMPS / (sum(DECK_WATTS.values()) / volts)
+def way_share(name: str) -> tuple[float, float]:
+    """How much of what its ways may carry a supply on the fin takes: on average, and at most."""
+    ways, _, usual, most = SUPPLY[name]
+    return usual / (ways * WAY_AMPS), most / (ways * WAY_AMPS)
 
 
 def knife_as_stiff(crown: Crown = GEN1) -> Crown:
@@ -540,8 +541,8 @@ def report(step: float = 1.0) -> dict:
         "frame": {"grab_n": frame.grab(), "load_kg": frame.load, "sensors_kg": SENSORS, "sway_hz": frame.hertz()[0],
                   "twist_hz": frame.hertz()[1], "push_100N": frame.push(100.0), "pinch_50N": frame.pinch(50.0),
                   "fall": frame.knock(HEAD_FALLS), "fins_g": frame.fins_grams()},
-        "ribbons": {"fit": ribbons_fit(), "wide_mm": RIBBONS[0].wide, "flat_mm": GEN1.fin.flat,
-                    "deck_w": sum(DECK_WATTS.values()), "power_margin": power_margin()},
+        "ribbons": {"fit": ribbons_fit(), "wide_mm": max(c.wide for c in RIBBONS), "flat_mm": GEN1.fin.flat,
+                    "way_share": {name: way_share(name) for name in SUPPLY}},
         "deck_cameras": {"baseline_mm": MM * DECK_CAMERAS, "depth_sigma_mm": {
             b: {str(z): 1e3 * depth_sigma(z, m) for z in (2, 3, 4)}
             for b, m in (("collar", COLLAR_CAMERA), ("deck", DECK_CAMERAS))}},

@@ -116,7 +116,7 @@ module interface_board(size, plugs, driver) {
     translate([0, -size[1] / 2, 0]) cube(size);
     translate([plugs > 0 ? size[0] - 0.01 : plugs + 0.01, -size[1] / 2 + 2.4, 1])
         cube([abs(plugs), size[1] - 4.8, size[2] - 2]);
-    translate([driver > 0 ? size[0] - 0.01 : 0.01 - driver - esc_size[0] - 2, -esc_size[1] / 2, 1])
+    if (driver != 0) translate([driver > 0 ? size[0] - 0.01 : 0.01 - driver - esc_size[0] - 2, -esc_size[1] / 2, 1])
         cube([esc_size[0] + 1, esc_size[1], esc_size[2]]);
 }
 
@@ -133,13 +133,20 @@ module filter_eye() {
     translate([0, -eye_size[1] / 2, -eye_size[2] / 2]) cube(eye_size);
 }
 
+// The crown board, plugs upward.
+module crown_board() {
+    translate([-oc_board[0] / 2, -oc_board[1] / 2, 0]) cube(oc_board);
+    translate([-oc_board[0] / 2 + 1, -oc_board[1] / 2 + 1, oc_board[2] - 0.01]) cube([oc_board[0] - 2, oc_board[1] - 2, 4.6]);
+}
+
 // Two motor drivers lying in the open crown's hub.
 module crown_drives() {
     for (s = [-1, 1]) translate([s * 33 - esc_size[1] / 2, -esc_size[2] / 2, 0]) cube([esc_size[1], esc_size[2], esc_size[0] + 1]);
 }
 
-module reed_switches() {
-    for (y = [-1.6, 1.6]) translate([-4.8, y, 0]) rotate([0, 90, 0]) hole(2.4, 9);
+// Two reed switches side by side along x, ``pitch`` apart.
+module reed_switches(pitch = 3.2) {
+    for (s = [-1, 1]) translate([-reed_size[0] / 2, s * pitch / 2, 0]) rotate([0, 90, 0]) hole(reed_size[1], reed_size[0]);
 }
 
 // ---- wiring ----

@@ -148,12 +148,13 @@ head_board = [1.6, 34, 40];   // upright on two brackets, behind the projector
 head_board_x = -44;
 ring_board = [1.6, 52, 40];   // in its own grooves, beside the four-camera board
 ring_board_x = -10.8;
+reed_size = [10.5, 2.1];    // glass of a reed switch: length, diameter
 esc_size = [9, 30, 41]; // motor driver, strapped to the back of its interface board
 notch_x = -18.4;        // where the wiring passes the compute sled
 notch_d = 9.4;
 loom_side = 12.8;       // and how far off centre it passes the key and the stop button
 loom_safe = [8.0, 7.0]; // interlock's own bundle: below the computer, and above it
-loom_work = 8.7;        // the computer's bundle
+loom_work = 8.75;       // the computer's bundle
 eye_size = [2.7, 7.2, 4.2];   // TCRT1000 light sensor that looks for the filter's edge
 diode_size = [5.4, 3.2, 4.3]; // BPW34, looking across the space under the glass
 
@@ -216,6 +217,14 @@ oc_hub_h = 18;          // to the underside of the deck
 oc_deck_t = 3;
 oc_brg_z = 65;          // underside of the thin bearing round the pan motor, a 6809-2RS
 oc_video = [-3, -5];    // the video board moves this far in y and z, to fit the round neck
+oc_skirt = 7;           // depth of the lid's skirt: the laser must be off before the lid has risen this far
+oc_magnet = [2, 2];     // across, along: lies in the skirt, pointing along the reed switches
+oc_magnet_r = 35.8;
+oc_reed_r = 35.4;       // middle of the two switches, side by side on the wall of the neck
+oc_reed_drop = 5.0;     // from the middle of the magnet down to them; set on the bench before they are glued
+oc_board = [38, 26, 1.6];   // crown board, in the hub
+oc_boss = 2.5;              // height of the two posts it is screwed to
+oc_board_at = [16, 37];     // its middle: between a motor driver and a fin, clear of the camera cable's slot
 oc_post_x = 52;         // front of a deck camera's board
 
 // ---- foot --------------------------------------------------------------------------------------

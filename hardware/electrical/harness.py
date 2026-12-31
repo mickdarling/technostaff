@@ -2,15 +2,19 @@
 
 Lengths are not typed in. Each cable has a route up the shaft, and the heights come from the CAD dimensions, so moving
 a part moves the cut length. The staff to order has the thermal spine; the plain shaft is worked out beside it.
+
+``CABLES`` is the staff with today's head. ``CROWN_CABLES`` is the same staff with the open crown: nothing in the shaft
+changes, except that the video cable goes on to the projector.
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
 
 from cad.assembly import dims
 
-from .boards import BOARDS, NC, RIBBON_SAFE, RIBBON_WORK
+from .boards import ALL, NC, RIBBON_SAFE, RIBBON_WORK
 
 # AWG -> (ohm per metre at 20 C, outside diameter mm, grams per metre). Thin-wall hook-up wire, from makers' tables, by
 # estimate. The plugs set the limits: Micro-Fit takes 20 AWG up to 1.85 mm over the insulation, GH takes 26 to 30 AWG.
@@ -70,6 +74,8 @@ class Cable:
 
 def heights(option: str = "spine") -> dict[str, float]:
     """Height above the floor of everything a cable can end at, mm."""
+    if option == "crown":
+        return _crown_heights()
     d = dims(option)
     safety = d["safety_z"]
     return {
@@ -81,6 +87,16 @@ def heights(option: str = "spine") -> dict[str, float]:
         "pan": d["pan_z"] + 10, "head": d["head_z"] + 8, "camera": d["head_z"] + 31, "filter": d["tilt_z"] - 44,
         "projector": d["tilt_z"] - 80, "tilt": d["tilt_z"], "cover": d["head_z"] + 6, "floor": 0.0, "box": 0.0,
     }
+
+
+def _crown_heights() -> dict[str, float]:
+    """The staff to order, with the open crown on it."""
+    d = dims("crown")
+    drum = d["tilt_z"] + d["oc_floor"] + d["oc_floor_t"]
+    head = d["deck_z"] - d["base_t"] - 3 - d["head_board"][2]
+    return heights("spine") | {
+        "ring_top": d["tube_top_z"] + 45, "head": head + 20, "head_low": head + 2, "filter": d["tilt_z"] + d["oc_rim"] + 6,
+        "cover": d["tilt_z"] + d["oc_rim"] - 11, "drum": drum + 5, "pan": drum - 20, "deck": d["oc_deck_z"] + d["oc_deck_t"] + 6}
 
 
 def _w(nets: str, gauge: int) -> tuple[tuple[str, int], ...]:
@@ -139,7 +155,9 @@ CABLES: list[Cable] = [
     Cable("W15", "5 V to the camera ring", E("sys_buck.X1", "solder", "sys_buck"), E("ring.J7", "mf", "ring"),
           _w("5V_SYS GND", 20), 120, strain="same ties as W08"),
     Cable("W16", "Serial ports to the ring", E("computer.X1", "header", "cm5_top"), E("ring.J5", "gh", "ring"),
-          _w("GND PAN_TX PAN_RX TILT_TX TILT_RX NODE_RX IMU_TX GND", 28), 120, strain="same ties as W08"),
+          _w("GND PAN_TX PAN_RX TILT_TX TILT_RX NODE_RX IMU_TX DECK_TX DECK_RX", 28), 120, strain="same ties as W08",
+          note="the last two are for the deck of the open crown: with today's head they lead nowhere, but they cannot be "
+               "added later. One ground wire is enough, for W15 and W18 bring two more"),
     Cable("W17", "Video to the ring", E("computer.X1", "ready-made", "cm5_top"), E("pan_flex_video", "ready-made", "ring"),
           (), 90, part="hdmi_slim", od=3.6, grams=28, strain="saddle ties; 25 mm bend radius at both plugs",
           note="thin HDMI cable, sold as 3 ft; joins the 20-way ribbon at its plug-in end board", nets=("HDMI",), stock_mm=914),
@@ -214,6 +232,61 @@ CABLES: list[Cable] = [
           note="a short tail with a socket for the charger's own plug"),
 ]
 BY_ID = {c.id: c for c in CABLES}
+
+# --- the open crown -------------------------------------------------------------------------------------------
+#
+# Projector, filter and head board stand in the closed neck, so the laser's supply ends there. One ribbon goes on, up a
+# fin: motors, a USB camera, a serial port. Nothing on the fins can light the laser.
+
+_R = {k: BY_ID[k] for k in ("W17", "W20", "W48", "W22", "W23", "W24", "W25", "W26", "W27", "W28", "W29", "W30", "W31", "W41", "W42")}
+LID_LOOP = "loop of 120 mm in the neck, so that the lid can be laid beside it"
+TWIST = 40  # mm of the tilt motor's wires that hang free in the hollow pan motor and twist when it turns
+MOTOR_HOLE = 8.6  # mm, by iFlight's page. It does not say whether the sensor's case leaves the hole open
+CROWN_CABLES: list[Cable] = [c for c in CABLES if c.id not in _R and c.id != "W21"] + [
+    replace(_R["W17"], name="Video to the projector", b=E("projector.X1", "ready-made", "projector"), part="hdmi_slim_6ft",
+            grams=48, stock_mm=1829, strain="saddle ties; what is too long lies in the neck as a coil, 60 mm across",
+            note="thin HDMI cable, 6 ft: the 3 ft one ends 0.2 m short. Feed the mini plug down through the cradle; the "
+                 "full-size one does not pass"),
+    replace(_R["W20"], a=E("ring.J1", "ribbon", "ring_top"), b=E("head.J1", "ribbon", "head_low"), slack=40, part="ribbon_20_short",
+            grams=2, stock_mm=200, strain="one tie at the camera core"),
+    replace(_R["W48"], name="Ribbon W: motors, deck camera, deck sensor", a=E("ring.J20", "ribbon", "ring_top"),
+            b=E("crown.J20", "ribbon", "drum"), slack=120,
+            strain="flat on one face of a front fin, under black film; what is too long is folded in the neck"),
+    replace(_R["W22"], strain="tie to the cradle"),
+    replace(_R["W23"], strain="tie to the cradle"),
+    replace(_R["W28"], slack=180, strain=LID_LOOP), replace(_R["W29"], slack=180, strain=LID_LOOP),
+    replace(_R["W31"], slack=180, strain=LID_LOOP),
+    replace(_R["W30"], name="Lid switches", slack=100, strain="glue to the wall of the neck, after both have been tried"),
+    replace(_R["W41"], a=E("crown.J1", "gh", "drum"), b=E("pan_driver.X1", "solder", "drum"), slack=90, group="head",
+            strain="strapped to the hub with the driver"),
+    replace(_R["W42"], a=E("pan_driver.X1", "solder", "drum"), group="head", strain="tie to the driver's strap"),
+    replace(_R["W25"], a=E("crown.J2", "gh", "drum"), b=E("tilt_driver.X1", "solder", "drum"), slack=90,
+            strain="strapped to the hub with the driver"),
+    replace(_R["W26"], a=E("tilt_driver.X1", "solder", "drum"), slack=120, strain="loose inside the hollow pan motor: it twists there "
+            "by 200 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare", note=""),
+    replace(_R["W27"], a=E("tilt_driver.X1", "solder", "drum"), slack=140, strain="with W26"),
+    replace(_R["W24"], name="Deck camera", a=E("crown.J3", "gh", "drum"), b=E("beam_camera.X1", "camera plug", "deck"), slack=130,
+            strain="through a slot in the deck; tie to the camera's post",
+            note="the camera that stands beside the projector in today's head"),
+]
+CROWN_BY_ID = {c.id: c for c in CROWN_CABLES}
+CROWN_CHANGED = [c for c in CROWN_CABLES if BY_ID.get(c.id) != c]
+EMPTY = {  # sockets that nothing is plugged into, with the open crown
+    "head.J20": "ribbon W goes on to the crown board", "head.J4": "the camera is on the deck",
+    "head.J5": "the tilt driver is in the hub", "ring.J17": "the pan driver is in the hub",
+    "crown.J4": "free, for a sensor of your choice"}
+
+
+def twist_takes(degrees: float = 200.0) -> float:
+    """Millimetres by which the tilt motor's bundle gets shorter when the mirror turns this far."""
+    return math.hypot(TWIST, math.radians(degrees) * 0.5 * twisting()) - TWIST
+
+
+def twisting() -> float:
+    """Diameter of the bundle that hangs in the pan motor, mm."""
+    return math.sqrt(sum(WIRE[g][1] ** 2 for k in ("W26", "W27") for _, g in CROWN_BY_ID[k].wires) / FILL)
+
+
 # Ends that are not boards: couplers and ready-made parts.
 LOOSE = {"pan_flex_video": "HDMI to 20-way ribbon coupler, in the camera ring", "camera_hub": "four-camera hub board",
          "antenna": "antenna in the plastic camera ring"}
@@ -222,7 +295,7 @@ LOOSE = {"pan_flex_video": "HDMI to 20-way ribbon coupler, in the camera ring", 
 def pin_of(end: str, net: str, nth: int) -> str:
     """The ``nth`` pin of one connector or module that carries a net."""
     board, ref = end.split(".")
-    pins = [p for p, n in BOARDS[board].components[ref].pins.items() if n == net]
+    pins = [p for p, n in ALL[board].components[ref].pins.items() if n == net]
     return pins[min(nth, len(pins) - 1)] if pins else ""
 
 
@@ -237,33 +310,35 @@ def conductors(cable: Cable) -> list[dict]:
     return rows
 
 
-def first_user(at: str) -> str:
+def first_user(at: str, cables: Sequence[Cable] = CABLES) -> str:
     """Several cables can share one plug. The first one in the list brings the housing."""
-    return next(c.id for c in CABLES for e in (c.a, c.b) if e.at == at)
+    return next(c.id for c in cables for e in (c.a, c.b) if e.at == at)
 
 
-def plug_parts(end: End, cable: Cable) -> list[tuple[str, int]]:
+def plug_parts(end: End, cable: Cable, cables: Sequence[Cable] = CABLES) -> list[tuple[str, int]]:
     """Part keys and counts for one end of a cable."""
     if end.how == "usb_c_tail":
         return [("usb_c_tail", 1)]
     if end.how not in ("mf", "gh"):
         return []
     board, ref = end.at.split(".")
-    if not BOARDS[board].made:
+    if not ALL[board].made:
         return []  # the module's own plug
-    ways = len(BOARDS[board].components[ref].pins)
+    ways = len(ALL[board].components[ref].pins)
     housing, contact = PLUGS[end.how]
-    body = [(housing.format(n=ways), 1)] if first_user(end.at) == cable.id else []
+    body = [(housing.format(n=ways), 1)] if first_user(end.at, cables) == cable.id else []
     return [*body, (contact, len(cable.wires))]
 
 
-def rows(option: str = "spine") -> list[dict]:
+def rows(option: str = "spine", some: Sequence[Cable] | None = None) -> list[dict]:
     """The cut list: one row per conductor, or one per ready-made cable."""
     out = []
-    for c in CABLES:
+    every = CROWN_CABLES if option == "crown" else CABLES
+    for c in every if some is None else some:
         base = {"cable": c.id, "name": c.name, "from": c.a.at, "to": c.b.at, "group": c.group,
-                "length_mm": c.length(option), "length_plain_shaft_mm": c.length(""),
-                "from_parts": _parts(c.a, c), "to_parts": _parts(c.b, c), "strain_relief": c.strain, "note": c.note}
+                "length_mm": c.length(option),
+                **({} if option == "crown" else {"length_plain_shaft_mm": c.length("")}),
+                "from_parts": _parts(c.a, c, every), "to_parts": _parts(c.b, c, every), "strain_relief": c.strain, "note": c.note}
         if not c.wires:
             out.append({**base, "wire": 1, "net": "+".join(dict.fromkeys(n for n in c.nets if n != NC)), "awg": "",
                         "colour": "", "from_pin": "all", "to_pin": "all", "part": c.part})
@@ -273,13 +348,14 @@ def rows(option: str = "spine") -> list[dict]:
     return out
 
 
-def _parts(end: End, cable: Cable) -> str:
-    parts = plug_parts(end, cable)
+def _parts(end: End, cable: Cable, cables: Sequence[Cable] = CABLES) -> str:
+    parts = plug_parts(end, cable, cables)
     return "; ".join(f"{n} x {p}" for p, n in parts) if parts else end.how
 
 
 COLUMNS = ("cable", "wire", "name", "group", "net", "from", "from_pin", "to", "to_pin", "part", "awg", "colour",
            "length_mm", "length_plain_shaft_mm", "from_parts", "to_parts", "strain_relief", "note")
+CROWN_COLUMNS = tuple(c for c in COLUMNS if c != "length_plain_shaft_mm")
 
 
 # --- does it fit in the shaft? ----------------------------------------------------------------------------
@@ -322,4 +398,4 @@ def wire_metres(option: str = "spine") -> dict[int, float]:
 
 def mass(option: str = "spine", groups: tuple[str, ...] = ("trunk", "battery", "head", "ring")) -> float:
     """Grams of wiring carried in the staff."""
-    return sum(c.mass(option) for c in CABLES if c.group in groups)
+    return sum(c.mass(option) for c in (CROWN_CABLES if option == "crown" else CABLES) if c.group in groups)

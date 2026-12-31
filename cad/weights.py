@@ -269,6 +269,9 @@ def spine_cost(variant: str = "balanced") -> float:
 
 # --- the crown that stands still --------------------------------------------------------------
 
+ONE_RIBBON = 0.008, 1.62  # kg and m
+
+
 def with_crown(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
     """The same staff with the open crown for a head. Nothing is on its deck yet."""
     d = dims("crown")
@@ -276,6 +279,7 @@ def with_crown(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, 
     moved = {"pan_motor": hub - 0.5 * d["motor_h_enc"], "motor_driver": hub + 8.0,
              "top_bearing": d["tilt_z"] + d["oc_brg_z"] + 0.5 * d["top_brg"][2]}
     left = {k: (kg, 1e-3 * moved[k] if k in moved else z) for k, (kg, z) in parts.items() if k not in CROWN_OUT}
+    left["cable_spiral"] = ONE_RIBBON  # up a fin; the other two of the spiral stay at home
     return left | weighed(CROWN)
 
 

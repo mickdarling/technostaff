@@ -90,8 +90,9 @@ module at_filter_eye() {
     translate([-filter_d / 2 - 0.3 - eye_size[0], filter_y, deck_z + mod_top - 0.52 + filter_h]) filter_eye();
 }
 module at_reed_switches() {
-    if (crown) rotate(155) translate([36, 0, tilt_z + oc_rim - 11.5]) rotate([0, 90, 0]) rotate(90) reed_switches();
-    else translate([-shell_bolt_r + 2, 0, deck_z - 1.4]) reed_switches();
+    if (crown) rotate(155) translate([oc_reed_r, 0, tilt_z + oc_rim - oc_skirt + oc_magnet[0] / 2 - oc_reed_drop])
+        rotate(90) reed_switches(2.3);
+    else translate([-shell_bolt_r + 2.5, 0, deck_z - 1.4]) reed_switches();
 }
 module at_head_electronics() { translate([head_board_x, 0, deck_z + 4]) interface_board(head_board, -8, 1); }
 module at_yoke_motor_arm() { translate([0, 0, deck_z]) yoke_motor_arm(); }
@@ -150,7 +151,11 @@ module at_deck_cameras() {
     for (a = [0, 180]) rotate(a) translate([oc_post_x, 0, oc_deck_z + oc_deck_t + 16]) rotate([0, 90, 0]) board_camera(25, 19);
 }
 module at_crown_drives() { translate([0, 0, tilt_z + oc_floor + oc_floor_t]) crown_drives(); }
-module at_crown_electronics() { translate([-12, 0, pan_z + 38]) interface_board(head_board, -8, 1); }
+// The head board of the turning head, hung under the cradle by its two brackets.
+module at_crown_electronics() { translate([-12, 0, deck_z - base_t - 3 - head_board[2]]) interface_board(head_board, -8, 0); }
+module at_crown_board() {
+    translate([oc_board_at[0], oc_board_at[1], tilt_z + oc_floor + oc_floor_t + oc_boss]) crown_board();
+}
 // Flat cable and black film on both faces of each fin, from the slit in the neck to the hub.
 module at_crown_films() {
     low = tilt_z + oc_rim - 24;
@@ -258,7 +263,7 @@ module still_crown() {
     color("#c9ccd0") { at_crown_hub(); at_crown_deck(); }
     color("#3a3d42") { at_crown_shelf(); at_crown_posts(); at_module_clamps(); }
     color("#5c6670") at_projector();
-    color("#2f6b45") { at_video_board(); at_beam_camera(); at_crown_electronics(); at_crown_drives(); at_deck_cameras(); }
+    color("#2f6b45") { at_video_board(); at_beam_camera(); at_crown_electronics(); at_crown_drives(); at_crown_board(); at_deck_cameras(); }
     color("#1b1e22") { at_photodiodes(); at_filter_eye(); at_reed_switches(); }
     color("#54506b") at_filter_glass();
     color("#7a7d82") { at_pan_motor(); at_top_bearing(); }

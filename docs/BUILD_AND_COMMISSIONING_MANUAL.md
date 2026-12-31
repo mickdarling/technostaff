@@ -129,6 +129,8 @@ Measure every size in the `critical_features` column of the [machining schedule]
 
 ### Sub-assemblies
 
+**For the crown that stands still,** build C and the upper part of B by [its own page](OPEN_CROWN.md#9-build-it). Everything else here stays.
+
 Details and screw sizes are in [DRAWINGS.md](DRAWINGS.md#7-assembly-order). A driver reaches every screw at the moment it is fitted: that was checked in the CAD.
 
 | | Build | Watch for |
@@ -202,6 +204,7 @@ Make every cable on the board, from the [cut list](../hardware/electrical/harnes
 
 - Two bundles: the interlock's in one, with the laser supply (W09) in a sleeve of its own, and the computer's in the other. They never share a tie.
 - Paint both ends of ribbon S violet and of ribbon W yellow. Swapped, they short a supply and blow a fuse.
+- With the open crown, the cables above the camera collar come from [another list](../hardware/electrical/crown_harness.csv). Those in the shaft are the same.
 - Everything is joined on the bench and slides into the shaft as one train ([step 11](DRAWINGS.md#7-assembly-order)).
 
 ### Tests

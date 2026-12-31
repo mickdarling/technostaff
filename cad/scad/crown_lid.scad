@@ -10,7 +10,7 @@ include <lib.scad>
 
 outer = oc_neck_od / 2;
 plug = outer - oc_neck_wall - 0.3;
-skirt = 7;                      // how deep the lid goes into the neck
+skirt = oc_skirt;               // how deep the lid goes into the neck
 skirt_t = 3.4;
 glass_y = filter_y;             // off centre, away from the camera beside it
 glass_h = 10;                   // middle of the glass
@@ -46,8 +46,9 @@ module crown_lid() {
         for (a = [0:90:270]) rotate(a) translate([plug - skirt_t - 1, 0, -4]) rotate([0, 90, 0]) hole(2.1, skirt_t + 2);
         // Room for the end of the projector's upper clamp bar.
         rotate(70.6) translate([plug - skirt_t - 1, -6, -skirt - 1]) cube([2.6, 12, 4]);
-        // Magnet for the reed switches, 2.5 x 3 mm.
-        rotate(155) translate([plug - 1.7, 0, -skirt - 1]) hole(2.6, 4);
+        // Magnet for the reed switches. It lies on its side, pointing along them: see hardware/electrical/cover_switch.py.
+        rotate(155) translate([oc_magnet_r - oc_magnet[0] / 2 - 0.05, -oc_magnet[1] / 2 - 0.1, -skirt - 1])
+            cube([oc_magnet[0] + 0.1, oc_magnet[1] + 0.2, oc_magnet[0] + 1.05]);
     }
 }
 

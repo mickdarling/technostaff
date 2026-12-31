@@ -1,0 +1,9 @@
+board,quantity,references,value,part_id,manufacturer,mpn,vendor_sku
+crown,1,J20,RIBBON W,ffc20_zif,Hirose,FH12-20S-0.5SH(55),
+crown,1,J1,PAN DRIVER,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
+crown,1,J2,TILT DRIVER,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
+crown,1,J3,DECK CAMERA,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
+crown,1,J4,DECK SENSOR,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
+crown,1,C1,47u 35V,smd_passives,any,see pcb_bom.csv,
+crown,1,C2,22u 10V,smd_passives,any,see pcb_bom.csv,
+crown,2,D1 D2,USBLC6-2,esd_usb,STMicroelectronics,USBLC6-2SC6,C7519

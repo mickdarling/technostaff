@@ -49,19 +49,29 @@ def test_every_net_joins_at_least_two_pins():
     assert {n: p for n, p in NETS.items() if len(p) < 2} == {}
 
 
-def test_every_board_net_that_leaves_a_board_is_carried_by_a_cable():
+@pytest.mark.parametrize("cables,every,empty", [(harness.CABLES, NETS, ()),
+                                                (harness.CROWN_CABLES, boards.nets(boards.ALL), harness.EMPTY)],
+                         ids=["turning head", "open crown"])
+def test_every_board_net_that_leaves_a_board_is_carried_by_a_cable(cables, every, empty):
     """Follow the cables, the splices and the mating contacts: each net must be one connected piece of copper."""
+    def alive(pins):
+        """Without the empty sockets, and without a board that such a net reaches through nothing else."""
+        plugs = {p.split(".")[0] for p in pins if p.split(".")[1][0] == "J" and p.rsplit(".", 1)[0] not in empty}
+        dead = {p.split(".")[0] for p in pins if p.rsplit(".", 1)[0] in empty} - plugs
+        return [p for p in pins if p.split(".")[0] not in dead and p.rsplit(".", 1)[0] not in empty]
+
+    every = {n: alive(pins) for n, pins in every.items()}
     links = [(p, q) for p, q in (*boards.SPLICES,)]
-    for c in harness.CABLES:
+    for c in cables:
         for net, _ in c.wires:
             ends = [f"{e.at}." for e in (c.a, c.b)]
-            links.append(tuple(next(p for p in NETS[net] if p.startswith(e)) for e in ends))
+            links.append(tuple(next(p for p in every[net] if p.startswith(e)) for e in ends))
         if c.a.how == "ribbon" and c.id != "W21":
             links += [(f"{c.a.at}.{i}", f"{c.b.at}.{i}") for i, n in enumerate(c.nets, 1) if n != "NC"]
-    pin_net = {p: n for n, pins in NETS.items() for p in pins}
+    pin_net = {p: n for n, pins in every.items() for p in pins}
     for p, q in links:
         assert pin_net[p] == pin_net[q], (p, q)
-    for net, pins in NETS.items():
+    for net, pins in every.items():
         if "/" in net or net in ("GND", "DOCK_ID"):
             continue  # ground is joined many times over; the dock's identity crosses the spring contact
         home = {p: p.rsplit(".", 2)[0] for p in pins}  # every pin of one net on one unit is joined there

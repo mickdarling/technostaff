@@ -224,7 +224,7 @@ Against the other two shafts, in the legless Balanced build without its dock:
 <!-- table: spine -->
 | Shaft | Shaft and cooling, g | Staff, kg | CG, m | CG below the grip, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Hottest metal at 13 W, °C | Parts, $ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bare aluminium, as it is | 964 | 4.04 | 0.95 | 0.26 | 5 | 1.43 | 49 | 4,161 |
+| Bare aluminium, as it is | 964 | 4.05 | 0.95 | 0.26 | 5 | 1.43 | 49 | 4,161 |
 | [Finned radiator](THERMAL_RADIATOR.md), carbon below | 987 | 4.07 | 1.00 | -0.05 | 1 | 1.20 | 43 | 4,780 |
 | **Thermal spine** | 1,277 | 4.36 | 0.95 | 0.26 | 6 | 1.46 | 40 | 5,538 |
 <!-- end -->

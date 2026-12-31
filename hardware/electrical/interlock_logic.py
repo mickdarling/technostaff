@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
-from .boards import BOARDS
+from .boards import ALL
 
 
 @dataclass(frozen=True)
@@ -160,4 +160,4 @@ def neighbours(pins: list[str]) -> set[tuple[str, str]]:
 
 
 def socket(board: str, ref: str) -> list[str]:
-    return list(BOARDS[board].components[ref].pins.values())
+    return list(ALL[board].components[ref].pins.values())

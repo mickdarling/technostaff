@@ -1,0 +1,43 @@
+cable,wire,name,group,net,from,from_pin,to,to_pin,part,awg,colour,length_mm,from_parts,to_parts,strain_relief,note
+W17,1,Video to the projector,trunk,HDMI,computer.X1,all,projector.X1,all,hdmi_slim_6ft,,,1110,ready-made,ready-made,"saddle ties; what is too long lies in the neck as a coil, 60 mm across","thin HDMI cable, 6 ft: the 3 ft one ends 0.2 m short. Feed the mini plug down through the cradle; the full-size one does not pass"
+W20,1,Ribbon S: laser and safety,head,GND+LASER_V+3V3_SAFE+PD_A+PD_B+COVER_A+COVER_B+FILTER_OK+HEAD_T+LASER_ON_N,ring.J1,all,head.J1,all,ribbon_20_short,,,160,ribbon,ribbon,one tie at the camera core,"20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends violet"
+W48,1,"Ribbon W: motors, deck camera, deck sensor",head,GND+PAN_TX+PAN_RX+TILT_TX+TILT_RX+VMOT+CAM_DM+CAM_DP+DECK_TX+DECK_RX+5V_SYS,ring.J20,all,crown.J20,all,ribbon_20,,,490,ribbon,ribbon,"flat on one face of a front fin, under black film; what is too long is folded in the neck","20 ways, 0.5 mm, contacts on the same side at both ends; paint both ends yellow"
+W28,1,Photodiode A,head,3V3_SAFE,head.J6,1,photodiode_a.X1,K,wire_28,28,orange,270,1 x gh_hsg_4; 2 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",twisted
+W28,2,Photodiode A,head,PDK_A,head.J6,2,photodiode_a.X1,A,wire_28,28,white,270,1 x gh_hsg_4; 2 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",twisted
+W29,1,Photodiode B,head,3V3_SAFE,head.J7,1,photodiode_b.X1,K,wire_28,28,orange,270,1 x gh_hsg_4; 2 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",twisted
+W29,2,Photodiode B,head,PDK_B,head.J7,2,photodiode_b.X1,A,wire_28,28,white,270,1 x gh_hsg_4; 2 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",twisted
+W31,1,Filter sensor,head,3V3_SAFE,head.J9,1,filter_eye.X1,C,wire_28,28,orange,270,1 x gh_hsg_4; 4 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",
+W31,2,Filter sensor,head,FILTER_LED,head.J9,2,filter_eye.X1,A,wire_28,28,white,270,1 x gh_hsg_4; 4 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",
+W31,3,Filter sensor,head,FILTER_OK,head.J9,3,filter_eye.X1,E,wire_28,28,blue,270,1 x gh_hsg_4; 4 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",
+W31,4,Filter sensor,head,GND,head.J9,4,filter_eye.X1,K,wire_28,28,black,270,1 x gh_hsg_4; 4 x gh_contact,solder,"loop of 120 mm in the neck, so that the lid can be laid beside it",
+W30,1,Lid switches,head,3V3_SAFE,head.J8,1,cover.X1,COM,wire_28,28,orange,170,1 x gh_hsg_4; 3 x gh_contact,solder,"glue to the wall of the neck, after both have been tried",
+W30,2,Lid switches,head,COVER_A,head.J8,2,cover.X1,OUT_A,wire_28,28,white,170,1 x gh_hsg_4; 3 x gh_contact,solder,"glue to the wall of the neck, after both have been tried",
+W30,3,Lid switches,head,COVER_B,head.J8,3,cover.X1,OUT_B,wire_28,28,blue,170,1 x gh_hsg_4; 3 x gh_contact,solder,"glue to the wall of the neck, after both have been tried",
+W41,1,Pan driver,head,VMOT,crown.J1,1,pan_driver.X1,VBUS,wire_26,26,yellow,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W41,2,Pan driver,head,GND,crown.J1,2,pan_driver.X1,GND,wire_26,26,black,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W41,3,Pan driver,head,PAN_TX,crown.J1,3,pan_driver.X1,RX,wire_26,26,white,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W41,4,Pan driver,head,PAN_RX,crown.J1,4,pan_driver.X1,TX,wire_26,26,blue,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W42,1,Pan motor and its encoder,head,PAN_U,pan_driver.X1,U,pan_motor.X1,U,wire_26,26,white,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,2,Pan motor and its encoder,head,PAN_V,pan_driver.X1,V,pan_motor.X1,V,wire_26,26,blue,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,3,Pan motor and its encoder,head,PAN_W,pan_driver.X1,W,pan_motor.X1,W,wire_26,26,green,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,4,Pan motor and its encoder,head,VENC_PAN,pan_driver.X1,5V,pan_motor.X1,VCC,wire_28,28,grey,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,5,Pan motor and its encoder,head,GND,pan_driver.X1,GND,pan_motor.X1,GND,wire_28,28,black,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,6,Pan motor and its encoder,head,PAN_ENC_CS,pan_driver.X1,AP,pan_motor.X1,CS,wire_28,28,white/blue,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,7,Pan motor and its encoder,head,PAN_ENC_CLK,pan_driver.X1,BP,pan_motor.X1,CLK,wire_28,28,white/green,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W42,8,Pan motor and its encoder,head,PAN_ENC_MISO,pan_driver.X1,ZP,pan_motor.X1,MISO,wire_28,28,white/brown,90,solder,solder,tie to the driver's strap,the encoder's data-in is joined to its supply at the motor
+W25,1,Tilt driver,head,VMOT,crown.J2,1,tilt_driver.X1,VBUS,wire_26,26,yellow,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W25,2,Tilt driver,head,GND,crown.J2,2,tilt_driver.X1,GND,wire_26,26,black,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W25,3,Tilt driver,head,TILT_TX,crown.J2,3,tilt_driver.X1,RX,wire_26,26,white,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W25,4,Tilt driver,head,TILT_RX,crown.J2,4,tilt_driver.X1,TX,wire_26,26,blue,90,1 x gh_hsg_4; 4 x gh_contact,solder,strapped to the hub with the driver,
+W26,1,Tilt motor phases,head,TILT_U,tilt_driver.X1,U,tilt_motor.X1,U,wire_26,26,white,220,solder,solder,"loose inside the hollow pan motor: it twists there by 200 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare",
+W26,2,Tilt motor phases,head,TILT_V,tilt_driver.X1,V,tilt_motor.X1,V,wire_26,26,blue,220,solder,solder,"loose inside the hollow pan motor: it twists there by 200 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare",
+W26,3,Tilt motor phases,head,TILT_W,tilt_driver.X1,W,tilt_motor.X1,W,wire_26,26,green,220,solder,solder,"loose inside the hollow pan motor: it twists there by 200 degrees each way. Tie above the motor and under the yoke, with 5 mm to spare",
+W27,1,Tilt encoder,head,VENC_TILT,tilt_driver.X1,5V,tilt_encoder.X1,VCC,wire_28,28,white,240,solder,solder,with W26,
+W27,2,Tilt encoder,head,GND,tilt_driver.X1,GND,tilt_encoder.X1,GND,wire_28,28,black,240,solder,solder,with W26,
+W27,3,Tilt encoder,head,TILT_ENC_A,tilt_driver.X1,AP,tilt_encoder.X1,A,wire_28,28,blue,240,solder,solder,with W26,
+W27,4,Tilt encoder,head,TILT_ENC_B,tilt_driver.X1,BP,tilt_encoder.X1,B,wire_28,28,green,240,solder,solder,with W26,
+W27,5,Tilt encoder,head,TILT_ENC_Z,tilt_driver.X1,ZP,tilt_encoder.X1,Z,wire_28,28,grey,240,solder,solder,with W26,
+W24,1,Deck camera,head,5V_SYS,crown.J3,1,beam_camera.X1,VBUS,wire_28,28,orange,150,1 x gh_hsg_4; 4 x gh_contact,camera plug,through a slot in the deck; tie to the camera's post,the camera that stands beside the projector in today's head
+W24,2,Deck camera,head,CAM_DM,crown.J3,2,beam_camera.X1,DM,wire_28,28,white,150,1 x gh_hsg_4; 4 x gh_contact,camera plug,through a slot in the deck; tie to the camera's post,the camera that stands beside the projector in today's head
+W24,3,Deck camera,head,CAM_DP,crown.J3,3,beam_camera.X1,DP,wire_28,28,blue,150,1 x gh_hsg_4; 4 x gh_contact,camera plug,through a slot in the deck; tie to the camera's post,the camera that stands beside the projector in today's head
+W24,4,Deck camera,head,GND,crown.J3,4,beam_camera.X1,GND,wire_28,28,black,150,1 x gh_hsg_4; 4 x gh_contact,camera plug,through a slot in the deck; tie to the camera's post,the camera that stands beside the projector in today's head

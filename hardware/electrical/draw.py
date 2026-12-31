@@ -9,7 +9,7 @@ from __future__ import annotations
 from cad.drawings import DIM, FAINT, INK, Paper
 
 from . import harness
-from .boards import BOARDS, NC, Board, Component
+from .boards import ALL, NC, Board, Component
 
 RED, GREEN, VIOLET = "#a3262a", "#2f6b45", "#6b3fa0"
 PALE = {"ic": "#eef3f8", "plug": "#f3f1e8", "laser": "#f3ecfa", "off": "#ffffff"}
@@ -298,7 +298,7 @@ def harness_map() -> str:
 def sheets() -> dict[str, str]:
     """File name -> SVG text."""
     out = {"block_diagram.svg": block_diagram(), "laser_chain.svg": laser_chain(), "harness_map.svg": harness_map()}
-    for b in BOARDS.values():
+    for b in ALL.values():
         if b.made:
             pages = board_sheets(b)
             for i, text in enumerate(pages, 1):

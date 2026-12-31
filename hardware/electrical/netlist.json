@@ -855,8 +855,8 @@
       "1": "GND",
       "2": "GND",
       "3": "GND",
-      "4": "GND",
-      "5": "GND",
+      "4": "PAN_TX",
+      "5": "PAN_RX",
       "6": "TILT_TX",
       "7": "TILT_RX",
       "8": "GND",
@@ -868,8 +868,8 @@
       "14": "CAM_DM",
       "15": "CAM_DP",
       "16": "GND",
-      "17": "GND",
-      "18": "GND",
+      "17": "DECK_TX",
+      "18": "DECK_RX",
       "19": "GND",
       "20": "5V_SYS"
      },
@@ -1185,8 +1185,8 @@
       "1": "GND",
       "2": "GND",
       "3": "GND",
-      "4": "GND",
-      "5": "GND",
+      "4": "PAN_TX",
+      "5": "PAN_RX",
       "6": "TILT_TX",
       "7": "TILT_RX",
       "8": "GND",
@@ -1198,8 +1198,8 @@
       "14": "CAM_DM",
       "15": "CAM_DP",
       "16": "GND",
-      "17": "GND",
-      "18": "GND",
+      "17": "DECK_TX",
+      "18": "DECK_RX",
       "19": "GND",
       "20": "5V_SYS"
      },
@@ -1249,8 +1249,8 @@
       "6": "NODE_RX",
       "7": "IMU_TX",
       "8": "GND",
-      "9": "NC",
-      "10": "NC"
+      "9": "DECK_TX",
+      "10": "DECK_RX"
      }
     },
     "J6": {
@@ -1995,12 +1995,14 @@
       "GPIO9": "TILT_RX",
       "GPIO12": "NODE_RX",
       "GPIO13": "IMU_TX",
+      "GPIO0": "DECK_TX",
+      "GPIO1": "DECK_RX",
       "USB_DP": "CAM_DP",
       "USB_DM": "CAM_DM",
       "FAN_P": "5V_SYS",
       "FAN_N": "FAN_PWM"
      },
-     "why": "five serial ports: 0, 2, 3 and 4 are used"
+     "why": "five serial ports, all used: port 1 goes to the deck of the open crown"
     }
    }
   },
@@ -2764,6 +2766,18 @@
    "ring.J4.6",
    "cover.X1.OUT_B"
   ],
+  "DECK_RX": [
+   "head.J20.18",
+   "ring.J20.18",
+   "ring.J5.10",
+   "computer.X1.GPIO1"
+  ],
+  "DECK_TX": [
+   "head.J20.17",
+   "ring.J20.17",
+   "ring.J5.9",
+   "computer.X1.GPIO0"
+  ],
   "DOCK_ID": [
    "contact.RING.INNER",
    "contact.J1.4",
@@ -2878,13 +2892,9 @@
    "head.J20.1",
    "head.J20.2",
    "head.J20.3",
-   "head.J20.4",
-   "head.J20.5",
    "head.J20.8",
    "head.J20.13",
    "head.J20.16",
-   "head.J20.17",
-   "head.J20.18",
    "head.J20.19",
    "head.C5.2",
    "head.R10.2",
@@ -2920,13 +2930,9 @@
    "ring.J20.1",
    "ring.J20.2",
    "ring.J20.3",
-   "ring.J20.4",
-   "ring.J20.5",
    "ring.J20.8",
    "ring.J20.13",
    "ring.J20.16",
-   "ring.J20.17",
-   "ring.J20.18",
    "ring.J20.19",
    "ring.J2.2",
    "ring.J3.2",
@@ -3143,12 +3149,16 @@
    "pan_motor.X1.MISO"
   ],
   "PAN_RX": [
+   "head.J20.5",
+   "ring.J20.5",
    "ring.J5.3",
    "ring.J17.4",
    "computer.X1.GPIO5",
    "pan_driver.X1.TX"
   ],
   "PAN_TX": [
+   "head.J20.4",
+   "ring.J20.4",
    "ring.J5.2",
    "ring.J17.3",
    "computer.X1.GPIO4",
@@ -3868,7 +3878,8 @@
     "TILT_RX",
     "NODE_RX",
     "IMU_TX",
-    "GND"
+    "DECK_TX",
+    "DECK_RX"
    ]
   },
   "W17": {
@@ -3927,7 +3938,11 @@
     "5V_SYS",
     "CAM_DM",
     "CAM_DP",
+    "DECK_RX",
+    "DECK_TX",
     "GND",
+    "PAN_RX",
+    "PAN_TX",
     "TILT_RX",
     "TILT_TX",
     "VMOT"

@@ -306,7 +306,7 @@ def bench() -> list[str]:
 
 def still_crown() -> list[str]:
     """The crown's list and what it takes off the waves: nothing twice, nothing missing, enough screws."""
-    return crown.replaced() + crown.screws(SCREW_IDS)
+    return crown.replaced() + crown.screws(SCREW_IDS) + crown.wiring()
 
 
 def gen2() -> list[str]:

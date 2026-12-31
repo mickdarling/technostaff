@@ -575,13 +575,13 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/crown_lid.stl",
-  "triangles": 3990,
+  "triangles": 3910,
   "size_mm": [
    84.0,
    84.0,
    22.0
   ],
-  "volume_cm3": 30.11,
+  "volume_cm3": 30.12,
   "mass_g": 32.2,
   "height_mm": 1602.3
  },
@@ -591,14 +591,14 @@
   "process": "cnc",
   "quantity": 1,
   "stl": "stl/crown_cradle.stl",
-  "triangles": 2354,
+  "triangles": 2554,
   "size_mm": [
    75.4,
    75.4,
    59.0
   ],
-  "volume_cm3": 34.99,
-  "mass_g": 94.5,
+  "volume_cm3": 34.95,
+  "mass_g": 94.4,
   "height_mm": 1556.6
  },
  "crown_shelf": {
@@ -639,14 +639,14 @@
   "process": "print",
   "quantity": 1,
   "stl": "stl/crown_hub.stl",
-  "triangles": 5376,
+  "triangles": 5952,
   "size_mm": [
    150.0,
    150.0,
    45.5
   ],
-  "volume_cm3": 93.46,
-  "mass_g": 99.1,
+  "volume_cm3": 93.58,
+  "mass_g": 99.2,
   "height_mm": 1743.6
  },
  "crown_deck": {

@@ -67,7 +67,7 @@ def test_a_mistake_in_the_list_is_found(changed, check, new, word):
 @pytest.mark.parametrize("check, new, word", [
     ("no orphan parts", {"crown_neck": None}, "crown_neck: in the staff, but not"),
     ("dollars, to the cent", {"crown_deck": {"unit_usd": Decimal(71)}}, "crown_deck: $71"),
-    ("grams, exactly", {"crown_ribbon": {"mass_g_each": Decimal(9)}}, "crown_cables: 13 g"),
+    ("grams, exactly", {"ribbon_20_short": {"mass_g_each": Decimal(9)}}, "crown_cables: 31 g"),
     ("fabricated parts", {"crown_fin": {"quantity": Decimal(3)}}, "crown_fin: 3"),
     ("fabricated parts", {"crown_fin": {"spares": Decimal(1)}}, "crown_fin: price or spares"),
     ("open crown", {"m3x16_pan": {"quantity": Decimal(4)}}, "m3x16_pan: 8 in the crown, 4"),
@@ -154,7 +154,8 @@ def test_every_sheet_is_complete(sheet):
     page = sheet.with_suffix(".md").read_text(encoding="utf-8")
     assert "Nothing on this sheet has been ordered" in page
     for r in rows:
-        assert r["Order wave"] == sheet.parent.name.removeprefix("wave").replace("crown", "2"), r["Part ID"]
+        wave = sheet.parent.name.removeprefix("wave").replace("crown", "3" if r["Vendor"] == "JLCPCB" else "2")
+        assert r["Order wave"] == wave, r["Part ID"]
         assert f"`{r['Part ID']}`" in page and r["Substitute or second source"]
         units = Decimal(r["Order units"])
         assert units * Decimal(r["Pack"]) >= Decimal(r["Quantity"]) + Decimal(r["Spares qty"])

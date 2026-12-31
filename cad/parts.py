@@ -840,6 +840,8 @@ def _crown_lid(p):
                f"{p.filter_t:g} mm. Bond it all round, then fit two 1.6 mm pins above it.",
                "The camera's window is 18 × 1 mm cover glass, bonded from below. Behind it is no filter: check that no "
                "laser light comes out there.",
+               f"Slot for the {p.oc_magnet[0]:g} × {p.oc_magnet[1]:g} mm magnet at 155°, open below. The magnet lies "
+               "on its side and points along the rim. Glue it in only after both lid switches have worked with it.",
                "Print black, 100 % infill: this part must not leak light."))
 
 
@@ -850,7 +852,8 @@ def _crown_cradle(p):
         marks=(
             Dim("top", (0, -r, -1), (0, r, -1), "v", "left", "Ø{} +0/-0.1"),
             Hole("top", at(34, 160, 0), 6.4, (-30, 26), "4 × Ø3.4, countersunk"),
-            Hole("top", (24, -24, 0), 2.5, (30, -12), "2 × M3 tapped"),
+            Hole("top", (24, -24, 0), 2.5, (30, -12), "2 × M3 tapped, shelf"),
+            Hole("top", (-17, -13.5, 0), 2.5, (-34, -30), "2 × M3 tapped, 27 apart, head board"),
             Dim("right", (f + p.depth, p.near, 0), (f + p.depth, p.far, 0), "h", "bottom", "{} +0.1/0"),
             Dim("right", (r, 0, -p.base_t), (f, 0, p.wall_h), "v", "right"),
             Hole("right", (f, p.pin_y, p.pin_z), 2.0, (-26, 14), "2 × Ø2.0 H7, dowel pins"),
@@ -916,6 +919,7 @@ def _crown_hub(p):
         notes=("Four slots 12 × 2.8 at 45° for the fins' tabs, each with an ear and an M3 insert, and a hole Ø6.6 in "
                "the wall for the driver.",
                "Four slots 3.2 wide for the motor: measure its bolt circle first.",
+               f"Two posts Ø6 × {p.oc_boss:g} with a blind hole Ø1.6 for the crown board, 31 × 19 apart.",
                "Print a 10 mm test ring of the bearing seat first. Matt black underneath."))
 
 

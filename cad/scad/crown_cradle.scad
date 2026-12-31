@@ -48,6 +48,8 @@ module crown_cradle() {
         translate([11.5, 2, -base_t - 1]) cube([9, 16, base_t + 2]);
         // Screws down into the ledge.
         for (a = [20, 160, 200, 340]) rotate(a) translate([34, 0, 0]) countersunk(3.4, 6.4, 8);
+        // Two brackets under the flange carry the head board, M3 tapped.
+        for (y = [-13.5, 13.5]) translate([-17, y, -base_t - 1]) hole(2.5, base_t + 2);
         // The camera's shelf, M3 tapped.
         for (y = [-24, -13]) translate([24, y, -base_t - 1]) hole(2.5, base_t + 2);
     }

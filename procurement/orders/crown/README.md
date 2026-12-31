@@ -2,7 +2,7 @@
 
 **Nothing here has been ordered.** These sheets are for the [open crown](../../../docs/OPEN_CROWN.md), with its four fins and one turning mirror. It takes the place of today's head. **Order one of them, not both.**
 
-- **Buy** what is on these sheets: $508.78, together with wave 2.
+- **Buy** what is on these sheets: $585.78, together with wave 2.
 - **Leave out** 15 lines of the other sheets: $577.92.
 - **You can decide late.** Only $28.00 of wave 1 depends on the head. The other $549.92 waits until the bench rig has passed.
 
@@ -12,13 +12,16 @@
 | --- | ---: | ---: | --- |
 | [Machine shop, by quote](machine-shop-by-quote.md) | 2 | 220.00 | 2-4 weeks |
 | [JLC3DP](jlc3dp.md) | 6 | 123.00 | 1-2 weeks |
+| [JLCPCB](jlcpcb.md) | 1 | 70.00 | 2-3 weeks |
 | [SendCutSend](sendcutsend.md) | 1 | 54.00 | 1-2 weeks |
 | [First Surface Mirror](first-surface-mirror.md) | 1 | 45.00 | 1-3 weeks |
 | [McMaster-Carr](mcmaster-carr.md) | 4 | 32.00 | 1 week |
-| [Amazon](amazon.md) | 5 | 29.00 | 2-4 weeks |
+| [Amazon](amazon.md) | 4 | 20.00 | 1-2 weeks |
+| [CDW](cdw.md) | 1 | 10.00 | 1 week |
+| [DigiKey](digikey.md) | 1 | 6.00 | 1-2 weeks |
 | [Waveshare](waveshare.md) | 1 | 5.78 | 1-2 weeks |
 | [Printed at home](printed-at-home.md) | 1 | 0.00 | 2 days |
-| **Sum** | **21** | **508.78** |  |
+| **Sum** | **23** | **585.78** |  |
 
 | Step | Order | Waits for |
 |---|---|---|
@@ -26,6 +29,7 @@
 | b | Cradle and deck | The projector's measured pin holes |
 | c | Nylon parts, in one order with those of wave 2 | The bolt circles of both motors |
 | d | Lid, printed at home | The filter's measured thickness |
+| e | Crown board | Its layout. Then with the three boards of wave 3 |
 
 ## Leave out
 
@@ -52,8 +56,8 @@
 
 ## Not on these sheets
 
-- **The head's circuit board.** It has to be drawn again to fit the neck, with sockets for the flat cables. No board of this staff can be ordered yet.
-- **Wires.** The harness is still cut for today's head. Do not crimp the head's cables before it has been changed.
+- **The head's circuit board.** It is the one of wave 3, as it is. Three of its sockets stay empty.
+- **Wires and plugs.** The packs of wave 3 hold enough. Make the shaft's harness as for today's head, and the rest by the crown's own [cut list](../../../hardware/electrical/crown_harness.csv).
 - **Cameras for the deck.** The posts take 25 mm board cameras. Try one camera on its 500 mm cable first.
 
 This page is generated from [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

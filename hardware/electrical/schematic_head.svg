@@ -131,12 +131,12 @@
 <path d="M38.00 143.90L33.00 143.90" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="144.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">3</text>
 <text x="32.20" y="144.80" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<path d="M38.00 147.40L33.00 147.40" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.00 147.40L33.00 147.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="148.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">4</text>
-<text x="32.20" y="148.30" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<path d="M38.00 150.90L33.00 150.90" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32.20" y="148.30" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">PAN_TX</text>
+<path d="M38.00 150.90L33.00 150.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="151.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">5</text>
-<text x="32.20" y="151.80" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<text x="32.20" y="151.80" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">PAN_RX</text>
 <path d="M38.00 154.40L33.00 154.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="155.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">6</text>
 <text x="32.20" y="155.30" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">TILT_TX</text>
@@ -170,12 +170,12 @@
 <path d="M72.00 154.40L77.00 154.40" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="155.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">16</text>
 <text x="77.80" y="155.30" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<path d="M72.00 157.90L77.00 157.90" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.00 157.90L77.00 157.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="158.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">17</text>
-<text x="77.80" y="158.80" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<path d="M72.00 161.40L77.00 161.40" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77.80" y="158.80" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">DECK_TX</text>
+<path d="M72.00 161.40L77.00 161.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="162.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">18</text>
-<text x="77.80" y="162.30" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<text x="77.80" y="162.30" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">DECK_RX</text>
 <path d="M72.00 164.90L77.00 164.90" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="165.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">19</text>
 <text x="77.80" y="165.80" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>

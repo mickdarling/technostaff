@@ -46,6 +46,7 @@ def twin() -> Twin:
 
 @pytest.fixture(scope="session")
 def pool():
-    """Worker processes for the CAD checks. Started only if a test asks for them."""
-    with ProcessPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as workers:
+    """Worker processes for the CAD checks, started only if a test asks. ``TEST_WORKERS=4`` spares a busy computer."""
+    count = int(os.environ.get("TEST_WORKERS") or min(12, os.cpu_count() or 1))
+    with ProcessPoolExecutor(max_workers=count) as workers:
         yield workers

@@ -33,7 +33,7 @@ LOOKS_AT = (3.0, 0.22, 1.50)
 
 HIDDEN = {"cells", "battery_sleds", "safety_sled", "relay", "compute_sled", "processor", "accelerator", "contact_board",
           "dock_contacts", "camera_board", "crown_cradle", "crown_electronics", "video_board", "crown_drives",
-          "photodiodes", "filter_eye", "reed_switches", "camera_core", "heat_shoe", "ring_electronics",
+          "crown_board", "photodiodes", "filter_eye", "reed_switches", "camera_core", "heat_shoe", "ring_electronics",
           "ribbon_couplers", "supply_and_fan", "interlock_board", "protection_board", "main_fuse", "safety_loom",
           "work_loom", "battery_wires", "crown_shelf", "module_clamps", "top_bearing"}
 TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")

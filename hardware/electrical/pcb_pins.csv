@@ -169,8 +169,8 @@ head,J1,RIBBON S,20,GND,laser and safety
 head,J20,RIBBON W,1,GND,motors and camera
 head,J20,RIBBON W,2,GND,motors and camera
 head,J20,RIBBON W,3,GND,motors and camera
-head,J20,RIBBON W,4,GND,motors and camera
-head,J20,RIBBON W,5,GND,motors and camera
+head,J20,RIBBON W,4,PAN_TX,motors and camera
+head,J20,RIBBON W,5,PAN_RX,motors and camera
 head,J20,RIBBON W,6,TILT_TX,motors and camera
 head,J20,RIBBON W,7,TILT_RX,motors and camera
 head,J20,RIBBON W,8,GND,motors and camera
@@ -182,8 +182,8 @@ head,J20,RIBBON W,13,GND,motors and camera
 head,J20,RIBBON W,14,CAM_DM,motors and camera
 head,J20,RIBBON W,15,CAM_DP,motors and camera
 head,J20,RIBBON W,16,GND,motors and camera
-head,J20,RIBBON W,17,GND,motors and camera
-head,J20,RIBBON W,18,GND,motors and camera
+head,J20,RIBBON W,17,DECK_TX,motors and camera
+head,J20,RIBBON W,18,DECK_RX,motors and camera
 head,J20,RIBBON W,19,GND,motors and camera
 head,J20,RIBBON W,20,5V_SYS,motors and camera
 head,U2,5 V laser,VIN,LASER_V,"the only 5 V the projector gets, made here so that thin cable drops nothing"
@@ -257,8 +257,8 @@ ring,J1,RIBBON S,20,GND,laser and safety
 ring,J20,RIBBON W,1,GND,motors and camera
 ring,J20,RIBBON W,2,GND,motors and camera
 ring,J20,RIBBON W,3,GND,motors and camera
-ring,J20,RIBBON W,4,GND,motors and camera
-ring,J20,RIBBON W,5,GND,motors and camera
+ring,J20,RIBBON W,4,PAN_TX,motors and camera
+ring,J20,RIBBON W,5,PAN_RX,motors and camera
 ring,J20,RIBBON W,6,TILT_TX,motors and camera
 ring,J20,RIBBON W,7,TILT_RX,motors and camera
 ring,J20,RIBBON W,8,GND,motors and camera
@@ -270,8 +270,8 @@ ring,J20,RIBBON W,13,GND,motors and camera
 ring,J20,RIBBON W,14,CAM_DM,motors and camera
 ring,J20,RIBBON W,15,CAM_DP,motors and camera
 ring,J20,RIBBON W,16,GND,motors and camera
-ring,J20,RIBBON W,17,GND,motors and camera
-ring,J20,RIBBON W,18,GND,motors and camera
+ring,J20,RIBBON W,17,DECK_TX,motors and camera
+ring,J20,RIBBON W,18,DECK_RX,motors and camera
 ring,J20,RIBBON W,19,GND,motors and camera
 ring,J20,RIBBON W,20,5V_SYS,motors and camera
 ring,J4,SAFETY,1,3V3_SAFE,
@@ -292,8 +292,8 @@ ring,J5,COMPUTER,5,TILT_RX,
 ring,J5,COMPUTER,6,NODE_RX,
 ring,J5,COMPUTER,7,IMU_TX,
 ring,J5,COMPUTER,8,GND,
-ring,J5,COMPUTER,9,NC,
-ring,J5,COMPUTER,10,NC,
+ring,J5,COMPUTER,9,DECK_TX,
+ring,J5,COMPUTER,10,DECK_RX,
 ring,J6,BEAM CAMERA,1,NC,"its 5 V comes from J7, not from the computer"
 ring,J6,BEAM CAMERA,2,CAM_DM,"its 5 V comes from J7, not from the computer"
 ring,J6,BEAM CAMERA,3,CAM_DP,"its 5 V comes from J7, not from the computer"

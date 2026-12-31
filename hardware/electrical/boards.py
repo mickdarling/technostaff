@@ -157,10 +157,12 @@ def _interlock() -> Board:
 # Two 20-way ribbons turn with the head, beside a third that carries only video. They look alike, so sooner or later
 # one will go into the wrong socket or in back to front. The order of the pins makes every such mistake a short
 # circuit that blows a fuse, never a way to feed the projector round the interlock. The tests try them all.
+# Ribbon W has four signals that today's head has no use for: the pan driver's, and a serial port for the deck of the open
+# crown. So one ring board, one head board and one harness in the shaft serve both heads.
 RIBBON_SAFE = (["GND"] + ["LASER_V"] * 4 + ["GND", "3V3_SAFE", "PD_A", "GND", "PD_B", "COVER_A", "COVER_B",
                                             "FILTER_OK", "HEAD_T", "LASER_ON_N"] + ["GND"] * 5)
-RIBBON_WORK = (["GND"] * 5 + ["TILT_TX", "TILT_RX", "GND"] + ["VMOT"] * 4 + ["GND", "CAM_DM", "CAM_DP"]
-               + ["GND"] * 4 + ["5V_SYS"])
+RIBBON_WORK = (["GND"] * 3 + ["PAN_TX", "PAN_RX", "TILT_TX", "TILT_RX", "GND"] + ["VMOT"] * 4
+               + ["GND", "CAM_DM", "CAM_DP", "GND", "DECK_TX", "DECK_RX", "GND", "5V_SYS"])
 
 
 def _head() -> Board:
@@ -209,7 +211,7 @@ def _ring() -> Board:
     b.plug("J3", "mf_hdr_2", "MOTORS", "VMOT GND")
     b.plug("J4", "gh_hdr_10", "SAFETY",
            "3V3_SAFE GND PD_A PD_B COVER_A COVER_B FILTER_OK HEAD_T LASER_ON_N NODE_TX")
-    b.plug("J5", "gh_hdr_10", "COMPUTER", "GND PAN_TX PAN_RX TILT_TX TILT_RX NODE_RX IMU_TX GND NC NC")
+    b.plug("J5", "gh_hdr_10", "COMPUTER", "GND PAN_TX PAN_RX TILT_TX TILT_RX NODE_RX IMU_TX GND DECK_TX DECK_RX")
     b.plug("J6", "gh_hdr_4", "BEAM CAMERA", "NC CAM_DM CAM_DP GND", "its 5 V comes from J7, not from the computer")
     b.plug("J7", "mf_hdr_2", "RING 5V", "5V_SYS GND")
     b.two("C1", "smd_passives", "22u 10V", "5V_SYS", "GND")
@@ -236,6 +238,21 @@ def _ring() -> Board:
     b.two("C2", "smd_passives", "10u 35V", "VMOT", "GND")
     b.two("C3", "smd_passives", "100n", "3V3_NODE", "GND", "beside U2")
     b.add("D2", "esd_usb", "USBLC6-2", IO1="CAM_DP", IO2="CAM_DM", VBUS="5V_SYS", GND="GND")
+    return b
+
+
+def _crown() -> Board:
+    b = Board("crown", "Crown board, only for the crown that stands still", (38, 26), 2, "hub, on two posts")
+    b.plug("J20", "ffc20_zif", "RIBBON W", " ".join(RIBBON_WORK), "up one fin, straight from the ring board")
+    b.plug("J1", "gh_hdr_4", "PAN DRIVER", "VMOT GND PAN_TX PAN_RX")
+    b.plug("J2", "gh_hdr_4", "TILT DRIVER", "VMOT GND TILT_TX TILT_RX")
+    b.plug("J3", "gh_hdr_4", "DECK CAMERA", "5V_SYS CAM_DM CAM_DP GND", "one USB camera, or anything else with a USB plug")
+    b.plug("J4", "gh_hdr_4", "DECK SENSOR", "5V_SYS DECK_TX DECK_RX GND",
+           "a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here")
+    b.two("C1", "smd_passives", "47u 35V", "VMOT", "GND", "both motors start from this. Polymer, at most 4.3 mm tall")
+    b.two("C2", "smd_passives", "22u 10V", "5V_SYS", "GND")
+    b.add("D1", "esd_usb", "USBLC6-2", IO1="CAM_DP", IO2="CAM_DM", VBUS="5V_SYS", GND="GND")
+    b.add("D2", "esd_usb", "USBLC6-2", "a plug that people touch", IO1="DECK_TX", IO2="DECK_RX", VBUS="5V_SYS", GND="GND")
     return b
 
 
@@ -306,9 +323,10 @@ def _modules() -> list[Board]:
     unit("sys_buck", "5 V supply for the computer", "regulator", "compute sled",
          "separate from the laser's, so a computer fault cannot reach it",
          VIN="VSYS_F", GND="GND", VOUT="5V_SYS", EN=NC, PG=NC)
-    unit("computer", "CM5 on its carrier", "cm5", "compute sled", "five serial ports: 0, 2, 3 and 4 are used",
+    unit("computer", "CM5 on its carrier", "cm5", "compute sled",
+         "five serial ports, all used: port 1 goes to the deck of the open crown",
          **{"5V": "5V_SYS", "GND": "GND", "GPIO14": "LINK_RX", "GPIO15": "LINK_TX", "GPIO4": "PAN_TX", "GPIO5": "PAN_RX",
-            "GPIO8": "TILT_TX", "GPIO9": "TILT_RX", "GPIO12": "NODE_RX", "GPIO13": "IMU_TX", "USB_DP": "CAM_DP",
+            "GPIO8": "TILT_TX", "GPIO9": "TILT_RX", "GPIO12": "NODE_RX", "GPIO13": "IMU_TX", "GPIO0": "DECK_TX", "GPIO1": "DECK_RX", "USB_DP": "CAM_DP",
             "USB_DM": "CAM_DM", "FAN_P": "5V_SYS", "FAN_N": "FAN_PWM"})
     unit("fan", "30 mm fan", "fan", "compute sled", "", P="5V_SYS", N="FAN_PWM")
     unit("projector", "HD309 on its HDMI board", "projector", "head",
@@ -356,6 +374,8 @@ def _modules() -> list[Board]:
 BOARDS: dict[str, Board] = {b.name: b for b in
                             (_interlock(), _head(), _ring(), _contact(), _dock(), *_modules())}
 MADE = [b for b in BOARDS.values() if b.made]
+CROWN = _crown()  # ordered only with the open crown
+ALL = {**BOARDS, CROWN.name: CROWN}
 
 
 # The gold rings and the spring pins touch only while the staff stands in the dock.
@@ -365,17 +385,17 @@ MATES = (("dock_pins.X1.CENTRE", "contact.RING.CENTRE"), ("dock_pins.X1.INNER", 
          ("dock_pins.X1.OUTER", "contact.RING.OUTER"))
 
 
-def nets() -> dict[str, list[str]]:
+def nets(units: dict[str, Board] = BOARDS) -> dict[str, list[str]]:
     """Net name -> every ``board.ref.pin`` on it. A net that stays on one made board gets that board's name in front."""
     seen: dict[str, dict[str, list[str]]] = {}
-    for b in BOARDS.values():
+    for b in units.values():
         for c in b.components.values():
             for pin, net in c.pins.items():
                 if net != NC:
                     seen.setdefault(net, {}).setdefault(b.name, []).append(f"{b.name}.{c.ref}.{pin}")
     out = {}
     for net, by_board in seen.items():
-        leaves = any(c.ref[0] in "JX" or c.ref == "RING" for name in by_board for c in BOARDS[name].components.values()
+        leaves = any(c.ref[0] in "JX" or c.ref == "RING" for name in by_board for c in units[name].components.values()
                      if net in c.pins.values())
         if leaves:
             out[net] = [p for pins in by_board.values() for p in pins]

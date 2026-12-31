@@ -1,0 +1,649 @@
+{
+ "about": "The open crown: what differs from netlist.json. Generated as that file is. Not built, not measured.",
+ "boards": {
+  "crown": {
+   "title": "Crown board, only for the crown that stands still",
+   "made_to_order": true,
+   "size_mm": [
+    38,
+    26
+   ],
+   "layers": 2,
+   "where": "hub, on two posts",
+   "components": {
+    "J20": {
+     "part": "ffc20_zif",
+     "value": "RIBBON W",
+     "pins": {
+      "1": "GND",
+      "2": "GND",
+      "3": "GND",
+      "4": "PAN_TX",
+      "5": "PAN_RX",
+      "6": "TILT_TX",
+      "7": "TILT_RX",
+      "8": "GND",
+      "9": "VMOT",
+      "10": "VMOT",
+      "11": "VMOT",
+      "12": "VMOT",
+      "13": "GND",
+      "14": "CAM_DM",
+      "15": "CAM_DP",
+      "16": "GND",
+      "17": "DECK_TX",
+      "18": "DECK_RX",
+      "19": "GND",
+      "20": "5V_SYS"
+     },
+     "why": "up one fin, straight from the ring board"
+    },
+    "J1": {
+     "part": "gh_hdr_4",
+     "value": "PAN DRIVER",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND",
+      "3": "PAN_TX",
+      "4": "PAN_RX"
+     }
+    },
+    "J2": {
+     "part": "gh_hdr_4",
+     "value": "TILT DRIVER",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND",
+      "3": "TILT_TX",
+      "4": "TILT_RX"
+     }
+    },
+    "J3": {
+     "part": "gh_hdr_4",
+     "value": "DECK CAMERA",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "CAM_DM",
+      "3": "CAM_DP",
+      "4": "GND"
+     },
+     "why": "one USB camera, or anything else with a USB plug"
+    },
+    "J4": {
+     "part": "gh_hdr_4",
+     "value": "DECK SENSOR",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "DECK_TX",
+      "3": "DECK_RX",
+      "4": "GND"
+     },
+     "why": "a serial port of the computer, 3.3 V. A second XIAO with the ring's program can sit here"
+    },
+    "C1": {
+     "part": "smd_passives",
+     "value": "47u 35V",
+     "pins": {
+      "1": "VMOT",
+      "2": "GND"
+     },
+     "why": "both motors start from this. Polymer, at most 4.3 mm tall"
+    },
+    "C2": {
+     "part": "smd_passives",
+     "value": "22u 10V",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND"
+     }
+    },
+    "D1": {
+     "part": "esd_usb",
+     "value": "USBLC6-2",
+     "pins": {
+      "IO1": "CAM_DP",
+      "IO2": "CAM_DM",
+      "VBUS": "5V_SYS",
+      "GND": "GND"
+     }
+    },
+    "D2": {
+     "part": "esd_usb",
+     "value": "USBLC6-2",
+     "pins": {
+      "IO1": "DECK_TX",
+      "IO2": "DECK_RX",
+      "VBUS": "5V_SYS",
+      "GND": "GND"
+     },
+     "why": "a plug that people touch"
+    }
+   }
+  }
+ },
+ "nets": {
+  "5V_SYS": [
+   "head.J20.20",
+   "head.J4.1",
+   "head.D1.VBUS",
+   "ring.J20.20",
+   "ring.J7.1",
+   "ring.C1.1",
+   "ring.U1.5V",
+   "ring.J8.1",
+   "ring.J9.1",
+   "ring.J10.1",
+   "ring.J11.1",
+   "ring.J12.1",
+   "ring.J13.1",
+   "ring.J14.1",
+   "ring.J15.1",
+   "ring.D2.VBUS",
+   "sys_buck.X1.VOUT",
+   "computer.X1.5V",
+   "computer.X1.FAN_P",
+   "fan.X1.P",
+   "beam_camera.X1.VBUS",
+   "tof0.X1.VIN",
+   "tof1.X1.VIN",
+   "tof2.X1.VIN",
+   "tof3.X1.VIN",
+   "tof4.X1.VIN",
+   "tof5.X1.VIN",
+   "tof6.X1.VIN",
+   "tof7.X1.VIN",
+   "crown.J20.20",
+   "crown.J3.1",
+   "crown.J4.1",
+   "crown.C2.1",
+   "crown.D1.VBUS",
+   "crown.D2.VBUS"
+  ],
+  "CAM_DM": [
+   "head.J20.14",
+   "head.J4.2",
+   "head.D1.IO2",
+   "ring.J20.14",
+   "ring.J6.2",
+   "ring.D2.IO2",
+   "computer.X1.USB_DM",
+   "beam_camera.X1.DM",
+   "crown.J20.14",
+   "crown.J3.2",
+   "crown.D1.IO2"
+  ],
+  "CAM_DP": [
+   "head.J20.15",
+   "head.J4.3",
+   "head.D1.IO1",
+   "ring.J20.15",
+   "ring.J6.3",
+   "ring.D2.IO1",
+   "computer.X1.USB_DP",
+   "beam_camera.X1.DP",
+   "crown.J20.15",
+   "crown.J3.3",
+   "crown.D1.IO1"
+  ],
+  "DECK_RX": [
+   "head.J20.18",
+   "ring.J20.18",
+   "ring.J5.10",
+   "computer.X1.GPIO1",
+   "crown.J20.18",
+   "crown.J4.3",
+   "crown.D2.IO2"
+  ],
+  "DECK_TX": [
+   "head.J20.17",
+   "ring.J20.17",
+   "ring.J5.9",
+   "computer.X1.GPIO0",
+   "crown.J20.17",
+   "crown.J4.2",
+   "crown.D2.IO1"
+  ],
+  "GND": [
+   "interlock.J1.2",
+   "interlock.D1.2",
+   "interlock.R1.2",
+   "interlock.Q3.S",
+   "interlock.R5.2",
+   "interlock.D5.2",
+   "interlock.R7.2",
+   "interlock.C1.2",
+   "interlock.C2.2",
+   "interlock.C3.2",
+   "interlock.U3.GND",
+   "interlock.C4.2",
+   "interlock.U1.GND",
+   "interlock.U1.GND2",
+   "interlock.R10.2",
+   "interlock.R12.2",
+   "interlock.R14.2",
+   "interlock.R16.2",
+   "interlock.U4.ILIM",
+   "interlock.U4.DIAG_EN",
+   "interlock.U4.GND",
+   "interlock.U4.PAD",
+   "interlock.R17.2",
+   "interlock.C5.2",
+   "interlock.R19.2",
+   "interlock.D7.2",
+   "interlock.J4.2",
+   "interlock.Q4.S",
+   "interlock.D8.2",
+   "interlock.D9.A1",
+   "interlock.C7.2",
+   "interlock.R20.2",
+   "interlock.U5.GND",
+   "interlock.R21.2",
+   "interlock.R22.2",
+   "interlock.R23.2",
+   "interlock.R24.2",
+   "interlock.R25.2",
+   "interlock.R26.2",
+   "interlock.U6.GND",
+   "interlock.U6.SA0",
+   "interlock.U7.GND",
+   "interlock.U7.A0",
+   "interlock.C8.2",
+   "interlock.C9.2",
+   "interlock.C10.2",
+   "interlock.C11.2",
+   "interlock.C12.2",
+   "interlock.D10.GND",
+   "interlock.D11.GND",
+   "interlock.J2.2",
+   "interlock.J3.2",
+   "interlock.J7.2",
+   "interlock.J8.1",
+   "interlock.J9.3",
+   "head.J1.1",
+   "head.J1.6",
+   "head.J1.9",
+   "head.J1.16",
+   "head.J1.17",
+   "head.J1.18",
+   "head.J1.19",
+   "head.J1.20",
+   "head.J20.1",
+   "head.J20.2",
+   "head.J20.3",
+   "head.J20.8",
+   "head.J20.13",
+   "head.J20.16",
+   "head.J20.19",
+   "head.C5.2",
+   "head.R10.2",
+   "head.U2.GND",
+   "head.C1.2",
+   "head.D2.2",
+   "head.R2.2",
+   "head.J2.3",
+   "head.J2.4",
+   "head.J3.2",
+   "head.J4.4",
+   "head.D1.GND",
+   "head.J5.2",
+   "head.C2.2",
+   "head.J6.3",
+   "head.R3.2",
+   "head.J7.3",
+   "head.R4.2",
+   "head.U1.GND",
+   "head.R6.2",
+   "head.C3.2",
+   "head.J9.4",
+   "head.TH1.2",
+   "head.C4.2",
+   "ring.J1.1",
+   "ring.J1.6",
+   "ring.J1.9",
+   "ring.J1.16",
+   "ring.J1.17",
+   "ring.J1.18",
+   "ring.J1.19",
+   "ring.J1.20",
+   "ring.J20.1",
+   "ring.J20.2",
+   "ring.J20.3",
+   "ring.J20.8",
+   "ring.J20.13",
+   "ring.J20.16",
+   "ring.J20.19",
+   "ring.J2.2",
+   "ring.J3.2",
+   "ring.J4.2",
+   "ring.J5.1",
+   "ring.J5.8",
+   "ring.J6.4",
+   "ring.J7.2",
+   "ring.C1.2",
+   "ring.U1.GND",
+   "ring.U2.GND",
+   "ring.U2.A0",
+   "ring.U2.A1",
+   "ring.U2.A2",
+   "ring.J8.2",
+   "ring.J9.2",
+   "ring.J10.2",
+   "ring.J11.2",
+   "ring.J12.2",
+   "ring.J13.2",
+   "ring.J14.2",
+   "ring.J15.2",
+   "ring.J16.2",
+   "ring.J17.2",
+   "ring.U3.GND",
+   "ring.R5.2",
+   "ring.C2.2",
+   "ring.C3.2",
+   "ring.D2.GND",
+   "contact.RING.OUTER",
+   "contact.D1.2",
+   "contact.U1.GND",
+   "contact.R1.2",
+   "contact.J1.2",
+   "dock_control.J1.2",
+   "dock_control.D1.2",
+   "dock_control.U1.GND",
+   "dock_control.C1.2",
+   "dock_control.C2.2",
+   "dock_control.U2.GND",
+   "dock_control.R6.2",
+   "dock_control.C3.2",
+   "dock_control.R8.2",
+   "dock_control.J2.3",
+   "dock_control.J2.4",
+   "bms.X1.PM",
+   "sys_buck.X1.GND",
+   "computer.X1.GND",
+   "projector.X1.GND",
+   "projector.X1.GND2",
+   "beam_camera.X1.GND",
+   "tilt_driver.X1.GND",
+   "tilt_driver.X1.GND2",
+   "tilt_encoder.X1.GND",
+   "pan_driver.X1.GND",
+   "pan_driver.X1.GND2",
+   "pan_motor.X1.GND",
+   "imu.X1.GND",
+   "tof0.X1.GND",
+   "tof1.X1.GND",
+   "tof2.X1.GND",
+   "tof3.X1.GND",
+   "tof4.X1.GND",
+   "tof5.X1.GND",
+   "tof6.X1.GND",
+   "tof7.X1.GND",
+   "filter_eye.X1.K",
+   "battery_ntc.X1.2",
+   "charge_stat.X1.2",
+   "dock_pins.X1.OUTER",
+   "dock_pins.X1.SW2",
+   "charger.X1.N",
+   "crown.J20.1",
+   "crown.J20.2",
+   "crown.J20.3",
+   "crown.J20.8",
+   "crown.J20.13",
+   "crown.J20.16",
+   "crown.J20.19",
+   "crown.J1.2",
+   "crown.J2.2",
+   "crown.J3.4",
+   "crown.J4.4",
+   "crown.C1.2",
+   "crown.C2.2",
+   "crown.D1.GND",
+   "crown.D2.GND"
+  ],
+  "PAN_RX": [
+   "head.J20.5",
+   "ring.J20.5",
+   "ring.J5.3",
+   "ring.J17.4",
+   "computer.X1.GPIO5",
+   "pan_driver.X1.TX",
+   "crown.J20.5",
+   "crown.J1.4"
+  ],
+  "PAN_TX": [
+   "head.J20.4",
+   "ring.J20.4",
+   "ring.J5.2",
+   "ring.J17.3",
+   "computer.X1.GPIO4",
+   "pan_driver.X1.RX",
+   "crown.J20.4",
+   "crown.J1.3"
+  ],
+  "TILT_RX": [
+   "head.J20.7",
+   "head.J5.4",
+   "ring.J20.7",
+   "ring.J5.5",
+   "computer.X1.GPIO9",
+   "tilt_driver.X1.TX",
+   "crown.J20.7",
+   "crown.J2.4"
+  ],
+  "TILT_TX": [
+   "head.J20.6",
+   "head.J5.3",
+   "ring.J20.6",
+   "ring.J5.4",
+   "computer.X1.GPIO8",
+   "tilt_driver.X1.RX",
+   "crown.J20.6",
+   "crown.J2.3"
+  ],
+  "VMOT": [
+   "interlock.F3.2",
+   "interlock.J3.1",
+   "head.J20.9",
+   "head.J20.10",
+   "head.J20.11",
+   "head.J20.12",
+   "head.J5.1",
+   "head.C2.1",
+   "ring.J20.9",
+   "ring.J20.10",
+   "ring.J20.11",
+   "ring.J20.12",
+   "ring.J3.1",
+   "ring.J17.1",
+   "ring.U3.VIN",
+   "ring.R4.1",
+   "ring.D1.K",
+   "ring.C2.1",
+   "tilt_driver.X1.VBUS",
+   "pan_driver.X1.VBUS",
+   "crown.J20.9",
+   "crown.J20.10",
+   "crown.J20.11",
+   "crown.J20.12",
+   "crown.J1.1",
+   "crown.J2.1",
+   "crown.C1.1"
+  ]
+ },
+ "left_out": [
+  "W21"
+ ],
+ "cables": {
+  "W17": {
+   "name": "Video to the projector",
+   "from": "computer.X1",
+   "to": "projector.X1",
+   "length_mm": 1110,
+   "nets": [
+    "HDMI"
+   ]
+  },
+  "W20": {
+   "name": "Ribbon S: laser and safety",
+   "from": "ring.J1",
+   "to": "head.J1",
+   "length_mm": 160,
+   "nets": [
+    "3V3_SAFE",
+    "COVER_A",
+    "COVER_B",
+    "FILTER_OK",
+    "GND",
+    "HEAD_T",
+    "LASER_ON_N",
+    "LASER_V",
+    "PD_A",
+    "PD_B"
+   ]
+  },
+  "W48": {
+   "name": "Ribbon W: motors, deck camera, deck sensor",
+   "from": "ring.J20",
+   "to": "crown.J20",
+   "length_mm": 490,
+   "nets": [
+    "5V_SYS",
+    "CAM_DM",
+    "CAM_DP",
+    "DECK_RX",
+    "DECK_TX",
+    "GND",
+    "PAN_RX",
+    "PAN_TX",
+    "TILT_RX",
+    "TILT_TX",
+    "VMOT"
+   ]
+  },
+  "W28": {
+   "name": "Photodiode A",
+   "from": "head.J6",
+   "to": "photodiode_a.X1",
+   "length_mm": 270,
+   "nets": [
+    "3V3_SAFE",
+    "PDK_A"
+   ]
+  },
+  "W29": {
+   "name": "Photodiode B",
+   "from": "head.J7",
+   "to": "photodiode_b.X1",
+   "length_mm": 270,
+   "nets": [
+    "3V3_SAFE",
+    "PDK_B"
+   ]
+  },
+  "W31": {
+   "name": "Filter sensor",
+   "from": "head.J9",
+   "to": "filter_eye.X1",
+   "length_mm": 270,
+   "nets": [
+    "3V3_SAFE",
+    "FILTER_LED",
+    "FILTER_OK",
+    "GND"
+   ]
+  },
+  "W30": {
+   "name": "Lid switches",
+   "from": "head.J8",
+   "to": "cover.X1",
+   "length_mm": 170,
+   "nets": [
+    "3V3_SAFE",
+    "COVER_A",
+    "COVER_B"
+   ]
+  },
+  "W41": {
+   "name": "Pan driver",
+   "from": "crown.J1",
+   "to": "pan_driver.X1",
+   "length_mm": 90,
+   "nets": [
+    "VMOT",
+    "GND",
+    "PAN_TX",
+    "PAN_RX"
+   ]
+  },
+  "W42": {
+   "name": "Pan motor and its encoder",
+   "from": "pan_driver.X1",
+   "to": "pan_motor.X1",
+   "length_mm": 90,
+   "nets": [
+    "PAN_U",
+    "PAN_V",
+    "PAN_W",
+    "VENC_PAN",
+    "GND",
+    "PAN_ENC_CS",
+    "PAN_ENC_CLK",
+    "PAN_ENC_MISO"
+   ]
+  },
+  "W25": {
+   "name": "Tilt driver",
+   "from": "crown.J2",
+   "to": "tilt_driver.X1",
+   "length_mm": 90,
+   "nets": [
+    "VMOT",
+    "GND",
+    "TILT_TX",
+    "TILT_RX"
+   ]
+  },
+  "W26": {
+   "name": "Tilt motor phases",
+   "from": "tilt_driver.X1",
+   "to": "tilt_motor.X1",
+   "length_mm": 220,
+   "nets": [
+    "TILT_U",
+    "TILT_V",
+    "TILT_W"
+   ]
+  },
+  "W27": {
+   "name": "Tilt encoder",
+   "from": "tilt_driver.X1",
+   "to": "tilt_encoder.X1",
+   "length_mm": 240,
+   "nets": [
+    "VENC_TILT",
+    "GND",
+    "TILT_ENC_A",
+    "TILT_ENC_B",
+    "TILT_ENC_Z"
+   ]
+  },
+  "W24": {
+   "name": "Deck camera",
+   "from": "crown.J3",
+   "to": "beam_camera.X1",
+   "length_mm": 150,
+   "nets": [
+    "5V_SYS",
+    "CAM_DM",
+    "CAM_DP",
+    "GND"
+   ]
+  }
+ },
+ "empty_sockets": {
+  "head.J20": "ribbon W goes on to the crown board",
+  "head.J4": "the camera is on the deck",
+  "head.J5": "the tilt driver is in the hub",
+  "ring.J17": "the pan driver is in the hub",
+  "crown.J4": "free, for a sensor of your choice"
+ }
+}

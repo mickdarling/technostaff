@@ -164,7 +164,7 @@ def test_the_crown_is_made_as_it_is_drawn():
     inserts = {q.part: int(q.insert.split()[0]) for q in CROWN_PRINTED if q.insert != "none"}
     assert inserts == {"crown_neck": 16, "crown_hub": 8} and sum(inserts.values()) == into["heat-set insert", "M3"]
     assert "4 × M2.5" in cradle.threads and into["tapped 6061", "M2.5"] == 4
-    assert "2 × M3" in cradle.threads and "16 × M3" in deck.threads and into["tapped 6061", "M3"] == 2 + 4
+    assert "4 × M3" in cradle.threads and "16 × M3" in deck.threads and into["tapped 6061", "M3"] == 4 + 4
     flange, wall = cradle.features[3], cradle.features[2]
     assert flange.high == pytest.approx(MANIFEST["crown_cradle"]["size_mm"][0])
     assert wall.low == pytest.approx(D["mod_wid"] + 0.2)  # the projector slides in between

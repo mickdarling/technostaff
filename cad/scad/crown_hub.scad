@@ -3,7 +3,7 @@
 // The motor's still end is screwed to the floor from above. The cup round it holds a thin
 // bearing, so a knock on the mirror does not go through the motor. Each fin's tab comes up through
 // a slot, its flat cable beside it, and is screwed to an ear; the driver goes in through a hole in
-// the drum's wall. The two motor drivers lie in the drum. Print it upside down on its
+// the drum's wall. The two motor drivers and the crown board lie in the drum. Print it upside down on its
 // rim, with support inside the drum. z = 0 is the underside of the floor, oc_floor above the tilt axis.
 include <lib.scad>
 
@@ -14,6 +14,7 @@ seat = oc_brg_z - oc_floor;             // underside of the bearing
 tab_x = (oc_fin_in + out_r) / 2;
 tab_hole = 11;                          // screw through a fin's tab, as in crown_fin
 screw_r = 68.5;                         // the deck's four screws
+board_screws = [[oc_board_at[0] - 15.5, oc_board_at[1] - 9.5], [oc_board_at[0] + 15.5, oc_board_at[1] + 9.5]];
 
 module crown_hub() {
     difference() {
@@ -27,7 +28,10 @@ module crown_hub() {
                 cube([8, 10, oc_hub_h - oc_floor_t + 0.5]);
             for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) translate([tab_x - 5, -8, oc_floor_t - 0.5])
                 cube([11, 6.95, 13]);
+            // Posts for the crown board.
+            for (p = board_screws) translate([p[0], p[1], oc_floor_t - 0.5]) cylinder(h = oc_boss + 0.5, d = 6, $fn = fn_hole);
         }
+        for (p = board_screws) translate([p[0], p[1], 0.8]) hole(1.6, 10);
         for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
             translate([tab_x - 6, -1.05, -1]) cube([12, 2.75, oc_hub_h]);
             translate([tab_x, 0, tab_hole]) rotate([90, 0, 0]) hole(4.0, 9);

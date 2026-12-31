@@ -152,7 +152,7 @@ CROWN_MACHINED = (
               band("Between the side walls", round(CRADLE.far - CRADLE.near, 2), 0.0, 0.1, "calipers"),
               band("Flange Ø", 2 * CRADLE.flange_r, 0.1, 0.0, "calipers")),
              ("Back wall flat within 0.05, square to A within 0.1", "Pin holes to the flange's axis Ø0.1"),
-             "4 × M2.5 × 0.45-6H, 8 deep. 4 × M1.6 × 0.35-6H, 3.5 deep. 2 × M3 × 0.5-6H through", "Type II black",
+             "4 × M2.5 × 0.45-6H, 8 deep. 4 × M1.6 × 0.35-6H, 3.5 deep. 4 × M3 × 0.5-6H through", "Type II black",
              "Back wall and underside of the flange bare: they carry heat", "Lathe, then 3-axis mill", 150.0,
              "after the projector has been measured"),
     Machined("crown_deck", "6061-T6 plate, Ø6 in × 3/8", "A: underside. B: axis of the rim",

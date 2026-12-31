@@ -164,12 +164,20 @@ def _yoke_motor(d):
     return [(px, y, d["tilt_z"] + pz) for px, pz, _ in around(r, (45, 135, 225, 315), 0.0)]
 
 
+def _crown_board(d):
+    (x, y), z = d["oc_board_at"], d["oc_floor"] + d["oc_floor_t"] + d["oc_boss"] + d["oc_board"][2]
+    return [(x + s * 15.5, y + s * 9.5, d["tilt_z"] + z) for s in (-1, 1)]
+
+
 CROWN_SCREWS = (
     Screws("Crown neck and camera core to the camera ring", "M3 × 16", "countersunk", "heat-set insert",
            lambda d: around(d["collar_bolt_r"], (45, 135, 225, 315), d["pan_z"] + d["pan_floor"]), UP, NECK),
     Screws("Clamp bars over the projector", "M2.5 × 10", "pan head", "tapped 6061", _cradle, (1.0, 0.0, 0.0), ENGINE),
     Screws("Camera shelf to the cradle", "M3 × 8", "socket head, washer", "tapped 6061",
            lambda d: [(24.0, y, d["deck_z"] + 5.0) for y in (-24.0, -13.0)], UP, (*ENGINE, "crown_shelf")),
+    Screws("Head board's brackets to the cradle, from below", "M3 × 6", "pan head", "tapped 6061",
+           lambda d: [(-17.0, y, d["deck_z"] - d["base_t"] - 1.0) for y in (-13.5, 13.5)], DOWN,
+           (*ENGINE, "crown_shelf")),
     Screws("Cradle to the neck's ledge", "M3 × 10", "countersunk", "heat-set insert",
            lambda d: around(34.0, (20, 160, 200, 340), d["deck_z"]), UP,
            (*NECK, *ENGINE, "crown_shelf", "beam_camera")),
@@ -184,6 +192,8 @@ CROWN_SCREWS = (
            ("crown_neck", "crown_fins", "crown_lid"), times=4),
     Screws("Pan motor to the hub", "M3 × 8", "pan head", "motor",
            lambda d: around(11.0, (45, 135, 225, 315), d["tilt_z"] + d["oc_floor"] + d["oc_floor_t"]), UP, HUB),
+    Screws("Crown board to the hub's two posts", "M2 × 6", "self-tapping", "plastic", _crown_board, UP,
+           (*HUB, "crown_drives")),
     Screws("Yoke to the pan motor's rotor", "M2.5 × 8", "socket head", "motor",
            lambda d: around(11.0, (0, 90, 180, 270), d["tilt_z"] + d["oc_rotor"] - 4.0), DOWN, (*HUB, "crown_yoke")),
     Screws("Tilt motor to the yoke", "M3 × 6", "pan head", "motor", _yoke_motor, (0.0, 1.0, 0.0),
