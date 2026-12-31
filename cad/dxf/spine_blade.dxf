@@ -1,0 +1,134 @@
+999
+technostaff spine_blade: Spine blade
+999
+6061-T6 aluminium, 2 mm thick
+999
+Units: millimetres. Countersinks are not in this file
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$INSUNITS
+ 70
+4
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+ 70
+1
+  0
+LAYER
+  2
+CUT
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+POLYLINE
+  8
+CUT
+ 66
+1
+ 10
+0
+ 20
+0
+ 30
+0
+ 70
+1
+  0
+VERTEX
+  8
+CUT
+ 10
+21.7625
+ 20
+0
+ 30
+0
+  0
+VERTEX
+  8
+CUT
+ 10
+32
+ 20
+0
+ 30
+0
+ 42
+0.414214
+  0
+VERTEX
+  8
+CUT
+ 10
+38
+ 20
+6
+ 30
+0
+  0
+VERTEX
+  8
+CUT
+ 10
+38
+ 20
+154
+ 30
+0
+ 42
+0.414214
+  0
+VERTEX
+  8
+CUT
+ 10
+32
+ 20
+160
+ 30
+0
+  0
+VERTEX
+  8
+CUT
+ 10
+21.7625
+ 20
+160
+ 30
+0
+  0
+SEQEND
+  8
+CUT
+  0
+ENDSEC
+  0
+EOF

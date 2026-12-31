@@ -7,12 +7,14 @@ Sizes, weights and quantities come from the CAD. This file adds what a mesh cann
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
 from cad.assembly import dims
-from cad.parts import BY_NAME, PARTS, Part
+from cad.dxf import FLAT
+from cad.parts import BY_NAME, PARTS, Part, values
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE.parent / "cad" / "manifest.json").read_text(encoding="utf-8"))
@@ -138,7 +140,36 @@ MACHINED = (
              "none; 4 × Ø5.5 countersunk Ø10.4 from below", "Powder coat, matt black", "none",
              "Laser or waterjet, then countersink and break both edges 1.5", 95.0, "first"),
 )
-BY_PART = {m.part: m for m in MACHINED}
+
+# For the crown that stands still, an option: docs/OPEN_CROWN.md. The sizes that only its parts have.
+CRADLE, FIN = values("crown_cradle"), values("crown_fin")
+SHEET = 1.88  # mm, .074 in: the nearest that the shop sells to the 2.0 of the drawing
+
+CROWN_MACHINED = (
+    Machined("crown_cradle", "6061-T6 bar, Ø3.25 in", "A: underside of the flange. B: back wall. C: pin bore axis",
+             (fit("Pin holes Ø", D["mod_pin_d"], "H7", "pin gauges, 2.000 in and 2.010 out"),
+              band("Pin pitch", D["mod_pin_pitch"], 0.05, 0.05, "calipers over two pins"),
+              band("Between the side walls", round(CRADLE.far - CRADLE.near, 2), 0.0, 0.1, "calipers"),
+              band("Flange Ø", 2 * CRADLE.flange_r, 0.1, 0.0, "calipers")),
+             ("Back wall flat within 0.05, square to A within 0.1", "Pin holes to the flange's axis Ø0.1"),
+             "4 × M2.5 × 0.45-6H, 8 deep. 4 × M1.6 × 0.35-6H, 3.5 deep. 2 × M3 × 0.5-6H through", "Type II black",
+             "Back wall and underside of the flange bare: they carry heat", "Lathe, then 3-axis mill", 150.0,
+             "after the projector has been measured"),
+    Machined("crown_deck", "6061-T6 plate, Ø6 in × 3/8", "A: underside. B: axis of the rim",
+             (band("Rim Ø", D["oc_across"], 0.2, 0.2, "calipers"),),
+             ("Flat within 0.2", "Four screw holes Ø0.2 position to B"),
+             "16 × M3 × 0.5-6H through. 1 × 1/4-20 UNC-2B through the boss", "Bead blast, then type II black",
+             "Threads", "Lathe, then mill", 70.0, "with the cradle"),
+    Machined("crown_fin", "304 stainless sheet, .074 in", "A: one flat side",
+             (band("Thickness", SHEET, 0.13, 0.13, "micrometer"),
+              band("Holes Ø", 3.2, 0.0, 0.2, "an M3 screw drops through"),
+              band("Lowest corner to the shoulders", round(FIN.shoulder, 2), 0.13, 0.13,
+                   "calipers. All four that are used within 0.1 of each other: they hold the deck level")),
+             ("Flat within 0.3 over its length",), "none", "none from the shop: black film at home", "none",
+             "Laser cut. At home: both long edges a full round, then two holes countersunk Ø6.2, cable side",
+             9.0, "first", spare=2),
+)
+BY_PART = {m.part: m for m in (*MACHINED, *CROWN_MACHINED)}
 
 
 @dataclass(frozen=True)
@@ -171,6 +202,19 @@ PRINTED = (
     Printed("safety_sled", SLS, "none", "none", "M2.5 self-tapping into Ø2.1"),
     Printed("compute_sled", SLS, "none", "none", "Softens at 90 °C or above in nylon; do not print it in PLA"),
 )
+CROWN_PRINTED = (
+    Printed("crown_neck", SLS, "16 × M3", "none",
+            "Four pairs of ears: a 2.0 mm sheet must slide in between each. Ask for all powder out of the four slits"),
+    Printed("crown_lid", "ASA at home, 100% infill, matt black", "none", "glass seat Ø25.4 +0.2/0",
+            "A safety part: only the glass may let light out. Not in dyed nylon"),
+    Printed("crown_shelf", SLS, "none", "none", "M2 self-tapping into Ø1.6"),
+    Printed("crown_hub", SLS, "8 × M3", "bearing seat Ø58 +0.05/0",
+            "A printed seat comes out ±0.3: leave 0.3 for the reamer or a lathe"),
+    Printed("crown_post", SLS, "none", "none", "M2 self-tapping into Ø1.6"),
+    Printed("crown_yoke", SLS, "none", "rim down to Ø45 g6, small seat Ø16 +0.03/0",
+            "Carries the hard stops. Tilt axis ±0.1 from the motor's face"),
+    Printed("crown_tray", SLS, "none", "spigot hole Ø8 H7", "Cheeks parallel within 0.2 after cooling"),
+)
 
 
 @lru_cache(maxsize=1)
@@ -181,6 +225,11 @@ def in_build() -> dict[str, Part]:
     return {p.name: p for p in PARTS if p.option in ("", "spine", "legless", "dock") and p.name not in legs | swapped}
 
 
+def in_crown() -> dict[str, Part]:
+    """The fabricated parts of the open crown. They take the place of some of the others."""
+    return {p.name: p for p in PARTS if p.option == "crown"}
+
+
 CNC_COLUMNS = ("part_id", "title", "quantity", "spares", "material", "stock", "finished_size_mm", "mass_g_each",
                "critical_features", "datums", "geometry", "threads", "finish", "mask", "route", "unit_usd_estimate",
                "lot_usd_estimate", "order", "inspect_with", "drawing", "model")
@@ -188,9 +237,9 @@ PRINT_COLUMNS = ("part_id", "title", "quantity", "process", "orientation", "infi
                  "inserts", "ream_after", "fit", "note", "stl")
 
 
-def cnc_rows() -> list[dict]:
+def cnc_rows(some: tuple[Machined, ...] = MACHINED) -> list[dict]:
     out = []
-    for m in MACHINED:
+    for m in some:
         p, entry = BY_NAME[m.part], MANIFEST[m.part]
         count = p.qty + m.spare
         out.append({
@@ -202,13 +251,14 @@ def cnc_rows() -> list[dict]:
             "route": m.route, "unit_usd_estimate": f"{m.unit_usd:.2f}",
             "lot_usd_estimate": f"{m.unit_usd * count:.2f}", "order": m.order,
             "inspect_with": "; ".join(dict.fromkeys(f.check for f in m.features)),
-            "drawing": f"cad/drawings/{m.part}.svg", "model": f"cad/scad/{m.part}.scad"})
+            "drawing": f"cad/drawings/{m.part}.svg",
+            "model": f"cad/dxf/{m.part}.dxf" if m.part in FLAT else f"cad/scad/{m.part}.scad"})
     return out
 
 
-def print_rows() -> list[dict]:
+def print_rows(some: tuple[Printed, ...] = PRINTED) -> list[dict]:
     out = []
-    for q in PRINTED:
+    for q in some:
         p, entry = BY_NAME[q.part], MANIFEST[q.part]
         out.append({
             "part_id": q.part, "title": p.title, "quantity": p.qty, "process": q.process, "orientation": p.bed,
@@ -218,4 +268,7 @@ def print_rows() -> list[dict]:
     return out
 
 
-FILES = {"cnc_parts_schedule.csv": (CNC_COLUMNS, cnc_rows), "print_parts_schedule.csv": (PRINT_COLUMNS, print_rows)}
+FILES: dict[str, tuple[tuple[str, ...], Callable[[], list[dict]]]] = {
+    "cnc_parts_schedule.csv": (CNC_COLUMNS, cnc_rows), "print_parts_schedule.csv": (PRINT_COLUMNS, print_rows),
+    "crown_cnc_schedule.csv": (CNC_COLUMNS, lambda: cnc_rows(CROWN_MACHINED)),
+    "crown_print_schedule.csv": (PRINT_COLUMNS, lambda: print_rows(CROWN_PRINTED))}

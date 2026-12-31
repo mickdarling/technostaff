@@ -181,6 +181,15 @@ def test_deck_holds_still_and_does_not_survive_a_fall():
     assert frame["fall"] > 100
 
 
+def test_the_sheet_that_shops_sell_will_do():
+    """SendCutSend's nearest to 2.0 mm is .074 in."""
+    sold = replace(GEN1, fin=replace(GEN1.fin, thick=1.88))
+    frame, lost = oc.Frame(sold), oc.round_trip(sold)["lost"]
+    assert frame.hertz()[1] > 5 * 7.6 and lost < REPORT["count"]["4"]["lost"]
+    assert (f"loses {100 * lost:.1f}%, twists at {frame.hertz()[1]:.0f} Hz and bends for good at about "
+            f"{frame.grab():.0f} N") in (ROOT / "docs/OPEN_CROWN.md").read_text()
+
+
 def test_a_knife_edge_is_better_only_if_it_is_milled():
     knife = oc.knife_as_stiff()
     assert oc.Frame(knife).twist() == pytest.approx(oc.Frame().twist(), rel=1e-6)
@@ -192,7 +201,8 @@ def test_a_knife_edge_is_better_only_if_it_is_milled():
 
 def test_flat_cables_fit_on_the_fins():
     assert oc.ribbons_fit() and len(oc.RIBBONS) == 4
-    assert {r.wide for r in oc.RIBBONS} == {11.5} and GEN1.fin.flat == 13.0
+    assert {r.name: r.wide for r in oc.RIBBONS} == {
+        "camera A": 11.5, "camera B": 11.5, "power and motors": 10.5, "sensors": 10.5} and GEN1.fin.flat == 13.0
     assert oc.power_margin() > 4  # for motors that start and lamps that flash
     assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=63.0)))
 

@@ -6,7 +6,7 @@
 - Weight of the staff's own parts on this sheet: 7,575 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- Export the outline from `cad/scad/dock_base.scad`. Countersinks and powder coat at the same shop, if it will.
+- Upload [`dock_base.dxf`](../../../cad/dxf/dock_base.dxf), in millimetres. Countersinks and powder coat at the same shop, if it will.
 
 ## Parts of the staff
 

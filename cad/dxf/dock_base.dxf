@@ -1,0 +1,124 @@
+999
+technostaff dock_base: Dock base
+999
+A36 mild steel plate, 15.875 mm thick
+999
+Units: millimetres. Countersinks are not in this file
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$INSUNITS
+ 70
+4
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+ 70
+1
+  0
+LAYER
+  2
+CUT
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+CIRCLE
+  8
+CUT
+ 10
+0
+ 20
+0
+ 30
+0
+ 40
+140
+  0
+CIRCLE
+  8
+CUT
+ 10
+-30.052
+ 20
+30.052
+ 30
+0
+ 40
+2.75
+  0
+CIRCLE
+  8
+CUT
+ 10
+-30.052
+ 20
+-30.052
+ 30
+0
+ 40
+2.75
+  0
+CIRCLE
+  8
+CUT
+ 10
+0
+ 20
+0
+ 30
+0
+ 40
+13
+  0
+CIRCLE
+  8
+CUT
+ 10
+30.052
+ 20
+-30.052
+ 30
+0
+ 40
+2.75
+  0
+CIRCLE
+  8
+CUT
+ 10
+30.052
+ 20
+30.052
+ 30
+0
+ 40
+2.75
+  0
+ENDSEC
+  0
+EOF

@@ -118,6 +118,21 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 
 Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need except STEP files, which this project cannot make: some shops will ask for them.
 
+### If the crown is to stand still
+
+The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), with its four fins and one turning mirror, [some lines go and others come](orders/crown/README.md). Buy one head, not both.
+
+<!-- table: crown -->
+|  | $ |
+| --- | ---: |
+| Waves 1 to 3, with today's head | 8,302.55 |
+| [Leave out](orders/crown/README.md#leave-out), 15 lines | −577.92 |
+| [Buy instead](orders/crown/README.md#buy), 21 lines | 508.78 |
+| **Waves 1 to 3, with the crown that stands still** | **8,233.41** |
+<!-- end -->
+
+**This can wait until the gate.** The bench rig is the same for both heads. Before wave 1, only the flat HDMI ribbon depends on the choice, $28. Shipping, duty and tax are not in this table.
+
 ## Wave 3
 
 **Release: after the gate, together with wave 2.** Nothing here waits for metal, but see the boards.

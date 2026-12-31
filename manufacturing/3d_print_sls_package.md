@@ -53,6 +53,13 @@ It is a safety part: no light may leave it except through the glass. Dyed nylon 
 | Sleds | Slide each through the shaft before anything is mounted. File the rims if they catch |
 | Self-tapping holes | Drill 1.7 for M2, 2.1 for M2.5, 2.5 for M3 |
 
+## The crown that stands still
+
+An option. Seven other prints take the place of the shroud, the bearing cap, the pan housing, the mirror carrier, both yoke arms and the camera bracket. The filter holder is still needed on the bench. Position, inserts and reaming: [`crown_print_schedule.csv`](crown_print_schedule.csv). What to order: [the crown's sheets](../procurement/orders/crown/README.md).
+
+- **Neck and hub carry the deck.** They are nylon, and no model here has checked how much their ears give. If the deck shakes, have them machined.
+- **The lid is a safety part,** like the filter holder: black ASA, solid, checked with a lamp.
+
 ## Not verified
 
 - Nothing has been printed. Nylon warps on long flat parts: the 200 mm compute sled is the one to watch.

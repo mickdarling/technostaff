@@ -24,7 +24,7 @@ Prices are estimates for one-off quantities from low-cost shops. A US shop may a
 
 ## What to send for each part
 
-- The STEP file.
+- The STEP file. **For flat parts, the DXF file** in [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins.
 - The PDF or SVG drawing from [`cad/drawings`](../cad/drawings). It carries the tolerances, which a STEP file does not.
 - Its row of the schedule: datums, geometry, threads, finish and masking.
 
@@ -67,6 +67,22 @@ Text for the request:
 
 Tolerances of the tube are from [Rock West's sheet](https://www.rockwestcomposites.com/media/downloads/RW-PS-071-Stock-Tube-Tolerance-Sheet.pdf). DragonPlate publishes none.
 
+## The crown that stands still
+
+An option, in place of the head base, the spindle and the projector cradle: [what to order and what to leave out](../procurement/orders/crown/README.md). Schedule: [`crown_cnc_schedule.csv`](crown_cnc_schedule.csv).
+
+<!-- table: crown -->
+| Part | Stock | Pieces, with spares | When | Estimate |
+| --- | --- | ---: | --- | ---: |
+| Crown projector cradle | 6061-T6 bar, Ø3.25 in | 1 | After the projector has been measured | $150 |
+| Crown sensor deck | 6061-T6 plate, Ø6 in × 3/8 | 1 | With the cradle | $70 |
+| Crown fin | 304 stainless sheet, .074 in | 6 | First | $54 |
+<!-- end -->
+
+- **Fins:** the drawing says 2.0 mm. [SendCutSend](https://sendcutsend.com/stainless-steel) sells 304 in .074 in, 1.88 mm, and then .100 in. Take the thinner one: [the crown stays stiff enough](../docs/OPEN_CROWN.md#2-what-a-fin-looks-like).
+- **Their countersinks are yours to make.** The shop does [not countersink steel](https://sendcutsend.com/services/countersinking/). Use a 90° cutter, slowly, with oil: this steel hardens under a blunt tool.
+- **Cradle:** the same pins and back wall as the one for the turning head. A shop that has quoted for one can quote for the other.
+
 ## Hard to buy
 
 - **Collars.** A wire cut 200 mm tall is beyond many machines. Ask for the height first. Fallback: two 100 mm lengths per collar, pinned in line, at some loss of strength at the joint.
@@ -75,9 +91,9 @@ Tolerances of the tube are from [Rock West's sheet](https://www.rockwestcomposit
 
 ## STEP files
 
-The parts are written in OpenSCAD's language, and this repository builds meshes and drawings from them without any CAD program. It cannot write true STEP: a mesh turned into STEP has flat facets for holes, and a machinist cannot use it.
+The parts are written in OpenSCAD's language, and this repository builds meshes and drawings from them without any CAD program. It writes DXF for the flat parts, but it cannot write true STEP: a mesh turned into STEP has flat facets for holes, and a machinist cannot use it.
 
-To make them: open each `.scad` file in FreeCAD with its OpenSCAD workbench, check that holes come in as cylinders, and export STEP. Then compare the volume with [`cad/manifest.json`](../cad/manifest.json), to 0.5%. **Nobody has done this yet.** FreeCAD was not installed on the computer that wrote this page. A shop's own CAD service can also redraw the eleven parts from the drawings.
+To make them: open each `.scad` file in FreeCAD with its OpenSCAD workbench, check that holes come in as cylinders, and export STEP. Then compare the volume with [`cad/manifest.json`](../cad/manifest.json), to 0.5%. **Nobody has done this yet.** FreeCAD was not installed on the computer that wrote this page. A shop's own CAD service can also redraw the nine parts that are not flat from the drawings.
 
 ## Inspect on arrival
 

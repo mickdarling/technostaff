@@ -9,11 +9,11 @@
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at 45 Hz. The staff itself rings at about 8 Hz.
-- **It costs no weight and no money.** The parts are drawn: the new head weighs 1,245 g and today's 1,287 g, for $487 against $523. Only 160 g turn, not 949 g.
+- **It costs no weight and no money.** The parts are drawn: the new head weighs 1,241 g and today's 1,287 g, for $491 against $523. Only 160 g turn, not 949 g.
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
-> **Status:** ten parts drawn, checked for collisions and traced with light on a computer. Nothing is built. The order sheets, wiring and interlock still describe the turning head ([section 9](#9-what-has-to-follow)).
+> **Status:** ten parts drawn, checked for collisions and traced with light on a computer. Nothing is built. The wiring, circuit boards and interlock still describe the turning head ([section 9](#9-what-has-to-follow)).
 
 [![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
 
@@ -86,6 +86,7 @@ A picture that sweeps round the room will show each bar as it passes.
 
 - **Radial fins are weakest when the deck twists,** because all of them then bend the thin way. Steel is worth its 94 g for that.
 - **Cables on the faces, not in grooves.** Grooves for them, 0.5 mm deep, would take more than half the stiffness out of a 3 mm fin.
+- **The shop's sheet will do.** [SendCutSend](https://sendcutsend.com/stainless-steel) has no 2.0 mm. Its nearest is .074 in, 1.88 mm: that loses 4.1%, twists at 41 Hz and bends for good at about 95 N. Order that one.
 - **Do not lift the staff by the crown.** A fin starts to bend for good at about 108 N on its middle, a firm grab.
 - **It will not survive a fall.** The head lands at 6.7 m/s with about 170 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
 
@@ -131,17 +132,19 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 
 Four flat cables, one for each fin. Each comes out of the neck through a slit, lies on one face of its fin and goes up through a slot in the hub.
 
-| Flat cable | Carries | Ways | Wide, mm |
-|---|---|---|---|
-| Camera A | first deck camera, four data lanes | 22 | 11.5 |
-| Camera B | second deck camera | 22 | 11.5 |
-| Power and motors | battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4 | 22 | 11.5 |
-| Sensors | 3.3 V, two I2C buses, interrupts, shutter pulse, microphones | 22 | 11.5 |
+| Flat cable | Carries | Ways | Wide, mm | Length sold, mm |
+|---|---|---|---|---|
+| Camera A | first deck camera, four data lanes | 22 | 11.5 | 500 |
+| Camera B | second deck camera | 22 | 11.5 | 500 |
+| Power and motors | battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4 | 20 | 10.5 | 800 |
+| Sensors | 3.3 V, two I2C buses, interrupts, shutter pulse, microphones | 20 | 10.5 | 800 |
 
-- **They fit:** 11.5 mm on a flat face of 13 mm.
+- **They fit:** at most 11.5 mm on a flat face of 13 mm.
+- **They can be bought.** The camera cables are the [500 mm ones for the Raspberry Pi 5](https://www.waveshare.com/Pi5-Camera-Cable.htm), 22 ways at the computer's end and 15 wider ones at the camera's. The other two are the ribbons that today's head uses.
+- **Camera cables go by the two rear fins, from the deck down.** Their wide end does not pass the hub or the slit in the neck, so it stays on top. In straight lines the way is 366 mm for the camera that looks forward and 330 mm for the other. By the front fins the projector is in the way.
 - **Power has eight times what it needs.** The deck draws about 6 W by estimate, half an ampere. Each way carries [0.5 A](https://uk.rs-online.com/web/p/ribbon-cable/2193379).
 - **Motor drivers lie in the hub,** so no motor wire goes up a fin.
-- **Not known:** the thickness of the cable, taken as 0.3 mm, and whether camera pictures survive the length down to the computer. Both can be tried on a table.
+- **Not known:** how wide a camera cable is between its ends (more than 12 mm, and it does not pass the hub), how thick it is, taken as 0.3 mm, and whether camera pictures survive the length down to the computer. All three can be tried on a table, for $3.
 
 ---
 
@@ -180,26 +183,26 @@ Ten new parts take the place of eleven. Projector, filter, both motors, one of t
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,538 |
-| **Open crown**, nothing on its deck | 1,245 | 4.31 | 0.96 | 5 | 1.53 | 5,502 |
+| **Open crown**, nothing on its deck | 1,241 | 4.31 | 0.96 | 5 | 1.53 | 5,506 |
 <!-- end -->
 
 <!-- table: crown parts -->
 | Item | Qty | Source | $ each | g each | Size, mm | Notes |
 | --- | ---: | --- | ---: | ---: | --- | --- |
-| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 56.00 ᵉ | 194.7 | 84 x 84 x 158 | PA12-CF. The projector stands inside; the fins are screwed to its ears |
+| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 56.00 ᵉ | 194.7 | 84 x 84 x 158 | The projector stands inside; the fins are screwed to its ears |
 | Lid with the filter's seat | 1 | Printed at home | 0.00 ᵉ | 32.2 | 84 x 84 x 22 | Black ASA from the filament already on the list. Must not leak light |
 | Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.5 | 75.4 x 75.4 x 59 | Also the projector's heat path |
 | Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
-| Fin, 2 mm stainless | 4 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | Laser cut. Round the long edges and countersink two holes at home. Order six: they bend first |
+| Fin, 2 mm stainless | 4 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges and countersink two holes at home. Order six: they bend first |
 | Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 99.1 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
 | Sensor deck | 1 | Machine shop, by quote | 70.00 ᵉ | 142.6 | 150 x 150 x 8 | Turned from 6061 plate, drilled, tapped, anodised |
 | Camera post for the deck | 2 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 2.8 | 30 x 32 x 11.4 | For a 25 mm board camera |
 | Yoke | 1 | [JLC3DP](https://jlc3dp.com/) | 12.00 ᵉ | 35.1 | 48 x 98.7 x 90 | One piece: both arms and the seat of the thin bearing |
 | Mirror tray | 1 | [JLC3DP](https://jlc3dp.com/) | 8.00 ᵉ | 21.1 | 33 x 72.9 x 83.1 |  |
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
-| Four flat cables, 22 ways at 0.5 mm, 600 mm, and their connectors | 1 | several | 28.00 ᵉ | 12 | 11.5 wide | One on each fin. Whether camera pictures survive the length has to be tried |
-| Matt black film, cover glass, pins, inserts and screws | 1 | several | 35.00 ᵉ | 25 | — |  |
-| **Total** |  |  | **487** | **937** |  |  |
+| Two camera cables, 500 mm, and one more flat ribbon, 800 mm | 1 | several | 14.78 ᵉ | 12 | 11.5 wide | One flat cable on each fin. The other ribbon is one of today's. Whether camera pictures survive the length has to be tried |
+| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.3 | — |  |
+| **Total** |  |  | **491** | **933** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
@@ -232,6 +235,8 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 ## 9. What has to follow
 
-These still describe the head that turns: order sheets, wiring, circuit boards, interlock, build manual. The parts list has the new parts, marked "Crown:", in no build's count. **Do not order the head's parts from the order sheets** if you want this crown.
+**The order sheets are ready:** [what to buy, and what to leave out](../procurement/orders/crown/README.md). Buy one head, not both. The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins a [file for the laser cutter](../cad/dxf/crown_fin.dxf).
 
-The bench rig of wave 1 does not change. It tests the projector, its filter, the motors and the laser cut-off, and all of them stay.
+You can decide late. The bench rig of wave 1 is the same for both: it tests the projector, its filter, the motors and the laser cut-off, and all of them stay. Only one $28 cable of it is for today's head.
+
+These still describe the head that turns: wiring, circuit boards, interlock, build manual. The parts list has the new parts, marked "Crown:", in no build's count.

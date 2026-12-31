@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from cad import weights
-from procurement import master, orders, pages, reconcile
+from procurement import crown, master, orders, pages, reconcile
 from procurement.master import WAVES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +20,8 @@ LINES = {x.part_id: x for x in master.lines()}
 PLAYBOOK = (ROOT / "procurement" / "ORDERING_PLAYBOOK.md").read_text(encoding="utf-8")
 FLAT = PLAYBOOK.replace("**", "")
 SHEETS = sorted((ROOT / "procurement" / "orders").glob("wave*/*.csv"))
+CROWN = {x.part_id: x for x in crown.lines()}
+CROWN_SHEETS = sorted(crown.FOLDER.glob("*.csv"))
 
 
 # --- the checks themselves ---------------------------------------------------------------------
@@ -60,6 +62,37 @@ def changed(monkeypatch):
 def test_a_mistake_in_the_list_is_found(changed, check, new, word):
     changed(**new)
     assert any(word in b for b in reconcile.CHECKS[check]()), word
+
+
+@pytest.mark.parametrize("check, new, word", [
+    ("no orphan parts", {"crown_neck": None}, "crown_neck: in the staff, but not"),
+    ("dollars, to the cent", {"crown_deck": {"unit_usd": Decimal(71)}}, "crown_deck: $71"),
+    ("grams, exactly", {"crown_ribbon": {"mass_g_each": Decimal(9)}}, "crown_cables: 13 g"),
+    ("fabricated parts", {"crown_fin": {"quantity": Decimal(3)}}, "crown_fin: 3"),
+    ("fabricated parts", {"crown_fin": {"spares": Decimal(1)}}, "crown_fin: price or spares"),
+    ("open crown", {"m3x16_pan": {"quantity": Decimal(4)}}, "m3x16_pan: 8 in the crown, 4"),
+    ("open crown", {"m2p5x8_shcs": None}, "m2p5x8_shcs: on neither list"),
+    ("order sheets and tables", {"crown_mirror": {"spares": Decimal(1)}}, "crown's sheets do not add up"),
+])
+def test_a_mistake_in_the_crowns_list_is_found(monkeypatch, check, new, word):
+    lines = tuple(replace(x, **new.get(k, {})) for k, x in CROWN.items() if new.get(k, {}) is not None)
+    monkeypatch.setattr(crown, "lines", lambda: lines)
+    assert any(word in b for b in reconcile.CHECKS[check]()), word
+
+
+def test_what_the_crown_leaves_out_is_what_it_replaces(monkeypatch):
+    short = {k: v for k, v in crown.LEFT_OUT.items() if k != "spindle"}
+    monkeypatch.setattr(crown, "LEFT_OUT", short | {"projector": "a mistake"})
+    assert crown.replaced() == ["projector: left out, but still needed",
+                                "spindle: the crown replaces it, but it is still ordered"]
+
+
+def test_packs_that_are_too_small_for_both_are_found(changed):
+    """The pack of 25 small screws would not have been enough: 16 in the collar and 12 for cameras."""
+    pack = LINES["m2x6_selftap"]
+    assert pack.quantity + CROWN["m2x6_more"].quantity > pack.order_units * pack.pack
+    changed(insert_m3={"pack": Decimal(30)})
+    assert any("insert_m3: the packs" in b for b in reconcile.still_crown())
 
 
 def test_the_script_runs_by_itself():
@@ -113,7 +146,7 @@ REQUIRED = {"Part ID", "Description", "Manufacturer", "MPN", "Vendor SKU", "Vend
             "Substitute or second source"}
 
 
-@pytest.mark.parametrize("sheet", SHEETS, ids=lambda p: f"{p.parent.name}/{p.stem}")
+@pytest.mark.parametrize("sheet", SHEETS + CROWN_SHEETS, ids=lambda p: f"{p.parent.name}/{p.stem}")
 def test_every_sheet_is_complete(sheet):
     with sheet.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -121,7 +154,7 @@ def test_every_sheet_is_complete(sheet):
     page = sheet.with_suffix(".md").read_text(encoding="utf-8")
     assert "Nothing on this sheet has been ordered" in page
     for r in rows:
-        assert r["Order wave"] == sheet.parent.name.removeprefix("wave"), r["Part ID"]
+        assert r["Order wave"] == sheet.parent.name.removeprefix("wave").replace("crown", "2"), r["Part ID"]
         assert f"`{r['Part ID']}`" in page and r["Substitute or second source"]
         units = Decimal(r["Order units"])
         assert units * Decimal(r["Pack"]) >= Decimal(r["Quantity"]) + Decimal(r["Spares qty"])
@@ -129,7 +162,8 @@ def test_every_sheet_is_complete(sheet):
 
 
 def test_links_in_the_sheets_lead_somewhere():
-    for page in [ROOT / "procurement" / "orders" / "README.md", *(p.with_suffix(".md") for p in SHEETS)]:
+    for page in [orders.OUT / "README.md", crown.FOLDER / "README.md",
+                 *(p.with_suffix(".md") for p in SHEETS + CROWN_SHEETS)]:
         for target in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
             if not target.startswith("http"):
                 assert (page.parent / target.partition("#")[0]).exists(), f"{page.name}: {target}"
@@ -178,6 +212,20 @@ def test_quoted_numbers_in_the_playbook():
         assert quote in FLAT, quote
     share = LINES["power_meter"].extended_usd / master.total(orders.due(master.pick(1)))
     assert "The meter is a third of this wave" in FLAT and Decimal("0.3") < share < Decimal("0.4")
+
+
+def test_the_choice_of_head_is_priced():
+    """From the two lists alone."""
+    out = sum(LINES[k].extended_usd for k in crown.LEFT_OUT)
+    buy = sum(x.extended_usd for x in CROWN.values())
+    waves = sum(x.extended_usd for x in LINES.values() if x.wave < 4 and x.need in ("staff", "test"))
+    for text in (f"| −{out:,.2f} |", f"| {buy:,.2f} |", f"**{waves - out + buy:,.2f}**",
+                 f"only the flat HDMI ribbon depends on the choice, ${LINES['hdmi_ffc'].extended_usd:.0f}"):
+        assert text in PLAYBOOK, text
+    assert [k for k in crown.LEFT_OUT if LINES[k].wave == 1] == ["hdmi_ffc"]
+    page = (crown.FOLDER / "README.md").read_text(encoding="utf-8")
+    assert "Nothing here has been ordered" in page and "Order one of them, not both" in page
+    assert set(crown.HOW) <= {x.vendor for x in CROWN.values()}
 
 
 def test_the_playbook_has_a_section_for_every_wave():

@@ -19,6 +19,7 @@ python3 cad/generate_parts.py           # all parts, about 40 s
 python3 cad/generate_parts.py spindle   # just one
 python3 -m cad.sanity                   # quick rules on params.scad: under a second, no solids built
 python3 -m cad.weights --write          # refresh the tables in these documents
+python3 -m cad.dxf                      # outlines of the flat parts, for a laser or waterjet shop
 ```
 
 This needs Python only. The generator reads the `.scad` files itself, builds the solids, and stops if any part is not one closed body or is too big for a 220 mm printer.
@@ -275,7 +276,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.**
+Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing with an STL for reference, or export a STEP file from OpenSCAD through FreeCAD if they need one. **There is no STEP file in this repository.** For the flat parts that are cut from sheet, send the DXF outline from [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins. Countersinks and rounded edges are only in the drawing.
 
 | | |
 |---|---|

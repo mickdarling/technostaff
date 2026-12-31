@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from decimal import Decimal
 from pathlib import Path
 
@@ -41,10 +41,10 @@ HOW = {
     "DragonPlate": "Ask for the slotting before buying the tube, and buy the tube from whoever will slot it. Send the "
         "[tube specification](../../../manufacturing/cfrp_tube_and_galvanic_spec.md) and the "
         "[drawing](../../../cad/drawings/spine_tube.svg).",
-    "SendCutSend": "Order bare, without their anodising. The blades then go to the anodiser with the collars, so that "
-        "the black matches.",
-    "OSH Cut": "Export the outline from `cad/scad/dock_base.scad`. Countersinks and powder coat at the same shop, if "
-        "it will.",
+    "SendCutSend": "Upload [`spine_blade.dxf`](../../../cad/dxf/spine_blade.dxf), in millimetres. Order bare, without "
+        "their anodising. The blades then go to the anodiser with the collars, so that the black matches.",
+    "OSH Cut": "Upload [`dock_base.dxf`](../../../cad/dxf/dock_base.dxf), in millimetres. Countersinks and powder coat "
+        "at the same shop, if it will.",
     "DigiKey": "The site takes the CSV beside this page: choose *MPN* and *Order units* as columns. Check every match.",
     "Newark": "The site takes the CSV beside this page: choose *MPN* and *Order units* as columns.",
     "McMaster-Carr": "Paste *Vendor SKU* and *Order units* into the order pad. The part numbers were not checked on "
@@ -128,9 +128,14 @@ TITLES = {"staff": "Parts of the staff", "test": "Test and safety gear", "tool":
 
 def sheet_md(wave: int, vendor: str, lines: list[Line]) -> str:
     what, when = WAVES[wave]
+    return sheet_page(f"Wave {wave}: {vendor}", f"{what}. {when}", vendor, lines, HOW, master.PATH.name)
+
+
+def sheet_page(title: str, when: str, vendor: str, lines: list[Line], how: Mapping[str, str], source: str) -> str:
+    """``source`` is the list that the sheet was made from."""
     need = due(lines)
-    out = [f"# Wave {wave}: {vendor}", "",
-           f"**Nothing on this sheet has been ordered.** {what}. {when}.", "",
+    out = [f"# {title}", "",
+           f"**Nothing on this sheet has been ordered.** {when}.", "",
            f"- To order: **${master.total(need):,.2f}** for {len(need)} {'line' if len(need) == 1 else 'lines'}"
            + "".join(f"; {TITLES[n].lower()}: ${master.total(got):,.2f}" for n in ("tool", "option")
                      if (got := [x for x in lines if x.need == n])) + ". Shipping, duty and tax are not in these sums."]
@@ -138,8 +143,8 @@ def sheet_md(wave: int, vendor: str, lines: list[Line]) -> str:
         out.append(f"- Weight of the staff's own parts on this sheet: {weight:,.0f} g, without packing.")
     out += [f"- Slowest line: {slowest(lines)}.",
             "- Ship to: ____________  Order number: ____________  Date: ____________"]
-    if vendor in HOW:
-        out.append(f"- {HOW[vendor]}")
+    if vendor in how:
+        out.append(f"- {how[vendor]}")
     n = 1
     for need_kind in NEEDS:
         got = [x for x in lines if x.need == need_kind]
@@ -148,7 +153,7 @@ def sheet_md(wave: int, vendor: str, lines: list[Line]) -> str:
             n += len(got)
     out += ["", "ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the "
             f"[CSV]({slug(vendor)}.csv). **Check every price and stock before paying.** This page is generated from "
-            "[`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.", ""]
+            f"[`{source}`](../../{source}) by `python3 -m procurement --write`.", ""]
     return "\n".join(out)
 
 
@@ -158,7 +163,9 @@ def index() -> str:
            "**Nothing has been ordered.** One sheet for each seller in each wave, generated from "
            "[`master_bom.csv`](../master_bom.csv) by `python3 -m procurement --write`. When to release which wave is "
            "in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room "
-           "demo, not for the staff: see [small, medium, large](../TIERS_SML.md)."]
+           "demo, not for the staff: see [small, medium, large](../TIERS_SML.md).", "",
+           "**Which head?** The waves buy the head that turns. For the crown that stands still, "
+           "[leave some lines out and buy others](crown/README.md)."]
     for wave, (what, when) in WAVES.items():
         title = what if wave == 4 else what.lower()
         out += ["", f"## Wave {wave}: {title}", "", f"{when}.", "", sheets_table(wave, "")]
@@ -181,7 +188,9 @@ def sheets_table(wave: int, base: str = "orders/") -> str:
 
 
 def files() -> dict[Path, str]:
-    out = {OUT / "README.md": index()}
+    from . import crown  # it is built on this module
+
+    out = {OUT / "README.md": index()} | crown.files()
     for (wave, vendor), lines in groups().items():
         folder = OUT / f"wave{wave}"
         out[folder / f"{slug(vendor)}.csv"] = sheet_csv(lines)

@@ -25,8 +25,8 @@ from cad.assembly import dims
 from cad.parts import BY_NAME
 from hardware.electrical import __main__ as electrical
 from hardware.electrical import harness
-from manufacturing.schedule import BY_PART, MANIFEST, PRINTED, in_build
-from procurement import master, orders, pages
+from manufacturing.schedule import BY_PART, CROWN_PRINTED, MANIFEST, PRINTED, in_build, in_crown
+from procurement import crown, master, orders, pages
 from procurement.master import BASES, NEEDS, WAVES, Line
 from sim import holodeck
 
@@ -80,11 +80,13 @@ GEAR = {
 def fields() -> list[str]:
     """Every line can be ordered from: price, seller, lead time and a second source."""
     bad = []
-    rows = list(csv.DictReader(io.StringIO(master.PATH.read_text(encoding="utf-8"))))
-    for name, count in Counter(x.part_id for x in master.lines()).items():
+    every = (*master.lines(), *crown.lines())
+    rows = [r for path in (master.PATH, crown.PATH)
+            for r in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))]
+    for name, count in Counter(x.part_id for x in every).items():
         if count > 1:
             bad.append(f"{name}: {count} lines share this part_id")
-    for x, row in zip(master.lines(), rows, strict=True):
+    for x, row in zip(every, rows, strict=True):
         say = f"{x.part_id}: "
         for name in ("part_id", "description", "manufacturer", "mpn", "vendor", "lead_time", "substitute"):
             if not getattr(x, name):
@@ -113,26 +115,35 @@ def docs_rows() -> list[dict[str, str]]:
 
 def design() -> list[str]:
     """No orphans: every part of the staff is ordered, and everything ordered is a part of the staff."""
-    needed, ordered = set(weights.to_order()), set(master.by_design())
-    crown = {r["id"] for r in weights.marked(weights.CROWN)}  # an option without order sheets: docs/OPEN_CROWN.md
+    needed, ordered = set(wanted()), set(bought())
     bad = [f"{k}: in the staff, but not on the shopping list" for k in sorted(needed - ordered)]
     bad += [f"{k}: on the shopping list, but not in the staff" for k in sorted(ordered - needed)]
     for r in weights.bom():
         k = r["id"]
-        skipped = k.startswith("alt_") or weights.is_foot(r) or k in NOT_ORDERED or k in crown
+        skipped = k.startswith("alt_") or weights.is_foot(r) or k in NOT_ORDERED
         if k not in needed and not skipped:
             bad.append(f"{k}: neither ordered nor explained")
-        if k in needed and (k in NOT_ORDERED or k in crown):
+        if k in needed and k in NOT_ORDERED:
             bad.append(f"{k}: explained as not ordered, but needed")
     return bad
 
 
+def wanted() -> dict[str, int]:
+    """Rows of docs/bom.csv and how many of each: the staff with today's head, and the open crown's own parts."""
+    return weights.to_order() | {r["id"]: weights.pieces(r) for r in weights.marked(weights.CROWN)}
+
+
+def bought() -> dict[str, list[Line]]:
+    """Row of docs/bom.csv -> its lines on the shopping list or on the crown's."""
+    return master.by_design() | master.by_design(crown.lines())
+
+
 def synced(row: dict[str, str]) -> dict[str, str]:
     """A row of docs/bom.csv with its price, seller and weight taken from the shopping list."""
-    parts = master.by_design().get(row["id"])
+    parts = bought().get(row["id"])
     if not parts:
         return row
-    count = Decimal(weights.to_order()[row["id"]])
+    count = Decimal(wanted()[row["id"]])
     real = [x for x in parts if x.mass_g_each] or parts
     first, alone = real[0], len({x.mpn for x in real}) == 1
     worst = max((x.price_basis for x in parts), key=list(BASES).index)
@@ -156,9 +167,9 @@ def docs_text() -> str:
 
 def money() -> list[str]:
     """Dollars agree to the cent, row by row."""
-    bad, counts = [], weights.to_order()
+    bad, counts = [], wanted()
     docs = {r["id"]: r for r in docs_rows()}
-    for k, parts in master.by_design().items():
+    for k, parts in bought().items():
         if k not in counts or k not in docs:
             continue  # design() reports it
         ours, theirs = sum(x.build_usd for x in parts), Decimal(docs[k]["price_usd"]) * counts[k]
@@ -169,9 +180,9 @@ def money() -> list[str]:
 
 def mass() -> list[str]:
     """Grams agree exactly, row by row and for the whole staff."""
-    bad, counts = [], weights.to_order()
+    bad, counts = [], wanted()
     docs = {r["id"]: r for r in docs_rows()}
-    for k, parts in master.by_design().items():
+    for k, parts in bought().items():
         if k not in counts or k not in docs:
             continue
         ours, theirs = sum(x.build_g for x in parts), Decimal(docs[k]["mass_g"]) * counts[k]
@@ -197,18 +208,18 @@ def dock_grams() -> Decimal:
 
 def cad_parts() -> list[str]:
     """Every fabricated part: count, spares, price and weight as in the CAD and the shop schedules."""
-    bad = []
-    ours = {x.part_id: x for x in master.lines() if x.part_id in BY_NAME}
-    for k in sorted(set(ours) ^ set(in_build())):
+    bad, make = [], in_build() | in_crown()
+    ours = {x.part_id: x for x in (*master.lines(), *crown.lines()) if x.part_id in BY_NAME}
+    for k in sorted(set(ours) ^ set(make)):
         bad.append(f"{k}: " + ("not to be made for this staff" if k in ours else "drawn, but not ordered"))
-    for k in set(ours) & set(in_build()):
-        x, part = ours[k], in_build()[k]
+    for k in set(ours) & set(make):
+        x, part = ours[k], make[k]
         if x.quantity != part.qty or x.mass_g_each != Decimal(str(MANIFEST[k]["mass_g"])):
             bad.append(f"{k}: {x.quantity} of {x.mass_g_each} g, but the CAD has {part.qty} of "
                        f"{MANIFEST[k]['mass_g']} g")
         if k in BY_PART and (x.unit_usd, x.spares) != (Decimal(str(BY_PART[k].unit_usd)), BY_PART[k].spare):
             bad.append(f"{k}: price or spares differ from the machining schedule")
-        if k not in {*BY_PART, *(q.part for q in PRINTED), "spine_tube"}:  # the tube has a page of its own
+        if k not in {*BY_PART, *(q.part for q in (*PRINTED, *CROWN_PRINTED)), "spine_tube"}:  # the tube has its page
             bad.append(f"{k}: in no shop schedule")
     return bad
 
@@ -293,6 +304,11 @@ def bench() -> list[str]:
     return bad
 
 
+def still_crown() -> list[str]:
+    """The crown's list and what it takes off the waves: nothing twice, nothing missing, enough screws."""
+    return crown.replaced() + crown.screws(SCREW_IDS)
+
+
 def gen2() -> list[str]:
     """Wave 4 costs what the Gen 2 study says."""
     study = next(o for o in holodeck.options() if o.key == "a_4k")
@@ -311,13 +327,16 @@ def sheets() -> list[str]:
         bad.append("the order sheets do not add up to the shopping list")
     if master.total(found) != master.total(master.lines()):
         bad.append(f"the sheets cost ${master.total(found)}, the list ${master.total(master.lines())}")
+    if Counter(x for path in crown.FOLDER.glob("*.csv") for x in orders.read(path)) != Counter(crown.lines()):
+        bad.append("the crown's sheets do not add up to its list")
     return bad
 
 
 CHECKS: dict[str, Callable[[], list[str]]] = {
     "every line can be ordered": fields, "no orphan parts": design, "dollars, to the cent": money,
     "grams, exactly": mass, "fabricated parts": cad_parts, "screws and inserts": screws, "wire and plugs": wiring,
-    "board components": boards, "bench rig": bench, "Gen 2 cost": gen2, "order sheets and tables": sheets}
+    "board components": boards, "bench rig": bench, "open crown": still_crown, "Gen 2 cost": gen2,
+    "order sheets and tables": sheets}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -340,6 +359,8 @@ def main(argv: list[str] | None = None) -> int:
     needs = {n: master.total(master.pick(None, n)) for n in NEEDS}
     print(f"\n{len(master.lines())} lines. " + ", ".join(f"{n} ${v:,}" for n, v in needs.items()))
     print(f"Staff {staff_grams() / 1000:.3f} kg, dock {dock_grams() / 1000:.3f} kg.")
+    more, less = master.total(crown.lines()), master.total(crown.left_out())
+    print(f"With the crown that stands still: ${more:,} more, ${less:,} less.")
     return 1 if failed else 0
 
 

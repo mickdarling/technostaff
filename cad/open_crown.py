@@ -69,6 +69,31 @@ def swept() -> dict[str, float]:
             "mirror": inner - reach(asm.CROWN_TILT, [float(a) for a in range(-55, 56, 5)])}
 
 
+def cable_run(fin: int, camera: int = 0) -> tuple[float, float]:
+    """Millimetres of flat cable along fin 0 to 3: from the head board to the slit, and on to a deck camera.
+
+    Camera 0 looks forward, camera 1 back. Straight from point to point, so a real cable needs some slack.
+    """
+    d = asm.dims(OPTION)
+    board = place("crown_electronics")
+    turn = math.radians(d["oc_fin_a"] + 90.0 * fin)
+    slot = 26.0, turn - math.radians(22.5)  # where crown_deck.scad lets this fin's cable through
+    slit, face = d["oc_foot_z"] + 44.0, 0.5 * (d["oc_fin_in"] + 0.5 * d["oc_across"])
+
+    def on(r: float, a: float, z: float) -> tuple[float, float, float]:
+        return r * math.cos(a), r * math.sin(a), z
+
+    def run(points: list) -> float:
+        return sum(math.dist(p, q) for p, q in zip(points, points[1:]))
+
+    top = d["oc_deck_z"] + d["oc_deck_t"]
+    end = ((-1.0) ** camera * d["oc_post_x"], 0.0, top + 6.0)  # the connector is at the camera's lower edge
+    gate = on(0.5 * d["oc_neck_od"], turn, slit)
+    return (run([(0.5 * (board.lo[0] + board.hi[0]), 0.0, board.hi[2]), gate]),
+            run([gate, on(face, turn, slit + 20.0), on(face, turn, d["tilt_z"] + d["oc_floor"] + 6.0),
+                 on(*slot, top - d["oc_deck_t"]), on(*slot, top), end]))
+
+
 # --- light ----------------------------------------------------------------------------------------------------
 
 def _raised(p) -> tuple[float, float, float]:

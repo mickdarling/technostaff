@@ -46,7 +46,7 @@ module crown_lid() {
         for (a = [0:90:270]) rotate(a) translate([plug - skirt_t - 1, 0, -4]) rotate([0, 90, 0]) hole(2.1, skirt_t + 2);
         // Room for the end of the projector's upper clamp bar.
         rotate(70.6) translate([plug - skirt_t - 1, -6, -skirt - 1]) cube([2.6, 12, 4]);
-        // Magnet for the reed switches, 3 x 3 mm.
+        // Magnet for the reed switches, 2.5 x 3 mm.
         rotate(155) translate([plug - 1.7, 0, -skirt - 1]) hole(2.6, 4);
     }
 }

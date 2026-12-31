@@ -133,10 +133,10 @@ def lines() -> tuple[Line, ...]:
     return read(PATH.read_text(encoding="utf-8"))
 
 
-def by_design() -> dict[str, list[Line]]:
+def by_design(some: Iterable[Line] | None = None) -> dict[str, list[Line]]:
     """Row of docs/bom.csv -> the lines that make it up."""
     out: dict[str, list[Line]] = {}
-    for x in lines():
+    for x in lines() if some is None else some:
         if x.design_id:
             out.setdefault(x.design_id, []).append(x)
     return out

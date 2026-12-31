@@ -110,9 +110,9 @@ Nobody has to buy anything for these.
 |---|---|---|
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
 | [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
-| [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist; eleven parts need STEP |
+| [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | Drawings and meshes exist, and DXF outlines for the flat parts. Nine others need STEP |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
-| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out and drawn in [OPEN_CROWN.md](OPEN_CROWN.md). Order sheets, wiring and interlock still describe the head that turns |
+| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out and drawn in [OPEN_CROWN.md](OPEN_CROWN.md). [Order sheets](../procurement/orders/crown/README.md) are ready. Wiring, boards and interlock still describe the head that turns |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

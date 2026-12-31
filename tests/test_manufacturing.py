@@ -12,7 +12,16 @@ from cad.assembly import dims
 from cad.parts import BY_NAME
 from manufacturing import __main__ as build
 from manufacturing import pages, schedule
-from manufacturing.schedule import BY_PART, MACHINED, MANIFEST, PRINTED, in_build
+from manufacturing.schedule import (
+    BY_PART,
+    CROWN_MACHINED,
+    CROWN_PRINTED,
+    MACHINED,
+    MANIFEST,
+    PRINTED,
+    in_build,
+    in_crown,
+)
 from runtime import bench
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,9 +55,11 @@ def test_every_fabricated_part_is_in_one_schedule():
     cnc, prints = {m.part for m in MACHINED}, {q.part for q in PRINTED}
     assert not cnc & prints
     assert cnc | prints | {"spine_tube"} == set(in_build())  # the tube has a page of its own
-    for name in cnc:
+    crown_cnc, crown_prints = {m.part for m in CROWN_MACHINED}, {q.part for q in CROWN_PRINTED}
+    assert crown_cnc | crown_prints == set(in_crown()) and not set(in_crown()) & set(in_build())
+    for name in cnc | crown_cnc:
         assert BY_NAME[name].process != "print", name
-    for name in prints:
+    for name in prints | crown_prints:
         assert BY_NAME[name].process == "print", name
 
 
@@ -63,7 +74,7 @@ def test_rows_point_at_files_that_exist():
 
 def test_stock_is_larger_than_the_part():
     """Bars are given in inches, plates and blocks in millimetres."""
-    for m in MACHINED:
+    for m in (*MACHINED, *CROWN_MACHINED):
         size = sorted(MANIFEST[m.part]["size_mm"])
         numbers = m.stock.split(",", 1)[1]
         if "Ø" in numbers:
@@ -130,7 +141,7 @@ def test_counts_in_the_prose():
 
 def test_lots_hold_every_part_once():
     parts = [p for _, _, group, _ in pages.LOTS for p in group]
-    assert sorted(parts) == sorted(BY_PART)
+    assert sorted(parts) == sorted(m.part for m in MACHINED)
     for _, _, group, when in pages.LOTS:
         assert len({BY_PART[p].order for p in group} - {"with the collars, as one anodising lot"}) == 1, when
 
@@ -142,6 +153,27 @@ def test_inserts_match_the_screws():
     used = sum(len(s.heads(dims())) for s in fasteners.SCREWS if s.into == "heat-set insert"
                and "lid" not in s.step.lower())
     assert used == wanted
+
+
+def test_the_crown_is_made_as_it_is_drawn():
+    """Threads, inserts and sizes of the schedule, counted again in the screws and measured in the solids."""
+    d, (cradle, deck, fin) = dims("crown"), CROWN_MACHINED
+    into = {}
+    for s in fasteners.CROWN_SCREWS[1:]:  # the first step goes into the camera ring's own inserts
+        into[s.into, s.size.split()[0]] = into.get((s.into, s.size.split()[0]), 0) + fasteners.count(s, d)
+    inserts = {q.part: int(q.insert.split()[0]) for q in CROWN_PRINTED if q.insert != "none"}
+    assert inserts == {"crown_neck": 16, "crown_hub": 8} and sum(inserts.values()) == into["heat-set insert", "M3"]
+    assert "4 × M2.5" in cradle.threads and into["tapped 6061", "M2.5"] == 4
+    assert "2 × M3" in cradle.threads and "16 × M3" in deck.threads and into["tapped 6061", "M3"] == 2 + 4
+    flange, wall = cradle.features[3], cradle.features[2]
+    assert flange.high == pytest.approx(MANIFEST["crown_cradle"]["size_mm"][0])
+    assert wall.low == pytest.approx(D["mod_wid"] + 0.2)  # the projector slides in between
+    assert flange.high < d["oc_neck_od"] - 2 * d["oc_neck_wall"]  # and the flange into the neck
+    assert deck.features[0].nominal == MANIFEST["crown_deck"]["size_mm"][0]
+    sheet, _, height = fin.features
+    assert sheet.high < MANIFEST["crown_fin"]["size_mm"][2] + 0.1  # what the ears of the neck leave room for
+    assert height.nominal == pytest.approx(d["tilt_z"] + d["oc_floor"] - d["oc_foot_z"])
+    assert "Seven other prints" in PRINTS and len(CROWN_PRINTED) == 7
 
 
 def test_holes_in_the_tube_are_where_the_parts_are():

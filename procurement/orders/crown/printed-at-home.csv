@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+crown_lid,crown_lid,staff,2,"Crown lid with the filter's seat, ASA, printed at home",made to order,cad/stl/crown_lid.stl,Printed at home,,,1,0,1,1,0.00,0.00,estimate,,2 days,,JLC3DP in ASA,32.2,"Material: asa_filament. Print after the glass has been measured, and look for leaks with a lamp"

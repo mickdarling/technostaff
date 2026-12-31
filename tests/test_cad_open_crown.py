@@ -174,6 +174,14 @@ def test_bearing_and_mirror_are_drawn_at_their_listed_size():
     assert (bearing.hi[0] - bearing.lo[0], bearing.hi[2] - bearing.lo[2]) == pytest.approx((58.0, 7.0), abs=0.01)
 
 
+def test_ready_made_cables_are_long_enough():
+    longest = max(sum(crown.cable_run(fin, camera)) for fin in range(4) for camera in (0, 1))
+    front, back = sum(crown.cable_run(1, 0)), sum(crown.cable_run(2, 1))  # by the two rear fins
+    assert back < front < longest < min(r.long for r in study.RIBBONS) - 100
+    assert f"{front:.0f} mm for the camera that looks forward and {back:.0f} mm for the other" in PAGE
+    assert 400 - front < 40  # the longest cable with 22 ways at both ends would be tight
+
+
 def test_page_quotes_weight_and_price():
     today, new = weights.to_build(), weights.with_crown(weights.to_build())
     grams = [1e3 * weights.above_the_collar(p) for p in (today, new)]

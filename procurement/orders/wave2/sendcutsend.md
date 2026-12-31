@@ -6,7 +6,7 @@
 - Weight of the staff's own parts on this sheet: 247 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- Order bare, without their anodising. The blades then go to the anodiser with the collars, so that the black matches.
+- Upload [`spine_blade.dxf`](../../../cad/dxf/spine_blade.dxf), in millimetres. Order bare, without their anodising. The blades then go to the anodiser with the collars, so that the black matches.
 
 ## Parts of the staff
 

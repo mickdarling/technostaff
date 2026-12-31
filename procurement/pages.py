@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from . import master, orders, tiers
+from . import crown, master, orders, tiers
 from .master import WAVES, Line
 from .orders import due, slowest, table
 
@@ -96,7 +96,7 @@ def phase(which: tuple[int, ...], reserve: Decimal) -> str:
 
 def tables() -> dict[str, str]:
     return {"waves": waves(), "slow": slow(), "careful": careful(), "spares": spares(),
-            "phase 0": phase((1,), RESERVE[1]), "phase 1": phase((2, 3), RESERVE[2])} | {
+            "crown": crown.summary(), "phase 0": phase((1,), RESERVE[1]), "phase 1": phase((2, 3), RESERVE[2])} | {
         f"sheets {w}": orders.sheets_table(w) for w in WAVES} | tiers.tables()
 
 

@@ -2,6 +2,8 @@
 
 **Nothing has been ordered.** One sheet for each seller in each wave, generated from [`master_bom.csv`](../master_bom.csv) by `python3 -m procurement --write`. When to release which wave is in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room demo, not for the staff: see [small, medium, large](../TIERS_SML.md).
 
+**Which head?** The waves buy the head that turns. For the crown that stands still, [leave some lines out and buy others](crown/README.md).
+
 ## Wave 1: bench rig, laser safety and test gear
 
 Now.

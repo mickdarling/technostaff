@@ -1,6 +1,6 @@
 // Crown fin: one of four thin posts that carry the deck, seen edge-on by the light.
 //
-// Laser cut from 2 mm stainless sheet. The foot goes between two ears on the neck; the tab comes
+// Laser cut from 2 mm stainless sheet, or 1.88 as some shops sell it. The foot goes between two ears on the neck; the tab comes
 // up through the hub's floor and is screwed to an ear there. A flat cable lies on one face of the
 // upright part, under a matt black film. The two long edges are full half-rounds.
 // x runs out from the staff's axis; z = 0 is the lowest corner of the foot, at oc_foot_z.

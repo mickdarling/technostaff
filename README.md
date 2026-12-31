@@ -199,6 +199,7 @@ Dimensions live in [`cad/scad/params.scad`](cad/scad/params.scad), prices and we
 ```
 python3 cad/generate_parts.py     # about 40 s; every STL, drawing and render
 python3 -m cad.weights --write    # recompute the weight, cost and part tables in docs/
+python3 -m cad.dxf                # outlines of the flat parts, for the laser cutter
 ```
 
 The film and the picture of the spine need [Blender](https://www.blender.org) as well, and the film needs ffmpeg:
@@ -215,6 +216,7 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `scad/*.scad` | The parts themselves, editable in OpenSCAD |
 | `scad.py`, `kernel.py` | Read those files and turn them into closed solids |
 | `parts.py`, `drawings.py`, `views.py`, `pictures.py` | Materials, dimensioned sheets and renders |
+| `dxf.py` | Outlines of the parts that are cut from sheet, with true arcs, for a laser or waterjet shop |
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |

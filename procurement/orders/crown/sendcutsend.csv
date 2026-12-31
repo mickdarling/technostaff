@@ -1,0 +1,2 @@
+Part ID,Design ID,Need,Order wave,Description,Manufacturer,MPN,Vendor,Vendor SKU,URL,Quantity,Spares qty,Pack,Order units,Unit USD,Extended USD,Price basis,Checked,Estimated lead time,Shipping and hazmat notes,Substitute or second source,Mass g each,Notes
+crown_fin,crown_fin,staff,2,"Crown fin, 304 stainless, .074 in sheet (1.88 mm), laser cut",made to order,cad/dxf/crown_fin.dxf,SendCutSend,,,4,2,1,6,9.00,54.00,estimate,,1-2 weeks,,"OSH Cut, or any shop with 2.0 mm 304",59.4,Two are spare: these bend when the staff falls. The weight is for 2.0 mm

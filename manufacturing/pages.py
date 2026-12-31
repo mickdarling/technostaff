@@ -9,7 +9,7 @@ from cad.parts import BY_NAME
 from runtime import bench
 from sim.eyesafety import RasterBeam
 
-from .schedule import BY_PART, HERE, D
+from .schedule import BY_PART, CROWN_MACHINED, HERE, D
 
 PAGES = (HERE / "cnc_rfq_package.md", HERE / "cfrp_tube_and_galvanic_spec.md", HERE / "optics_and_filter_spec.md",
          HERE.parent / "docs" / "BUILD_AND_COMMISSIONING_MANUAL.md")
@@ -50,6 +50,13 @@ def lots() -> str:
     return table("Lot|Parts|Pieces, with spares:|When|Estimate:",
                  ([name, what, str(sum(map(pieces, parts))), when, f"${lot_usd(parts):,.0f}"]
                   for name, what, parts, when in LOTS))
+
+
+def crown() -> str:
+    """The metal of the crown that stands still."""
+    rows = [[BY_NAME[m.part].title, m.stock, str(pieces(m.part)), m.order[0].upper() + m.order[1:],
+             f"${lot_usd([m.part]):,.0f}"] for m in CROWN_MACHINED]
+    return table("Part|Stock|Pieces, with spares:|When|Estimate:", rows)
 
 
 def fits() -> str:
@@ -111,7 +118,8 @@ def gate() -> str:
 
 
 def tables() -> dict[str, str]:
-    return {"lots": lots(), "fits": fits(), "cuts": cuts(), "strengths": strengths(), "gate": gate()} | {
+    return {"lots": lots(), "crown": crown(), "fits": fits(), "cuts": cuts(), "strengths": strengths(),
+            "gate": gate()} | {
         f"bench {n}": bench.stage_table(n) for n in range(len(bench.STAGES))}
 
 

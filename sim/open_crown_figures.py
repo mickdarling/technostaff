@@ -149,8 +149,9 @@ def round_a_fin(r: dict) -> list[str]:
 
 
 def ribbons(r: dict) -> list[str]:
-    return _table(["Flat cable", "Carries", "Ways", "Wide, mm"],
-                  [[c.name[0].upper() + c.name[1:], c.carries, str(c.ways), f"{c.wide:.1f}"] for c in oc.RIBBONS])
+    return _table(["Flat cable", "Carries", "Ways", "Wide, mm", "Length sold, mm"],
+                  [[c.name[0].upper() + c.name[1:], c.carries, str(c.ways), f"{c.wide:.1f}", f"{c.long:.0f}"]
+                   for c in oc.RIBBONS])
 
 
 TABLES = (count, round_a_fin, shape, aim, sheet, ribbons)

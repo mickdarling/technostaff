@@ -893,7 +893,7 @@ def _crown_fin(p):
             Hole("front", ((p.tab_x[0] + p.tab_x[1]) / 2, -p.edge, p.tab_hole), 3.2, (26, 10), "Ø3.2"),
             Dim("right", (p.out_x - p.edge, -p.edge, 40), (p.out_x - p.edge, p.edge, 40), "h", "bottom"),
         ),
-        notes=("Laser cut from 2 mm 304 sheet, flat within 0.3. Then round both long edges, R1.0.",
+        notes=("Laser cut from 304 sheet, 2 mm or .074 in (1.88), flat within 0.3. Then round both long edges, R1.0.",
                "Countersink the hole in the tab and the uppermost in the foot, Ø6.2, on the cable's side: from +y.",
                "Flat cable on one face, matt black film over both, from the slit in the neck upward.",
                "Four alike: keep one or two spare, for these are what bends when the staff falls."))

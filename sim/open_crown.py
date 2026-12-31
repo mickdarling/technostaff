@@ -446,6 +446,7 @@ class Ribbon:
     carries: str
     ways: int = 22
     pitch: float = 0.5
+    long: float = 500.0  # mm, as sold
 
     @property
     def wide(self) -> float:
@@ -456,8 +457,9 @@ WAY_AMPS = 0.5  # each conductor at 0.5 mm pitch
 RIBBONS = (
     Ribbon("camera A", "first deck camera, four data lanes"),
     Ribbon("camera B", "second deck camera"),
-    Ribbon("power and motors", "battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4"),
-    Ribbon("sensors", "3.3 V, two I2C buses, interrupts, shutter pulse, microphones"),
+    Ribbon("power and motors", "battery voltage on 8 ways, ground on 8, serial bus to the motor drivers on 4", 20,
+           long=800.0),
+    Ribbon("sensors", "3.3 V, two I2C buses, interrupts, shutter pulse, microphones", 20, long=800.0),
 )
 DECK_WATTS = {"pan and tilt drives": 2.0, "two cameras": 0.8, "distance and motion sensors": 1.0,
               "infrared lamps, average": 2.0, "microphones": 0.2}
