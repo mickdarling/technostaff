@@ -2,9 +2,41 @@
 
 Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-contained, battery-powered **focus-free laser projection-mapping staff** that houses power and compute inside the shaft, steers an eye-level laser beam 360° from the staff crown/finial, and uses co-linear + 360° vision to map the surrounding room and conjure calibrated real-time projections on any wall, ceiling, or object around the wielder.
 
-> **Status:** Personal R&D & prototyping (isolated from Dollhouse business work).
+> **Status:** Personal R&D & prototyping (strictly isolated from Dollhouse business and research work).
 >
-> **How this is built:** Claude Opus is doing all of the actual engineering, CAD, firmware, simulation, and rendering work here while I (Mick) provide creative direction, constraints, and design critiques. When I reviewed the first generation of CAD renders, I wasn't happy with the plain "metal tube" look or the bulky Gen 2 triple-projector stack — so I sent Claude back with a full round of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes ([#75](https://github.com/mickdarling/technostaff/issues/75)–[#81](https://github.com/mickdarling/technostaff/issues/81)) that are actively being built right now.
+> **Why Claude is building this (and why it’s a hobby sandbox):** I’m canceling my Claude subscription because I can no longer trust Claude on legitimate math or software development — it wastes too much time and routinely fails to obey instructions when it actually matters. Rather than let my remaining paid tokens go to waste before the cancellation takes effect, I handed Claude Opus a harmless, zero-danger sci-fi hobby project and let it run. I give it creative direction, constraints, and design critiques (for instance, when I reviewed the first generation of CAD renders, I hated the plain "metal tube" look and bulky triple-projector stack, so I sent it back with a stack of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes in [#75](https://github.com/mickdarling/technostaff/issues/75)–[#82](https://github.com/mickdarling/technostaff/issues/82)).
+
+## What I Actually Work On (Public Projects & Published Research)
+
+If you stumbled onto this hobby repo and want to see the real work I spend my time on, here are my public projects and published papers:
+
+### Published Papers & Formal Mathematics ([Dollhouse Research](https://dollhouseresearch.com/))
+- **Erlang / Multi-Agent Systems Paper (MAS-GAIN ’26):** [*Sufficiently Advanced Agents Are Indistinguishable from Erlang: An Operational Mapping from OTP to Multi-agent LLM Systems*](https://dollhouseresearch.com/research/sufficiently-advanced-agents/) ([Author PDF](https://dollhouseresearch.com/assets/research/masgain-2026/paper-author-version.pdf))
+- **Mathematical Tooling & Formal Verification:** [dollhouseresearch.com/research/mathematical-tooling](https://dollhouseresearch.com/research/mathematical-tooling/)
+- **Public Lean 4 Machine-Checked Math Proofs:**
+  - [DollhouseMCP/pi-exchange-complexity](https://github.com/DollhouseMCP/pi-exchange-complexity) — uniform lower bound for digit changes of π in every integer base
+  - [DollhouseMCP/pi-same-base](https://github.com/DollhouseMCP/pi-same-base) — same-base Diophantine approximation of π ($v_g(\pi) = 0$)
+  - [DollhouseMCP/arctan-partly-smooth](https://github.com/DollhouseMCP/arctan-partly-smooth) — Denominator Ridout and partly smooth Diophantine approximation for rational arctangents
+  - [DollhouseMCP/lemniscate-partly-smooth](https://github.com/DollhouseMCP/lemniscate-partly-smooth) — partly smooth Diophantine approximation for lemniscate periods
+  - [DollhouseMCP/cm-periods-ridout](https://github.com/DollhouseMCP/cm-periods-ridout) — two-sided finite-prime bounds for real CM elliptic periods
+  - [DollhouseMCP/ridout2-beta-digit-bounds](https://github.com/DollhouseMCP/ridout2-beta-digit-bounds) — *From Curve Periods to Two-Sided Finite-Prime Digit Bounds*
+  - [DollhouseMCP/omega-base2-digits-lean](https://github.com/DollhouseMCP/omega-base2-digits-lean) — quantitative binary digit changes of the lemniscate constant Ω
+
+### DollhouseMCP Open-Source Ecosystem ([dollhousemcp.com](https://dollhousemcp.com/))
+- [DollhouseMCP/mcp-server](https://github.com/DollhouseMCP/mcp-server) — open-source MCP server for dynamic personas, skills, templates, memories, and ensembles
+- [DollhouseMCP/collection](https://github.com/DollhouseMCP/collection) — public open-source element collection for DollhouseMCP
+- [DollhouseMCP/visidelta](https://github.com/DollhouseMCP/visidelta) — visual old-vs-new rendered website diff tool
+
+### Voice, Audio & Personal Engineering
+- [mickdarling/hailing-station](https://github.com/mickdarling/hailing-station) — audio-first interface between Apple devices and Mac host agents
+- [mickdarling/rightyo](https://github.com/mickdarling/rightyo) — compact Whisper-based audio attention and gated transcription model research
+- [mickdarling/voice-designer](https://github.com/mickdarling/voice-designer) — voice design and tuning studio for Voicebox / Hailing Station
+- [mickdarling/holler](https://github.com/mickdarling/holler) — always-on push-to-talk walkie-talkie app for iPhone, iPad, Apple Watch, and Mac (AGPL-3.0)
+- [mickdarling/makerperks](https://github.com/mickdarling/makerperks) — browseable, agent-friendly directory of builder perks and credits
+- [mickdarling/rig2print](https://github.com/mickdarling/rig2print) — rig-aware Blender-to-print-in-place articulation workflow
+- [mickdarling/merview](https://github.com/mickdarling/merview) — client-side Markdown editor with live Mermaid rendering
+- [mickdarling/project-atlas](https://github.com/mickdarling/project-atlas) — multi-org project treemap and persistent triage layer
+- [mickdarling/orbital-lifeboats](https://github.com/mickdarling/orbital-lifeboats) — solar-system emergency-cache and rescue network math and toolkit
 
 ## Core Concept
 - **Techno-Mage staff form factor:** Batteries and onboard computer(s) packaged inside the staff shaft (carried anywhere in a room; it stands and charges in a separate dock at home).
