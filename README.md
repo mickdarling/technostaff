@@ -4,39 +4,24 @@ Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-con
 
 > **Status:** Personal R&D & prototyping (strictly isolated from Dollhouse business and research work).
 >
-> **Why Claude is building this (and why it’s a hobby sandbox):** I’m canceling my Claude subscription because I can no longer trust Claude on legitimate math or software development — it wastes too much time and routinely fails to obey instructions when it actually matters. Rather than let my remaining paid tokens go to waste before the cancellation takes effect, I handed Claude Opus a harmless, zero-danger sci-fi hobby project and let it run. I give it creative direction, constraints, and design critiques (for instance, when I reviewed the first generation of CAD renders, I hated the plain "metal tube" look and bulky triple-projector stack, so I sent it back with a stack of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes in [#75](https://github.com/mickdarling/technostaff/issues/75)–[#82](https://github.com/mickdarling/technostaff/issues/82)).
+> **Why Claude is building this (and why it’s a hobby sandbox):** I’m canceling my Claude subscription because I can no longer trust Claude on legitimate math or software development — it wastes too much time, routinely fails to obey instructions when it actually matters, and Anthropic has shown a pattern of adding telemetry/spyware into literally everything they deploy. Rather than let my remaining paid tokens go to waste before the cancellation takes effect, I handed Claude Opus a harmless, zero-danger sci-fi hobby project and let it run. I give it creative direction, constraints, and design critiques (for instance, when I reviewed the first generation of CAD renders, I hated the plain "metal tube" look and bulky triple-projector stack, so I sent it back with a stack of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes in [#75](https://github.com/mickdarling/technostaff/issues/75)–[#82](https://github.com/mickdarling/technostaff/issues/82)).
 
-## What I Actually Work On (Public Projects & Published Research)
+## What I Actually Work On (A Sampling — [Full Public Directory →](https://github.com/mickdarling))
 
-If you stumbled onto this hobby repo and want to see the real work I spend my time on, here are my public projects and published papers:
+This repo is just a hobby sandbox. Below is a sampling of my actual public projects and published research — see **[my GitHub profile directory (`github.com/mickdarling`)](https://github.com/mickdarling)** for the full list across all organizations:
 
 ### Published Papers & Formal Mathematics ([Dollhouse Research](https://dollhouseresearch.com/))
 - **Erlang / Multi-Agent Systems Paper (MAS-GAIN ’26):** [*Sufficiently Advanced Agents Are Indistinguishable from Erlang: An Operational Mapping from OTP to Multi-agent LLM Systems*](https://dollhouseresearch.com/research/sufficiently-advanced-agents/) ([Author PDF](https://dollhouseresearch.com/assets/research/masgain-2026/paper-author-version.pdf))
 - **Mathematical Tooling & Formal Verification:** [dollhouseresearch.com/research/mathematical-tooling](https://dollhouseresearch.com/research/mathematical-tooling/)
-- **Public Lean 4 Machine-Checked Math Proofs:**
-  - [DollhouseMCP/pi-exchange-complexity](https://github.com/DollhouseMCP/pi-exchange-complexity) — uniform lower bound for digit changes of π in every integer base
-  - [DollhouseMCP/pi-same-base](https://github.com/DollhouseMCP/pi-same-base) — same-base Diophantine approximation of π ($v_g(\pi) = 0$)
-  - [DollhouseMCP/arctan-partly-smooth](https://github.com/DollhouseMCP/arctan-partly-smooth) — Denominator Ridout and partly smooth Diophantine approximation for rational arctangents
-  - [DollhouseMCP/lemniscate-partly-smooth](https://github.com/DollhouseMCP/lemniscate-partly-smooth) — partly smooth Diophantine approximation for lemniscate periods
-  - [DollhouseMCP/cm-periods-ridout](https://github.com/DollhouseMCP/cm-periods-ridout) — two-sided finite-prime bounds for real CM elliptic periods
-  - [DollhouseMCP/ridout2-beta-digit-bounds](https://github.com/DollhouseMCP/ridout2-beta-digit-bounds) — *From Curve Periods to Two-Sided Finite-Prime Digit Bounds*
-  - [DollhouseMCP/omega-base2-digits-lean](https://github.com/DollhouseMCP/omega-base2-digits-lean) — quantitative binary digit changes of the lemniscate constant Ω
+- **7 Public Lean 4 Machine-Checked Math Proof Repos:** [pi-exchange-complexity](https://github.com/DollhouseMCP/pi-exchange-complexity) · [pi-same-base](https://github.com/DollhouseMCP/pi-same-base) · [arctan-partly-smooth](https://github.com/DollhouseMCP/arctan-partly-smooth) · [lemniscate-partly-smooth](https://github.com/DollhouseMCP/lemniscate-partly-smooth) · [cm-periods-ridout](https://github.com/DollhouseMCP/cm-periods-ridout) · [ridout2-beta-digit-bounds](https://github.com/DollhouseMCP/ridout2-beta-digit-bounds) · [omega-base2-digits-lean](https://github.com/DollhouseMCP/omega-base2-digits-lean)
 
-### DollhouseMCP Open-Source Ecosystem ([dollhousemcp.com](https://dollhousemcp.com/))
-- [DollhouseMCP/mcp-server](https://github.com/DollhouseMCP/mcp-server) — open-source MCP server for dynamic personas, skills, templates, memories, and ensembles
-- [DollhouseMCP/collection](https://github.com/DollhouseMCP/collection) — public open-source element collection for DollhouseMCP
-- [DollhouseMCP/visidelta](https://github.com/DollhouseMCP/visidelta) — visual old-vs-new rendered website diff tool
+### Core AI Infrastructure & Open Standards
+- **[DollhouseMCP](https://github.com/DollhouseMCP)** ([dollhousemcp.com](https://dollhousemcp.com/)) — [mcp-server](https://github.com/DollhouseMCP/mcp-server), [collection](https://github.com/DollhouseMCP/collection), [visidelta](https://github.com/DollhouseMCP/visidelta), and [developer-kit](https://github.com/DollhouseMCP/developer-kit)
+- **[MCP-AQL](https://github.com/MCPAQL)** — Model Context Protocol Adaptive Query Language ([spec](https://github.com/MCPAQL/spec), [mcpaql-adapter](https://github.com/MCPAQL/mcpaql-adapter), [adapter-generator](https://github.com/MCPAQL/adapter-generator), [evaluations](https://github.com/MCPAQL/evaluations), [pi-bridge](https://github.com/MCPAQL/pi-bridge))
+- **[AILIS](https://github.com/DollhouseMCP/AILIS)** — AI Layer Interface Specification, a proposed 16-layer architectural model for the AI stack ([Zenodo DOI](https://doi.org/10.5281/zenodo.21398506))
 
 ### Voice, Audio & Personal Engineering
-- [mickdarling/hailing-station](https://github.com/mickdarling/hailing-station) — audio-first interface between Apple devices and Mac host agents
-- [mickdarling/rightyo](https://github.com/mickdarling/rightyo) — compact Whisper-based audio attention and gated transcription model research
-- [mickdarling/voice-designer](https://github.com/mickdarling/voice-designer) — voice design and tuning studio for Voicebox / Hailing Station
-- [mickdarling/holler](https://github.com/mickdarling/holler) — always-on push-to-talk walkie-talkie app for iPhone, iPad, Apple Watch, and Mac (AGPL-3.0)
-- [mickdarling/makerperks](https://github.com/mickdarling/makerperks) — browseable, agent-friendly directory of builder perks and credits
-- [mickdarling/rig2print](https://github.com/mickdarling/rig2print) — rig-aware Blender-to-print-in-place articulation workflow
-- [mickdarling/merview](https://github.com/mickdarling/merview) — client-side Markdown editor with live Mermaid rendering
-- [mickdarling/project-atlas](https://github.com/mickdarling/project-atlas) — multi-org project treemap and persistent triage layer
-- [mickdarling/orbital-lifeboats](https://github.com/mickdarling/orbital-lifeboats) — solar-system emergency-cache and rescue network math and toolkit
+- [hailing-station](https://github.com/mickdarling/hailing-station) · [rightyo](https://github.com/mickdarling/rightyo) · [voice-designer](https://github.com/mickdarling/voice-designer) · [holler](https://github.com/mickdarling/holler) · [makerperks](https://github.com/mickdarling/makerperks) · [rig2print](https://github.com/mickdarling/rig2print) · [merview](https://github.com/mickdarling/merview) · [project-atlas](https://github.com/mickdarling/project-atlas) · [orbital-lifeboats](https://github.com/mickdarling/orbital-lifeboats) — **[see the full list on `github.com/mickdarling` →](https://github.com/mickdarling)**
 
 ## Core Concept
 - **Techno-Mage staff form factor:** Batteries and onboard computer(s) packaged inside the staff shaft (carried anywhere in a room; it stands and charges in a separate dock at home).
