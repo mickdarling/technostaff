@@ -499,7 +499,9 @@ def understand(body: Solid) -> Shape:
                 ring.append(edge(chain, both))
             area = _rolled_out(points, surface, about, [v for chain in chains for v in chain[:-1]])
             loops.append((area if outward else -area, ring))
-        loops.sort(key=lambda one: -one[0])
+        # The outer edge, then the holes in the order of their edges. Two holes of one size must not change places:
+        # the last digits of their areas depend on what the same process built before.
+        loops.sort(key=lambda one: (one[0] < 0.0, one[1]))
         if loops[0][0] <= 0.0 or (len(loops) > 1 and loops[1][0] >= 0.0):
             raise CadError("a face needs one outer edge")
         faces.append(Face(surface, outward, [ring for _, ring in loops], about))

@@ -21,6 +21,12 @@ def test_each_file_is_up_to_date(name, builds):
     assert not builds[name].result(), name
 
 
+def test_a_file_does_not_depend_on_what_was_built_before():
+    """Planes are remembered for the whole process. The shoe's two pairs of equal holes once swapped places."""
+    step.text("thermal_spine_collar")
+    assert not step.refresh("spine_shoe", True)
+
+
 @pytest.mark.parametrize("name", ["trunnion_pin", "switch_saddle", "crown_fin", "projector_cradle"])
 def test_finer_facets_come_nearer_to_the_exact_volume(name):
     """Half as long, a flat strays a quarter as far. An error in the exact solid would stop this."""
