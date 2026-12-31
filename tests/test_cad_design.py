@@ -8,7 +8,7 @@ import pytest
 
 from cad import assembly as asm
 from cad.drawings import misplaced
-from cad.generate_parts import build
+from cad.generate_parts import build_all
 from cad.kernel import read_stl
 from cad.parts import BY_NAME, PARTS
 from sim import drawings as figures
@@ -25,12 +25,13 @@ D = asm.dims()
 # --- the committed files are what the source makes --------------------------------------
 
 @pytest.fixture(scope="module")
-def rebuilt(pool, tmp_path_factory):
+def rebuilt(worker_count, tmp_path_factory):
+    """Built as the generator does it, each part in a process of its own. In a used one, the part built before leaves
+    its rounding behind, and a drawing can change by a line."""
     out = tmp_path_factory.mktemp("cad")
     for folder in ("stl", "drawings"):
         (out / folder).mkdir()
-    jobs = {name: pool.submit(build, name, out) for name in NAMES}
-    return out, {name: job.result() for name, job in jobs.items()}
+    return out, dict(zip(NAMES, build_all(NAMES, out, worker_count), strict=True))
 
 
 def test_manifest_lists_every_part():
