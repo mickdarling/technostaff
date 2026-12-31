@@ -16,10 +16,10 @@ from hardware.electrical import interlock_logic as wiring
 from hardware.electrical import power
 from sim.knocks import Felt
 
-from . import firmware, link
+from . import firmware, link, motion_chip
 from .ring_node import RingNode
 
-G = 4096  # counts of the lean sensor for 1 g
+LEANS = 300.0  # degrees a second, when ``lean_deg`` is given another value
 PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP_MS)
 START_MS, RIDE_MS = round(power.start_ms()[0]), round(power.ride_ms()[1])  # of each range the worse end
 REST_MS = 600  # the key has to be off for so long before it can start the supply again
@@ -83,12 +83,14 @@ class Board:
     glass: Callable[[float], tuple[float, float]] | None = None  # s -> angles of a steered mirror in front of it, rad
     moved: Callable[[int], Felt] | None = None  # ms -> what its motion sensor feels, instead of ``lean_deg``
 
-    SENSOR_FAULTS = ("lean sensor silent", "lean sensor frozen", "power monitor silent", "distance sensors silent",
-                     "one distance sensor missing", "controller stopped", "photodiode A dead", "photodiode B dead",
+    SENSOR_FAULTS = (*motion_chip.FAULTS, "power monitor silent", "distance sensors silent",
+                     "one distance sensor missing",
+                     "controller stopped", "photodiode A dead", "photodiode B dead",
                      "projector draws too much", "main loop late", "mirror sensors silent", "mirror sensors frozen",
                      "one mirror sensor in error", "mirror message repeated")
 
     def __post_init__(self) -> None:
+        self.motion = motion_chip.MotionChip(self.seed)
         self.program = self._new_program(self.seed)
         self.now = 0  # ms
         self.reader = link.Reader()
@@ -106,15 +108,18 @@ class Board:
         self._edges = [0.0, 0.0]
         self._gap_us = [10 ** 6, 10 ** 6]
         self._high_us = [0, 0]
-        self._noise = 0
         self._node = self._glances = 0
         self._told, self._seen = b"", (0.0, 0.0)
         self._shiver = random.Random(self.seed)
+        self._lean = self.lean_deg
         self._pack = [0.0] * 5
         self.sent = b""  # to the computer, in this millisecond
         self.light = False  # is any light leaving the projector?
 
     def _new_program(self, seed: int, only_reset: bool = False) -> firmware.Program:
+        self._talk = motion_chip.Talk()
+        if not only_reset:
+            self.motion.power_cut()
         return firmware.Program(seed, 2 if self.glass else 0, only_reset)
 
     # --- wiring ------------------------------------------------------------------------------------------------
@@ -266,16 +271,7 @@ class Board:
             p.light[i].edges, p.light[i].gap_us, p.light[i].high_us = (
                 int(self._edges[i]), min(self._gap_us[i], 2 ** 30), min(self._high_us[i], 2 ** 30))
             self._edges[i] %= 1.0
-        p.accel_new = n % 5 == 0 and "lean sensor silent" not in self.broken
-        if p.accel_new and "lean sensor frozen" not in self.broken:
-            self._noise = (self._noise * 1103515245 + 12345) & 0x7FFFFFFF
-            size = 0.05 if self.falling else 1.0
-            p.ax = round(G * size * math.sin(math.radians(self.lean_deg))) + self._noise % 7 - 3
-            p.ay = self._noise // 7 % 7 - 3
-            p.az = round(G * size * math.cos(math.radians(self.lean_deg))) + self._noise // 49 % 7 - 3
-            if self.moved:
-                force = (round(G * min(max(f, -2.0), 2.0)) for f in self.moved(n).force)
-                p.ax, p.ay, p.az = (f + self._noise // k % 7 - 3 for f, k in zip(force, (1, 7, 49)))
+        p.motion_new = n % 5 == 0 and motion_chip.converse(self._talk, self.motion, self._moves(), self.broken, p)
         p.power_new = n % 5 == 4 and "power monitor silent" not in self.broken
         if n % 5 == 1:
             self._pack = [self.pack_v, self.switch_v, self.laser_v, self.laser_a, self.pack_a]
@@ -285,6 +281,15 @@ class Board:
         p.battery_dc = firmware.TEMP_BAD if self.battery_c is None else round(10 * self.battery_c)
         p.head_dc = firmware.TEMP_BAD if self.head_c is None else round(10 * self.head_c)
         self.program.host.dock_mv = round(1000 * self.dock_volts)
+
+    def _moves(self) -> Felt:
+        if self.moved:
+            return self.moved(self.now)
+        was, most = self._lean, LEANS * 0.005
+        self._lean += min(max(self.lean_deg - was, -most), most)
+        a, size = math.radians(self._lean), 0.05 if self.falling else 1.0
+        return Felt(a, (-size * math.sin(a), 0.0, size * math.cos(a)),
+                    (0.0, math.radians(self._lean - was) / 0.005, 0.0))
 
     def _mirror(self) -> bytes:
         """Two sensors on the glass itself. A reading is between 0.6 and 1.6 ms old when it counts: 0.1 in the sensor,

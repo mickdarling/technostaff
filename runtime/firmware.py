@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 SOURCE = Path(__file__).resolve().parents[1] / "firmware" / "interlock_mcu"
-LOGIC = ("interlock_fsm.c", "sense.c", "link.c", "main.c", "port_host/port.c")
+LOGIC = ("interlock_fsm.c", "motion.c", "sense.c", "link.c", "main.c", "port_host/port.c")
 FLAGS = ("-std=c99", "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror")
 TEMP_BAD = -(2 ** 31)
 BEAT_DARK, BEAT_HALTED = 1, 2
@@ -61,7 +61,8 @@ def _struct(name: str, fields: list[tuple]) -> type[ct.Structure]:
 Light = _struct("Light", [(n, U32) for n in ("edges", "gap_us", "high_us")])
 Inputs = _struct("Inputs", [
     *((n, U32) for n in ("now_ms", "key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_nc")),
-    ("light", Light * 2), ("accel_new", U32), *((n, I32) for n in ("ax", "ay", "az")), ("power_new", U32),
+    ("light", Light * 2), ("motion_new", U32), *((n, I32) for n in ("ax", "ay", "az", "gx", "gy", "gz")),
+    ("power_new", U32),
     *((n, I32) for n in ("pack_mv", "switch_mv", "laser_mv", "laser_ma", "pack_ma", "battery_dc", "head_dc")),
     *((n, U32) for n in ("beat_new", "beat_answer", "mask_seq", "mask_age_ms", "beat_flags", "node_new", "node_mm")),
     ("beat_window", U32), ("window_at", U32 * 2), ("window_half", U32 * 2),
@@ -87,6 +88,8 @@ def library() -> ct.CDLL:
         getattr(lib, name).argtypes = takes
     lib.sense_ntc.restype, lib.sense_ntc.argtypes = I32, [U32]
     lib.host_sizeof.restype, lib.host_sizeof.argtypes = U32, [U32]
+    lib.motion_ask.argtypes = [ct.c_void_p, ct.c_void_p]
+    lib.motion_told.argtypes = [ct.c_void_p, ct.c_int, ct.c_char_p, ct.c_void_p]
     return lib
 
 

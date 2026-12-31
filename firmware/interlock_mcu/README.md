@@ -9,6 +9,7 @@ Decides, once a millisecond, whether the projector may have power. Anything it d
 | File | What it holds |
 |---|---|
 | `interlock_fsm.c`, `.h` | The decisions. Plain C99, no hardware, no memory allocation |
+| `motion.c` | What to say to the motion sensor: its settings, its self-test, its axes |
 | `sense.c` | Photodiode pulses into gaps, thermistor readings into degrees |
 | `link.c` | Frames on the two serial lines |
 | `main.c`, `board.h` | The loop, and what a board has to offer it |
@@ -71,9 +72,9 @@ Times are from the event to both outputs off. The projector's supply is gone abo
 | `HEARTBEAT` | Computer silent, or answering wrongly | 17 | Key |
 | `MASK` | No new face mask for too long | 1002 | Key |
 | `NODE` | Distance sensors silent | 2002 | Key |
-| `LEAN` | Staff leaning too far | 300 | Key |
+| `LEAN` | Staff leaning too far | 32 | Key |
 | `FALL` | Staff falling | 52 | Key |
-| `MOTION` | Lean sensor silent or frozen | 502 | Key |
+| `MOTION` | Motion sensor silent, frozen or out of tune | 107 | Key |
 | `POWER` | Power monitor silent | 102 | Key |
 | `CURRENT` | Projector draws too much | 32 | Key |
 | `HOT` | Battery or head too hot | 1002 | Key |
@@ -102,6 +103,43 @@ Linux is not a real-time system and may pause a large program for longer than 15
 **The price:** without the small program, a hang would cut the laser after 15 ms. With it, the mask on the wall can be up to 220 ms old when the light goes, counted from its camera frame: 150 ms until the board orders black, 70 ms to obey. That is the limit for every other delay too.
 
 It has run on a desktop computer against the simulated board, never on the staff's. Whether it keeps up for an hour at full load is bench test E12.
+
+## Leaning and falling
+
+An accelerometer alone cannot tell a lean from a push. In this staff it was wrong both ways:
+
+- **A falling staff feels only 65% of its lean,** because it hurries after its own weight. The light went out at 28° to 32°, and not at the 12° that the setting says.
+- **A nudged staff feels ten times its lean,** because the sensor is shaken to and fro. Rocking by 3° in the dock put the light out. So did walking with the staff.
+
+So the board has a gyroscope as well. It turns the sense of "up" from reading to reading. The accelerometer only pulls that straight, over two seconds, and so finds how far the gyroscope's zero is off. This is what the program now makes of fourteen simulated motions:
+
+| The staff | | Light | True lean when it is gone | Fault |
+|---|---|---|---:|---|
+| topples from upright | let go at 0.5°, foot stays | off after 1.47 s | 14° | `LEAN` |
+| is knocked over | 57° a second to begin with | off after 0.23 s | 15° | `LEAN` |
+| slides away | smooth floor, let go at 3° | off after 0.44 s | 15° | `LEAN` |
+| goes over with its dock | a hard push at shoulder height | off after 0.17 s | 14° | `LEAN` |
+| is dropped | 0.4 m, onto a cushion | off after 0.04 s | 0° | `FALL` |
+| is leaned over slowly | 20° in 3 s, by hand | off after 1.76 s | 13° | `LEAN` |
+| stands in its dock | sways by 0.35° | stays on | – |  |
+| is nudged a little | rocks by 1° | stays on | – |  |
+| is nudged hard | rocks by 3° | stays on | – |  |
+| is knocked with a ring | 6 g for 5 ms | stays on | – |  |
+| is set down | 5 g, then rocks by 1° | stays on | – |  |
+| is leaned a little | 8° in 1 s, by hand | stays on | – |  |
+| is turned by hand | once round in a second | stays on | – |  |
+| is carried upright | walking, swings by 5° | stays on | – |  |
+
+`python3 -m runtime lean-watch` makes this table. With `--log FILE` it plays a recording of a real sensor instead.
+
+**If the sensor breaks:**
+
+- **Silent, or always the same numbers:** the light is off within 107 ms.
+- **Deaf,** with numbers that still tremble: at every start the sensor has to push its own gyroscope, and the answer has to be right on all three axes. Otherwise nobody can arm. The same happens after a dip in its supply.
+- **Zero off by more than 5° a second:** `MOTION`, and no arming. A good sensor is within 1° or 2°.
+- **Deaf only later, with the light on:** this one stays hidden until the next start. If the staff also falls, the accelerometer's own limit of 25° still cuts the light, but late, at a true lean of 26° to 52°.
+
+**Limits.** All of this is calculated. The falls are those of a stiff staff on a hard floor, and no real one has been recorded. The staff may rock by 4° in its dock. A shove that rocks it by 6° puts the light out. Someone who swings it by more than 12° while walking gets no light either, and that is meant.
 
 ## A steered mirror
 
@@ -143,10 +181,12 @@ A setting outside its limits stops the board at power-up. The limits belong to t
 | `wake_ms` | 50 | **300** | 500 | Time for light to return after a hold |
 | `steady_ms` | 100 | **200** | 2,000 | Steady rhythm needed before the scan is trusted |
 | `lean_cos2_ppm` | 956,773 | **956,773** | 999,000 | Cosine squared of the greatest lean, 12 degrees, in millionths |
-| `lean_ms` | 20 | **100** | 500 | How long a lean has to last |
+| `lean_ms` | 10 | **20** | 100 | How long a lean has to last |
+| `felt_cos2_ppm` | 821,394 | **821,394** | 956,773 | The same for the accelerometer alone, 25 degrees |
+| `felt_ms` | 50 | **100** | 200 | How long that has to last |
 | `fall_counts` | 1,000 | **1,640** | 2,500 | Acceleration below this is a fall; 4096 is 1 g |
 | `fall_ms` | 20 | **40** | 80 | How long a fall has to last |
-| `motion_ms` | 20 | **100** | 100 | Silence allowed from the lean sensor |
+| `motion_ms` | 20 | **100** | 100 | Silence allowed from the motion sensor |
 | `power_ms` | 20 | **100** | 200 | Silence allowed from the power monitor |
 | `laser_ma` | 300 | **1,000** | 1,500 | Greatest supply current, at battery voltage |
 | `hot_dc` | 300 | **600** | 600 | Greatest temperature, in tenths of a degree Celsius |

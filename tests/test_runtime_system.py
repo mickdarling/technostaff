@@ -90,6 +90,8 @@ def test_telemetry_is_plain_json():
     json.dumps(r.telemetry(), allow_nan=False)  # before anything answers
     s.board.key = "run"
     r.run_for(0.3)
+    assert "motion sensor" in r.telemetry()["laser"]["why_dark"]  # it is still testing itself
+    r.run_for(0.5)
     d = json.loads(json.dumps(r.telemetry(), allow_nan=False))
     assert d["simulated"] is True and d["interlock"]["state"] == "safe"
     assert d["eye_safety"]["measured"] is False

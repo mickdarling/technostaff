@@ -203,8 +203,8 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,534 |
-| **Open crown**, nothing on its deck | 1,240 | 4.31 | 0.96 | 5 | 1.53 | 5,576 |
+| Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
+| **Open crown**, nothing on its deck | 1,240 | 4.31 | 0.96 | 5 | 1.53 | 5,577 |
 <!-- end -->
 
 <!-- table: crown parts -->

@@ -37,7 +37,7 @@ interlock,1,C6,1u,smd_passives,any,see pcb_bom.csv,
 interlock,5,C7 C9 C10 C11 C12,100n,smd_passives,any,see pcb_bom.csv,
 interlock,1,R20,47k,smd_passives,any,see pcb_bom.csv,
 interlock,1,U5,74LVC1G11,and_gate,Texas Instruments,SN74LVC1G11DBVR,C22046
-interlock,1,U6,LIS2DW12,accel,STMicroelectronics,LIS2DW12TR,C189624
+interlock,1,U6,LSM6DSOX,motion,STMicroelectronics,LSM6DSOXTR,C481766
 interlock,1,U7,INA3221,power_monitor,Texas Instruments,INA3221AIRGVR,C181255
 interlock,5,R31 R32 R33 R34 R35,10R,smd_passives,any,see pcb_bom.csv,
 interlock,2,D10 D11,4 x ESD,esd_4,Texas Instruments,TPD4E05U06DQAR,C138714

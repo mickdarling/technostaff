@@ -3,6 +3,7 @@
 import copy
 import csv
 import math
+from pathlib import Path
 
 import pytest
 
@@ -11,8 +12,8 @@ from runtime.cli import main
 from sim import knocks
 from sim.knocks import DEG, MOTIONS, G, Motion, felt
 
+README = (Path(__file__).resolve().parents[1] / "firmware/interlock_mcu/README.md").read_text(encoding="utf-8")
 BODY = knocks.Body()
-WRONG = {"topples from upright", "is knocked over", "is nudged hard", "is carried upright"}  # issue #70
 
 
 @pytest.fixture(scope="module")
@@ -79,8 +80,19 @@ def test_there_are_enough_falls_and_enough_bumps():
     assert len({m.name for m in MOTIONS}) == len(MOTIONS)
 
 
-def test_what_the_interlock_gets_right(outcomes):
-    assert {n for n, o in outcomes.items() if not o.right} == WRONG
+def test_every_fall_goes_dark_in_time_and_no_bump_does(outcomes):
+    assert [n for n, o in outcomes.items() if not o.right] == []
+    assert max(o.lean for o in outcomes.values() if o.wanted) < 16 * DEG
+
+
+def test_the_firmwares_page_shows_this_table(outcomes):
+    for line in watch.report(list(outcomes.values())):
+        assert line in README, line
+
+
+def test_a_nudge_of_four_degrees_is_still_no_fall():
+    [o] = watch.watch((Motion("is nudged", False, 2.0, knocks.nudged(4 * DEG)),))
+    assert o.right and "may rock by 4° in its dock" in README
 
 
 def test_a_copied_staff_goes_on_like_the_first_and_leaves_it_alone():

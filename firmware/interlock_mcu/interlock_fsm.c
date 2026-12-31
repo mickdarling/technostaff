@@ -173,22 +173,98 @@ static void read_light(ilk_t *s, const ilk_in_t *in, uint32_t dt) {
 
 static int32_t clip(int32_t v) { return v > 32767 ? 32767 : v < -32768 ? -32768 : v; }
 
-static void read_sensors(ilk_t *s, const ilk_in_t *in) {
-    if (in->accel_new) {
-        int32_t x = clip(in->ax), y = clip(in->ay), z = clip(in->az);
-        if (!s->accels) {
-            s->fx = x * 16, s->fy = y * 16, s->fz = z * 16;
-            s->moved_at = s->now;
-        }
-        /* About 80 ms of smoothing at 200 readings a second, so that a knock is not taken for a lean. */
-        s->fx += (x * 16 - s->fx) / 16;
-        s->fy += (y * 16 - s->fy) / 16;
-        s->fz += (z * 16 - s->fz) / 16;
-        if (x != s->px || y != s->py || z != s->pz) s->moved_at = s->now;
-        s->px = x, s->py = y, s->pz = z;
-        s->accel_at = s->now;
-        s->accels++;
+/* --- which way is up -------------------------------------------------------------------------------------
+ *
+ * An accelerometer feels a push as a lean, and a fall as almost none. A gyroscope feels neither, but its zero is off by
+ * a degree a second or so, and that adds up. So the gyroscope turns ``up`` from reading to reading, and the
+ * accelerometer pulls it straight over two seconds. If the pull always goes the same way, that is the gyroscope's zero.
+ * sim/knocks.py has the falls and the knocks, and firmware/interlock_mcu/README.md what becomes of them. */
+
+#define UP_ONE (1 << 24)
+#define PULL_MS 2000
+#define ZERO_MOST (286 << 16) /* 5 degrees a second. A good sensor stays under 1 or 2 */
+
+static int64_t square(const int32_t v[3]) {
+    int64_t x = v[0], y = v[1], z = v[2];
+    return x * x + y * y + z * z;
+}
+
+static int64_t cross(const int32_t a[3], const int32_t b[3], int i) {
+    int j = (i + 1) % 3, k = (i + 2) % 3;
+    return (int64_t)a[j] * b[k] - (int64_t)a[k] * b[j];
+}
+
+/* How far a direction moves in ``ms`` while the staff turns by ``w``, in 16ths of a count: 3.0543e-7 / 16 rad for each
+ * and every millisecond, or 20,989 / 2^40. */
+static int32_t carried(const int32_t v[3], const int32_t w[3], int32_t ms, int i) {
+    return (int32_t)(cross(v, w, i) / 256 * ms * 20989 / ((int64_t)1 << 32));
+}
+
+static void orient(ilk_t *s, int32_t ms) {
+    int64_t g2 = square(s->force), long2;
+    int32_t was[3] = {s->up[0], s->up[1], s->up[2]}, half[3], w[3];
+    int calm = g2 > 2048 * 2048 && g2 < 6144 * 6144; /* half a g to one and a half: there is a down to be felt */
+    if (!s->oriented) {
+        if (!calm) return;
+        for (int i = 0; i < 3; i++) s->up[i] = s->force[i] * 4096, s->zero[i] = 0;
+        s->oriented = 1;
+        return;
     }
+    for (int i = 0; i < 3; i++) w[i] = s->turning[i] * 16 - s->zero[i] / 4096;
+    /* From where it is halfway: straight from the old place, a staff that spins would seem to lean more and more. */
+    for (int i = 0; i < 3; i++) half[i] = was[i] + carried(was, w, ms, i) / 2;
+    for (int i = 0; i < 3; i++) s->up[i] += carried(half, w, ms, i);
+    if (calm) {
+        for (int i = 0; i < 3; i++) {
+            /* The zero follows a sixteenth of the pull for each second: as fast as it can without swinging. In the units
+             * here that is 13,410 / 2^36. */
+            int64_t zero = s->zero[i] + cross(was, s->force, i) / (1 << 20) * ms * 13410 / (1 << 16);
+            s->zero[i] = (int32_t)(zero > ZERO_MOST ? ZERO_MOST : zero < -ZERO_MOST ? -ZERO_MOST : zero);
+            s->up[i] += (int32_t)(((int64_t)s->force[i] * 4096 - was[i]) * ms / PULL_MS);
+        }
+    }
+    long2 = square(s->up) / UP_ONE - UP_ONE; /* back to a length of 1 */
+    if (long2 > UP_ONE) long2 = UP_ONE;
+    for (int i = 0; i < 3; i++) s->up[i] -= (int32_t)(s->up[i] * long2 / (2 * (int64_t)UP_ONE));
+}
+
+/* Does this point further from the staff's own axis than the angle with that cosine squared? */
+static int beyond(const int32_t v[3], uint32_t cos2_ppm) {
+    int32_t near[3] = {v[0] / 256, v[1] / 256, v[2] / 256};
+    return near[2] <= 0 || (int64_t)near[2] * near[2] * 1000000 < square(near) * (int64_t)cos2_ppm;
+}
+
+static void read_motion(ilk_t *s, const ilk_in_t *in) {
+    int32_t force[3] = {clip(in->ax), clip(in->ay), clip(in->az)};
+    int32_t turning[3] = {clip(in->gx), clip(in->gy), clip(in->gz)};
+    uint32_t since = age(s, s->motion_at);
+    int moved = !s->motions, turned = !s->motions;
+    if (since > s->cfg.motion_ms) s->oriented = 0; /* it was silent for so long that the staff may be anywhere */
+    for (int i = 0; i < 3; i++) {
+        moved |= force[i] != s->force[i], turned |= turning[i] != s->turning[i];
+        s->force[i] = force[i], s->turning[i] = turning[i];
+        if (!s->motions) s->felt[i] = force[i] * 4096;
+        /* About 80 ms of smoothing at 200 readings a second, so that a knock is not taken for a lean. */
+        s->felt[i] += (force[i] * 4096 - s->felt[i]) / 16;
+    }
+    orient(s, (int32_t)since);
+    if (moved) s->moved_at = s->now;
+    if (turned) s->turned_last = s->now;
+    s->motion_at = s->now;
+    s->motions++;
+}
+
+/* Silent, or always the same number: a live sensor trembles in its last digits. Or a gyroscope whose zero is so far off
+ * that something in it must have broken. */
+static int motion_lost(const ilk_t *s) {
+    if (!s->motions || age(s, s->motion_at) >= s->cfg.motion_ms || !s->oriented) return 1;
+    for (int i = 0; i < 3; i++)
+        if (s->zero[i] == ZERO_MOST || s->zero[i] == -ZERO_MOST) return 1;
+    return age(s, s->moved_at) >= s->cfg.motion_ms || age(s, s->turned_last) >= s->cfg.motion_ms;
+}
+
+static void read_sensors(ilk_t *s, const ilk_in_t *in) {
+    if (in->motion_new) read_motion(s, in);
     if (in->power_new) {
         s->pack_mv = in->pack_mv, s->switch_mv = in->switch_mv;
         s->laser_mv = in->laser_mv, s->laser_ma = in->laser_ma;
@@ -299,14 +375,14 @@ static int mirror_led(const ilk_t *s) {
 /* Tests with a memory have to run every time, so all of them run before the first finding is returned. */
 static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     const ilk_config_t *c = &s->cfg;
-    int64_t xx = s->fx, yy = s->fy, zz = s->fz;
-    int64_t whole = xx * xx + yy * yy + zz * zz;
-    int leaning = s->accels && (zz <= 0 || zz * zz * 1000000 < whole * (int64_t)c->lean_cos2_ppm);
-    int64_t px = s->px, py = s->py, pz = s->pz, least = c->fall_counts;
-    int falling = s->accels && px * px + py * py + pz * pz < least * least;
+    int64_t least = c->fall_counts;
+    int leaning = s->oriented && beyond(s->up, c->lean_cos2_ppm);
+    int feeling = s->motions && beyond(s->felt, c->felt_cos2_ppm); /* in case the gyroscope lies */
+    int falling = s->motions && square(s->force) < least * least;
     int hot = in->battery_dc != ILK_TEMP_BAD && in->head_dc != ILK_TEMP_BAD
               && (in->battery_dc > (int32_t)c->hot_dc || in->head_dc > (int32_t)c->hot_dc);
     int lean_long = lasting(s, &s->lean_at, leaning, c->lean_ms);
+    int felt_long = lasting(s, &s->felt_at, feeling, c->felt_ms);
     int fall_long = lasting(s, &s->fall_at, falling, c->fall_ms);
     int hot_long = lasting(s, &s->hot_at, hot, 1000);
     int bad_long = lasting(s, &s->bad_temp_at, in->battery_dc == ILK_TEMP_BAD || in->head_dc == ILK_TEMP_BAD, 1000);
@@ -322,8 +398,8 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     if (!s->level[COVER]) return ILK_F_COVER;
     if (!s->level[FILTER]) return ILK_F_FILTER;
     if (fall_long) return ILK_F_FALL;
-    if (lean_long) return ILK_F_LEAN;
-    if (!s->accels || age(s, s->accel_at) >= c->motion_ms || age(s, s->moved_at) >= 500) return ILK_F_MOTION;
+    if (lean_long || felt_long) return ILK_F_LEAN;
+    if (motion_lost(s)) return ILK_F_MOTION;
     if (!s->powers || age(s, s->power_at) >= c->power_ms) return ILK_F_POWER;
     if (amps_long) return ILK_F_CURRENT;
     if (flat_long) return ILK_F_BATTERY;

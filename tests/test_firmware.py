@@ -375,9 +375,9 @@ WHILE_LIT = {
     "BEAM_GAP": _break("photodiode B dead"),
     "BEAM_RATE": _projector("slow"),
     "HEARTBEAT": _computer(beating=False),
-    "LEAN": lambda rig: _set(rig, lean_deg=15.0),
+    "LEAN": lambda rig: (_set(rig, lean_deg=11.0), rig.tick(300), _set(rig, lean_deg=15.0)),
     "FALL": lambda rig: _set(rig, falling=True),
-    "MOTION": _break("lean sensor silent"),
+    "MOTION": _break("motion sensor silent"),
     "POWER": _break("power monitor silent"),
     "CURRENT": _break("projector draws too much"),
     "HOT": lambda rig: _set(rig, battery_c=61.0),
@@ -646,8 +646,8 @@ def _run(lock, ms, now=None, **fixed):
     i = lock.inputs
     for _ in range(ms):
         i.now_ms = (i.now_ms + 1) & 0xFFFFFFFF
-        i.accel_new = i.power_new = i.node_new = i.beat_new = 1
-        i.ax = i.now_ms % 5
+        i.motion_new = i.power_new = i.node_new = i.beat_new = 1
+        i.ax = i.gx = i.now_ms % 5
         i.mask_seq = i.now_ms // 16 & 0xFFFF
         i.beat_answer = firmware.answer(lock.out.challenge, i.mask_seq)
         for name, value in fixed.items():

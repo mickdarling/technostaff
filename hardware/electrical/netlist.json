@@ -590,8 +590,8 @@
      }
     },
     "U6": {
-     "part": "accel",
-     "value": "LIS2DW12",
+     "part": "motion",
+     "value": "LSM6DSOX",
      "pins": {
       "VDD": "3V3_SAFE",
       "VDDIO": "3V3_SAFE",
@@ -600,8 +600,12 @@
       "SDA": "I2C_SDA",
       "CS": "3V3_SAFE",
       "SA0": "GND",
+      "SDX": "GND",
+      "SCX": "GND",
       "INT1": "NC",
-      "INT2": "NC"
+      "INT2": "NC",
+      "OCS_AUX": "NC",
+      "SDO_AUX": "NC"
      },
      "why": "lean and fall, seen by the controller itself"
     },
@@ -2911,6 +2915,8 @@
    "interlock.R26.2",
    "interlock.U6.GND",
    "interlock.U6.SA0",
+   "interlock.U6.SDX",
+   "interlock.U6.SCX",
    "interlock.U7.GND",
    "interlock.U7.A0",
    "interlock.C8.2",

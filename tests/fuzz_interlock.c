@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "motion.h"
 #include "program.h"
 
 typedef struct {
@@ -49,8 +50,9 @@ int main(void) {
             uint32_t act = rnd(wild == 3 ? 40 : 6000);
             now += 1;
             relay = h.out.pump ? (relay < 30 ? relay + 1 : 30) : relay ? relay - 1 : 0;
-            in->accel_new = in->power_new = 1;
+            in->motion_new = in->power_new = 1;
             in->ax = (int32_t)rnd(9), in->ay = 0, in->az = 4096;
+            in->gx = 7 - in->ax, in->gy = 60, in->gz = -40;
             in->pack_mv = 15000;
             in->switch_mv = h.out.solid && in->cover_ok && in->stop2_ok ? 15000 : 0;
             in->laser_mv = in->switch_mv && relay > 10 ? 15000 : 0;
@@ -118,6 +120,18 @@ int main(void) {
             mirrored += steered && state == ILK_LIT;
         }
     }
+    motion_t talk = {0};
+    unsigned long readings = 0;
+    for (int k = 0; k < 400000; k++) { /* a motion sensor that says anything at all, now and then the right thing */
+        uint8_t set[2], raw[MOTION_BYTES];
+        uint32_t was = talk.step, ask = (uint32_t)motion_ask(&talk, set), rubbish = rnd(8) == 0;
+        for (uint32_t i = 0; i < MOTION_BYTES; i++) raw[i] = (uint8_t)(rubbish ? rnd(256) : talk.step == 8 ? 0x10 : 1);
+        if (rnd(3000) == 0) memset(raw, 0, sizeof raw);
+        int told = motion_told(&talk, rnd(900) != 0, raw, &h.in);
+        readings += (unsigned long)told;
+        broken += told && (ask || was < 12);
+    }
+    broken += !readings;
     printf("{\"ticks\": %lu, \"broken_rules\": %lu, \"lit_with_mirror\": %lu, \"states\": [", ticks, broken, mirrored);
     for (int i = 0; i < ILK_STATES; i++) printf("%s%lu", i ? ", " : "", states[i]);
     printf("]}\n");

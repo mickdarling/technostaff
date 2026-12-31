@@ -54,7 +54,7 @@ All three share the same head, cameras, computer and safety system. Only the sha
 | First sway mode, rigid foot | 7.0 Hz | 7.8 Hz | 7.8 Hz |
 | **Runtime** | **2.2 h** | **4.4 h** | **8.7 h** |
 | Heat shoe above room temperature | 30 K | 27 K | 27 K |
-| **Parts cost, USD** | **4,027** | **4,093** | **4,330** |
+| **Parts cost, USD** | **4,028** | **4,095** | **4,331** |
 <!-- end -->
 
 **Lightweight Handheld** is for carrying and pointing. One hand can hold it upright. Holding it at a 30° lean takes about 8 N·m, like a 1.6 kg weight at half a metre. It stands on its legs but starts to fall at 15°, only 3° after the lean sensor has cut the laser, so never leave it standing near people. One ballast ring raises that to 17°.
@@ -89,14 +89,14 @@ The heat shoe column is how warm the shoe gets where it presses on the shaft wal
 <!-- table: matrix -->
 | Shaft | Lightweight Handheld | Balanced Everyday | Heavy-Duty Long-Runtime |
 | --- | ---: | ---: | ---: |
-| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,951 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,093** | **8.4 kg · 0.52 m · 28 N·m · 12.4 N · $4,330** |
-| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,027** | 6.7 kg · 0.56 m · 21 N·m · 10.0 N · $4,169 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,405 |
-| Carbon, roll-wrapped, 2 × 1/16 in | 4.1 kg · 0.85 m · 7 N·m · 6.1 N · $4,184 | 6.5 kg · 0.56 m · 21 N·m · 9.7 N · $4,326 | 8.0 kg · 0.51 m · 27 N·m · 11.9 N · $4,563 |
-| Titanium grade 2, 2 × 0.035 in | 4.4 kg · 0.84 m · 8 N·m · 6.5 N · $4,306 | 6.9 kg · 0.56 m · 22 N·m · 10.2 N · $4,448 | 8.3 kg · 0.51 m · 28 N·m · 12.3 N · $4,685 |
-| Walnut, bored or staved | 4.7 kg · 0.83 m · 9 N·m · 6.9 N · $4,011 | 7.1 kg · 0.57 m · 22 N·m · 10.5 N · $4,153 | 8.6 kg · 0.52 m · 29 N·m · 12.7 N · $4,390 |
-| Ash, bored or staved | 4.8 kg · 0.82 m · 9 N·m · 7.1 N · $4,001 | 7.2 kg · 0.57 m · 23 N·m · 10.7 N · $4,143 | 8.7 kg · 0.52 m · 29 N·m · 12.9 N · $4,380 |
-| PA12-CF, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $4,051 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,193 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,430 |
-| ASA, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $3,941 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,083 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,320 |
+| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,953 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,095** | **8.4 kg · 0.52 m · 28 N·m · 12.4 N · $4,331** |
+| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,028** | 6.7 kg · 0.56 m · 21 N·m · 10.0 N · $4,170 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,407 |
+| Carbon, roll-wrapped, 2 × 1/16 in | 4.1 kg · 0.85 m · 7 N·m · 6.1 N · $4,186 | 6.5 kg · 0.56 m · 21 N·m · 9.7 N · $4,328 | 8.0 kg · 0.51 m · 27 N·m · 11.9 N · $4,565 |
+| Titanium grade 2, 2 × 0.035 in | 4.4 kg · 0.84 m · 8 N·m · 6.5 N · $4,308 | 6.9 kg · 0.56 m · 22 N·m · 10.2 N · $4,450 | 8.3 kg · 0.51 m · 28 N·m · 12.3 N · $4,687 |
+| Walnut, bored or staved | 4.7 kg · 0.83 m · 9 N·m · 6.9 N · $4,013 | 7.1 kg · 0.57 m · 22 N·m · 10.5 N · $4,155 | 8.6 kg · 0.52 m · 29 N·m · 12.7 N · $4,392 |
+| Ash, bored or staved | 4.8 kg · 0.82 m · 9 N·m · 7.1 N · $4,003 | 7.2 kg · 0.57 m · 23 N·m · 10.7 N · $4,145 | 8.7 kg · 0.52 m · 29 N·m · 12.9 N · $4,382 |
+| PA12-CF, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $4,053 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,195 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,432 |
+| ASA, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $3,943 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,085 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,322 |
 <!-- end -->
 
 Three notes on that table:
@@ -244,7 +244,7 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Emergency stop, two normally-closed contacts, 16 mm hole | E1E19-F620RA-F41 | [DigiKey](https://www.digikey.com/en/products/detail/mean-well-usa-inc/E1E19-F620RA-F41/22534783) | 1 | 12.83 | 20 ᵉ | 16 mm panel | — |
 | Key switch, off, run, arm, 16 mm hole | AS6M-3KT2PG | [DigiKey](https://www.digikey.com/en/products/result?keywords=AS6M-3KT2PG) | 1 | 26.03 ᵉ | 21 ᵉ | 16 mm panel | — |
 | Scan photodiodes, filter sensor, reed switches, thermistor, thermostat | — | several | 1 | 17.40 ᵉ | 3.35 ᵉ | — | — |
-| Interlock, head and ring boards, with every component | hardware/electrical/pcb_spec.md | [JLCPCB](https://jlcpcb.com/) | 1 | 537.99 ᵉ | 44 ᵉ | — | — |
+| Interlock, head and ring boards, with every component | hardware/electrical/pcb_spec.md | [JLCPCB](https://jlcpcb.com/) | 1 | 539.77 ᵉ | 44 ᵉ | — | — |
 | Safety switch sled | cad/scad/safety_sled.scad | [JLC3DP](https://jlc3dp.com/) | 1 | 8.05 ᵉ | 30.7 | 45.31 x 46.4 x 130 | — |
 | Switch saddle | cad/scad/switch_saddle.scad | Machine shop, by quote | 2 | 30.00 ᵉ | 3.3 | 24 x 24 x 6.51 | — |
 <!-- end -->
@@ -329,10 +329,10 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Cameras and sensors | 817 | 308 | 817 | 308 | 817 | 308 |
 | Compute | 581 | 186 | 581 | 186 | 581 | 186 |
 | Battery and charging | 185 | 437 | 272 | 806 | 446 | 1,545 |
-| Laser safety | 717 | 173 | 717 | 173 | 717 | 173 |
+| Laser safety | 719 | 173 | 719 | 173 | 719 | 173 |
 | Shaft | 451 | 1,036 | 376 | 1,253 | 376 | 1,253 |
 | Foot | 81 | 873 | 136 | 2,941 | 199 | 3,670 |
-| **Total** | **4,027** | **4,279** | **4,093** | **6,933** | **4,330** | **8,400** |
+| **Total** | **4,028** | **4,279** | **4,095** | **6,933** | **4,331** | **8,400** |
 <!-- end -->
 
 This covers one staff with no spares, test gear, shipping, tax or tools. The [ordering playbook](../procurement/ORDERING_PLAYBOOK.md) adds them, and splits the whole into what the bench rig needs first and what comes later. These sums went up by $1,250 when the shopping list was made: circuit boards, real plugs and wire, printing by a service, and whole packs of screws had been guessed far too low.
@@ -364,15 +364,15 @@ A finned aluminium section under the camera ring takes over from the shaft wall 
 <!-- table: radiator -->
 | Build | Shaft | Shaft, g | Staff, kg | CG, m | Push to topple, N | Grip above CG, m | Wrist torque, N·m | Hottest metal, K above room | Parts, $ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Lightweight Handheld** | as it is | 689 | 4.28 | 0.84 | 6.3 | 0.37 | 8 | 30 | 4,027 |
-|  | collar, carbon below | 917 | 4.52 | 0.88 | 6.7 | 0.07 | 2 | 21 | 4,569 |
-|  | collar, aluminium below | 1,066 | 4.67 | 0.87 | 6.9 | 0.08 | 2 | 18 | 4,412 |
-| **Balanced Everyday** | as it is | 907 | 6.93 | 0.56 | 10.3 | 0.64 | 22 | 27 | 4,093 |
-|  | collar, carbon below | 917 | 6.96 | 0.60 | 10.3 | 0.36 | 12 | 21 | 4,711 |
-|  | collar, aluminium below | 1,244 | 7.28 | 0.60 | 10.8 | 0.36 | 13 | 18 | 4,478 |
-| **Heavy-Duty Long-Runtime** | as it is | 907 | 8.40 | 0.52 | 12.4 | 0.69 | 28 | 27 | 4,330 |
-|  | collar, carbon below | 917 | 8.42 | 0.54 | 12.5 | 0.41 | 17 | 21 | 4,948 |
-|  | collar, aluminium below | 1,244 | 8.75 | 0.54 | 13.0 | 0.41 | 18 | 18 | 4,715 |
+| **Lightweight Handheld** | as it is | 689 | 4.28 | 0.84 | 6.3 | 0.37 | 8 | 30 | 4,028 |
+|  | collar, carbon below | 917 | 4.52 | 0.88 | 6.7 | 0.07 | 2 | 21 | 4,571 |
+|  | collar, aluminium below | 1,066 | 4.67 | 0.87 | 6.9 | 0.08 | 2 | 18 | 4,413 |
+| **Balanced Everyday** | as it is | 907 | 6.93 | 0.56 | 10.3 | 0.64 | 22 | 27 | 4,095 |
+|  | collar, carbon below | 917 | 6.96 | 0.60 | 10.3 | 0.36 | 12 | 21 | 4,713 |
+|  | collar, aluminium below | 1,244 | 7.28 | 0.60 | 10.8 | 0.36 | 13 | 18 | 4,480 |
+| **Heavy-Duty Long-Runtime** | as it is | 907 | 8.40 | 0.52 | 12.4 | 0.69 | 28 | 27 | 4,331 |
+|  | collar, carbon below | 917 | 8.42 | 0.54 | 12.5 | 0.41 | 17 | 21 | 4,950 |
+|  | collar, aluminium below | 1,244 | 8.75 | 0.54 | 13.0 | 0.41 | 18 | 18 | 4,716 |
 <!-- end -->
 
 The last temperature column is for 13 W, the same heat in every row.

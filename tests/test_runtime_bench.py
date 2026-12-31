@@ -158,7 +158,7 @@ def test_selftest_command(tmp_path, capsys):
     assert main(["selftest"]) == 0
     out = capsys.readouterr()
     assert "SIMULATED" in out.err and "ok    interlock board" in out.out
-    assert main(["selftest", "--break-part", "lean sensor silent"]) == 1
+    assert main(["selftest", "--break-part", "motion sensor silent"]) == 1
     assert "FAIL  interlock ready" in capsys.readouterr().out
 
 

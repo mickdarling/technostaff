@@ -2,7 +2,7 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$583.72** for 42 lines. Shipping, duty and tax are not in these sums.
+- To order: **$587.28** for 42 lines. Shipping, duty and tax are not in these sums.
 - Weight of the staff's own parts on this sheet: 295 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
@@ -37,7 +37,7 @@
 | 23 | `smd_fuse_1a` | Fuse with holder, 1 A, surface mount | Littelfuse | 0154001.DR | JLCPCB | 1 | 1 | 2 | 2.50 ᵉ | 5.00 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 24 | `load_switch` | High-side switch, 40 V, 80 mOhm, HTSSOP-14 | Texas Instruments | [TPS27S100APWPR / C2879389](https://www.lcsc.com/product-detail/C2879389.html) | JLCPCB | 1 | 1 | 2 | 2.20 | 4.40 | 3 | 2-3 weeks | — | Same part at Mouser or DigiKey, about $2.11 | Only 29 in stock at LCSC when checked. Version A only: version B has other pins. Not the TPS22810: that one breaks at 20 V |
 | 25 | `and_gate` | Single 3-input AND gate SOT-23-6 | Texas Instruments | [SN74LVC1G11DBVR / C22046](https://www.lcsc.com/product-detail/C22046.html) | JLCPCB | 1 | 1 | 2 | 0.14 | 0.28 | 3 | 2-3 weeks | — | Nexperia 74LVC1G11GV,125, DigiKey (not checked) | — |
-| 26 | `accel` | 3-axis accelerometer, LGA-12 | STMicroelectronics | [LIS2DW12TR / C189624](https://www.lcsc.com/product-detail/C189624.html) | JLCPCB | 1 | 1 | 2 | 0.91 | 1.82 | 3 | 2-3 weeks | — | The same part at DigiKey | — |
+| 26 | `motion` | 6-axis accelerometer and gyroscope, LGA-14 | STMicroelectronics | [LSM6DSOXTR / C481766](https://www.lcsc.com/product-detail/C481766.html) | JLCPCB | 1 | 1 | 2 | 2.69 ᵉ | 5.38 | 3 | 2-3 weeks | — | The same part at DigiKey | The page shows no price to a program; from a search result |
 | 27 | `power_monitor` | Three-channel power monitor | Texas Instruments | INA3221AIRGVR / C181255 | JLCPCB | 1 | 1 | 2 | 1.20 ᵉ | 2.40 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 28 | `comparator` | Dual push-pull 40 ns comparator, SOIC-8 | Texas Instruments | [TLV3202AIDR / C129325](https://www.lcsc.com/product-detail/C129325.html) | JLCPCB | 1 | 1 | 2 | 0.91 | 1.82 | 3 | 2-3 weeks | — | Same part at DigiKey | — |
 | 29 | `window_comparator` | Dual comparator, open collector | Texas Instruments | LM393DR | JLCPCB | 1 | 1 | 2 | 0.12 ᵉ | 0.24 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |

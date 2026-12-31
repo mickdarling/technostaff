@@ -146,165 +146,177 @@
 <path d="M72.00 118.10L77.00 118.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="119.00" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">TC</text>
 <text x="77.80" y="119.00" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
-<rect x="38.00" y="123.70" width="34.00" height="23.10" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="127.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">K1  SF2D-DC5V</text>
-<path d="M38.00 131.20L33.00 131.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="132.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">coil_p</text>
-<text x="32.20" y="132.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COIL_P</text>
-<path d="M38.00 134.70L33.00 134.70" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="135.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">coil_n</text>
-<text x="32.20" y="135.60" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COIL_N</text>
-<path d="M38.00 138.20L33.00 138.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="139.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no1a</text>
-<text x="32.20" y="139.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_S</text>
-<path d="M38.00 141.70L33.00 141.70" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="142.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no1b</text>
-<text x="32.20" y="142.60" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_M</text>
-<path d="M38.00 145.20L33.00 145.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="146.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no2a</text>
-<text x="32.20" y="146.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_M</text>
-<path d="M72.00 131.20L77.00 131.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="132.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">no2b</text>
-<text x="77.80" y="132.10" font-size="2.4" fill="#6b3fa0" text-anchor="start" font-weight="normal">LASER_V</text>
-<path d="M72.00 134.70L77.00 134.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="135.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc1a</text>
-<text x="77.80" y="135.60" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">3V3_SAFE</text>
-<path d="M72.00 138.20L77.00 138.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="139.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc1b</text>
-<text x="77.80" y="139.10" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">RELAY_NC</text>
+<rect x="38.00" y="123.70" width="34.00" height="30.10" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="127.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U6  LSM6DSOX</text>
+<path d="M38.00 131.20L33.00 131.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="132.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">VDD</text>
+<text x="32.20" y="132.10" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">3V3_SAFE</text>
+<path d="M38.00 134.70L33.00 134.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="135.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">VDDIO</text>
+<text x="32.20" y="135.60" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">3V3_SAFE</text>
+<path d="M38.00 138.20L33.00 138.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="139.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<text x="32.20" y="139.10" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<path d="M38.00 141.70L33.00 141.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="142.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">SCL</text>
+<text x="32.20" y="142.60" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">I2C_SCL</text>
+<path d="M38.00 145.20L33.00 145.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="146.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">SDA</text>
+<text x="32.20" y="146.10" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">I2C_SDA</text>
+<path d="M38.00 148.70L33.00 148.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="149.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">CS</text>
+<text x="32.20" y="149.60" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">3V3_SAFE</text>
+<path d="M38.00 152.20L33.00 152.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="153.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">SA0</text>
+<text x="32.20" y="153.10" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<path d="M72.00 131.20L77.00 131.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="132.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">SDX</text>
+<text x="77.80" y="132.10" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<path d="M72.00 134.70L77.00 134.70" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="135.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">SCX</text>
+<text x="77.80" y="135.60" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<path d="M72.00 138.20L77.00 138.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="139.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">INT1</text>
+<text x="77.80" y="139.10" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
 <path d="M72.00 141.70L77.00 141.70" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="142.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc2a</text>
+<text x="71.00" y="142.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">INT2</text>
 <text x="77.80" y="142.60" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
 <path d="M72.00 145.20L77.00 145.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="146.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc2b</text>
+<text x="71.00" y="146.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">OCS_AUX</text>
 <text x="77.80" y="146.10" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
-<rect x="38.00" y="150.80" width="34.00" height="23.10" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="154.60" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U6  LIS2DW12</text>
-<path d="M38.00 158.30L33.00 158.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="159.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">VDD</text>
-<text x="32.20" y="159.20" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">3V3_SAFE</text>
-<path d="M38.00 161.80L33.00 161.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="162.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">VDDIO</text>
-<text x="32.20" y="162.70" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">3V3_SAFE</text>
-<path d="M38.00 165.30L33.00 165.30" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="166.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<text x="32.20" y="166.20" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<path d="M38.00 168.80L33.00 168.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="169.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">SCL</text>
-<text x="32.20" y="169.70" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">I2C_SCL</text>
-<path d="M38.00 172.30L33.00 172.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="173.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">SDA</text>
-<text x="32.20" y="173.20" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">I2C_SDA</text>
-<path d="M72.00 158.30L77.00 158.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="159.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">CS</text>
-<text x="77.80" y="159.20" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">3V3_SAFE</text>
-<path d="M72.00 161.80L77.00 161.80" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="162.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">SA0</text>
-<text x="77.80" y="162.70" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<path d="M72.00 165.30L77.00 165.30" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="166.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">INT1</text>
-<text x="77.80" y="166.20" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
-<path d="M72.00 168.80L77.00 168.80" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="169.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">INT2</text>
-<text x="77.80" y="169.70" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
-<rect x="38.00" y="177.90" width="34.00" height="19.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="181.70" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q1  AO4485</text>
-<path d="M38.00 185.40L33.00 185.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="186.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
-<text x="32.20" y="186.30" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK</text>
-<path d="M38.00 188.90L33.00 188.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="189.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
-<text x="32.20" y="189.80" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK</text>
+<path d="M72.00 148.70L77.00 148.70" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="149.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">SDO_AUX</text>
+<text x="77.80" y="149.60" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
+<rect x="38.00" y="157.80" width="34.00" height="23.10" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="161.60" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">K1  SF2D-DC5V</text>
+<path d="M38.00 165.30L33.00 165.30" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="166.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">coil_p</text>
+<text x="32.20" y="166.20" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COIL_P</text>
+<path d="M38.00 168.80L33.00 168.80" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="169.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">coil_n</text>
+<text x="32.20" y="169.70" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COIL_N</text>
+<path d="M38.00 172.30L33.00 172.30" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="173.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no1a</text>
+<text x="32.20" y="173.20" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_S</text>
+<path d="M38.00 175.80L33.00 175.80" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="176.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no1b</text>
+<text x="32.20" y="176.70" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_M</text>
+<path d="M38.00 179.30L33.00 179.30" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="180.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">no2a</text>
+<text x="32.20" y="180.20" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_M</text>
+<path d="M72.00 165.30L77.00 165.30" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="166.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">no2b</text>
+<text x="77.80" y="166.20" font-size="2.4" fill="#6b3fa0" text-anchor="start" font-weight="normal">LASER_V</text>
+<path d="M72.00 168.80L77.00 168.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="169.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc1a</text>
+<text x="77.80" y="169.70" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">3V3_SAFE</text>
+<path d="M72.00 172.30L77.00 172.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="173.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc1b</text>
+<text x="77.80" y="173.20" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">RELAY_NC</text>
+<path d="M72.00 175.80L77.00 175.80" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="176.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc2a</text>
+<text x="77.80" y="176.70" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
+<path d="M72.00 179.30L77.00 179.30" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="180.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">nc2b</text>
+<text x="77.80" y="180.20" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
+<rect x="38.00" y="184.90" width="34.00" height="19.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="188.70" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q1  AO4485</text>
 <path d="M38.00 192.40L33.00 192.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="193.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">3</text>
+<text x="39.00" y="193.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
 <text x="32.20" y="193.30" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK</text>
 <path d="M38.00 195.90L33.00 195.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="196.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">4</text>
-<text x="32.20" y="196.80" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">REV_G</text>
-<path d="M72.00 185.40L77.00 185.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="186.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">5</text>
-<text x="77.80" y="186.30" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
-<path d="M72.00 188.90L77.00 188.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="189.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">6</text>
-<text x="77.80" y="189.80" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
+<text x="39.00" y="196.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
+<text x="32.20" y="196.80" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK</text>
+<path d="M38.00 199.40L33.00 199.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="200.30" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">3</text>
+<text x="32.20" y="200.30" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK</text>
+<path d="M38.00 202.90L33.00 202.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="203.80" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">4</text>
+<text x="32.20" y="203.80" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">REV_G</text>
 <path d="M72.00 192.40L77.00 192.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="193.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">7</text>
+<text x="71.00" y="193.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">5</text>
 <text x="77.80" y="193.30" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
 <path d="M72.00 195.90L77.00 195.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="196.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">8</text>
+<text x="71.00" y="196.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">6</text>
 <text x="77.80" y="196.80" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
-<rect x="38.00" y="201.50" width="34.00" height="19.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="205.30" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q2  AO4485</text>
-<path d="M38.00 209.00L33.00 209.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="209.90" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
-<text x="32.20" y="209.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
-<path d="M38.00 212.50L33.00 212.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="213.40" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
-<text x="32.20" y="213.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
+<path d="M72.00 199.40L77.00 199.40" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="200.30" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">7</text>
+<text x="77.80" y="200.30" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
+<path d="M72.00 202.90L77.00 202.90" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="203.80" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">8</text>
+<text x="77.80" y="203.80" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
+<rect x="38.00" y="208.50" width="34.00" height="19.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="212.30" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q2  AO4485</text>
 <path d="M38.00 216.00L33.00 216.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="216.90" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">3</text>
+<text x="39.00" y="216.90" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
 <text x="32.20" y="216.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
 <path d="M38.00 219.50L33.00 219.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="220.40" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">4</text>
-<text x="32.20" y="220.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">SYS_G</text>
-<path d="M72.00 209.00L77.00 209.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="209.90" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">5</text>
-<text x="77.80" y="209.90" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
-<path d="M72.00 212.50L77.00 212.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="213.40" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">6</text>
-<text x="77.80" y="213.40" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
+<text x="39.00" y="220.40" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
+<text x="32.20" y="220.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
+<path d="M38.00 223.00L33.00 223.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="223.90" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">3</text>
+<text x="32.20" y="223.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
+<path d="M38.00 226.50L33.00 226.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="227.40" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">4</text>
+<text x="32.20" y="227.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">SYS_G</text>
 <path d="M72.00 216.00L77.00 216.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="216.90" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">7</text>
+<text x="71.00" y="216.90" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">5</text>
 <text x="77.80" y="216.90" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
 <path d="M72.00 219.50L77.00 219.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="220.40" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">8</text>
+<text x="71.00" y="220.40" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">6</text>
 <text x="77.80" y="220.40" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
-<rect x="38.00" y="225.10" width="34.00" height="19.60" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="228.90" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U4  TPS27S100A</text>
-<path d="M38.00 232.60L33.00 232.60" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="233.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">IN</text>
-<text x="32.20" y="233.50" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">VLAS_F</text>
-<path d="M38.00 236.10L33.00 236.10" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="237.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">OUT</text>
-<text x="32.20" y="237.00" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_SW</text>
+<path d="M72.00 223.00L77.00 223.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="223.90" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">7</text>
+<text x="77.80" y="223.90" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
+<path d="M72.00 226.50L77.00 226.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="227.40" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">8</text>
+<text x="77.80" y="227.40" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VSW</text>
+<rect x="38.00" y="232.10" width="34.00" height="19.60" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="235.90" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U4  TPS27S100A</text>
 <path d="M38.00 239.60L33.00 239.60" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="240.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">EN</text>
-<text x="32.20" y="240.50" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">GATE_OUT</text>
-<path d="M38.00 243.10L33.00 243.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="244.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">ILIM</text>
-<text x="32.20" y="244.00" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<path d="M72.00 232.60L77.00 232.60" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="233.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">DIAG_EN</text>
-<text x="77.80" y="233.50" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<path d="M72.00 236.10L77.00 236.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="237.00" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">FLT</text>
-<text x="77.80" y="237.00" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
+<text x="39.00" y="240.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">IN</text>
+<text x="32.20" y="240.50" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">VLAS_F</text>
+<path d="M38.00 243.10L33.00 243.10" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="244.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">OUT</text>
+<text x="32.20" y="244.00" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">LAS_SW</text>
+<path d="M38.00 246.60L33.00 246.60" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="247.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">EN</text>
+<text x="32.20" y="247.50" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">GATE_OUT</text>
+<path d="M38.00 250.10L33.00 250.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="251.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">ILIM</text>
+<text x="32.20" y="251.00" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
 <path d="M72.00 239.60L77.00 239.60" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="240.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<text x="71.00" y="240.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">DIAG_EN</text>
 <text x="77.80" y="240.50" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
 <path d="M72.00 243.10L77.00 243.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="244.00" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">PAD</text>
-<text x="77.80" y="244.00" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<rect x="38.00" y="248.70" width="34.00" height="16.10" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="252.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U5  74LVC1G11</text>
-<path d="M38.00 256.20L33.00 256.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="257.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">A</text>
-<text x="32.20" y="257.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">SOLID</text>
-<path d="M38.00 259.70L33.00 259.70" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="260.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">B</text>
-<text x="32.20" y="260.60" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">ESTOP2_OK</text>
+<text x="71.00" y="244.00" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">FLT</text>
+<text x="77.80" y="244.00" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">open</text>
+<path d="M72.00 246.60L77.00 246.60" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="247.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<text x="77.80" y="247.50" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<path d="M72.00 250.10L77.00 250.10" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="251.00" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">PAD</text>
+<text x="77.80" y="251.00" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<rect x="38.00" y="255.70" width="34.00" height="16.10" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="259.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">U5  74LVC1G11</text>
 <path d="M38.00 263.20L33.00 263.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="264.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">C</text>
-<text x="32.20" y="264.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COVER_B</text>
-<path d="M72.00 256.20L77.00 256.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="257.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">Y</text>
-<text x="77.80" y="257.10" font-size="2.4" fill="#6b3fa0" text-anchor="start" font-weight="normal">GATE_OUT</text>
-<path d="M72.00 259.70L77.00 259.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="260.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">VCC</text>
-<text x="77.80" y="260.60" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">3V3_SAFE</text>
-<path d="M72.00 263.20L77.00 263.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="264.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<text x="77.80" y="264.10" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<text x="39.00" y="264.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">A</text>
+<text x="32.20" y="264.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">SOLID</text>
+<path d="M38.00 266.70L33.00 266.70" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="267.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">B</text>
+<text x="32.20" y="267.60" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">ESTOP2_OK</text>
+<path d="M38.00 270.20L33.00 270.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="271.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">C</text>
+<text x="32.20" y="271.10" font-size="2.4" fill="#6b3fa0" text-anchor="end" font-weight="normal">COVER_B</text>
+<path d="M72.00 263.20L77.00 263.20" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="264.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">Y</text>
+<text x="77.80" y="264.10" font-size="2.4" fill="#6b3fa0" text-anchor="start" font-weight="normal">GATE_OUT</text>
+<path d="M72.00 266.70L77.00 266.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="267.60" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">VCC</text>
+<text x="77.80" y="267.60" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">3V3_SAFE</text>
+<path d="M72.00 270.20L77.00 270.20" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="271.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<text x="77.80" y="271.10" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
 <rect x="138.00" y="24.00" width="34.00" height="16.10" fill="#f3ecfa" stroke="#191919" stroke-width="0.35"/>
 <text x="155.00" y="27.80" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">D10  4 x ESD</text>
 <path d="M138.00 31.50L133.00 31.50" fill="none" stroke="#6b3fa0" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>

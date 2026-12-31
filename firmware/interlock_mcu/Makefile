@@ -5,7 +5,7 @@
 #
 # The tests are in tests/test_firmware.py and need no make.
 
-LOGIC   = interlock_fsm.c sense.c link.c main.c
+LOGIC   = interlock_fsm.c motion.c sense.c link.c main.c
 WARN    = -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror
 CROSS  ?= arm-none-eabi-
 CPU     = -mcpu=cortex-m4 -mthumb -mfloat-abi=soft

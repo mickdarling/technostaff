@@ -319,8 +319,8 @@ def bare(**changed):
 def step(lock, turn=(0, 0), at=(0, 0), half=(300, 300), **fixed):
     i = lock.inputs
     i.now_ms += 1
-    i.accel_new = i.power_new = i.node_new = i.beat_new = i.mirror_new = 1
-    i.ax = i.now_ms % 5
+    i.motion_new = i.power_new = i.node_new = i.beat_new = i.mirror_new = 1
+    i.ax = i.gx = i.now_ms % 5
     i.mask_seq = i.now_ms // 16 & 0xFFFF
     i.beat_answer = firmware.answer(lock.out.challenge, i.mask_seq)
     i.mirror_count = i.now_ms & 0xFF
@@ -376,7 +376,7 @@ def test_both_sides_have_to_know_of_the_mirror(axes, told):
     window = Window((0.0, 0.0), (0.1, 0.1)) if told else None
     for n in range(1, 300):
         beat = link.heartbeat(n, program.out.challenge, n // 16, 0.03, window=window)
-        p.accel_new, p.az, p.ax, p.power_new, p.pack_mv = 1, 4096, n % 5, 1, 15000
+        p.motion_new, p.az, p.gx, p.ax, p.power_new, p.pack_mv = 1, 4096, n % 7, n % 5, 1, 15000
         p.battery_dc = p.head_dc = 250
         program.tick(n, beat, link.distances(n, 8, 2.0) + link.mirror(n, (0.001 * (n % 2), 0.001 * (n % 2))))
     assert program.fault == "HEARTBEAT"

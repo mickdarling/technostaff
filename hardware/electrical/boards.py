@@ -133,9 +133,9 @@ def _interlock() -> Board:
     b.two("R25", "smd_passives", "10k", "COVER_A", "GND")
     b.two("R26", "smd_passives", "10k", "FILTER_OK", "GND")
     # Measurement.
-    b.add("U6", "accel", "LIS2DW12", "lean and fall, seen by the controller itself",
+    b.add("U6", "motion", "LSM6DSOX", "lean and fall, seen by the controller itself",
           VDD="3V3_SAFE", VDDIO="3V3_SAFE", GND="GND", SCL="I2C_SCL", SDA="I2C_SDA", CS="3V3_SAFE", SA0="GND",
-          INT1=NC, INT2=NC)
+          SDX="GND", SCX="GND", INT1=NC, INT2=NC, OCS_AUX=NC, SDO_AUX=NC)
     b.add("U7", "power_monitor", "INA3221", "1: pack. 2: laser current. 3: laser voltage after the relay",
           VS="3V3_SAFE", GND="GND", SCL="I2C_SCL", SDA="I2C_SDA", A0="GND", IN1P="MON_1P", IN1N="MON_1N",
           IN2P="MON_2P", IN2N="MON_2N", IN3P="MON_3", IN3N="MON_3", VPU="3V3_SAFE", PV=NC, CRI=NC, WAR=NC, TC=NC)

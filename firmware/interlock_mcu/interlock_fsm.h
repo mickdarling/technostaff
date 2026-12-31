@@ -51,9 +51,9 @@ typedef enum {
     X(HEARTBEAT, 17, 1, "computer silent, or answering wrongly")                                                       \
     X(MASK, 1002, 1, "no new face mask for too long")                                                                  \
     X(NODE, 2002, 1, "distance sensors silent")                                                                        \
-    X(LEAN, 300, 1, "staff leaning too far")                                                                           \
+    X(LEAN, 32, 1, "staff leaning too far")                                                                            \
     X(FALL, 52, 1, "staff falling")                                                                                    \
-    X(MOTION, 502, 1, "lean sensor silent or frozen")                                                                  \
+    X(MOTION, 107, 1, "motion sensor silent, frozen or out of tune")                                                   \
     X(POWER, 102, 1, "power monitor silent")                                                                           \
     X(CURRENT, 32, 1, "projector draws too much")                                                                      \
     X(HOT, 1002, 1, "battery or head too hot")                                                                         \
@@ -106,10 +106,12 @@ typedef enum {
     X(wake_ms, 50, 300, 500, "time for light to return after a hold")                                                  \
     X(steady_ms, 100, 200, 2000, "steady rhythm needed before the scan is trusted")                                    \
     X(lean_cos2_ppm, 956773, 956773, 999000, "cosine squared of the greatest lean, 12 degrees, in millionths")         \
-    X(lean_ms, 20, 100, 500, "how long a lean has to last")                                                            \
+    X(lean_ms, 10, 20, 100, "how long a lean has to last")                                                             \
+    X(felt_cos2_ppm, 821394, 821394, 956773, "the same for the accelerometer alone, 25 degrees")                       \
+    X(felt_ms, 50, 100, 200, "how long that has to last")                                                              \
     X(fall_counts, 1000, 1640, 2500, "acceleration below this is a fall; 4096 is 1 g")                                 \
     X(fall_ms, 20, 40, 80, "how long a fall has to last")                                                              \
-    X(motion_ms, 20, 100, 100, "silence allowed from the lean sensor")                                                 \
+    X(motion_ms, 20, 100, 100, "silence allowed from the motion sensor")                                               \
     X(power_ms, 20, 100, 200, "silence allowed from the power monitor")                                                \
     X(laser_ma, 300, 1000, 1500, "greatest supply current, at battery voltage")                                        \
     X(hot_dc, 300, 600, 600, "greatest temperature, in tenths of a degree Celsius")                                    \
@@ -148,8 +150,9 @@ typedef struct {
     uint32_t key_run, key_arm, stop1_ok, stop2_ok, cover_ok, filter_ok;
     uint32_t relay_nc; /* mirror contact closed: the relay has let go */
     ilk_light_t light[2];
-    uint32_t accel_new;
+    uint32_t motion_new;
     int32_t ax, ay, az; /* 4,096 is 1 g; z points up the staff */
+    int32_t gx, gy, gz; /* turning about the same axes, right-handed; one count is 17.5 thousandths of a degree a second */
     uint32_t power_new;
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
     int32_t pack_ma; /* out of the battery, or below zero while it is charged; only passed on */
@@ -194,8 +197,11 @@ typedef struct {
     uint32_t challenge, last_challenge, challenge_at, lfsr;
     uint32_t node_at, node_mm, nodes;
     uint32_t clear_at;
-    int32_t fx, fy, fz, px, py, pz;
-    uint32_t accel_at, moved_at, accels, lean_at, fall_at, fall_seen;
+    int32_t up[3];      /* where up is, along the staff's own axes. 2^24 is 1 */
+    int32_t zero[3];    /* what the gyroscope says when nothing turns, in 65,536ths of a count */
+    int32_t felt[3];    /* the accelerometer alone, smoothed. 2^24 is 1 g */
+    int32_t force[3], turning[3]; /* the last reading */
+    uint32_t motion_at, moved_at, turned_last, motions, oriented, lean_at, felt_at, fall_at;
     uint32_t power_at, powers;
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
     uint32_t current_at, battery_at, flat_at, live_at, hot_at, bad_temp_at, pair_at;

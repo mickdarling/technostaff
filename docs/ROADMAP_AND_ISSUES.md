@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 20 | — |
+| [1 Solved](#1-solved) | 21 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 5 | Now |
+| [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
@@ -61,6 +61,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#66](https://github.com/mickdarling/technostaff/issues/66) | The open crown's mirror could be turned round and round until its wires tear | A lug on the yoke and one under the hub stop it after 350°. The program turns round 2° before that |
 | [#67](https://github.com/mickdarling/technostaff/issues/67) | Rubber seals in the steering bearings would drag more than the motor pushes | All three sizes now have metal shields |
 | [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first only raises a warning. One line in the [program](../firmware/motor_drive/README.md) switches the pull-downs off |
+| [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock saw a fall too late, and a nudge as a lean | A [gyroscope](../firmware/interlock_mcu/README.md#leaning-and-falling), tested at every start. A toppling staff goes dark at 13° to 15°, and it was 28° to 32°. In simulation; the bench is #28 |
 
 ## 2 Bench gates
 
@@ -94,7 +95,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 |---|---|---|
 | [#26](https://github.com/mickdarling/technostaff/issues/26) | The controller's own code has never run on the chip | The logic is tested; the registers, seven solder bridges and the timing are not |
 | [#27](https://github.com/mickdarling/technostaff/issues/27) | Linux has to answer the interlock every 5 ms | Written: a small real-time program that answers in its place. It has never run on the staff's computer |
-| [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | 12° for 100 ms cuts the laser; a walking stick swings more than that |
+| [#28](https://github.com/mickdarling/technostaff/issues/28) | False falls and leans while the staff is carried | In simulation, bumps, knocks and walking no longer put the light out. Swinging it by more than 12° still does. Needs recordings of a real staff |
 | [#29](https://github.com/mickdarling/technostaff/issues/29) | The motor drivers' program has never turned a motor, and one encoder comes only from marketplaces | [Written](../firmware/motor_drive/README.md), and tested on simulated motors and a simulated chip. Tilt encoder MT6835 from eBay |
 | [#30](https://github.com/mickdarling/technostaff/issues/30) | A hand-built 144 Wh pack without a certificate | No US pack welder found; trip current unknown; no UN 38.3 test, so it cannot be posted or freely flown |
 | [#31](https://github.com/mickdarling/technostaff/issues/31) | Four-camera kit on a CM5, over HDMI adapters, is not confirmed | Arducam B0267, $309, 0.85 m from the computer |
@@ -119,7 +120,6 @@ Nobody has to buy anything for these.
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Open: the copper of its small board, and every test on real parts |
-| [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock sees a fall too late, and a nudge as a lean | An accelerometer alone cannot tell the two apart. `python3 -m runtime lean-watch` shows it; a sensor with a gyroscope is next |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

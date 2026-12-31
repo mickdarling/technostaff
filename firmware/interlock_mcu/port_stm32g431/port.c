@@ -8,6 +8,7 @@
  */
 #include "../board.h"
 #include "../link.h"
+#include "../motion.h"
 #include "../sense.h"
 
 #define REG(address) (*(volatile uint32_t *)(address))
@@ -212,15 +213,15 @@ static void pulses(uint32_t on) {
     if (on) T_CR1(TIM1) = BIT(3) | BIT(0);
 }
 
-/* --- I2C: lean sensor and power monitor ----------------------------------------------------------------- */
+/* --- I2C: motion sensor and power monitor --------------------------------------------------------------- */
 
-#define LIS2DW12 0x18u
 #define INA3221 0x40u
 
-/* Waits at most 300 us, so that a dead bus shows up as a silent sensor and not as a late loop. */
+/* Waits at most 600 us, so that a dead bus shows up as a silent sensor and not as a late loop. The longest
+ * conversation, twelve bytes, takes 340. */
 static int i2c_wait(uint32_t flag, uint32_t start) {
     while (!(I_ISR & flag)) {
-        if ((I_ISR & BIT(4)) || T_CNT(TIM2) - start > 300u) {
+        if ((I_ISR & BIT(4)) || T_CNT(TIM2) - start > 600u) {
             I_ICR = 0x3f38;
             I_CR1 = 0; /* resets the state machine and lets go of the lines */
             (void)I_CR1;
@@ -266,10 +267,17 @@ static int ina(uint8_t reg, int32_t *value) {
     return 1;
 }
 
+static motion_t motion;
+
+static int motion_read(ilk_in_t *in) {
+    uint8_t set[2], raw[MOTION_BYTES] = {0};
+    int ok = motion_ask(&motion, set) ? i2c_write(MOTION_ADDRESS, set, 2)
+                                      : i2c_read(MOTION_ADDRESS, MOTION_FROM, raw, MOTION_BYTES);
+    return motion_told(&motion, ok, raw, in);
+}
+
 static void sensors_start(void) {
-    static const uint8_t accel[3][2] = {{0x20, 0x64}, {0x21, 0x0c}, {0x25, 0x04}}; /* 200 Hz, 2 g, low noise */
-    static const uint8_t power[3] = {0x00, 0x70, 0x97};                          /* all channels, 332 us each */
-    for (int i = 0; i < 3; i++) (void)i2c_write(LIS2DW12, accel[i], 2);
+    static const uint8_t power[3] = {0x00, 0x70, 0x97}; /* all channels, 332 us each */
     (void)i2c_write(INA3221, power, 3);
 }
 
@@ -327,10 +335,9 @@ int32_t board_dock_mv(void) { return (int32_t)(dock_counts * 3300u / 4096u * 118
 void board_read(ilk_in_t *in) {
     static uint32_t turn;
     static uint32_t battery = 2048, head = 2048, answers;
-    uint8_t b[6];
     int32_t v;
 
-    in->accel_new = in->power_new = 0;
+    in->motion_new = in->power_new = 0;
     in->key_run = KEY_RUN;
     in->key_arm = KEY_ARM;
     in->stop1_ok = COIL_OK;
@@ -346,14 +353,7 @@ void board_read(ilk_in_t *in) {
     /* One conversation on the bus in each tick: every sensor is read every 5 ms. */
     switch (turn++ % 5) {
     case 0:
-        if (i2c_read(LIS2DW12, 0x28, b, 6)) {
-            int32_t x = (int16_t)(uint16_t)(b[1] << 8 | b[0]) / 4;
-            int32_t y = (int16_t)(uint16_t)(b[3] << 8 | b[2]) / 4;
-            int32_t z = (int16_t)(uint16_t)(b[5] << 8 | b[4]) / 4;
-            /* The board stands on end in the sled: its long side, the sensor's Y, points up. Check on the bench. */
-            in->ax = x, in->ay = z, in->az = y;
-            in->accel_new = 1;
-        }
+        in->motion_new = (uint32_t)motion_read(in);
         dock_counts = adc_read(ADC1, 4); /* PA3 */
         break;
     case 1:

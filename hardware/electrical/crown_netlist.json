@@ -248,6 +248,8 @@
    "interlock.R26.2",
    "interlock.U6.GND",
    "interlock.U6.SA0",
+   "interlock.U6.SDX",
+   "interlock.U6.SCX",
    "interlock.U7.GND",
    "interlock.U7.A0",
    "interlock.C8.2",
