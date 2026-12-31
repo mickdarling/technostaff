@@ -111,7 +111,7 @@ def test_a_strip_at_the_left_only_would_have_stopped_the_staff():
     s, r = lit([passing()], aim=(math.pi / 2, 0.0))
     show = s.devices.projector.show
 
-    def left_only(picture: hal.DrawList) -> None:
+    def left_only(picture):
         show(picture)
         s.board.projector.strip = tuple(LEFT if end == LEFT else NONE for end in picture.strip)
 

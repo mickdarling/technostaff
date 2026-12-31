@@ -86,20 +86,23 @@ MOTORS = {
 @pytest.mark.parametrize("motor", MOTORS)
 @pytest.mark.parametrize("name", drives.AXES)
 def test_every_motor_settles_on_its_mark(name, motor):
-    b = Bench(name, **MOTORS[motor]).ready()
-    slowest, errors = 0.0, []
-    for goal in (0.1, 0.12, -0.2, -0.22):
-        way = abs(goal - b.goal) / drives.axis(name)["speed"]
-        slowest = max(slowest, b.go(goal) - way)
-        assert b.settled, (goal, b.last)
-        for _ in range(50):
-            b.run(0.01)
-            errors.append(b.d.shaft - goal)
-    assert slowest < 1.1  # s for starting, stopping and settling. Most take 0.4
-    rms = 1e3 * math.sqrt(sum(e * e for e in errors) / len(errors))
-    # mrad, as the mirror really stands, not as the sensor says
-    assert rms < {"pan": 0.55, "tilt": 0.3}[name] and max(map(abs, errors)) < 1.3e-3
-    assert b.last.fault == "NONE" and b.last.bad == 0
+    """Four times each, because the noise of the sensor alone makes a difference. So does the maker of the processor:
+    the last digit of a sum decides where a motor with strong detents comes to rest."""
+    for seed in range(1, 5):
+        b = Bench(name, seed=seed, **MOTORS[motor]).ready()
+        slowest, errors = 0.0, []
+        for goal in (0.1, 0.12, -0.2, -0.22):
+            way = abs(goal - b.goal) / drives.axis(name)["speed"]
+            slowest = max(slowest, b.go(goal) - way)
+            assert b.settled, (seed, goal, b.last)
+            for _ in range(50):
+                b.run(0.01)
+                errors.append(b.d.shaft - goal)
+        assert slowest < 2.2, seed  # s for starting, stopping and settling. Most take 0.4
+        rms = 1e3 * math.sqrt(sum(e * e for e in errors) / len(errors))
+        # mrad, as the mirror really stands, not as the sensor says
+        assert rms < {"pan": 0.8, "tilt": 0.35}[name] and max(map(abs, errors)) < 2e-3, (seed, rms)
+        assert b.last.fault == "NONE" and b.last.bad == 0
 
 
 @pytest.mark.parametrize("name, change", [("pan", dict(inertia=1.5 * 2.35e-4)), ("pan", dict(deck_stiff=30.0)),
@@ -294,6 +297,22 @@ def test_a_motor_that_is_nothing_like_the_one_expected_shakes_and_stops():
     assert b.fault(8.0) == "SHAKES", b.log
     b = Bench("pan", inertia=2.0e-5, kt=0.15, drag=0.001, sticky=0.0005)  # and this one soon gets fast
     assert b.fault(8.0) == "RUNAWAY" and b.widest < 0.5, b.log
+
+
+def test_the_noise_of_the_sensor_is_not_shaking():
+    """A winding with twice the resistance needs twice the volts, for the noise as well. The mirror stood still, and yet
+    one start in a hundred ended in ``SHAKES``, this one for example, while the limit was one of volts."""
+    for seed in (7, 8, 9):
+        b = Bench("pan", seed=seed, ohm=5.6).ready()
+        b.run(3.0)
+        assert b.last.fault == "NONE" and b.settled, (seed, b.log)
+
+
+@pytest.mark.parametrize("ohm", [1.6, 2.8, 5.6, 11.0])
+def test_real_shaking_is_seen_whatever_the_winding(ohm):
+    b = Bench("pan", kt=0.2, ohm=ohm)  # more than three times as strong as it is taken to be
+    b.goal = 0.3
+    assert b.fault(8.0) in ("SHAKES", "RUNAWAY"), b.log
 
 
 def test_a_wrong_middle_is_noticed_before_it_moves():

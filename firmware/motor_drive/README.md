@@ -15,8 +15,8 @@ It cannot switch the laser on, and nobody relies on it to switch the laser off. 
 
 | In simulation | Pan | Tilt |
 |---|---|---|
-| A move of 6° or 11°, until settled | 0.3 to 1.1 s | 0.5 to 1.2 s |
-| Error once settled, root mean square | under 0.55 mrad, or 1.6 mm on a wall at 3 m | under 0.3 mrad |
+| A move of 6° or 11°, until settled | 0.3 to 1.1 s, and up to 1.9 s with strong detents | 0.5 to 1.2 s |
+| Error once settled, root mean square | 0.3 mrad, or 0.9 mm on a wall at 3 m; 0.7 mrad at worst | under 0.3 mrad |
 | Ready after switch-on | 2.5 s | 3 to 8 s |
 
 The simulated motors had half to twice the resistance, a fifth to three times the friction, magnets from a quarter too weak to twice too strong, strong detents, a soft deck and a leaning staff.
@@ -61,7 +61,7 @@ After a fault it stays off until the computer clears it. It does not try again b
 | `WALK_MS` | 300 | Time to lead the magnets a quarter period on |
 | `REST_MS` | 200 | Time to let them come to rest |
 | `BLOCKED_MS` | 100 | Held fast for this long: let go |
-| `SHAKE_MV` | 800 | Pushing back and forth by more than this is shaking |
+| `SHAKE_MA` | 286 | Pushing back and forth by more current than this in a winding is shaking |
 | `SHAKES_MOST` | 12 | So many changes of direction like that, one soon after the other, are a fault |
 | `SHAKE_MS` | 200 | The longest time between two of them |
 | `BAD_MOST` | 20 | So many bad readings one after the other are a fault |

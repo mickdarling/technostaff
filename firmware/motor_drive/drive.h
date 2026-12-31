@@ -37,7 +37,7 @@ enum { DRIVE_PAN, DRIVE_TILT, DRIVE_AXES };
     X(WALK_MS, 300, "time to lead the magnets a quarter period on")                                                    \
     X(REST_MS, 200, "time to let them come to rest")                                                                   \
     X(BLOCKED_MS, 100, "held fast for this long: let go")                                                              \
-    X(SHAKE_MV, 800, "pushing back and forth by more than this is shaking")                                           \
+    X(SHAKE_MA, 286, "pushing back and forth by more current than this in a winding is shaking")                      \
     X(SHAKES_MOST, 12, "so many changes of direction like that, one soon after the other, are a fault")              \
     X(SHAKE_MS, 200, "the longest time between two of them")                                                         \
     X(BAD_MOST, 20, "so many bad readings one after the other are a fault")                                            \

@@ -202,6 +202,7 @@ static void push(drive_t *d, const drive_in_t *in, drive_out_t *out) {
     const drive_axis_t *a = d->a;
     float w = a->stiff, off = d->want - d->at, gain, most = 1e-3f * (float)DRIVE_MOST_MV, volts;
     float way = d->want_rate / (size(d->want_rate) + 0.02f);
+    float shake = 1e-3f * (float)DRIVE_SHAKE_MA * d->ohm; /* a current: the sensor's noise takes more volts too */
     int resting = d->want_rate == 0.0f && size(off) < 0.25f * a->settled;
     if (!resting) d->sum += a->creep * w * w * w * off * DT;
     gain = d->want_gain + w * w * off + 2.0f * w * (d->want_rate - d->rate) + d->sum;
@@ -215,7 +216,8 @@ static void push(drive_t *d, const drive_in_t *in, drive_out_t *out) {
     }
     d->push = volts;
     d->steady += 5.0f * DT * (volts - d->steady);
-    if (size(volts - d->steady) > 1e-3f * (float)DRIVE_SHAKE_MV && (volts > d->steady) != (d->side > 0)) {
+    if (shake > 0.6f * most) shake = 0.6f * most; /* or it could never be seen */
+    if (size(volts - d->steady) > shake && (volts > d->steady) != (d->side > 0)) {
         d->shakes = d->now - d->shook_at < MS(DRIVE_SHAKE_MS) ? d->shakes + 1 : 1;
         d->shook_at = d->now;
         d->side = volts > d->steady ? 1 : -1;

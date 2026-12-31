@@ -6,11 +6,11 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 26 | — |
+| [1 Solved](#1-solved) | 27 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 6 | Now |
+| [3 Design work left](#3-design-work-left) | 11 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
-| [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
+| [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
 
 ## The way from here
@@ -67,6 +67,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#73](https://github.com/mickdarling/technostaff/issues/73) | Anybody walking past the picture's edge would have switched the staff off | The strip that the photodiodes watch now changes to the other end of the line. The picture goes dark, without a fault, only if somebody fills it |
 | [#74](https://github.com/mickdarling/technostaff/issues/74) | When two people share a wall, the depth jumped inside each one's picture | It now comes back in full just where the other person's view ends |
 | [#61](https://github.com/mickdarling/technostaff/issues/61) | The project had no licence of its own | Mick's choice: [AGPL-3.0](../LICENSE) for programs and pages, [CERN-OHL-S](../LICENSE-HARDWARE) for the hardware |
+| [#83](https://github.com/mickdarling/technostaff/issues/83) | The motor program took the sensor's noise for shaking | One start in a hundred, with twice the winding resistance. The limit is a current now, not a voltage |
 
 ## 2 Bench gates
 
@@ -124,6 +125,11 @@ Nobody has to buy anything for these.
 |---|---|---|
 | [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | Wanted: the room demo, the sharp part, the dark patch over the eyes, the interlock. Every frame out of the real program |
 | [#76](https://github.com/mickdarling/technostaff/issues/76) | Project along the staff, like a giant flashlight | An idea of Mick's for the open crown. To be worked out: where the mirror goes, the cameras' deck, and how a level staff differs from a falling one |
+| [#77](https://github.com/mickdarling/technostaff/issues/77) | A thumb stick, mouse buttons, two wheels and a touch surface on the grip | Mick's wish, in two price steps. Nothing is chosen yet |
+| [#79](https://github.com/mickdarling/technostaff/issues/79) | It looks like a metal tube | Mick wants a shape with style that a shop can still make |
+| [#80](https://github.com/mickdarling/technostaff/issues/80) | A walking staff for the street, with a small rubber tip | Mick's wish. To be worked out: the taper, shocks at every step, the dock, and dark while walking |
+| [#81](https://github.com/mickdarling/technostaff/issues/81) | Are the cooling fins too small, and could they grow into the crown's posts? | Mick's question. To be answered with the heat of everything running at once |
+| [#82](https://github.com/mickdarling/technostaff/issues/82) | A picture on the pavement that stays put while Mick walks | An idea of Mick's. Needs a beam that can never rise to eye level |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Its small board has its files. Open: somebody to review them, and every test on real parts |
@@ -143,6 +149,7 @@ Studied in [HOLODECK_HIRES.md](HOLODECK_HIRES.md), not designed. The [order shee
 
 | Issue | Problem | In a line |
 |---|---|---|
+| [#78](https://github.com/mickdarling/technostaff/issues/78) | Something sleeker than three stacked projectors | Mick turned the stack down. To be compared: one wide and one sharp projector, lasers in the shaft with a fibre, several small ones |
 | [#44](https://github.com/mickdarling/technostaff/issues/44) | Three stacked 4K projectors in one head, and 195 W to get rid of | One $999 projector for bench tests is the only sensible first step |
 | [#45](https://github.com/mickdarling/technostaff/issues/45) | Three 4K pictures, each warped and masked, from something that fits a base | No small board was confirmed to drive three 4K outputs; a live scene takes about 160 W |
 | [#46](https://github.com/mickdarling/technostaff/issues/46) | A wider base, a stiffer shaft and a 600 Wh battery on the floor | On the Gen 1 dock it would tip at 12° |
