@@ -34,33 +34,41 @@ def charge_from_volts(rest_volts: float) -> float:
 
 @dataclass
 class Gauge:
-    """Counts what goes out, and leans slowly toward what the voltage says.
+    """Counts what goes out and what comes in, and leans slowly toward what the voltage says.
 
-    The board's current sensor sits after the point where the charger joins, so it never sees charging. When docked, the
-    voltage alone has to do.
+    The board measures both in one place. With the key off nothing is awake to count, so after a night in the dock the
+    first look at the voltage has to do.
     """
 
     share: float | None = None
-    used_wh: float = 0.0
-    watts: float = 0.0
+    used_wh: float = 0.0  # out of the battery since the start, whatever came back
+    watts: float = 0.0  # below zero while it is charged
 
-    def update(self, volts: float, amps: float, dt: float, docked: bool) -> float:
+    def update(self, volts: float, amps: float, dt: float) -> float:
         by_volts = charge_from_volts(volts + PACK_OHM * amps)
         if self.share is None:
             self.share = by_volts
         self.watts = volts * amps
         spent = self.watts * dt / 3600
-        self.used_wh += spent
-        if not docked:
-            self.share -= spent / USABLE_WH
-        pull = min(1.0, dt / (120.0 if docked else 900.0))
-        self.share = min(1.0, max(0.0, self.share + pull * (by_volts - self.share)))
+        self.used_wh += max(0.0, spent)
+        self.share -= spent / USABLE_WH
+        self.share = min(1.0, max(0.0, self.share + min(1.0, dt / 900.0) * (by_volts - self.share)))
         return self.share
+
+    @property
+    def charging(self) -> bool:
+        return self.watts < -0.5
 
     def hours_left(self) -> float | None:
         if self.share is None or self.watts < 0.5:
             return None
         return max(0.0, self.share - STOP) * USABLE_WH / self.watts
+
+    def hours_to_full(self) -> float | None:
+        """At the present rate. The last tenth takes longer, because the charger then lets the current fall."""
+        if self.share is None or not self.charging:
+            return None
+        return (1.0 - self.share) * USABLE_WH / -self.watts
 
 
 @dataclass(frozen=True)
@@ -102,7 +110,7 @@ class DockWatch:
     state: Dock = Dock.AWAY
     since: float = 0.0
 
-    def update(self, now: float, volts: float, lean_deg: float, pack_volts: float) -> Dock:
+    def update(self, now: float, volts: float, lean_deg: float, pack_volts: float, pack_amps: float = 0.0) -> Dock:
         live, was = volts > 12.0, self.state
         if live and self.state in (Dock.AWAY, Dock.LIFTING):
             self.state = Dock.LANDING
@@ -114,8 +122,8 @@ class DockWatch:
             self.state = Dock.DOCKED
         elif self.state is Dock.LIFTING and now - self.since >= self.clear and lean_deg < 6.0:
             self.state = Dock.AWAY
-        elif self.state is Dock.DOCKED and pack_volts > SERIES * 4.17:
-            self.state = Dock.FULL
+        elif self.state is Dock.DOCKED and pack_volts > SERIES * 4.17 and pack_amps > -0.3:
+            self.state = Dock.FULL  # the voltage is up, and hardly any current still flows in
         elif self.state is Dock.FULL and pack_volts < SERIES * 4.08:
             self.state = Dock.DOCKED
         if self.state is not was:
@@ -153,8 +161,8 @@ class PowerManager:
     def update(self, now: float, dt: float, temperatures: dict[str, float | None], pack_volts: float,
                pack_amps: float, dock_volts: float, lean_deg: float) -> Orders:
         reasons: list[str] = []
-        share = self.gauge.update(pack_volts, pack_amps, dt, dock_volts > 12.0)
-        dock = self.dock.update(now, dock_volts, lean_deg, pack_volts)
+        share = self.gauge.update(pack_volts, pack_amps, dt)
+        dock = self.dock.update(now, dock_volts, lean_deg, pack_volts, pack_amps)
         worst, stop = 0.0, False
         for name, limit in LIMITS.items():
             celsius = temperatures.get(name)

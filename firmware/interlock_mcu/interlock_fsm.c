@@ -64,7 +64,8 @@ int ilk_config_ok(const ilk_config_t *cfg) {
 #define X(name, least, usual, most, text) if (!within(cfg->name, least, most)) return 0;
     ILK_SETTINGS_TABLE(X)
 #undef X
-    return cfg->edges_min < cfg->edges_max && cfg->mask_ms < cfg->mask_lost_ms && cfg->node_ms < cfg->node_lost_ms;
+    return cfg->edges_min < cfg->edges_max && cfg->mask_ms < cfg->mask_lost_ms && cfg->node_ms < cfg->node_lost_ms
+           && cfg->flat_mv < cfg->pack_mv;
 }
 
 /* --- small tools ---------------------------------------------------------------------------------------- */
@@ -75,6 +76,7 @@ enum { P_EMPTY, P_SWITCH, P_RELAY, P_RELEASE, P_PULL, P_MAKE };
 #define LIVE_MV 2000   /* more than this on a line means it is powered */
 #define GOOD_MV 9000   /* less than this is not a working supply */
 #define EMPTY_MS 150u  /* the line's own resistor needs about 100 ms to drain it */
+#define FLAT_MS 10000u /* a battery sags for a moment when a motor starts; this is no moment */
 
 uint32_t ilk_answer(uint32_t challenge, uint32_t mask_seq) {
     uint32_t x = (challenge * 40503u + mask_seq * 25173u + 13849u) & 0xffffu;
@@ -357,6 +359,34 @@ static uint32_t stuck(const ilk_t *s, const ilk_in_t *in) {
     return s->laser_mv > LIVE_MV ? ILK_F_SUPPLY_STUCK : ILK_F_NONE;
 }
 
+/* The main supply feeds everything, this program too. The key only starts it, so this program is able to end it. */
+static void main_supply(ilk_t *s) {
+    int live = s->powers && age(s, s->power_at) <= 20 && s->laser_mv > LIVE_MV;
+    int flat = lasting(s, &s->flat_at, s->powers && s->pack_mv < (int32_t)s->cfg.flat_mv, FLAT_MS);
+    int closing = s->beats && s->beat_at == s->now && (s->beat_flags & ILK_BEAT_HALTED);
+    if (s->state != ILK_HALT && s->settled && (!s->level[RUN] || flat || closing)) {
+        enter(s, ILK_HALT);
+        if (flat) s->fault = ILK_F_BATTERY;
+    }
+    /* Both switches have long been told to open, and the laser's line is live all the same. So both have failed, and
+     * this is the last thing left to open. Linux is not asked: a damaged file is the lesser evil. */
+    if (lasting(s, &s->live_at, live && age(s, s->off_since) >= EMPTY_MS, 20) && !s->gone) {
+        enter(s, ILK_HALT);
+        s->fault = ILK_F_SUPPLY_STUCK;
+        s->gone = 1;
+    }
+    if (s->state != ILK_HALT) return;
+    if (!s->gone) {
+        int silent = s->beats && (s->beat_flags & ILK_BEAT_HALTED) && age(s, s->beat_at) >= 2000;
+        if (silent || age(s, s->entered) >= s->cfg.halt_ms) s->gone = 1;
+    } else if (!s->level[RUN]) {
+        s->gone = 2;
+    } else if (s->gone == 2) { /* a new turn of the key, and something else has kept this chip alive: a USB cable */
+        s->gone = 0;
+        enter(s, ILK_START);
+    }
+}
+
 static int rhythm(const ilk_t *s, const ilk_in_t *in, int i) {
     uint32_t low = s->cfg.edges_min, high = s->cfg.edges_max;
     if (in->light[i].gap_us > s->cfg.gap_us) return 0;
@@ -522,9 +552,8 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
     s->hold = hold_reason(s);
     if (age(s, s->born) >= 100) s->settled = 1; /* the switches' first readings are in */
 
-    if (!s->level[RUN] && s->state != ILK_HALT && s->settled) {
-        enter(s, ILK_HALT);
-    } else if (powered(s->state) && (dt == 0 || dt > 5)) {
+    main_supply(s);
+    if (powered(s->state) && (dt == 0 || dt > 5)) {
         fail(s, ILK_F_TICK);
     } else if (powered(s->state) && !s->level[ARM]) {
         enter(s, ILK_SAFE); /* the key was turned back: not a fault */
@@ -551,10 +580,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
             if (live) fail(s, live);
             else if (FAULTS[s->fault].release == 1 && s->arm_seen_low && !found) enter(s, ILK_SAFE);
             break;
-        default: /* HALT */
-            if (s->level[RUN] && age(s, s->entered) > s->cfg.halt_ms) {
-                enter(s, ILK_START); /* the key came back too late: the computer has gone and needs a power cycle */
-            }
+        default: break; /* HALT: see main_supply() */
         }
 
     /* Outputs follow from the state alone. */
@@ -569,11 +595,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
     }
     if (out->solid || out->pump) s->off_since = s->now;
     out->light_ok = out->solid && out->pump && (s->state == ILK_WARM || s->state == ILK_LIT);
-    out->sys_hold = 1;
-    if (s->state == ILK_HALT) {
-        int halted = s->beats && (s->beat_flags & ILK_BEAT_HALTED) && age(s, s->beat_at) >= 2000;
-        out->sys_hold = !halted && age(s, s->entered) < s->cfg.halt_ms;
-    }
+    out->sys_hold = !s->gone;
     out->waiting = s->state == ILK_SAFE && s->wanted;
     out->state = s->state;
     out->fault = s->fault;

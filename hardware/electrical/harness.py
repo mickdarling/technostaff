@@ -22,20 +22,21 @@ WIRE = {16: (0.0132, 3.0, 19.0), 20: (0.0333, 1.8, 7.5), 22: (0.0530, 1.6, 5.0),
         28: (0.2130, 0.9, 1.5)}
 RIBBON_OHM_PER_M = 1.15  # one conductor of a 0.5 mm ribbon, 0.3 x 0.05 mm of copper
 RIBBON_STOCK_MM = 800  # sold in fixed lengths; it cannot be cut
-COLOURS = {"GND": "black", "PACK_F": "red", "CELL_4": "red", "CELL_0": "black", "VSYS_F": "red", "VMOT": "yellow",
+COLOURS = {"GND": "black", "PACK_F": "red", "VPACK_S": "red", "CELL_4": "red", "CELL_0": "black", "VSYS_F": "red", "VMOT": "yellow",
            "LASER_V": "violet", "L5V": "violet", "5V_SYS": "orange", "3V3_SAFE": "orange", "5V_SAFE": "orange",
            "ARM_5V": "brown", "LASER_ON_N": "violet"}
 SPARE_COLOURS = ("white", "blue", "green", "grey", "white/blue", "white/green", "white/brown", "white/red")
 
 # connector family -> (part key of the housing for n ways, part key of the contact)
-PLUGS = {"mf": ("mf_hsg_{n}", "mf_contact"), "gh": ("gh_hsg_{n}", "gh_contact")}
+PLUGS = {"mf": ("mf_hsg_{n}", "mf_contact"), "mf2": ("mf_hsg_2x2", "mf_contact"), "gh": ("gh_hsg_{n}", "gh_contact")}
 
 
 @dataclass(frozen=True)
 class End:
     at: str  # board.ref, as in boards.py
-    how: str  # mf, gh, solder, or the part key of a ready-made plug
+    how: str  # mf, mf2 (two rows), gh, solder, or the part key of a ready-made plug
     height: str  # name in heights()
+    skip: int = 0  # ground pins of a shared plug that another cable has taken
 
 
 @dataclass(frozen=True)
@@ -68,7 +69,7 @@ class Cable:
 
     def mass(self, option: str = "spine") -> float:
         """Grams, with its plugs."""
-        plugs = sum(0.35 * len(self.wires) if e.how in ("mf", "gh") else 0.0 for e in (self.a, self.b))
+        plugs = sum(0.35 * len(self.wires) if e.how in PLUGS else 0.0 for e in (self.a, self.b))
         return self.grams + plugs + sum(WIRE[g][2] for _, g in self.wires) * self.length(option) / 1000
 
 
@@ -120,14 +121,16 @@ CABLES: list[Cable] = [
     Cable("W03", "Cell taps", E("pack.X1", "solder", "cells"), E("bms.X1", "solder", "bms"),
           _w("CELL_1 CELL_2 CELL_3", 28), 90, group="battery", strain="in the flat back channel, taped",
           note="connect last, lowest cell first; use the plug that comes with the protection board"),
-    Cable("W04", "Charging lead", E("contact.J1", "mf", "contact"), E("bms.X1", "solder", "bms"), _w("PACK_F GND", 20),
-          120, group="battery", strain="60 mm loop above the ferrule, so the ferrule comes off with the plug in reach"),
+    Cable("W04", "Charging lead", E("contact.J1", "mf", "contact"), E("interlock.J1", "mf2", "board_low", 1),
+          _w("VPACK_S GND", 20), 120, group="battery",
+          strain="60 mm loop above the ferrule, so the ferrule comes off with the plug in reach",
+          note="shares its upper plug with W05. It lands behind the current shunt, so the charge is counted"),
     Cable("W50", "Dock voltage sense", E("contact.J1", "mf", "contact"), E("interlock.J9", "gh", "board_low"),
           _w("VDOCK", 28), 120, group="battery", strain="with W04"),
     Cable("W51", "Dock identity", E("contact.J1", "mf", "contact"), E("charge_stat.X1", "solder", "cells"),
           _w("DOCK_ID", 28), 90, group="battery", strain="with W04",
           note="ends at the thermostat between the cells; its other side joins the ground wire of W06"),
-    Cable("W05", "Supply to the safety board", E("bms.X1", "solder", "bms"), E("interlock.J1", "mf", "board_low"),
+    Cable("W05", "Supply to the safety board", E("bms.X1", "solder", "bms"), E("interlock.J1", "mf2", "board_low"),
           _w("PACK_F GND", 20), 60, group="battery", strain="tie to the sled web"),
     Cable("W06", "Battery temperature", E("battery_ntc.X1", "solder", "cells"), E("interlock.J9", "gh", "board_low"),
           _w("BAT_T GND", 28), 90, group="battery", strain="in the flat back channel, taped"),
@@ -306,7 +309,8 @@ def conductors(cable: Cable) -> list[dict]:
         nth = used.get(net, 0)
         used[net] = nth + 1
         rows.append({"net": net, "awg": gauge, "colour": COLOURS.get(net) or next(spare),
-                     "from_pin": pin_of(cable.a.at, net, nth), "to_pin": pin_of(cable.b.at, net, nth)})
+                     "from_pin": pin_of(cable.a.at, net, nth + cable.a.skip),
+                     "to_pin": pin_of(cable.b.at, net, nth + cable.b.skip)})
     return rows
 
 
@@ -319,7 +323,7 @@ def plug_parts(end: End, cable: Cable, cables: Sequence[Cable] = CABLES) -> list
     """Part keys and counts for one end of a cable."""
     if end.how == "usb_c_tail":
         return [("usb_c_tail", 1)]
-    if end.how not in ("mf", "gh"):
+    if end.how not in PLUGS:
         return []
     board, ref = end.at.split(".")
     if not ALL[board].made:

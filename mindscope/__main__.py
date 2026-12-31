@@ -39,7 +39,8 @@ def number(v: float | None, form: str) -> str:
 def status_text(d: dict[str, Any]) -> str:
     i, p, pic = d["interlock"], d["power"], d["picture"]
     lit = d["laser"]["lit"] and not pic["black"]
-    hours = f"{p['hours_left']:.1f} h left" if p["hours_left"] is not None and not p["docked"] else p["dock"]
+    hours = (f"charging, full in {p['hours_to_full']:.1f} h" if p["hours_to_full"] is not None
+             else f"{p['hours_left']:.1f} h left" if p["hours_left"] is not None and not p["docked"] else p["dock"])
     rows = [
         ("staff", d["staff"] + ("  SIMULATED" if d["simulated"] else "")),
         ("light", "on" if lit else f"dark: {d['laser']['why_dark']}"),

@@ -12,13 +12,15 @@
    "where": "safety sled, facing the beam side",
    "components": {
     "J1": {
-     "part": "mf_hdr_2",
+     "part": "mf_hdr_2x2",
      "value": "PACK",
      "pins": {
       "1": "PACK_F",
-      "2": "GND"
+      "2": "GND",
+      "3": "VPACK_S",
+      "4": "GND"
      },
-     "why": "from the protection board, through the main fuse"
+     "why": "two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, which joins behind the shunt"
     },
     "D1": {
      "part": "tvs_pack",
@@ -68,7 +70,7 @@
       "1": "VPACK",
       "2": "VPACK_S"
      },
-     "why": "pack current, both ways"
+     "why": "all that leaves the pack, and all that charges it"
     },
     "Q2": {
      "part": "pfet_power",
@@ -83,7 +85,7 @@
       "7": "VSW",
       "8": "VSW"
      },
-     "why": "master switch: the key turns it on, the controller may hold it"
+     "why": "master switch: the key starts it, and from then on only the controller holds it"
     },
     "R3": {
      "part": "smd_passives",
@@ -121,15 +123,34 @@
      },
      "why": "pulls the master switch on"
     },
+    "C13": {
+     "part": "smd_passives",
+     "value": "10u 10V",
+     "pins": {
+      "1": "KEY_RUN",
+      "2": "KEY_P"
+     },
+     "why": "turning the key gives one pulse, not a level"
+    },
+    "D12": {
+     "part": "bat54s",
+     "value": "BAT54S",
+     "pins": {
+      "A1": "GND",
+      "K2": "NC",
+      "COM": "KEY_P"
+     },
+     "why": "lets C13 empty when the key goes off, ready for the next start"
+    },
     "D4": {
      "part": "bat54c",
      "value": "BAT54C",
      "pins": {
-      "A1": "KEY_RUN",
+      "A1": "KEY_P",
       "A2": "SYS_HOLD",
       "K": "SYS_ON"
      },
-     "why": "key OR controller"
+     "why": "the key's pulse OR the controller"
     },
     "R5": {
      "part": "smd_passives",
@@ -140,14 +161,23 @@
      },
      "why": "off by default"
     },
+    "C14": {
+     "part": "smd_passives",
+     "value": "220n",
+     "pins": {
+      "1": "SYS_ON",
+      "2": "GND"
+     },
+     "why": "bridges a restart of the controller, 13 ms or more"
+    },
     "R6": {
      "part": "smd_passives",
-     "value": "10k",
+     "value": "4k7",
      "pins": {
       "1": "VPACK_S",
       "2": "VKEY"
      },
-     "why": "limits current into a shorted key lead to 2 mA"
+     "why": "limits current into a shorted key lead to 4 mA"
     },
     "D5": {
      "part": "zener_3v3",
@@ -160,7 +190,7 @@
     },
     "R7": {
      "part": "smd_passives",
-     "value": "100k",
+     "value": "20k",
      "pins": {
       "1": "KEY_RUN",
       "2": "GND"
@@ -446,12 +476,21 @@
     },
     "D8": {
      "part": "tvs_coil",
-     "value": "SMAJ12A",
+     "value": "SMAJ12CA",
      "pins": {
       "1": "COIL_N",
-      "2": "GND"
+      "2": "COIL_P"
      },
-     "why": "lets the coil field collapse at 20 V, so it drops out fast"
+     "why": "across the coil, both ways: its current dies here, whether the transistor opens or a contact does"
+    },
+    "D13": {
+     "part": "schottky_40",
+     "value": "SS14",
+     "pins": {
+      "A": "GND",
+      "K": "ARM_5V"
+     },
+     "why": "the coil's way back when the key opens: without it, through the controller's pins"
     },
     "C6": {
      "part": "smd_passives",
@@ -1576,7 +1615,7 @@
      "value": "LM74700",
      "pins": {
       "ANODE": "VDOCK",
-      "CATHODE": "PACK_F",
+      "CATHODE": "VPACK_S",
       "GATE": "CHG_G",
       "VCAP": "CHG_C",
       "EN": "VDOCK",
@@ -1590,7 +1629,7 @@
      "pins": {
       "G": "CHG_G",
       "S": "VDOCK",
-      "D": "PACK_F"
+      "D": "VPACK_S"
      }
     },
     "C1": {
@@ -1614,7 +1653,7 @@
      "part": "mf_hdr_4",
      "value": "CHARGE",
      "pins": {
-      "1": "PACK_F",
+      "1": "VPACK_S",
       "2": "GND",
       "3": "VDOCK",
       "4": "DOCK_ID"
@@ -2680,6 +2719,7 @@
   ],
   "ARM_5V": [
    "interlock.R11.1",
+   "interlock.D13.K",
    "interlock.J5.1",
    "interlock.J5.3",
    "interlock.J6.4",
@@ -2741,6 +2781,7 @@
   "COIL_P": [
    "interlock.R13.1",
    "interlock.K1.coil_p",
+   "interlock.D8.2",
    "interlock.J5.2",
    "estop.X1.12"
   ],
@@ -2827,10 +2868,13 @@
   ],
   "GND": [
    "interlock.J1.2",
+   "interlock.J1.4",
    "interlock.D1.2",
    "interlock.R1.2",
    "interlock.Q3.S",
+   "interlock.D12.A1",
    "interlock.R5.2",
+   "interlock.C14.2",
    "interlock.D5.2",
    "interlock.R7.2",
    "interlock.C1.2",
@@ -2854,7 +2898,7 @@
    "interlock.D7.2",
    "interlock.J4.2",
    "interlock.Q4.S",
-   "interlock.D8.2",
+   "interlock.D13.A",
    "interlock.D9.A1",
    "interlock.C7.2",
    "interlock.R20.2",
@@ -3052,7 +3096,7 @@
    "lamps.X1.A"
   ],
   "KEY_RUN": [
-   "interlock.D4.A1",
+   "interlock.C13.1",
    "interlock.D5.1",
    "interlock.R7.1",
    "interlock.U1.D8",
@@ -3129,9 +3173,6 @@
    "interlock.Q1.6",
    "interlock.Q1.7",
    "interlock.Q1.8",
-   "contact.U1.CATHODE",
-   "contact.Q1.D",
-   "contact.J1.1",
    "fuse.X1.2",
    "bms.X1.BP",
    "bms.X1.PP"
@@ -3379,6 +3420,20 @@
    "tilt_driver.X1.VBUS",
    "pan_driver.X1.VBUS"
   ],
+  "VPACK_S": [
+   "interlock.J1.3",
+   "interlock.R2.2",
+   "interlock.Q2.1",
+   "interlock.Q2.2",
+   "interlock.Q2.3",
+   "interlock.R3.1",
+   "interlock.D3.1",
+   "interlock.R6.1",
+   "interlock.R32.1",
+   "contact.U1.CATHODE",
+   "contact.Q1.D",
+   "contact.J1.1"
+  ],
   "VSYS_F": [
    "interlock.F1.2",
    "interlock.J2.1",
@@ -3494,6 +3549,11 @@
    "interlock.R11.2",
    "interlock.R12.1"
   ],
+  "interlock/KEY_P": [
+   "interlock.C13.2",
+   "interlock.D12.COM",
+   "interlock.D4.A1"
+  ],
   "interlock/LAS_M": [
    "interlock.K1.no1b",
    "interlock.K1.no2a"
@@ -3585,7 +3645,8 @@
   "interlock/SYS_ON": [
    "interlock.Q3.G",
    "interlock.D4.K",
-   "interlock.R5.1"
+   "interlock.R5.1",
+   "interlock.C14.1"
   ],
   "interlock/VLAS_F": [
    "interlock.F2.2",
@@ -3600,16 +3661,6 @@
    "interlock.D2.1",
    "interlock.R2.1",
    "interlock.R31.1"
-  ],
-  "interlock/VPACK_S": [
-   "interlock.R2.2",
-   "interlock.Q2.1",
-   "interlock.Q2.2",
-   "interlock.Q2.3",
-   "interlock.R3.1",
-   "interlock.D3.1",
-   "interlock.R6.1",
-   "interlock.R32.1"
   ],
   "interlock/VSAFE_F": [
    "interlock.F4.2",
@@ -3715,10 +3766,10 @@
   "W04": {
    "name": "Charging lead",
    "from": "contact.J1",
-   "to": "bms.X1",
-   "length_mm": 570,
+   "to": "interlock.J1",
+   "length_mm": 480,
    "nets": [
-    "PACK_F",
+    "VPACK_S",
     "GND"
    ]
   },

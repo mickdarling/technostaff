@@ -28,7 +28,7 @@ class Clamp:
 CLAMPS = {
     "tvs_pack": Clamp(17.0, 20.9, 27.6, 108.7),  # SMDJ17A, 3 kW
     "tvs_batt": Clamp(18.0, 22.1, 29.2, 20.5),  # SMBJ18A, 600 W
-    "tvs_coil": Clamp(12.0, 14.7, 19.9, 20.1),  # SMAJ12A, 400 W
+    "tvs_coil": Clamp(12.0, 14.7, 19.9, 20.1),  # SMAJ12CA, 400 W, the same both ways
 }
 
 
@@ -38,11 +38,12 @@ class Line:
     amps: float
     nets: tuple[str, ...]
     why: str
+    over: float = 0.0  # volts on the clamp's other end, where that is not ground
 
     @property
     def volts(self) -> float:
         board, ref = self.clamp
-        return CLAMPS[BOARDS[board].components[ref].part].volts(self.amps)
+        return self.over + CLAMPS[BOARDS[board].components[ref].part].volts(self.amps)
 
 
 LINES = {
@@ -53,8 +54,16 @@ LINES = {
     "laser": Line(("interlock", "D7"), 3.0, ("LASER_V", "LAS_M", "MON_3"), "the laser's cable, at its fuse's rating"),
     "charge contact": Line(("contact", "D1"), 3.0, ("VDOCK", "CHG_G", "CHG_C"), "the charger is unplugged under load"),
     "dock": Line(("dock_control", "D1"), 3.0, ("CHG_F", "DOCK_OUT", "DOCK_G", "DOCK_D"), "the staff is lifted while it charges"),
-    "relay coil": Line(("interlock", "D8"), 0.1, ("COIL_N",), "the coil is switched off"),
+    "relay coil": Line(("interlock", "D8"), 0.1, ("COIL_N",), "the coil is switched off", over=5.0),
 }
+PIN_OHM, PIN_MA = 10e3, 5.0  # R13, and what a pin of the controller takes below ground, by ST's data sheet
+
+
+def coil_kick_ma() -> float:
+    """Stop contact 1 opens while the transistor still conducts. The coil pulls the contact's end below ground, and as much
+    flows out of the controller's pin D7. Without D8 across the coil nothing but a spark would limit it."""
+    line = LINES["relay coil"]
+    return 1000 * (line.volts - line.over) / PIN_OHM
 
 # Highest volts to ground, or across it for a transistor, that the maker allows. Not where it works: where it breaks.
 LIMITS = {
@@ -72,7 +81,7 @@ LIMITS = {
     "ldo_5v": 30.0,
 }
 # Resistors, wires, contacts and the clamps themselves: all far above these voltages, or made for them.
-TOUGH = {"mf_hdr_2", "mf_hdr_4", "gh_hdr_4", "gh_hdr_6", "ffc20_zif", "shunt_5m", "shunt_20m", "relay", "inductor_33u",
+TOUGH = {"mf_hdr_2", "mf_hdr_2x2", "mf_hdr_4", "gh_hdr_4", "gh_hdr_6", "ffc20_zif", "shunt_5m", "shunt_20m", "relay", "inductor_33u",
          "zener_15", "led_smd", "board_itself", "smd_fuse_5a", "smd_fuse_3a", "smd_fuse_1a", "main_fuse", "key_switch",
          "dock_contacts", *CLAMPS}
 UNKNOWN = {"bms": "its maker gives no figure for spikes"}

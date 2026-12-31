@@ -1,6 +1,6 @@
 # Laser interlock firmware
 
-Decides, once a millisecond, whether the projector may have power. Anything it does not like opens two switches.
+Decides, once a millisecond, whether the projector may have power. Anything it does not like opens two switches. If that does not help, it turns the whole staff off.
 
 **Status: passes its tests on a computer. It has never run on the chip.** The logic (`interlock_fsm.c`) is tested against every fault in the table below. The part that touches the chip (`port_stm32g431/`) only compiles. Its register settings were typed from ST's manuals and have to be proved on the bench, with the laser unplugged.
 
@@ -15,7 +15,7 @@ Decides, once a millisecond, whether the projector may have power. Anything it d
 | `port_stm32g431/` | The controller on the interlock board |
 | `port_host/` | A board made of memory, for the tests and the simulated staff |
 
-`make` checks the code on this computer. `make target` builds `interlock.bin` and needs `arm-none-eabi-gcc`. `make flash` copies it to the board.
+`make` checks the code on this computer. `make target` builds `interlock.bin` and needs `arm-none-eabi-gcc`. `make flash` copies it to the board. **Shut Linux down first:** while the chip is being loaded, nobody holds the staff's main supply, and it goes.
 
 ## States
 
@@ -23,7 +23,7 @@ Decides, once a millisecond, whether the projector may have power. Anything it d
 start -> safe -> prove -> warm -> lit <-> hold
           |  ^                      \       /
           v  |                       fault
-         proof                     halt (key off, from anywhere)
+         proof                     halt (from anywhere: key off, battery flat, Linux closing down)
 ```
 
 - **safe.** Laser off. Waits for the key to go from *run* to *arm*. A key already on *arm* at power-up does nothing. Whoever turns the key stands within reach of the staff, so within the 0.6 m where nobody may be. The board gives them 15 seconds to step back. After that the key has to be turned again.
@@ -32,7 +32,15 @@ start -> safe -> prove -> warm -> lit <-> hold
 - **lit.** Everything in the table is watched.
 - **hold.** The picture must be black, and light returns by itself after half a second of good data. If the photodiodes still see light after 70 ms, that is a fault.
 - **proof.** If someone tries to arm with the cover off or the stop button in, the board uses the moment to test that this contact blocks the switch by itself. The relay stays open.
-- **halt.** Laser off at once. The main supply stays up until Linux says it has finished, or for 25 seconds.
+- **halt.** Laser off at once. The main supply stays up until Linux has gone silent, or for 25 seconds. Then the staff is dead until the key has been to *off* and back.
+
+## The main supply
+
+The key only starts it, with one pulse. From then on this program holds it with pin D3, so it can also end it ([why, and how fast](../../docs/ELECTRICAL_AND_HARNESS.md#2-power)). Three things make it do so:
+
+- **halt** has run its course, as above.
+- **The battery is flat:** under 11.2 V for ten seconds. That leads to *halt*, whatever the key says, with the fault `BATTERY` as the reason.
+- **The laser's line is live, though both switches were told to open.** That is the fault `SUPPLY_STUCK`, and two parts have failed. The program waits 0.17 seconds in all, for the line to empty and for a reading to repeat itself. Then it lets go at once, without asking Linux.
 
 ## Faults
 
@@ -77,7 +85,7 @@ Times are from the event to both outputs off. The projector's supply is gone abo
 
 The last three exist only for [a projector behind a steered mirror](#a-steered-mirror). The Gen 1 staff has none.
 
-One gap is known. If the key's *arm* contact welds, turning the key back to *run* does not stop the laser. *Off* and the stop button do. See [ELECTRICAL_AND_HARNESS.md](../../docs/ELECTRICAL_AND_HARNESS.md#1-the-laser-chain).
+One gap is known, and Gen 1 lives with it. If the key's *arm* contact welds, turning the key back to *run* does not stop the laser. *Off* and the stop button do. See [ELECTRICAL_AND_HARNESS.md](../../docs/ELECTRICAL_AND_HARNESS.md#1-the-laser-chain).
 
 ## The computer's part
 
@@ -141,6 +149,7 @@ A setting outside its limits stops the board at power-up. The limits belong to t
 | `laser_ma` | 300 | **1,000** | 1,500 | Greatest supply current, at battery voltage |
 | `hot_dc` | 300 | **600** | 600 | Greatest temperature, in tenths of a degree Celsius |
 | `pack_mv` | 11,000 | **11,600** | 13,000 | Battery counts as empty below this |
+| `flat_mv` | 10,400 | **11,200** | 11,600 | Below this the staff turns itself off, whatever the key says |
 | `halt_ms` | 2,000 | **25,000** | 60,000 | Longest time the supply is held up for Linux |
 | `mirror_axes` | 0 | **0** | 2 | Axes of a steered mirror to watch; 0 without one |
 | `mirror_ms` | 2 | **5** | 10 | Silence allowed from the mirror's own sensors |

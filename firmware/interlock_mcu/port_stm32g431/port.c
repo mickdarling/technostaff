@@ -392,8 +392,9 @@ void board_init(void) {
     (void)RCC_APB2ENR;
     PWR_CR3 |= BIT(14); /* no USB-C pull-downs on PB4 and PB6 */
 
-    /* Outputs first, all in their safe state before they are driven. */
-    set(PB, 5, 0), set(PB, 0, 0), set(PA, 11, 1);
+    /* Outputs first, all in their safe state before they are driven. The main supply is held from the first moment: the
+     * key has only started it, and after a watchdog's reset a small capacitor bridges about 13 ms and no more. */
+    set(PB, 5, 0), set(PB, 0, 1), set(PA, 11, 1);
     OTYPER(PA) |= BIT(11);
     pin(PB, 5, OUT, 0, 0), pin(PB, 0, OUT, 0, 0), pin(PA, 11, OUT, 0, 0), pin(PB, 3, OUT, 0, 0);
     pulses_start();

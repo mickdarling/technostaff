@@ -106,7 +106,8 @@ function showLive(s) {
 
   const p = s.power;
   put("charge", p.charge === null ? "–" : `${Math.round(100 * p.charge)}%`);
-  put("hours", p.docked ? "on the dock" : p.hours_left === null ? "" : `about ${p.hours_left.toFixed(1)} h left`);
+  put("hours", p.hours_to_full !== null ? `charging, full in about ${p.hours_to_full.toFixed(1)} h`
+    : p.docked ? "on the dock" : p.hours_left === null ? "" : `about ${p.hours_left.toFixed(1)} h left`);
   put("watts", number(p.watts, 1, "W"));
   put("volts", number(p.pack_volts, 2, "V"));
   put("dock", p.dock);

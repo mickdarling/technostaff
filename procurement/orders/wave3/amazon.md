@@ -3,7 +3,7 @@
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
 - To order: **$232.47** for 18 lines; tools, only if you have none: $136.53. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 349 g, without packing.
+- Weight of the staff's own parts on this sheet: 348 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
 
@@ -20,7 +20,7 @@
 | 7 | `kapton` | Kapton tape, 25 mm | any | [polyimide, 0.06 mm](https://www.amazon.com/s?k=kapton+tape+1+inch) | Amazon | 1 | 0 | 1 | 10.00 ᵉ | 10.00 | 3 | 1 week | — | 3M 5413 | — |
 | 8 | `charger_cord` | Mains cord for the charger, and a plug for the dock's socket | any | IEC cord and 2.1 mm plug | Amazon | 1 | 0 | 1 | 9.00 ᵉ | 9.00 | 3 | 1 week | — | Any cord that fits the charger | Order after the charger has arrived |
 | 9 | `wire_16` | Wire, 16 AWG, silicone, red and black, 2 x 7.6 m | any | silicone 16 AWG | Amazon | 0.45 | 1 | 1 × 15.2 | 16.00 ᵉ | 16.00 | 3 | 1 week | — | Alpha UL1007 at DigiKey | Quantity in metres, weight per metre |
-| 10 | `wire_20` | Wire, 20 AWG, UL1007, 1.8 mm, seven colours, 35 m | any | UL1007 20 AWG | Amazon | 8.04 | 4 | 1 × 35 | 18.00 ᵉ | 18.00 | 3 | 1 week | — | DigiKey, by the foot | Quantity in metres, weight per metre |
+| 10 | `wire_20` | Wire, 20 AWG, UL1007, 1.8 mm, seven colours, 35 m | any | UL1007 20 AWG | Amazon | 7.86 | 4 | 1 × 35 | 18.00 ᵉ | 18.00 | 3 | 1 week | — | DigiKey, by the foot | Quantity in metres, weight per metre |
 | 11 | `wire_22` | Wire, 22 AWG, UL1007, 1.6 mm, two colours, 15 m | any | UL1007 22 AWG | Amazon | 0.48 | 1 | 1 × 15 | 10.00 ᵉ | 10.00 | 3 | 1 week | — | DigiKey, by the foot | Quantity in metres, weight per metre |
 | 12 | `wire_26` | Wire, 26 AWG, UL1571, 1.0 mm, six colours, 60 m | any | UL1571 26 AWG | Amazon | 12.23 | 5 | 1 × 60 | 18.00 ᵉ | 18.00 | 3 | 1 week | — | Pre-crimped JST leads | Quantity in metres, weight per metre. Insulation over 1.0 mm does not fit the GH contacts |
 | 13 | `wire_28` | Wire, 28 AWG, UL1571, 0.9 mm, ten colours, 100 m | any | UL1571 28 AWG | Amazon | 34.34 | 12 | 1 × 100 | 18.00 ᵉ | 18.00 | 3 | 1 week | — | Pre-crimped JST leads, AGHGH28K305 | Quantity in metres, weight per metre. Insulation over 1.0 mm does not fit the GH contacts |

@@ -103,7 +103,7 @@ def board_sheets(b: Board) -> list[str]:
             if column == 4:
                 sheets.append(p.svg())
                 p, column = start(), 0
-        y += _box(p, x + pitch * column, y, wide, c) + 5
+        y += _box(p, x + pitch * column, y, wide, c) + 4
     if small:
         rows = int((H - 40) / 6.4)
         if column + (len(small) + rows - 1) // rows >= 4:
@@ -142,7 +142,7 @@ def laser_chain() -> str:
     _title(p, "Laser safety chain", "The projector has power only if every box in the middle row conducts. "
            "The two halves share the key and the button, but not their contacts.")
     mid = 128
-    chain = [("Pack", ["14.4 V, 10 A fuse"], 12), ("Key pole 1", ["run or arm", "closes master switch"], 60),
+    chain = [("Pack", ["14.4 V, 10 A fuse"], 12), ("Master switch", ["Q2: the key starts it,", "the controller holds it"], 60),
              ("Fuse F2", ["3 A"], 108), ("Solid-state switch", ["U4 TPS27S100A", "opens in 0.25 ms"], 156),
              ("Relay contact 1", ["K1, force-guided"], 220), ("Relay contact 2", ["K1, force-guided"], 268),
              ("5 V supply", ["in the head"], 324), ("Projector", ["OD 0.5 filter after it"], 372)]
@@ -152,6 +152,8 @@ def laser_chain() -> str:
         _block(p, x, mid, w, 20, name, lines, fill=PALE["laser"] if hot else PALE["ic"], ink=VIOLET if hot else INK)
     for (_, _, x), w, (_, _, nxt) in zip(chain, widths, chain[1:]):
         _wire(p, [(x + w, mid + 10), (nxt, mid + 10)], colour=VIOLET, width=0.7)
+    _block(p, 34, 86, 54, 20, "Controller: SYS_HOLD", ["pin D3, lets go if the line", "is live against its order"])
+    _wire(p, [(79, 106), (79, mid)])
     # upper half: the solid-state switch
     _block(p, 156, 86, 50, 20, "Gate U5: all three", ["74LVC1G11, no software"], fill=PALE["laser"], ink=VIOLET)
     _wire(p, [(181, 106), (181, mid)], "GATE_OUT", VIOLET, at=(194, 118))
@@ -181,7 +183,7 @@ def laser_chain() -> str:
     notes = ["Broken wire, dead controller, flat battery, key off: every one of these opens the chain.",
              "A stalled beam passes the Class 2 limit in about a microsecond. Nothing on this page is that fast.",
              "Only the filter and the projector's own circuits stand between a stalled beam and an eye.",
-             "POWER_OFF on the projector would be a third way to cut the light. Its board does not show that pin, "
+             "POWER_OFF on the projector would be one more way to cut the light. Its board does not show that pin, "
              "so it is not counted."]
     for i, line in enumerate(notes):
         p.text(12, 252 + 6 * i, line, 3.2, anchor="start", halo=False, fill=RED if i in (1, 2) else INK)
@@ -261,7 +263,7 @@ def block_diagram() -> str:
     _block(p, 150, 256, 50, 20, "Spring pins", ["seat switch"])
     _block(p, 230, 256, 64, 20, "Dock control board", ["live only if it reads 4.7 kohm"], fill=head)
     _block(p, 324, 256, 56, 20, "Charger", ["16.8 V, 2 A"])
-    _wire(p, [(74, 256), (74, 230)], "W04", RED, at=(66, 244))
+    _wire(p, [(90, 256), (90, 244), (178, 244), (178, 234)], "W04", RED, at=(110, 242.6))
     _wire(p, [(150, 266), (120, 266)], "contact", RED)
     _wire(p, [(230, 266), (200, 266)], "W46", RED)
     _wire(p, [(324, 266), (294, 266)], "W47", RED)

@@ -100,7 +100,7 @@ def test_the_script_runs_by_itself():
     for command in (["-m", "procurement"], [str(ROOT / "procurement" / "reconcile.py")]):
         got = subprocess.run([sys.executable, *command], cwd=ROOT, capture_output=True, text=True, timeout=600)
         assert got.returncode == 0, got.stdout + got.stderr
-        assert "FAIL" not in got.stdout and "239 lines" in got.stdout
+        assert "FAIL" not in got.stdout and "241 lines" in got.stdout
 
 
 # --- sums, worked out again from the files alone -------------------------------------------------

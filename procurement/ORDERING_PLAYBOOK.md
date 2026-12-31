@@ -9,8 +9,8 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,043 | 1,779 | 560 | 420 | **3,800** | 729 | 302 | 1-17 weeks |
 | [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,722 | 147 | 570 | 570 | **4,010** | 250 | 0 | 3-6 weeks |
-| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,577 | 35 | 520 | 520 | **3,650** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,342** | **1,961** | **1,650** | **1,510** | **11,460** | **1,116** | **760** |  |
+| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,581 | 35 | 520 | 520 | **3,660** | 137 | 458 | 1-9 weeks |
+|  | **Together** | **6,346** | **1,961** | **1,650** | **1,510** | **11,470** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -125,10 +125,10 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 <!-- table: crown -->
 |  | $ |
 | --- | ---: |
-| Waves 1 to 3, with today's head | 8,302.55 |
+| Waves 1 to 3, with today's head | 8,306.35 |
 | [Leave out](orders/crown/README.md#leave-out), 15 lines | −577.92 |
 | [Buy instead](orders/crown/README.md#buy), 23 lines | 585.78 |
-| **Waves 1 to 3, with the crown that stands still** | **8,310.41** |
+| **Waves 1 to 3, with the crown that stands still** | **8,314.21** |
 <!-- end -->
 
 **This can wait until the gate.** The bench rig is the same for both heads. Before wave 1, only the flat HDMI ribbon depends on the choice, $28. Shipping, duty and tax are not in this table.
@@ -140,7 +140,7 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 <!-- table: sheets 3 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](orders/wave3/jlcpcb.md) | 42 | 583.34 | — | 2-3 weeks |
+| [JLCPCB](orders/wave3/jlcpcb.md) | 42 | 583.72 | — | 2-3 weeks |
 | [RobotShop](orders/wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](orders/wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](orders/wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -149,8 +149,8 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 | [Waveshare](orders/wave3/waveshare.md) | 3 | 192.87 | — | 1-2 weeks |
 | [PCBWay](orders/wave3/pcbway.md) | 1 | 120.00 | — | 2-3 weeks |
 | [Battery Junction](orders/wave3/battery-junction.md) | 1 | 113.50 | — | 1-2 weeks |
+| [DigiKey](orders/wave3/digikey.md) | 17 | 110.78 | — | 1-3 weeks |
 | [Newark](orders/wave3/newark.md) | 3 | 110.18 | — | 1-4 weeks |
-| [DigiKey](orders/wave3/digikey.md) | 15 | 107.36 | — | 1-3 weeks |
 | [Home Depot](orders/wave3/home-depot.md) | 1 | 35.00 | — | 1 day |
 | [BesTech Power](orders/wave3/bestech-power.md) | 1 | 30.00 | — | 2-3 weeks |
 | [Jameco](orders/wave3/jameco.md) | 1 | 12.95 | — | 1-2 weeks |
@@ -160,7 +160,7 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 | [IMR Batteries](orders/wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](orders/wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](orders/wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **102** | **2,611.83** | **594.99** |  |
+| **Sum** | **104** | **2,615.63** | **594.99** |  |
 <!-- end -->
 
 1. **First:** compute module, ring cameras, charger. They run out of stock. When this was checked, the compute module had.
@@ -302,7 +302,7 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | Socket, JST GH, 4 ways, side entry | 23 | 6.90 |
 | Miniature bearing, 8 x 16 x 5, sealed | 1 | 5.15 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **488.88** |
+| **All spares, with the small ones** |  | **491.48** |
 <!-- end -->
 
 ## How this is kept right

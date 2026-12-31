@@ -53,9 +53,9 @@
 <path d="M56.90 213.06L56.90 250.72" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="56.90" y="211.46" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W03</text>
 <text x="58.10" y="252.22" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 58.10 252.22)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">350</text>
-<path d="M64.53 213.06L64.53 278.86" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="64.53" y="211.46" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W04</text>
-<text x="65.73" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 65.73 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">570</text>
+<path d="M64.53 225.61L64.53 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.53" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W04</text>
+<text x="65.73" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 65.73 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>
 <path d="M72.16 225.61L72.16 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="72.16" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W50</text>
 <text x="73.36" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 73.36 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>

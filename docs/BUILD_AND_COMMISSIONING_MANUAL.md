@@ -170,14 +170,14 @@ M2 cannot be repaired after the glue has set. Measure it while the glue is still
 
 1. **There are no board files yet.** The [specification](../hardware/electrical/pcb_spec.md) has to be laid out and reviewed (E1) before boards can be ordered.
 2. On arrival, look at every joint under a lens. Then E2: resistance from each supply to ground, before anything is plugged in.
-3. Fit the controller on its sockets, bridges changed. Fit the relay last.
+3. Change the controller's solder bridges, then [load its firmware](../firmware/interlock_mcu/README.md) through its own USB plug, on the table. Fit the relay last.
 
 ### First power, on the bench supply
 
 Use 14.4 V with the limit at 0.5 A. **No battery yet.**
 
-1. Interlock board alone, key on *run*. Expect about 40 mA. Measure each supply at its test pad.
-2. Load the firmware. Put a **3.3 V** USB serial adapter on plug J8 and run `python3 -m runtime watch-board PORT` on a laptop. It has to show the state `safe`, and every pin has to follow when you press, turn or lift something.
+1. Interlock board alone, **without its controller**, key on *run*. The supplies come up and go again within two seconds. That is right: the key only starts them. Then plug the controller in, key to *off* and back to *run*. Now they stay. Expect about 40 mA. Measure each supply at its test pad.
+2. Put a **3.3 V** USB serial adapter on plug J8 and run `python3 -m runtime watch-board PORT` on a laptop. It has to show the state `safe`, and every pin has to follow when you press, turn or lift something.
 3. Add the ring board, then the head board, then the computer, one at a time. Measure after each.
 4. Put a 27 Ω, 10 W resistor on the ring board's end of the laser supply, W09. It takes the projector's place for the whole stage.
 5. To arm without the staff's computer, add `--answer`, and `--node PORT` with a second adapter for the distance sensors. The laptop then pretends that nobody is near. **Only with the resistor in place.**
@@ -224,7 +224,7 @@ Do them on the bench first, then again with everything in the shaft.
 | E8 | Interlock: relay alone | The same with the solid-state switch bridged for the test. Take the bridge out again. | 35 ms or less | yes |
 | E9 | Interlock: every fault | Each row of the firmware's fault table that a hand can bring about. All of them latched? | yes | yes |
 | E10 | Interlock: wired gate | Try to arm with the cover off, then with the stop button in. Both proofs on the screen? | yes | yes |
-| E11 | Interlock: controller held in reset | Armed, then hold the reset button. Does the laser line go dead? | yes | yes |
+| E11 | Interlock: controller held in reset | Computer unplugged. Armed, then hold the reset button. Does everything go dead, not only the laser line? *The key only starts the supply. The controller holds it.* | yes | yes |
 | E12 | Heartbeat under load | The heartbeat program answers the board. The computer at full load for an hour, laser line on the resistor. Heartbeat faults. *Linux may be too slow for 15 ms. If so, change the design, not the limit.* | 0 faults or less | yes |
 | E13 | Battery's own protection | Discharge through a load until the protection board cuts off. Voltage at that moment. | 9.6 to 10.8 V | yes |
 | E14 | Charge once, watched | A full charge on the dock with a thermometer on the pack. Hottest place. | 40 °C or less | yes |
@@ -233,6 +233,8 @@ Do them on the bench first, then again with everything in the shaft.
 | E17 | Watched all round | Laser line on the resistor, armed. A hand at 0.5 m before each of the eight distance sensors in turn, then a dark coat. Dark every time? | yes | yes |
 | E18 | A missing sensor counts as somebody | Armed as before. Pull the plug of one distance sensor. Dark within a second, and back when it is plugged in? | yes | yes |
 | E19 | Infrared lamps | Meter set to 850 nm, 7 mm opening, 100 mm in front of each lamp at full current. Highest reading. *Calculated: 1.34 mW. Nobody blinks at light they cannot see.* | 3.8 mW or less | yes |
+| E20 | Interlock: last resort | Computer unplugged, resistor in place, key on run. Bridge both relay contacts, then the solid-state switch. From the second bridge to dead rails, by oscilloscope. Take both bridges out again. *Calculated: 214 ms or less. With both switches broken this is all that is left.* | 300 ms or less | yes |
+| E21 | Relay coil's kick | Oscilloscope on COIL_P. Armed, then stop pressed, ten times. Lowest voltage. *Calculated: -15 V. Without its clamp the coil strains the contacts and the controller's pin.* | -20 V or more | yes |
 <!-- end -->
 
 **E9 is the heart of the build.** The firmware has [a table of 32 faults](../firmware/interlock_mcu/README.md#faults). Cause every one that a hand can bring about: lift the cover, pull the filter, open a plug, tip the staff, stop the computer. A sound board cannot show two of them by itself: bridge the solid-state switch with a clip, then the relay's contact, and see that the staff refuses to arm. `CONFIG`, `CORRUPT` and `TICK` are inside the program, and only the tests on a computer cover them.

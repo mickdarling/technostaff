@@ -48,7 +48,7 @@ top edge, toward the computer
 |  U1 controller on two 15-way sockets, |   U4 U5 U7 and the fuses F1 to F4 fit beneath it
 |  from 55 mm up; overhangs 5 mm        |
 |  K1 relay, 25 mm wide   | J9 BATTERY  |   strip 9.7 mm wide beside the relay
-|  from 1 to 54 mm up     | J1 PACK     |
+|  from 1 to 54 mm up     | J1 PACK     |   two rows: battery and charge
 +---------------------------------------+
 bottom edge, toward the battery
 ```
@@ -76,7 +76,7 @@ The controller is a NUCLEO-G431KB, so the names are the ones printed on it.
 | D0 | LINK_RX | in | From the computer: heartbeat and mask-ready |
 | D1 | LINK_TX | out | To the computer: state and faults |
 | D2 | KEY_ARM | in | Key on arm |
-| D3 | SYS_HOLD | out | Keeps the supply on while Linux shuts down |
+| D3 | SYS_HOLD | out | Holds the main supply. The key only starts it |
 | D4 | I2C_SDA | both | Lean sensor and power monitor |
 | D5 | I2C_SCL | out | The same |
 | D6 | ESTOP2_OK | in | Stop contact 2 closed |
@@ -108,6 +108,9 @@ A cut wire reads as the safe answer on every one of these: pull-down resistors m
 - **P-channel transistor, AO4485.** 40 V. The Vishay SI4401DDY has the same pins.
 - **Lamp driver, AL8860.** Replaces the AL8805, which is no longer made. Check its footprint and dimming input.
 - **Clamp on the battery line, SMDJ17A.** The 3 kW size, at the PACK plug, with short wide tracks to `PACK_F` and `GND`. A 600 W part of the same voltage does not protect the board.
+- **Clamp across the relay coil, SMAJ12CA.** The letters CA matter: it has to work both ways. The one-way SMAJ12A would short the coil. Put it and D13 beside the relay.
+- **Battery plug, J1.** Two rows of two ways (Molex 43045-0400), so that the charging lead can land behind the shunt. Its width has not been checked against the 9.7 mm strip beside the relay: look at Molex's drawing before the layout.
+- **What the key starts: C13, C14, D4, D12, R5.** They decide how long the supply lives without the controller. Do not change a value without [`power.py`](power.py), `start_ms()` and `ride_ms()`. C13 loses part of its size under voltage: take X5R or X7R, 10 V or more, 0805 or larger.
 - **Other clamps, SMBJ18A.** They stay under 24 V at the currents of their lines, which are small.
 - **Power monitor, INA3221.** Its inputs break at 26 V. Keep the five 10 Ω resistors beside it.
 - **Ribbon sockets, Hirose FH12, 20-way.** Contacts face the board. Check that the ribbon has its contacts on the matching side at both ends.

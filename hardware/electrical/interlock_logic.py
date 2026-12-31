@@ -1,12 +1,14 @@
 """What has to be true for the projector to have power, and what one broken part can and cannot do.
 
 The projector's supply passes a solid-state switch and then two relay contacts. The switch and the relay are driven by
-different signals through different contacts of the same buttons. This module writes that down as logic, so that the
-tests can break every part in turn and press every button.
+different signals through different contacts of the same buttons. If both have failed, the controller lets go of the main
+supply, and the whole staff goes dark. This module writes that down as logic, so that the tests can break every part, and
+every pair of parts, and press every button.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from itertools import combinations
 
 from .boards import ALL
 
@@ -32,6 +34,7 @@ FAULTS: dict[str, dict[str, bool]] = {
     "controller's switch line shorted high": {"solid": True},
     "stop contact 1 welded": {"stop_1": True},
     "stop contact 2 welded": {"stop_2": True},
+    "cover switch A stuck closed": {"cover_a": True},
     "cover switch B stuck closed": {"cover_b": True},
     "key pole 2 welded": {"key_arm": True},
     "wire to stop contact 1 cut": {"stop_1": False},
@@ -41,7 +44,7 @@ FAULTS: dict[str, dict[str, bool]] = {
     "3.3 V supply lost": {"gate": False, "solid": False, "pulse": False},
     "safety 5 V supply lost": {"key_arm": False, "solid": False, "pulse": False, "gate": False},
 }
-# The faults that a self-test at every arming finds before the laser can come on, and how.
+# The faults that would let the laser on where it should be off, and what finds each of them.
 FOUND_BY = {
     "solid-state switch shorted": "voltage after the switch while the controller holds it off",
     "one relay contact welded": "mirror contact stays open",
@@ -51,34 +54,43 @@ FOUND_BY = {
     "controller's switch line shorted high": "voltage after the switch while the controller holds it off",
     "stop contact 1 welded": "the two stop contacts disagree when the button is pressed",
     "stop contact 2 welded": "the two stop contacts disagree when the button is pressed",
+    "cover switch A stuck closed": "no voltage after the switch when arming is tried with the cover off",
     "cover switch B stuck closed": "voltage after the switch when arming is tried with the cover off",
     "key pole 2 welded": "the arm signal never goes away, so the next arming is refused",
 }
 
 
-def signals(want: Wants, fault: str = "none") -> dict[str, bool]:
-    """Every signal in the chain, in the order it is made."""
-    broken = FAULTS[fault]
+def signals(want: Wants, *faults: str) -> dict[str, bool]:
+    """Every signal in the chain, in the order it is made. Of two faults that contradict each other, the worse counts."""
+    stuck = [FAULTS[f] for f in faults]
 
     def s(name: str, value: bool) -> bool:
-        return broken.get(name, value)
+        forced = [f[name] for f in stuck if name in f]
+        return any(forced) if forced else value
 
     out = {}
-    out["run"] = want.key in ("run", "arm")
-    out["key_arm"] = s("key_arm", want.key == "arm") and out["run"]
+    out["key_arm"] = s("key_arm", want.key == "arm")
     out["stop_1"] = s("stop_1", not want.stop_pressed)
     out["stop_2"] = s("stop_2", not want.stop_pressed)
+    out["cover_a"] = s("cover_a", want.cover_on)
     out["cover_b"] = s("cover_b", want.cover_on)
-    # The controller sees the key only through pole 2 itself, so it believes a welded one.
-    alive = want.controller == "on" and out["key_arm"] and not want.stop_pressed and want.cover_on
-    out["solid"] = s("solid", (alive or want.controller == "crashed high") and out["run"])
-    out["pulse"] = s("pulse", alive)  # a stuck pin, high or low, makes no pulses
+    # The controller sees the world only through these contacts, so it believes one that is welded. The key's pole 1 is
+    # a contact of its own: it tells off from the rest.
+    runs = want.controller in ("on", "off")
+    asks = (want.controller == "on" and want.key != "off" and out["key_arm"] and out["stop_1"] and out["stop_2"]
+            and out["cover_a"])
+    out["solid"] = s("solid", asks or want.controller == "crashed high")
+    out["pulse"] = s("pulse", asks)  # a stuck pin, high or low, makes no pulses
     out["gate"] = s("gate", out["solid"] and out["key_arm"] and out["stop_2"] and out["cover_b"])
     coil = out["key_arm"] and out["stop_1"] and out["pulse"]
     out["switch"] = s("switch", out["gate"])
     out["relay_1"] = s("relay_1", coil)
     out["relay_2"] = s("relay_2", coil)
-    out["laser_power"] = out["run"] and out["switch"] and out["relay_1"] and out["relay_2"]
+    live = out["switch"] and out["relay_1"] and out["relay_2"]
+    # The key only starts the main supply, and the controller holds it. It lets go a fifth of a second after it finds the
+    # laser's line live against its own order.
+    out["main"] = want.controller != "crashed low" and not (runs and live and not asks)
+    out["laser_power"] = out["main"] and live
     return out
 
 
@@ -130,9 +142,19 @@ def matrix() -> dict[str, dict[str, bool]]:
     return {f: {d: signals(w, f)["laser_power"] for d, w in DEMANDS.items()} for f in FAULTS}
 
 
+def pairs() -> dict[tuple[str, str], list[str]]:
+    """Two parts broken at once -> the demands that then leave the projector with power, where there are any."""
+    out = {}
+    for two in combinations([f for f in FAULTS if f != "none"], 2):
+        still = [d for d, w in DEMANDS.items() if signals(w, *two)["laser_power"]]
+        if still:
+            out[two] = still
+    return out
+
+
 # --- wiring mistakes ------------------------------------------------------------------------------------------
 
-FEEDS = ("PACK_F", "VMOT", "5V_SYS", "VSYS_F")  # live whenever the key is on
+FEEDS = ("PACK_F", "VPACK_S", "VMOT", "5V_SYS", "VSYS_F")  # live whenever the key is on
 GROUND = "GND"
 
 

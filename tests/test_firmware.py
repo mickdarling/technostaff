@@ -182,7 +182,139 @@ def test_the_supply_goes_even_if_linux_never_answers():
     rig = Rig().ready()
     rig.beating = False
     rig.board.key = "off"
-    assert rig.until(lambda b: not b.main_on, 26000) == pytest.approx(firmware.settings()["halt_ms"]["usual"], abs=30)
+    assert rig.until(lambda b: not b.main_on, 26000) == pytest.approx(
+        firmware.settings()["halt_ms"]["usual"] + power.ride_ms()[1], abs=10)
+
+
+# --- the main supply: the key starts it, the controller ends it ---------------------------------------------
+
+def _dead(rig, ms: int = 2000) -> None:
+    """No supply, and none comes back while the key stays where it is."""
+    for _ in range(ms):
+        rig.tick()
+        assert not rig.board.main_on and not rig.fed
+
+
+def _start_again(rig) -> None:
+    rig.board.key = "off"
+    rig.tick(700)
+    rig.beating = True
+    rig.ready()
+
+
+def test_without_a_working_controller_the_staff_stays_dead():
+    rig = Rig()
+    rig.board.break_part("controller stopped")
+    rig.board.key = "run"
+    rig.tick(100)
+    assert rig.board.main_on  # the key's own pulse
+    assert 100 + rig.until(lambda b: not b.main_on, 2000) == pytest.approx(power.start_ms()[0], abs=2)
+    rig.board.mend()
+    _dead(rig)
+    _start_again(rig)
+
+
+def test_a_restart_of_the_controller_does_not_cost_the_supply():
+    rig = Rig().lit()
+    rig.board.restart()
+    for n in range(500):
+        rig.tick()
+        assert rig.board.main_on
+        assert n < 60 or not rig.fed
+    assert rig.board.program.state == "safe"  # and the key has to be turned before there is light again
+    assert power.ride_ms()[0] > 10  # the chip needs one or two
+
+
+BOTH = [("solid-state switch shorted", "both relay contacts welded"),
+        ("gate chip output stuck high", "both relay contacts welded"),
+        ("solid-state switch shorted", "relay coil transistor shorted"),
+        ("controller's switch line shorted high", "relay coil transistor shorted")]
+
+
+@pytest.mark.parametrize("two", BOTH, ids=lambda two: " and ".join(two))
+def test_with_both_switches_broken_the_controller_takes_the_whole_supply_away(two):
+    """The simulation and the table in hardware/electrical agree about pairs as well."""
+    acts = {"stop button pressed": lambda r: setattr(r.board, "stop_pressed", True),
+            "key turned to run": lambda r: setattr(r.board, "key", "run"),
+            "key turned to off": lambda r: setattr(r.board, "key", "off"),
+            "cover lifted": lambda r: setattr(r.board, "cover_on", False),
+            "controller asks for off": lambda r: setattr(r, "beating", False)}
+    taken = 0
+    for demand, act in acts.items():
+        rig = Rig().lit()
+        rig.board.broken |= set(two)
+        act(rig)
+        gone = rig.until(lambda b: not rig.fed, 400)
+        assert gone <= power.last_resort_ms() + 20  # the heartbeat may be silent for 15 ms first
+        rig.tick(500)
+        expected = interlock_logic.signals(interlock_logic.DEMANDS[demand], *two)
+        assert not expected["laser_power"] and not rig.fed
+        if not expected["main"]:
+            taken += 1
+            assert gone > 150
+            _dead(rig, 1000)
+        elif demand != "key turned to off":
+            assert rig.board.main_on
+    assert taken >= 1
+
+
+def test_a_flat_battery_ends_it_with_the_key_on_run():
+    rig = Rig().ready()
+    rig.board.open_volts = 11.0
+    rig.tick(5000)  # a sag, if a long one
+    rig.board.open_volts = 15.0
+    rig.tick(100)
+    assert rig.board.program.state != "halt"
+    rig.board.open_volts = 11.0
+    assert rig.until(lambda b: b.program.state == "halt", 11000) == pytest.approx(10000, abs=20)
+    rig.tick(10)
+    assert rig.board.status.state == "halt" and rig.board.status.fault == "BATTERY" and rig.board.main_on
+    rig.beating = False
+    rig.board.to_board += link.heartbeat(1, rig.board.status.challenge, rig.mask, 0.03, halted=True)
+    assert rig.until(lambda b: not b.main_on, 3000) < 2100
+    _dead(rig)
+    rig.board.open_volts = 15.0
+    _dead(rig)
+    _start_again(rig)
+
+
+def test_linux_can_switch_the_staff_off():
+    """Its last word, then two seconds of silence. The key is still on arm."""
+    rig = Rig().lit()
+    rig.beating = False
+    rig.board.to_board += link.heartbeat(1, rig.board.status.challenge, rig.mask, 0.03, halted=True)
+    assert rig.until(off, 20) <= 3
+    assert 1900 <= rig.until(lambda b: not b.main_on, 3000) <= 2100
+    _dead(rig)
+    _start_again(rig)
+
+
+def test_a_key_that_comes_back_too_early_does_not_stop_the_shutdown():
+    rig = Rig().lit()
+    rig.board.key = "off"
+    rig.tick(300)
+    rig.board.key = "run"
+    rig.tick(300)
+    assert rig.board.program.state == "halt"
+    rig.beating = False
+    rig.board.to_board += link.heartbeat(1, rig.board.status.challenge, rig.mask, 0.03, halted=True)
+    rig.until(lambda b: not b.main_on, 3000)
+    _dead(rig)
+    _start_again(rig)
+
+
+def test_a_controller_kept_alive_by_its_usb_plug_starts_again_with_the_key():
+    lock = _bare()
+    _run(lock, 400)
+    _run(lock, 100, key_run=0)
+    assert lock.state == "halt" and lock.out.sys_hold
+    _run(lock, 25000)
+    assert lock.state == "halt" and not lock.out.sys_hold
+    _run(lock, 2000)
+    assert not lock.out.sys_hold  # the key has been on run all the time: that is no new start
+    _run(lock, 100, key_run=0)
+    _run(lock, 400, key_run=1)
+    assert lock.state == "safe" and lock.out.sys_hold
 
 
 # --- every fault --------------------------------------------------------------------------------------------
@@ -304,9 +436,13 @@ def test_a_supply_that_cannot_be_switched_off_is_reported_and_kept():
 
 def test_a_live_laser_line_is_a_fault_of_its_own():
     lock = _bare()
+    _run(lock, 400)
     lock.inputs.laser_mv = 5000
-    _run(lock, 500)
+    _run(lock, 10)
     assert lock.fault == "SUPPLY_STUCK" and firmware.faults()["SUPPLY_STUCK"]["release"] == "power off and on"
+    assert lock.state == "fault" and lock.out.sys_hold  # it waits a moment, in case the reading was wrong
+    _run(lock, 15)
+    assert lock.fault == "SUPPLY_STUCK" and lock.state == "halt" and not lock.out.sys_hold
 
 
 def test_the_wired_gate_is_proved_when_the_cover_is_off():
@@ -509,7 +645,8 @@ def test_the_settings_agree_with_the_design():
     assert s["near_mm"] == round(1000 * sim.near_field) and s["hot_dc"] == round(10 * sim.max_temperature)
     assert s["lean_cos2_ppm"] == round(1e6 * math.cos(sim.max_lean) ** 2)
     assert firmware.settings()["heartbeat_ms"]["most"] < 20
-    assert s["pack_mv"] == round(1000 * power.PACK_STOP)
+    assert s["pack_mv"] == round(1000 * power.PACK_STOP) and s["flat_mv"] == round(1000 * power.PACK_FLAT)
+    assert power.PACK_MIN < power.PACK_FLAT < power.PACK_STOP
 
 
 def test_a_damaged_state_word_stops_the_laser():
@@ -571,7 +708,8 @@ def test_the_status_survives_the_trip():
     s = rig.board.status
     assert s.nearest_m == 1.234 and s.battery_c == -3.5 and s.head_c is None and s.dock_v == 16.8
     assert s.pins["docked"] and s.pins["key_run"] and not s.pins["key_arm"] and s.pins["relay_open"]
-    assert s.pack_v == pytest.approx(rig.board.pack_v, abs=0.01) and s.pack_a == pytest.approx(1.0)
+    assert s.pack_v == pytest.approx(rig.board.pack_v, abs=0.01)
+    assert s.pack_a == pytest.approx(1.0 - power.CHARGE_A)  # in the dock more flows in than out
     assert s.fault == "THERMISTOR" or s.state == "safe"
 
 
@@ -663,6 +801,8 @@ def test_the_port_uses_the_pins_of_the_board():
         if net in inputs:
             assert re.search(rf"#define {net} \(IDR\({name[:2]}\) & BIT\({name[2:]}\)\)", port), net
         assert re.search(rf"pin\({name[:2]}, {name[2:]},", port), (net, name)
+    start = port[port.index("void board_init"):]
+    assert start.index("set(PB, 0, 1)") < start.index("pin(PB, 0, OUT") < start.index("sensors_start()")
     for net, call in (("SOLID", "set(PB, 5, out->solid)"), ("SYS_HOLD", "set(PB, 0, out->sys_hold)"),
                       ("LASER_ON_N", "set(PA, 11, !out->light_ok)")):
         assert net in pins.values() and call in port

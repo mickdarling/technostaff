@@ -276,6 +276,7 @@ class Runtime:
                 "masked_share": 0.0 if p is None else round(p.masked, 3), "cones": e.cones()},
             "temperatures": dict(self.temperatures),
             "power": {"charge": self.power.gauge.share, "hours_left": self.power.gauge.hours_left(),
+                      "hours_to_full": self.power.gauge.hours_to_full(),
                       "watts": round(self.power.gauge.watts, 1), "pack_volts": s.pack_v if s else None,
                       "dock": self.power.dock.state.value, "docked": self.power.dock.state in (Dock.DOCKED, Dock.FULL),
                       "strain": round(self.power.strain, 3), "orders": asdict(self.power.orders)},

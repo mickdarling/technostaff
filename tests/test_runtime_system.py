@@ -238,12 +238,24 @@ def test_gauge_counts_an_hour_of_work():
     spent = 0.0
     for _ in range(3600):
         volts = open_volts(truth) - 0.06 * amps
-        g.update(volts, amps, 1.0, False)
+        g.update(volts, amps, 1.0)
         spent += volts * amps / 3600
         truth -= volts * amps / 3600 / USABLE_WH
     assert g.used_wh == pytest.approx(spent, rel=1e-6)
     assert g.share == pytest.approx(truth, abs=0.03)
     assert g.hours_left() == pytest.approx((truth - 0.04) * USABLE_WH / (volts * amps), rel=0.08)
+
+
+def test_gauge_counts_an_hour_of_charging():
+    """Half full by its own count, 45% by the truth. In the dock 1 A more flows in than out."""
+    g, truth = Gauge(share=0.5), 0.45
+    for _ in range(3600):
+        volts = open_volts(truth) + 0.06
+        g.update(volts, -1.0, 1.0)
+        truth += volts / 3600 / USABLE_WH
+    assert g.charging and g.used_wh == 0.0 and g.hours_left() is None
+    assert truth > 0.56 and g.share == pytest.approx(truth, abs=0.03)
+    assert g.hours_to_full() == pytest.approx((1 - truth) * USABLE_WH / volts, rel=0.08)
 
 
 def cool() -> dict[str, float | None]:
@@ -305,6 +317,14 @@ def test_dock_handshake():
     assert seen == [Dock.AWAY, Dock.LANDING, Dock.DOCKED, Dock.LIFTING, Dock.AWAY]
 
 
+def test_full_means_that_the_current_has_fallen_too():
+    d = DockWatch()
+    for k in range(40):
+        d.update(k / 10, 16.8, 0.5, 16.75, -1.2)
+    assert d.state is Dock.DOCKED  # the charger alone lifts the voltage that far
+    assert d.update(4.0, 16.8, 0.5, 16.75, -0.1) is Dock.FULL
+
+
 def test_bouncing_contact_is_no_dock():
     d = DockWatch()
     for k in range(100):
@@ -326,6 +346,9 @@ def test_whole_staff_shuts_down_when_empty():
     r.run_for(0.3)
     assert r.halting and not r.lit and r.why_dark() == "shutting down"
     assert any("battery empty" in e.text for e in r.events)
+    assert r.status.state == "halt" and s.board.key == "arm"
+    s.advance(2.5)
+    assert not s.board.main_on  # and nothing goes on emptying it
 
 
 def test_whole_staff_waits_while_it_is_lifted_from_the_dock():
@@ -336,6 +359,7 @@ def test_whole_staff_waits_while_it_is_lifted_from_the_dock():
     s.board.key = "run"
     r.run_for(2.2)
     assert r.power.dock.state is Dock.DOCKED
+    assert r.status.pack_a < -0.5 and r.telemetry()["power"]["hours_to_full"] > 3
     s.board.key = "arm"
     assert r.run_until(lambda: s.board.light, 4.0)
     s.board.dock_volts = 0.0

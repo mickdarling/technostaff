@@ -176,8 +176,9 @@ def _steps() -> list[Step]:
         "them latched?", "confirm")
     add("E10", 2, "Interlock: wired gate", "Try to arm with the cover off, then with the stop button in. Both proofs "
         "on the screen?", "confirm")
-    add("E11", 2, "Interlock: controller held in reset", "Armed, then hold the reset button. Does the "
-        "laser line go dead?", "confirm")
+    add("E11", 2, "Interlock: controller held in reset", "Computer unplugged. Armed, then hold the reset button. Does "
+        "everything go dead, not only the laser line?", "confirm", why="the key only starts the supply. The controller "
+        "holds it")
     add("E12", 2, "Heartbeat under load", "The heartbeat program answers the board. The computer at full load for an "
         "hour, laser line on the resistor. Heartbeat faults.", "number", "faults", None, 0, why="Linux may be too slow "
         "for 15 ms. If so, change the design, not the limit")
@@ -198,6 +199,13 @@ def _steps() -> list[Step]:
     add("E19", 2, "Infrared lamps", "Meter set to 850 nm, 7 mm opening, 100 mm in front of each lamp at full current. "
         "Highest reading.", "number", "mW", None, round(limit - 0.05, 1),
         why=f"calculated: {lamp:.2f} mW. Nobody blinks at light they cannot see")
+    add("E20", 2, "Interlock: last resort", "Computer unplugged, resistor in place, key on run. Bridge both relay "
+        "contacts, then the solid-state switch. From the second bridge to dead rails, by oscilloscope. Take both "
+        "bridges out again.", "number", "ms", None, 300,
+        why=f"calculated: {power.last_resort_ms():.0f} ms or less. With both switches broken this is all that is left")
+    add("E21", 2, "Relay coil's kick", "Oscilloscope on COIL_P. Armed, then stop pressed, ten times. Lowest voltage.",
+        "number", "V", -20, None, why=f"calculated: {-ratings.coil_kick_ma() * ratings.PIN_OHM / 1000:.0f} V. Without "
+        "its clamp the coil strains the contacts and the controller's pin")
     # --- 3: first light -----------------------------------------------------------------------------------------------
     add("L1", 3, "Everything above, today", "Stop button, cover and key tried again with the projector "
         "still unplugged.", "confirm")

@@ -1,6 +1,6 @@
 # Power, safety interlock and wiring
 
-**In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. The staff draws 27.6 W while it projects, so a charge lasts about 4.4 hours.
+**In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. If both have failed, the controller turns the whole staff off. The staff draws 27.6 W while it projects, so a charge lasts about 4.4 hours.
 
 **Status: designed and checked by calculation. Nothing is built or measured.** No circuit board has been laid out, and the schematics have not been simulated or reviewed by an electrical engineer. Have someone who designs boards look at them before ordering.
 
@@ -12,7 +12,7 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
 | [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
 | Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
-| [`netlist.json`](../hardware/electrical/netlist.json) | 136 nets, every pin |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 137 nets, every pin |
 | [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
 | [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
 | [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
@@ -32,14 +32,29 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | Needs without software | Stop contact 2, key, cover switch B | Stop contact 1, key |
 | Time to no supply | about 2 ms | about 24 ms |
 
-**With any one part broken, the stop button, the key turned to *off*, a lifted cover and the controller's own "off" all still work.** The tests break 16 things in turn and try each. Two cases need a second look:
+**The last resort, for when both have failed.** The controller measures the laser's line. If it is still live 0.17 seconds after both switches were told to open, the controller lets go of the main supply. A quarter of a second after the order nothing in the staff has power, the computer included. Linux gets no warning. A damaged file is the lesser evil.
 
-- **A welded *arm* contact in the key.** Turning the key from *arm* back to *run* then does not stop the laser, because the controller learns about the key from that same contact. Turning it to *off* does. The next arming is refused, so the fault cannot go unnoticed for long. The rule for whoever holds the staff: **stop with the button or with *off*, never with *run*.**
-- **Two things broken at once.** Power stays on if the controller has crashed with its pins stuck high *and* the relay is welded shut. Every arming looks for a welded relay first, through its mirror contact, and a watchdog restarts a crashed controller within milliseconds.
+**With any one part broken, the stop button, the key turned to *off*, a lifted cover and the controller's own "off" all still work.** The tests break 17 things in turn, and all 136 pairs of them, and try each. In 6 of the pairs both laser switches are dead, and only the last resort ends the light. As long as the controller runs, only these faults defeat a control:
+
+| Broken | No longer works | Still works |
+|---|---|---|
+| The key's *arm* contact, welded | Key back to *run* | Key to *off*, stop button, cover |
+| Both contacts of the stop button, welded | Stop button | Key, cover |
+| Cover switch A, stuck, and one of these: switch B, the solid-state switch, its gate chip | Lifting the cover | Stop button, key |
+
+**A crashed controller is a fault in itself.** With its pins stuck high *and* the relay welded shut, power stays on. A watchdog restarts the controller within 10 ms, and then the last resort works again. Every arming looks for a welded relay first, through its mirror contact.
+
+**The welded *arm* contact: Gen 1 lives with it.** That is a decision, not an oversight. The controller reads the key through this very contact, so a second one on the same moving part would lie with it, and [this family of switches](https://my.c.misumi-ec.com/book/IDC1_ENG_E33/pdf/0225.pdf) has no third pole. Three things make it bearable:
+
+- Hardly anything is left that could weld it. It switches 0.1 A at 5 V, with no capacitor behind it. The one source of sparks was the relay's coil, and that is gone ([issue 65](https://github.com/mickdarling/technostaff/issues/65)).
+- The next arming is refused, so it cannot go unnoticed for long.
+- The rule for whoever holds the staff: **stop with the button or with *off*, never with *run*.**
+
+**The relay's coil must not hurt what switches it.** Its 0.1 A goes on flowing for a moment when something opens. The clamp used to help only when the transistor opened. When the stop button did, the coil would have pulled its wire hundreds of volts below ground, with a spark at the button and current out of the controller's own pin. Now the clamp lies across the coil and works both ways. The pin sees 1.5 mA, and may see 5. A second diode keeps the coil's current out of the stop signal when the key opens. Both are calculated. E21 measures it.
 
 **What this chain cannot do.** A beam that stops moving passes the Class 2 limit in [about a microsecond](ARCHITECTURE.md#32-the-result). No switch on this page is that fast. Only the OD 0.5 filter and the projector's own circuits cover that case. The chain is for everything slower: a lifted cover, a falling staff, a dead computer.
 
-**The projector's own `POWER_OFF` pin is not counted.** The maker's module has one, but the manual of the [HDMI board](https://akizukidenshi.com/catalog/g/g130398/) shows no such pin, only five unlabelled holes. If the bench finds it there, connector J3 on the head board is ready for it as a third way to go dark.
+**The projector's own `POWER_OFF` pin is not counted.** The maker's module has one, but the manual of the [HDMI board](https://akizukidenshi.com/catalog/g/g130398/) shows no such pin, only five unlabelled holes. If the bench finds it there, connector J3 on the head board is ready for it as one more way to go dark.
 
 **Two times are guesses until measured:** how much charge the projector's board stores (470 µF assumed; with 2,200 µF the first row becomes 3 ms), and how fast the relay lets go (15 ms assumed).
 
@@ -75,7 +90,9 @@ The Gen 1 staff has none. A [second, narrow projector](FOVEATED_PROJECTION.md) w
 
 Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). The battery column adds conversion losses. Hours use 85% of the charge.
 
-**Battery.** Eight 21700 cells, four in series and two side by side: 14.4 V, 10 Ah. Charged at 2 A, a fifth of its rating. The staff shuts down at 11.6 V, and the protection board cuts off at 10 V.
+**Battery.** Eight 21700 cells, four in series and two side by side: 14.4 V, 10 Ah. Charged at 2 A, a fifth of its rating. Four steps end a charge, each for when the one before has failed: Linux closes down at about 11.8 V, the laser goes at 11.6 V, the safety board turns the whole staff off at 11.2 V, and the protection board cuts off at 10 V.
+
+**The charge is counted both ways.** The current sensor sits between the battery and everything else. The charging lead lands behind it, on the second row of the interlock board's battery plug. Mindscope shows how much flows in and when the battery will be full. With the key off nobody is awake to count, so after a night in the dock the voltage gives the first figure.
 
 **Protection board.** The one chosen earlier is 65 × 50 mm and **does not fit the 46 mm bore**. Its replacement is 37 mm wide, with 4.25 V and 2.5 V limits and balancing. Its trip current is not published, so the 10 A fuse is sized to work without it.
 
@@ -93,7 +110,21 @@ Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). Th
 
 **The projector's 5 V is made in the head.** Sent up the shaft as 5 V, it would lose 0.80 V in the thin cable that turns with the head, and arrive at about 4.2 V. At battery voltage the loss is 382 mV of at least 11.6 V, and a small converter in the head then makes a clean 5 V.
 
-**The key has three positions.** *Off*: every rail is dead, and the staff can charge. *Run*: the computer and cameras work, but the laser cannot get power. *Arm*: the laser may be switched on. The key comes out only in *off*. When it is turned off, the controller keeps the supply alive for up to 25 seconds so that Linux can shut down. The laser goes dark at once.
+**The key has three positions.** *Off*: every rail is dead, and the staff can charge. *Run*: the computer and cameras work, but the laser cannot get power. *Arm*: the laser may be switched on. The key comes out only in *off*.
+
+**The key only starts the supply. The controller holds it, and can end it.** Turning the key from *off* gives one pulse, between 0.3 and 2 seconds long. By then the controller has started and has taken over. It lets go:
+
+| When | How soon | Laser |
+|---|---|---|
+| Key turned to *off* | Two seconds after Linux has said goodbye, 25 seconds at most | Off at once |
+| Linux closes down by itself, whatever the key says | The same | Off at once |
+| Battery under 11.2 V for ten seconds, whatever the key says | The same | Off already |
+| Laser line live against the controller's order | A quarter of a second, without asking Linux | Off with the rest |
+
+After that the staff stays dead until the key has been to *off* for a second and back. The same goes for a key that is turned on again while Linux is still closing down.
+
+- **No working controller, no staff.** A dead one gives power for two seconds at most. A restart by the watchdog is bridged: a small capacitor holds the supply for at least 13 ms, and the chip needs one or two.
+- **A hung computer is not switched off.** The laser is dark within 17 ms, but the rest runs on until somebody turns the key or the battery is at 11.2 V. A rule for silence would also cut the power of somebody who is only installing software.
 
 **Clamps and protection.** A transistor blocks a battery fitted backwards. Clamp diodes sit on the battery, laser and dock lines.
 
@@ -132,6 +163,7 @@ Those are the limits for the front of the eye ([ICNIRP 2013](https://www.icnirp.
 | Outer ring | Ground | Ground |
 
 - **The staff's contacts are dead by themselves.** No battery voltage can reach them, key on or off.
+- **It charges with the key on or off.** The charger's 34 W are a little more than the 27.6 W of a staff that projects.
 - **The dock's pins are dead too,** until the seat switch closes and the resistor reads between 3.0 and 6.9 kΩ for about half a second. A wet floor or a coin does not qualify.
 - **A hot battery stops the charge without any software.** The thermostat between the cells opens at 45 °C, and the staff becomes invisible to the dock.
 - **There is no data line.** The staff knows it is docked from the voltage on the centre contact.
@@ -202,6 +234,10 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | `POWER_OFF` pin not on the video board | Two supply switches instead |
 | Tilt was read by the computer's sensor only | The safety board has its own |
 | A spike could break the solid-state switch: 39 V on a part that stands 20 V | Larger clamp, 40 V switch and transistors |
+| The key held the main supply. No program could end it, and an empty battery ran down to its last guard | The key starts it, the controller holds it |
+| Charging current went past the sensor, so the gauge guessed in the dock | The charging lead lands behind the sensor |
+| The relay coil's current had nowhere to go when the stop button or the key opened | A clamp across the coil, both ways, and a diode |
+| The key's 3.3 V signal comes from a soft Zener diode. Near an empty battery it could have sunk below what the controller reads as *on* | 4.7 kΩ in front of it, not 10 |
 | The [cover switches](https://www.littelfuse.com/products/sensors/fluid-level-position-sensors/reed-switches/miti-3v1) are no longer made | Longer ones, 10.5 mm, moved by 0.5 mm. The magnet is worked out in [`cover_switch.py`](../hardware/electrical/cover_switch.py) |
 
 ## 7. To check before the boards are laid out
@@ -212,7 +248,8 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 4. Try the pan encoder with three wires.
 5. Run video through the full length of cable and ribbon for an hour.
 6. Join the battery, its leads, a 5 A fuse and the new clamp on the bench. Short the fuse's far end once, with an oscilloscope on the battery line. It should stay under 25 V.
-7. Have the schematics reviewed.
+7. Compare Molex's drawing of the new battery plug, two rows of two, with the 9.7 mm that the board has for it.
+8. Have the schematics reviewed.
 
 ## 8. With the open crown
 

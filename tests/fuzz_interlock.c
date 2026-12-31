@@ -108,6 +108,7 @@ int main(void) {
                       && (h.out.solid || h.out.pump);
             broken += state == ILK_PROOF && h.out.pump;
             broken += h.out.waiting && state != ILK_SAFE;
+            broken += !h.out.sys_hold && state != ILK_HALT; /* nobody loses the main supply by surprise */
             /* A glass that has been out of its window for longer than its sensors may be silent has no light. */
             broken += steered && away > 8 && (h.out.light_ok || (h.out.solid && h.out.pump));
             mirrored += steered && state == ILK_LIT;

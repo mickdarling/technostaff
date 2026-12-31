@@ -11,7 +11,7 @@
 <text x="32.20" y="32.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
 <path d="M38.00 35.00L33.00 35.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="35.90" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">CATHODE</text>
-<text x="32.20" y="35.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">PACK_F</text>
+<text x="32.20" y="35.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
 <path d="M38.00 38.50L33.00 38.50" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="39.00" y="39.40" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">GATE</text>
 <text x="32.20" y="39.40" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">CHG_G</text>
@@ -24,42 +24,42 @@
 <path d="M72.00 38.50L77.00 38.50" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="71.00" y="39.40" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
 <text x="77.80" y="39.40" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<rect x="38.00" y="45.10" width="34.00" height="12.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="48.90" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">RING  gold rings</text>
-<path d="M38.00 52.60L33.00 52.60" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="53.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">CENTRE</text>
-<text x="32.20" y="53.50" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
-<path d="M38.00 56.10L33.00 56.10" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="57.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">INNER</text>
-<text x="32.20" y="57.00" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">DOCK_ID</text>
-<path d="M72.00 52.60L77.00 52.60" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="53.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">OUTER</text>
-<text x="77.80" y="53.50" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
-<rect x="38.00" y="62.70" width="34.00" height="12.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="66.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q1  40 V N-FET</text>
-<path d="M38.00 70.20L33.00 70.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="71.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">G</text>
-<text x="32.20" y="71.10" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">CHG_G</text>
-<path d="M38.00 73.70L33.00 73.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="74.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">S</text>
-<text x="32.20" y="74.60" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
-<path d="M72.00 70.20L77.00 70.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="71.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">D</text>
-<text x="77.80" y="71.10" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">PACK_F</text>
-<rect x="38.00" y="80.30" width="34.00" height="12.60" fill="#f3f1e8" stroke="#191919" stroke-width="0.35"/>
-<text x="55.00" y="84.10" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">J1  CHARGE</text>
-<path d="M38.00 87.80L33.00 87.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="88.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
-<text x="32.20" y="88.70" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">PACK_F</text>
-<path d="M38.00 91.30L33.00 91.30" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39.00" y="92.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
-<text x="32.20" y="92.20" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
-<path d="M72.00 87.80L77.00 87.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="88.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">3</text>
-<text x="77.80" y="88.70" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VDOCK</text>
-<path d="M72.00 91.30L77.00 91.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.00" y="92.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">4</text>
-<text x="77.80" y="92.20" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">DOCK_ID</text>
+<rect x="38.00" y="44.10" width="34.00" height="12.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="47.90" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">RING  gold rings</text>
+<path d="M38.00 51.60L33.00 51.60" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="52.50" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">CENTRE</text>
+<text x="32.20" y="52.50" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
+<path d="M38.00 55.10L33.00 55.10" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="56.00" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">INNER</text>
+<text x="32.20" y="56.00" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">DOCK_ID</text>
+<path d="M72.00 51.60L77.00 51.60" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="52.50" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">OUTER</text>
+<text x="77.80" y="52.50" font-size="2.4" fill="#8a8f96" text-anchor="start" font-weight="normal">GND</text>
+<rect x="38.00" y="60.70" width="34.00" height="12.60" fill="#eef3f8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="64.50" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">Q1  40 V N-FET</text>
+<path d="M38.00 68.20L33.00 68.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="69.10" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">G</text>
+<text x="32.20" y="69.10" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">CHG_G</text>
+<path d="M38.00 71.70L33.00 71.70" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="72.60" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">S</text>
+<text x="32.20" y="72.60" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
+<path d="M72.00 68.20L77.00 68.20" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="69.10" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">D</text>
+<text x="77.80" y="69.10" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VPACK_S</text>
+<rect x="38.00" y="77.30" width="34.00" height="12.60" fill="#f3f1e8" stroke="#191919" stroke-width="0.35"/>
+<text x="55.00" y="81.10" font-size="2.9" fill="#191919" text-anchor="middle" font-weight="bold">J1  CHARGE</text>
+<path d="M38.00 84.80L33.00 84.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="85.70" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">1</text>
+<text x="32.20" y="85.70" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VPACK_S</text>
+<path d="M38.00 88.30L33.00 88.30" fill="none" stroke="#8a8f96" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.00" y="89.20" font-size="2.3" fill="#8a8f96" text-anchor="start" font-weight="normal">2</text>
+<text x="32.20" y="89.20" font-size="2.4" fill="#8a8f96" text-anchor="end" font-weight="normal">GND</text>
+<path d="M72.00 84.80L77.00 84.80" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="85.70" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">3</text>
+<text x="77.80" y="85.70" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">VDOCK</text>
+<path d="M72.00 88.30L77.00 88.30" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.00" y="89.20" font-size="2.3" fill="#8a8f96" text-anchor="end" font-weight="normal">4</text>
+<text x="77.80" y="89.20" font-size="2.4" fill="#191919" text-anchor="start" font-weight="normal">DOCK_ID</text>
 <text x="138.00" y="28.90" font-size="2.4" fill="#191919" text-anchor="end" font-weight="normal">VDOCK</text>
 <path d="M139.00 28.00L144.00 28.00M152.00 28.00L157.00 28.00" fill="none" stroke="#191919" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M144.00 28.00L146.60 28.00M149.40 28.00L152.00 28.00M146.60 26.50L146.60 29.50" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>

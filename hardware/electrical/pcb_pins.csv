@@ -1,4 +1,8 @@
 board,ref,value,pin,net,note
+interlock,J1,PACK,1,PACK_F,"two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, which joins behind the shunt"
+interlock,J1,PACK,2,GND,"two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, which joins behind the shunt"
+interlock,J1,PACK,3,VPACK_S,"two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, which joins behind the shunt"
+interlock,J1,PACK,4,GND,"two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, which joins behind the shunt"
 interlock,Q1,AO4485,1,VPACK,reverse polarity: conducts only the right way round
 interlock,Q1,AO4485,2,VPACK,reverse polarity: conducts only the right way round
 interlock,Q1,AO4485,3,VPACK,reverse polarity: conducts only the right way round
@@ -7,20 +11,23 @@ interlock,Q1,AO4485,5,PACK_F,reverse polarity: conducts only the right way round
 interlock,Q1,AO4485,6,PACK_F,reverse polarity: conducts only the right way round
 interlock,Q1,AO4485,7,PACK_F,reverse polarity: conducts only the right way round
 interlock,Q1,AO4485,8,PACK_F,reverse polarity: conducts only the right way round
-interlock,Q2,AO4485,1,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,2,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,3,VPACK_S,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,4,SYS_G,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,5,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,6,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,7,VSW,"master switch: the key turns it on, the controller may hold it"
-interlock,Q2,AO4485,8,VSW,"master switch: the key turns it on, the controller may hold it"
+interlock,Q2,AO4485,1,VPACK_S,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,2,VPACK_S,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,3,VPACK_S,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,4,SYS_G,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,5,VSW,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,6,VSW,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,7,VSW,"master switch: the key starts it, and from then on only the controller holds it"
+interlock,Q2,AO4485,8,VSW,"master switch: the key starts it, and from then on only the controller holds it"
 interlock,Q3,AO3400A,G,SYS_ON,pulls the master switch on
 interlock,Q3,AO3400A,S,GND,pulls the master switch on
 interlock,Q3,AO3400A,D,SYS_D,pulls the master switch on
-interlock,D4,BAT54C,A1,KEY_RUN,key OR controller
-interlock,D4,BAT54C,A2,SYS_HOLD,key OR controller
-interlock,D4,BAT54C,K,SYS_ON,key OR controller
+interlock,D12,BAT54S,A1,GND,"lets C13 empty when the key goes off, ready for the next start"
+interlock,D12,BAT54S,K2,NC,"lets C13 empty when the key goes off, ready for the next start"
+interlock,D12,BAT54S,COM,KEY_P,"lets C13 empty when the key goes off, ready for the next start"
+interlock,D4,BAT54C,A1,KEY_P,the key's pulse OR the controller
+interlock,D4,BAT54C,A2,SYS_HOLD,the key's pulse OR the controller
+interlock,D4,BAT54C,K,SYS_ON,the key's pulse OR the controller
 interlock,U3,5 V safety,VIN,VSAFE_F,feeds the controller and the relay coil only
 interlock,U3,5 V safety,GND,GND,feeds the controller and the relay coil only
 interlock,U3,5 V safety,VOUT,5V_SAFE,feeds the controller and the relay coil only
@@ -395,15 +402,15 @@ contact,RING,gold rings,CENTRE,VDOCK,"centre, ring at 5 mm, ring at 10 mm"
 contact,RING,gold rings,INNER,DOCK_ID,"centre, ring at 5 mm, ring at 10 mm"
 contact,RING,gold rings,OUTER,GND,"centre, ring at 5 mm, ring at 10 mm"
 contact,U1,LM74700,ANODE,VDOCK,lets current in and never out: the rings are dead on the floor
-contact,U1,LM74700,CATHODE,PACK_F,lets current in and never out: the rings are dead on the floor
+contact,U1,LM74700,CATHODE,VPACK_S,lets current in and never out: the rings are dead on the floor
 contact,U1,LM74700,GATE,CHG_G,lets current in and never out: the rings are dead on the floor
 contact,U1,LM74700,VCAP,CHG_C,lets current in and never out: the rings are dead on the floor
 contact,U1,LM74700,EN,VDOCK,lets current in and never out: the rings are dead on the floor
 contact,U1,LM74700,GND,GND,lets current in and never out: the rings are dead on the floor
 contact,Q1,40 V N-FET,G,CHG_G,
 contact,Q1,40 V N-FET,S,VDOCK,
-contact,Q1,40 V N-FET,D,PACK_F,
-contact,J1,CHARGE,1,PACK_F,
+contact,Q1,40 V N-FET,D,VPACK_S,
+contact,J1,CHARGE,1,VPACK_S,
 contact,J1,CHARGE,2,GND,
 contact,J1,CHARGE,3,VDOCK,
 contact,J1,CHARGE,4,DOCK_ID,

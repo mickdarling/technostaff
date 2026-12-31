@@ -20,6 +20,9 @@ from .ring_node import RingNode
 
 G = 4096  # counts of the lean sensor for 1 g
 PULL_IN_MS, RELEASE_MS, PUMP_MS = 8, round(power.RELAY_OFF_MS), round(power.PUMP_MS)
+START_MS, RIDE_MS = round(power.start_ms()[0]), round(power.ride_ms()[1])  # of each range the worse end
+REST_MS = 600  # the key has to be off for so long before it can start the supply again
+PACK_OHM = 0.06
 FRAME_MS, ACTIVE_MS = 1000 / 60, 720 / (2 * 26.5)  # a frame, and the lit part: 720 lines, two for each cycle
 EDGES_PER_MS = 53.0  # one pulse for each line that crosses the strip
 MIN_V = 5.6  # below this the projector's converter gives up
@@ -69,7 +72,7 @@ class Board:
     head_c: float | None = 26.0
     open_volts: float = 15.4  # of the battery, without load
     other_amps: float = 1.0  # everything except the laser
-    dock_volts: float = 0.0
+    dock_volts: float = 0.0  # on the ferrule's contacts
     nearest_m: float = 2.5
     ambient: bool = False  # strong light on the photodiodes
     # Things that break: a name from interlock_logic.FAULTS, or one of the names below.
@@ -91,6 +94,9 @@ class Board:
         self.to_board = bytearray()
         self.laser_v = self.switch_v = 0.0
         self.relay = False
+        self.main_on = False  # the master switch
+        self._powered = False
+        self._key_off, self._main_until = REST_MS, 0
         self._coil_since = -10 ** 6
         self._idle_since = -10 ** 6
         self._last_pump = -10 ** 6
@@ -102,7 +108,7 @@ class Board:
         self._node = self._glances = 0
         self._told, self._seen = b"", (0.0, 0.0)
         self._shiver = random.Random(self.seed)
-        self._pack = [0.0] * 4
+        self._pack = [0.0] * 5
         self.sent = b""  # to the computer, in this millisecond
         self.light = False  # is any light leaving the projector?
 
@@ -123,21 +129,29 @@ class Board:
             value = wiring.FAULTS.get(fault, {}).get(name, value)
         return value
 
-    @property
-    def main_on(self) -> bool:
-        """The master switch: held by the key, or by the controller while Linux shuts down."""
-        return self.key != "off" or bool(self.program.out.sys_hold and self.now > 0 and self._alive)
+    def _master(self) -> None:
+        """The master switch. Turning the key gives it one pulse. From then on only the controller holds it."""
+        if self.key == "off":
+            self._key_off += 1
+        else:
+            if self._key_off >= REST_MS:
+                self._main_until = self.now + START_MS
+            self._key_off = 0
+        if self._powered and self.program.out.sys_hold:
+            self._main_until = max(self._main_until, self.now + RIDE_MS)
+        self.main_on = self.now < self._main_until
 
-    @property
-    def _alive(self) -> bool:
-        return getattr(self, "_powered", False)
+    def restart(self) -> None:
+        """The watchdog bites: the program begins again, and its pins are let go until it does."""
+        self.program = self._new_program(self.seed + self.now)
 
     # --- one millisecond ----------------------------------------------------------------------------------------
     def tick(self) -> None:
         self.now += 1
         self.sent = b""
+        self._master()
         if not self.main_on:
-            if self._alive:  # the supply has gone: everything forgets
+            if self._powered:  # the supply has gone: everything forgets
                 self._powered = False
                 self.program = self._new_program(self.seed + self.now)
             self._electrics(False, False)
@@ -145,7 +159,7 @@ class Board:
             self.status = None
             self.to_board.clear()
             return
-        if not self._alive:
+        if not self._powered:
             self._powered = True
             self.program = self._new_program(self.seed + self.now)
         out = self.program.out
@@ -194,8 +208,24 @@ class Board:
         self.arm_v = arm
 
     @property
+    def load_a(self) -> float:
+        return self.other_amps + self.laser_a if self.main_on else 0.0
+
+    @property
+    def charge_a(self) -> float:
+        """What the dock sends: at most 2 A, and less once the battery comes near the dock's own voltage."""
+        if self.dock_volts < 12.0:
+            return 0.0
+        return min(power.CHARGE_A, max(0.0, (self.dock_volts - self.open_volts) / PACK_OHM + self.load_a))
+
+    @property
+    def pack_a(self) -> float:
+        """Out of the battery, or into it if below zero. The shunt sees both."""
+        return self.load_a - self.charge_a
+
+    @property
     def pack_v(self) -> float:
-        return self.open_volts - 0.06 * (self.other_amps + self.laser_a) if self.main_on else self.open_volts
+        return self.open_volts - PACK_OHM * self.pack_a
 
     @property
     def laser_a(self) -> float:
@@ -227,7 +257,7 @@ class Board:
         p.key_arm = self.arm_v
         p.stop1_ok = self.arm_v and self._s("stop_1", not self.stop_pressed)
         p.stop2_ok = self.arm_v and self._s("stop_2", not self.stop_pressed)
-        p.cover_ok = self.cover_on
+        p.cover_ok = self._s("cover_a", self.cover_on)
         p.filter_ok = self.filter_in
         p.relay_nc = not (self._s("relay_1", self.relay) or self._s("relay_2", self.relay))
         for i in range(2):
@@ -243,11 +273,10 @@ class Board:
             p.az = round(G * size * math.cos(math.radians(self.lean_deg))) + self._noise // 49 % 7 - 3
         p.power_new = n % 5 == 4 and "power monitor silent" not in self.broken
         if n % 5 == 1:
-            self._pack = [self.pack_v, self.switch_v, self.laser_v, self.laser_a]
+            self._pack = [self.pack_v, self.switch_v, self.laser_v, self.laser_a, self.pack_a]
         if p.power_new:
-            p.pack_mv, p.switch_mv, p.laser_mv, p.laser_ma = (round(1000 * v) for v in self._pack)
+            p.pack_mv, p.switch_mv, p.laser_mv, p.laser_ma, p.pack_ma = (round(1000 * v) for v in self._pack)
             p.laser_mv = round(1000 * self.laser_v)
-            p.pack_ma = round(1000 * (self.other_amps + self._pack[3]))
         p.battery_dc = firmware.TEMP_BAD if self.battery_c is None else round(10 * self.battery_c)
         p.head_dc = firmware.TEMP_BAD if self.head_c is None else round(10 * self.head_c)
         self.program.host.dock_mv = round(1000 * self.dock_volts)

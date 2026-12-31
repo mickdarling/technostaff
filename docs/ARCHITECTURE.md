@@ -628,7 +628,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Rock West Composites](../procurement/orders/wave2/rock-west-composites.md) | 1 | 12 |
 | [Prusa Research](../procurement/orders/wave2/prusa-research.md) | 1 | 11 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 42 | 583 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 42 | 584 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -637,8 +637,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Waveshare](../procurement/orders/wave3/waveshare.md) | 3 | 193 |
 | [PCBWay](../procurement/orders/wave3/pcbway.md) | 1 | 120 |
 | [Battery Junction](../procurement/orders/wave3/battery-junction.md) | 1 | 114 |
+| [DigiKey](../procurement/orders/wave3/digikey.md) | 17 | 111 |
 | [Newark](../procurement/orders/wave3/newark.md) | 3 | 110 |
-| [DigiKey](../procurement/orders/wave3/digikey.md) | 15 | 107 |
 | [Home Depot](../procurement/orders/wave3/home-depot.md) | 1 | 35 |
 | [BesTech Power](../procurement/orders/wave3/bestech-power.md) | 1 | 30 |
 | [Jameco](../procurement/orders/wave3/jameco.md) | 1 | 13 |
@@ -646,8 +646,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,479** |
-| **With 20% contingency** |  | **6,570** |
+| **Total** |  | **5,484** |
+| **With 20% contingency** |  | **6,580** |
 <!-- end -->
 
 On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.

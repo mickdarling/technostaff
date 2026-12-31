@@ -51,24 +51,30 @@ def _interlock() -> Board:
     """The safety board. Everything that can switch the laser on is here, and the computer is not."""
     b = Board("interlock", "Interlock and distribution board", (39, 100), 4, "safety sled, facing the beam side")
     # Battery in: clamp, reverse polarity, measurement, master switch.
-    b.plug("J1", "mf_hdr_2", "PACK", "PACK_F GND", "from the protection board, through the main fuse")
+    b.plug("J1", "mf_hdr_2x2", "PACK", "PACK_F GND VPACK_S GND",
+           "two rows. Pins 1, 2: from the protection board, through the main fuse. Pins 3, 4: charge from the ferrule, "
+           "which joins behind the shunt")
     b.two("D1", "tvs_pack", "SMDJ17A", "PACK_F", "GND", "holds a spike under 25 V when a small fuse opens on a short")
     b.add("Q1", "pfet_power", "AO4485", "reverse polarity: conducts only the right way round",
           p1="VPACK", p2="VPACK", p3="VPACK", p4="REV_G", p5="PACK_F", p6="PACK_F", p7="PACK_F", p8="PACK_F")
     b.two("R1", "smd_passives", "100k", "REV_G", "GND")
     b.two("D2", "zener_15", "15 V", "VPACK", "REV_G", "keeps the gate inside its limit; cathode on VPACK")
-    b.two("R2", "shunt_5m", "5 mohm", "VPACK", "VPACK_S", "pack current, both ways")
-    b.add("Q2", "pfet_power", "AO4485", "master switch: the key turns it on, the controller may hold it",
+    b.two("R2", "shunt_5m", "5 mohm", "VPACK", "VPACK_S", "all that leaves the pack, and all that charges it")
+    b.add("Q2", "pfet_power", "AO4485", "master switch: the key starts it, and from then on only the controller holds it",
           p1="VPACK_S", p2="VPACK_S", p3="VPACK_S", p4="SYS_G", p5="VSW", p6="VSW", p7="VSW", p8="VSW")
     b.two("R3", "smd_passives", "100k", "VPACK_S", "SYS_G", "off by default")
     b.two("D3", "zener_15", "15 V", "VPACK_S", "SYS_G", "cathode on VPACK_S")
     b.two("R4", "smd_passives", "10k", "SYS_G", "SYS_D")
     b.add("Q3", "nfet_small", "AO3400A", "pulls the master switch on", G="SYS_ON", S="GND", D="SYS_D")
-    b.add("D4", "bat54c", "BAT54C", "key OR controller", A1="KEY_RUN", A2="SYS_HOLD", K="SYS_ON")
+    b.two("C13", "smd_passives", "10u 10V", "KEY_RUN", "KEY_P", "turning the key gives one pulse, not a level")
+    b.add("D12", "bat54s", "BAT54S", "lets C13 empty when the key goes off, ready for the next start", A1="GND", K2=NC,
+          COM="KEY_P")
+    b.add("D4", "bat54c", "BAT54C", "the key's pulse OR the controller", A1="KEY_P", A2="SYS_HOLD", K="SYS_ON")
     b.two("R5", "smd_passives", "100k", "SYS_ON", "GND", "off by default")
-    b.two("R6", "smd_passives", "10k", "VPACK_S", "VKEY", "limits current into a shorted key lead to 2 mA")
+    b.two("C14", "smd_passives", "220n", "SYS_ON", "GND", "bridges a restart of the controller, 13 ms or more")
+    b.two("R6", "smd_passives", "4k7", "VPACK_S", "VKEY", "limits current into a shorted key lead to 4 mA")
     b.two("D5", "zener_3v3", "3.3 V", "KEY_RUN", "GND", "cathode on KEY_RUN: makes the key a 3.3 V signal")
-    b.two("R7", "smd_passives", "100k", "KEY_RUN", "GND", "a cut lead reads as key off")
+    b.two("R7", "smd_passives", "20k", "KEY_RUN", "GND", "a cut lead reads as key off")
     # One fuse for each branch, so that a fault in one leaves the others.
     b.two("F1", "smd_fuse_5a", "5 A", "VSW", "VSYS_F", "computer")
     b.two("F2", "smd_fuse_3a", "3 A", "VSW", "VLAS_F", "laser supply")
@@ -109,7 +115,10 @@ def _interlock() -> Board:
     b.plug("J4", "mf_hdr_2", "LASER", "LASER_V GND", "up the shaft to the head, in a sleeve of its own")
     # Relay coil: arming key, stop contact 1, then a transistor that needs a moving signal.
     b.add("Q4", "nfet_small", "AO3400A", "coil", G="PUMP", S="GND", D="COIL_N")
-    b.two("D8", "tvs_coil", "SMAJ12A", "COIL_N", "GND", "lets the coil field collapse at 20 V, so it drops out fast")
+    b.two("D8", "tvs_coil", "SMAJ12CA", "COIL_N", "COIL_P", "across the coil, both ways: its current dies here, whether "
+          "the transistor opens or a contact does")
+    b.add("D13", "schottky_40", "SS14", "the coil's way back when the key opens: without it, through the controller's pins",
+          A="GND", K="ARM_5V")
     b.two("C6", "smd_passives", "1u", "PULSE", "PUMP_AC", "blocks a level: a stuck pin cannot hold the relay")
     b.add("D9", "bat54s", "BAT54S", "charge pump", A1="GND", K2="PUMP", COM="PUMP_AC")
     b.two("C7", "smd_passives", "100n", "PUMP", "GND")
@@ -262,11 +271,11 @@ def _contact() -> Board:
           OUTER="GND")
     b.two("D1", "tvs_batt", "SMBJ18A", "VDOCK", "GND")
     b.add("U1", "ideal_diode", "LM74700", "lets current in and never out: the rings are dead on the floor",
-          ANODE="VDOCK", CATHODE="PACK_F", GATE="CHG_G", VCAP="CHG_C", EN="VDOCK", GND="GND")
-    b.add("Q1", "nfet_40v", "40 V N-FET", "", G="CHG_G", S="VDOCK", D="PACK_F")
+          ANODE="VDOCK", CATHODE="VPACK_S", GATE="CHG_G", VCAP="CHG_C", EN="VDOCK", GND="GND")
+    b.add("Q1", "nfet_40v", "40 V N-FET", "", G="CHG_G", S="VDOCK", D="VPACK_S")
     b.two("C1", "smd_passives", "100n", "CHG_C", "VDOCK")
     b.two("R1", "smd_passives", "10k", "VDOCK", "GND", "drains leakage, so the rings read zero volts")
-    b.plug("J1", "mf_hdr_4", "CHARGE", "PACK_F GND VDOCK DOCK_ID")
+    b.plug("J1", "mf_hdr_4", "CHARGE", "VPACK_S GND VDOCK DOCK_ID")
     return b
 
 

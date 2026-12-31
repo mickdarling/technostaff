@@ -8,6 +8,7 @@ gate chip output stuck high,off,off,off,off,off,off,off,voltage after the switch
 controller's switch line shorted high,off,off,off,off,off,off,off,voltage after the switch while the controller holds it off
 stop contact 1 welded,off,off,off,off,off,off,off,the two stop contacts disagree when the button is pressed
 stop contact 2 welded,off,off,off,off,off,off,off,the two stop contacts disagree when the button is pressed
+cover switch A stuck closed,off,off,off,off,off,off,off,no voltage after the switch when arming is tried with the cover off
 cover switch B stuck closed,off,off,off,off,off,off,off,voltage after the switch when arming is tried with the cover off
 key pole 2 welded,off,POWER,off,off,off,off,off,"the arm signal never goes away, so the next arming is refused"
 wire to stop contact 1 cut,off,off,off,off,off,off,off,

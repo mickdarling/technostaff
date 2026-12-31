@@ -85,7 +85,7 @@ class Status:
     relay_release_ms: int
     arming_step: int
     pack_v: float
-    pack_a: float  # out of the battery
+    pack_a: float  # out of the battery; below zero while it is charged
     switch_v: float
     laser_v: float
     laser_a: float

@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 15 | — |
+| [1 Solved](#1-solved) | 17 | — |
 | [2 Bench gates](#2-bench-gates) | 23 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 5 | Now |
+| [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 4 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 12 | Now; the first four want the small cart |
@@ -56,6 +56,8 @@ These can be closed once the commits are on `main` at GitHub.
 | [#49](https://github.com/mickdarling/technostaff/issues/49) | The interlock counted the age of a repeated face mask twice | Light dropped out after 100 ms and not after the 150 ms that the design allows |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | It can now: [fourteen files](../manufacturing/cnc_rfq_package.md#step-files) with true cylinders. No CAD program has opened them yet |
 | [#64](https://github.com/mickdarling/technostaff/issues/64) | Two tapped holes of the projector cradle ran into each other | The filter holder's screw moved by 4.6 mm. A test now looks for this in every machined part |
+| [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board could not do | The key only starts the staff, and the controller can end it, even with both laser switches broken. Charging is measured. A welded *arm* contact is [lived with in Gen 1](ELECTRICAL_AND_HARNESS.md#1-the-laser-chain), by decision |
+| [#65](https://github.com/mickdarling/technostaff/issues/65) | The relay coil's current had nowhere to go when the stop button or the key opened | A clamp across the coil, for both ways, and a diode. To be measured in step E21 |
 
 ## 2 Bench gates
 
@@ -111,7 +113,6 @@ Nobody has to buy anything for these.
 | Issue | Problem | In a line |
 |---|---|---|
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. A board maker cannot use them yet |
-| [#38](https://github.com/mickdarling/technostaff/issues/38) | Three things the first interlock board cannot do | A welded key contact, a main supply the software cannot cut, and charging current nobody sees |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Open: the copper of its small board, and every test on real parts |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |

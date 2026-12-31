@@ -14,10 +14,11 @@ from .harness import BY_ID, RIBBON_OHM_PER_M, WIRE
 SERIES, PARALLEL = 4, 2
 CELL_AH, CELL_V, CELL_MAX, CELL_MIN = 5.0, 3.6, 4.2, 2.5
 CELL_MOHM = 14.0  # DC resistance of a warm cell with its links, by estimate
-STOP_V = 2.9  # per cell: the runtime shuts down here, above the protection board's own cut-off at 2.5
+STOP_V = 2.9  # per cell: no laser below this, and the runtime has shut down shortly before
+FLAT_V = 2.8  # per cell: the safety board turns the whole staff off, above the protection board's own cut-off at 2.5
 PACK_V = SERIES * CELL_V
 PACK_MAX, PACK_MIN = SERIES * CELL_MAX, SERIES * CELL_MIN
-PACK_STOP = SERIES * STOP_V
+PACK_STOP, PACK_FLAT = SERIES * STOP_V, SERIES * FLAT_V
 PACK_AH = PARALLEL * CELL_AH
 PACK_WH = PACK_V * PACK_AH
 CHARGE_A = 2.0
@@ -91,7 +92,7 @@ def table() -> list[dict]:
 # --- wires and fuses --------------------------------------------------------------------------------------
 # Amps that warm a bundled wire by about 30 C, from common chassis-wiring tables, halved for a closed tube.
 AMPACITY = {16: 11.0, 20: 5.5, 22: 3.5, 26: 1.7, 28: 1.0}
-PLUG_AMPS = {"mf": 5.0, "gh": 1.0}
+PLUG_AMPS = {"mf": 5.0, "mf2": 5.0, "gh": 1.0}
 RIBBON_AMPS = 0.5  # one conductor
 FUSES = {  # name -> (amps, volts, amps it can break, what it protects)
     "main": (10.0, 58.0, 1000.0, "all wiring after the cells"),
@@ -146,9 +147,40 @@ def supply_decay_ms(volts: float = PACK_MAX, watts: float = LOADS_W[PROJ], modul
 
 
 SWITCH_OFF_MS = 0.25  # solid-state switch: 80 us to react, then at least 0.1 V/us
-RELAY_OFF_MS = 15.0  # release with the coil clamped at 20 V, by estimate from the data sheet's figure
+RELAY_OFF_MS = 15.0  # release with a 14 V clamp across the coil, by estimate from the data sheet's figure
 PUMP_MS = 1000 * 47e3 * 100e-9 * math.log(2.8 / 0.65)  # the charge pump sagging below the transistor's least threshold
 MCU_TICK_MS = 1.0
+
+
+# --- the main supply ------------------------------------------------------------------------------------------
+#
+# The key gives one pulse through C13. It holds the master switch's driver, Q3, long enough for the controller to start
+# and take over. When the controller lets go, or dies, the supply goes: C14 bridges a restart and nothing longer.
+START_F, HOLD_F, HOLD_OHM = 10e-6, 220e-9, 100e3  # C13, C14, R5
+GATE_V = (0.65, 1.45)  # Q3 starts to conduct somewhere between these, by its data sheet
+KEY_V, HOLD_V = (2.5, 3.5), (2.85, 3.2)  # KEY_RUN and SYS_HOLD, D4's drop taken off the second. D5 is soft: 95 ohm
+DIODE_V = 0.25
+LIVE_LATCH_MS = 150 + 5 + 20  # the program's patience before it calls a dead line live: EMPTY_MS, one reading, 20 more
+
+
+def start_ms() -> tuple[float, float]:
+    """Shortest and longest time that turning the key keeps the supply on by itself."""
+    out = []
+    for volts, gate, farads in ((KEY_V[0], GATE_V[1], 0.7), (KEY_V[1], GATE_V[0], 1.2)):  # C13 loses a part under voltage
+        c = farads * START_F
+        out.append(1000 * HOLD_OHM * (c + HOLD_F) * math.log((volts - DIODE_V) * c / (c + HOLD_F) / gate))
+    return out[0], out[1]
+
+
+def ride_ms() -> tuple[float, float]:
+    """Shortest and longest time that the supply outlives the controller's order."""
+    return (1000 * HOLD_OHM * 0.9 * HOLD_F * math.log(HOLD_V[0] / GATE_V[1]),
+            1000 * HOLD_OHM * 1.1 * HOLD_F * math.log(HOLD_V[1] / GATE_V[0]))
+
+
+def last_resort_ms() -> float:
+    """Both laser switches have failed. From the order to go dark to no main supply at all, at the longest."""
+    return LIVE_LATCH_MS + ride_ms()[1]
 
 
 def dark_ms(path: str, module_farads: float = CAP_MODULE) -> float:

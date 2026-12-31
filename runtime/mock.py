@@ -99,6 +99,7 @@ class MockStaff:
         self.carried = False
         self.dolly: Callable[[float], hal.CameraPose] | None = None
         self._from_board = bytearray()
+        self._pack_wh = 0.0
         self._motion: list[hal.MotionSample] = []
         self._looks: deque[tuple[float, hal.Look]] = deque()
         self._eyes: deque[tuple[float, hal.EyesInBeam]] = deque()
@@ -212,9 +213,9 @@ class MockStaff:
         if b.head_c is not None:
             goal = self.room_c + (9.0 if b.light else 5.0 if b.laser_v > 5 else 2.0)
             b.head_c += dt * (goal - b.head_c) / 240
-        if on:
-            self._pack_wh -= dt / 3600 * b.pack_v * (b.other_amps + b.laser_a)
-            b.open_volts = open_volts(self._pack_wh / (144.0 * 0.85))
+        full = 144.0 * 0.85
+        self._pack_wh = min(full, self._pack_wh - dt / 3600 * b.pack_v * b.pack_a)
+        b.open_volts = open_volts(self._pack_wh / full)
 
     def set_charge(self, share: float) -> None:
         self._pack_wh = share * 144.0 * 0.85

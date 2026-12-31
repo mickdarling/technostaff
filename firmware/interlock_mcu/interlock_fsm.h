@@ -24,7 +24,7 @@ typedef enum {
     ILK_LIT,   /* scanning */
     ILK_HOLD,  /* supply on, picture must be black; light returns by itself */
     ILK_FAULT, /* supply off and latched; see the table for what releases it */
-    ILK_HALT,  /* key turned off: laser off, supply held up while Linux shuts down */
+    ILK_HALT,  /* key turned off, battery flat or Linux closing down: laser off, supply held up until Linux is done */
     ILK_STATES
 } ilk_state_t;
 
@@ -114,6 +114,7 @@ typedef enum {
     X(laser_ma, 300, 1000, 1500, "greatest supply current, at battery voltage")                                        \
     X(hot_dc, 300, 600, 600, "greatest temperature, in tenths of a degree Celsius")                                    \
     X(pack_mv, 11000, 11600, 13000, "battery counts as empty below this")                                              \
+    X(flat_mv, 10400, 11200, 11600, "below this the staff turns itself off, whatever the key says")                    \
     X(halt_ms, 2000, 25000, 60000, "longest time the supply is held up for Linux")                                     \
     X(mirror_axes, 0, 0, 2, "axes of a steered mirror to watch; 0 without one")                                        \
     X(mirror_ms, 2, 5, 10, "silence allowed from the mirror's own sensors")                                            \
@@ -139,7 +140,7 @@ typedef struct {
 
 /* Flags in a heartbeat. */
 #define ILK_BEAT_DARK 1u   /* the computer wants black */
-#define ILK_BEAT_HALTED 2u /* Linux has finished: the supply may go */
+#define ILK_BEAT_HALTED 2u /* Linux is closing down: once it has gone silent, the supply may go */
 
 /* One reading of every pin. For the switches, 1 is the state that allows light. */
 typedef struct {
@@ -151,7 +152,7 @@ typedef struct {
     int32_t ax, ay, az; /* 4,096 is 1 g; z points up the staff */
     uint32_t power_new;
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
-    int32_t pack_ma; /* out of the battery; only passed on */
+    int32_t pack_ma; /* out of the battery, or below zero while it is charged; only passed on */
     int32_t battery_dc, head_dc; /* tenths of a degree, or ILK_TEMP_BAD */
     uint32_t beat_new;
     uint32_t beat_answer; /* ilk_answer() of the last challenge */
@@ -171,7 +172,7 @@ typedef struct {
     uint32_t solid;     /* solid-state switch on */
     uint32_t pump;      /* give the relay's charge pump one more millisecond of pulses */
     uint32_t light_ok;  /* the computer may show a picture; also pulls LASER_ON_N low */
-    uint32_t sys_hold;  /* keep the main supply on */
+    uint32_t sys_hold;  /* keep the main supply on: the key only starts it */
     uint32_t waiting;   /* the key was turned to arm, and the laser starts as soon as nothing holds it */
     uint32_t state, fault, hold;
     uint32_t challenge; /* to be answered in the next heartbeats */
@@ -197,7 +198,8 @@ typedef struct {
     uint32_t accel_at, moved_at, accels, lean_at, fall_at, fall_seen;
     uint32_t power_at, powers;
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
-    uint32_t current_at, battery_at, hot_at, bad_temp_at, pair_at;
+    uint32_t current_at, battery_at, flat_at, live_at, hot_at, bad_temp_at, pair_at;
+    uint32_t gone; /* 1: the main supply has been let go, for good. 2: and the key has been seen on off since */
     uint32_t window[2][17], total[2], slot;
     uint32_t learned[2], steady_at, booted;
     uint32_t proved, release_ms;

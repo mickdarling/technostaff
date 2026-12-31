@@ -204,6 +204,72 @@ def test_stop_button_and_key_work_with_a_crashed_controller_and_any_one_fault():
             assert not logic.signals(want, fault)["laser_power"], (fault, want)
 
 
+def test_two_broken_parts_leave_only_the_control_that_is_broken_itself():
+    """As long as the controller runs. Everything else, the pairs of dead switches too, ends with the main supply."""
+    parts = [f for f in logic.FAULTS if f != "none"]
+    left: dict[str, set] = {}
+    for two, demands in logic.pairs().items():
+        for d in demands:
+            left.setdefault(d, set()).add(two)
+    ordinary = {d: twos for d, twos in left.items() if "crashes" not in d}
+    assert ordinary.keys() == {"key turned to run", "stop button pressed", "cover lifted"}
+    assert all("key pole 2 welded" in two for two in ordinary["key turned to run"])
+    assert ordinary["stop button pressed"] == {("stop contact 1 welded", "stop contact 2 welded")}
+    a = "cover switch A stuck closed"
+    assert ordinary["cover lifted"] == {("solid-state switch shorted", a), ("gate chip output stuck high", a),
+                                        (a, "cover switch B stuck closed")}
+    every = list(itertools.combinations(parts, 2))
+    calm = [w for d, w in logic.DEMANDS.items() if "crashes" not in d]
+    saved = [two for two in every if any(not logic.signals(w, *two)["main"] for w in calm)]
+    assert ("solid-state switch shorted", "both relay contacts welded") in saved
+    assert f"break {len(parts)} things in turn, and all {len(every)} pairs" in DOC
+    assert f"In {len(saved)} of the pairs" in DOC
+
+
+def test_no_control_is_lost_with_the_key_on_off():
+    for two in itertools.combinations(logic.FAULTS, 2):
+        for controller in ("on", "off", "crashed low", "crashed high"):
+            want = logic.Wants(key="off", controller=controller)
+            lit = logic.signals(want, *two)["laser_power"]
+            assert not lit or (controller == "crashed high" and len(set(two) & CRASHED) == 2), (two, controller)
+
+
+# With its pins stuck high, the controller also holds the main supply. Then two more broken parts are needed.
+CRASHED = {"solid-state switch shorted", "gate chip output stuck high", "both relay contacts welded",
+           "key pole 2 welded", "relay coil transistor shorted"}
+
+
+def test_the_coils_current_never_goes_through_a_pin_that_decides():
+    b = boards.BOARDS["interlock"].components
+    assert set(b["D8"].pins.values()) == {"COIL_N", "COIL_P"}
+    assert b["D8"].value.endswith("CA")  # both ways, or it is a short
+    assert b["D13"].pins == {"A": "GND", "K": "ARM_5V"}
+    assert ratings.coil_kick_ma() < 0.5 * ratings.PIN_MA
+    assert ratings.peak("COIL_N") < ratings.LIMITS["nfet_small"]
+
+
+def test_the_key_starts_the_supply_and_cannot_hold_it():
+    b = boards.BOARDS["interlock"].components
+    into = [c.ref for c in b.values() if "SYS_ON" in c.pins.values()]
+    assert sorted(into) == ["C14", "D4", "Q3", "R5"]
+    assert b["D4"].pins == {"A1": "KEY_P", "A2": "SYS_HOLD", "K": "SYS_ON"}
+    assert set(b["C13"].pins.values()) == {"KEY_RUN", "KEY_P"}
+    values = {"C13": power.START_F, "C14": power.HOLD_F, "R5": power.HOLD_OHM}
+    assert [b[r].value for r in values] == ["10u 10V", "220n", "100k"]
+    (least, most), (ride, _) = power.start_ms(), power.ride_ms()
+    assert least > 250 and most < 2000 and ride > 10
+    assert "between 0.3 and 2 seconds" in DOC and power.last_resort_ms() < 250
+
+
+def test_the_shunt_sees_what_goes_in_as_well_as_what_goes_out():
+    """Charger, master switch and nothing else sit on the far side of it."""
+    b = boards.BOARDS["interlock"].components
+    pack = {p.split(".")[0] for p in NETS["PACK_F"]}
+    assert pack == {"fuse", "bms", "interlock"} and set(b["R2"].pins.values()) == {"VPACK", "VPACK_S"}
+    charge = {p for p in NETS["VPACK_S"] if p.startswith("contact.")}
+    assert charge == {"contact.U1.CATHODE", "contact.Q1.D", "contact.J1.1"}
+
+
 def test_every_cut_wire_turns_the_laser_off():
     for fault in logic.FAULTS:
         if "cut" in fault or "lost" in fault:
@@ -264,6 +330,16 @@ def test_every_wire_has_a_pin_at_both_ends_and_its_own_colour():
         assert len(set(used)) == len(used), c.id
 
 
+@pytest.mark.parametrize("cables", [harness.CABLES, harness.CROWN_CABLES], ids=["turning head", "open crown"])
+def test_no_two_cables_want_the_same_pin_of_a_plug(cables):
+    taken: dict[tuple[str, str], str] = {}
+    for c in cables:
+        for r in harness.conductors(c):
+            for end, pin in ((c.a, r["from_pin"]), (c.b, r["to_pin"])):
+                if end.how in harness.PLUGS:
+                    assert taken.setdefault((end.at, pin), c.id) == c.id, (end.at, pin, c.id)
+
+
 def test_every_connector_on_a_made_board_is_used():
     ends = {e.at for c in harness.CABLES for e in (c.a, c.b)}
     for b in boards.MADE:
@@ -278,7 +354,7 @@ def test_plugs_take_the_wire_they_get():
             for _, gauge in c.wires:
                 if end.how == "gh":
                     assert 26 <= gauge <= 30, c.id
-                if end.how == "mf":
+                if end.how in ("mf", "mf2"):
                     assert gauge in range(20, 31) and harness.WIRE[gauge][1] <= 1.85, c.id
 
 
@@ -383,7 +459,8 @@ def test_supplies_are_not_overloaded():
 def test_wires_and_pins_are_not_overloaded():
     at = "Worst minute"
     drawn = {"VMOT": power.branch_a("VMOT"), "LASER_V": power.branch_a("L5V"), "VSYS_F": power.branch_a("5V_SYS"),
-             "L5V": power.rails(at)["L5V"] / 5, "PACK_F": power.battery_a(at, power.PACK_STOP), "5V_SYS": 1.0}
+             "L5V": power.rails(at)["L5V"] / 5, "PACK_F": power.battery_a(at, power.PACK_STOP), "5V_SYS": 1.0,
+             "VPACK_S": power.CHARGE_A}
     for c in harness.CABLES:
         for net in {n for n, _ in c.wires} & set(drawn):
             share = 1 if c.id in ("W25", "W41") else drawn[net]  # one motor driver peaks at 1 A

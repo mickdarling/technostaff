@@ -2,7 +2,7 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$583.34** for 42 lines. Shipping, duty and tax are not in these sums.
+- To order: **$583.72** for 42 lines. Shipping, duty and tax are not in these sums.
 - Weight of the staff's own parts on this sheet: 295 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
@@ -20,7 +20,7 @@
 | 6 | `tvs_pack` | 17 V standoff 3 kW TVS, SMC | Littelfuse | SMDJ17A | JLCPCB | 1 | 1 | 2 | 0.90 ᵉ | 1.80 | 3 | 2-3 weeks | — | Taiwan Semiconductor SMDJ17A, JLCPCB C3718113. Bourns SMDJ17A | Not the 600 W size: that one lets a spike through to parts that break at 26 V |
 | 7 | `tvs_batt` | 18 V standoff 600 W TVS, SMB | Littelfuse | [SMBJ18A / C151256](https://www.lcsc.com/product-image/C151256.html) | JLCPCB | 3 | 3 | 6 | 0.11 | 0.66 | 3 | 2-3 weeks | — | Bourns SMBJ18A, DigiKey | — |
 | 8 | `tvs_5v` | 5 V standoff 400 W TVS, SMA | Littelfuse | [SMAJ5.0A / C83329](https://www.lcsc.com/product-image/C83329.html) | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Bourns SMAJ5.0A, DigiKey | — |
-| 9 | `tvs_coil` | Clamp diode, 12 V, SMA | Littelfuse | SMAJ12A | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 9 | `tvs_coil` | Clamp diode, 12 V, works both ways, SMA | Littelfuse | SMAJ12CA | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Any part with the same case and ratings. The one-way SMAJ12A shorts the relay coil | — |
 | 10 | `pfet_power` | 40 V P-channel MOSFET SO-8, 15 mOhm at 10 V | Alpha & Omega | [AO4485 / C51499](https://www.lcsc.com/product-detail/C51499.html) | JLCPCB | 3 | 3 | 6 | 0.25 | 1.50 | 3 | 2-3 weeks | — | Vishay SI4401DDY-T1-GE3, DigiKey, $1.34: same pins | — |
 | 11 | `nfet_small` | 30 V logic-level N-FET SOT-23 | Alpha & Omega | [AO3400A / C20917](https://www.lcsc.com/product-detail/C20917.html) | JLCPCB | 3 | 3 | 6 | 0.08 | 0.48 | 3 | 2-3 weeks | — | The same part at DigiKey | — |
 | 12 | `nfet_40v` | 40 V N-channel MOSFET for the ideal diode, 5x6 SON | Texas Instruments | [CSD18511Q5A / C701747](https://www.lcsc.com/product-detail/C701747.html) | JLCPCB | 1 | 1 | 2 | 0.65 | 1.30 | 3 | 2-3 weeks | — | TI CSD18510Q5B (40 V, under 1 mOhm), DigiKey | — |
@@ -28,8 +28,8 @@
 | 14 | `zener_15` | Zener diode, 15 V, SOD-123 | Diodes Inc | BZT52C15-7-F | JLCPCB | 3 | 3 | 6 | 0.05 ᵉ | 0.30 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 15 | `zener_3v3` | Zener diode, 3.3 V, SOD-123 | Diodes Inc | BZT52C3V3-7-F | JLCPCB | 1 | 1 | 2 | 0.05 ᵉ | 0.10 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 16 | `bat54c` | Schottky pair, common cathode, SOT-23 | Nexperia | BAT54C,215 | JLCPCB | 1 | 1 | 2 | 0.05 ᵉ | 0.10 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 17 | `bat54s` | Dual series Schottky SOT-23 | Nexperia | [BAT54S,215 / C47546](https://www.lcsc.com/product-detail/C47546.html) | JLCPCB | 1 | 1 | 2 | 0.05 | 0.10 | 3 | 2-3 weeks | — | Same part at DigiKey, about $0.13 | — |
-| 18 | `schottky_40` | Schottky diode, 40 V, 1 A, SMA | onsemi | SS14 | JLCPCB | 1 | 1 | 2 | 0.08 ᵉ | 0.16 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 17 | `bat54s` | Dual series Schottky SOT-23 | Nexperia | [BAT54S,215 / C47546](https://www.lcsc.com/product-detail/C47546.html) | JLCPCB | 2 | 2 | 4 | 0.05 | 0.20 | 3 | 2-3 weeks | — | Same part at DigiKey, about $0.13 | — |
+| 18 | `schottky_40` | Schottky diode, 40 V, 1 A, SMA | onsemi | SS14 | JLCPCB | 2 | 2 | 4 | 0.08 ᵉ | 0.32 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 19 | `shunt_5m` | 5 mOhm 1% 1 W 2512 shunt | Vishay Dale | [WSL25125L000FEA / C844900](https://www.lcsc.com/product-image/C844900.html) | JLCPCB | 1 | 1 | 2 | 0.50 ᵉ | 1.00 | 3 | 2-3 weeks | — | Another 5 mOhm 1% 2512 metal-strip part (Bourns or Yageo), DigiKey; suffix to be chosen | — |
 | 20 | `shunt_20m` | Current shunt, 20 milliohm, 1 W, 2512 | Vishay Dale | WSL2512R0200FEA | JLCPCB | 1 | 1 | 2 | 0.50 ᵉ | 1.00 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 21 | `smd_fuse_5a` | OMNI-BLOK holder with 5 A very-fast Nano2 451 fuse | Littelfuse | [0154005.DR / C206916](https://www.lcsc.com/product-detail/C206916.html) | JLCPCB | 1 | 1 | 2 | 1.90 | 3.80 | 3 | 2-3 weeks | — | RS US 70519370, $3.00 (seen) | — |
@@ -49,7 +49,7 @@
 | 35 | `esd_usb` | USB 2.0 ESD array SOT-23-6 | STMicroelectronics | [USBLC6-2SC6 / C7519](https://www.lcsc.com/product-image/C7519.html) | JLCPCB | 2 | 2 | 4 | 0.13 | 0.52 | 3 | 2-3 weeks | — | Same part at DigiKey | — |
 | 36 | `ntc_smd` | Thermistor, 10 k, 0603 | Murata | NCP18XH103F03RB | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 37 | `led_smd` | LED, green, 0603 | any | 0603 green | JLCPCB | 2 | 2 | 4 | 0.02 ᵉ | 0.08 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 38 | `smd_passives` | Resistors and capacitors, 0603 to 1210, values in pcb_bom.csv | any | see pcb_bom.csv | JLCPCB | 79 | 79 | 158 | 0.03 ᵉ | 4.74 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 38 | `smd_passives` | Resistors and capacitors, 0603 to 1210, values in pcb_bom.csv | any | see pcb_bom.csv | JLCPCB | 81 | 81 | 162 | 0.03 ᵉ | 4.86 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 39 | `ffc20_zif` | Ribbon socket, 20 ways, 0.5 mm, bottom contacts | Hirose | FH12-20S-0.5SH(55) | JLCPCB | 4 | 4 | 8 | 0.60 ᵉ | 4.80 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 40 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 23 | 23 | 46 | 0.30 ᵉ | 13.80 | 3 | 2-3 weeks | — | DigiKey | — |
 | 41 | `gh_hdr_6` | Socket, JST GH, 6 ways, side entry | JST | SM06B-GHS-TB(LF)(SN) | JLCPCB | 2 | 2 | 4 | 0.45 ᵉ | 1.80 | 3 | 2-3 weeks | — | LCSC (JST) | — |
