@@ -108,7 +108,7 @@ def smooth(x: float) -> float:
     return x * x * (3.0 - 2.0 * x)
 
 
-def split(viewers: Sequence[Viewer], x: Vec, wall: str) -> Patch:
+def split(viewers: Sequence[Viewer], x: Vec, wall: str, place: Wall | None = None) -> Patch:
     """The nearest gaze owns the patch. Its depth flattens toward another viewer's zone, to nothing at the seam.
 
     A picture without depth is the same for everybody, so the two pictures meet there without a jump.
@@ -121,7 +121,7 @@ def split(viewers: Sequence[Viewer], x: Vec, wall: str) -> Patch:
     return Patch(wall, x, owner.name, owner.eye, smooth(margin / SEAM))
 
 
-def lock(viewers: Sequence[Viewer], x: Vec, wall: str) -> Patch:
+def lock(viewers: Sequence[Viewer], x: Vec, wall: str, place: Wall | None = None) -> Patch:
     """Whoever comes first in the list keeps everything they look at."""
     for v in viewers:
         if v.off_gaze(x) <= CORE + FADE:
@@ -129,36 +129,36 @@ def lock(viewers: Sequence[Viewer], x: Vec, wall: str) -> Patch:
     return Patch(wall, x, None, None)
 
 
-def blend(viewers: Sequence[Viewer], x: Vec, wall: str) -> Patch:
-    """One picture for everybody who looks at this wall, drawn for the point between them with less depth."""
-    here = [v for v in viewers if wall in looked_at(v)]
+def blend(viewers: Sequence[Viewer], x: Vec, wall: str, place: Wall | None = None) -> Patch:
+    """One picture for everybody who looks at this wall, drawn for the point between them with less depth.
+
+    ``place``: where the wall really is. Without it, ``wall`` is one of the study's own room.
+    """
+    place = place or ROOM[wall]
+    here = [v for v in viewers if looks_at(v, place)]
     if not claims(viewers, x):
         return Patch(wall, x, None, None)
     if len(here) < 2:
         return split(viewers, x, wall)
-    middle, depth = common(tuple(v.eye for v in here), wall)
+    middle, depth = common(tuple(v.eye for v in here), place)
     return Patch(wall, x, "+".join(v.name for v in here), middle, depth)
 
 
 @lru_cache(maxsize=256)
-def common(eyes: tuple[Vec, ...], wall: str) -> tuple[Vec, float]:
+def common(eyes: tuple[Vec, ...], wall: Wall) -> tuple[Vec, float]:
     """The shared point, and the depth that keeps everyone within ``parallax.LIMIT``."""
     middle = fair_view(eyes)
-    return middle, shared_depth(eyes, middle, wall=ROOM[wall])
+    return middle, shared_depth(eyes, middle, wall=wall)
 
 
-@lru_cache(maxsize=256)
-def looked_at(v: Viewer) -> set[str]:
-    """Walls that hold any of the middle of someone's view."""
-    out = set()
-    for name, wall in ROOM.items():
-        if any(v.off_gaze(x) <= CORE for x in _coarse(wall)):
-            out.add(name)
-    return out
+@lru_cache(maxsize=1024)
+def looks_at(v: Viewer, wall: Wall) -> bool:
+    """Does the wall hold any of the middle of someone's view?"""
+    return any(v.off_gaze(x) <= CORE for x in _coarse(wall))
 
 
 def _coarse(wall: Wall) -> list[Vec]:
-    n, m = round(wall.width / 0.25), 10
+    n, m = max(1, round(wall.width / 0.25)), 10
     return [wall.point((i + 0.5) * wall.width / n, (j + 0.5) * wall.height / m)
             for i in range(n) for j in range(m)]
 

@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 22 | — |
+| [1 Solved](#1-solved) | 23 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 4 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -63,6 +63,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#69](https://github.com/mickdarling/technostaff/issues/69) | The pan encoder's error flag cannot be cleared, and two pins have hidden pull-downs | The first only raises a warning. One line in the [program](../firmware/motor_drive/README.md) switches the pull-downs off |
 | [#70](https://github.com/mickdarling/technostaff/issues/70) | The interlock saw a fall too late, and a nudge as a lean | A [gyroscope](../firmware/interlock_mcu/README.md#leaning-and-falling), tested at every start. A toppling staff goes dark at 14°, and it was 28° to 32°. In simulation; the bench is #28 |
 | [#71](https://github.com/mickdarling/technostaff/issues/71) | The ribbons to the head would have joined every signal to the wrong pin | The ribbons on the order list turn the pins round. The ring board's sockets now allow for it |
+| [#72](https://github.com/mickdarling/technostaff/issues/72) | A picture shared by two people had the wrong depth | It was worked out for the wall of the study's room. Now it knows the wall that was mapped |
 
 ## 2 Bench gates
 

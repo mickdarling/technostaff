@@ -323,7 +323,7 @@ class Engine:
         hit = self.room.hit(crown, sub(self._beam_middle(), crown)) if viewers else None
         if hit is None or hit[0].use != "picture":
             return None
-        owner = split_room.RULES[self.rule](viewers, hit[1], hit[0].name).owner
+        owner = split_room.RULES[self.rule](viewers, hit[1], hit[0].name, hit[0].wall).owner
         who = next((v for v in viewers if v.name == owner), viewers[0])
         return self.sharp_part.choose(now, int(who.name.split()[-1]), who.eye, hit[0].name, hit[0].wall, crown)
 
@@ -342,6 +342,7 @@ class Engine:
         rule = split_room.RULES[self.rule]
         layers: dict[tuple[str, str], tuple[int, Layer]] = {}
         layer, depth, detail, light = [], [], [], []
+        walls = {s.name: s.wall for s in self.room.surfaces}
 
         def index(surface: Surface, viewer: str, eye: Vec) -> int:
             name = (surface.name, viewer)
@@ -360,7 +361,7 @@ class Engine:
                         which, deep, shine = index(surface, "camera", lens.eye), 1.0, self.brightness
                         fine = 1.0 if lens.inside(x) else OUTER
                 elif surface.use == "picture":
-                    patch = rule(viewers, x, surface.name)
+                    patch = rule(viewers, x, surface.name, walls[surface.name])
                     if patch.owner and patch.drawn_for:
                         which, deep, fine = index(surface, patch.owner, patch.drawn_for), patch.depth, 1.0
                         if sharp and not sharp.covers(x):

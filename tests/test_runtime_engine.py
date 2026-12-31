@@ -2,6 +2,7 @@
 import json
 import math
 import random
+from dataclasses import replace
 
 import pytest
 
@@ -17,7 +18,7 @@ from runtime.projection_engine import (
     to_json,
 )
 from sim.interlock import Detection, blank_mask, exclusion_zone
-from sim.parallax import drawn_at, through
+from sim.parallax import LIMIT, drawn_at, fair_view, misplaced, shared_depth, through
 from sim.staff import Staff, StaffParams, aim, tilted
 from sim.vec import along, dist, segment_distance, sub, unit
 
@@ -138,6 +139,27 @@ def test_two_people_get_two_windows():
     shares = e.shares()
     assert shares["person 0"] > 0.1 and shares["person 1"] > 0.1
     assert sum(shares.values()) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("size,xy,name", [((6.0, 5.0, 2.7), (2.6, 2.2), "north"),
+                                          ((9.0, 12.0, 3.0), (4.5, 4.0), "north"),
+                                          ((6.0, 5.0, 2.7), (2.6, 2.2), "over the sofa")])
+def test_a_shared_picture_knows_the_wall_it_is_on(size, xy, name):
+    """Two people share a wall: as much depth as this wall allows, whatever the room's size and the wall's name."""
+    box = RoomMap.box(xy, size)
+    far = next(s for s in box.surfaces if s.name == "north")
+    room = box.without("north").with_surface(replace(far, name=name))
+    e = engine(room=room)
+    e.rule = "shared"
+    p = run(e, ALICE, BOB, looks=[(-0.2, size[1] - xy[1], 1.5), (0.2, size[1] - xy[1], 1.5)])
+    [index] = [k for k, x in enumerate(p.layers) if x.surface == name]
+    assert p.layers[index].viewer == "person 0+person 1"
+    middle = fair_view((ALICE, BOB))
+    want = shared_depth((ALICE, BOB), middle, wall=far.wall)
+    assert {round(d, 9) for d, k in zip(p.depth, p.layer) if k == index} == {round(want, 9)}
+    assert abs(want - shared_depth((ALICE, BOB), middle)) > 0.04, "the study's own wall would give another answer"
+    for who in (ALICE, BOB):
+        assert misplaced(who, middle, want, far.wall) <= LIMIT + 1e-9
 
 
 def test_one_chosen_viewer():
