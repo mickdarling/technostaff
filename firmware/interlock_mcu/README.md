@@ -42,6 +42,8 @@ The key only starts it, with one pulse. From then on this program holds it with 
 - **The battery is flat:** under 11.2 V for ten seconds. That leads to *halt*, whatever the key says, with the fault `BATTERY` as the reason.
 - **The laser's line is live, though both switches were told to open.** That is the fault `SUPPLY_STUCK`, and two parts have failed. The program waits 0.17 seconds in all, for the line to empty and for a reading to repeat itself. Then it lets go at once, without asking Linux.
 
+**After a power cut it holds nothing until the key has been on for 50 ms.** The key's pulse lasts at least 295 ms, so there is time. Without this rule, two things could switch the staff on by themselves: the last bounce of a supply that has just been let go, and a USB cable plugged into the controller with the key on *off*. After a mere reset, by the watchdog for one, the program holds at once. The chip keeps a record of what started it (`RCC_CSR`, bit 27).
+
 ## Faults
 
 Times are from the event to both outputs off. The projector's supply is gone about 2 ms after that. If only the relay works, it takes about 24 ms.

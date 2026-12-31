@@ -71,7 +71,7 @@ Outputs = _struct("Outputs", [(n, U32) for n in (
 Host = _struct("Host", [
     ("pins", Inputs), ("dock_mv", I32), *((n, U32) for n in ("link_n", "node_n", "sent_n", "fed")),
     ("link", ct.c_uint8 * 256), ("node", ct.c_uint8 * 64), ("sent", ct.c_uint8 * 128), ("out", Outputs),
-    ("mirror_axes", U32)])
+    ("mirror_axes", U32), ("only_reset", U32)])
 
 
 @lru_cache(maxsize=1)
@@ -137,7 +137,7 @@ def answer(challenge: int, mask_seq: int) -> int:
 class Interlock:
     """One interlock board's logic. Fill in ``inputs``, call ``step``, read ``out``."""
 
-    def __init__(self, seed: int = 1, **changed: int):
+    def __init__(self, seed: int = 1, cut: bool = True, **changed: int):
         self.lib = library()
         sizes = [self.lib.ilk_sizeof(k) for k in range(4)]
         mirrored = [ct.sizeof(t) for t in (config_type(), Inputs, Outputs)]
@@ -151,7 +151,7 @@ class Interlock:
             setattr(self.config, name, value)
         self.memory = (ct.c_uint8 * sizes[3])()
         self.inputs, self.out = Inputs(), Outputs()
-        self.lib.ilk_init(ct.byref(self.memory), ct.byref(self.config), U32(seed))
+        self.lib.ilk_init(ct.byref(self.memory), ct.byref(self.config), U32(seed), U32(cut))
 
     def config_ok(self) -> bool:
         return bool(self.lib.ilk_config_ok(ct.byref(self.config)))
@@ -176,12 +176,12 @@ class Interlock:
 class Program:
     """The controller's whole program, main loop and serial frames included, on a board made of memory."""
 
-    def __init__(self, seed: int = 1, mirror_axes: int = 0):
+    def __init__(self, seed: int = 1, mirror_axes: int = 0, only_reset: bool = False):
         self.lib = library()
         if self.lib.host_sizeof(0) != ct.sizeof(Host):
             raise RuntimeError("the C structures have changed")
         self.memory = (ct.c_uint8 * self.lib.host_sizeof(1))()
-        self.host = Host(fed=seed, mirror_axes=mirror_axes)
+        self.host = Host(fed=seed, mirror_axes=mirror_axes, only_reset=only_reset)
         self.pins, self.out = self.host.pins, self.host.out
         self.lib.host_start(ct.byref(self.memory), ct.byref(self.host))
 

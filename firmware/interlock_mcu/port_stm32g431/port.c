@@ -19,6 +19,7 @@
 #define RCC_AHB2ENR REG(RCC + 0x4c)
 #define RCC_APB1ENR1 REG(RCC + 0x58)
 #define RCC_APB2ENR REG(RCC + 0x60)
+#define RCC_CSR REG(RCC + 0x94) /* why the chip started. Bit 27: its power had gone. Bit 23 clears the record */
 #define PWR_CR3 REG(0x40007000u + 0x08)
 
 #define PA 0x48000000u
@@ -311,6 +312,9 @@ uint32_t board_wait_tick(void) {
     return ticks;
 }
 
+static uint32_t was_cut;
+uint32_t board_was_cut(void) { return was_cut; }
+
 uint32_t board_seed(void) { return CHIP_ID(0) ^ CHIP_ID(1) ^ T_CNT(TIM2) ^ adc_read(ADC1, 4) << 5; }
 
 #ifndef MIRROR_AXES /* make target MIRROR_AXES=2 for a projector behind a steered mirror */
@@ -392,9 +396,13 @@ void board_init(void) {
     (void)RCC_APB2ENR;
     PWR_CR3 |= BIT(14); /* no USB-C pull-downs on PB4 and PB6 */
 
-    /* Outputs first, all in their safe state before they are driven. The main supply is held from the first moment: the
-     * key has only started it, and after a watchdog's reset a small capacitor bridges about 13 ms and no more. */
-    set(PB, 5, 0), set(PB, 0, 1), set(PA, 11, 1);
+    was_cut = (RCC_CSR & BIT(27)) != 0;
+    RCC_CSR |= BIT(23); /* or the next reset would look like a power cut too */
+
+    /* Outputs first, all in their safe state before they are driven. After a mere reset the main supply is held from
+     * the first moment, because a small capacitor bridges about 13 ms and no more. After a power cut the key's own
+     * pulse feeds the staff, and interlock_fsm.c decides when to hold. */
+    set(PB, 5, 0), set(PB, 0, !was_cut), set(PA, 11, 1);
     OTYPER(PA) |= BIT(11);
     pin(PB, 5, OUT, 0, 0), pin(PB, 0, OUT, 0, 0), pin(PA, 11, OUT, 0, 0), pin(PB, 3, OUT, 0, 0);
     pulses_start();

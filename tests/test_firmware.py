@@ -317,6 +317,34 @@ def test_a_controller_kept_alive_by_its_usb_plug_starts_again_with_the_key():
     assert lock.state == "safe" and lock.out.sys_hold
 
 
+def test_after_a_power_cut_only_the_key_makes_the_controller_hold_the_supply():
+    lock = _bare()
+    _run(lock, 49)
+    assert not lock.out.sys_hold  # the dying supply may bounce for some milliseconds. The key's pulse is far longer
+    _run(lock, 3)
+    assert lock.out.sys_hold and power.start_ms()[0] > 4 * 52
+    lock = _bare()
+    _run(lock, 3000, key_run=0)  # a USB cable on the bench, key on off
+    assert not lock.out.sys_hold and lock.state == "safe"
+    _run(lock, 60, key_run=1)
+    assert lock.out.sys_hold
+    lock = _bare(cut=False)  # the watchdog has restarted a running staff: there is no time to lose
+    _run(lock, 1)
+    assert lock.out.sys_hold
+
+
+def test_the_last_resort_does_not_undo_itself():
+    """Both switches broken, and the chip starts again on what is left in the capacitors, with the key still on."""
+    lock = _bare()
+    _run(lock, 400)
+    _run(lock, 40, laser_mv=15000)
+    assert not lock.out.sys_hold
+    again = _bare()
+    for _ in range(45):
+        _run(again, 1, laser_mv=9000)
+        assert not again.out.sys_hold
+
+
 # --- every fault --------------------------------------------------------------------------------------------
 
 def _set(rig, **knobs):
@@ -605,9 +633,9 @@ def test_a_crashed_controller_drops_the_relay():
 
 # --- the state machine on its own ---------------------------------------------------------------------------
 
-def _bare(**config) -> firmware.Interlock:
+def _bare(cut: bool = True, **config) -> firmware.Interlock:
     """Inputs of a healthy staff with the key on run."""
-    lock = firmware.Interlock(seed=7, **config)
+    lock = firmware.Interlock(seed=7, cut=cut, **config)
     i = lock.inputs
     i.key_run = i.cover_ok = i.filter_ok = i.relay_nc = 1
     i.az, i.pack_mv, i.battery_dc, i.head_dc, i.node_mm = 4096, 15000, 240, 250, 2500
@@ -802,7 +830,9 @@ def test_the_port_uses_the_pins_of_the_board():
             assert re.search(rf"#define {net} \(IDR\({name[:2]}\) & BIT\({name[2:]}\)\)", port), net
         assert re.search(rf"pin\({name[:2]}, {name[2:]},", port), (net, name)
     start = port[port.index("void board_init"):]
-    assert start.index("set(PB, 0, 1)") < start.index("pin(PB, 0, OUT") < start.index("sensors_start()")
+    order = ("was_cut = (RCC_CSR & BIT(27))", "RCC_CSR |= BIT(23)", "set(PB, 0, !was_cut)", "pin(PB, 0, OUT",
+             "sensors_start()")
+    assert [start.index(a) for a in order] == sorted(start.index(a) for a in order)
     for net, call in (("SOLID", "set(PB, 5, out->solid)"), ("SYS_HOLD", "set(PB, 0, out->sys_hold)"),
                       ("LASER_ON_N", "set(PA, 11, !out->light_ok)")):
         assert net in pins.values() and call in port

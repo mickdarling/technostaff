@@ -77,6 +77,7 @@ enum { P_EMPTY, P_SWITCH, P_RELAY, P_RELEASE, P_PULL, P_MAKE };
 #define GOOD_MV 9000   /* less than this is not a working supply */
 #define EMPTY_MS 150u  /* the line's own resistor needs about 100 ms to drain it */
 #define FLAT_MS 10000u /* a battery sags for a moment when a motor starts; this is no moment */
+#define KEYED_MS 50u   /* the key's pulse lasts six times as long; a supply that bounces as it dies does not */
 
 uint32_t ilk_answer(uint32_t challenge, uint32_t mask_seq) {
     uint32_t x = (challenge * 40503u + mask_seq * 25173u + 13849u) & 0xffffu;
@@ -126,7 +127,7 @@ static void forget_swing(ilk_t *s) {
     for (uint32_t i = 0; i < ILK_AXES; i++) s->swing_from[i] = s->turn[i][0], s->swing_low[i] = s->swing_high[i] = 0;
 }
 
-void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed) {
+void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed, uint32_t cut) {
     uint8_t *bytes = (uint8_t *)s;
     for (size_t i = 0; i < sizeof *s; i++) bytes[i] = 0;
     s->cfg = *cfg;
@@ -134,6 +135,7 @@ void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed) {
     s->challenge = s->last_challenge = s->lfsr;
     s->state = ILK_START;
     s->guard = ~s->state;
+    s->unheld = cut;
 }
 
 /* --- reading the inputs --------------------------------------------------------------------------------- */
@@ -364,13 +366,21 @@ static void main_supply(ilk_t *s) {
     int live = s->powers && age(s, s->power_at) <= 20 && s->laser_mv > LIVE_MV;
     int flat = lasting(s, &s->flat_at, s->powers && s->pack_mv < (int32_t)s->cfg.flat_mv, FLAT_MS);
     int closing = s->beats && s->beat_at == s->now && (s->beat_flags & ILK_BEAT_HALTED);
+    /* Both switches have long been told to open, and the laser's line is live all the same. */
+    int defied = lasting(s, &s->live_at, live && age(s, s->off_since) >= EMPTY_MS, 20);
+    /* After a power cut a person has to turn the key, and nothing else will do: not the last bounce of a supply that
+     * was let go on purpose, and not a USB cable on the bench. */
+    if (s->unheld) {
+        if (!s->level[RUN] || age(s, s->since[RUN]) < KEYED_MS) return;
+        s->unheld = 0;
+    }
     if (s->state != ILK_HALT && s->settled && (!s->level[RUN] || flat || closing)) {
         enter(s, ILK_HALT);
         if (flat) s->fault = ILK_F_BATTERY;
     }
-    /* Both switches have long been told to open, and the laser's line is live all the same. So both have failed, and
-     * this is the last thing left to open. Linux is not asked: a damaged file is the lesser evil. */
-    if (lasting(s, &s->live_at, live && age(s, s->off_since) >= EMPTY_MS, 20) && !s->gone) {
+    /* Both have failed, and this is the last thing left to open. Linux is not asked: a damaged file is the lesser
+     * evil. */
+    if (defied && !s->gone) {
         enter(s, ILK_HALT);
         s->fault = ILK_F_SUPPLY_STUCK;
         s->gone = 1;
@@ -595,7 +605,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
     }
     if (out->solid || out->pump) s->off_since = s->now;
     out->light_ok = out->solid && out->pump && (s->state == ILK_WARM || s->state == ILK_LIT);
-    out->sys_hold = !s->gone;
+    out->sys_hold = !s->gone && !s->unheld;
     out->waiting = s->state == ILK_SAFE && s->wanted;
     out->state = s->state;
     out->fault = s->fault;

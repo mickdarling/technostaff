@@ -6,7 +6,7 @@ void program_start(program_t *p) {
     board_init();
     ilk_defaults(&cfg);
     cfg.mirror_axes = board_mirror_axes();
-    ilk_init(&p->fsm, &cfg, board_seed());
+    ilk_init(&p->fsm, &cfg, board_seed(), board_was_cut());
 }
 
 void program_tick(program_t *p, uint32_t now) {

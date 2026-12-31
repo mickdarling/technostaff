@@ -200,6 +200,7 @@ typedef struct {
     int32_t pack_mv, switch_mv, laser_mv, laser_ma;
     uint32_t current_at, battery_at, flat_at, live_at, hot_at, bad_temp_at, pair_at;
     uint32_t gone; /* 1: the main supply has been let go, for good. 2: and the key has been seen on off since */
+    uint32_t unheld; /* power has only just come, and the key has not yet been on for long enough to hold it */
     uint32_t window[2][17], total[2], slot;
     uint32_t learned[2], steady_at, booted;
     uint32_t proved, release_ms;
@@ -211,7 +212,8 @@ typedef struct {
 
 void ilk_defaults(ilk_config_t *cfg);
 int ilk_config_ok(const ilk_config_t *cfg);
-void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed);
+/* ``cut``: the chip starts because its power had gone. 0: it was only reset, and the staff is running. */
+void ilk_init(ilk_t *s, const ilk_config_t *cfg, uint32_t seed, uint32_t cut);
 void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out);
 
 /* What the computer has to send back for a challenge. The answer depends on the number of the newest face mask, so the

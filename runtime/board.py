@@ -112,8 +112,8 @@ class Board:
         self.sent = b""  # to the computer, in this millisecond
         self.light = False  # is any light leaving the projector?
 
-    def _new_program(self, seed: int) -> firmware.Program:
-        return firmware.Program(seed, 2 if self.glass else 0)
+    def _new_program(self, seed: int, only_reset: bool = False) -> firmware.Program:
+        return firmware.Program(seed, 2 if self.glass else 0, only_reset)
 
     # --- wiring ------------------------------------------------------------------------------------------------
     def break_part(self, name: str) -> None:
@@ -143,7 +143,7 @@ class Board:
 
     def restart(self) -> None:
         """The watchdog bites: the program begins again, and its pins are let go until it does."""
-        self.program = self._new_program(self.seed + self.now)
+        self.program = self._new_program(self.seed + self.now, only_reset=True)
 
     # --- one millisecond ----------------------------------------------------------------------------------------
     def tick(self) -> None:

@@ -11,7 +11,7 @@ typedef struct {
     uint32_t link_n, node_n, sent_n, fed;
     uint8_t link[256], node[64], sent[128];
     ilk_out_t out;
-    uint32_t mirror_axes;
+    uint32_t mirror_axes, only_reset;
 } host_t;
 
 uint32_t host_sizeof(uint32_t which);
@@ -36,7 +36,9 @@ int main(void) {
         memset(&h, 0, sizeof h);
         h.fed = rnd(65536);
         uint32_t steered = run % 5 > 2, astray = 0, away = 0; /* two runs of five have a steered mirror */
+        uint32_t held = 0;
         h.mirror_axes = 2 * steered;
+        h.only_reset = (uint32_t)run & 1u;
         host_start(&p, &h);
         ilk_in_t *in = &h.in;
         in->key_run = in->cover_ok = in->filter_ok = 1;
@@ -108,7 +110,9 @@ int main(void) {
                       && (h.out.solid || h.out.pump);
             broken += state == ILK_PROOF && h.out.pump;
             broken += h.out.waiting && state != ILK_SAFE;
-            broken += !h.out.sys_hold && state != ILK_HALT; /* nobody loses the main supply by surprise */
+            /* Nobody loses the main supply by surprise. */
+            broken += (held || h.only_reset) && !h.out.sys_hold && state != ILK_HALT;
+            held = h.out.sys_hold;
             /* A glass that has been out of its window for longer than its sensors may be silent has no light. */
             broken += steered && away > 8 && (h.out.light_ok || (h.out.solid && h.out.pump));
             mirrored += steered && state == ILK_LIT;

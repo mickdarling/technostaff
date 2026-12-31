@@ -200,12 +200,15 @@ def _steps() -> list[Step]:
         "Highest reading.", "number", "mW", None, round(limit - 0.05, 1),
         why=f"calculated: {lamp:.2f} mW. Nobody blinks at light they cannot see")
     add("E20", 2, "Interlock: last resort", "Computer unplugged, resistor in place, key on run. Bridge both relay "
-        "contacts, then the solid-state switch. From the second bridge to dead rails, by oscilloscope. Take both "
-        "bridges out again.", "number", "ms", None, 300,
+        "contacts, then the solid-state switch. From the second bridge to dead rails, by oscilloscope. Do they "
+        "stay dead? Take both bridges out again.", "number", "ms", None, 300,
         why=f"calculated: {power.last_resort_ms():.0f} ms or less. With both switches broken this is all that is left")
     add("E21", 2, "Relay coil's kick", "Oscilloscope on COIL_P. Armed, then stop pressed, ten times. Lowest voltage.",
         "number", "V", -20, None, why=f"calculated: {-ratings.coil_kick_ma() * ratings.PIN_OHM / 1000:.0f} V. Without "
         "its clamp the coil strains the contacts and the controller's pin")
+    add("E22", 2, "Only the key wakes it", "Key off. A USB cable from a laptop into the controller for a "
+        "minute. Is every other rail dead all the time?", "confirm", why="the chip has to tell a power cut "
+        "from a mere reset, by a register that was typed from the manual")
     # --- 3: first light -----------------------------------------------------------------------------------------------
     add("L1", 3, "Everything above, today", "Stop button, cover and key tried again with the projector "
         "still unplugged.", "confirm")

@@ -124,6 +124,7 @@ Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). Th
 After that the staff stays dead until the key has been to *off* for a second and back. The same goes for a key that is turned on again while Linux is still closing down.
 
 - **No working controller, no staff.** A dead one gives power for two seconds at most. A restart by the watchdog is bridged: a small capacitor holds the supply for at least 13 ms, and the chip needs one or two.
+- **Only the key wakes the staff.** After a power cut the controller waits until the key has been on for 50 ms. So a supply that bounces as it dies cannot bring itself back, and neither can a USB cable on the bench.
 - **A hung computer is not switched off.** The laser is dark within 17 ms, but the rest runs on until somebody turns the key or the battery is at 11.2 V. A rule for silence would also cut the power of somebody who is only installing software.
 
 **Clamps and protection.** A transistor blocks a battery fitted backwards. Clamp diodes sit on the battery, laser and dock lines.

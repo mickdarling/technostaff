@@ -10,6 +10,7 @@ typedef struct {
     uint8_t link[256], node[64], sent[128];
     ilk_out_t out;
     uint32_t mirror_axes;
+    uint32_t only_reset; /* the staff was running, and the watchdog has restarted this program */
 } host_t;
 
 static host_t *h; /* the board of the current call */
@@ -18,6 +19,7 @@ static uint32_t link_at, node_at;
 void board_init(void) {}
 uint32_t board_seed(void) { return h->fed; } /* the simulation chooses it before the start */
 uint32_t board_mirror_axes(void) { return h->mirror_axes; }
+uint32_t board_was_cut(void) { return !h->only_reset; }
 uint32_t board_wait_tick(void) { return 0; }
 int32_t board_dock_mv(void) { return h->dock_mv; }
 
