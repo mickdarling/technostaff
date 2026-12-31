@@ -77,11 +77,14 @@ class Screen:
     Pictures are also drawn and looked at while the laser is off, so the light only comes on for one that is right.
     """
 
+    draws = True
+
     def __init__(self, painter: Painter, onward: Callable[[DrawList], object]):
-        self.painter, self.onward, self.stamp, self.refused = painter, onward, 0, 0
+        self.painter, self.onward, self.stamp, self.refused, self.small = painter, onward, 0, 0, b""
 
     def check(self, picture: DrawList) -> str:
         """Draws it. Returns why it may not be shown, or nothing."""
+        self.small = b""
         if picture.order is None:
             return ""
         self.stamp = self.stamp % 255 + 1
@@ -89,6 +92,7 @@ class Screen:
             small = self.painter.draw(picture.order, self.stamp)
         except Exception as e:  # noqa: BLE001 - drivers fail in every way there is, and then it has to be dark
             return f"{FAILED}: {e}"
+        self.small = small
         return proof.wrong(picture.order, small, self.stamp, self.painter.cell)
 
     def show(self, picture: DrawList) -> str:
@@ -96,5 +100,8 @@ class Screen:
         if why:
             self.refused += 1
             picture = replace(picture, black=True, reason=why, pilot=False)
+        elif picture.order and not picture.black:  # what is really lit, for whoever checks where the light goes
+            p, cell = picture.order.optics.proj, self.painter.cell
+            picture = replace(picture, cols=p.width // cell, rows=p.height // cell, light=self.small[0::4])
         self.onward(picture)
         return why

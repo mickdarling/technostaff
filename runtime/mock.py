@@ -104,6 +104,7 @@ class MockStaff:
         self.heat_load = 1.0
         self.fan_share = 0.3
         self.carried = False
+        self._first = 0
         self.dolly: Callable[[float], hal.CameraPose] | None = None
         self._from_board = bytearray()
         self._pack_wh = 0.0
@@ -251,8 +252,10 @@ class MockStaff:
         if picture is None or picture.black:
             return
         optics, place, proj = self.truth.at(self.true_pose()), self.pose(t), self.truth.proj
-        for index, light in enumerate(picture.light):
-            if light <= 0.0:
+        some = max(1, len(picture.light) // 600)  # of a finely divided picture, other places every time
+        self._first = (self._first + 1) % some
+        for index in range(self._first, len(picture.light), some):
+            if picture.light[index] <= 0:
                 continue
             i, j = index % picture.cols, index // picture.cols
             ray = optics.trace((i + 0.5) * proj.width / picture.cols, (j + 0.5) * proj.height / picture.rows)

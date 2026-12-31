@@ -7,8 +7,9 @@ puts it in order and keeps the state between frames.
 The last step is always the mask. Nothing is lit unless a mask was computed for this very frame, from a camera picture
 that is fresh enough. When in doubt the frame is black.
 
-This is a reference. Python draws no pixels and is too slow for 60 pictures a second with the full grid. The program in
-``runtime/picture`` does the same sums for every pixel on a graphics unit, from the ``Order`` that comes with each list.
+Python draws no pixels. ``runtime/picture`` does, on a graphics unit, from the ``Order`` that comes with each list. The
+tiles in the list are the same picture in coarse: a reference, and something for people to look at. They take most of
+the time, 25 ms while the mirror turns. With ``tiles`` off a picture takes about one.
 """
 from __future__ import annotations
 
@@ -171,7 +172,7 @@ class DrawList:
     reason: str
     cols: int = 0
     rows: int = 0
-    light: tuple[float, ...] = ()  # for each tile, 0 to 1, after the mask
+    light: Sequence[float] = ()  # for each tile, 0 is dark, after the mask
     layer: tuple[int, ...] = ()  # for each tile, an index into ``layers``, or -1 for no picture
     depth: tuple[float, ...] = ()  # share of the scene's depth in this tile
     detail: tuple[float, ...] = ()  # 1 where it matters, less in camera mode's outer picture and beside a sharp part
@@ -232,6 +233,7 @@ class Engine:
         self.may_show = False  # this engine's own verdict on the last picture, whatever else keeps it dark
         self.why = ""  # and its reason, if it says no
         self.brightness = 1.0
+        self.tiles = True  # work out the tiles of every picture. Shaders do not need them, and they take most time
         self.sharp_part = SharpPart(delay + RING_DELAY)
         self.sharp: Sharp | None = None  # in the last picture
         self._steady: dict[int, Vec] = {}
@@ -284,15 +286,25 @@ class Engine:
         return tuple(found)
 
     # --- the raster's rays ---------------------------------------------------------------------------------------
-    def rays(self, turned: hal.Turned) -> tuple[Optics, list]:
-        """Where each tile's middle leaves the mirror, in the staff's frame. Kept until the mirror moves."""
+    def optics(self, turned: hal.Turned) -> Optics:
+        """The staff with its mirror as reported. Kept until the mirror moves."""
         key = (turned.azimuth, turned.elevation, self.staff)
         if self._rays[0] != key:
-            optics, p = self.staff.at(aim(turned.azimuth, turned.elevation)), self.staff.proj
+            self._rays = (key, self.staff.at(aim(turned.azimuth, turned.elevation)), [])
+        return self._rays[1]
+
+    def rays(self, turned: hal.Turned) -> tuple[Optics, list]:
+        """Where each tile's middle leaves the mirror, in the staff's frame."""
+        return self.optics(turned), self._tile_rays()
+
+    def _tile_rays(self) -> list:
+        key, optics, out = self._rays
+        if optics is not None and not out:
+            p = optics.proj
             out = [optics.trace((i + 0.5) * p.width / self.cols, (j + 0.5) * p.height / self.rows)
                    for j in range(self.rows) for i in range(self.cols)]
             self._rays = (key, optics, out)
-        return self._rays[1], self._rays[2]
+        return out
 
     def mask(self, place: Rigid, optics: Optics, rays: Sequence, zones: Sequence[Zone]) -> list[bool]:
         """True where a tile must stay dark. The same sums as sim.interlock.blank_mask, on rays already traced."""
@@ -450,7 +462,7 @@ class Engine:
         if self.vision.state in (State.OFF, State.FAULT):
             self.vision.arm()  # this layer never latches; the interlock board does
         order = self.vision.update(Inputs(now, captured, found, turned.rate, math.hypot(*lean), nearest, temperature))
-        optics, rays = self.rays(turned)
+        optics = self.optics(turned)
         place = self.place(self.delay)
         self.strip = self.edges(place, optics, order.zones)
         # Without the strip the board would take the scan for lost, and wait for somebody to turn the key.
@@ -467,25 +479,37 @@ class Engine:
                 self.masks += 1
                 picture = replace(picture, mask_number=self.masks)
         else:
-            dark = self.mask(place, optics, rays, order.zones)
-            layers, layer, depth, detail, light = self.plan(place, rays)
-            lit = tuple(0.0 if hidden else shine for hidden, shine in zip(dark, light))
             if look is not None:
                 self.masks += 1
-            aimed = sum(r is not None for r in rays) or 1
-            hidden = sum(d for d, r in zip(dark, rays) if r is not None) / aimed
-            picture = DrawList(self.number, now, False, "", self.cols, self.rows, lit, tuple(layer), tuple(depth),
-                               tuple(detail), layers, optics.matrix(place), True, self.strip, self.masks, captured,
-                               hidden, pixels)
+            picture = DrawList(self.number, now, False, "", beam=optics.matrix(place), pilot=True, strip=self.strip,
+                               mask_number=self.masks, mask_captured=captured, order=pixels)
+            if self.tiles:
+                picture = self._with_tiles(picture, pixels)
         self.last = picture
         self.clock.spent.append(time.perf_counter() - began)
         return picture
+
+    def _with_tiles(self, picture: DrawList, order: Order) -> DrawList:
+        rays = self._tile_rays()
+        dark = self.mask(order.place, order.optics, rays, order.zones)
+        layers, layer, depth, detail, light = self.plan(order.place, rays)
+        aimed = [d for d, r in zip(dark, rays) if r is not None]
+        return replace(picture, cols=self.cols, rows=self.rows, layers=layers, layer=tuple(layer), depth=tuple(depth),
+                       light=tuple(0.0 if hidden else shine for hidden, shine in zip(dark, light)),
+                       detail=tuple(detail), masked=sum(aimed) / max(1, len(aimed)))
+
+    def tiled(self) -> DrawList | None:
+        """The last picture with its tiles, for people to look at. Worked out only now if pictures are made without."""
+        p = self.last
+        if p is not None and p.order is not None and not p.black and not p.cols:
+            self.last = p = self._with_tiles(p, p.order)
+        return p
 
     # --- for people to look at --------------------------------------------------------------------------------------
     def lands(self) -> list[tuple[str, Vec] | None]:
         """Where the middle of each tile meets the room, as the staff stands now. None where it meets nothing."""
         place, out = self.place(), []
-        for ray in self._rays[2]:
+        for ray in self._tile_rays():
             hit = self.room.hit(place.point(ray[0]), place.dir(ray[1])) if ray else None
             out.append((hit[0].name, hit[1]) if hit else None)
         return out
@@ -518,7 +542,7 @@ class Engine:
 
     def shares(self) -> dict[str, float]:
         """Share of the raster drawn for each viewer in the last picture."""
-        p = self.last
+        p = self.tiled()
         out: dict[str, float] = {}
         if p is None or p.black:
             return out

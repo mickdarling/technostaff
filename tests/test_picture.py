@@ -287,6 +287,39 @@ def test_the_light_does_not_come_on_for_a_picture_that_would_light_a_head():
     assert r.run_until(lambda: r.lit, 3.0), "and comes on by itself once the pictures are right"
 
 
+def test_without_tiles_a_picture_is_the_same_and_little_work():
+    e, slim = engine(), engine()
+    slim.tiles = False
+    p, q = run(e, ALICE, (0.5, 2.0, 1.6)), run(slim, ALICE, (0.5, 2.0, 1.6))
+    assert not q.black and q.light == () and q.cols == 0 and q.beam == p.beam and q.strip == p.strip
+    assert replace(q.order, optics=None, place=None) == replace(p.order, optics=None, place=None)
+    assert (q.order.place.R, q.order.place.t) == (p.order.place.R, p.order.place.t)
+    later = slim.tiled()
+    assert replace(later, order=None) == replace(p, order=None) and slim.tiled() is later
+    traced = 0
+    trace = type(STAFF.at(aim(0.0, 0.0))).trace
+
+    def counted(*args):
+        nonlocal traced
+        traced += 1
+        return trace(*args)
+
+    with mock.patch.object(type(p.order.optics), "trace", counted):
+        for k in range(10):
+            slim.frame(1.0 + k / 60, hal.Turned(1.5 + 0.004 * k, 0.0, 0.2, True), look=seen(ALICE, at=0.97 + k / 60))
+    assert traced <= 10 * 2 * slim.rows, "only the two ends of each row, for the strip"
+
+
+def test_the_screens_operator_still_sees_the_tiles():
+    s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
+    with_tiles = r.telemetry()["picture"]
+    with_screen(s, Pretend())
+    r.run_for(0.3)
+    assert not r.engine.tiles and r.engine.last.light == ()
+    got = r.telemetry()["picture"]
+    assert got["shares"].keys() == with_tiles["shares"].keys() and got["layers"][0]["surface"] == "north"
+
+
 def test_a_card_that_breaks_puts_out_the_light_in_good_order():
     s, r = lit([standing("A", -1.0, -0.5, looks_at=(0.0, 2.8, 1.5))])
     painter = with_screen(s, Pretend()).painter
@@ -560,7 +593,25 @@ def test_a_whole_staff_runs_on_drawn_pictures():
     s.board.key = "arm"
     assert r.run_until(lambda: r.lit, 4.0), r.why_dark()
     r.run_for(1.5)
-    assert screen.refused == 0 and r.status.fault == "NONE" and s.closest > 0.05
+    assert screen.refused == 0 and r.status.fault == "NONE"
+    assert s.closest > 0.05 and s.checked_rays > 1e4, "measured on the light that was really drawn"
+
+
+@needs_card
+def test_the_judge_would_see_a_head_that_the_drawing_missed():
+    """With the second look switched off as well, or it would never come to that."""
+    s, r = lit([standing("A", 0.4, 2.0)])
+    with_screen(s, painter())
+    r.run_for(0.2)
+    pack, nearest = numbers.pack, []
+    for missing in ({"zones": ()}, {"zones": (), "spots": ()}):
+        s.closest = math.inf
+        with mock.patch.object(numbers, "pack", lambda o, *rest, m=missing: pack(replace(o, **m), *rest)):
+            with mock.patch.object(proof, "wrong", lambda *a: ""):
+                r.run_for(0.3)
+        nearest.append(s.closest)
+    assert nearest[0] > 0.05, "the camera in the beam still sees the eyes"
+    assert nearest[1] < 0.0
 
 
 @needs_card

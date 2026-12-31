@@ -46,8 +46,9 @@ projector does not turn.
 
 - **It is not the safety system.** The filter keeps the light within Class 2, by calculation until someone measures it. The
   interlock board cuts the laser. The masks here keep light out of people's eyes for comfort, and as a second line.
-- **It is not fast enough for the real staff.** Python takes about 25 ms for one picture on a laptop's slow cores, and a
-  picture is due every 16.7 ms. Most of that goes into tiles that the shaders in `picture/` do not need.
+- **Nobody knows yet whether it is fast enough for the real staff.** A picture is due every 16.7 ms. With the shaders in
+  `picture/`, Python needs 1 to 2 ms for it on a fast laptop, also while the mirror turns. The staff's computer is several
+  times slower. Without the shaders the engine works out coarse tiles as well, and that takes up to 25 ms.
 - **One loop here, three programs there.** Linux may pause any program for longer than the 15 ms that the board waits. So
   the answer to the board has [a program of its own](heartbeat_c/main.c) with real-time priority. In the simulation it
   carries the light through a pause of 40 ms that would otherwise cut the laser. On the staff's computer it has never run;
@@ -71,6 +72,7 @@ that, four shaders draw:
 Then the processor looks at the small copy. It puts every head into the picture by another way of calculating, and if
 anything is lit there, the picture stays black. The same happens if the strip is missing, if a step did not run, or if the
 graphics driver fails. The board is told, so the laser goes off without a fault and comes back once the pictures are right.
+In the simulation the judge follows the light of the cells that were really drawn.
 
 **What has been checked.** The scene agrees with a reference that follows each ray over the mirror, pixel for pixel and
 within half a pixel at edges, on 15 made-up and 8 recorded poses. The mask agrees with the engine's own. Leaving out a

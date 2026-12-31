@@ -163,7 +163,7 @@ class Console:
 
     def _tiles(self) -> dict[str, Any] | None:
         """Who owns each tile of the picture: a digit for a view, "." plain light, "#" kept dark, " " nothing there."""
-        p = self.run.engine.last
+        p = self.run.engine.tiled()
         if p is None or p.black:
             return None
         names: list[str] = []

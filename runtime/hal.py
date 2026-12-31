@@ -81,7 +81,8 @@ class Clock(Protocol):
 class ProjectorOut(Protocol):
     """The video output. ``show`` hands over the next frame; light follows a frame or two later.
 
-    An output that draws the pixels looks at them first. If they are wrong it shows black and says why.
+    An output that draws the pixels looks at them first. If they are wrong it shows black and says why. It has a mark
+    ``draws = True``, and then the engine leaves out the tiles.
     """
 
     def show(self, picture: DrawList) -> str | None: ...

@@ -138,6 +138,7 @@ class Runtime:
         d, s, e = self.devices, self.status, self.engine
         e.asked_dark = self._want_dark() or ("" if s and s.outs["light_ok"] else "interlock")
         e.brightness = self.power.orders.brightness
+        e.tiles = not getattr(d.projector, "draws", False)
         motion = d.motion.read()
         self.motion_count += len(motion)
         turned = d.gimbal.read()
@@ -259,7 +260,7 @@ class Runtime:
 
     def telemetry(self) -> dict:
         """Everything a screen needs, as plain JSON types."""
-        now, s, e, p = self.devices.clock.now(), self.status, self.engine, self.engine.last
+        now, s, e, p = self.devices.clock.now(), self.status, self.engine, self.engine.tiled()
         lean, turned = e.lean(), self.devices.gimbal.read()
         spent = sorted(e.clock.spent)
         margin = EXPOSURE_SHARE * (p is not None and not p.black)
