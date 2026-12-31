@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from runtime import edge_strip, firmware, hal
+from runtime import edge_strip, firmware
 from runtime.edge_strip import ACTIVE_MS, FRAME_MS, LEFT, NONE, RIGHT
 from runtime.mock import standing, walking
 from runtime.projection_engine import Surface
