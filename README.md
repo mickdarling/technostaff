@@ -3,6 +3,8 @@
 Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-contained, battery-powered **focus-free laser projection-mapping staff** that houses power and compute inside the shaft, steers an eye-level laser beam 360° from the staff crown/finial, and uses co-linear + 360° vision to map the surrounding room and conjure calibrated real-time projections on any wall, ceiling, or object around the wielder.
 
 > **Status:** Personal R&D & prototyping (isolated from Dollhouse business work).
+>
+> **How this is built:** Claude Opus is doing all of the actual engineering, CAD, firmware, simulation, and rendering work here while I (Mick) provide creative direction, constraints, and design critiques. When I reviewed the first generation of CAD renders, I wasn't happy with the plain "metal tube" look or the bulky Gen 2 triple-projector stack — so I sent Claude back with a full round of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes ([#75](https://github.com/mickdarling/technostaff/issues/75)–[#81](https://github.com/mickdarling/technostaff/issues/81)) that are actively being built right now.
 
 ## Core Concept
 - **Techno-Mage staff form factor:** Batteries and onboard computer(s) packaged inside the staff shaft (carried anywhere in a room; it stands and charges in a separate dock at home).
