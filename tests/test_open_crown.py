@@ -231,7 +231,7 @@ def test_page_quotes_the_model():
         f"a black bar {bars[0]:.0f} to {bars[1]:.0f} cm wide on a wall 3 m off",
         f"picture is {up['0']:.0f}°, as today. On the side walls it is {up['90']:.0f}°: "
         f"{metres['90']:.1f} m wide at 3 m and not {metres['0']:.1f} m",
-        f"With {1e3 * frame['sensors_kg']:.0f} g of sensors on it, its slowest shake is at {frame['twist_hz']:.0f} Hz",
+        f"With {1e3 * frame['sensors_kg']:.0f} g of sensors on it, its slowest shake",  # tests/test_crown_grip.py
         f"{free['0']:g}° each way in front and behind, {free['90']:.0f}° on the side walls",
         f"{2 * GEN1.fin.cover + GEN1.fin.thick:g} mm over all",
         f"{knife['thick_mm']:.1f} mm in the middle, it loses {100 * knife['lost']:.1f}% and not {100 * lost:.1f}%",

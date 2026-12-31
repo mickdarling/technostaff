@@ -21,7 +21,7 @@ Only for the live demo. The staff's own programs, the simulations and the tests 
 | Package | Version | Licence | For | Needed? |
 |---|---|---|---|---|
 | [opencv-contrib-python](https://pypi.org/project/opencv-contrib-python/) | 5.1.0.95 | Apache-2.0; its packaging MIT | Camera, window, face finder, tags | Yes, `requirements-live.txt` |
-| [numpy](https://pypi.org/project/numpy/) | 2.4.6 | BSD-3-Clause | OpenCV and quick drawing | Yes, `requirements-live.txt` |
+| [numpy](https://pypi.org/project/numpy/) | 2.4.6 | BSD-3-Clause | OpenCV, quick drawing, and `cad/crown_grip.py` | Yes, `requirements-live.txt` |
 | [mediapipe](https://pypi.org/project/mediapipe/) | 1.5.0 | Apache-2.0 | Irises, close to the camera | No, `requirements-faces.txt` |
 | [open3d](https://github.com/isl-org/Open3D) | 0.20.0 | MIT | Tidying a scanned mesh | No, `requirements-scan.txt` |
 | [pyrealsense2](https://github.com/realsenseai/librealsense) | 2.59.2.11152 | Apache-2.0 | Two-lens eye camera | No, `requirements-stereo.txt` |

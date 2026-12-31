@@ -382,7 +382,10 @@ HEAD_FALLS = 6.7  # m/s, when the staff tips over: docs/LEGLESS_STAFF.md
 
 @dataclass(frozen=True)
 class Frame:
-    """The fins as posts, held rigidly at both ends, with a stiff deck on top. Newtons, millimetres, kilograms."""
+    """The fins as posts, held rigidly at both ends, with a stiff deck on top. Newtons, millimetres, kilograms.
+
+    Plastic does not hold them rigidly: ``cad.crown_grip`` works out what that costs.
+    """
 
     crown: Crown = GEN1
     load: float = sum(DECK.values()) + SENSORS

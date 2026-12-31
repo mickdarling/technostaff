@@ -72,7 +72,7 @@ def test_only_the_adapters_load_other_peoples_code():
     """Outside them, the drawing code may use NumPy and OpenCV's warping, and only if they are there."""
     foreign = re.compile(r"^\s*(?:import|from)\s+(cv2|mediapipe|open3d|numpy|pyrealsense2|moderngl)\b", re.M)
     users = {}
-    for folder in ("mapping", "demos", "runtime", "mindscope", "procurement", "sim"):
+    for folder in ("mapping", "demos", "runtime", "mindscope", "procurement", "sim", "cad"):
         for path in (ROOT / folder).rglob("*.py"):
             for package in foreign.findall(path.read_text()):
                 users.setdefault(package, set()).add(str(path.relative_to(ROOT)))
@@ -81,7 +81,9 @@ def test_only_the_adapters_load_other_peoples_code():
     assert not outside.get("pyrealsense2") and not users.get("moderngl")  # that one is loaded by name, in one place
     assert [str(p.relative_to(ROOT)) for p in (ROOT / "mapping").rglob("*.py") if '"moderngl"' in p.read_text()] == [
         "mapping/adapters/graphics_card.py"]
-    assert outside.get("cv2", set()) | outside.get("numpy", set()) <= {"mapping/raster.py"}
+    assert outside.get("cv2", set()) | outside.get("numpy", set()) <= {
+        "mapping/raster.py", "cad/crown_grip.py",  # the second is run by hand, and its results are kept
+        "cad/render_walkthrough.py"}  # runs inside Blender, which brings its own
 
 
 def test_the_osc_table_lists_what_is_sent():

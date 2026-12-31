@@ -8,7 +8,7 @@
 - **Four fins suit a room with four walls.** Set toward the corners of the room, they leave the middle of every wall clear. With three, one wall is always spoiled.
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
-- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at 45 Hz. The staff itself rings at about 8 Hz.
+- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 28 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
 - **It costs no weight and no money.** The parts are drawn: the new head weighs 1,241 g and today's 1,287 g, for $491 against $523. Only 160 g turn, not 949 g.
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
@@ -89,6 +89,20 @@ A picture that sweeps round the room will show each bar as it passes.
 - **The shop's sheet will do.** [SendCutSend](https://sendcutsend.com/stainless-steel) has no 2.0 mm. Its nearest is .074 in, 1.88 mm: that loses 4.1%, twists at 41 Hz and bends for good at about 95 N. Order that one.
 - **Do not lift the staff by the crown.** A fin starts to bend for good at about 108 N on its middle, a firm grab.
 - **It will not survive a fall.** The head lands at 6.7 m/s with about 170 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
+
+**The ears are nylon, and they give.** The table above takes both ends of a fin as rigid. [`cad/crown_grip.py`](../cad/crown_grip.py) cuts neck and hub into 290,000 small cubes, works out how much each end of a fin can move, and puts fins and deck on top:
+
+| Neck and hub | Deck twists at, Hz | Deck sways at, Hz |
+|---|---|---|
+| Rigid, as in the table above | 45 | 144 |
+| Nylon, fins of 2 mm | 33 | 28 |
+| Nylon, as ordered, fins of 1.88 mm | 31 | 28 |
+| Neck and hub of aluminium | 44 | 88 |
+
+- **Order nylon.** The slowest shake falls to 28 Hz, and it is a sway, for the neck's wall gives where the ears pull on it. That is still over three times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.1 mrad: under a millimetre on a wall 3 m away.
+- **If pictures from the deck shake all the same,** aluminium for the neck alone gives 35 Hz, for the hub alone 34, for both 44.
+- **Taken, not known:** nylon as stiff as 1.7 GPa, an estimate for sintered PA12. It softens when warm and creeps under a steady load. The fins are held at their screws only, the deck itself is rigid, and 300 g stand on it.
+- To try it: `python3 -m cad.crown_grip`, a few minutes, with numpy.
 
 ---
 
@@ -229,7 +243,7 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 - **Nothing collides:** every pair of parts was tried, with the mirror at five tilts and six turns.
 - **The cameras in the collar see as much as today.** The feet of the fins slope upward, out of their view.
-- **Not checked by any model:** how stiff the plastic ears are that hold the fins. The figures in section 2 take both ends as rigid. If the deck shakes, make neck and hub from aluminium.
+- **The plastic ears give a little.** [Section 2](#2-what-a-fin-looks-like) has the sums. Not checked: how strong they are, and what warmth and time do to them.
 
 ---
 

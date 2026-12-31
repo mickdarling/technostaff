@@ -105,7 +105,7 @@ jobs:
           tests/test_stereo.py tests/test_shared_wall.py tests/test_mirror_calibration.py tests/test_adapters.py
           tests/test_dynamixel.py tests/test_two_projectors.py
           tests/test_mapping.py tests/test_structured_light_live.py tests/test_demo_rig.py tests/test_living_room_demo.py
-          tests/test_quickstart.py tests/test_graphics_card.py
+          tests/test_quickstart.py tests/test_graphics_card.py tests/test_crown_grip.py
 
   cad:
     name: ${{ matrix.part }}

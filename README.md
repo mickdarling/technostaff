@@ -218,6 +218,7 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `parts.py`, `drawings.py`, `views.py`, `pictures.py` | Materials, dimensioned sheets and renders |
 | `dxf.py` | Outlines of the parts that are cut from sheet, with true arcs, for a laser or waterjet shop |
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
+| `crown_grip.py` | How much the nylon under the open crown's fins gives. Needs numpy; its results are kept |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
 | `render_walkthrough.py`, `render_spine.py`, `render_crown.py`, `render_crown_room.py`, `studio.py` | The film and the pictures of spine and open crown, drawn in Blender from the same parts |
