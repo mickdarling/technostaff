@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 
 from ..raster import Raster
@@ -15,7 +16,8 @@ from ..raster import Raster
 class Film:
     """A sink like a window: ``show`` adds one picture."""
 
-    def __init__(self, path: Path | str, width: int, height: int, rate: float = 60.0, program: str | None = None):
+    def __init__(self, path: Path | str, width: int, height: int, rate: float = 60.0, program: str | None = None,
+                 options: Sequence[str] = ("-pix_fmt", "yuv420p")):
         found = program or shutil.which("ffmpeg")
         if not found:
             raise RuntimeError("no ffmpeg on this computer. Write single pictures instead")
@@ -24,7 +26,7 @@ class Film:
         self.width, self.height, self.count = width, height, 0
         self.child = subprocess.Popen(
             [found, "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
-             "-r", str(rate), "-i", "-", "-an", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)],
+             "-r", str(rate), "-i", "-", "-an", *options, "-movflags", "+faststart", str(path)],
             stdin=subprocess.PIPE)
 
     def show(self, picture: Raster) -> None:

@@ -16,11 +16,12 @@ stereo = ["numpy==2.4.6", "opencv-contrib-python==5.1.0.95", "pyrealsense2==2.59
 
 [tool.setuptools]
 packages = ["sim", "cad", "hardware", "hardware.electrical", "hardware.pcb", "runtime", "runtime.picture", "mindscope", "manufacturing",
-            "procurement", "mapping", "mapping.adapters", "demos"]
+            "procurement", "mapping", "mapping.adapters", "demos", "demos.showcase"]
 
 [tool.setuptools.package-data]
 mindscope = ["static/*"]
 "runtime.picture" = ["*.glsl"]
+"demos.showcase" = ["*.glsl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
