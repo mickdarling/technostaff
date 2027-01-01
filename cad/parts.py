@@ -110,6 +110,11 @@ def at(r: float, degrees: float, z: float) -> tuple:
     return (r * math.cos(math.radians(degrees)), r * math.sin(math.radians(degrees)), z)
 
 
+def beside(r: float, y: float) -> float:
+    """How far out a round wall is, ``y`` beside its middle."""
+    return math.sqrt(r * r - y * y)
+
+
 # --- a. crown and pan stage ------------------------------------------------------------
 
 def _crown_shell(p):
@@ -818,7 +823,7 @@ def _crown_neck(p):
             Dim("right", (0, -low + 0.6, 0), (0, low - 0.6, 0), "h", "bottom", "Ø{}"),
             Hole("right", (out, 0, p.lid_screw), 5.0, (34, 16), "4 × Ø2.7, countersunk, lid"),
             Note("right", at(low, 22.5, p.tof_z - p.pan_z - 7), (40, -10), "8 cones Ø6 to Ø15, distance sensors"),
-            Note("right", (p.vent_head, p.oc_vent_y[1], p.oc_vent_z[0] - 8), (40, -6),
+            Note("right", (beside(out - p.thin, p.oc_vent_y[1]), p.oc_vent_y[1], p.oc_vent_z[0] - 8), (40, -6),
                  "air: 2 × 12.2 × 30, and low behind"),
         ),
         notes=(f"Four pairs of ears at 45°, {p.ear:g} wide, {p.ear_t:g} thick, {2 * p.gap:g} apart, {2 * ear:g} "
@@ -832,16 +837,17 @@ def _crown_neck(p):
 
 
 def _crown_vent(p):
-    y, z, out = p.oc_vent_y, p.oc_vent_h / 2, p.oc_neck_od / 2
+    y, z, out = (p.oc_vent_y[0] + p.free, p.oc_vent_y[1] - p.free), p.oc_vent_h / 2 - p.free, p.oc_neck_od / 2 - 0.1
+    near, far = beside(out, y[0]), beside(out, y[1])
     return Sheet(
         views=(("right", "left", "iso"), ("A", "top")), cuts={"A": ("y", 0.5 * (p.way_y[0] + p.way_y[1]))},
         marks=(
-            Dim("right", (out, y[0] + p.free, z), (out, y[1] - p.free, z), "h", "top", "2 × {}"),
-            Dim("right", (out, y[1], -z + p.free), (out, y[1], z - p.free), "v", "right"),
+            Dim("right", (near, y[0], z), (far, y[1], z), "h", "top", "2 × {}"),
+            Dim("right", (far, y[1], -z), (far, y[1], z), "v", "right"),
             Hole("left", (p.face, p.fan_hole / 2, p.fan_hole / 2), 2.05, (30, 12), "4 × Ø2.05 × 7, fan, 24 apart"),
             Dim("left", (p.face, -p.half, -p.high), (p.face, p.half, -p.high), "h", "bottom"),
             Dim("left", (p.face, p.half, -p.high), (p.face, p.half, p.high), "v", "left"),
-            Dim("A", (p.face, 0, p.high), (out - 0.1, 0, p.high), "h", "top"),
+            Dim("top", (p.face, -p.half, p.high), (near, -y[0], z), "h", "bottom"),
         ),
         notes=(f"Ten channels, {p.way_h:g} high and {p.way_y[1] - p.way_y[0]:g} wide, up and down again at 45°. "
                "Hold the print against a lamp: nothing may be seen through it.",
@@ -879,7 +885,7 @@ def _crown_cradle(p):
         marks=(
             Dim("top", (0, -r, -1), (0, r, -1), "v", "left", "Ø{} +0/-0.1"),
             Hole("top", at(34, 160, 0), 6.4, (-30, 26), "4 × Ø3.4, countersunk"),
-            Hole("top", (24, -24, 0), 2.5, (30, -12), "2 × M3 tapped, shelf"),
+            Hole("top", (*p.oc_shelf_screw[:2], 0), 2.5, (30, -12), "2 × M3 tapped, shelf"),
             Hole("top", (-17, -13.5, 0), 2.5, (-34, -30), "2 × M3 tapped, 27 apart, head board"),
             Dim("right", (f + p.depth, p.near, 0), (f + p.depth, p.far, 0), "h", "bottom", "{} +0.1/0"),
             Dim("right", (r, 0, -p.base_t), (f, 0, p.wall_h), "v", "right"),
