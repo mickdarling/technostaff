@@ -55,9 +55,10 @@ It is a safety part: no light may leave it except through the glass. Dyed nylon 
 
 ## The crown that stands still
 
-An option. Seven other prints take the place of the shroud, the bearing cap, the pan housing, the mirror carrier, both yoke arms and the camera bracket. The filter holder is still needed on the bench. Position, inserts and reaming: [`crown_print_schedule.csv`](crown_print_schedule.csv). What to order: [the crown's sheets](../procurement/orders/crown/README.md).
+An option. Seven other prints take the place of the shroud, the bearing cap, the pan housing, the mirror carrier, both yoke arms and the camera bracket. Six are plastic and one, the neck, is aluminium. The filter holder is still needed on the bench. Position, inserts and reaming: [`crown_print_schedule.csv`](crown_print_schedule.csv). What to order: [the crown's sheets](../procurement/orders/crown/README.md).
 
-- **Neck and hub carry the deck.** They are nylon, and no model here has checked how much their ears give. If the deck shakes, have them machined.
+- **The neck is printed in metal,** because it has to take the projector's heat away ([why](../docs/UNIFIED_FIN_CROWN_THERMAL.md)). Choose 6061 and not AlSi10Mg if the shop has both: it conducts better. Threads are not printed. Tap sixteen M3 by hand, and bore the inside true.
+- **Neck and hub carry the deck.** The hub is nylon and gives a little: [how much](../docs/OPEN_CROWN.md#2-what-a-fin-looks-like). If the deck shakes, have it machined.
 - **The lid is a safety part,** like the filter holder: black ASA, solid, checked with a lamp.
 
 ## Not verified

@@ -1,4 +1,4 @@
-"""How much plastic gives under the open crown's fins: the solver against theory, and what the page says about it."""
+"""How much neck and hub give under the open crown's fins: the solver against theory, and what the page says."""
 
 import json
 import math
@@ -43,10 +43,9 @@ def test_saved_notes_follow_from_the_saved_solutions(np):
 
 
 def test_softer_ends_make_lower_notes():
-    twist = {k: v["twist_hz"] for k, v in SAVED.items() if "twist_hz" in v}
-    assert twist["nylon"] < twist["nylon neck, metal hub"] < twist["both metal"] < twist["rigid ends"]
-    assert twist["nylon"] < twist["metal neck, nylon hub"] < twist["both metal"]
-    assert twist["nylon, 1.88 mm fins"] < twist["nylon"]
+    for note in ("twist_hz", "sway_hz"):
+        got = {k: v[note] for k, v in SAVED.items() if note in v}
+        assert got["as ordered, 1.88 mm fins"] < got["metal neck, nylon hub"] < got["both metal"] < got["rigid ends"]
 
 
 def test_the_load_hangs_level_with_the_hub():
@@ -57,21 +56,19 @@ def test_the_load_hangs_level_with_the_hub():
     assert weights.pieces({"id": "crown_fin"}) + weights.pieces({"id": "crown_cable_fin"}) == GEN1.fins
 
 
-def test_page_says_what_plastic_costs():
-    soft, sold, metal = (SAVED[k] for k in ("nylon", "nylon, 1.88 mm fins", "both metal"))
+def test_page_says_what_soft_ends_cost():
+    soft, sold, metal = (SAVED[k] for k in ("metal neck, nylon hub", "as ordered, 1.88 mm fins", "both metal"))
     lowest = min(sold["twist_hz"], sold["sway_hz"])
-    assert lowest > 2.9 * STAFF_HZ
-    for text in (f"| Nylon, as ordered, fins of 1.88 mm | {sold['twist_hz']:.0f} | {sold['sway_hz']:.0f} |",
-                 f"| Nylon, fins of 2 mm | {soft['twist_hz']:.0f} | {soft['sway_hz']:.0f} |",
-                 f"| Neck and hub of aluminium | {metal['twist_hz']:.0f} | {metal['sway_hz']:.0f} |",
+    assert 3.7 * STAFF_HZ < lowest < 4 * STAFF_HZ and lowest == sold["twist_hz"]
+    for text in (f"| The same, as ordered, fins of 1.88 mm | {sold['twist_hz']:.0f} | {sold['sway_hz']:.0f} |",
+                 f"| Aluminium neck, nylon hub, fins of 2 mm | {soft['twist_hz']:.0f} | {soft['sway_hz']:.0f} |",
+                 f"| Both of aluminium | {metal['twist_hz']:.0f} | {metal['sway_hz']:.0f} |",
                  f"its slowest shake is at about {lowest:.0f} Hz", f"The slowest shake falls to {lowest:.0f} Hz",
-                 f"tips the mirror by {sold['lean_mrad']:.1f} mrad"):
+                 f"tips the mirror by {sold['lean_mrad']:.2f} mrad"):
         assert text in PAGE, text
-    alone = [min(SAVED[k]["twist_hz"], SAVED[k]["sway_hz"])
-             for k in ("metal neck, nylon hub", "nylon neck, metal hub", "both metal")]
-    assert "for the neck alone gives {:.0f} Hz, for the hub alone {:.0f}, for both {:.0f}".format(*alone) in PAGE
+    assert f"aluminium for the hub too gives {min(metal['twist_hz'], metal['sway_hz']):.0f} Hz" in PAGE
     # The picture moves by twice the tilt, and with the mirror itself.
-    assert 3000 * 2e-3 * sold["lean_mrad"] + sold["lean_mm"] < 1.0
+    assert 3000 * 2e-3 * sold["lean_mrad"] + sold["lean_mm"] < 0.1
     assert sold["lean_mm"] < 0.1 and grip.LEAN == 12.0
 
 

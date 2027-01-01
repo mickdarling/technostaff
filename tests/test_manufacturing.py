@@ -60,7 +60,7 @@ def test_every_fabricated_part_is_in_one_schedule():
     for name in cnc | crown_cnc:
         assert BY_NAME[name].process != "print", name
     for name in prints | crown_prints:
-        assert BY_NAME[name].process == "print", name
+        assert BY_NAME[name].process == ("melt" if name == "crown_neck" else "print"), name
 
 
 def test_rows_point_at_files_that_exist():
@@ -162,9 +162,11 @@ def test_the_crown_is_made_as_it_is_drawn():
     for s in fasteners.CROWN_SCREWS[1:]:  # the first step goes into the camera ring's own inserts
         into[s.into, s.size.split()[0]] = into.get((s.into, s.size.split()[0]), 0) + fasteners.count(s, d)
     inserts = {q.part: int(q.insert.split()[0]) for q in CROWN_PRINTED if q.insert != "none"}
-    assert inserts == {"crown_neck": 16, "crown_hub": 8} and sum(inserts.values()) == into["heat-set insert", "M3"]
+    assert inserts == {"crown_hub": 8} and into["heat-set insert", "M3"] == 8
+    neck = CROWN_PRINTED[0]
+    assert neck.part == "crown_neck" and "printed in metal" in neck.process and "tap 16 × M3" in neck.ream
     assert "4 × M2.5" in cradle.threads and into["tapped 6061", "M2.5"] == 4
-    assert "4 × M3" in cradle.threads and "16 × M3" in deck.threads and into["tapped 6061", "M3"] == 4 + 4
+    assert "4 × M3" in cradle.threads and "16 × M3" in deck.threads and into["tapped 6061", "M3"] == 4 + 4 + 16
     flange, wall = cradle.features[3], cradle.features[2]
     assert flange.high == pytest.approx(MANIFEST["crown_cradle"]["size_mm"][0])
     assert wall.low == pytest.approx(D["mod_wid"] + 0.2)  # the projector slides in between

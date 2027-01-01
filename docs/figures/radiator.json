@@ -719,6 +719,10 @@
     "smooth at the tip": {
       "formula": 4.456,
       "airflow": 4.588
+    },
+    "neck ribs": {
+      "formula": 3.274,
+      "airflow": 3.576
     }
   },
   "published": {

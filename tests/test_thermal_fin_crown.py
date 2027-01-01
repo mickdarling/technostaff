@@ -1,0 +1,155 @@
+"""Heat of the staff with the open crown: the sums add up, the drawing has the same ribs, and the page quotes them."""
+
+import json
+import math
+import re
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from cad.parts import solid, values
+from runtime.thermal_power import LIMITS
+from sim import airflow, thermal
+from sim import thermal_fin_crown as heat
+from sim.thermal_fin_crown_figures import TABLES
+from sim.trades import LOADS_W
+
+ROOT = Path(__file__).resolve().parent.parent
+SAVED = json.loads((ROOT / "docs/figures/crown_heat.json").read_text(encoding="utf-8"))
+PAGE = (ROOT / "docs/UNIFIED_FIN_CROWN_THERMAL.md").read_text(encoding="utf-8")
+PLAIN = re.sub(r"[*`]", "", PAGE)
+
+
+# --- the model --------------------------------------------------------------------------------------------------
+
+def test_every_load_stands_somewhere_and_once():
+    names = [name for group in heat.PLACES.values() for name in group]
+    assert sorted(names) == sorted(LOADS_W)
+    assert sum(heat.ledger().values()) == pytest.approx((1 + heat.LOST) * sum(LOADS_W.values()))
+
+
+def test_elimination_solves_a_small_set_of_equations():
+    assert heat.solve([[4.0, 1.0], [1.0, 3.0]], [1.0, 2.0]) == pytest.approx([1 / 11, 7 / 11])
+
+
+@pytest.mark.parametrize("key", ["nylon", "metal", "ribs"])
+def test_what_goes_in_comes_out(key):
+    """Without warm air from below: the wall's share of the heat, and a small rest through the lid."""
+    got = heat.settled(heat.NECKS[key], draught=0.0)
+    wall = got["sheds_W_per_K"] * 0.5 * (got["wall_K"] + got["lower_wall_K"])
+    lid = heat.PROJECTOR + heat.LOWER_W - wall
+    assert 0.1 < lid / got["cradle_K"] / heat.LID < 9.0, "W/K for each m2 of lid, less than bare metal would pass"
+
+
+def test_better_necks_are_cooler():
+    air = [heat.settled(heat.NECKS[k])["air_K"] for k in ("nylon", "nylon_fan", "metal", "ribs_8", "ribs", "ribs_24",
+                                                          "ribs_36")]
+    assert air == sorted(air, reverse=True)
+    assert heat.settled(heat.NECKS["short"])["air_K"] > heat.settled(heat.CHOSEN)["air_K"] + 2.0
+    # Plastic of the same shape as metal: what the tables blame is the plastic.
+    assert heat.settled(replace(heat.CHOSEN, conducts=heat.NYLON_K))["air_K"] > 1.6 * heat.settled(heat.CHOSEN)["air_K"]
+
+
+def test_more_heat_and_a_warmer_room_are_warmer():
+    base = heat.settled(heat.CHOSEN)
+    assert heat.settled(heat.CHOSEN, watts=heat.AT_ITS_PEAK)["air_K"] > base["air_K"] + 1.0
+    assert heat.settled(heat.CHOSEN, room=28.0)["air_C"] > base["air_C"] + 5.0
+    assert heat.settled(heat.CHOSEN, vent=heat.FAN)["air_K"] < base["air_K"] - 2.0
+    warmest = heat.warmest_room(heat.CHOSEN)
+    assert heat.settled(heat.CHOSEN, warmest)["air_C"] == pytest.approx(thermal.PROJECTOR_LIMIT, abs=0.02)
+
+
+def test_a_post_that_conducts_perfectly_would_shed_all_it_could():
+    """And one of no conductivity only what its lowest slice does."""
+    high, thick, deep = 0.151, 2e-3, 0.015
+    full = (thermal.smooth(10.0, high, 0.05) + thermal.EMISSIVITY * 5.9) * 2.0 * (deep + thick) * high
+    assert heat.post_takes(1e9, thick) == pytest.approx(full, rel=1e-3)
+    assert heat.post_takes(16.0, thick) < 0.4 * full
+    assert heat.post_takes(16.0, thick, 0.006) < heat.post_takes(16.0, thick)
+
+
+def test_ribs_against_solved_airflow():
+    """The formula was fitted to ribs on a thinner shaft. It has to hold on the neck too, and err on the warm side."""
+    got = heat.against_airflow()
+    assert airflow.cases()["neck ribs"].items() >= heat.case().items()
+    assert 0.85 < got["formula"] / got["airflow"] < 1.0
+
+
+# --- the drawing --------------------------------------------------------------------------------------------------
+
+def test_the_drawn_neck_is_the_one_in_the_sums():
+    v, ribs = values("crown_neck"), heat.RIBS
+    assert (v.ribs, v.rib_t, v.rib_out, v.rib_low) == pytest.approx(
+        (ribs.count, 1e3 * ribs.thick, 1e3 * ribs.reach, 1e3 * ribs.low))
+    assert (v.rib_knee, v.rib_swell, v.thin) == pytest.approx((1e3 * ribs.knee, ribs.swell, 1e3 * heat.CHOSEN.wall))
+    assert (v.top, v.ledge, 2 * v.outer, 2 * v.bore) == pytest.approx(
+        (1e3 * heat.HIGH, 1e3 * heat.LEDGE, 1e3 * heat.WIDE, 1e3 * heat.BORE))
+
+
+def test_ribs_measured_on_the_solid():
+    v = values("crown_neck")
+    for turn in (22.5, 67.5, 202.5):  # a post stands every 90
+        a = math.radians(v.oc_fin_a + turn)
+        edge = {}
+        for facet in solid("crown_neck").facets:
+            for x, y, z in facet.verts:
+                out, side = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
+                if abs(abs(side) - 0.5 * v.rib_t) < 1e-3 and out > v.outer + 0.5 and v.rib_low + 1 < z < v.top - 9:
+                    edge[round(z, 2)] = max(out, edge.get(round(z, 2), 0.0))
+        assert len(edge) > 8
+        for z, out in edge.items():
+            assert out < 1e3 * heat.RIBS.edge(1e-3 * z) + 0.1  # the drawn curve is twelve straight pieces
+        assert max(edge.values()) == pytest.approx(v.rib_out, abs=0.01)
+
+
+# --- the page -------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("make", TABLES, ids=lambda f: f.__name__)
+def test_tables_match_the_model(make):
+    assert "\n".join(make(SAVED)) in PAGE, f"paste the output of: python3 -m sim crownheat --tables ({make.__name__})"
+
+
+def test_saved_numbers_are_today_s():
+    fresh = heat.settled(heat.CHOSEN)
+    for key in ("air_C", "projector_C", "wall_C", "boards_K"):
+        assert SAVED["necks"]["ribs"][key] == pytest.approx(fresh[key], rel=1e-3)
+    assert SAVED["airflow"]["airflow"] == pytest.approx(heat.against_airflow()["airflow"], rel=1e-3)
+
+
+def test_prose_matches_the_model():
+    ribs, nylon, metal = (SAVED["necks"][k] for k in ("ribs", "nylon", "metal"))
+    rooms, pipes, apart = ribs["by_room"], SAVED["joined"]["pipes"], SAVED["joined"]["apart"]
+    room = thermal.ROOM
+    grams = [1e3 * thermal.AL_RHO * (n - 4) * heat.RIBS.face * heat.RIBS.thick for n in (16, 24)]
+    share = SAVED["posts"]["steel"] / SAVED["posts"]["ribs"]
+    for text in (
+            f"bake at about {nylon['air_C']:.0f} °C",
+            f"at {ribs['air_C']:.0f} °C in a room at 22 °C, and the projector's own metal at "
+            f"{ribs['projector_C']:.0f} °C",
+            f"The neck is at {ribs['wall_C']:.0f} °C to the touch",
+            f"{rooms['25']:.0f} °C at 25 °C, {rooms['28']:.0f} °C at 28 °C",
+            f"dims the picture from {LIMITS['head'].easy:.0f} °C on and stops it at {LIMITS['head'].stop:.0f} °C",
+            f"shed {100 * share:.0f}% of what the ribbed neck does",
+            f"Metal alone gains {nylon['air_C'] - metal['air_C']:.0f} degrees",
+            f"weigh {grams[1] - grams[0]:.0f} g",
+            f"The ribbed neck does {ribs['air_K']:.0f} K and {ribs['projector_K']:.0f} K",
+            f"{SAVED['fan_l_per_s']:g} L of air a second",
+            f"what today's head has, {SAVED['vented']['air_K']:.0f} K and {SAVED['vented']['projector_K']:.0f} K",
+            f"bring up {pipes['up_W']:.1f} of the computer's 13 W",
+            f"from {room + apart['collar_K']:.0f} to {room + pipes['collar_K']:.0f} °C",
+            f"to {room + pipes['air_K']:.0f} °C. The projector is the one",
+            f"takes them: {SAVED['hub']['deck_C']:.0f} °C",
+            f"about {SAVED['drift_K']:.1f} K above the room. It costs the projector "
+            f"{ribs['air_C'] - SAVED['no_warm_air']:.1f} K",
+            f"could take {SAVED['gen2_most_W']['43']:.0f} W of projector, and {SAVED['gen2_most_W']['60']:.0f} W at 60 "
+            "°C",
+            f"make {thermal.GEN2_ENGINES_W:.0f} W",
+            f"gave {SAVED['airflow']['airflow']:.1f} W/m²K",
+            f"gives {SAVED['airflow']['formula']:.1f}",
+            f"stand near {room + ribs['boards_K']:.0f} °C",
+            f"another {SAVED['peak']['ribs'] - ribs['air_C']:.1f} K warmer"):
+        assert text in PLAIN, text
+    assert heat.AL_K / heat.NYLON_K == pytest.approx(600, rel=0.1)
+    light = heat.CHOSEN.outside(13.0, room, heat.LEDGE, heat.HIGH)
+    assert 0.35 < light[1] / sum(light) < 0.6  # "about half of its heat leaves as radiation"

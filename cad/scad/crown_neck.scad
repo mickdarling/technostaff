@@ -1,5 +1,8 @@
 // Crown neck: the fixed housing under the open crown, in place of the pan stage and its bearings.
 //
+// Aluminium, printed in metal: the projector heats it from inside, and nothing but the wall takes the heat away. Ribs
+// sweep up from the collar, in line with its fins. With the four posts they make a ring of 16, and they end under the
+// light. Plastic of this shape would bake the projector: docs/UNIFIED_FIN_CROWN_THERMAL.md.
 // The projector stands inside on its cradle, whose round flange rests on the ledge. Boards go
 // in from above, below that ledge. Four pairs of ears hold the fins; beside each pair a slit lets
 // the flat cable out. The ear away from the cable is tall: it reaches as high as the light allows,
@@ -22,6 +25,50 @@ low_ear = 34;                           // heights above the fin's lowest corner
 tall_ear = 56;
 fin_screws = [12, 28, 47];              // as in crown_fin; the third has only the tall ear
 lid_screw = top - 4;
+tap = 2.5;                              // M3, cut into the metal
+thin = 2.2;                             // the wall between the ears. It stays thicker at the ears and round the rim
+ribs = 16;                              // four of these places are the posts'
+rib_t = 1.6;                            // about the least that the shop prints in aluminium
+rib_out = oc_across / 2;                // flush with the posts
+rib_low = 32;                           // above the distance sensors' view
+rib_knee = top - (rib_out - outer);     // deepest here. Above, they slope down from the rim at 45 degrees
+rib_swell = 1.5;
+
+function rib_edge(z) = z > rib_knee ? outer + top - z
+    : outer + (rib_out - outer) * pow((z - rib_low) / (rib_knee - rib_low), rib_swell);
+
+// One rib, rooted in the wall.
+module rib() {
+    translate([0, rib_t / 2, 0]) rotate([90, 0, 0]) linear_extrude(rib_t)
+        polygon(concat([[outer - thin - 1, rib_low]],
+                       [for (k = [0:12]) let (z = rib_low + k / 12 * (rib_knee - rib_low)) [rib_edge(z), z]],
+                       [[outer, top], [outer - thin - 1, top]]));
+}
+
+// Those at the posts end where the posts begin. Ways for a screwdriver: to the posts' screws across the ribs, and to the
+// lid's from outside.
+module all_ribs() {
+    difference() {
+        for (k = [0:ribs - 1]) rotate(oc_fin_a + k * 360 / ribs)
+            if (k % (ribs / 4) > 0) rib();
+            else intersection() {
+                rib();
+                translate([0, -ear_t, 0]) cube([2 * rib_out, 2 * ear_t, foot - 1]);
+            }
+        for (a = [oc_fin_a:90:oc_fin_a + 270], z = fin_screws) rotate(a)
+            translate([outer + 5.5, ear_t, foot + z]) rotate([-90, 0, 0]) hole(7.4, 60);
+        for (a = [0:90:270]) rotate(a) translate([outer - 0.5, 0, lid_screw]) rotate([0, 90, 0]) hole(6, 12);
+    }
+}
+
+// The outer half of the wall, where no ear needs it.
+module spare() {
+    difference() {
+        rotate_extrude($fn = fn_big) translate([outer - thin, 36]) square([thin + 1, top - 9 - 36]);
+        for (a = [0, 90]) rotate(oc_fin_a + a)
+            translate([-outer - 2, -ear_t - 3, 30]) cube([2 * outer + 4, 2 * ear_t + 6, top]);
+    }
+}
 
 module fin_ear(y, high) {
     translate([0, y + ear_t, 0]) rotate([90, 0, 0]) linear_extrude(ear_t)
@@ -32,17 +79,21 @@ module fin_ear(y, high) {
 module crown_neck() {
     difference() {
         union() {
-            rotate_extrude($fn = fn_big) polygon([
+            all_ribs();
+            difference() {
+              rotate_extrude($fn = fn_big) polygon([
                 [20, 0], [body_r - 0.6, 0], [body_r, 0.6], [body_r, 26], [outer, 26 + outer - body_r], [outer, top],
                 [bore, top], [bore, ledge], [ledge_r, ledge], [ledge_r, ledge - 3], [bore, ledge - 3 - (bore - ledge_r)],
                 [bore, 34], [body_ir, 34 - (bore - body_ir)], [body_ir, pan_floor], [20, pan_floor]]);
+              spare();
+            }
             for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
                 fin_ear(gap, low_ear);
                 fin_ear(-gap - ear_t, tall_ear);
             }
         }
         for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
-            for (z = fin_screws) translate([outer + 5.5, -gap + 0.5, foot + z]) rotate([90, 0, 0]) hole(4.0, 5.5);
+            for (z = fin_screws) translate([outer + 5.5, -gap + 0.5, foot + z]) rotate([90, 0, 0]) hole(tap, 5.5);
             for (z = [fin_screws[0], fin_screws[1]]) translate([outer + 5.5, 10, foot + z]) rotate([90, 0, 0]) hole(3.4, 10);
             // The slit for the cable, which then lies on the fin's face.
             translate([bore - 1, -gap, foot + 37]) cube([oc_neck_wall + 2, gap + 1.7, 14]);
@@ -50,8 +101,8 @@ module crown_neck() {
             translate([collar_bolt_r, 0, pan_floor]) countersunk(3.4, 6.4, 6);
             translate([collar_bolt_r, 0, ledge - 12]) hole(7.4, 14);
         }
-        // Screws through the cradle's flange into inserts in the ledge.
-        for (a = flange_bolt_a) rotate(a) translate([flange_bolt_r, 0, ledge - 8]) hole(4.0, 9);
+        // Screws through the cradle's flange into threads in the ledge.
+        for (a = flange_bolt_a) rotate(a) translate([flange_bolt_r, 0, ledge - 8]) hole(tap, 9);
         // The lid's four screws, from the side.
         for (a = [0:90:270]) rotate(a) translate([outer, 0, lid_screw]) rotate([0, 90, 0]) countersunk(2.7, 5, 8);
         for (a = [22.5:45:337.5]) rotate(a) translate([body_ir - 1, 0, tof_z - pan_z]) rotate([0, 90, 0])

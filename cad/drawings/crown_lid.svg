@@ -43,9 +43,10 @@
 <text x="13.00" y="251.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Fit that matters: Glass seat +0.2/0.</text>
 <text x="13.00" y="256.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Seat Ø25.4, tilted 5°, for the OD 0.5 glass, 25 × 2 mm. Bond it all round, then fit two 1.6 mm pins above it.</text>
 <text x="13.00" y="261.80" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">The camera&#x27;s window is 18 × 1 mm cover glass, bonded from below. Behind it is no filter: check that no laser light comes out there.</text>
-<text x="13.00" y="267.20" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Slot for the 2 × 2 mm magnet at 155°, open below. The magnet lies on its side and points along the rim. Glue it in only after both lid switches have worked with it.</text>
-<text x="13.00" y="272.60" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Print black, 100 % infill: this part must not leak light.</text>
-<text x="13.00" y="278.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
+<text x="13.00" y="267.20" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Slot for the 2 × 2 mm magnet at 155°, open below. The magnet lies on its side and points along the rim.</text>
+<text x="13.00" y="272.60" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Glue it in only after both lid switches have worked with it.</text>
+<text x="13.00" y="278.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Print black, 100 % infill: this part must not leak light.</text>
+<text x="13.00" y="283.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
 <text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Crown lid, OD 0.5 window</text>
 <text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
 <text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/crown_lid.scad</text>

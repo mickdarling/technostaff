@@ -1,0 +1,300 @@
+{
+  "ledger": {
+    "shaft": 11.97,
+    "collar": 3.6,
+    "neck": 8.55,
+    "hub": 2.5,
+    "foot": 1.1
+  },
+  "lower_W": 3.05,
+  "projector_W": 5.5,
+  "drift_K": 2.641,
+  "necks": {
+    "nylon": {
+      "name": "Nylon, as first drawn",
+      "projector_K": 44.6,
+      "cradle_K": 43.5,
+      "air_K": 32.97,
+      "wall_K": 22.45,
+      "lower_wall_K": 20.72,
+      "boards_K": 51.22,
+      "sheds_W_per_K": 0.3742,
+      "joint_W_per_K": 0.09639,
+      "air_C": 54.97,
+      "projector_C": 66.6,
+      "wall_C": 44.45,
+      "warmest_room_C": -0.4279,
+      "by_room": {
+        "22": 54.97,
+        "25": 57.65,
+        "28": 60.33
+      }
+    },
+    "nylon_fan": {
+      "name": "Nylon, and a fan inside",
+      "projector_K": 40.94,
+      "cradle_K": 39.83,
+      "air_K": 32.05,
+      "wall_K": 24.28,
+      "lower_wall_K": 19.99,
+      "boards_K": 50.49,
+      "sheds_W_per_K": 0.3746,
+      "joint_W_per_K": 0.09639,
+      "air_C": 54.05,
+      "projector_C": 62.94,
+      "wall_C": 46.28,
+      "warmest_room_C": 0.7086,
+      "by_room": {
+        "22": 54.05,
+        "25": 56.74,
+        "28": 59.43
+      }
+    },
+    "metal": {
+      "name": "Aluminium, smooth",
+      "projector_K": 22.83,
+      "cradle_K": 21.73,
+      "air_K": 20.98,
+      "wall_K": 20.23,
+      "lower_wall_K": 20.39,
+      "boards_K": 50.89,
+      "sheds_W_per_K": 0.4216,
+      "joint_W_per_K": 3.424,
+      "air_C": 42.98,
+      "projector_C": 44.83,
+      "wall_C": 42.23,
+      "warmest_room_C": 13.26,
+      "by_room": {
+        "22": 42.98,
+        "25": 45.72,
+        "28": 48.46
+      }
+    },
+    "ribs_8": {
+      "name": "Aluminium with 8 ribs",
+      "projector_K": 17.77,
+      "cradle_K": 16.67,
+      "air_K": 15.74,
+      "wall_K": 14.81,
+      "lower_wall_K": 15.62,
+      "boards_K": 46.12,
+      "sheds_W_per_K": 0.5831,
+      "joint_W_per_K": 3.424,
+      "air_C": 37.74,
+      "projector_C": 39.77,
+      "wall_C": 36.81,
+      "warmest_room_C": 19.05,
+      "by_room": {
+        "22": 37.74,
+        "25": 40.54,
+        "28": 43.33
+      }
+    },
+    "ribs": {
+      "name": "Aluminium with 16 ribs",
+      "projector_K": 16.06,
+      "cradle_K": 14.95,
+      "air_K": 14.0,
+      "wall_K": 13.06,
+      "lower_wall_K": 13.93,
+      "boards_K": 44.43,
+      "sheds_W_per_K": 0.6788,
+      "joint_W_per_K": 3.424,
+      "air_C": 36.0,
+      "projector_C": 38.06,
+      "wall_C": 35.06,
+      "warmest_room_C": 20.94,
+      "by_room": {
+        "22": 36.0,
+        "25": 38.85,
+        "28": 41.69
+      }
+    },
+    "ribs_24": {
+      "name": "Aluminium with 24 ribs",
+      "projector_K": 14.99,
+      "cradle_K": 13.89,
+      "air_K": 12.93,
+      "wall_K": 11.96,
+      "lower_wall_K": 12.88,
+      "boards_K": 43.38,
+      "sheds_W_per_K": 0.756,
+      "joint_W_per_K": 3.424,
+      "air_C": 34.93,
+      "projector_C": 36.99,
+      "wall_C": 33.96,
+      "warmest_room_C": 22.08,
+      "by_room": {
+        "22": 34.93,
+        "25": 37.81,
+        "28": 40.69
+      }
+    },
+    "ribs_36": {
+      "name": "Aluminium with 36 ribs",
+      "projector_K": 14.46,
+      "cradle_K": 13.35,
+      "air_K": 12.38,
+      "wall_K": 11.41,
+      "lower_wall_K": 12.36,
+      "boards_K": 42.86,
+      "sheds_W_per_K": 0.8013,
+      "joint_W_per_K": 3.424,
+      "air_C": 34.38,
+      "projector_C": 36.46,
+      "wall_C": 33.41,
+      "warmest_room_C": 22.63,
+      "by_room": {
+        "22": 34.38,
+        "25": 37.31,
+        "28": 40.24
+      }
+    },
+    "short": {
+      "name": "16 ribs, half as deep",
+      "projector_K": 19.3,
+      "cradle_K": 18.19,
+      "air_K": 17.25,
+      "wall_K": 16.3,
+      "lower_wall_K": 17.21,
+      "boards_K": 47.71,
+      "sheds_W_per_K": 0.5271,
+      "joint_W_per_K": 3.424,
+      "air_C": 39.25,
+      "projector_C": 41.3,
+      "wall_C": 38.3,
+      "warmest_room_C": 17.45,
+      "by_room": {
+        "22": 39.25,
+        "25": 42.05,
+        "28": 44.86
+      }
+    }
+  },
+  "peak": {
+    "nylon": 59.57,
+    "ribs": 37.37
+  },
+  "peak_room_C": 19.49,
+  "vented": {
+    "air_K": 6.011,
+    "projector_K": 25.42,
+    "air_C": 28.01
+  },
+  "fan_l_per_s": 0.7,
+  "hub": {
+    "watts": 2.5,
+    "deck_K": 7.859,
+    "deck_C": 29.86
+  },
+  "rest": {
+    "by_room": {
+      "22": 34.49,
+      "25": 37.35,
+      "28": 40.21
+    },
+    "warmest_room_C": 22.53
+  },
+  "both": {
+    "by_room": {
+      "22": 33.04,
+      "25": 35.93,
+      "28": 38.83
+    },
+    "warmest_room_C": 24.03
+  },
+  "everything": {
+    "by_room": {
+      "22": 31.79,
+      "25": 34.69,
+      "28": 37.6
+    },
+    "warmest_room_C": 25.32
+  },
+  "no_warm_air": 34.71,
+  "ribs": {
+    "count": 16,
+    "thick_mm": 1.6,
+    "deep_mm": 33.0,
+    "slot_mm": 14.89,
+    "grams": 91.87,
+    "length_mm": 126.0,
+    "area_cm2": 899.6,
+    "smooth_cm2": 417.0,
+    "efficiency": 0.9967
+  },
+  "posts": {
+    "steel": 0.0353,
+    "aluminium": 0.0828,
+    "aluminium_straight": 0.1313,
+    "ribs": 0.6788
+  },
+  "joined": {
+    "apart": {
+      "collar_K": 20.96,
+      "air_K": 14.0
+    },
+    "pipes": {
+      "up_W": 2.703,
+      "collar_K": 17.13,
+      "pipe_foot_K": 17.13,
+      "wall_K": 16.32,
+      "air_K": 17.27,
+      "projector_K": 19.33,
+      "share": 0.208
+    }
+  },
+  "gen2": {
+    "20": 51.18,
+    "50": 78.94
+  },
+  "gen2_most_W": {
+    "43": 12.32,
+    "60": 28.91
+  },
+  "shaft": {
+    "collar": {
+      "13 W, 22 C": 42.96,
+      "13 W, 25 C": 45.96,
+      "13 W, 28 C": 48.96,
+      "19 W, 22 C": 51.09,
+      "19 W, 25 C": 54.09,
+      "19 W, 28 C": 57.09
+    },
+    "blades": {
+      "13 W, 22 C": 40.18,
+      "13 W, 25 C": 43.18,
+      "13 W, 28 C": 46.18,
+      "19 W, 22 C": 47.21,
+      "19 W, 25 C": 50.21,
+      "19 W, 28 C": 53.21
+    }
+  },
+  "longer": {
+    "as drawn": {
+      "C": 48.65,
+      "grams": 393.1,
+      "holds": 0.0
+    },
+    "300 mm long": {
+      "C": 45.37,
+      "grams": 589.9,
+      "holds": 0.0
+    },
+    "18 mm tall": {
+      "C": 45.33,
+      "grams": 496.6,
+      "holds": 0.0
+    },
+    "300 mm long, 18 mm tall": {
+      "C": 42.32,
+      "grams": 745.2,
+      "holds": 1.0
+    }
+  },
+  "airflow": {
+    "formula": 3.274,
+    "airflow": 3.576,
+    "rise": 10
+  }
+}

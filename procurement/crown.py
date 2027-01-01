@@ -54,8 +54,10 @@ HOW = {
         "[machining package](../../../manufacturing/cnc_rfq_package.md#the-crown-that-stands-still), the crown's "
         "[schedule](../../../manufacturing/crown_cnc_schedule.csv), the drawings named below and the part's file from "
         "[`cad/step`](../../../cad/step). **The cradle waits until the projector has been measured.**",
-    "JLC3DP": "Upload the STL files named below, with the parts of wave 2 that stay. What to ream and which inserts go "
-        "in: the crown's [print schedule](../../../manufacturing/crown_print_schedule.csv).",
+    "JLC3DP": "Upload the STL files named below, with the parts of wave 2 that stay. **Choose the material for each: "
+        "the neck is aluminium 6061, printed in metal, and the others are nylon.** Upload the neck first and look at "
+        "its price, which is a guess here. What to ream, what to tap and which inserts go in: the crown's "
+        "[print schedule](../../../manufacturing/crown_print_schedule.csv).",
     "Printed at home": "Not an order: a print job. Black ASA, solid. The filament is on Amazon's sheet in wave 1.",
     "SendCutSend": "Upload the DXF file, in millimetres. Choose 304 stainless, .074 in, and no other service: the shop "
         "does [not countersink](https://sendcutsend.com/services/countersinking/) steel, and it does not sell "

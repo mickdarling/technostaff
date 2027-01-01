@@ -8,9 +8,9 @@
 - **Four fins suit a room with four walls.** Set toward the corners of the room, they leave the middle of every wall clear. With three, one wall is always spoiled.
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
-- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 22 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
-- **It costs no weight, and $50.** The new head weighs 1,196 g and today's 1,287 g, for $570 against $520. Only 161 g turn, not 949 g.
-- **The plastic neck is too warm for the projector.** It is closed all round, so heat stays in it: about 55 °C in a room at 22 °C, where the projector's maker allows 35 °C. Do not order the neck yet. [Issue #87](https://github.com/mickdarling/technostaff/issues/87) is about the cure.
+- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 29 Hz, with the give of neck and hub counted. The staff itself rings at about 8 Hz.
+- **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,514 g and the closed one 1,287 g, for $754 against $520. Only 161 g turn, not 949 g.
+- **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C, and still too warm on a hot day: [the heat of the crown](UNIFIED_FIN_CROWN_THERMAL.md).
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
@@ -111,20 +111,20 @@ Both for a fin 40° beside the beam, where the bar is widest, and a wall 3 m off
 - **The cables' fin is 2.8 mm over all,** with cables and film. Cables lie on its face, not in grooves. Grooves for them, 0.5 mm deep, would take more than half the stiffness out of a 3 mm fin.
 - **Do not lift the staff by the crown.** A hollow fin starts to bend for good at about 51 N on its middle. A straight one took 111 N. That is the price of the thin shadow: a firm grab bends it.
 - **It will not survive a fall.** The head lands at 6.7 m/s with about 540 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
-- **The fins do not cool anything,** and never did. For each degree of difference they take 8 mW down, and 12 as first drawn. The motors' heat leaves through the deck.
+- **The fins do not cool anything,** and never did. For each degree of difference they take 8 mW down, and 12 as first drawn. The motors' heat leaves through the deck. What cools the projector are the ribs below them, which [end under the light](UNIFIED_FIN_CROWN_THERMAL.md#3-could-the-posts-be-fins).
 
-**The ears are nylon, and they give.** The table above takes both ends of a fin as rigid. [`cad/crown_grip.py`](../cad/crown_grip.py) cuts neck and hub into 120,000 small cubes, works out how much each end of a fin can move, and puts fins and deck on top:
+**The hub is nylon, and it gives.** The table above takes both ends of a fin as rigid. [`cad/crown_grip.py`](../cad/crown_grip.py) cuts neck and hub into 120,000 small cubes, works out how much each end of a fin can move, and puts fins and deck on top:
 
 | Neck and hub | Deck twists at, Hz | Deck sways at, Hz |
 |---|---|---|
 | Rigid, as in the table above | 38 | 80 |
-| Nylon, fins of 2 mm | 29 | 23 |
-| Nylon, as ordered, fins of 1.88 mm | 28 | 22 |
-| Neck and hub of aluminium | 38 | 61 |
+| Aluminium neck, nylon hub, fins of 2 mm | 31 | 30 |
+| The same, as ordered, fins of 1.88 mm | 29 | 30 |
+| Both of aluminium | 38 | 60 |
 
-- **Order nylon.** The slowest shake falls to 22 Hz, and it is a sway, for the neck's wall gives where the ears pull on it. That is still nearly three times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.1 mrad: under a millimetre on a wall 3 m away.
-- **If pictures from the deck shake all the same,** aluminium for the neck alone gives 30 Hz, for the hub alone 32, for both 38.
-- **Taken, not known:** nylon as stiff as 1.7 GPa, an estimate for sintered PA12. It softens when warm and creeps under a steady load. The fins are held at their screws only, the deck itself is rigid, and 300 g stand on it.
+- **A nylon hub will do.** The slowest shake falls to 29 Hz, and it is a twist. That is still nearly four times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.01 mrad: less than a tenth of a millimetre on a wall 3 m away.
+- **If pictures from the deck shake all the same,** aluminium for the hub too gives 38 Hz.
+- **Taken, not known:** nylon as stiff as 1.7 GPa, an estimate for sintered PA12. It softens when warm and creeps under a steady load. The hub stays at about 30 °C. The fins are held at their screws only, the deck itself is rigid, and 300 g stand on it.
 - To try it: `python3 -m cad.crown_grip`, with numpy. It takes seconds for new fins, and a few minutes once neck or hub have changed.
 
 ---
@@ -219,7 +219,7 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 [![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)](../cad/renders/open_crown.png)
 
-Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`.
+Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`. In these pictures the neck is still the first one, of plastic and without ribs. New ones are for a quiet night: [issue #93](https://github.com/mickdarling/technostaff/issues/93).
 
 Twelve new parts and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
 
@@ -227,13 +227,13 @@ Twelve new parts and a small circuit board take the place of eleven. Projector, 
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
-| **Open crown**, nothing on its deck | 1,196 | 4.27 | 0.95 | 5 | 1.52 | 5,585 |
+| **Open crown**, nothing on its deck | 1,514 | 4.58 | 0.99 | 5 | 1.55 | 5,769 |
 <!-- end -->
 
 <!-- table: crown parts -->
 | Item | Qty | Source | $ each | g each | Size, mm | Notes |
 | --- | ---: | --- | ---: | ---: | --- | --- |
-| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 56.00 ᵉ | 194.7 | 84 x 84 x 158 | The projector stands inside; the fins are screwed to its ears |
+| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 240.00 ᵉ | 512.3 | 150 x 150 x 158 | Aluminium 6061, printed in metal. The projector stands inside, sixteen places for ribs outside. The price is a guess: ask for a quote |
 | Lid with the filter's seat | 1 | Printed at home | 0.00 ᵉ | 32.2 | 84 x 84 x 22 | Black ASA from the filament already on the list. Must not leak light |
 | Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.4 | 75.4 x 75.4 x 59 | Also the projector's heat path |
 | Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
@@ -248,7 +248,7 @@ Twelve new parts and a small circuit board take the place of eleven. Projector, 
 | Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Files in hardware/pcb/crown |
 | 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
 | Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 60.00 ᵉ | 19.75 | — |  |
-| **Total** |  |  | **570** | **909** |  |  |
+| **Total** |  |  | **754** | **1,226** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
@@ -262,10 +262,10 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 | 2 | Clamp bars over the projector | M2.5 × 10 pan head | 4 | tapped 6061 |
 | 3 | Camera shelf to the cradle | M3 × 8 socket head, washer | 2 | tapped 6061 |
 | 4 | Head board's brackets to the cradle, from below | M3 × 6 pan head | 2 | tapped 6061 |
-| 5 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | heat-set insert |
+| 5 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | tapped 6061 |
 | 6 | Lid to the neck | M2.5 × 8 self-tapping, countersunk | 4 | plastic |
-| 7 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | heat-set insert |
-| 8 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | heat-set insert |
+| 7 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | tapped 6061 |
+| 8 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | tapped 6061 |
 | 9 | Pan motor to the hub | M3 × 8 pan head | 4 | motor |
 | 10 | Crown board to the hub's two posts | M2 × 6 self-tapping | 2 | plastic |
 | 11 | Yoke to the pan motor's rotor | M2.5 × 8 socket head | 4 | motor |
@@ -277,7 +277,7 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 - **Nothing collides:** every pair of parts was tried, with the mirror at five tilts and six turns.
 - **The cameras in the collar see as much as today.** The feet of the fins slope upward, out of their view.
-- **The plastic ears give a little.** [Section 2](#2-what-a-fin-looks-like) has the sums. Not checked: how strong they are, and what warmth and time do to them.
+- **The hub gives a little.** [Section 2](#2-what-a-fin-looks-like) has the sums. Not checked: how strong its plastic tabs are, and what warmth and time do to them.
 
 ---
 
@@ -289,10 +289,10 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place of its head this one:
 
-1. **Before the nylon is ordered:** measure the bolt circles of both motors. Look into the pan motor. Its hole has to be open from end to end, 5 mm or more.
+1. **Before the neck is ordered:** two hours with the projector on its cradle, and a free quote for the metal ([the heat page](UNIFIED_FIN_CROWN_THERMAL.md#9-measure-this-first)). **Before the nylon is ordered:** measure the bolt circles of both motors. Look into the pan motor. Its hole has to be open from end to end, 5 mm or more.
 2. **Lid switches, on the table.** Hold both to the wall of the neck, 5 mm below the magnet. Lid down: both closed. Lid raised on 6 mm spacers: both open. If not, slide them up or down between 3 and 7 mm. Only then glue switches and magnet.
 3. **Cradle.** Projector, clamp bars and video board as in today's head. The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
-4. **Neck.** Ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
+4. **Neck.** Bore it true, file the four gaps until a fin slides in, tap sixteen M3, blow all powder out and paint it matt black inside and out. Keep paint off the ledge: there the cradle hands over its heat, through a thin coat of thermal paste. Then ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
 5. **Fins.** Paint the three hollow ones first, but not where the ears hold them. Ribbon W, yellow ends, comes out of the slit at the rear right and lies flat on the fin that is not hollow. Black film over both its faces.
 6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Turn the yoke half way between its two stops: the mirror then faces the front left fin. Now its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
 7. **Join.** Hub on the fins, ribbon W into the crown board, then mirror and deck.
@@ -306,6 +306,7 @@ Then try these, together with the manual's own tests:
 | C3 | Pull ribbon W while armed | The motors stop. The supply on the resistor does not change |
 | C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |
 | C5 | Both motors at full speed for ten minutes | Ribbon W is no more than hand-warm |
+| C6 | White picture, lid on, two hours in still air. One thermocouple on the projector's metal, one in the air beside it | Neither is more than 16 K above the room |
 
 **The crown board can be made.** Its [files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) agree with the wiring, by a program that reads them back. Have somebody look at them before you order.
 

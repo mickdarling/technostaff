@@ -223,7 +223,7 @@ The case is someone leaning on the crown with 200 N while the foot is held. That
 
 Three models were used, each checked against something outside itself.
 
-1. **Airflow.** A small program solves the warm air's movement through one slot, for 38 cases, six of them the blades of the [thermal spine](THERMAL_SPINE.md). It was tested against a plain cylinder and against [published measurements](https://www.mdpi.com/1996-1073/9/6/391) of upright fins on a cylinder.
+1. **Airflow.** A small program solves the warm air's movement through one slot, for 39 cases, six of them the blades of the [thermal spine](THERMAL_SPINE.md) and one the ribs of the [open crown's neck](UNIFIED_FIN_CROWN_THERMAL.md). It was tested against a plain cylinder and against [published measurements](https://www.mdpi.com/1996-1073/9/6/391) of upright fins on a cylinder.
 2. **Quick formulas.** The slot and ring formulas have five constants fitted to those runs. The textbook formula for a closed channel was 25 to 30% too kind to an open slot, so it was not used.
 3. **The metal.** The wall is a grid of small cells, half the way round, with the shoe pressed on through a film of grease. A separate solution by series agreed to within a few per cent.
 

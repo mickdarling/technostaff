@@ -205,7 +205,7 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 <!-- table: drawn: j -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
-| Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | PA12-CF nylon | 3D print, upright, 50% infill | 84 × 84 × 158 | 195 | Bore +0.1/0, ears' gaps +0.1/0 | 6061, turned, with a 2.5 mm wall |
+| Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | 6061-T6 aluminium | 3D print in metal | 150 × 150 × 158 | 512 | Bore +0.1/0, ears' gaps +0.1/0 | nylon for tests of ten minutes: it traps heat |
 | Crown lid, OD 0.5 window | [drawing](../cad/drawings/crown_lid.svg) · [stl](../cad/stl/crown_lid.stl) · [scad](../cad/scad/crown_lid.scad) | 1 | ASA, matt black | 3D print, upside down, on its flat top, 100% infill, support under the cone | 84 × 84 × 22 | 32.2 | Glass seat +0.2/0 | — |
 | Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [step](../cad/step/crown_cradle.step) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.4 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
 | Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 28.5 × 43.4 | 4.4 | Lens axis ±0.3 | — |

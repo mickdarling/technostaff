@@ -127,8 +127,8 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 | --- | ---: |
 | Waves 1 to 3, with today's head | 8,302.69 |
 | [Leave out](orders/crown/README.md#leave-out), 15 lines | −574.92 |
-| [Buy instead](orders/crown/README.md#buy), 25 lines | 602.78 |
-| **Waves 1 to 3, with the crown that stands still** | **8,330.55** |
+| [Buy instead](orders/crown/README.md#buy), 25 lines | 786.78 |
+| **Waves 1 to 3, with the crown that stands still** | **8,514.55** |
 <!-- end -->
 
 **This can wait until the gate.** The bench rig is the same for both heads. Before wave 1, only the flat HDMI ribbon depends on the choice, $28. Shipping, duty and tax are not in this table.

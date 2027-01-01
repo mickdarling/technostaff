@@ -91,7 +91,7 @@ def test_packs_that_are_too_small_for_both_are_found(changed):
     """The pack of 25 small screws would not have been enough: 16 in the collar and 12 for cameras."""
     pack = LINES["m2x6_selftap"]
     assert pack.quantity + CROWN["m2x6_more"].quantity > pack.order_units * pack.pack
-    changed(insert_m3={"pack": Decimal(30)})
+    changed(insert_m3={"pack": Decimal(18)})
     assert any("insert_m3: the packs" in b for b in reconcile.still_crown())
 
 

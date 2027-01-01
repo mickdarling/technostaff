@@ -808,7 +808,8 @@ def _crown_neck(p):
         views=(("top", "bottom", "iso"), ("A", "right")), cuts={"A": ("y", 0)},
         marks=(
             Dim("top", (0, -out, 60), (0, out, 60), "v", "left", "Ø{}"),
-            Hole("top", at(p.flange_bolt_r, 20, p.ledge), 4.0, (44, 12), "4 × Ø4.0 × 8, M3 insert"),
+            Hole("top", at(p.flange_bolt_r, 20, p.ledge), p.tap, (44, 12), "4 × M3 × 8, tapped"),
+            Dim("bottom", (-p.rib_out, 0, p.rib_knee), (p.rib_out, 0, p.rib_knee), "h", "bottom", "Ø{} over the ribs"),
             Hole("bottom", at(p.collar_bolt_r, 45, 0), 3.4, (34, -14), "4 × Ø3.4, countersunk inside, on Ø61"),
             Dim("A", (-bore, 0, p.top), (bore, 0, p.top), "h", "top", "bore Ø{} +0.1/0"),
             Dim("A", (-p.ledge_r, 0, p.ledge), (p.ledge_r, 0, p.ledge), "h", "bottom", "Ø{} below the ledge"),
@@ -818,11 +819,14 @@ def _crown_neck(p):
             Hole("right", (out, 0, p.lid_screw), 5.0, (34, 16), "4 × Ø2.7, countersunk, lid"),
             Note("right", at(low, 22.5, p.tof_z - p.pan_z - 7), (40, -10), "8 cones Ø6 to Ø15, distance sensors"),
         ),
-        notes=(f"Four pairs of ears at 45°, {p.ear:g} wide and {p.ear_t:g} thick, {2 * p.gap:g} apart: the tall ear "
-               f"has three M3 inserts, the low one two Ø3.4 holes, {p.fin_screws[0]:g}, {p.fin_screws[1]:g} and "
-               f"{p.fin_screws[2]:g} above the fin's lowest corner.",
-               "Matt black: the picture's light passes close above the rim.",
-               f"The ears reach {2 * ear:g} across. All four gaps must stand upright within 0.2 over their height."))
+        notes=(f"Four pairs of ears at 45°, {p.ear:g} wide, {p.ear_t:g} thick, {2 * p.gap:g} apart, {2 * ear:g} "
+               "across: the tall one has three M3 threads, the low one two Ø3.4 holes.",
+               f"These are {p.fin_screws[0]:g}, {p.fin_screws[1]:g} and {p.fin_screws[2]:g} above the fin's lowest "
+               f"corner. Wall {p.thin:g} between the ears. Holes Ø7.4 through the ribs let a screwdriver pass.",
+               f"{p.ribs:g} places for ribs, {p.rib_t:g} thick, every {360 / p.ribs:g}°. At 45° and every 90° from "
+               "there stands a post, and the rib ends below it.",
+               "Printed in 6061. Bore the inside, file the gaps until a 2.0 sheet slides in, tap all sixteen M3, paint "
+               "it matt black inside and out."))
 
 
 def _crown_lid(p):
@@ -841,7 +845,8 @@ def _crown_lid(p):
                "The camera's window is 18 × 1 mm cover glass, bonded from below. Behind it is no filter: check that no "
                "laser light comes out there.",
                f"Slot for the {p.oc_magnet[0]:g} × {p.oc_magnet[1]:g} mm magnet at 155°, open below. The magnet lies "
-               "on its side and points along the rim. Glue it in only after both lid switches have worked with it.",
+               "on its side and points along the rim.",
+               "Glue it in only after both lid switches have worked with it.",
                "Print black, 100 % infill: this part must not leak light."))
 
 
@@ -1081,8 +1086,8 @@ PARTS = [
          instead="two 5/16 in discs, if lighter plate is easier to get"),
     Part("dock_socket", "h", "Dock socket", "al6061", "cnc", _dock_socket, fit="Bore +0.1/0", option="dock",
          instead="PA12-CF print, solid"),
-    Part("crown_neck", "j", "Crown neck", "pa12cf", "print", _crown_neck, infill=0.5, option="crown",
-         fit="Bore +0.1/0, ears' gaps +0.1/0", instead="6061, turned, with a 2.5 mm wall", bed="upright"),
+    Part("crown_neck", "j", "Crown neck", "al6061", "melt", _crown_neck, option="crown",
+         fit="Bore +0.1/0, ears' gaps +0.1/0", instead="nylon for tests of ten minutes: it traps heat"),
     Part("crown_lid", "j", "Crown lid, OD 0.5 window", "asa_black", "print", _crown_lid, infill=1.0, option="crown",
          lay=(180, 0), supports="under the cone", fit="Glass seat +0.2/0", bed="upside down, on its flat top"),
     Part("crown_cradle", "j", "Crown projector cradle", "al6061", "cnc", _crown_cradle, option="crown",

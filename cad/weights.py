@@ -673,7 +673,8 @@ def option_table() -> str:
     return table(["Item", "Source", "$", "g", "Size, mm", "Notes"], rows)
 
 
-MADE = {"print": "3D print", "cnc": "CNC", "cut": "laser or waterjet", "stock": "cut and drill"}
+MADE = {"print": "3D print", "melt": "3D print in metal", "cnc": "CNC", "cut": "laser or waterjet",
+        "stock": "cut and drill"}
 
 
 def drawn_table(group: str) -> str:

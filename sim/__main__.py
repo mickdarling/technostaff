@@ -9,6 +9,7 @@ thermal  finned radiator below the crown against a bare shaft: heat, touch tempe
 spine    blades through a carbon shaft, fed by metal, heat pipes or water; writes a figure
 turret   sensors round a turning diverter: smear, light, timing, fit; writes a figure
 crown    a crown that stands still, with fins and a turning mirror: shadows, stiffness; writes a figure
+crownheat  who makes heat in that staff, and what ribs round its neck do about it; writes a figure
 balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
 foveated a sharp picture steered by a mirror over a wide coarse one: gain, size, delay; writes two figures
@@ -46,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, words, quick in (("turret", "sensors round a turning diverter (about 1 s)", False),
                                ("spine", "the thermal spine (about 1 s)", False),
                                ("crown", "the still crown with fins (about 20 s)", False),
+                               ("crownheat", "heat of the still crown (about 5 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
                                ("volume", "two modes and several viewers (about 3 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True),
@@ -81,6 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "crown":
         from .open_crown_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "crownheat":
+        from .thermal_fin_crown_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "spine":

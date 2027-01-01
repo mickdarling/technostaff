@@ -190,6 +190,7 @@ class Printed:
 
 
 SLS = "MJF or SLS PA12, dyed black"
+METAL = "aluminium 6061, printed in metal (SLM), as built"
 PRINTED = (
     Printed("crown_shell", "ASA at home, or MJF PA12 dyed", "4 × M3", "none",
             "Black inside. One 5 × 4 mm magnet, glued. The bond to the glass is the seal"),
@@ -211,8 +212,9 @@ PRINTED = (
     Printed("compute_sled", SLS, "none", "none", "Softens at 90 °C or above in nylon; do not print it in PLA"),
 )
 CROWN_PRINTED = (
-    Printed("crown_neck", SLS, "16 × M3", "none",
-            "Four pairs of ears: a 2.0 mm sheet must slide in between each. Ask for all powder out of the four slits"),
+    Printed("crown_neck", METAL, "none", "bore Ø76 +0.1/0, then tap 16 × M3",
+            "Four pairs of ears: file until a 2.0 mm sheet slides in between each. Ask for all powder out of the four "
+            "slits, and for no supports between the ribs. Matt black paint inside and out"),
     Printed("crown_lid", "ASA at home, 100% infill, matt black", "none", "glass seat Ø25.4 +0.2/0",
             "A safety part: only the glass may let light out. Not in dyed nylon"),
     Printed("crown_shelf", SLS, "none", "none", "M2 self-tapping into Ø1.6"),
@@ -270,7 +272,8 @@ def print_rows(some: tuple[Printed, ...] = PRINTED) -> list[dict]:
         p, entry = BY_NAME[q.part], MANIFEST[q.part]
         out.append({
             "part_id": q.part, "title": p.title, "quantity": p.qty, "process": q.process, "orientation": p.bed,
-            "infill_at_home": f"{100 * p.infill:.0f}%", "size_mm": " x ".join(f"{v:g}" for v in entry["size_mm"]),
+            "infill_at_home": f"{100 * p.infill:.0f}%" if p.process == "print" else "not at home",
+            "size_mm": " x ".join(f"{v:g}" for v in entry["size_mm"]),
             "mass_g_each": entry["mass_g"], "inserts": q.insert, "ream_after": q.ream, "fit": p.fit, "note": q.note,
             "stl": f"cad/{entry['stl']}"})
     return out

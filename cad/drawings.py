@@ -352,7 +352,8 @@ def misplaced(part: Part) -> list[str]:
     return bad
 
 
-PROCESS = {"print": "3D print", "cnc": "CNC", "cut": "laser or waterjet cut", "stock": "cut and drill stock"}
+PROCESS = {"print": "3D print", "melt": "3D print in metal", "cnc": "CNC", "cut": "laser or waterjet cut",
+           "stock": "cut and drill stock"}
 
 
 def _foot(paper: Paper, part: Part, mesh: Mesh, scale_name: str) -> None:
@@ -366,6 +367,8 @@ def _foot(paper: Paper, part: Part, mesh: Mesh, scale_name: str) -> None:
         notes.append(f"Instead: {part.instead}.")
     if part.process == "print":
         notes.append("Untoleranced sizes ±0.2. Break sharp edges.")
+    elif part.process == "melt":
+        notes.append("Untoleranced sizes as printed: ±0.3, and ±0.4% above 100 mm. Break sharp edges.")
     else:
         notes.append("Untoleranced sizes ±0.1 machined, ±0.2 cut. Break sharp edges 0.2 to 0.4.")
     for k, line in enumerate(notes):

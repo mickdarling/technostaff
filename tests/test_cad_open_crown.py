@@ -91,7 +91,8 @@ def test_the_study_uses_the_drawn_sizes():
     yoke = crown.place("crown_yoke")
     assert min(v[2] for f in yoke.facets for v in f.verts
                if 8 < math.hypot(v[0], v[1]) < 20) - D["tilt_z"] == pytest.approx(g.top[0][1], abs=0.05)
-    ear = max(v[2] for f in crown.place("crown_neck").facets for v in f.verts if math.hypot(v[0], v[1]) > 48)
+    ear = max(v[2] for f in crown.place("crown_neck").facets for v in f.verts  # the ribs end a little higher
+              if math.hypot(v[0], v[1]) > 48 and abs(math.degrees(math.atan2(v[1], v[0])) % 90 - 45) < 9)
     assert ear - D["tilt_z"] == pytest.approx(g.held, abs=0.05)
 
 
@@ -215,8 +216,8 @@ def test_page_quotes_weight_and_price():
     today, new = weights.to_build(), weights.with_crown(weights.to_build())
     grams = [1e3 * weights.above_the_collar(p) for p in (today, new)]
     ours, theirs = weights.crown_prices()
-    assert abs(grams[1] - grams[0]) < 100 and abs(ours - theirs) < 60
-    assert f"weighs {grams[1]:,.0f} g and today's {grams[0]:,.0f} g" in PAGE
+    assert 200 < grams[1] - grams[0] < 250 and 200 < ours - theirs < 240  # the metal neck, nearly all of it
+    assert f"weighs {grams[1]:,.0f} g and the closed one {grams[0]:,.0f} g" in PAGE
     assert f"${ours:.0f} against ${theirs:.0f}" in PAGE
     made = [p for p in PARTS if p.option == "crown"]
     assert len(made) == 11 and {p.group for p in made} == {"j"}

@@ -1,4 +1,4 @@
-"""How firmly do plastic ears hold the open crown's fins, and what does that do to the deck?
+"""How firmly do neck and hub hold the open crown's fins, and what does that do to the deck?
 
     python3 -m cad.crown_grip      # needs numpy; seconds, or a few minutes if neck or hub have changed
 
@@ -365,11 +365,10 @@ def cases(neck, hub) -> dict[str, dict[str, float]]:
     none, out = np.zeros((24, 24)), {}
     sold = replace(GEN1, fin=replace(GEN1.fin, thick=1.88), cable=replace(GEN1.cable, thick=1.88))
     for name, lower, upper, crown in (
-            ("rigid ends", none, none, GEN1), ("nylon", neck / NYLON, hub / NYLON, GEN1),
-            ("nylon, 1.88 mm fins", neck / NYLON, hub / NYLON, sold),
-            ("nylon, four straight fins", neck / NYLON, hub / NYLON, STRAIGHT),
-            ("nylon neck, metal hub", neck / NYLON, hub / METAL, GEN1),
+            ("rigid ends", none, none, GEN1),
             ("metal neck, nylon hub", neck / METAL, hub / NYLON, GEN1),
+            ("as ordered, 1.88 mm fins", neck / METAL, hub / NYLON, sold),
+            ("as ordered, four straight fins", neck / METAL, hub / NYLON, STRAIGHT),
             ("both metal", neck / METAL, hub / METAL, GEN1)):
         stiff = deck(lower, upper, crown)
         loose, pull = np.linalg.inv(stiff), 9.81 * math.sin(math.radians(LEAN)) * (sum(DECK.values()) + SENSORS)
@@ -384,9 +383,9 @@ def main() -> None:
     out: dict = {"stiffness_taken": {"nylon": NYLON, "aluminium": METAL}} | cases(neck, hub)
     for name in [k for k, v in out.items() if "twist_hz" in v]:
         print(name, {k: round(v, 1) for k, v in out[name].items()})
-    out["one end, mrad per N m, nylon"] = {
-        which: {"about the radius": 1e6 * c[3, 3] / NYLON, "about the tangent": 1e6 * c[4, 4] / NYLON}
-        for which, c in (("neck", neck), ("hub", hub))}
+    out["one end, mrad per N m"] = {
+        which: {"about the radius": 1e6 * c[3, 3] / stiff, "about the tangent": 1e6 * c[4, 4] / stiff}
+        for which, c, stiff in (("neck, aluminium", neck, METAL), ("hub, nylon", hub, NYLON))}
     out["gives"] = solved
     RESULTS.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 

@@ -121,7 +121,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{name:18s} {m['quantity']} x {m['mass_g']:7.1f} g   {size}")
     listed = args.out / "manifest.json"
     if args.parts and listed.exists():
-        listed.write_text(json.dumps(json.loads(listed.read_text(encoding="utf-8")) | manifest, indent=1) + "\n",
+        known = json.loads(listed.read_text(encoding="utf-8")) | manifest
+        listed.write_text(json.dumps({p.name: known[p.name] for p in PARTS if p.name in known}, indent=1) + "\n",
                           encoding="utf-8")
     elif not args.parts:
         from cad import pictures

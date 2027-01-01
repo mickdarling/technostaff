@@ -137,4 +137,7 @@ def test_drawing_is_a_readable_a3_sheet(path):
     assert "Technostaff" in words
     if path.stem in MANIFEST:
         assert MANIFEST[path.stem]["title"] in words
+        # Notes start at 13 mm and the title block at 240 mm. A letter takes 1.64 mm.
+        notes = [t for t in root.iter("{http://www.w3.org/2000/svg}text") if t.get("x") == "13.00"]
+        assert all(len(t.text or "") <= 138 and float(t.get("y", 0)) < 285 for t in notes)
         assert "mm" in words

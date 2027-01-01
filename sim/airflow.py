@@ -49,6 +49,8 @@ def cases() -> dict[str, dict]:
     for name, blades in (("blades", BLADES), ("wide blades", WIDE_BLADES)):
         for mm, seconds, dt in ((160, 5, 1.2), (400, 7, 0.9), (1000, 12, 0.6)):
             out[f"{name} {mm}"] = {"kind": "along"} | blades | {"len": mm, "seconds": seconds, "dt": dt}
+    # Ribs round the neck of the open crown: short, far apart, and cooler than the collar.
+    out["neck ribs"] = along | {"t": 1.6, "root": 42, "tip": 56.1, "len": 126, "cap": 42, "low": 42, "rise": 10}
     # Warm air at the height of the crown's underside, from the collar and from today's bare shaft.
     out["air at the crown"] = along | {"above": 233, "wide": 90, "seconds": 7}
     out["air at the crown, bare shaft"] = rings | {"kind": "bare", "root": 25.4, "tip": 25.4, "low": 25.4,

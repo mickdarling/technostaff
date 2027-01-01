@@ -86,6 +86,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | A crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
+| [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
 
 And to build it:
 
@@ -168,6 +169,7 @@ And from the crown that stands still:
 - **The outside of the head need not turn.** One mirror of 80 × 60 mm hangs inside four steel fins, 2 mm thick and hollow where the light passes, and 161 g turn instead of 949 g.
 - **The fins cost under 3% of the light.** Pointed at the corners of the room, they leave the middle of all four walls clear. Toward a corner, one casts a dark bar 5 to 8 cm wide at 3 m.
 - **The price is the picture on the side walls,** 23° wide there and not 39°, because the picture rolls as the mirror turns.
+- **Its neck has to be metal.** In plastic the projector would stand in air of 55 °C. Sixteen aluminium ribs bring that to 36 °C, and they run up into the fins.
 
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.
@@ -183,6 +185,7 @@ python3 -m sim turret     # about 1 s; several sensors round one mirror
 python3 -m sim balance    # about 2 s; the legless staff, balancing and flywheels
 python3 -m sim parallax   # about 3 s; the wall as a window
 python3 -m sim foveated --fast  # about 15 s; the steered sharp inset
+python3 -m sim crownheat  # a few seconds; the heat of that crown and of the whole staff
 python3 -m sim volume     # about 2 s; several viewers, and a film camera
 python3 -m sim spine      # under a second; heat pipes and fins through carbon
 python3 -m sim crown      # about 10 s; the crown that stands still
@@ -251,7 +254,7 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `parts.py`, `drawings.py`, `views.py`, `pictures.py` | Materials, dimensioned sheets and renders |
 | `dxf.py` | Outlines of the parts that are cut from sheet, with true arcs, for a laser or waterjet shop |
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
-| `crown_grip.py` | How much the nylon under the open crown's fins gives. Needs numpy; its results are kept |
+| `crown_grip.py` | How much neck and hub give under the open crown's fins. Needs numpy; its results are kept |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
 | `render_walkthrough.py`, `render_spine.py`, `render_crown.py`, `render_crown_room.py`, `studio.py` | The film and the pictures of spine and open crown, drawn in Blender from the same parts |
