@@ -36,7 +36,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Every Python file compiles
-        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing procurement mapping demos tests
+        run: python -m compileall -q sim cad hardware runtime mindscope manufacturing procurement mapping demos rust tests
 
       - name: Ruff
         run: ruff check .
@@ -83,6 +83,30 @@ jobs:
           --ignore=tests/test_bom.py
           --ignore=tests/test_balance.py
           --ignore=tests/test_antimap.py
+          --ignore=tests/test_rust.py
+
+  rust:
+    name: Rust, against the C and Python programs
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      files: tests/test_rust.py
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest==9.2.0
+      - run: rustup toolchain install 1.101.0 --profile minimal --component clippy --component rustfmt
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: The recorded runs are still true, and random trouble ends the same in both
+        run: cd .. && pytest -q --durations=5 ${{ env.files }}
 
   live:
     name: The living-room demo with OpenCV

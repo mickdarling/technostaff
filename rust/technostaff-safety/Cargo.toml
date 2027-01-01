@@ -1,0 +1,15 @@
+[package]
+name = "technostaff-safety"
+description = "What decides whether the staff may show light: the interlock's rules, its serial line, heat and charge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# The library needs nothing. Only its tests read JSON.
+[dev-dependencies]
+serde_json = { version = "=1.0.158", default-features = false, features = ["std", "float_roundtrip"] }

@@ -89,7 +89,17 @@ This project calls none of these. Versions are in the requirement files.
 | ruff | 0.17.8 | MIT |
 | mypy | 2.5.0 | MIT |
 | actions/checkout, actions/setup-python | v4, v5 | MIT |
+| [Rust](https://github.com/rust-lang/rust), with Cargo, Clippy and rustfmt | 1.101.0 | MIT or Apache-2.0 |
 | [glslang](https://github.com/KhronosGroup/glslang), only its checker for shaders | the one in Ubuntu's `glslang-tools` | BSD-3-Clause, parts Apache-2.0 and MIT |
+
+**The Rust crates in [`rust/`](../rust/) need no other packages.** Only their tests read JSON, and for that Cargo fetches [serde_json](https://github.com/serde-rs/json). [`Cargo.lock`](../rust/Cargo.lock) has each version and checksum:
+
+| Licence | Packages |
+|---|---|
+| MIT or Apache-2.0 | serde_json 1.0.158, serde_core 1.0.230, itoa 1.0.19 |
+| MIT | zmij 1.0.23 |
+| MIT or the Unlicense | memchr 2.8.4 |
+| Listed there, but not fetched or built | serde 1.0.230, serde_derive 1.0.230, syn 3.0.15, quote 1.0.47, proc-macro2 1.0.113, unicode-ident 1.0.27 |
 
 Blender, FFmpeg and `cc` are separate programs that must be installed by hand. They are used by way of their command line, or in Blender's case by scripts that run inside it, and nothing of them is in this repository. Blender is under the GPL, and so are many builds of FFmpeg. How the other mapping programs are licensed is in [the open-source page](OPEN_SOURCE_STACK.md#6-looked-at-and-left-out).
 
