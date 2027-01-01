@@ -182,7 +182,7 @@ A second mirror only 45 mm out instead of 49 would give back 2° of that, and wo
 
 - The distance sensors look level. 30 cm from the staff they see nothing lower than 1.34 m.
 - The collar's cameras do not see the floor within 50 cm. Of somebody 30 cm from the staff they see nothing lower than 60 cm.
-- So a crawling child or a cat right beside the staff may not be noticed. **There the light itself has to be safe, and by the numbers above it is.** The 60 cm rule stays as the second line.
+- So a crawling child or a cat right beside the staff may not be noticed ([#101](https://github.com/mickdarling/technostaff/issues/101)). **There the light itself has to be safe, and by the numbers above it is.** The 60 cm rule stays as the second line.
 
 **Two other rules still hold, and both suit this.** Leaning more than 12° switches the laser off until somebody arms it again. Turning faster than 120° a second keeps it dark, so the jump from one position to the next is dark too.
 

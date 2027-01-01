@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved](#1-solved) | 34 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 21 | Now |
+| [3 Design work left](#3-design-work-left) | 22 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -147,6 +147,7 @@ Nobody has to buy anything for these.
 | [#97](https://github.com/mickdarling/technostaff/issues/97) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring above it with a mirror that looks down | Worked out and drawn in [CAM_CROWN.md](CAM_CROWN.md): light straight up, on the walls up to +24°, and on the floor from 13.5 cm, without bars. The crown grows to 215 mm. Open: whether Mick wants the ring, the staff's own program, a lower hood for the camera of #89, and real slides to measure |
 | [#98](https://github.com/mickdarling/technostaff/issues/98) | A grip with parts to swap, for either hand, and a saddle that carries the staff | Mick's wish, in place of the first layout of #77. To be worked out: where thumb and fingers land, the sockets, and a strap that never traps a hand |
 | [#100](https://github.com/mickdarling/technostaff/issues/100) | The hood of #89's camera is too high for the two crowns that shine straight up | Their mirror runs into it on the way to its parked place. 6 mm lower would do. It does not hold up the first build |
+| [#101](https://github.com/mickdarling/technostaff/issues/101) | No sensor looks at the floor beside the staff | The floor mirrors of #88 and #97 would put light there, and a crawling child or a cat may not be noticed. To be settled before either is built. It does not hold up the first build |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |
