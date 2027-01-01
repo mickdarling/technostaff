@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved](#1-solved) | 33 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 17 | Now |
+| [3 Design work left](#3-design-work-left) | 18 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -73,7 +73,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#84](https://github.com/mickdarling/technostaff/issues/84) | The shadows of the crown's fins look too thick | They were. Not the metal's thickness made them, but its depth. Three of four fins are [hollow now](OPEN_CROWN.md#2-what-a-fin-looks-like): a bar of 5 to 8 cm on a wall 3 m off, and it was 7 to 17 |
 | [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | [Four of them](../cad/renders/demos/README.md), 1080p, 102 seconds together. The room and the people are made up, every picture on a wall is the program's own |
 | [#81](https://github.com/mickdarling/technostaff/issues/81) | Are the cooling fins too small, and could they grow into the crown's posts? | On the shaft they are large enough. In the crown they were missing. [Sixteen ribs](UNIFIED_FIN_CROWN_THERMAL.md) now run from the collar up into the posts. The posts themselves shed almost nothing |
-| [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C, so the picture dims on a warm day. To be measured before the neck is ordered |
+| [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C. What is left of that problem is #96 |
 
 ## 2 Bench gates
 
@@ -142,6 +142,7 @@ Nobody has to buy anything for these.
 | [#93](https://github.com/mickdarling/technostaff/issues/93) | Photographs of the whole staff and every part, rendered by night | Mick's wish. Only at night, and only while the computer has nothing else to do |
 | [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with. **The first of five crates is [here](../rust/README.md):** what decides whether there may be light. Next: the touch grip |
 | [#95](https://github.com/mickdarling/technostaff/issues/95) | The camera of #89 and the wheel of #91 each redraw the crown's lid | They do not fit together yet: one lid has to hold both |
+| [#96](https://github.com/mickdarling/technostaff/issues/96) | The staff would dim the open crown's picture in an ordinary room | The air round the projector ends at 36 °C, and the program dims from 33 °C. [40 to 76% of the light is left](UNIFIED_FIN_CROWN_THERMAL.md#how-much-light-that-leaves). To be settled before the neck is ordered: ask the projector's maker, measure it, or draw a small fan |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |

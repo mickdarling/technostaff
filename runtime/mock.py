@@ -233,7 +233,9 @@ class MockStaff:
                 temp[name] += dt * (total - out) / joule_per_k
         b = self.board
         if b.head_c is not None:
-            goal = self.room_c + (9.0 if b.light else 5.0 if b.laser_v > 5 else 2.0)
+            # The open crown's ribbed neck, from sim/thermal_fin_crown.py: with a picture, with a black one, and with
+            # the distance sensors alone.
+            goal = self.room_c + (14.0 if b.light else 10.0 if b.laser_v > 5 else 6.0)
             b.head_c += dt * (goal - b.head_c) / 240
         full = 144.0 * 0.85
         self._pack_wh = min(full, self._pack_wh - dt / 3600 * b.pack_v * b.pack_a)

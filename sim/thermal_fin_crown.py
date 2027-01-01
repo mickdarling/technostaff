@@ -41,6 +41,8 @@ from .trades import LOADS_W, SIGMA_SB
 ROOMS = (22.0, 25.0, 28.0)  # C: as in the other studies, a warm evening, a hot one
 GRIP = 43.0  # C: what metal that is held may reach, from issue #81. Two kelvin stricter than the radiator's goal
 LOST = 0.10  # of what a supply passes on turns into heat where the supply is
+DIMS, STOPS = (33.0, 36.0), 40.0  # C round the projector: the staff dims its picture, and puts it out
+LEAST_LIGHT = 0.4  # share of the light that is left at the end of that range. All four as in runtime/thermal_power.py
 
 # --- who makes the heat ----------------------------------------------------------------------------------------
 
@@ -294,6 +296,29 @@ def warmest_room(neck: Neck, limit: float = PROJECTOR_LIMIT, **how) -> float:
     return low
 
 
+def allowed(air: float) -> float:
+    """Share of the picture's light that the staff's own program allows with ``air`` C round the projector."""
+    low, high = DIMS
+    return 1.0 - (1.0 - LEAST_LIGHT) * min(1.0, max(0.0, (air - low) / (high - low)))
+
+
+def lit(neck: Neck, room: float, falls: float, **how) -> float:
+    """Share of the light at which picture and heat come to rest. 0: it goes out, cools down, and starts again.
+
+    A darker picture makes less heat, but nobody has measured how much less. ``falls`` is 0 if none, 1 if in proportion.
+    """
+    def air(share: float) -> float:
+        return settled(neck, room, watts=PROJECTOR * (1.0 - falls * (1.0 - share)), **how)["air_C"]
+
+    if air(LEAST_LIGHT) >= STOPS:
+        return 0.0
+    low, high = LEAST_LIGHT, 1.0
+    for _ in range(12):
+        mid = 0.5 * (low + high)
+        low, high = (mid, high) if allowed(air(mid)) > mid else (low, mid)
+    return 0.5 * (low + high)
+
+
 # --- what the crown's posts could do ---------------------------------------------------------------------------------
 
 def post_takes(conducts: float, thick: float, waist: float = 0.0, deep: float = 0.015, high: float = 0.151,
@@ -384,6 +409,7 @@ def case() -> dict[str, float]:
 
 def report(rooms: Sequence[float] = ROOMS) -> dict:
     necks, half = {}, LOWER_W - 0.5 * RANGE  # the distance sensors on half the time
+    ways = {"ribs": {}, "rest": {"lower": half}, "both": {"vent": FAN}, "everything": {"lower": half, "vent": FAN}}
     for key, neck in NECKS.items():
         necks[key] = {"name": neck.name, **settled(neck), "warmest_room_C": warmest_room(neck),
                       "by_room": {f"{r:g}": settled(neck, r)["air_C"] for r in rooms}}
@@ -399,6 +425,8 @@ def report(rooms: Sequence[float] = ROOMS) -> dict:
                  "warmest_room_C": warmest_room(CHOSEN, vent=FAN)},
         "everything": {"by_room": {f"{r:g}": settled(CHOSEN, r, lower=half, vent=FAN)["air_C"] for r in rooms},
                        "warmest_room_C": warmest_room(CHOSEN, lower=half, vent=FAN)},
+        "light": {k: {"by_room": {f"{r:g}": [lit(CHOSEN, r, falls, **how) for falls in (0.0, 1.0)] for r in rooms},
+                      "full_to_C": warmest_room(CHOSEN, DIMS[0], **how)} for k, how in ways.items()},
         "no_warm_air": settled(CHOSEN, draught=0.0)["air_C"],
         "ribs": {"count": RIBS.count, "thick_mm": 1e3 * RIBS.thick, "deep_mm": 1e3 * (RIBS.reach - 0.5 * WIDE),
                  "slot_mm": 1e3 * RIBS.fins.slot_root, "grams": RIBS.grams, "length_mm": 1e3 * RIBS.length,

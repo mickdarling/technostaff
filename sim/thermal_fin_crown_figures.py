@@ -128,6 +128,19 @@ def rooms(r: dict) -> list[str]:
     return _table(["Air round the projector, in a room at", *(f"{t} °C" for t in ROOMS)], rows)
 
 
+def light(r: dict) -> list[str]:
+    def cell(ends: list[float]) -> str:
+        low, high = (f"{100 * share:.0f}%" if share else "off" for share in ends)
+        return low if low == high else f"{low.removesuffix('%')} to {high}"
+
+    rows = []
+    for key, name in (("ribs", "**Aluminium with 16 ribs**"), ("rest", "Distance sensors on half the time"),
+                      ("both", "A fan through two light traps"), ("everything", "Both")):
+        of = r["light"][key]
+        rows.append([name, *(cell(of["by_room"][t]) for t in ROOMS), f"{of['full_to_C']:.0f} °C"])
+    return _table(["Share of the picture's light, in a room at", *(f"{t} °C" for t in ROOMS), "Full light up to"], rows)
+
+
 def posts(r: dict) -> list[str]:
     p = r["posts"]
     share = {k: f"{100 * p[k] / p['ribs']:.0f}%" for k in p}
@@ -153,7 +166,7 @@ def longer(r: dict) -> list[str]:
                    f"Under {heat.GRIP:.0f} °C?"], rows)
 
 
-TABLES = (loads, necks, rooms, posts, shaft, longer)
+TABLES = (loads, necks, rooms, light, posts, shaft, longer)
 
 
 def run(out: str, tables: bool = False) -> int:

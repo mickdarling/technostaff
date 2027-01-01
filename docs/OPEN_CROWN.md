@@ -12,7 +12,7 @@
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as with the closed head. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 29 Hz, with the give of neck and hub counted. The staff itself rings at about 8 Hz.
 - **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,514 g and the closed one 1,287 g, for $763 against $552. Only 161 g turn, not 949 g.
-- **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C, and still too warm on a hot day: [the heat of the crown](UNIFIED_FIN_CROWN_THERMAL.md).
+- **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C. That is still too warm for a full picture: after an hour or two the staff dims it to 40 to 76% of its light, unless a small fan helps ([the heat of the crown](UNIFIED_FIN_CROWN_THERMAL.md#how-much-light-that-leaves), [#96](https://github.com/mickdarling/technostaff/issues/96)).
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
@@ -310,7 +310,7 @@ Then try these, together with the manual's own tests:
 | C3 | Pull ribbon W while armed | The motors stop. The supply on the resistor does not change |
 | C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |
 | C5 | Both motors at full speed for ten minutes | Ribbon W is no more than hand-warm |
-| C6 | White picture, lid on, two hours in still air. One thermocouple on the projector's metal, one in the air beside it | Neither is more than 16 K above the room |
+| C6 | White picture, lid on, two hours in still air, the projector on a bench supply. One thermocouple on its metal, one in the air beside it | The air is no more than 15 K above the room, the metal no more than 18 K |
 
 **The crown board can be made.** Its [files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) agree with the wiring, by a program that reads them back. Have somebody look at them before you order.
 

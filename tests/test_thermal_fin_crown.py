@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 
 from cad.parts import solid, values
-from runtime.thermal_power import LIMITS
+from runtime.mock import MockStaff
+from runtime.thermal_power import LIMITS, PowerManager
 from sim import airflow, thermal
 from sim import thermal_fin_crown as heat
 from sim.thermal_fin_crown_figures import TABLES
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SAVED = json.loads((ROOT / "docs/figures/crown_heat.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "docs/UNIFIED_FIN_CROWN_THERMAL.md").read_text(encoding="utf-8")
 PLAIN = re.sub(r"[*`]", "", PAGE)
+LIGHT = SAVED["light"]["ribs"]
 
 
 # --- the model --------------------------------------------------------------------------------------------------
@@ -58,6 +60,36 @@ def test_more_heat_and_a_warmer_room_are_warmer():
     assert heat.settled(heat.CHOSEN, vent=heat.FAN)["air_K"] < base["air_K"] - 2.0
     warmest = heat.warmest_room(heat.CHOSEN)
     assert heat.settled(heat.CHOSEN, warmest)["air_C"] == pytest.approx(thermal.PROJECTOR_LIMIT, abs=0.02)
+
+
+def test_the_study_dims_as_the_staff_does():
+    for air in (20.0, 33.0, 34.0, 35.5, 36.0, 39.9, 40.0):
+        orders = PowerManager().update(0.0, 0.1, {"computer": 50.0, "accelerator": 50.0, "spine": 35.0, "battery": 25.0,
+                                                  "head": air}, 15.0, 2.0, 0.0, 0.0)
+        assert orders.brightness == pytest.approx(heat.allowed(air)), air
+        assert orders.laser is (air < heat.STOPS), air
+
+
+@pytest.mark.parametrize("falls", [0.0, 0.5, 1.0])
+def test_where_picture_and_heat_come_to_rest(falls):
+    share = [heat.lit(heat.CHOSEN, room, falls) for room in (17.0, 20.0, 22.0, 25.0)]
+    assert share == sorted(share, reverse=True) and share[0] == pytest.approx(1.0, abs=1e-3) and share[2] < 0.8
+    watts = heat.PROJECTOR * (1 - falls * (1 - share[1]))
+    assert heat.allowed(heat.settled(heat.CHOSEN, 20.0, watts=watts)["air_C"]) == pytest.approx(share[1], abs=2e-3)
+    assert heat.lit(heat.CHOSEN, 22.0, falls, vent=heat.FAN) > 0.98
+    assert heat.lit(heat.CHOSEN, 45.0, falls) == 0.0
+
+
+def test_the_simulated_staff_warms_its_head_as_the_study_says():
+    """It used to warm by the closed head's 9 K, and so no test could ever see the picture dimmed."""
+    staff = MockStaff()
+    for name, watts, live in (("light", heat.PROJECTOR, True), ("black", 0.5 * heat.PROJECTOR, False)):
+        staff.board.head_c = staff.room_c
+        staff.board.light, staff.board.laser_v = live, 12.0
+        for _ in range(3600):
+            staff._warm(1.0)
+        rise = staff.board.head_c - staff.room_c
+        assert rise == pytest.approx(heat.settled(heat.CHOSEN, watts=watts)["air_K"], abs=0.2), name
 
 
 def test_a_post_that_conducts_perfectly_would_shed_all_it_could():
@@ -120,7 +152,7 @@ def test_saved_numbers_are_today_s():
 def test_prose_matches_the_model():
     ribs, nylon, metal = (SAVED["necks"][k] for k in ("ribs", "nylon", "metal"))
     rooms, pipes, apart = ribs["by_room"], SAVED["joined"]["pipes"], SAVED["joined"]["apart"]
-    room = thermal.ROOM
+    room, white = thermal.ROOM, heat.settled(heat.CHOSEN, watts=heat.AT_ITS_PEAK)
     grams = [1e3 * thermal.AL_RHO * (n - 4) * heat.RIBS.face * heat.RIBS.thick for n in (16, 24)]
     share = SAVED["posts"]["steel"] / SAVED["posts"]["ribs"]
     for text in (
@@ -131,6 +163,11 @@ def test_prose_matches_the_model():
             f"{rooms['25']:.0f} °C at 25 °C, {rooms['28']:.0f} °C at 28 °C",
             f"dims the picture from {LIMITS['head'].easy:.0f} °C on and stops it at {LIMITS['head'].stop:.0f} °C",
             f"shed {100 * share:.0f}% of what the ribbed neck does",
+            "at 22 °C, {:.0f} to {:.0f}% of its light is left".format(*(100 * x for x in LIGHT["by_room"]["22"])),
+            f"keeps all of it only up to {LIGHT['full_to_C']:.0f} °C",
+            f"all the light up to {LIMITS['head'].easy:.0f} °C, {100 * heat.allowed(LIMITS['head'].full):.0f}% at "
+            f"{LIMITS['head'].full:.0f} °C, none at {LIMITS['head'].stop:.0f} °C",
+            f"Calculated: the air {white['air_K']:.0f} K above the room, the metal {white['projector_K']:.0f} K",
             f"Metal alone gains {nylon['air_C'] - metal['air_C']:.0f} degrees",
             f"weigh {grams[1] - grams[0]:.0f} g",
             f"The ribbed neck does {ribs['air_K']:.0f} K and {ribs['projector_K']:.0f} K",

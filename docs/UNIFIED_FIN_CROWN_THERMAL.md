@@ -5,7 +5,8 @@
 **The ribs can grow up to the crown, and they are needed there more than on the shaft.** The sums found a fault: in the open crown's closed plastic neck the projector would bake at about 55 °C ([issue #87](https://github.com/mickdarling/technostaff/issues/87)). Its maker allows 35 °C. So the neck is aluminium now, with ribs in line with the fins below it. They sweep out into the crown's four posts and end under the light.
 
 - **With them the air round the projector is at 36 °C in a room at 22 °C,** and the projector's own metal at 38 °C. No fan, no noise. The neck is at 35 °C to the touch.
-- **That is still at the limit, and over it in a warm room:** 39 °C at 25 °C, 42 °C at 28 °C. The staff's program dims the picture from 33 °C on and stops it at 40 °C, as it already did. So expect a darker picture on a warm evening.
+- **That is just over the limit, and well over it in a warm room:** 39 °C at 25 °C, 42 °C at 28 °C. The staff's program dims the picture from 33 °C on and stops it at 40 °C.
+- **So the picture would be dimmed in an ordinary room too.** After an hour or two at 22 °C, 40 to 76% of its light is left. It keeps all of it only up to 19 °C. A small fan would change that ([#96](https://github.com/mickdarling/technostaff/issues/96)).
 - **The fins on the shaft are big enough for an ordinary room and too small for a hot one.** You were right there. The computer's collar is at 43 °C in a room at 22 °C and at 49 °C in one at 28 °C.
 - **The posts cannot carry heat through the light.** They are thin steel so that they throw little shadow. All four together shed 5% of what the ribbed neck does.
 - **It costs weight.** The metal neck weighs 512 g, the plastic one 195 g.
@@ -64,6 +65,21 @@ Warm rooms:
 | The same ribs, distance sensors on half the time | 34 °C | 37 °C | 40 °C |
 | The same ribs, and a fan through two light traps | 33 °C | 36 °C | 39 °C |
 | All three | 32 °C | 35 °C | 38 °C |
+
+### How much light that leaves
+
+The staff's program dims the picture by what the thermometer beside the projector says: all the light up to 33 °C, 40% at 36 °C, none at 40 °C. A darker picture makes less heat, so the two come to rest somewhere between:
+
+| Share of the picture's light, in a room at | 22 °C | 25 °C | 28 °C | Full light up to |
+|---|---|---|---|---|
+| **Aluminium with 16 ribs** | 40 to 76% | 40 to 54% | off to 40% | 19 °C |
+| Distance sensors on half the time | 70 to 88% | 40 to 66% | off to 44% | 20 °C |
+| A fan through two light traps | 99 to 100% | 41 to 74% | 40 to 48% | 22 °C |
+| Both | 100% | 66 to 85% | 40 to 59% | 23 °C |
+
+The first number holds if a darker picture makes no less heat at all, the second if its heat falls in proportion to its light. Nobody has measured which. "Off" means that it goes out, cools down and starts again.
+
+**The closed head does better here.** Its air is 6 K above the room, so it keeps all its light up to 27 °C.
 
 **Which limit counts is not known.** The projector's manual says "operating environment", which is the air round it. The closed head keeps that air cooler, 6 K above the room, but lets the projector's metal reach 25 K above it. The ribbed neck does 14 K and 16 K. If the maker means the metal, this neck is the better one by far. That question is already on the list for Ultimems ([issue #24](https://github.com/mickdarling/technostaff/issues/24)).
 
@@ -144,5 +160,5 @@ Nothing like that is drawn. On such a day the program can slow the computer, or 
 
 1. **Before the neck is ordered:** the projector on its cradle, in the open, for two hours. Tape one thermocouple to its metal. It shows what the metal does without any neck.
 2. Ask Ultimems which temperature the 35 °C is, and how warm the metal may get.
-3. With the neck: one thermocouple on the metal, one in the air beside it, one outside on the wall, one on a distance sensor's board. Lid on, white picture, two hours, in still air. **Pass: metal and air no more than 16 K above the room.**
+3. With the neck: one thermocouple on the metal, one in the air beside it, one outside on the wall, one on a distance sensor's board. Lid on, white picture, two hours, in still air. Run the projector from a bench supply, because the staff's own program would dim it. **Calculated: the air 15 K above the room, the metal 18 K.** If it is more, the fan is needed. Note the current with a black, a grey and a white picture too: that closes the gap in the table of section 2.
 4. Then the same with everything running and the shaft warm.
