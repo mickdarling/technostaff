@@ -18,7 +18,7 @@ from typing import Any
 from demos.gear import MadeUpGear, stroll
 from mapping.adapters import graphics_card
 from mapping.projector_output import OffAxisRenderer, Shown
-from mapping.raster import CARD, Raster, light
+from mapping.raster import CARD, Raster
 from mapping.webcam_eye_tracker import TRACKERS, SyntheticTracker
 from runtime.demo_rig import DemoRig, placed
 from sim.vec import Vec, add, angle_between, dist, dot, sub
@@ -26,7 +26,7 @@ from sim.vec import Vec, add, angle_between, dist, dot, sub
 from .living_room import FLOOR, MAIN, SIDE, body, furniture
 from .page import BAR, GREEN, GRID, ORANGE, QUIET, RED, TEXT, Graph, Page, as_array, ease
 from .reel import Reel
-from .stage import Lamp, Room, Stage, camera, rows_of
+from .stage import Lamp, Meter, Room, Stage, camera, lux, pixel_of
 
 NAME = "demo_eye_safety_masking"
 TITLE = "Dark where the eyes are"
@@ -70,13 +70,6 @@ class Before:
         return out
 
 
-def pixel_of(picture: Raster, share: tuple[float, float] | None) -> tuple[int, int, int] | None:
-    if share is None:
-        return None
-    return picture.pixel(min(picture.width - 1, int(share[0] * picture.width)),
-                         min(picture.height - 1, int(share[1] * picture.height)))
-
-
 @dataclass
 class Sent:
     """One picture on its way, and what it does to the eyes while it is up."""
@@ -96,9 +89,8 @@ class DarkEyes:
         self.gear = MadeUpGear(rig)
         rig.to_pixel = [list(row) for row in self.gear.beam.wall_to_pixel(rig.wall)]  # as film 1 leaves it
         self.lumens = rig.the_projector().lumens
-        self.rows, area = rows_of(self.gear.beam)
-        self.power = self.lumens / area
-        self.lens = self.gear.beam.origin
+        self.meter = Meter(self.gear.beam, self.lumens)
+        self.rows, self.lens = self.meter.rows, self.meter.lens
         self.middle = rig.wall.point(0.5 * rig.picture[0], 0.5 * rig.picture[1])
         self.main, self.close = (Stage(*self.page.room_for(w, h), self.size.fine) for w, h in (
             MAIN[2:], (SIDE[1], SIDE[1] * 9 / 16)))
@@ -125,11 +117,7 @@ class DarkEyes:
         out = []
         for eye in self.walker(t)[:2]:
             for dx, dz in ((0.0, 0.0), (PUPIL, 0.0), (-PUPIL, 0.0), (0.0, PUPIL), (0.0, -PUPIL)):
-                p = add(eye, (dx, 0.0, dz))
-                u, v, w = (dot((r[0], r[1], r[2]), p) + r[3] for r in self.rows)
-                r = dist(p, self.lens)
-                inside = w > 0.0 and 0.0 <= u < w and 0.0 <= v < w
-                out.append(((u / w, v / w) if inside else None, self.power / (r * r * (w / r) ** 3)))
+                out.append(self.meter.at(add(eye, (dx, 0.0, dz))))
         return out
 
     def program(self, until: float) -> None:
@@ -142,8 +130,8 @@ class DarkEyes:
             self.before.spots, self.before.kept = [s for s, _ in seen], [None] * len(seen)
             shown = self.show.frame(now)
             after = [pixel_of(shown.picture, s) for s, _ in seen]
-            sent = Sent(lit, shown, max(self.lux(p, white) for p, (_, white) in zip(after, seen)),
-                        max(self.lux(p, white) for p, (_, white) in zip(self.before.kept, seen)),
+            sent = Sent(lit, shown, max(lux(p, white) for p, (_, white) in zip(after, seen)),
+                        max(lux(p, white) for p, (_, white) in zip(self.before.kept, seen)),
                         min(self.spare(shown, e) for t in times for e in self.walker(t)[:2]))
             self.on_the_way.append(sent)
             self.all.append(sent)
@@ -162,13 +150,6 @@ class DarkEyes:
         """How wide the walker's patch is, m."""
         eye = self.walker(t)[0]
         return 2.0 * min(((dist(m, eye), r) for m, r in shown.balls), default=(0.0, 0.0))[1]
-
-    @staticmethod
-    def lux(pixel: tuple[int, int, int] | None, white: float) -> float:
-        if pixel is None:
-            return 0.0
-        r, g, b = (light(v) for v in pixel)
-        return white * (0.2126 * r + 0.7152 * g + 0.0722 * b)
 
     # --- the scenes -------------------------------------------------------------------------------------------------
     def walk(self) -> None:

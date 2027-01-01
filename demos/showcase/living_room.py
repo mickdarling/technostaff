@@ -15,19 +15,21 @@ from typing import Any
 from demos import steps
 from demos.gear import MadeUpGear, middle_between
 from demos.living_room_demo import Director
+from demos.shade import covers, standing, taken
 from mapping import structured_light_live as sl
+from mapping.blackout import Ball
 from mapping.homography import apply, invert
 from mapping.lens import View
 from mapping.projector_output import Shown
 from mapping.raster import CARD as THE_CARD
 from mapping.raster import Raster
-from mapping.webcam_eye_tracker import SyntheticTracker
+from mapping.webcam_eye_tracker import TRACKERS, Sighting, SyntheticTracker, Traits
 from runtime.demo_rig import DemoRig, placed
-from sim.vec import Vec, add, dist, scale
+from sim.vec import Vec, add, angle_between, cross, dist, scale, sub, unit
 
-from .page import BAR, BLUE, CARD, GREEN, GRID, ORANGE, QUIET, TEXT, Graph, Page, as_array, ease, np
+from .page import BAR, BLUE, CARD, GREEN, GRID, ORANGE, QUIET, TEXT, Graph, Page, as_array, cv, ease, np
 from .reel import Reel
-from .stage import LIGHT, Block, Figure, Lamp, Room, Stage, camera, toward
+from .stage import LIGHT, Block, Figure, Lamp, Meter, Room, Stage, camera, toward
 
 NAME = "demo_living_room_instantiated"
 TITLE = "A wall turns into a window"
@@ -50,6 +52,11 @@ def furniture(rig: DemoRig) -> tuple[Block, ...]:
             Block((x, y - 0.10, 0.5 * (z - 0.09 + FLOOR)), (0.10, 0.10, z - 0.09 - FLOOR), OAK, 0.01),
             Block((x, y - 0.13, z), (0.31, 0.23, 0.11), WHITE, 0.02),
             Block(add(placed(rig.room_camera["at"]), (0.0, -0.03, 0.0)), (0.09, 0.04, 0.03), (0.02, 0.02, 0.02), 0.01))
+
+
+def webcam(rig: DemoRig) -> Block:
+    """The one that watches the viewer's eyes."""
+    return Block(add(placed(rig.eye_camera["at"]), (0.0, 0.02, 0.0)), (0.09, 0.04, 0.03), (0.02, 0.02, 0.02), 0.01)
 
 
 def tags(rig: DemoRig) -> tuple[Block, ...]:
@@ -90,7 +97,8 @@ class Filmed(MadeUpGear):
     def __init__(self, rig: DemoRig, each: Callable[[], None], rate: float):
         super().__init__(rig, size=Webcam.size, seed=2)
         self.lumens = rig.the_projector().lumens
-        self.scene = Room((-1.9, -4.9, FLOOR), (3.6, 0.0, 1.55), lamp=36.0, blocks=(*furniture(rig), *tags(rig)))
+        self.scene = Room((-1.9, -4.9, FLOOR), (3.6, 0.0, 1.55), lamp=36.0,
+                          blocks=(*furniture(rig), webcam(rig), *tags(rig)))
         self.each, self.step, self.due = each, SCAN_SPEED / rate, 0.0
         self.photo: Any = None
         self.camera_view = self.view
@@ -153,22 +161,80 @@ class Reading:
         return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def walk(rig: DemoRig, begins: float) -> Callable[[float], tuple[Vec, Vec, Vec]]:
-    """Someone gets up beside the projector, walks to one side, to the other, and nearer. They look at the page."""
-    x, _, _ = placed(rig.sofa)
-    wide, high = rig.picture
-    page = (0.5 * wide, 0.75, 0.58 * high)
-    stops = ((0.0, -0.95, -2.30), (1.5, -0.95, -2.30), (3.6, 0.80, -2.15), (4.6, 0.80, -2.15), (7.2, -0.75, -1.75),
-             (8.6, -0.75, -1.75), (11.6, 0.90, -2.35), (12.6, 0.90, -2.35), (15.5, -0.10, -1.55), (30.0, -0.10, -1.55))
+class Walk:
+    """Somebody walks about and looks at the wall: beside the light, through it, and behind the projector.
 
-    def at(t: float) -> tuple[Vec, Vec, Vec]:
-        t = max(0.0, t - begins)
-        a, b = next((p, q) for p, q in zip(stops, stops[1:]) if t <= q[0] or q is stops[-1])
+    In the light they stop, and for a moment they turn round and look into the lens. Stops are seconds, metres to the
+    right of the picture's middle, and metres from the wall (less than nothing, as in the room's own axes).
+    """
+
+    STOPS = ((0.0, -1.00, -2.35), (0.6, -1.00, -2.35), (3.0, -0.95, -1.55), (5.0, 0.25, -0.90), (9.4, 0.25, -0.90),
+             (11.4, 1.02, -1.95), (12.9, 0.98, -3.16), (16.0, -0.95, -3.16), (16.8, -0.95, -3.16), (20.0, 0.95, -3.16),
+             (20.8, 0.95, -3.16), (23.0, 0.10, -3.16), (99.0, 0.10, -3.16))
+    TALL = 0.50  # m, eyes above the lower marks: 1.50 m above the floor. In the light their head is in it, too
+    TURNS = (6.3, 7.1, 8.4, 9.2)  # they begin to turn, look into the lens, turn back, look at the wall again
+    HELD = (16.4, 20.4)  # the picture is held still
+    LASTS = 23.5
+
+    def __init__(self, rig: DemoRig):
+        wide, high = rig.picture
+        self.x = placed(rig.sofa)[0]
+        self.page: Vec = (0.5 * wide, 0.75, 0.58 * high)
+        self.lens = placed(rig.lens)
+
+    def eyes(self, t: float) -> Vec:
+        t = max(0.0, t)
+        a, b = next((p, q) for p, q in zip(self.STOPS, self.STOPS[1:]) if t <= q[0] or q is self.STOPS[-1])
         s = ease((t - a[0]) / (b[0] - a[0]))
-        eye = (x + a[1] + s * (b[1] - a[1]), a[2] + s * (b[2] - a[2]), 0.60 + 0.012 * math.sin(9.0 * t) * (0 < s < 1))
-        return add(eye, (0.0315, 0.0, 0.0)), add(eye, (-0.0315, 0.0, 0.0)), page
+        moves = (a[1:] != b[1:]) * math.sin(math.pi * min(1.0, max(0.0, s)))
+        return (self.x + a[1] + s * (b[1] - a[1]), a[2] + s * (b[2] - a[2]),
+                self.TALL + 0.012 * math.sin(9.0 * t) * moves)
 
-    return at
+    def turned(self, t: float) -> float:
+        """0 with the eyes on the wall, 1 with the eyes on the lens."""
+        a, b, c, d = self.TURNS
+        return ease((t - a) / (b - a)) - ease((t - c) / (d - c))
+
+    def look(self, t: float, at: Vec) -> Vec:
+        """The way they look if it is ``at`` that they look at on the wall. They turn round by their right side."""
+        eye, s = self.eyes(t), self.turned(t)
+        one, two = toward(eye, at), toward(eye, self.lens)
+        if s == 0.0:
+            return one
+        here, there = (math.atan2(v[1], v[0]) for v in (one, two))
+        round_ = here - s * ((here - there) % (2.0 * math.pi))
+        up = (1.0 - s) * math.asin(one[2]) + s * math.asin(two[2])
+        return math.cos(up) * math.cos(round_), math.cos(up) * math.sin(round_), math.sin(up)
+
+    def __call__(self, t: float) -> tuple[Vec, Vec, Vec]:
+        """Right eye, left eye, and a spot that they look at, as a tracker wants it."""
+        eye, way = self.eyes(t), self.look(t, self.page)
+        aside = scale(unit((way[1], -way[0], 0.0)), 0.0315)
+        return add(eye, aside), add(eye, scale(aside, -1.0)), add(eye, scale(way, dist(eye, self.page)))
+
+
+class Faces(SyntheticTracker):
+    """A made-up camera that finds a face only where a real one would: in its picture, and turned toward it."""
+
+    WIDEST = math.radians(60.0)
+
+    def __init__(self, path: Walk, traits: Traits, view: View, seed: int, person: int = 0):
+        super().__init__(path, traits, view.origin, seed, person=person)
+        self.view = view
+
+    def finds(self, s: Sighting) -> bool:
+        spot, lens = self.view.pixel(s.middle), self.view.lens
+        return (spot is not None and 0.0 < spot[0] < lens.width and 0.0 < spot[1] < lens.height and s.gaze is not None
+                and angle_between(s.gaze.direction, sub(self.seen_from, s.middle)) < self.WIDEST)
+
+    def poll(self, now: float) -> list[Sighting]:
+        return [s for s in super().poll(now) if self.finds(s)]
+
+
+def on_eye(meter: Meter, picture: Raster, eye: Vec) -> tuple[float, float]:
+    """Lux on an eye that looks into the lens, and what a white pixel would throw there."""
+    share, white = meter.at(eye)
+    return meter.lux(picture, eye), white if share else 0.0
 
 
 def body(path: Callable[[float], tuple[Vec, Vec, Vec]], t: float, walked: float) -> Figure:
@@ -181,7 +247,7 @@ def body(path: Callable[[float], tuple[Vec, Vec, Vec]], t: float, walked: float)
     speed = math.hypot(vx, vy)
     if speed > 0.05:  # a head does not turn round on its shoulders
         go, look = math.atan2(vy, vx), math.atan2(looks[1], looks[0])
-        go = look + max(-1.0, min(1.0, math.remainder(go - look, 2.0 * math.pi)))
+        go = look + min(1.0, speed / 0.5) * max(-1.0, min(1.0, math.remainder(go - look, 2.0 * math.pi)))
         vx, vy = speed * math.cos(go), speed * math.sin(go)
     return Figure(eyes, looks, eyes[2] - FLOOR, (vx, vy), walked)
 
@@ -191,6 +257,9 @@ class LivingRoom:
         self.reel, self.size = reel, reel.size
         self.page = Page(self.size.width)
         self.rig = DemoRig.for_tier("small")
+        # At its usual place, low before the wall, the eye camera sees people who stand from two metres on. Above the
+        # picture it also sees somebody who comes near.
+        self.rig.eye_camera |= {"at": [0.85, 0.05, 1.07], "toward": [0.85, 2.2, 0.21]}
         self.middle = self.rig.wall.point(0.5 * self.rig.picture[0], 0.5 * self.rig.picture[1])
         w, h = self.page.room_for(*MAIN[2:])
         self.main = Stage(w, h, self.size.fine)
@@ -299,90 +368,157 @@ class LivingRoom:
         self.reel.still(page, "grid")
 
     # --- three: the window -----------------------------------------------------------------------------------------
-    def window(self, seconds: float = 17.0) -> None:
+    def window(self) -> None:
         gear, rig, size = self.gear, self.rig, self.size
-        gear.scene = replace(gear.scene, blocks=furniture(rig))
-        seconds /= size.haste
-        path = walk(rig, 0.0)
-        tracker = SyntheticTracker(path, rig.traits(), placed(rig.eye_camera["at"]), seed=4)
-        show = replace(rig, draw_width=size.draw).show(tracker, THE_CARD)
+        gear.scene = replace(gear.scene, blocks=(*furniture(rig), webcam(rig)))
+        path = self.path = Walk(rig)
+        # A test sees four seconds of it: the way into the light, the shadow, and the look into the lens.
+        begins, ends = (0.0, path.LASTS) if size.haste == 1.0 else (4.0, 8.4)
+        held = path.HELD if size.haste == 1.0 else (ends - 0.4, ends)
+        tracker = Faces(path, rig.traits(), rig.view(rig.eye_camera), seed=4)
+        guard = Faces(path, TRACKERS["webcam"], rig.view(rig.room_camera), seed=6, person=1)
+        show = self.show = replace(rig, draw_width=size.draw, guard="webcam").show(tracker, THE_CARD, guards=[guard])
         said: list[str] = []
         director = Director(show, rig, None, said.append)
-        lead, held = show.lead + 0.5 * show.hold, (7.0 / size.haste, 12.2 / size.haste)
-        steps_, walked, last = max(1, round(30.0 / size.rate)), 0.0, None
-        keys = {round(h * size.rate) for h in held}
-        errors: list[tuple[float, float]] = []
-        lost: list[tuple[float, float]] = []
-        took: list[float] = []
+        lead = show.lead + 0.5 * show.hold
+        steps_, last = max(1, round(30.0 / size.rate)), None
+        self.walked, self.held, self.took = 0.0, held, list[float]()
+        self.meter = Meter(gear.beam, gear.lumens)
+        self.off: list[tuple[float, float]] = []
+        self.shades: list[float] = []
+        self.looks: list[tuple[float, float]] = []  # lux on their eyes, and what a white pixel would throw there
+        keys = {round((h - begins) * size.rate) for h in held}
         shown: Shown | None = None
-        graph = Graph(SIDE[0] + 62, BAR + 510, SIDE[1] - 62, 220, (0.0, seconds), (0.0, 1.6),
-                      "Eyes to where it is drawn for",
-                      ((0.0, "0"), (0.5, "0.5"), (1.0, "1.0"), (1.5, "1.5 m")))
-        for k in range(round(seconds * size.rate)):
+        graph = Graph(SIDE[0] + 62, BAR + 810, SIDE[1] - 62, 90, (begins, ends), (0.0, 2.0),
+                      "Eyes to where it is drawn for", ((0.0, "0"), (2.0, "2 m")))
+        for k in range(round((ends - begins) * size.rate)):
             for j in range(steps_):
-                now = (k + j / steps_) / size.rate
+                now = begins + (k + j / steps_) / size.rate
                 if j == 0 and k in keys and shown:
                     director.press(" ", now, shown)
                 began = time.process_time()  # not by the clock: the computer may have other things to do
                 shown = show.frame(now)
-                took.append(time.process_time() - began)
+                self.took.append(time.process_time() - began)
             assert shown is not None
             lit = now + lead
-            right, left, target = path(lit)
-            eyes = middle_between(right, left)
-            walked += dist(eyes, last) if last else 0.0
+            eyes = path.eyes(lit)
+            self.walked += dist(eyes, last) if last else 0.0
             last = eyes
-            off = dist(shown.eye, eyes)
-            errors.append((now, off))
-            lost.append((now, dist(show.home, eyes)))
-            self.show_window(shown, eyes, body(path, lit, walked), bool(show.fixed), graph, errors, held, took, k,
-                             seconds)
-        usual = sorted(e for t, e in errors[len(errors) // 8:] if not held[0] - 0.1 < t < held[1] + 0.4)
+            self.off.append((now, dist(shown.eye, eyes)))
+            self.shades.append(taken(gear.beam, standing(eyes, body(path, lit, 0.0).looks, FLOOR)))
+            into = path.turned(lit) > 0.5
+            self.looks.append(max(on_eye(self.meter, shown.picture, e) for e in path(lit)[:2]) if into else (0.0, 0.0))
+            self.one(shown, lit, graph, k)
+        calm = [(held[0] - 0.1, held[1] + 0.4), (path.TURNS[0], path.TURNS[3] + 0.8), (begins, begins + 1.0)]
+        usual = sorted(e for t, e in self.off if not any(a < t < b for a, b in calm)) or [self.off[-1][1]]
         self.numbers |= {"eye_cm": 100 * usual[len(usual) // 2], "eye_cm_95": 100 * usual[int(0.95 * (len(usual) - 1))],
-                         "draw_ms": 1e3 * sorted(took)[len(took) // 2]}
+                         "draw_ms": 1e3 * sorted(self.took)[len(self.took) // 2], "shade": 100 * max(self.shades),
+                         "look_lux": max(a for a, _ in self.looks), "look_white": max(w for _, w in self.looks)}
 
-    def show_window(self, shown: Shown, eyes: Vec, figure: Figure, still: bool, graph: Graph,
-                    errors: list[tuple[float, float]], held: tuple[float, float], took: list[float], k: int,
-                    seconds: float) -> None:
-        page, gear = self.page, self.gear
+    def rim(self, ball: Ball, points: int = 180) -> list[Vec]:
+        """Where the edge of a ball's shadow lies on the wall."""
+        lens, (middle, r) = self.gear.beam.origin, ball
+        way, far = toward(lens, middle), dist(lens, middle)
+        side = unit(cross(way, (0.0, 0.0, 1.0)))
+        up, slant = cross(side, way), math.tan(math.asin(min(0.99, r / far)))
+        out = []
+        for k in range(points + 1):
+            a = math.tau * k / points
+            ray = add(way, add(scale(side, slant * math.cos(a)), scale(up, slant * math.sin(a))))
+            if ray[1] > 0.05:
+                out.append(add(lens, scale(ray, -lens[1] / ray[1])))
+        return out
+
+    def from_the_lens(self, shown: Shown, figure: Figure, x: float, y: float, wide: float) -> None:
+        """What is sent, and who stands in it. What lies on the body does not get to the wall."""
+        page, (w, h) = self.page, self.page.room_for(wide, wide * 9 / 16)
+        page.write("From the lens: who stands in the picture", x, y - 16, 26, TEXT, 500)
+        sent = cv.resize(as_array(shown.picture), (w, h), interpolation=cv.INTER_AREA)
+        high = w * self.gear.beam.height / self.gear.beam.width
+        marked = []
+        for balls in (standing(figure.eyes, figure.looks, FLOOR), shown.balls):
+            there = np.zeros((h, w), bool)
+            for row, a, b in covers(self.gear.beam, balls, w):
+                there[min(h - 1, int(row * h / high)), int(a):math.ceil(b)] = True
+            marked.append(there)
+        sent[marked[0]] = (0.45 * sent[marked[0]] + 0.55 * np.array(ORANGE)).astype(np.uint8)
+        page.put(sent, x, y, wide, wide * 9 / 16)
+        page.outline(marked[1], x, y, wide, wide * 9 / 16, GREEN, 3)
+        page.frame(x, y, wide, wide * 9 / 16, GRID, 2)
+
+    def one(self, shown: Shown, lit: float, graph: Graph, k: int) -> None:
+        """A frame: what the walker sees, and what somebody else sees who stands at the side."""
+        page, gear, path, held = self.page, self.gear, self.path, self.held
+        now, eyes, shade, still = self.off[-1][0], path.eyes(lit), self.shades[-1], bool(self.show.fixed)
+        figure, into = body(path, lit, self.walked), path.turned(lit) > 0.5
         lamp = Lamp(gear.beam, gear.lumens, as_array(shown.picture))
-        w, h = self.main.width, self.main.height
-        view = camera(w, h, eyes, self.middle, 58.0)
+        view = camera(self.main.width, self.main.height, eyes, add(eyes, path.look(lit, self.middle)),
+                      62.0 + 14.0 * ease((eyes[1] + 1.6) / 0.7))  # near the wall they take in more of it
+        opened = BRIGHT * (1.0 + 1.2 * path.turned(lit))  # eyes open up for the dark side of a room
         page.clear()
         page.titles(TITLE, "demos.living_room_demo run   |   mapping.projector_output.Show")
-        page.put(self.main.photograph(view, gear.scene, [lamp], exposure=BRIGHT, screen=self.middle), *MAIN)
+        # The walker is in both photographs. Their own eyes do not see them, but they do see their shadow.
+        page.put(self.main.photograph(view, gear.scene, [lamp], [replace(figure, seen=False)], exposure=opened,
+                                      screen=self.middle), *MAIN)
+        masked = [m for m in shown.balls if taken(gear.beam, [m], 64) > 0.0]
+        for m in masked if not into else ():
+            line = [view.pixel(p) for p in self.rim(m)]
+            for p, q in zip(line, line[1:]):
+                if all(v and 0.0 < v[0] < self.main.width and 0.0 < v[1] < self.main.height for v in (p, q)):
+                    page.path([(MAIN[0] + v[0] / page.k, MAIN[1] + v[1] / page.k) for v in (p, q) if v], GREEN, 3)
         page.label("3  Through the eyes of the person who walks", MAIN[0] + 18, MAIN[1] + 18)
-        if still:
-            page.label("Held still: now it is only a picture on a wall", MAIN[0] + 18, MAIN[1] + 74, ORANGE)
+        words, colour = (
+            ("They look into the lens. The light toward their eyes is off.", GREEN) if into else
+            ("Held still: now it is only a picture on a wall", ORANGE) if still else
+            ("They stand in the light and see their own shadow.", ORANGE) if shade > 0.02 else
+            ("Behind the projector: no shadow", TEXT) if eyes[1] < path.lens[1] else
+            ("Beside the light: no shadow", TEXT))
+        page.label(words, MAIN[0] + 18, MAIN[1] + 74, colour)
+        if masked and not into:
+            page.label("Inside the green line the program sends nothing: their head is there.", MAIN[0] + 18,
+                       MAIN[1] + 130, GREEN)
+        if into:
+            got = view.pixel(path.lens)
+            if got:
+                page.ring(MAIN[0] + got[0] / page.k, MAIN[1] + got[1] / page.k, 26, GREEN, 4)
         x, wide = SIDE
-        page.write("The room, from the side", x, BAR + 34, 26, TEXT, 500)
+        page.write("The same moment, from the side", x, BAR + 34, 26, TEXT, 500)
         page.put(self.beside.photograph(self.corner, replace(gear.scene, haze=0.02), [lamp], [figure], exposure=BRIGHT,
                                         screen=self.middle), x, BAR + 50, wide, wide * 9 / 16)
+        self.from_the_lens(shown, figure, x, BAR + 430, wide)
         graph.draw(page)
-        a, b = graph.spot(held[0], 0.0)[0], graph.spot(min(held[1], errors[-1][0]), 0.0)[0]
-        if b > a:
-            page.box(a, graph.y, b - a, graph.h, ORANGE, 0.16)
-            page.write("held still", a + 8, graph.y + 28, 22, ORANGE, 500)
-        graph.line(page, errors, BLUE, 4)
-        graph.now(page, errors[-1][0])
+        for (a, b), tone in ((path.TURNS[::3], GREEN), (held, ORANGE)):
+            b = min(b, now)
+            if b > a:
+                (x0, _), (x1, _) = graph.spot(a, 0.0), graph.spot(b, 0.0)
+                page.box(x0, graph.y, x1 - x0, graph.h, tone, 0.22)
+        graph.line(page, self.off, BLUE, 4)
+        graph.now(page, now)
         y = MAIN[1] + MAIN[3] + 70
-        calm = sorted(e for _, e in errors[-round(self.size.rate):])
-        page.figure(f"{100 * calm[len(calm) // 2]:.1f} cm", "eyes to where it is drawn for", 40, y,
-                    ORANGE if still else TEXT)
-        page.figure(f"{1e3 * self.lead_ms():.0f} ms", "are foreseen: a webcam is late", 460, y)
-        some = sorted(took[-120:])
-        page.figure(f"{1e3 * some[len(some) // 2]:.0f} ms", "of processor time for each picture", 870, y)
-        page.write("The posts stand 40 cm to 2 m behind the wall. They keep their places while you move.", 40, y + 96,
-                   26, QUIET)
+        calm = sorted(e for _, e in self.off[-round(self.size.rate):])
+        page.figure(f"{100 * calm[len(calm) // 2]:.1f} cm" if shown.viewers else "nobody",
+                    "eyes to where it is drawn for" if shown.viewers else "looks at the wall just now", 40, y,
+                    ORANGE if still or not shown.viewers else TEXT)
+        page.figure(f"{100 * shade:.0f} %", "of the picture lies in their shadow", 460, y,
+                    ORANGE if shade > 0.02 else TEXT)
+        if into:
+            lux, white = self.looks[-1]
+            page.figure(f"{lux:,.0f} lux", f"on their eyes, and not {white:,.0f}", 900, y,
+                        GREEN if lux < 1.0 else ORANGE)
+        else:
+            some = sorted(self.took[-120:])
+            page.figure(f"{1e3 * some[len(some) // 2]:.0f} ms", "of processor time for a picture", 900, y)
+        page.lines("A second webcam beside the projector has found their face. The first one sees nobody, so the "
+                   "picture goes dim." if into else
+                   "The light that falls on their back does not get to the wall. It is missing there for everybody who "
+                   "looks." if shade > 0.02 else
+                   "The posts stand 40 cm to 2 m behind the wall. They keep their places while you move.", 40, y + 90,
+                   1200, 26, QUIET)
         self.reel.add(page)
-        names = {round(0.36 * seconds * self.size.rate): "window", round(0.60 * seconds * self.size.rate): "held_still"}
-        if k in names:
-            self.reel.still(page, names[k])
-
-    def lead_ms(self) -> float:
-        """From the light on the viewer's face to the light of the picture made for it."""
-        show_lead = (self.rig.projector_lag or self.rig.the_projector().lag) + 0.020
-        return self.rig.traits().late + show_lead
+        for name, t in (("window", 2.4), ("own_shadow", 5.9), ("into_the_lens", 7.8), ("behind", 14.4),
+                        ("held_still", 18.6)):
+            if k == round((t - graph.times[0]) * self.size.rate):
+                self.reel.still(page, name)
 
     def end(self) -> None:
         n, page = self.numbers, self.page
@@ -392,13 +528,13 @@ class LivingRoom:
                  GREEN),
                 (f"{n['eye_cm']:.1f} cm", "is how far from the walking eyes the picture is drawn, half of the time",
                  TEXT),
-                (f"{n['draw_ms']:.0f} ms", "of processor time is what one picture of the demo takes on this computer",
-                 TEXT))
+                (f"{n['shade']:.0f} %", "of the picture is gone at the worst, for whoever stands in the light", ORANGE))
         for j, (value, words, colour) in enumerate(rows):
             page.write(value, 520, 330 + 130 * j, 72, colour, 600, "right")
             page.write(words, 570, 325 + 130 * j, 32, TEXT)
         page.path([(170, 700), (1750, 700)], GRID, 2)
-        page.lines("Nobody has seen this on a real wall yet. It takes a projector, a webcam and a laptop: "
+        page.lines("So keep the sofa behind the projector, or stand beside the light. Nobody has seen this on a real "
+                   "wall yet. It takes a projector, a webcam and a laptop: "
                    "docs/WEEKEND_DEMO_QUICKSTART.md", 170, 760, 1580, 30, QUIET)
         for _ in range(round(4.0 * self.size.rate / self.size.haste)):
             self.reel.add(page)

@@ -29,7 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "cad" / "renders" / "demos"
 FILMS = {1: "living_room", 2: "two_projectors", 3: "dark_eyes", 4: "open_crown"}
 SHOWS = {
-    1: "A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past",
+    1: "A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past. In the "
+       "light they see their own shadow, and when they turn round no light meets their eyes",
     2: "Two projectors and a mirror: small print turns sharp wherever somebody looks. Then the mirror's cable is "
        "pulled",
     3: "Somebody walks through the beam and looks into the lens. Their eyes stay dark, also when the graphics card's "
@@ -43,6 +44,9 @@ MEANS = {
     "eye_cm": "Usual error of the eyes that the window is drawn for, cm",
     "eye_cm_95": "The same, and only one picture in twenty is worse, cm",
     "draw_ms": "The processor's work for one picture, ms",
+    "shade": "Most of the picture that the walker's body took away, %",
+    "look_lux": "Light on the walker's eyes while they looked into the lens, lux",
+    "look_white": "What a white pixel would have thrown there, lux",
     "sharper": "Dots of the second projector for one of the first, along a line",
     "patch_cm": "Width of the sharp picture, cm",
     "on_target": "Share of the time that the sharp picture lay where the reader looked",

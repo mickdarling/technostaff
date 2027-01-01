@@ -286,7 +286,8 @@ class TwoProjectors:
         view = camera(self.main.width, self.main.height, eye, self.middle, 56.0)
         page.clear()
         page.titles(TITLE, "demos.living_room_demo mirror run   |   mapping.foveated_renderer")
-        page.put(self.main.photograph(view, self.room, lamps, exposure=BRIGHT, screen=self.middle), *MAIN)
+        reader = Figure(eye, toward(eye, target), eye[2] - FLOOR, seen=False)  # their shadow, if they throw one
+        page.put(self.main.photograph(view, self.room, lamps, [reader], exposure=BRIGHT, screen=self.middle), *MAIN)
         off, there = 30.0, False
         if made is not None and self.shown.aim is not None and made.patch.strength > 0.05:
             off = math.degrees(angle_between(made.patch.toward, sub(target, made.patch.eye)))
@@ -314,7 +315,7 @@ class TwoProjectors:
         for j, (words, lit) in enumerate((("First projector alone", [only]), ("With the second", lamps))):
             y = BAR + 50 + j * (h + 62)
             page.write(words + f", {100 * CROP:.0f} cm of the wall", x, y - 16, 26, TEXT, 500)
-            page.put(self.close.photograph(near, self.room, lit, exposure=BRIGHT), x, y, w, h)
+            page.put(self.close.photograph(near, self.room, lit, [reader], exposure=BRIGHT), x, y, w, h)
             page.frame(x, y, w, h, GRID if j == 0 else GREEN, 2)
         graph.draw(page)
         graph.line(page, away, BLUE, 4)

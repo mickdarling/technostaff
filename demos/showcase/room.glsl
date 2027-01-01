@@ -5,7 +5,7 @@
 // furniture are distance fields, the room is a box, and the staff comes ready drawn from its meshes (`body`, `skin`).
 
 #define PEOPLE 3
-#define BLOCKS 16
+#define BLOCKS 20
 
 uniform vec3 eye, right, down, ahead;  // the camera; right and down already hold half its field
 uniform vec3 low, high;                // the room
@@ -18,6 +18,8 @@ uniform vec4 head[PEOPLE];             // middle between the eyes, and the eyes'
 uniform vec3 face[PEOPLE];             // the way they look
 uniform vec4 gait[PEOPLE];             // body's direction in the plane (x, y), phase of the step, length of the step
 uniform vec3 cloth[PEOPLE];
+uniform int looker;                    // the person whose eyes this camera is, or -1. The camera does not see them from
+                                       // within their own head, but the light does not pass through them
 uniform int blocks;                    // furniture: rounded boxes
 uniform vec3 block_at[BLOCKS], block_half[BLOCKS], block_tone[BLOCKS];
 uniform float block_round[BLOCKS];
@@ -37,6 +39,7 @@ in vec2 at;  // -1 to 1, y down
 out vec4 colour;
 
 const float FAR = 1e9;
+int skip = -1;  // while the camera looks: the person it looks out of
 
 float ellipsoid(vec3 p, vec3 r) {
     float a = length(p / r), b = length(p / (r * r));
@@ -121,6 +124,7 @@ float things(vec3 p, out int who, out int part) {  // who: a person, or 100 and 
     who = -1;
     part = 0;
     for (int n = 0; n < people; n++) {
+        if (n == skip) continue;
         int what;
         float one = person(n, p, what);
         if (one < d) { d = one; who = n; part = what; }
@@ -222,6 +226,7 @@ void main() {
         if (mesh.w > 0.0) t_mesh = distance(mesh.xyz, eye);
     }
     float end = min(wall, t_mesh), t = 0.05;
+    skip = looker;
     int who = -1, part = 0;
     bool hit = false;
     for (int k = 0; k < 110 && t < end; k++) {
@@ -259,6 +264,7 @@ void main() {
         else if (n.z < -0.5) tone = vec3(0.70);
         else if (p.z < low.z + 0.09) tone = vec3(0.62) * smoothstep(0.0, 0.006, abs(p.z - low.z - 0.088));
     }
+    skip = -1;  // from here on it is light that travels, and it meets everybody
     float lod = max(0.0, log2(max(1.0, t * length(right) * 0.9)) - 1.0);
     vec3 light = lamp * closeness(p, n) * (0.62 + 0.38 * n.z) * vec3(1.0, 0.94, 0.86) + lit(p, n, 0.0 * lod);
     if (shine > 0.0) {

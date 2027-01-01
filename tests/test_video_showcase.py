@@ -4,6 +4,7 @@ The films are made small and jerky here, through the same scenes. That needs Ope
 job on GitHub, and is skipped without them. The last tests look at the finished films in ``cad/renders/demos``.
 """
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -71,7 +72,8 @@ def test_shaders_keep_to_the_standard_and_not_to_one_maker_s_card(tmp_path):
 
 
 CLAIMS = {
-    1: lambda n: n["spots"] > 1000 and n["scan_mm"] < 5.0 and n["eye_cm"] < 10.0,
+    1: lambda n: (n["spots"] > 1000 and n["scan_mm"] < 5.0 and n["eye_cm"] < 10.0 and 15.0 < n["shade"] < 60.0
+                  and n["look_lux"] == 0.0 and n["look_white"] > 3000.0),
     2: lambda n: n["sharper"] > 1.9 and n["on_target"] > 0.5,
     3: lambda n: n["most_lux"] == 0.0 and n["bare_lux"] > 1000.0 and n["white"] > 0 and n["spare_cm"] > 5.0,
     4: lambda n: (n["stayed_1"] == n["stayed_2"] == 1.0 and n["felt_2"] > 20.0 and 9.0 < n["cut_lean"] < 15.0
@@ -82,8 +84,26 @@ CLAIMS = {
 @needs_all
 @needs_probe
 @pytest.mark.parametrize("number", sorted(show.FILMS))
-def test_a_film_runs_through_and_shows_what_it_claims(folder, number):
+def test_a_film_runs_through_and_shows_what_it_claims(folder, number, monkeypatch):
+    from demos.showcase.stage import Stage
+
+    taken, photograph = [], Stage.photograph
+
+    def watched(self, view, room, lamps=(), figures=(), *more, **named):
+        taken.append((view.origin, list(figures)))
+        return photograph(self, view, room, lamps, figures, *more, **named)
+
+    monkeypatch.setattr(Stage, "photograph", watched)
     note = show.make(number, folder, QUICK)
+    # Whoever's eyes the camera is, their body is in the room and throws its shadow (#102).
+    eyes = [f.eyes for _, figures in taken for f in figures]
+    through = [(at, figures) for at, figures in taken if any(math.dist(at, e) < 0.05 for e in eyes)]
+    assert len(through) > 5 if number in (1, 2) else not through
+    for at, figures in through:
+        assert [f.seen for f in figures if math.dist(f.eyes, at) < 0.05] == [False]
+    if number == 1:  # and at the same moment somebody at the side sees them there
+        seen = [f.eyes for _, figures in taken for f in figures if f.seen]
+        assert seen == [at for at, _ in through]
     film = folder / note["file"]
     plays_everywhere(film, 320, 180, note["frames"])
     assert note["seconds"] >= 4.0 and film.stat().st_size > 10_000

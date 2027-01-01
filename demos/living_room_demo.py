@@ -43,6 +43,7 @@ from mapping.adapters import graphics_card, models
 from mapping.adapters.displays import projector_among
 from mapping.adapters.dynamixel import Live
 from mapping.adapters.mediapipe_faces import isolation
+from mapping.blackout import Ball
 from mapping.foveated_renderer import MODES, FoveatedRenderer, Look, Steering, jump_seconds
 from mapping.homography import apply, invert, multiply
 from mapping.lens import Beam, Lens, View
@@ -59,6 +60,7 @@ from sim.vec import Vec, add, angle_between, dist, scale, sub, unit
 from . import mirror, steps
 from .gear import Gear, MadeUpGear, guard_for, middle_between, passer, stroll, tracker_for
 from .mirror import Beside
+from .shade import arrives, standing, taken
 
 SAID = {"nobody": "nobody seen", "one viewer": "one viewer: the whole wall is drawn for them",
         "together": "two viewers look at one place: the picture is drawn for the middle between them",
@@ -242,8 +244,14 @@ def drawing_time(rig: DemoRig, painter: str | None, pictures: int = 15) -> tuple
 
 # --- without any hardware ----------------------------------------------------------------------------------
 
-def as_seen(beam: Beam, wall: Wall, picture: Raster, eye: Vec, width: int = 480, field: float = 62.0) -> Raster:
-    """What a camera at the viewer's eye would photograph: the projected picture on the wall, seen from there."""
+def as_seen(beam: Beam, wall: Wall, picture: Raster, eye: Vec, width: int = 480, field: float = 62.0,
+            body: Sequence[Ball] = ()) -> Raster:
+    """What a camera at the viewer's eye would photograph: the projected picture on the wall, seen from there.
+
+    ``body`` is somebody in the room, mostly the viewer. What falls on them does not get to the wall.
+    """
+    if body:
+        picture = arrives(beam, picture, body)
     height = round(width * 9 / 16)
     view = View.toward(Lens.from_field(width, height, math.radians(field)), eye,
                        wall.point(0.5 * wall.width, 0.5 * wall.height))
@@ -323,24 +331,38 @@ def simulate(rig: DemoRig, folder: Path, seconds: float = 8.0, width: int = 640,
         for sink in sinks:
             sink.close()
     # Above, what the projector sends. Below, what the viewer sees from where they stand just then.
+    page, floor = path(0.0)[2], -TIERS[rig.tier].mark
     sheet([[(f"sent at {now:.1f} s", picture),
-            (f"seen from {_where(rig, eye)}", as_seen(beam, rig.wall, picture, eye))] for now, picture, eye in shots],
-          folder / "walk.png")
+            (f"seen from {_where(rig, eye)}", as_seen(beam, rig.wall, picture, eye,
+                                                      body=standing(eye, sub(page, eye), floor)))]
+           for now, picture, eye in shots], folder / "walk.png")
     # And somebody steps in front of the projector and looks back at it, seen by the camera that stands beside it.
     step_in = passer(rig)
     guard = SyntheticTracker(step_in, TRACKERS["webcam"], placed(rig.room_camera["at"]), seed=2)
     late = replace(rig, draw_width=width).show(SyntheticTracker(path, rig.traits(), seen_from, seed=3), guards=[guard])
     shown = [late.frame(k / 4) for k in range(9)][-1]
     shown.picture.save(folder / "in_the_beam.png")
+    # And somebody stands there and looks at the wall. They see their own shadow.
+    eye = (0.5 * rig.picture[0] + 0.25, -rig.lens[1] / 3.0, floor + 1.50)
+    body = standing(eye, sub(page, eye), floor)
+    near = replace(rig, draw_width=width).show(SyntheticTracker(
+        lambda t: (add(eye, (0.0315, 0.0, 0.0)), add(eye, (-0.0315, 0.0, 0.0)), page), rig.traits(), seen_from, seed=4))
+    sent = [near.frame(k / 4) for k in range(5)][-1].picture
+    sheet([[("sent, dark round the head", sent)],
+           *([(words, as_seen(beam, rig.wall, picture, eye, field=100.0, body=body))] for words, picture in (
+               ("seen from there", sent), ("the shadow alone", near.renderer.picture(eye))))],
+          folder / "own_shadow.png")
     eyes.sort()
     out = {"scan_mm": 1e3 * miss, "eye_cm": 1e2 * eyes[len(eyes) // 2], "eye_cm_95": 1e2 * eyes[int(0.95 * len(eyes))],
            "untracked_cm": 1e2 * sorted(still)[len(still) // 2], "dark": max(dark),
-           "dark_in_beam": shown.dark}
+           "dark_in_beam": shown.dark, "shade": taken(beam, body)}
     say(f"Tracking ({rig.traits().name}): the picture was drawn {out['eye_cm']:.1f} cm from where the eyes were, "
         f"{out['eye_cm_95']:.1f} cm at worst. Without tracking it would have been {out['untracked_cm']:.0f} cm.")
     say(f"Dark for eyes: {100 * out['dark']:.0f} % of the picture while the viewer stays behind the projector, "
         f"{100 * out['dark_in_beam']:.0f} % when somebody steps in front of it and looks back.")
-    say(f"Pictures: {folder / 'walk.png'}, {folder / 'in_the_beam.png'}"
+    say(f"Shadow: somebody who stands in the light takes {100 * out['shade']:.0f} % of the picture away, and sees "
+        "their own shadow.")
+    say(f"Pictures: {folder / 'walk.png'}, {folder / 'in_the_beam.png'}, {folder / 'own_shadow.png'}"
         + (f" and {folder / 'projected.mp4'}" if film else ""))
     return out
 

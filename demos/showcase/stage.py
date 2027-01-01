@@ -16,7 +16,7 @@ from typing import Any
 from mapping.adapters import graphics_card
 from mapping.homography import invert
 from mapping.lens import Beam, Lens, View
-from mapping.raster import light, np
+from mapping.raster import Raster, light, np
 from sim.vec import Vec, add, cross, dot, norm, scale, sub, transpose, unit
 
 ROOM = (Path(__file__).parent / "room.glsl").read_text(encoding="utf-8")
@@ -78,7 +78,7 @@ void main() {
 }
 """
 NYLON, ALUMINIUM, STEEL, GREY_NYLON, MIRROR, RED, CARBON = range(1, 8)
-MANY_PEOPLE, MANY_BLOCKS = 3, 16
+MANY_PEOPLE, MANY_BLOCKS = 3, 20  # as in room.glsl
 
 
 @dataclass(frozen=True)
@@ -91,6 +91,7 @@ class Figure:
     walks: tuple[float, float] = (0.0, 0.0)  # m/s along the floor; the body faces that way
     along: float = 0.0  # m walked so far, which sets the step
     cloth: Vec = (0.05, 0.20, 0.21)
+    seen: bool = True  # not by a camera that looks out of their own eyes. They throw a shadow all the same
 
 
 @dataclass(frozen=True)
@@ -159,6 +160,40 @@ def rows_of(beam: Beam) -> tuple[tuple[tuple[float, float, float, float], ...], 
     return tuple(rows), norm(cross(scale(across, beam.width), scale(down, beam.height))) * far * far
 
 
+class Meter:
+    """What a lens throws at a place: which spot of the picture lights it, and how many lux that is."""
+
+    def __init__(self, beam: Beam, lumens: float):
+        self.rows, area = rows_of(beam)
+        self.lens, self.power = beam.origin, lumens / area
+
+    def at(self, place: Vec) -> tuple[tuple[float, float] | None, float]:
+        """Where in the picture its light comes from, 0 to 1 each way, and lux for a white pixel."""
+        u, v, w = (dot((r[0], r[1], r[2]), place) + r[3] for r in self.rows)
+        r = norm(sub(place, self.lens))
+        inside = w > 0.0 and 0.0 <= u < w and 0.0 <= v < w
+        return ((u / w, v / w) if inside else None), self.power / (r * r * (w / r)**3) if w > 0.0 else 0.0
+
+    def lux(self, picture: Raster, place: Vec) -> float:
+        share, white = self.at(place)
+        return lux(pixel_of(picture, share), white)
+
+
+def pixel_of(picture: Raster, share: tuple[float, float] | None) -> tuple[int, int, int] | None:
+    if share is None:
+        return None
+    return picture.pixel(min(picture.width - 1, int(share[0] * picture.width)),
+                         min(picture.height - 1, int(share[1] * picture.height)))
+
+
+def lux(pixel: tuple[int, int, int] | None, white: float) -> float:
+    """What a pixel throws, if a white one throws so much."""
+    if pixel is None:
+        return 0.0
+    r, g, b = (light(v) for v in pixel)
+    return white * (0.2126 * r + 0.7152 * g + 0.0722 * b)
+
+
 def triangles(path: Path, scaled: float = 1e-3, shift: Vec = (0.0, 0.0, 0.0)) -> Any:
     """A binary STL file as places and normals, in metres."""
     data = path.read_bytes()
@@ -204,6 +239,8 @@ class Stage:
             self.program[name].value = value
 
     def _several(self, name: str, form: str, values: Sequence[Sequence[float]], most: int) -> None:
+        if len(values) > most:
+            raise ValueError(f"room.glsl has places for {most} under {name!r}, and here are {len(values)}")
         if name in self.program:
             width = len(form)
             flat = [float(v) for row in values for v in row]
@@ -236,6 +273,8 @@ class Stage:
         """Rows of red, green and blue. ``exposure`` is one over the lux that come out nearly white, and
         ``soft`` how gently the brightest spots end. A camera that measures has 0 there. ``edges``: lux of a film
         lamp that lights only the staff, from behind, so that black parts show in a dark room."""
+        if sum(not p.seen for p in figures) > 1:
+            raise ValueError("a camera looks out of one head only")
         self.card.take()
         ctx, n = self.ctx, view.lens
         r, d, f = view.axes
@@ -262,7 +301,8 @@ class Stage:
             "eye": view.origin, "right": half_r, "down": half_d, "ahead": f, "low": room.low, "high": room.high,
             "paint": room.paint, "lamp": room.lamp, "haze": room.haze, "exposure": exposure, "soft": soft,
             "screen_at": screen, "lights": len(lamps), "people": len(figures), "blocks": len(room.blocks), "shown0": 0,
-            "shown1": 1, "body": 2, "skin": 3, "edges": edges}
+            "shown1": 1, "body": 2, "skin": 3, "edges": edges,
+            "looker": next((k for k, p in enumerate(figures) if not p.seen), -1)}
         for name, value in numbers.items():
             self._set(name, value)
         rows: list[tuple[float, ...]] = []

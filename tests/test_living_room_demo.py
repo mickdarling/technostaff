@@ -4,18 +4,21 @@ import json
 import math
 import sys
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 import pytest
 
 from demos import living_room_demo as demo
 from demos import steps
 from demos.gear import MadeUpGear, MadeUpScreen, passer, stroll, tracker_for
+from demos.shade import before, in_shade, standing, taken
+from demos.showcase.stage import missing as stage_missing
 from mapping import structured_light_live as sl
 from mapping import webcam_eye_tracker as wt
 from mapping.adapters import osc
 from mapping.foveated_renderer import Steering
 from mapping.homography import apply
-from mapping.lens import View, turned_by
+from mapping.lens import Lens, View, turned_by
 from mapping.projector_output import Latest
 from mapping.raster import Raster
 from runtime.demo_rig import SMALL_PROJECTOR, DemoRig, placed
@@ -530,7 +533,9 @@ def test_the_simulation_goes_through_the_whole_afternoon(tmp_path):
     heard = Heard()
     code = demo.main(["simulate", "--out", str(tmp_path), "--seconds", "1.5", "--width", "64"], None, heard)
     assert code == 0 and heard[0].startswith("SIMULATED")
-    assert (tmp_path / "walk.png").read_bytes()[:4] == b"\x89PNG"
+    for name in ("walk.png", "in_the_beam.png", "own_shadow.png"):
+        assert (tmp_path / name).read_bytes()[:4] == b"\x89PNG"
+    assert "sees their own shadow" in heard.all
 
 
 def test_tracking_is_worth_it(tmp_path):
@@ -538,6 +543,7 @@ def test_tracking_is_worth_it(tmp_path):
     assert got["scan_mm"] < 5.0
     assert got["dark"] == 0.0 and 0.2 < got["dark_in_beam"] < 0.8
     assert got["eye_cm"] < 5.0 < 0.2 * got["untracked_cm"]
+    assert 0.2 < got["shade"] < 0.6
 
 
 def test_two_projectors_make_one_picture(tmp_path):
@@ -555,6 +561,107 @@ def test_the_viewer_sees_straight_lines_where_the_scene_has_them():
     seen = demo.as_seen(beam, rig.wall, Raster(beam.width, beam.height, fill=(255, 255, 255)), (1.7, -2.4, 0.6), 160)
     lit = sum(v > 200 for v in seen.data[::3]) / (160 * 90)
     assert 0.2 < lit < 0.8 and seen.pixel(1, 1) == (26, 24, 22)
+
+
+# --- whoever stands in the light throws a shadow -----------------------------------------------------------------
+
+FLOOR = -1.0  # m: the small rig's lower marks are a metre above it
+IN_THE_LIGHT, BESIDE, BEHIND = (1.10, -0.90, 0.50), (-0.20, -1.60, 0.50), (0.60, -3.20, 0.50)  # eyes
+SIDE = (3.2, -3.9, 0.95)  # a camera at the side of the room
+
+
+def somebody(eye, at=None):
+    """Their body, with the eyes on the picture or on another place."""
+    return standing(eye, sub(at or (0.85, 0.0, 0.48), eye), FLOOR)
+
+
+def spots_of(rig, beam, body, seen_from=None):
+    """Spots all over the picture: those that the body keeps the light from, and those that are well clear of it. With
+    ``seen_from`` only those that can be seen from there, past the body."""
+    dark, lit = [], []
+    for i in range(1, 34):
+        for j in range(1, 19):
+            spot = (0.05 * i, 0.0, 0.05 * j)
+            if seen_from and in_shade(seen_from, spot, body) > -0.05:
+                continue
+            deep = in_shade(beam.origin, spot, body)
+            dark += [spot] * (deep > 0.02)
+            lit += [spot] * (deep < -0.03)
+    return dark, lit
+
+
+def test_whoever_stands_in_the_light_sees_their_own_shadow():
+    """The film showed the whole picture to somebody whose back was in the way of it (#102)."""
+    rig = room()
+    beam, body = rig.renderer().beam, somebody(IN_THE_LIGHT)
+    dark, lit = spots_of(rig, beam, body)
+    assert len(dark) > 100 and len(lit) > 250
+    fine, sent = beam.scaled(640, 360), Raster(640, 360, fill=(255, 255, 255))
+    for eye in (IN_THE_LIGHT, SIDE):  # their own eyes, and somebody else's
+        picture = demo.as_seen(fine, rig.wall, sent, eye, 640, 100.0, body)
+        whole = demo.as_seen(fine, rig.wall, sent, eye, 640, 100.0)
+        view = View.toward(Lens.from_field(640, 360, math.radians(100.0)), eye, rig.wall.point(0.85, 0.478))
+        for spots, tone in ((dark, 0), (lit, 255)):
+            for spot in spots:
+                x, y = view.pixel(spot)
+                if 0 <= x < 640 and 0 <= y < 360:
+                    assert picture.pixel(int(x), int(y)) == (tone,) * 3, (eye, spot)
+                    assert whole.pixel(int(x), int(y)) == (255,) * 3
+
+
+def test_a_shadow_has_the_place_and_the_shape_of_the_body():
+    """The lens is low. So a shadow is larger than the body, and higher up the wall."""
+    rig = room()
+    beam = rig.renderer().beam
+    lens, body = beam.origin, somebody(IN_THE_LIGHT)
+    far = -lens[1] / (IN_THE_LIGHT[1] - lens[1])
+    head = tuple(lens[i] + far * ((IN_THE_LIGHT[i], IN_THE_LIGHT[1] - 0.088, 0.50)[i] - lens[i]) for i in range(3))
+    across = [in_shade(lens, (head[0] + 0.01 * k, 0.0, head[2]), body) > 0.0 for k in range(-40, 41)]
+    assert across[40] and 0.15 * far < 0.01 * sum(across) < 0.22 * far, "a head's width"
+    lower = [in_shade(lens, (head[0] + 0.01 * k, 0.0, head[2] - 0.40 * far), body) > 0.0 for k in range(-60, 61)]
+    assert 0.35 * far < 0.01 * sum(lower) < 0.55 * far, "and shoulders, with the arms"
+    smaller = standing((1.10, -0.90, 0.20), (0.0, 1.0, 0.0), FLOOR)
+    assert taken(beam, smaller) < taken(beam, body)
+
+
+def test_no_shadow_beside_the_light_or_behind_the_projector():
+    rig = room()
+    beam = rig.renderer().beam
+    sent = Raster(beam.width, beam.height, fill=(255, 255, 255))
+    assert taken(beam, somebody(IN_THE_LIGHT)) > 0.2
+    for eye in (BESIDE, BEHIND):
+        body = somebody(eye)
+        assert taken(beam, body) == 0.0
+        assert demo.as_seen(beam, rig.wall, sent, eye, body=body).data == demo.as_seen(beam, rig.wall, sent, eye).data
+    assert before(beam, somebody(BEHIND)) == []
+
+
+@pytest.mark.skipif(stage_missing() is not None, reason=str(stage_missing()))
+@pytest.mark.parametrize("looks_at", ["wall", "lens"])
+def test_both_photographs_of_the_film_have_the_shadow_where_the_body_is(looks_at):
+    """Through their eyes and from the side of the room: one shadow, and it is where the sum in plain Python has it."""
+    from demos.showcase import living_room as film
+    from demos.showcase.stage import Figure, Lamp, Stage, camera
+
+    rig = DemoRig.for_tier("small")
+    beam, eye = rig.beam(), IN_THE_LIGHT
+    way = sub((0.85, 0.0, 0.48) if looks_at == "wall" else beam.origin, eye)
+    body = standing(eye, way, FLOOR)
+    somebody_there = Figure(eye, way, eye[2] - FLOOR)
+    white = film.np.full((90, 160, 3), 255, film.np.uint8)
+    theatre = Stage(480, 270, fine=1)
+    scene = film.Room((-1.9, -4.9, FLOOR), (3.6, 0.0, 1.55), lamp=20.0, blocks=film.furniture(rig))
+    views = {"their eyes": (camera(480, 270, eye, (0.85, 0.0, 0.48), 95.0), replace(somebody_there, seen=False), None),
+             "the side": (camera(480, 270, SIDE, (0.85, 0.0, 0.48), 40.0), somebody_there, SIDE)}
+    for name, (view, figure, seen_from) in views.items():
+        photo = theatre.photograph(view, scene, [Lamp(beam, 3600.0, white)], [figure], exposure=1 / 1500.0, soft=0.0)
+        dark, lit = spots_of(rig, beam, body, seen_from)
+        tones = [[int(photo[int(y), int(x)].mean()) for x, y in map(view.pixel, spots) if 0 <= x < 480 and 0 <= y < 270]
+                 for spots in (dark, lit)]
+        assert len(tones[0]) > 60 and len(tones[1]) > 100, name
+        assert max(tones[0]) < 110 < 200 < min(tones[1]), (name, max(tones[0]), min(tones[1]))
+    with pytest.raises(ValueError, match="one head"):
+        theatre.photograph(view, scene, (), [replace(somebody_there, seen=False)] * 2)
 
 
 # --- on paper --------------------------------------------------------------------------------------------------

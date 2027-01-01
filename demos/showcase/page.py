@@ -110,6 +110,14 @@ class Page:
     def ring(self, x: float, y: float, r: float, colour: Colour, thick: float = 3) -> None:
         cv.circle(self.data, self._at(x, y), round(16 * self.k * r), colour, self._thick(thick), cv.LINE_AA, 4)
 
+    def outline(self, where: Any, x: float, y: float, w: float, h: float, colour: Colour, thick: float = 3) -> None:
+        """A line round every part of a picture that is marked in ``where``, if the picture lies at this place."""
+        high, wide = where.shape
+        found, _ = cv.findContours(where.astype(np.uint8), cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE)
+        for c in found:
+            self.path([(x + w * (p[0] + 0.5) / wide, y + h * (p[1] + 0.5) / high) for p in c[:, 0]], colour, thick,
+                      True)
+
     # --- pictures --------------------------------------------------------------------------------------------------
     def room_for(self, w: float, h: float) -> tuple[int, int]:
         """The pixels that a picture of this size on the page really gets."""
