@@ -325,6 +325,63 @@ cc_motor_a = 22;        // the pan motor's turn from straight behind, towards th
 cc_collar = [75.2, 77.7];       // the ring's sleeve round the hub
 cc_collar_screws = [20, 70, 110, 160, 250, 290, 340];
 
+// ---- modular grip, a study: docs/MODULAR_GRIP.md -------------------------------------------------
+// Two sleeves of two halves each round the shaft, under the stop button. The upper one has the thumb's bay and the
+// hooks, the lower one the fingers' bay, and turns. z = 0 is the underside of the hooks. A module has its own axes: x
+// points out of its bay and z runs from its tongue to its screw. In the fingers' bay it hangs upside down.
+gr_top = 67;            // upper end of the grip
+gr_z = stop_z - 17 - gr_top;
+gr_low = -97.5;
+gr_in = tube_od / 2 + 0.5;         // over half a millimetre of silicone
+gr_out = gr_in + 3;     // skin of the sleeves, where the palm lies
+gr_floor = gr_in + 1.2; // floor of a bay
+gr_seam = 0.3;          // each half stops this far short of the middle
+gr_bay = 62;            // length of a module
+gr_bay_a = 41;          // and half its width, in degrees
+gr_bay_z = 3.4;         // a bay begins this far from z = 0, upward or downward
+gr_fit = 0.2;           // round a module
+gr_tongue = [2, 1.2];   // its tongue: length, thickness
+gr_rim = 31;            // the rim that holds the tongue
+gr_screw_z = 57;        // the module's one screw
+gr_pillar = [7, 30.6];  // and the pillar with its insert: across, and up to
+gr_wall = 1.3;
+gr_skin = 32.6;         // of the modules for the fingers
+gr_thumb_skin = 36.4;   // of the thumbstick's
+gr_board = [28.0, 0.8, 21, 16];    // a module's circuit board: inner face, thickness, width, and under the mouse buttons
+gr_hook = [10, 51, 30]; // thickness, outer edge, half its width in degrees
+gr_hook_neck = [6, 22]; // its upright tongue, which the clamp screw goes through: thickness, height
+gr_slot = [22, 3, 45.7];           // for a strap of 20: length, width, place
+gr_cheek = [35.5, 12, 34];         // the blocks for the clamp screws: outer edge, half their length, upper end
+gr_clamp_y = 31.4;
+gr_clamp_z = [24, 60];
+gr_ring = [37, 6.4];    // the foot ring: outer edge, thickness
+gr_ring_hole = [5, 33.6];          // holes for the strap's cord, one every 30 degrees
+gr_pod = 36;            // face of the pod for the controller, in front. Its cable goes through a hole of 8 in the shaft
+gr_duct = [7, 1.2];     // for the flat cable: width, depth
+gr_duct_a = 48;         // it goes down beside the fingers' bay
+gr_bar = [15.5, 36];    // button under a finger: height, half its width in degrees
+gr_bar_z = [2.5, 38];   // where the two begin
+gr_proud = 0.5;
+gr_wheel = [11, 11, 32.9];         // across, wide, and its axle from the shaft's axis
+gr_wheel_z = 28.5;
+gr_hump = [36.6, 12, 8];           // the skin round it: outer edge, half its width in degrees, half its height
+gr_stick = [20, 5.5, 14, 42];      // thumbstick: square body, its height, its cap across, and the cap's top
+gr_stick_z = 17;
+gr_key = [27, 7, 7];    // the thumb's two buttons: place, half their width in degrees, half their height
+gr_pad = [34, 4, 50];   // touch surface: half its width in degrees, and where it begins and ends
+gr_seat = [30, 20.5];   // the screen's seat: from the shaft's axis, and its radius
+gr_seat_z = 21;
+gr_wedge = 25;          // degrees between the seat and the screen
+gr_disc = [38, 8];      // round touch screen with its board. Its maker's page does not state either: measure it
+gr_glass = 16.2;        // radius of the part that shows
+gr_dial = 9.5;          // thickness of its housing
+gr_bayonet = [12.5, 14.5, 1.0, 1.4];  // foot of the housing, its lugs, their thickness, and the plate they hold
+gr_roll = 45;           // the screen looks up and inward alike. Turned over to the other side for a left hand
+gr_contacts = [9, 42, 51.5];          // window in a bay's floor over the cable's gold pads: width, from, to
+gr_shelf = [30.2, 31.7];              // under the thumb's two buttons, for a switch on a flexible circuit
+gr_switch = [4.2, 2.8, 1.9];          // C&K KMR6
+gr_bar_switch = 5;      // two of them under each mouse button, this far to both sides of its middle
+
 // ---- foot --------------------------------------------------------------------------------------
 hub_z = 6;
 hub_od = 164;

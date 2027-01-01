@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Four hands on the grip, and what their thumbs reach</title><desc>Above: a small, two middle and a large right hand round the shaft, from above. The fingers&#x27; module, in orange, has to be turned by 18 to 74 degrees from straight ahead to lie under the fingertips. The thumb&#x27;s module, in blue, stays behind. Below: how far the thumb has to go to five controls and to the red stop button, as a share of its length. All four reach the stick and the keys. None reaches the stop button.</desc>
+<rect width="1000" height="660" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The larger the hand, the further round its fingertips lie</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Right hands from above. Orange: the fingers&#x27; module, turned by the angle beside it. Blue: the thumb&#x27;s. Black arc: where the middle finger can press.</text>
+<text x="128.0" y="88.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Small</text>
+<circle cx="128.0" cy="214.0" r="45.2" fill="#d9dadd" stroke="#8b929b" stroke-width="4.949999999999999" opacity="1.0"/>
+<circle cx="128.0" cy="214.0" r="39.6" fill="#ffffff" stroke="#aeb2b8" stroke-width="0.8" opacity="1.0"/>
+<path d="M148.2 167.2L145.7 166.2L143.1 165.3L140.5 164.6L137.9 164.0L135.2 163.5L132.5 163.2L129.8 163.0L127.1 163.0L124.4 163.1L121.8 163.4L119.1 163.8L116.4 164.3L113.8 165.0L111.2 165.8L108.7 166.8L106.2 167.9L103.8 169.1L101.5 170.4L99.2 171.9L97.0 173.5L94.9 175.2L92.9 177.0L91.0 178.9L89.2 180.9L87.5 183.0L85.9 185.2L84.5 187.5" fill="none" stroke="#c8691f" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<path d="M94.6 252.5L96.6 254.2L98.8 255.8L101.1 257.3L103.4 258.7L105.8 259.9L108.3 261.0L110.8 262.0L113.3 262.8L116.0 263.5L118.6 264.1L121.3 264.5L124.0 264.8L126.6 265.0L129.4 265.0L132.0 264.8L134.7 264.5L137.4 264.1L140.0 263.5L142.7 262.8L145.2 262.0L147.7 261.0L150.2 259.9L152.6 258.7L154.9 257.3L157.2 255.8L159.4 254.2L161.4 252.5" fill="none" stroke="#2f6fb0" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="128.0" cy="276.7" r="6.6" fill="#2f6fb0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M183.2 252.5L185.1 249.6L186.9 246.5L188.6 243.3L190.0 240.1L191.3 236.7L192.4 233.3L193.4 229.9L194.1 226.4L194.7 222.9L195.1 219.3L195.3 215.8L195.3 212.2L195.1 208.7L194.7 205.1L194.1 201.6L193.4 198.1L192.4 194.7L191.3 191.3L190.0 187.9L188.6 184.7L186.9 181.5L185.1 178.4L183.2 175.5" fill="none" stroke="#b99a6b" stroke-width="39.206805" stroke-linejoin="round" opacity="1.0"/>
+<path d="M183.2 252.5L185.1 249.6L186.9 246.5L188.6 243.3L190.0 240.1L191.3 236.7L192.4 233.3L193.4 229.9L194.1 226.4L194.7 222.9L195.1 219.3L195.3 215.8L195.3 212.2L195.1 208.7L194.7 205.1L194.1 201.6L193.4 198.1L192.4 194.7L191.3 191.3L190.0 187.9L188.6 184.7L186.9 181.5L185.1 178.4L183.2 175.5" fill="none" stroke="#ecd6b6" stroke-width="37.206805" stroke-linejoin="round" opacity="1.0"/>
+<path d="M184.8 182.6L183.1 179.6L181.2 176.8L179.2 174.0L177.0 171.4L174.7 168.8L172.2 166.4L169.6 164.2L167.0 162.0L164.2 160.0L161.3 158.2L158.3 156.5L155.2 155.0L152.0 153.7L148.8 152.5L145.5 151.5L142.2 150.6L138.9 150.0L135.5 149.5L132.0 149.2L128.6 149.0L125.2 149.1L121.8 149.3L118.4 149.8L115.0 150.4L111.6 151.1L108.3 152.1L105.1 153.2L101.9 154.5" fill="none" stroke="#b99a6b" stroke-width="19.0300737" stroke-linejoin="round" opacity="1.0"/>
+<path d="M184.8 182.6L183.1 179.6L181.2 176.8L179.2 174.0L177.0 171.4L174.7 168.8L172.2 166.4L169.6 164.2L167.0 162.0L164.2 160.0L161.3 158.2L158.3 156.5L155.2 155.0L152.0 153.7L148.8 152.5L145.5 151.5L142.2 150.6L138.9 150.0L135.5 149.5L132.0 149.2L128.6 149.0L125.2 149.1L121.8 149.3L118.4 149.8L115.0 150.4L111.6 151.1L108.3 152.1L105.1 153.2L101.9 154.5" fill="none" stroke="#ecd6b6" stroke-width="17.0300737" stroke-linejoin="round" opacity="1.0"/>
+<path d="M122.6 134.8L118.1 135.2L113.6 135.9L109.1 136.9L104.8 138.1L100.5 139.5L96.3 141.2" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M174.9 246.8L158.1 281.6L128.0 288.2" fill="none" stroke="#b99a6b" stroke-width="21.884584754999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="174.9" cy="246.8" r="10.9" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="158.1" cy="281.6" r="10.9" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="128.0" cy="288.2" r="10.9" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M174.9 246.8L158.1 281.6L128.0 288.2" fill="none" stroke="#ecd6b6" stroke-width="19.884584754999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="174.9" cy="246.8" r="9.9" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="158.1" cy="281.6" r="9.9" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="128.0" cy="288.2" r="9.9" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="100.0" y="128.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">18°</text>
+<line x1="128.0" y1="181.0" x2="128.0" y2="194.2" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="128.0" y="205.4" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">ahead</text>
+<text x="374.0" y="88.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Average woman</text>
+<circle cx="374.0" cy="214.0" r="45.2" fill="#d9dadd" stroke="#8b929b" stroke-width="4.949999999999999" opacity="1.0"/>
+<circle cx="374.0" cy="214.0" r="39.6" fill="#ffffff" stroke="#aeb2b8" stroke-width="0.8" opacity="1.0"/>
+<path d="M381.1 163.5L378.5 163.2L375.8 163.0L373.1 163.0L370.4 163.1L367.7 163.4L365.0 163.8L362.3 164.4L359.7 165.1L357.2 165.9L354.6 166.8L352.2 167.9L349.8 169.2L347.4 170.5L345.1 172.0L343.0 173.6L340.9 175.3L338.9 177.1L336.9 179.0L335.1 181.0L333.4 183.1L331.9 185.3L330.4 187.6L329.1 189.9L327.9 192.3L326.8 194.8L325.8 197.3L325.0 199.9" fill="none" stroke="#c8691f" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<path d="M340.6 252.5L342.6 254.2L344.8 255.8L347.1 257.3L349.4 258.7L351.8 259.9L354.3 261.0L356.8 262.0L359.3 262.8L362.0 263.5L364.6 264.1L367.3 264.5L370.0 264.8L372.6 265.0L375.4 265.0L378.0 264.8L380.7 264.5L383.4 264.1L386.0 263.5L388.7 262.8L391.2 262.0L393.7 261.0L396.2 259.9L398.6 258.7L400.9 257.3L403.2 255.8L405.4 254.2L407.4 252.5" fill="none" stroke="#2f6fb0" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="374.0" cy="276.7" r="6.6" fill="#2f6fb0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M433.4 252.4L435.4 249.1L437.3 245.7L438.9 242.2L440.3 238.6L441.6 234.9L442.6 231.2L443.4 227.4L444.1 223.6L444.5 219.8L444.7 215.9L444.7 212.1L444.5 208.2L444.1 204.4L443.4 200.6L442.6 196.8L441.6 193.1L440.3 189.4L438.9 185.8L437.3 182.3L435.4 178.9L433.4 175.6" fill="none" stroke="#b99a6b" stroke-width="46.101" stroke-linejoin="round" opacity="1.0"/>
+<path d="M433.4 252.4L435.4 249.1L437.3 245.7L438.9 242.2L440.3 238.6L441.6 234.9L442.6 231.2L443.4 227.4L444.1 223.6L444.5 219.8L444.7 215.9L444.7 212.1L444.5 208.2L444.1 204.4L443.4 200.6L442.6 196.8L441.6 193.1L440.3 189.4L438.9 185.8L437.3 182.3L435.4 178.9L433.4 175.6" fill="none" stroke="#ecd6b6" stroke-width="44.101" stroke-linejoin="round" opacity="1.0"/>
+<path d="M433.0 184.1L431.4 181.1L429.6 178.1L427.6 175.3L425.5 172.5L423.2 169.9L420.9 167.4L418.4 165.0L415.7 162.7L413.0 160.6L410.1 158.6L407.2 156.8L404.1 155.1L401.0 153.6L397.8 152.3L394.6 151.1L391.2 150.2L387.9 149.3L384.5 148.7L381.0 148.2L377.6 148.0L374.1 147.9L370.6 148.0L367.2 148.2L363.7 148.7L360.3 149.3L357.0 150.1L353.6 151.1L350.4 152.2L347.2 153.6L344.0 155.0L341.0 156.7L338.0 158.5L335.2 160.5L332.4 162.6" fill="none" stroke="#b99a6b" stroke-width="21.3741" stroke-linejoin="round" opacity="1.0"/>
+<path d="M433.0 184.1L431.4 181.1L429.6 178.1L427.6 175.3L425.5 172.5L423.2 169.9L420.9 167.4L418.4 165.0L415.7 162.7L413.0 160.6L410.1 158.6L407.2 156.8L404.1 155.1L401.0 153.6L397.8 152.3L394.6 151.1L391.2 150.2L387.9 149.3L384.5 148.7L381.0 148.2L377.6 148.0L374.1 147.9L370.6 148.0L367.2 148.2L363.7 148.7L360.3 149.3L357.0 150.1L353.6 151.1L350.4 152.2L347.2 153.6L344.0 155.0L341.0 156.7L338.0 158.5L335.2 160.5L332.4 162.6" fill="none" stroke="#ecd6b6" stroke-width="19.3741" stroke-linejoin="round" opacity="1.0"/>
+<path d="M351.6 135.4L347.4 136.7L343.4 138.2L339.4 139.9L335.5 141.9L331.7 144.0L328.1 146.4L324.5 148.9L321.2 151.6" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M423.0 245.7L405.3 281.7L374.0 288.2" fill="none" stroke="#b99a6b" stroke-width="24.580214999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="423.0" cy="245.7" r="12.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="405.3" cy="281.7" r="12.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="374.0" cy="288.2" r="12.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M423.0 245.7L405.3 281.7L374.0 288.2" fill="none" stroke="#ecd6b6" stroke-width="22.580214999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="423.0" cy="245.7" r="11.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="405.3" cy="281.7" r="11.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="374.0" cy="288.2" r="11.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="317.7" y="138.5" font-size="13" fill="#191919" text-anchor="end" font-weight="600">33°</text>
+<line x1="374.0" y1="181.0" x2="374.0" y2="194.2" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="374.0" y="205.4" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">ahead</text>
+<text x="620.0" y="88.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Average man</text>
+<circle cx="620.0" cy="214.0" r="45.2" fill="#d9dadd" stroke="#8b929b" stroke-width="4.949999999999999" opacity="1.0"/>
+<circle cx="620.0" cy="214.0" r="39.6" fill="#ffffff" stroke="#aeb2b8" stroke-width="0.8" opacity="1.0"/>
+<path d="M612.1 163.6L609.4 164.1L606.8 164.8L604.2 165.5L601.7 166.4L599.2 167.5L596.7 168.6L594.4 169.9L592.1 171.4L589.8 172.9L587.7 174.5L585.7 176.3L583.7 178.2L581.9 180.2L580.1 182.2L578.5 184.4L577.0 186.6L575.6 188.9L574.3 191.3L573.2 193.8L572.2 196.3L571.3 198.8L570.6 201.4L570.0 204.1L569.5 206.7L569.2 209.4L569.0 212.1L569.0 214.8" fill="none" stroke="#c8691f" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<path d="M586.6 252.5L588.6 254.2L590.8 255.8L593.1 257.3L595.4 258.7L597.8 259.9L600.3 261.0L602.8 262.0L605.3 262.8L608.0 263.5L610.6 264.1L613.3 264.5L616.0 264.8L618.6 265.0L621.4 265.0L624.0 264.8L626.7 264.5L629.4 264.1L632.0 263.5L634.7 262.8L637.2 262.0L639.7 261.0L642.2 259.9L644.6 258.7L646.9 257.3L649.2 255.8L651.4 254.2L653.4 252.5" fill="none" stroke="#2f6fb0" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="620.0" cy="276.7" r="6.6" fill="#2f6fb0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M676.4 263.3L678.9 260.3L681.3 257.1L683.5 253.7L685.5 250.3L687.4 246.8L689.0 243.1L690.5 239.4L691.7 235.6L692.8 231.8L693.6 227.9L694.3 223.9L694.7 220.0L694.9 216.0L694.9 212.0L694.7 208.0L694.3 204.1L693.6 200.1L692.8 196.2L691.7 192.4L690.5 188.6L689.0 184.9L687.4 181.2L685.5 177.7L683.5 174.3L681.3 170.9L678.9 167.7L676.4 164.7" fill="none" stroke="#b99a6b" stroke-width="54.48299999999999" stroke-linejoin="round" opacity="1.0"/>
+<path d="M676.4 263.3L678.9 260.3L681.3 257.1L683.5 253.7L685.5 250.3L687.4 246.8L689.0 243.1L690.5 239.4L691.7 235.6L692.8 231.8L693.6 227.9L694.3 223.9L694.7 220.0L694.9 216.0L694.9 212.0L694.7 208.0L694.3 204.1L693.6 200.1L692.8 196.2L691.7 192.4L690.5 188.6L689.0 184.9L687.4 181.2L685.5 177.7L683.5 174.3L681.3 170.9L678.9 167.7L676.4 164.7" fill="none" stroke="#ecd6b6" stroke-width="52.48299999999999" stroke-linejoin="round" opacity="1.0"/>
+<path d="M675.5 174.9L673.3 172.0L671.0 169.1L668.5 166.5L665.9 163.9L663.1 161.6L660.3 159.3L657.3 157.2L654.2 155.3L651.0 153.6L647.7 152.0L644.3 150.6L640.9 149.4L637.4 148.4L633.8 147.5L630.2 146.9L626.6 146.4L623.0 146.2L619.3 146.1L615.7 146.2L612.1 146.6L608.5 147.1L604.9 147.8L601.4 148.7L597.9 149.8L594.5 151.1L591.1 152.5L587.9 154.2L584.7 156.0L581.6 158.0L578.7 160.1L575.9 162.4L573.1 164.8L570.6 167.4L568.1 170.1L565.9 173.0L563.7 176.0" fill="none" stroke="#b99a6b" stroke-width="24.936449999999994" stroke-linejoin="round" opacity="1.0"/>
+<path d="M675.5 174.9L673.3 172.0L671.0 169.1L668.5 166.5L665.9 163.9L663.1 161.6L660.3 159.3L657.3 157.2L654.2 155.3L651.0 153.6L647.7 152.0L644.3 150.6L640.9 149.4L637.4 148.4L633.8 147.5L630.2 146.9L626.6 146.4L623.0 146.2L619.3 146.1L615.7 146.2L612.1 146.6L608.5 147.1L604.9 147.8L601.4 148.7L597.9 149.8L594.5 151.1L591.1 152.5L587.9 154.2L584.7 156.0L581.6 158.0L578.7 160.1L575.9 162.4L573.1 164.8L570.6 167.4L568.1 170.1L565.9 173.0L563.7 176.0" fill="none" stroke="#ecd6b6" stroke-width="22.936449999999994" stroke-linejoin="round" opacity="1.0"/>
+<path d="M575.7 141.1L571.6 143.8L567.6 146.7L563.7 149.9L560.1 153.2L556.7 156.8L553.4 160.6L550.4 164.6L547.7 168.7" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M665.3 253.6L648.2 284.5L620.0 288.2" fill="none" stroke="#b99a6b" stroke-width="28.67691749999999" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="665.3" cy="253.6" r="14.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="648.2" cy="284.5" r="14.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="620.0" cy="288.2" r="14.3" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M665.3 253.6L648.2 284.5L620.0 288.2" fill="none" stroke="#ecd6b6" stroke-width="26.67691749999999" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="665.3" cy="253.6" r="13.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="648.2" cy="284.5" r="13.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="620.0" cy="288.2" r="13.3" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="543.3" y="156.5" font-size="13" fill="#191919" text-anchor="end" font-weight="600">50°</text>
+<line x1="620.0" y1="181.0" x2="620.0" y2="194.2" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="620.0" y="205.4" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">ahead</text>
+<text x="866.0" y="88.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Large</text>
+<circle cx="866.0" cy="214.0" r="45.2" fill="#d9dadd" stroke="#8b929b" stroke-width="4.949999999999999" opacity="1.0"/>
+<circle cx="866.0" cy="214.0" r="39.6" fill="#ffffff" stroke="#aeb2b8" stroke-width="0.8" opacity="1.0"/>
+<path d="M838.1 171.4L835.8 172.9L833.7 174.5L831.7 176.3L829.7 178.2L827.9 180.2L826.1 182.2L824.5 184.4L823.0 186.6L821.6 188.9L820.3 191.3L819.2 193.8L818.2 196.3L817.3 198.8L816.6 201.4L816.0 204.1L815.5 206.7L815.2 209.4L815.0 212.1L815.0 214.8L815.1 217.5L815.4 220.2L815.8 222.9L816.3 225.5L817.0 228.2L817.8 230.7L818.8 233.3L819.9 235.7" fill="none" stroke="#c8691f" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<path d="M832.6 252.5L834.6 254.2L836.8 255.8L839.1 257.3L841.4 258.7L843.8 259.9L846.3 261.0L848.8 262.0L851.3 262.8L854.0 263.5L856.6 264.1L859.3 264.5L862.0 264.8L864.6 265.0L867.4 265.0L870.0 264.8L872.7 264.5L875.4 264.1L878.0 263.5L880.7 262.8L883.2 262.0L885.7 261.0L888.2 259.9L890.6 258.7L892.9 257.3L895.2 255.8L897.4 254.2L899.4 252.5" fill="none" stroke="#2f6fb0" stroke-width="5.9399999999999995" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="866.0" cy="276.7" r="6.6" fill="#2f6fb0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M916.6 273.9L919.7 271.1L922.6 268.2L925.4 265.2L928.0 262.0L930.4 258.6L932.7 255.2L934.8 251.6L936.6 247.9L938.3 244.2L939.8 240.3L941.1 236.4L942.2 232.4L943.0 228.4L943.7 224.3L944.1 220.2L944.3 216.1L944.3 211.9L944.1 207.8L943.7 203.7L943.0 199.6L942.2 195.6L941.1 191.6L939.8 187.7L938.3 183.8L936.6 180.1L934.8 176.4L932.7 172.8L930.4 169.4L928.0 166.0L925.4 162.8L922.6 159.8L919.7 156.9L916.6 154.1" fill="none" stroke="#b99a6b" stroke-width="61.377195" stroke-linejoin="round" opacity="1.0"/>
+<path d="M916.6 273.9L919.7 271.1L922.6 268.2L925.4 265.2L928.0 262.0L930.4 258.6L932.7 255.2L934.8 251.6L936.6 247.9L938.3 244.2L939.8 240.3L941.1 236.4L942.2 232.4L943.0 228.4L943.7 224.3L944.1 220.2L944.3 216.1L944.3 211.9L944.1 207.8L943.7 203.7L943.0 199.6L942.2 195.6L941.1 191.6L939.8 187.7L938.3 183.8L936.6 180.1L934.8 176.4L932.7 172.8L930.4 169.4L928.0 166.0L925.4 162.8L922.6 159.8L919.7 156.9L916.6 154.1" fill="none" stroke="#ecd6b6" stroke-width="59.377195" stroke-linejoin="round" opacity="1.0"/>
+<path d="M916.1 166.0L913.5 163.4L910.7 161.0L907.9 158.7L904.9 156.6L901.9 154.6L898.7 152.8L895.4 151.2L892.1 149.7L888.7 148.4L885.2 147.3L881.7 146.4L878.1 145.7L874.5 145.2L870.9 144.8L867.3 144.6L863.6 144.7L860.0 144.9L856.4 145.3L852.8 145.9L849.2 146.7L845.7 147.7L842.2 148.8L838.8 150.2L835.5 151.7L832.3 153.4L829.2 155.2L826.1 157.2L823.2 159.4L820.4 161.7L817.7 164.2L815.2 166.8L812.8 169.5L810.5 172.4L808.4 175.4L806.4 178.4L804.7 181.6L803.0 184.9L801.6 188.2L800.3 191.6L799.2 195.1L798.3 198.7L797.6 202.2" fill="none" stroke="#b99a6b" stroke-width="27.866482874999992" stroke-linejoin="round" opacity="1.0"/>
+<path d="M916.1 166.0L913.5 163.4L910.7 161.0L907.9 158.7L904.9 156.6L901.9 154.6L898.7 152.8L895.4 151.2L892.1 149.7L888.7 148.4L885.2 147.3L881.7 146.4L878.1 145.7L874.5 145.2L870.9 144.8L867.3 144.6L863.6 144.7L860.0 144.9L856.4 145.3L852.8 145.9L849.2 146.7L845.7 147.7L842.2 148.8L838.8 150.2L835.5 151.7L832.3 153.4L829.2 155.2L826.1 157.2L823.2 159.4L820.4 161.7L817.7 164.2L815.2 166.8L812.8 169.5L810.5 172.4L808.4 175.4L806.4 178.4L804.7 181.6L803.0 184.9L801.6 188.2L800.3 191.6L799.2 195.1L798.3 198.7L797.6 202.2" fill="none" stroke="#ecd6b6" stroke-width="25.866482874999992" stroke-linejoin="round" opacity="1.0"/>
+<path d="M795.9 160.4L793.1 164.2L790.5 168.2L788.2 172.4L786.0 176.6L784.1 181.0L782.5 185.5L781.1 190.0L779.9 194.6L779.0 199.3L778.3 204.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" opacity="1.0"/>
+<path d="M905.8 261.1L890.2 286.6L866.0 288.2" fill="none" stroke="#b99a6b" stroke-width="32.04645530624999" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="905.8" cy="261.1" r="16.0" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="890.2" cy="286.6" r="16.0" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="866.0" cy="288.2" r="16.0" fill="#b99a6b" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<path d="M905.8 261.1L890.2 286.6L866.0 288.2" fill="none" stroke="#ecd6b6" stroke-width="30.04645530624999" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="905.8" cy="261.1" r="15.0" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="890.2" cy="286.6" r="15.0" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<circle cx="866.0" cy="288.2" r="15.0" fill="#ecd6b6" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="771.1" y="190.9" font-size="13" fill="#191919" text-anchor="end" font-weight="600">74°</text>
+<line x1="866.0" y1="181.0" x2="866.0" y2="194.2" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="866.0" y="205.4" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">ahead</text>
+<text x="24.0" y="352.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">What the thumb reaches</text>
+<rect x="200.0" y="378.0" width="246.7" height="200.0" rx="0.0" fill="#e9f3ec" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<rect x="446.7" y="378.0" width="49.3" height="200.0" rx="0.0" fill="#fbf3dc" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="323.3" y="370.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">comfortable</text>
+<text x="449.1" y="370.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">barely</text>
+<text x="718.0" y="370.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">out of reach</text>
+<line x1="249.3" y1="378.0" x2="249.3" y2="578.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="249.3" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="372.7" y1="378.0" x2="372.7" y2="578.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="372.7" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="496.0" y1="378.0" x2="496.0" y2="578.0" stroke="#191919" stroke-width="1.2" stroke-opacity="1.0"/>
+<text x="496.0" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">100%</text>
+<line x1="619.3" y1="378.0" x2="619.3" y2="578.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="619.3" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">125%</text>
+<line x1="742.7" y1="378.0" x2="742.7" y2="578.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="742.7" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">150%</text>
+<line x1="866.0" y1="378.0" x2="866.0" y2="578.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
+<text x="866.0" y="596.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">175%</text>
+<text x="570.0" y="614.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">way from the thumb&#x27;s root, as a share of the thumb&#x27;s length</text>
+<text x="188.0" y="400.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Thumbstick</text>
+<line x1="308.9" y1="396.0" x2="418.1" y2="396.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="418.1" cy="396.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="394.6" cy="396.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="358.0" cy="396.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="308.9" cy="396.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="188.0" y="433.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Button beside it</text>
+<line x1="243.3" y1="429.0" x2="306.4" y2="429.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="306.4" cy="429.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="291.8" cy="429.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="270.6" cy="429.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="243.3" cy="429.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="188.0" y="466.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Screen, near side</text>
+<line x1="328.6" y1="462.0" x2="460.3" y2="462.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="460.3" cy="462.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="432.7" cy="462.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="387.4" cy="462.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="328.6" cy="462.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="188.0" y="499.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Screen, middle</text>
+<line x1="370.8" y1="495.0" x2="495.9" y2="495.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="495.9" cy="495.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="465.1" cy="495.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="425.6" cy="495.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="370.8" cy="495.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="188.0" y="532.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Screen, far side</text>
+<line x1="426.7" y1="528.0" x2="550.8" y2="528.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="550.8" cy="528.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="514.7" cy="528.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="479.6" cy="528.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="426.7" cy="528.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="188.0" y="565.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">Red stop button</text>
+<line x1="718.5" y1="561.0" x2="887.2" y2="561.0" stroke="#b8c3cf" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="887.2" cy="561.0" r="5.5" fill="#9cc3ef" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="818.6" cy="561.0" r="5.5" fill="#5b9be3" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="784.1" cy="561.0" r="5.5" fill="#2468b4" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<circle cx="718.5" cy="561.0" r="5.5" fill="#123e73" stroke="#ffffff" stroke-width="1.5" opacity="1.0"/>
+<text x="706.5" y="565.0" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">for the other hand to press</text>
+<circle cx="110.0" cy="638.0" r="5.5" fill="#9cc3ef" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="122.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">small</text>
+<circle cx="258.0" cy="638.0" r="5.5" fill="#5b9be3" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="270.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">average woman</text>
+<circle cx="406.0" cy="638.0" r="5.5" fill="#2468b4" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="418.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">average man</text>
+<circle cx="554.0" cy="638.0" r="5.5" fill="#123e73" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="566.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">large</text>
+</svg>

@@ -16,6 +16,7 @@ cam      one crown for both: a mirror on a cam, and a ring of mirrors over it; w
 balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
 foveated a sharp picture steered by a mirror over a wide coarse one: gain, size, delay; writes two figures
+grip     controls for either hand: where thumb and fingertips land, and what carries the staff; writes a figure
 volume   a window for eyes or for a film camera, and one for each of several viewers; writes two figures
 airflow  rerun the air movement cases behind ``thermal`` (needs a C compiler; about ten minutes)
 """
@@ -54,6 +55,7 @@ def main(argv: list[str] | None = None) -> int:
                                ("flashlight", "light straight out of the top (about 30 s)", False),
                                ("ground", "light on the floor near the staff (about 30 s)", False),
                                ("cam", "a mirror on a cam and a ring over it (about 30 s)", False),
+                               ("grip", "hands on the modular grip (about 1 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
                                ("volume", "two modes and several viewers (about 3 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True),
@@ -101,6 +103,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "cam":
         from .cam_crown_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "grip":
+        from .grip_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "ground":

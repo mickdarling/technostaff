@@ -1,0 +1,384 @@
+{
+  "people": {
+    "small": {
+      "hand": 166.2,
+      "breadth": 67.84,
+      "closes": 39.0,
+      "thumb": 54.84,
+      "middle": 61.65,
+      "palm_deg": [
+        -124.9,
+        -55.06
+      ],
+      "middle_deg": [
+        3.905,
+        23.56
+      ],
+      "ring_deg": 17.66,
+      "fingers": {
+        "index": true,
+        "middle": true,
+        "ring": true
+      },
+      "spare_deg": [
+        -60.0,
+        19.0
+      ],
+      "one_side": {
+        "needs": 119.0,
+        "has": 54.84
+      },
+      "thumb_share": {
+        "Thumbstick": 0.8421,
+        "Button beside it": 0.6157,
+        "Screen, near side": 0.9277,
+        "Screen, middle": 0.9997,
+        "Screen, far side": 1.111,
+        "Red stop button": 1.793
+      },
+      "slant_deg": {
+        "arm a little ahead": {
+          "0": 58.43,
+          "15": 43.97,
+          "25": 34.26,
+          "35": 24.49
+        },
+        "elbow at the body": {
+          "0": 75.2,
+          "15": 61.1,
+          "25": 51.61,
+          "35": 42.04
+        }
+      },
+      "text": {
+        "0": {
+          "far_mm": 322.5,
+          "letter_mm": 3.583,
+          "lines": 6.029
+        },
+        "15": {
+          "far_mm": 317.8,
+          "letter_mm": 2.568,
+          "lines": 8.41
+        },
+        "25": {
+          "far_mm": 315.0,
+          "letter_mm": 2.217,
+          "lines": 9.742
+        },
+        "35": {
+          "far_mm": 312.6,
+          "letter_mm": 1.998,
+          "lines": 10.81
+        }
+      },
+      "seen": 0.7797,
+      "fingers_slant_deg": {
+        "arm a little ahead": 116.2,
+        "elbow at the body": 104.3
+      },
+      "carried": {
+        "N": 47.19,
+        "kPa": 88.61,
+        "out_mm": 39.58,
+        "fingers_N": 35.52,
+        "strap_N": 34.41,
+        "strap_kPa": 36.7,
+        "leans_deg": 11.16,
+        "squeeze_N": 47.19,
+        "squeeze_wet_N": 78.64,
+        "strap_alone_N": 47.19,
+        "strap_alone_kPa": 50.33,
+        "wrist_Nm": 3.136
+      }
+    },
+    "woman": {
+      "hand": 182.9,
+      "breadth": 76.2,
+      "closes": 43.18,
+      "thumb": 60.35,
+      "middle": 75.44,
+      "palm_deg": [
+        -122.8,
+        -57.15
+      ],
+      "middle_deg": [
+        15.91,
+        40.26
+      ],
+      "ring_deg": 32.95,
+      "fingers": {
+        "index": true,
+        "middle": true,
+        "ring": true
+      },
+      "spare_deg": [
+        -60.0,
+        27.0
+      ],
+      "one_side": {
+        "needs": 120.7,
+        "has": 60.35
+      },
+      "thumb_share": {
+        "Thumbstick": 0.7945,
+        "Button beside it": 0.5861,
+        "Screen, near side": 0.8716,
+        "Screen, middle": 0.9374,
+        "Screen, far side": 1.038,
+        "Red stop button": 1.654
+      },
+      "slant_deg": {
+        "arm a little ahead": {
+          "0": 56.56,
+          "15": 42.22,
+          "25": 32.72,
+          "35": 23.39
+        },
+        "elbow at the body": {
+          "0": 64.0,
+          "15": 49.84,
+          "25": 40.43,
+          "35": 31.12
+        }
+      },
+      "text": {
+        "0": {
+          "far_mm": 425.6,
+          "letter_mm": 4.493,
+          "lines": 4.807
+        },
+        "15": {
+          "far_mm": 420.8,
+          "letter_mm": 3.306,
+          "lines": 6.533
+        },
+        "25": {
+          "far_mm": 418.0,
+          "letter_mm": 2.891,
+          "lines": 7.472
+        },
+        "35": {
+          "far_mm": 415.6,
+          "letter_mm": 2.635,
+          "lines": 8.199
+        }
+      },
+      "seen": 0.7232,
+      "fingers_slant_deg": {
+        "arm a little ahead": 107.8,
+        "elbow at the body": 103.0
+      },
+      "carried": {
+        "N": 47.19,
+        "kPa": 88.61,
+        "out_mm": 39.58,
+        "fingers_N": 31.62,
+        "strap_N": 30.64,
+        "strap_kPa": 32.68,
+        "leans_deg": 11.16,
+        "squeeze_N": 47.19,
+        "squeeze_wet_N": 78.64,
+        "strap_alone_N": 47.19,
+        "strap_alone_kPa": 50.33,
+        "wrist_Nm": 3.452
+      }
+    },
+    "man": {
+      "hand": 190.5,
+      "breadth": 86.36,
+      "closes": 48.26,
+      "thumb": 62.87,
+      "middle": 83.82,
+      "palm_deg": [
+        -131.2,
+        -48.82
+      ],
+      "middle_deg": [
+        31.25,
+        57.94
+      ],
+      "ring_deg": 49.93,
+      "fingers": {
+        "index": true,
+        "middle": true,
+        "ring": true
+      },
+      "spare_deg": [
+        -60.0,
+        39.0
+      ],
+      "one_side": {
+        "needs": 120.3,
+        "has": 62.87
+      },
+      "thumb_share": {
+        "Thumbstick": 0.7202,
+        "Button beside it": 0.5432,
+        "Screen, near side": 0.7799,
+        "Screen, middle": 0.8573,
+        "Screen, far side": 0.9667,
+        "Red stop button": 1.584
+      },
+      "slant_deg": {
+        "arm a little ahead": {
+          "0": 60.81,
+          "15": 46.85,
+          "25": 37.73,
+          "35": 28.96
+        },
+        "elbow at the body": {
+          "0": 63.55,
+          "15": 49.66,
+          "25": 40.56,
+          "35": 31.76
+        }
+      },
+      "text": {
+        "0": {
+          "far_mm": 549.5,
+          "letter_mm": 6.555,
+          "lines": 3.295
+        },
+        "15": {
+          "far_mm": 545.0,
+          "letter_mm": 4.637,
+          "lines": 4.658
+        },
+        "25": {
+          "far_mm": 542.4,
+          "letter_mm": 3.99,
+          "lines": 5.414
+        },
+        "35": {
+          "far_mm": 540.1,
+          "letter_mm": 3.591,
+          "lines": 6.015
+        }
+      },
+      "seen": 0.5876,
+      "fingers_slant_deg": {
+        "arm a little ahead": 94.96,
+        "elbow at the body": 93.55
+      },
+      "carried": {
+        "N": 47.19,
+        "kPa": 88.61,
+        "out_mm": 39.58,
+        "fingers_N": 27.9,
+        "strap_N": 27.03,
+        "strap_kPa": 28.83,
+        "leans_deg": 11.16,
+        "squeeze_N": 47.19,
+        "squeeze_wet_N": 78.64,
+        "strap_alone_N": 47.19,
+        "strap_alone_kPa": 50.33,
+        "wrist_Nm": 3.596
+      }
+    },
+    "large": {
+      "hand": 207.2,
+      "breadth": 94.72,
+      "closes": 56.62,
+      "thumb": 68.38,
+      "middle": 97.61,
+      "palm_deg": [
+        -139.8,
+        -40.19
+      ],
+      "middle_deg": [
+        52.58,
+        83.51
+      ],
+      "ring_deg": 74.23,
+      "fingers": {
+        "index": true,
+        "middle": true,
+        "ring": true
+      },
+      "spare_deg": [
+        -60.0,
+        15.0
+      ],
+      "one_side": {
+        "needs": 119.8,
+        "has": 68.38
+      },
+      "thumb_share": {
+        "Thumbstick": 0.6207,
+        "Button beside it": 0.4877,
+        "Screen, near side": 0.6607,
+        "Screen, middle": 0.7463,
+        "Screen, far side": 0.8596,
+        "Red stop button": 1.451
+      },
+      "slant_deg": {
+        "arm a little ahead": {
+          "0": 63.47,
+          "15": 49.8,
+          "25": 40.94,
+          "35": 32.5
+        },
+        "elbow at the body": {
+          "0": 64.2,
+          "15": 50.57,
+          "25": 41.71,
+          "35": 33.27
+        }
+      },
+      "text": {
+        "0": {
+          "far_mm": 643.4,
+          "letter_mm": 8.379,
+          "lines": 2.578
+        },
+        "15": {
+          "far_mm": 639.1,
+          "letter_mm": 5.761,
+          "lines": 3.749
+        },
+        "25": {
+          "far_mm": 636.6,
+          "letter_mm": 4.903,
+          "lines": 4.406
+        },
+        "35": {
+          "far_mm": 634.4,
+          "letter_mm": 4.376,
+          "lines": 4.936
+        }
+      },
+      "seen": 0.5367,
+      "fingers_slant_deg": {
+        "arm a little ahead": 80.51,
+        "elbow at the body": 80.4
+      },
+      "carried": {
+        "N": 47.19,
+        "kPa": 88.61,
+        "out_mm": 39.58,
+        "fingers_N": 25.44,
+        "strap_N": 24.65,
+        "strap_kPa": 26.29,
+        "leans_deg": 11.16,
+        "squeeze_N": 47.19,
+        "squeeze_wet_N": 78.64,
+        "strap_alone_N": 47.19,
+        "strap_alone_kPa": 50.33,
+        "wrist_Nm": 3.911
+      }
+    }
+  },
+  "juts_mm": {
+    "0": 39.5,
+    "15": 49.79,
+    "25": 55.94,
+    "35": 61.3
+  },
+  "clamp": {
+    "MPa": 0.3579,
+    "holds_N": 1131.0,
+    "needs_N": 141.6
+  },
+  "hook_mm2": 887.5
+}

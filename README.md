@@ -90,6 +90,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/AXIAL_FLASHLIGHT_MODE.md](docs/AXIAL_FLASHLIGHT_MODE.md) | The same crown as a giant flashlight: light straight out of the top, a crown that clicks round, and how the staff tells a hand from a fall |
 | [docs/NEAR_GROUND.md](docs/NEAR_GROUND.md) | Light on the floor at the staff's own foot: a second small mirror in the open crown, and what it means for eyes |
 | [docs/CAM_CROWN.md](docs/CAM_CROWN.md) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring of mirrors above it |
+| [docs/MODULAR_GRIP.md](docs/MODULAR_GRIP.md) | A grip for a left or a right hand: thumbstick, mouse buttons, touch surface and screen to swap, and a hook that carries the staff |
 
 And to build it:
 

@@ -13,6 +13,7 @@ from sim import (
     balance_figures,
     cam_crown_figures,
     eyetap_tables,
+    grip_figures,
     holodeck_tables,
     open_crown_figures,
     parallax_figures,
@@ -314,7 +315,8 @@ STUDIES = (("MULTISENSOR_TURRET.md", "turret", turret_figures, TURRET),
            ("THERMAL_SPINE.md", "spine", spine_figures, SPINE),
            ("OPEN_CROWN.md", "crown", open_crown_figures, numbers("open_crown.json")),
            ("AXIAL_FLASHLIGHT_MODE.md", "flashlight", axial_flashlight_figures, numbers("axial_flashlight.json")),
-           ("CAM_CROWN.md", "cam", cam_crown_figures, numbers("cam_crown.json")))
+           ("CAM_CROWN.md", "cam", cam_crown_figures, numbers("cam_crown.json")),
+           ("MODULAR_GRIP.md", "grip", grip_figures, numbers("grip.json")))
 
 
 @pytest.mark.parametrize("name, command, make, data", [
