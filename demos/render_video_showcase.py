@@ -28,6 +28,8 @@ from .showcase.reel import FULL, QUICK, Reel, Size, commit
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "cad" / "renders" / "demos"
 FILMS = {1: "living_room", 2: "two_projectors", 3: "dark_eyes", 4: "open_crown"}
+PAGES = "https://mickdarling.github.io/technostaff/"  # where they play: demos/site.py
+ANCHORS = {1: "living-room", 2: "foveated", 3: "eye-safety", 4: "open-crown"}
 SHOWS = {
     1: "A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past. In the "
        "light they see their own shadow, and when they turn round no light meets their eyes",
@@ -109,9 +111,11 @@ def summary(out: Path) -> str:
              "Made by `python3 -m demos.render_video_showcase`. **Simulated:** the room, the people, the sensors and "
              "the motors. **Real:** the program. It made every picture that is on a wall here, and the light is "
              "followed from the lens to the wall or the eye. No real wall has been lit yet.", "",
-             "| Film | Shows | Length | Made by |", "|---|---|---:|---|"]
+             "Click a title and the film plays in your browser.", "",
+             "| Film | Shows | Length | File | Made by |", "|---|---|---:|---|---|"]
     for n in notes:
-        lines.append(f"| [{n['title']}]({n['file']}) | {SHOWS[n['film']]} | {n['seconds']:.0f} s | `{n['program']}` |")
+        lines.append(f"| [{n['title']}]({PAGES}#{ANCHORS[n['film']]}) | {SHOWS[n['film']]} | {n['seconds']:.0f} s | "
+                     f"[MP4]({n['file']}) | `{n['program']}` |")
     for n in notes:
         w, h = n["size"]
         lines += ["", f"## {n['title']}", "", f"`{n['file']}`, {w} x {h}, {n['frames']} frames", ""]

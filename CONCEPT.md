@@ -18,7 +18,7 @@ Inspired by the **Techno-Mages of Babylon 5** — a real-world projection staff 
 ## The Volume in a Stick (Mick, 2026-12-26)
 Film studios have **the volume**: a hall with curved LED walls that are redrawn for the camera as it moves, like ILM's StageCraft. **This is a volume in a stick.** One staff without legs throws the picture onto the walls that are already there, drawn for the place of the tracked eye or lens, and leaves every eye it can see dark.
 
-[Watch the 16-second film](cad/renders/volume_in_a_stick_demo.mp4), an animation of what the study predicts. The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
+[Watch the 16-second film](https://mickdarling.github.io/technostaff/#volume-in-a-stick), an animation of what the study predicts. The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
 
 | | Personal mode | Creator mode |
 |---|---|---|

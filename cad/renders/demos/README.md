@@ -2,12 +2,14 @@
 
 Made by `python3 -m demos.render_video_showcase`. **Simulated:** the room, the people, the sensors and the motors. **Real:** the program. It made every picture that is on a wall here, and the light is followed from the lens to the wall or the eye. No real wall has been lit yet.
 
-| Film | Shows | Length | Made by |
-|---|---|---:|---|
-| [A wall turns into a window](demo_living_room_instantiated.mp4) | A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past. In the light they see their own shadow, and when they turn round no light meets their eyes | 37 s | `d27661c` |
-| [A sharp picture that follows your eyes](demo_foveated_steering.mp4) | Two projectors and a mirror: small print turns sharp wherever somebody looks. Then the mirror's cable is pulled | 26 s | `2626fdb` |
-| [Dark where the eyes are](demo_eye_safety_masking.mp4) | Somebody walks through the beam and looks into the lens. Their eyes stay dark, also when the graphics card's program is broken and paints everything white | 22 s | `2626fdb` |
-| [Knock it over, and it is dark](demo_open_crown_safety.mp4) | The staff is nudged and stays lit. It is knocked over and goes dark. A mirror's motor runs away, and it goes dark too | 24 s | `fcfae4d` |
+Click a title and the film plays in your browser.
+
+| Film | Shows | Length | File | Made by |
+|---|---|---:|---|---|
+| [A wall turns into a window](https://mickdarling.github.io/technostaff/#living-room) | A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past. In the light they see their own shadow, and when they turn round no light meets their eyes | 37 s | [MP4](demo_living_room_instantiated.mp4) | `d27661c` |
+| [A sharp picture that follows your eyes](https://mickdarling.github.io/technostaff/#foveated) | Two projectors and a mirror: small print turns sharp wherever somebody looks. Then the mirror's cable is pulled | 26 s | [MP4](demo_foveated_steering.mp4) | `2626fdb` |
+| [Dark where the eyes are](https://mickdarling.github.io/technostaff/#eye-safety) | Somebody walks through the beam and looks into the lens. Their eyes stay dark, also when the graphics card's program is broken and paints everything white | 22 s | [MP4](demo_eye_safety_masking.mp4) | `2626fdb` |
+| [Knock it over, and it is dark](https://mickdarling.github.io/technostaff/#open-crown) | The staff is nudged and stays lit. It is knocked over and goes dark. A mirror's motor runs away, and it goes dark too | 24 s | [MP4](demo_open_crown_safety.mp4) | `fcfae4d` |
 
 ## A wall turns into a window
 

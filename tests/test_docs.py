@@ -600,7 +600,7 @@ def test_other_pages_quote_the_volume_and_the_spine():
     shed = f"sheds only {SPINE['gen2']['even_W']['held']:.0f} of {SPINE['gen2']['need_W']:.0f} W in silence"
     for text in (readme, concept):
         assert "Volume in a Stick" in text and hot in text and bar in text and shed in text
-        assert "volume_in_a_stick_demo.mp4" in text and "StageCraft" in text
+        assert "technostaff/#volume-in-a-stick" in text and "StageCraft" in text  # where the film plays
     iso = VOLUME["exposure"]["Gen 2, one projector"]["iso_60"]
     assert f"Gen 2 needs ISO {iso:.0f} at T2.8 with a 1/60 s shutter" in readme
     assert f"reaches {hot} and weighs {spine_against_radiator()[0]:.0f} g more than the radiator" in page(

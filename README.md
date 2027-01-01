@@ -34,25 +34,25 @@ See [CONCEPT.md](CONCEPT.md) for the full design brief and initial engineering w
 ## Where it is going: the Volume in a Stick
 Film studios put actors inside a **volume**: a hall of curved LED walls, redrawn for the camera as it moves, like ILM's StageCraft. The Volume in a Stick is a design to do that from one staff without legs, on the walls you already have. A wall turns into a window that follows your eyes, or the lens of a camera. No glasses, and every eye it can see is left dark.
 
-[![Someone walks past the projected window](cad/renders/walkthrough_frame_02_parallax_pov.png)](cad/renders/volume_in_a_stick_demo.mp4)
+[![Someone walks past the projected window](cad/renders/walkthrough_frame_02_parallax_pov.png)](https://mickdarling.github.io/technostaff/#volume-in-a-stick)
 
-**[Watch the 16-second film](cad/renders/volume_in_a_stick_demo.mp4).** It is a computer animation of what the study predicts, not a recording. [What is real in it](docs/HOLODECK_PARALLAX.md#93-the-film).
+**[Watch the 16-second film](https://mickdarling.github.io/technostaff/#volume-in-a-stick)** ([MP4](cad/renders/volume_in_a_stick_demo.mp4)). It is a computer animation of what the study predicts, not a recording. [What is real in it](docs/HOLODECK_PARALLAX.md#93-the-film).
 
 **Gen 1** is the staff drawn here: one small laser scanner that proves the mapping, the steadying and the eye masking. **Gen 2** is the goal, a portable holodeck: three 4K laser projectors stacked in the head, filling a wall from floor to ceiling at close to the limit of eyesight, and leaving a dark keyhole over every eye in the beam.
 
 ![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
 
 ## Watch the program at work
-Four short films, 1080p. The room, the people and the sensors are simulated. Every picture on a wall comes out of the real program, and so does every decision to go dark. [What was measured in them](cad/renders/demos/README.md).
+Four short films, 1080p. Click one and it plays. The room, the people and the sensors are simulated. Every picture on a wall comes out of the real program, and so does every decision to go dark. [What was measured in them](cad/renders/demos/README.md).
 
 | | |
 |---|---|
-| [![A window in the wall, seen by the person who walks past](cad/renders/demos/demo_living_room_instantiated_window.jpg)](cad/renders/demos/demo_living_room_instantiated.mp4) | [![Small print that turns sharp where somebody looks](cad/renders/demos/demo_foveated_steering_sharp.jpg)](cad/renders/demos/demo_foveated_steering.mp4) |
-| **[A wall turns into a window](cad/renders/demos/demo_living_room_instantiated.mp4)**, 37 s. It finds the wall with a webcam, then follows your eyes. Stand in the light, and you see your own shadow | **[A sharp picture that follows your eyes](cad/renders/demos/demo_foveated_steering.mp4)**, 26 s. Two projectors and a mirror |
-| [![Somebody in the beam, with a dark patch over the eyes](cad/renders/demos/demo_eye_safety_masking_walks_through.jpg)](cad/renders/demos/demo_eye_safety_masking.mp4) | [![The staff falls, a moment before its light goes out](cad/renders/demos/demo_open_crown_safety_falling.jpg)](cad/renders/demos/demo_open_crown_safety.mp4) |
-| **[Dark where the eyes are](cad/renders/demos/demo_eye_safety_masking.mp4)**, 22 s. Somebody walks through the beam and looks into the lens | **[Knock it over, and it is dark](cad/renders/demos/demo_open_crown_safety.mp4)**, 24 s. The open crown's two safety boards |
+| [![A window in the wall, seen by the person who walks past](cad/renders/demos/demo_living_room_instantiated_window.jpg)](https://mickdarling.github.io/technostaff/#living-room) | [![Small print that turns sharp where somebody looks](cad/renders/demos/demo_foveated_steering_sharp.jpg)](https://mickdarling.github.io/technostaff/#foveated) |
+| **[A wall turns into a window](https://mickdarling.github.io/technostaff/#living-room)**, 37 s ([MP4](cad/renders/demos/demo_living_room_instantiated.mp4)). It finds the wall with a webcam, then follows your eyes. Stand in the light, and you see your own shadow | **[A sharp picture that follows your eyes](https://mickdarling.github.io/technostaff/#foveated)**, 26 s ([MP4](cad/renders/demos/demo_foveated_steering.mp4)). Two projectors and a mirror |
+| [![Somebody in the beam, with a dark patch over the eyes](cad/renders/demos/demo_eye_safety_masking_walks_through.jpg)](https://mickdarling.github.io/technostaff/#eye-safety) | [![The staff falls, a moment before its light goes out](cad/renders/demos/demo_open_crown_safety_falling.jpg)](https://mickdarling.github.io/technostaff/#open-crown) |
+| **[Dark where the eyes are](https://mickdarling.github.io/technostaff/#eye-safety)**, 22 s ([MP4](cad/renders/demos/demo_eye_safety_masking.mp4)). Somebody walks through the beam and looks into the lens | **[Knock it over, and it is dark](https://mickdarling.github.io/technostaff/#open-crown)**, 24 s ([MP4](cad/renders/demos/demo_open_crown_safety.mp4)). The open crown's two safety boards |
 
-To make them again: `python3 -m demos.render_video_showcase`. It needs OpenCV, moderngl and FFmpeg.
+To make them again: `python3 -m demos.render_video_showcase`. It needs OpenCV, moderngl and FFmpeg. [The page where they play](https://mickdarling.github.io/technostaff/) is made by `demos/site.py` after every push.
 
 ## Try it on a wall this weekend
 The window needs no staff. An ordinary projector, a webcam and a laptop are enough: **$807** with nothing borrowed.

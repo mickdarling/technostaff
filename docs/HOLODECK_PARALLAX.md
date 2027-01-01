@@ -4,9 +4,9 @@
 
 **Film studios already do this, with a building.** On ILM's [StageCraft](https://en.wikipedia.org/wiki/StageCraft) stages the actors stand inside curved walls of LED panels, and the walls are redrawn for the camera as it moves. That is called a volume. This is a volume in a stick: one staff without legs, which does the same to a wall you already have. It is locked to your eyes, or to the lens of a camera.
 
-[![Someone walks past the projected window](../cad/renders/walkthrough_frame_02_parallax_pov.png)](../cad/renders/volume_in_a_stick_demo.mp4)
+[![Someone walks past the projected window](../cad/renders/walkthrough_frame_02_parallax_pov.png)](https://mickdarling.github.io/technostaff/#volume-in-a-stick)
 
-[Watch the 16-second film](../cad/renders/volume_in_a_stick_demo.mp4). The flat picture on the wall is worked out for each frame from the tracked eye, by the method below. [What is real in it, and what is not](#93-the-film).
+[Watch the 16-second film](https://mickdarling.github.io/technostaff/#volume-in-a-stick). The flat picture on the wall is worked out for each frame from the tracked eye, by the method below. [What is real in it, and what is not](#93-the-film).
 
 | | LED volume | The Volume in a Stick |
 |---|---|---|
