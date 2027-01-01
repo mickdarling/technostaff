@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved](#1-solved) | 33 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 16 | Now |
+| [3 Design work left](#3-design-work-left) | 17 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -134,13 +134,14 @@ Nobody has to buy anything for these.
 | [#79](https://github.com/mickdarling/technostaff/issues/79) | It looks like a metal tube | Mick wants a shape with style that a shop can still make |
 | [#80](https://github.com/mickdarling/technostaff/issues/80) | A walking staff for the street, with a small rubber tip | Mick's wish. To be worked out: the taper, shocks at every step, the dock, and dark while walking |
 | [#82](https://github.com/mickdarling/technostaff/issues/82) | A picture on the pavement that stays put while Mick walks | An idea of Mick's. Needs a beam that can never rise to eye level |
-| [#88](https://github.com/mickdarling/technostaff/issues/88) | A picture on the floor close to the staff | Mick's wish. To be worked out: how steeply the light can leave the crown before rim, posts or shaft are in its way |
-| [#89](https://github.com/mickdarling/technostaff/issues/89) | A camera that looks out along the projector's own light, in the crown's neck | Mick's wish, in work on a branch of its own |
+| [#88](https://github.com/mickdarling/technostaff/issues/88) | A picture on the floor close to the staff | Mick's wish. To be worked out: how steeply the light can leave the crown before rim, posts or shaft are in its way. In work on a branch of its own |
+| [#89](https://github.com/mickdarling/technostaff/issues/89) | A camera that looks out along the projector's own light, in the crown's neck | Mick's wish. Drawn on a branch of its own, and not merged yet |
 | [#90](https://github.com/mickdarling/technostaff/issues/90) | The picture should stay on its place while the staff tilts or falls | Mick saw in the film that it leans with the staff, until the light is cut. In work on a branch, with a new film |
 | [#91](https://github.com/mickdarling/technostaff/issues/91) | A small wheel in front of the laser: clear, diffuser or shutter | Mick's choice, in place of any cover round the crown. In work on the same branch |
 | [#92](https://github.com/mickdarling/technostaff/issues/92) | Legs that a foot pushes out, to stand anywhere | Mick's wish. To be worked out: whether they fit beside the charging contacts, and how far they have to reach |
 | [#93](https://github.com/mickdarling/technostaff/issues/93) | Photographs of the whole staff and every part, rendered by night | Mick's wish. Only at night, and only while the computer has nothing else to do |
 | [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with. **The first of five crates is [here](../rust/README.md):** what decides whether there may be light. Next: the touch grip |
+| [#95](https://github.com/mickdarling/technostaff/issues/95) | The camera of #89 and the wheel of #91 each redraw the crown's lid | They do not fit together yet: one lid has to hold both |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |
