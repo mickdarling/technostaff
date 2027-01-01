@@ -1,0 +1,25 @@
+{
+ "film": 3,
+ "title": "Dark where the eyes are",
+ "file": "demo_eye_safety_masking.mp4",
+ "stills": [
+  "demo_eye_safety_masking_walks_through.jpg",
+  "demo_eye_safety_masking_turns_back.jpg",
+  "demo_eye_safety_masking_white_out.jpg"
+ ],
+ "seconds": 21.9,
+ "frames": 658,
+ "size": [
+  1920,
+  1080
+ ],
+ "program": "2626fdb",
+ "found": {
+  "most_lux": 0.0,
+  "bare_lux": 3882.087,
+  "pictures": 182,
+  "white": 37,
+  "spare_cm": 16.829,
+  "foreseen_ms": 72.667
+ }
+}

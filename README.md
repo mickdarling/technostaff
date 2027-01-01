@@ -42,6 +42,18 @@ Film studios put actors inside a **volume**: a hall of curved LED walls, redrawn
 
 ![How much of a wall each option fills](docs/figures/holodeck_coverage.svg)
 
+## Watch the program at work
+Four short films, 1080p. The room, the people and the sensors are simulated. Every picture on a wall comes out of the real program, and so does every decision to go dark. [What was measured in them](cad/renders/demos/README.md).
+
+| | |
+|---|---|
+| [![A window in the wall, seen by the person who walks past](cad/renders/demos/demo_living_room_instantiated_window.jpg)](cad/renders/demos/demo_living_room_instantiated.mp4) | [![Small print that turns sharp where somebody looks](cad/renders/demos/demo_foveated_steering_sharp.jpg)](cad/renders/demos/demo_foveated_steering.mp4) |
+| **[A wall turns into a window](cad/renders/demos/demo_living_room_instantiated.mp4)**, 30 s. It finds the wall with a webcam, then follows your eyes | **[A sharp picture that follows your eyes](cad/renders/demos/demo_foveated_steering.mp4)**, 26 s. Two projectors and a mirror |
+| [![Somebody in the beam, with a dark patch over the eyes](cad/renders/demos/demo_eye_safety_masking_walks_through.jpg)](cad/renders/demos/demo_eye_safety_masking.mp4) | [![The staff falls, a moment before its light goes out](cad/renders/demos/demo_open_crown_safety_falling.jpg)](cad/renders/demos/demo_open_crown_safety.mp4) |
+| **[Dark where the eyes are](cad/renders/demos/demo_eye_safety_masking.mp4)**, 22 s. Somebody walks through the beam and looks into the lens | **[Knock it over, and it is dark](cad/renders/demos/demo_open_crown_safety.mp4)**, 24 s. The open crown's two safety boards |
+
+To make them again: `python3 -m demos.render_video_showcase`. It needs OpenCV, moderngl and FFmpeg.
+
 ## Try it on a wall this weekend
 The window needs no staff. An ordinary projector, a webcam and a laptop are enough: **$807** with nothing borrowed.
 

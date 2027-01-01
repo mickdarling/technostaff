@@ -1,0 +1,25 @@
+{
+ "film": 1,
+ "title": "A wall turns into a window",
+ "file": "demo_living_room_instantiated.mp4",
+ "stills": [
+  "demo_living_room_instantiated_scan.jpg",
+  "demo_living_room_instantiated_grid.jpg",
+  "demo_living_room_instantiated_window.jpg",
+  "demo_living_room_instantiated_held_still.jpg"
+ ],
+ "seconds": 30.4,
+ "frames": 913,
+ "size": [
+  1920,
+  1080
+ ],
+ "program": "2626fdb",
+ "found": {
+  "spots": 11718,
+  "scan_mm": 0.695,
+  "eye_cm": 3.255,
+  "eye_cm_95": 7.865,
+  "draw_ms": 9.808
+ }
+}

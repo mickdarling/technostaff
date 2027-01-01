@@ -1,0 +1,22 @@
+{
+ "film": 2,
+ "title": "A sharp picture that follows your eyes",
+ "file": "demo_foveated_steering.mp4",
+ "stills": [
+  "demo_foveated_steering_set_up.jpg",
+  "demo_foveated_steering_sharp.jpg",
+  "demo_foveated_steering_cable_pulled.jpg"
+ ],
+ "seconds": 25.7,
+ "frames": 771,
+ "size": [
+  1920,
+  1080
+ ],
+ "program": "2626fdb",
+ "found": {
+  "sharper": 2.046,
+  "patch_cm": 120.383,
+  "on_target": 0.622
+ }
+}
