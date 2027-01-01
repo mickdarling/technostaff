@@ -4,6 +4,7 @@ The films are made small and jerky here, through the same scenes. That needs Ope
 job on GitHub, and is skipped without them. The last tests look at the finished films in ``cad/renders/demos``.
 """
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -42,6 +43,31 @@ def plays_everywhere(path: Path, width: int, height: int, frames: int) -> None:
 @pytest.fixture(scope="module")
 def folder(tmp_path_factory):
     return tmp_path_factory.mktemp("films")
+
+
+# GLSL 3.30, section 3.6: words kept for later. Some compilers let them pass as names. Linux does not.
+RESERVED = set("""common partition active asm class union enum typedef template this packed goto inline noinline
+    volatile public static extern external interface long short half fixed unsigned superp input output hvec2 hvec3
+    hvec4 fvec2 fvec3 fvec4 sampler3DRect filter sizeof cast namespace using row_major""".split())
+
+
+@needs_all
+def test_shaders_keep_to_the_standard_and_not_to_one_maker_s_card(tmp_path):
+    from demos.showcase import dark_eyes, stage
+    pairs = {"room": (stage.CORNERS, "#version 330\n" + stage.ROOM), "solid": (stage.SOLID, stage.SOLID_COLOUR),
+             "shrink": (stage.CORNERS, stage.SHRINK), "spread": (stage.CORNERS, stage.SPREAD),
+             "broken": (stage.CORNERS, dark_eyes.BROKEN.lstrip())}
+    for name, both in pairs.items():
+        for text in both:
+            words = set(re.findall(r"[A-Za-z_]\w*", re.sub(r"//.*", "", text)))
+            assert not words & RESERVED, (name, words & RESERVED)
+        checker = shutil.which("glslangValidator")
+        if checker:
+            paths = [tmp_path / f"{name}.vert", tmp_path / f"{name}.frag"]
+            for path, text in zip(paths, both):
+                path.write_text(text)
+            done = subprocess.run([checker, "-l", *paths], capture_output=True, text=True, timeout=60)
+            assert done.returncode == 0, done.stdout
 
 
 CLAIMS = {

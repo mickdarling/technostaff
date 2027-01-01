@@ -69,9 +69,9 @@ void main() {  // the top row first, and four numbers in a row, whichever pixel 
 }
 """
 SPREAD = """#version 330
-uniform sampler2D packed;
+uniform sampler2D tight;
 out vec4 colour;
-float number(int k) { return texelFetch(packed, ivec2(k / 4, int(gl_FragCoord.y)), 0)[k % 4]; }
+float number(int k) { return texelFetch(tight, ivec2(k / 4, int(gl_FragCoord.y)), 0)[k % 4]; }
 void main() {
     int first = 3 * int(gl_FragCoord.x);
     colour = vec4(number(first), number(first + 1), number(first + 2), 1.0);
