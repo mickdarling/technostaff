@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from runtime import hal
+from runtime import firmware, hal
 from runtime.mock import MockStaff, open_volts, standing, walking
 from runtime.projection_engine import RoomMap
 from runtime.system import Runtime
@@ -334,11 +334,26 @@ def test_bouncing_contact_is_no_dock():
         assert d.update(k / 10, 16.8 if k % 2 else 0.0, 0.5, 15.0) not in (Dock.DOCKED, Dock.FULL)
 
 
-def test_leaning_staff_is_not_docked():
+def test_a_leaning_staff_gets_more_time_to_settle():
+    """Somebody may still be setting it down. But a dock on a sloping floor must not keep the picture dark for good."""
     d = DockWatch()
-    for k in range(50):
-        d.update(k / 10, 16.8, 5.0, 15.0)
-    assert d.state is Dock.LANDING
+    seen = [d.update(k / 10, 16.8, 5.0, 15.0) for k in range(60)]
+    assert seen[:49] == [Dock.LANDING] * 49 and seen[-1] is Dock.DOCKED
+
+
+@pytest.mark.parametrize("lean", [0.2, 5.0])
+def test_the_picture_stays_on_for_as_long_as_the_staff_charges(lean):
+    """The owner's decision: no lockout of the laser while it is plugged in. An hour on the charger."""
+    m = PowerManager()
+    manage(m, 6, cool(), volts=15.6, amps=-2.0, dock=19.0, lean=lean)
+    for start in range(6, 3606, 60):
+        o = manage(m, 60, cool(), volts=15.6, amps=-2.0, dock=19.0, lean=lean, start=start)
+        assert m.dock.state is Dock.DOCKED and m.gauge.charging
+        assert o.laser and o.brightness == 1.0 and not o.reasons
+
+
+def test_the_interlock_does_not_even_know_about_the_dock():
+    assert not [name for name, _ in firmware.Inputs._fields_ if "dock" in name or "charg" in name]
 
 
 def test_whole_staff_shuts_down_when_empty():

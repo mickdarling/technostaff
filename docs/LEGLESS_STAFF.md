@@ -74,7 +74,7 @@ Drawings: [ferrule](../cad/drawings/ferrule.svg) · [dock base](../cad/drawings/
 **The contacts must be dead on the floor.** They are bare metal at the bottom of a walking stick, so:
 
 - An ideal diode on the contact board lets current in and never out. No battery voltage reaches the rings, key on or off. The dock's own pins stay dead until they have read the staff's identity on the third contact.
-- **It charges with the key on or off.** With the key on, the staff can also project from its dock, where it stands more safely than anywhere else. While somebody sets it down or lifts it, the laser waits. (Until 2026-12-31 this page said that the laser cannot run while the battery charges. The wiring never did that, and nothing needs it.)
+- **It charges with the key on or off.** With the key on, the staff can also project from its dock, where it stands more safely than anywhere else. While somebody sets it down or lifts it, the laser waits. That takes a second and a half, or five on a floor so uneven that the dock leans. (Until 2026-12-31 this page said that the laser cannot run while the battery charges. The wiring never did that, and nothing needs it.)
 
 **Stay nearby while it charges.** The cells sit in a closed tube beside the electronics, so the [old rule](ARCHITECTURE.md#56-power) still holds: never leave it charging unattended. Put one of the staff's thermistors on the cells, and let the dock stop above 45 °C.
 

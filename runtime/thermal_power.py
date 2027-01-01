@@ -103,9 +103,10 @@ class Dock(Enum):
 
 @dataclass
 class DockWatch:
-    """Follows the staff on and off its dock. The laser waits while it is moved."""
+    """Follows the staff on and off its dock. The laser waits while it is moved, and not while it stands and charges."""
 
     settle: float = 1.5
+    askew: float = 5.0  # on a sloping floor it never stands upright, and would stay dark for as long as it charges
     clear: float = 1.0
     state: Dock = Dock.AWAY
     since: float = 0.0
@@ -118,7 +119,7 @@ class DockWatch:
             self.state = Dock.LIFTING
         elif not live and self.state is Dock.LANDING:
             self.state = Dock.LIFTING if now - self.since > 0.2 else Dock.AWAY
-        elif self.state is Dock.LANDING and now - self.since >= self.settle and lean_deg < 2.0:
+        elif self.state is Dock.LANDING and now - self.since >= (self.settle if lean_deg < 2.0 else self.askew):
             self.state = Dock.DOCKED
         elif self.state is Dock.LIFTING and now - self.since >= self.clear and lean_deg < 6.0:
             self.state = Dock.AWAY
