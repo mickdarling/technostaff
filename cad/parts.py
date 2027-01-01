@@ -807,7 +807,7 @@ def _crown_neck(p):
     return Sheet(
         views=(("top", "bottom", "iso"), ("A", "right")), cuts={"A": ("y", 0)},
         marks=(
-            Dim("top", (0, -out, 60), (0, out, 60), "v", "left", "Ø{}"),
+            Dim("top", (0, -out, p.top), (0, out, p.top), "v", "left", "Ø{}"),
             Hole("top", at(p.flange_bolt_r, 20, p.ledge), p.tap, (44, 12), "4 × M3 × 8, tapped"),
             Dim("bottom", (-p.rib_out, 0, p.rib_knee), (p.rib_out, 0, p.rib_knee), "h", "bottom", "Ø{} over the ribs"),
             Hole("bottom", at(p.collar_bolt_r, 45, 0), 3.4, (34, -14), "4 × Ø3.4, countersunk inside, on Ø61"),

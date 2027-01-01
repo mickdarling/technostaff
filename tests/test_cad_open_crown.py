@@ -165,7 +165,7 @@ def test_little_of_it_turns():
 
 def test_no_bearing_drags_more_than_the_motor_pushes():
     """Rubber seals would: 0.12 N m round the pan motor, and the motor has 0.05."""
-    lines = {x.part_id: x for x in master.lines()}
+    lines = {x.part_id: x for x in master.listed()}  # with the closed head's lower bearing
     for part, size in (("top_bearing", D["top_brg"]), ("low_bearing", D["low_brg"])):
         assert "ZZ" in lines[part].mpn and "shielded" in lines[part].description
         assert turret.rubber_drag(*size[:2]) > 1.5 * turret.MOTOR
