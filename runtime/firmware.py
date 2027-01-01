@@ -19,7 +19,8 @@ SOURCE = Path(__file__).resolve().parents[1] / "firmware" / "interlock_mcu"
 LOGIC = ("interlock_fsm.c", "motion.c", "sense.c", "link.c", "main.c", "port_host/port.c")
 FLAGS = ("-std=c99", "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror")
 TEMP_BAD = -(2 ** 31)
-BEAT_DARK, BEAT_HALTED = 1, 2
+BEAT_DARK, BEAT_HALTED, BEAT_STRAIGHT = 1, 2, 4
+GRIP_A, GRIP_B, STOW_A, STOW_B, AHEAD = 1, 2, 4, 8, 16  # bits of a staff with a grip switch
 
 
 class CompilerMissing(RuntimeError):
@@ -66,13 +67,14 @@ Inputs = _struct("Inputs", [
     *((n, I32) for n in ("pack_mv", "switch_mv", "laser_mv", "laser_ma", "pack_ma", "battery_dc", "head_dc")),
     *((n, U32) for n in ("beat_new", "beat_answer", "mask_seq", "mask_age_ms", "beat_flags", "node_new", "node_mm")),
     ("beat_window", U32), ("window_at", U32 * 2), ("window_half", U32 * 2),
-    *((n, U32) for n in ("mirror_new", "mirror_good", "mirror_count")), ("mirror_turn", U32 * 2)])
+    *((n, U32) for n in ("mirror_new", "mirror_good", "mirror_count")), ("mirror_turn", U32 * 2),
+    *((n, U32) for n in ("aim_new", "aim_count", "aim_bits", "aim_mm"))])
 Outputs = _struct("Outputs", [(n, U32) for n in (
     "solid", "pump", "light_ok", "sys_hold", "waiting", "state", "fault", "hold", "challenge", "proved", "release_ms")])
 Host = _struct("Host", [
     ("pins", Inputs), ("dock_mv", I32), *((n, U32) for n in ("link_n", "node_n", "sent_n", "fed")),
     ("link", ct.c_uint8 * 256), ("node", ct.c_uint8 * 64), ("sent", ct.c_uint8 * 128), ("out", Outputs),
-    ("mirror_axes", U32), ("only_reset", U32)])
+    ("mirror_axes", U32), ("only_reset", U32), ("aim_mode", U32)])
 
 
 @lru_cache(maxsize=1)
@@ -179,12 +181,13 @@ class Interlock:
 class Program:
     """The controller's whole program, main loop and serial frames included, on a board made of memory."""
 
-    def __init__(self, seed: int = 1, mirror_axes: int = 0, only_reset: bool = False):
+    def __init__(self, seed: int = 1, mirror_axes: int = 0, only_reset: bool = False, aim_mode: bool = False):
         self.lib = library()
         if self.lib.host_sizeof(0) != ct.sizeof(Host):
             raise RuntimeError("the C structures have changed")
         self.memory = (ct.c_uint8 * self.lib.host_sizeof(1))()
-        self.host = Host(fed=seed, mirror_axes=mirror_axes, only_reset=only_reset)
+        self.host = Host(fed=seed, mirror_axes=mirror_axes, only_reset=only_reset,
+                         aim_mode=aim_mode)
         self.pins, self.out = self.host.pins, self.host.out
         self.lib.host_start(ct.byref(self.memory), ct.byref(self.host))
 

@@ -86,6 +86,15 @@ void link_read_mirror(const link_rx_t *rx, ilk_in_t *in) {
     for (uint32_t i = 0; i < ILK_AXES; i++) in->mirror_turn[i] = get16(rx->payload + 2 + 2 * i);
 }
 
+/* Payload: number, bits (see ILK_GRIP, ILK_STOW, ILK_AHEAD), nearest thing straight ahead in mm. About every 10 ms. */
+void link_read_hand(const link_rx_t *rx, ilk_in_t *in) {
+    if (rx->length != LINK_HAND_BYTES) return;
+    in->aim_new = 1;
+    in->aim_count = rx->payload[0];
+    in->aim_bits = rx->payload[1];
+    in->aim_mm = get16(rx->payload + 2);
+}
+
 static uint8_t *put16(uint8_t *p, int32_t v) {
     uint32_t u = (uint32_t)(v > 65535 ? 65535 : v < -32768 ? -32768 : v);
     p[0] = (uint8_t)(u & 0xffu);
@@ -106,7 +115,9 @@ uint32_t link_write_status(const ilk_in_t *in, const ilk_out_t *out, const ilk_t
     *p++ = (uint8_t)out->hold;
     *p++ = (uint8_t)(bits(in->key_run, in->key_arm, in->stop1_ok, in->stop2_ok)
                      | bits(in->cover_ok, in->filter_ok, in->relay_nc, dock_mv > DOCKED_MV) << 4);
-    *p++ = (uint8_t)(bits(out->solid, out->pump, out->light_ok, out->sys_hold) | (out->waiting ? 16 : 0));
+    *p++ = (uint8_t)(bits(out->solid, out->pump, out->light_ok, out->sys_hold) | (out->waiting ? LINK_WAITING : 0)
+                     | ((s->aim_bits & ILK_STOW) == ILK_STOW ? LINK_STOWED : 0)
+                     | ((s->aim_bits & ILK_GRIP) == ILK_GRIP ? LINK_GRIPPED : 0));
     *p++ = (uint8_t)out->proved;
     *p++ = (uint8_t)(out->release_ms > 255 ? 255 : out->release_ms);
     *p++ = (uint8_t)s->step;
@@ -118,7 +129,7 @@ uint32_t link_write_status(const ilk_in_t *in, const ilk_out_t *out, const ilk_t
     p = put16(p, in->battery_dc == ILK_TEMP_BAD ? -32768 : in->battery_dc);
     p = put16(p, in->head_dc == ILK_TEMP_BAD ? -32768 : in->head_dc);
     p = put16(p, dock_mv);
-    p = put16(p, s->node_mm > 65535 ? 65535 : (int32_t)s->node_mm);
+    p = put16(p, s->nearest_mm > 65535 ? 65535 : (int32_t)s->nearest_mm);
     p = put16(p, (int32_t)s->total[0]);
     put16(p, (int32_t)s->total[1]);
     return link_frame(LINK_STATUS, body, LINK_STATUS_BYTES, frame);

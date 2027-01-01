@@ -31,6 +31,8 @@ pub enum Kind {
     Lamp = 0x50,
     /// Where the glass of a steered mirror is.
     Mirror = 0x60,
+    /// Grip switch, resting mirror and the way ahead of a staff that may be held level.
+    Hand = 0x61,
     /// What the board's motion sensor said.
     Felt = 0x70,
 }
@@ -192,6 +194,10 @@ pub struct Status {
     pub sys_hold: bool,
     /// Armed, and waiting for whoever turned the key to step back.
     pub waiting: bool,
+    /// The mirror stands beside the beam, and the light goes straight out of the top.
+    pub stowed: bool,
+    /// Somebody holds the grip switch.
+    pub gripped: bool,
     /// The cover's contact was proved to block the switch.
     pub proved_cover: bool,
     /// And the stop button's.
@@ -216,7 +222,7 @@ pub struct Status {
     pub head_dc: Option<i16>,
     /// On the charging contacts.
     pub dock_mv: u16,
-    /// Nearest thing round the staff.
+    /// Nearest thing round the staff. Or straight ahead, if the light goes there.
     pub nearest_mm: u16,
     /// Pulses of the two photodiodes in 17 ms.
     pub scan: [u16; 2],
@@ -256,6 +262,8 @@ impl TryFrom<&[u8]> for Status {
             light_ok: b[6] & 4 != 0,
             sys_hold: b[6] & 8 != 0,
             waiting: b[6] & 16 != 0,
+            stowed: b[6] & 32 != 0,
+            gripped: b[6] & 64 != 0,
             proved_cover: b[7] & 1 != 0,
             proved_stop: b[7] & 2 != 0,
             release_ms: b[8],

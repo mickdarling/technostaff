@@ -1,6 +1,7 @@
 //! The interlock's inputs and outputs as the numbers that the board's own program uses. Shared by the tests and by
 //! `examples/replay.rs`.
 
+use technostaff_safety::hand::Hand;
 use technostaff_safety::interlock::{Beat, Glass, Input, Light, Output, Power, Window};
 use technostaff_safety::lean::Motion;
 
@@ -11,13 +12,14 @@ pub const WORDS: &str = "now_ms key_run key_arm stop1_ok stop2_ok cover_ok filte
     motion_new ax ay az gx gy gz power_new pack_mv switch_mv laser_mv laser_ma pack_ma battery_dc head_dc \
     beat_new beat_answer mask_seq mask_age_ms beat_flags node_new node_mm \
     beat_window window_at0 window_at1 window_half0 window_half1 \
-    mirror_new mirror_good mirror_count mirror_turn0 mirror_turn1";
+    mirror_new mirror_good mirror_count mirror_turn0 mirror_turn1 \
+    aim_new aim_count aim_bits aim_mm";
 
 /// What the board's program reads for a temperature sensor that is open or shorted.
 const TEMP_BAD: i32 = i32::MIN;
 
 /// One step's input.
-pub fn input(w: &[u32; 46]) -> Input {
+pub fn input(w: &[u32; 50]) -> Input {
     let whole = |k: usize| i32::from_ne_bytes(w[k].to_ne_bytes());
     let on = |k: usize| w[k] != 0;
     let light = |k: usize| Light { edges: w[k], gap_us: w[k + 1], high_us: w[k + 2] };
@@ -48,10 +50,15 @@ pub fn input(w: &[u32; 46]) -> Input {
             mask_age_ms: w[32],
             dark: w[33] & 1 != 0,
             halted: w[33] & 2 != 0,
+            straight: w[33] & 4 != 0,
             window: on(36).then(|| [Window { at: w[37], half: w[39] }, Window { at: w[38], half: w[40] }]),
         }),
         node_mm: on(34).then(|| w[35]),
         glass: on(41).then(|| Glass { number: w[43], good: [w[42] & 1 != 0, w[42] & 2 != 0], turn: [w[44], w[45]] }),
+        hand: on(46).then(|| {
+            let bit = |k: u32| w[48] & 1 << k != 0;
+            Hand { number: w[47], grip: [bit(0), bit(1)], stowed: [bit(2), bit(3)], ahead_mm: bit(4).then(|| w[49]) }
+        }),
     }
 }
 

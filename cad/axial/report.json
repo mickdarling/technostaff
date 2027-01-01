@@ -1,0 +1,178 @@
+{
+ "parts": {
+  "axial_yoke": {
+   "title": "Ring and arms that carry the mirror",
+   "material": "pa12cf",
+   "size_mm": [
+    114.8,
+    114.8,
+    113.5
+   ],
+   "volume_cm3": 36.01,
+   "mass_g": 38.2
+  },
+  "axial_tray": {
+   "title": "Mirror tray, glass set back from the axis",
+   "material": "pa12cf",
+   "size_mm": [
+    74.0,
+    72.9,
+    35.1
+   ],
+   "volume_cm3": 17.44,
+   "mass_g": 18.5
+  },
+  "axial_hub": {
+   "title": "Hub with a window",
+   "material": "pa12cf",
+   "size_mm": [
+    161.9,
+    150.0,
+    47.5
+   ],
+   "volume_cm3": 75.45,
+   "mass_g": 80.0
+  },
+  "axial_deck": {
+   "title": "Deck with a window",
+   "material": "al6061",
+   "size_mm": [
+    161.9,
+    150.0,
+    3.0
+   ],
+   "volume_cm3": 25.77,
+   "mass_g": 69.6
+  },
+  "axial_wheel": {
+   "title": "Friction wheel, without its O-rings",
+   "material": "al6061",
+   "size_mm": [
+    31.0,
+    31.0,
+    13.8
+   ],
+   "volume_cm3": 2.65,
+   "mass_g": 7.1
+  },
+  "index_base": {
+   "title": "Puck: still half",
+   "material": "al6061",
+   "size_mm": [
+    76.0,
+    76.0,
+    11.0
+   ],
+   "volume_cm3": 20.23,
+   "mass_g": 54.6
+  },
+  "index_ring": {
+   "title": "Puck: turning half",
+   "material": "al6061",
+   "size_mm": [
+    76.0,
+    76.0,
+    9.8
+   ],
+   "volume_cm3": 21.8,
+   "mass_g": 58.9
+  },
+  "index_cap": {
+   "title": "Puck: cap",
+   "material": "al6061",
+   "size_mm": [
+    54.8,
+    54.8,
+    2.8
+   ],
+   "volume_cm3": 3.66,
+   "mass_g": 9.9
+  }
+ },
+ "wall": {
+  "0": {
+   "-30": 1.0,
+   "-20": 1.0,
+   "-10": 1.0,
+   "0": 1.0,
+   "10": 1.0,
+   "20": 0.9821,
+   "30": 0.8393
+  },
+  "90": {
+   "-30": 0.7857,
+   "-20": 0.9286,
+   "-10": 1.0,
+   "0": 1.0,
+   "10": 0.9286,
+   "20": 0.8393,
+   "30": 0.6786
+  }
+ },
+ "axial": {
+  "0": {
+   "el": 114.0,
+   "pan": 0.0,
+   "clean": 1.0,
+   "blocked": {}
+  },
+  "90": {
+   "el": 114.0,
+   "pan": 90.0,
+   "clean": 0.85,
+   "blocked": {
+    "axial_mirror": 0.004167,
+    "axial_tray": 0.1458
+   }
+  },
+  "180": {
+   "el": 114.0,
+   "pan": 180.0,
+   "clean": 1.0,
+   "blocked": {}
+  }
+ },
+ "axial_edge": {
+  "el": 114.0,
+  "pan": 0.0,
+  "clean": 0.9667,
+  "blocked": {
+   "axial_yoke": 0.03333
+  }
+ },
+ "mirror_in_the_way": {
+  "el": 90.0,
+  "pan": 0.0,
+  "clean": 0.7833,
+  "blocked": {
+   "axial_mirror": 0.01667,
+   "axial_tray": 0.2
+  }
+ },
+ "swept_mm": {
+  "mirror": 53.68,
+  "yoke": 57.8
+ },
+ "turning": {
+  "grams": 155.6,
+  "kg_m2": 0.0002696,
+  "off_mm": 17.02
+ },
+ "tilting": {
+  "grams": 47.16,
+  "arm_mm": 21.5,
+  "torque": 0.009948
+ },
+ "on_the_fins": {
+  "grams": 423.3,
+  "height_mm": 64.56
+ },
+ "difference": {
+  "crown_g": -115.0,
+  "puck_g": 123.4
+ },
+ "shakes_hz": {
+  "sway": 30.1,
+  "twist": 33.55
+ }
+}

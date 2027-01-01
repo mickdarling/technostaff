@@ -6,6 +6,7 @@ void program_start(program_t *p) {
     board_init();
     ilk_defaults(&cfg);
     cfg.mirror_axes = board_mirror_axes();
+    cfg.aim_mode = board_aim_mode();
     ilk_init(&p->fsm, &cfg, board_seed(), board_was_cut());
 }
 
@@ -14,7 +15,7 @@ void program_tick(program_t *p, uint32_t now) {
 
     board_read(&p->in);
     p->in.now_ms = now;
-    p->in.beat_new = p->in.node_new = p->in.mirror_new = 0;
+    p->in.beat_new = p->in.node_new = p->in.mirror_new = p->in.aim_new = 0;
     /* No more bytes than can arrive in the time, so that a noisy line cannot hold up the loop. */
     for (int i = 0; i < 64 && board_link_byte(&byte); i++)
         if (link_take(&p->computer, byte) == LINK_BEAT) link_read_beat(&p->computer, &p->in);
@@ -22,6 +23,7 @@ void program_tick(program_t *p, uint32_t now) {
         int kind = link_take(&p->ring, byte);
         if (kind == LINK_NODE) link_read_node(&p->ring, &p->in);
         if (kind == LINK_MIRROR) link_read_mirror(&p->ring, &p->in);
+        if (kind == LINK_HAND) link_read_hand(&p->ring, &p->in);
     }
 
     ilk_step(&p->fsm, &p->in, &p->out);

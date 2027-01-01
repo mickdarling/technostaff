@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Three ways to let the light out along the staff</title><desc>Sections to one scale: a mirror that swings away, a periscope round a solid middle, and optics that steer the light about the axis.</desc>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Only an open middle lets the whole picture out of a crown 150 mm across</text>
+<text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Sections to one scale. Blue: light that gets out. Grey, dashed: light that hits something.</text>
+<text x="24.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">A. Hole and flip mirror</text>
+<path d="M109.4 364.6L121.9 364.6L121.9 186.4L109.4 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M111.2 460.2L118.9 460.2L118.9 358.7L111.2 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M153.7 338.7L133.1 349.9L122.4 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M104.3 221.8L112.3 221.8L112.3 205.3L104.3 205.3Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M101.8 221.2L103.3 221.2L103.3 186.4L101.8 186.4Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M83.5 186.4L132.4 186.4L132.4 182.9L83.5 182.9Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M83.5 165.2L128.7 165.2L128.7 161.7L83.5 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M83.5 182.9L87.0 182.9L87.0 165.2L83.5 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M222.1 364.6L234.6 364.6L234.6 186.4L222.1 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M225.1 460.2L232.8 460.2L232.8 358.7L225.1 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M190.3 338.7L210.9 349.9L221.6 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M231.7 221.8L239.7 221.8L239.7 205.3L231.7 205.3Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M240.7 221.2L242.2 221.2L242.2 186.4L240.7 186.4Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M211.6 186.4L260.5 186.4L260.5 182.9L211.6 182.9Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M215.3 165.2L260.5 165.2L260.5 161.7L215.3 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M257.0 182.9L260.5 182.9L260.5 165.2L257.0 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M135.4 414.2L208.6 414.2L208.6 354.0L135.4 354.0Z" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M69.5 186.4L83.5 186.4L83.5 165.2L69.5 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M72.9 195.6L120.1 195.6L120.1 175.8L72.9 175.8Z" fill="#b9b9b5" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M88.1 211.9L104.6 211.9L104.6 205.8L88.1 205.8Z" fill="#b9b9b5" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M223.9 161.7L240.4 161.7L240.4 132.2L223.9 132.2Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L122.1 120.4L221.9 120.4Z" fill="#b6d5f8" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.55"/>
+<path d="M172.0 365.8L122.1 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L134.5 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L147.0 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L159.5 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L172.0 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L184.5 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L197.0 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L209.5 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M172.0 365.8L221.9 120.4" fill="none" stroke="#257de0" stroke-width="1.1" stroke-linejoin="round" opacity="1.0"/>
+<path d="M162.0 334.8L144.0 250.4L136.4 252.0L154.3 336.4Z" fill="#4a4a48" stroke="#191919" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M162.0 334.8L144.0 250.4" fill="none" stroke="#00b894" stroke-width="3.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="352.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">B. Periscope round a solid middle</text>
+<path d="M437.4 364.6L449.9 364.6L449.9 186.4L437.4 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M439.2 460.2L446.9 460.2L446.9 358.7L439.2 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M481.7 338.7L461.1 349.9L450.4 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M550.1 364.6L562.6 364.6L562.6 186.4L550.1 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M553.1 460.2L560.8 460.2L560.8 358.7L553.1 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M518.3 338.7L538.9 349.9L549.6 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M463.4 414.2L536.6 414.2L536.6 354.0L463.4 354.0Z" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M471.7 226.6L528.3 226.6L528.3 161.7L471.7 161.7Z" fill="#b9b9b5" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M411.5 200.6L415.0 200.6L415.0 161.7L411.5 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M585.0 200.6L588.5 200.6L588.5 161.7L585.0 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M485.0 310.0L515.0 280.0" fill="none" stroke="#00b894" stroke-width="3.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M510.5 316.9L554.4 273.1" fill="none" stroke="#00b894" stroke-width="3.0" stroke-linejoin="round" opacity="1.0"/>
+<path d="M500.0 365.8L488.0 307.0L515.0 312.5L497.5 226.6" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M500.0 365.8L490.6 304.4L518.8 308.7L506.3 226.6" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M500.0 365.8L493.5 301.5L522.9 304.5L515.0 226.6" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M500.0 365.8L496.6 298.4L527.5 300.0L523.7 226.6" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M500.0 365.8L500.0 295.0L532.5 295.0L532.5 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M500.0 365.8L503.8 291.2L538.0 289.5L546.6 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M500.0 365.8L508.0 287.0L544.1 283.3L560.7 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M500.0 365.8L512.7 282.3L551.0 276.4L574.9 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M500.0 365.8L518.1 276.9L558.8 268.6L589.0 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<text x="500.0" y="195.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">motor</text>
+<text x="680.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">C. Steering at the scanner, by 15°</text>
+<path d="M765.4 364.6L777.9 364.6L777.9 186.4L765.4 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M767.2 460.2L774.9 460.2L774.9 358.7L767.2 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M809.7 338.7L789.1 349.9L778.4 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M760.3 221.8L768.3 221.8L768.3 205.3L760.3 205.3Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M757.8 221.2L759.3 221.2L759.3 186.4L757.8 186.4Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M739.5 186.4L788.4 186.4L788.4 182.9L739.5 182.9Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M739.5 165.2L784.7 165.2L784.7 161.7L739.5 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M739.5 182.9L743.0 182.9L743.0 165.2L739.5 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M878.1 364.6L890.6 364.6L890.6 186.4L878.1 186.4Z" fill="#efefec" stroke="#d9d9d5" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M881.1 460.2L888.8 460.2L888.8 358.7L881.1 358.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M846.3 338.7L866.9 349.9L877.6 355.4" fill="none" stroke="#191919" stroke-width="2.4" stroke-linejoin="round" opacity="1.0"/>
+<path d="M887.7 221.8L895.7 221.8L895.7 205.3L887.7 205.3Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M896.7 221.2L898.2 221.2L898.2 186.4L896.7 186.4Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M867.6 186.4L916.5 186.4L916.5 182.9L867.6 182.9Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M871.3 165.2L916.5 165.2L916.5 161.7L871.3 161.7Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M913.0 182.9L916.5 182.9L916.5 165.2L913.0 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M791.4 414.2L864.6 414.2L864.6 354.0L791.4 354.0Z" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M725.5 186.4L739.5 186.4L739.5 165.2L725.5 165.2Z" fill="#cfcfcb" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M728.9 195.6L776.1 195.6L776.1 175.8L728.9 175.8Z" fill="#b9b9b5" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M744.1 211.9L760.6 211.9L760.6 205.8L744.1 205.8Z" fill="#b9b9b5" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M879.9 161.7L896.4 161.7L896.4 132.2L879.9 132.2Z" fill="#4a4a48" stroke="#9a9a9a" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M828.0 365.8L843.0 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M828.0 365.8L855.2 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M828.0 365.8L867.7 120.4" fill="none" stroke="#257de0" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
+<path d="M828.0 365.8L866.4 186.4" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M828.0 365.8L876.1 186.4" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M828.0 365.8L886.0 186.4" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M828.0 365.8L896.2 186.4" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M828.0 365.8L891.1 221.8" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M828.0 365.8L899.8 221.8" fill="none" stroke="#8d8d8a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0" stroke-dasharray="4 3"/>
+<path d="M818.0 334.8L800.0 250.4L792.4 252.0L810.3 336.4Z" fill="#4a4a48" stroke="#191919" stroke-width="0.8" stroke-linejoin="round" opacity="1.0"/>
+<path d="M818.0 334.8L800.0 250.4" fill="none" stroke="#00b894" stroke-width="3.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="24.0" y="486.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">99% of the light, no extra glass</text>
+<text x="24.0" y="505.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">The mirror&#x27;s own tilt motor moves it</text>
+<text x="24.0" y="524.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Motors and cable go round the hole</text>
+<text x="352.0" y="486.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">61% of the light in a 150 mm crown</text>
+<text x="352.0" y="505.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">All of it needs a crown 315 mm wide</text>
+<text x="352.0" y="524.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Two mirrors, and one more thing to move away</text>
+<text x="680.0" y="486.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">63% of the light in the short direction</text>
+<text x="680.0" y="505.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">A prism pair on top: 143 mm, 1.6 kg</text>
+<text x="680.0" y="524.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Half the picture&#x27;s width can move by 10°, for free</text>
+</svg>

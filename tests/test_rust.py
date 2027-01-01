@@ -92,17 +92,20 @@ def replay():
 
 
 def test_rust_agrees_with_the_board_through_random_trouble(replay):
-    """Five seconds each of eight staffs to which anything may happen, one number after the other."""
-    states, faults = set(), set()
-    for seed in range(8):
-        steps = golden.wild(seed, 5000)
+    """Eight seconds each of twelve staffs to which anything may happen, one number after the other. Half of them are
+    held in somebody's hands."""
+    states, faults, lit = set(), set(), 0
+    for seed in range(12):
+        steps = golden.wild(seed, 8000)
         start, _ = next(steps)
         given, wanted = zip(*steps)
-        send = struct.pack("<7I", *start) + b"".join(struct.pack("<46I", *(v & 0xffffffff for v in w)) for w in given)
+        send = struct.pack("<9I", *start) + b"".join(struct.pack("<50I", *(v & 0xffffffff for v in w)) for w in given)
         got = subprocess.run([replay], input=send, capture_output=True, check=True).stdout
         assert len(got) == 44 * len(wanted)
         for step, (have, want) in enumerate(zip(struct.iter_unpack("<11I", got), wanted)):
             assert list(have) == want, f"seed {seed}, step {step}"
         states |= {w[5] for w in wanted}
         faults |= {w[6] for w in wanted}
-    assert states >= set(range(9)) - {2} and len(faults) >= 8, "boring runs: only proving the cover may be missing"
+        lit += sum(w[5] == 5 for w in wanted)
+    assert states >= set(range(9)) - {2}, "only proving the cover may be missing"
+    assert len(faults) >= 10 and lit > 15_000, "boring runs"

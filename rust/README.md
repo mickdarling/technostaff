@@ -32,13 +32,13 @@
 
 | What | Compared with | How much |
 |---|---|---|
-| Interlock | The board's own C | 57 situations, over 30,000 steps of a millisecond, 11 outputs each. Every fault but `CORRUPT` happens |
+| Interlock | The board's own C | 91 situations, over 50,000 steps of a millisecond, 11 outputs each. Every fault but `CORRUPT` happens |
 | Which way is up | The same | 900 readings of the motion sensor, also wild ones |
 | Serial line | Python and the heartbeat program in C | 40 damaged streams, 40 status messages, 40 answers |
 | Heat, battery and dock | Python | Hours of use, at the docking and lifting ten looks a second |
 | Permit | Python | All 48 combinations. One of them allows light |
 
-Then [`test_rust.py`](../tests/test_rust.py) lets anything happen at any time: six staffs, 5,000 steps each, and both programs have to agree after each step.
+Then [`test_rust.py`](../tests/test_rust.py) lets anything happen at any time: twelve staffs, 8,000 steps each, every second one of them in somebody's hands. Both programs have to agree after each step.
 
 ## Run it
 

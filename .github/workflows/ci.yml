@@ -79,6 +79,7 @@ jobs:
           --ignore=tests/test_cad_step.py
           --ignore=tests/test_cad_spine.py
           --ignore=tests/test_cad_open_crown.py
+          --ignore=tests/test_cad_axial.py
           --ignore=tests/test_cad_wiring.py
           --ignore=tests/test_bom.py
           --ignore=tests/test_balance.py
@@ -157,6 +158,8 @@ jobs:
             files: tests/test_cad_spine.py tests/test_cad_wiring.py
           - part: Open crown
             files: tests/test_cad_open_crown.py
+          - part: Flashlight crown
+            files: tests/test_cad_axial.py
           - part: Legless layout and balance
             files: tests/test_cad_legless.py tests/test_balance.py
           - part: Exact files for machine shops

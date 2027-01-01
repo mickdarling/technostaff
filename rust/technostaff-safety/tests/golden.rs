@@ -104,12 +104,12 @@ impl<'a> Changes<'a> {
 #[derive(Clone)]
 struct Board {
     lock: Interlock,
-    fed: [u32; 46],
+    fed: [u32; 50],
     said: [u32; 11],
 }
 
 /// What is true for one step only: a new reading, or a new message.
-const ONCE: [usize; 5] = [14, 21, 29, 34, 41];
+const ONCE: [usize; 6] = [14, 21, 29, 34, 41, 46];
 
 #[test]
 fn the_interlock_does_what_the_boards_program_does() {
@@ -127,7 +127,7 @@ fn the_interlock_does_what_the_boards_program_does() {
                     assert!(set.set(key, bits(value)), "{name}: {key}");
                 }
                 let lock = Interlock::new(set, bits(&run["seed"]), run["cut"].as_bool().unwrap());
-                Board { lock, fed: [0; 46], said: [0; 11] }
+                Board { lock, fed: [0; 50], said: [0; 11] }
             }
         };
         let (mut given, mut wanted) = (Changes::new(&run["in"]), Changes::new(&run["out"]));
@@ -200,7 +200,8 @@ fn a_status_message_reads_the_same() {
         let words = ["state", "fault", "hold"].map(|key| text(&want[key]));
         assert_eq!([s.state.name(), s.fault.name(), s.hold.name()], words);
         assert_eq!([s.pins.key_run(), s.pins.key_arm(), s.pins.docked()], on(&want["pins"]).as_slice());
-        assert_eq!([s.solid, s.pump, s.light_ok, s.sys_hold, s.waiting], on(&want["outs"]).as_slice());
+        let outs = [s.solid, s.pump, s.light_ok, s.sys_hold, s.waiting, s.stowed, s.gripped];
+        assert_eq!(outs, on(&want["outs"]).as_slice());
         assert_eq!([s.proved_cover, s.proved_stop], on(&want["proved"]).as_slice());
         let numbers: [i64; 11] = [
             s.release_ms.into(),

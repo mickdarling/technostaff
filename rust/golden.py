@@ -49,8 +49,9 @@ def _names(kind: type[ct.Structure]) -> Iterator[tuple[str, bool]]:
 WORDS = [n for n, _ in _names(firmware.Inputs)]
 SIGNED = [s for _, s in _names(firmware.Inputs)]
 AT = {name: k for k, name in enumerate(WORDS)}
-ONCE = [AT[n] for n in ("motion_new", "power_new", "beat_new", "node_new", "mirror_new")]  # true for one step only
+ONCE = [AT[n] for n in ("motion_new", "power_new", "beat_new", "node_new", "mirror_new", "aim_new")]  # for one step
 COUNT = 1 / 0.0175  # of the gyroscope, in one degree a second
+HELD, STOWED = firmware.GRIP_A | firmware.GRIP_B, firmware.STOW_A | firmware.STOW_B
 
 
 class Staff:
@@ -65,6 +66,7 @@ class Staff:
         self.key = "off"
         self.rate = self.lean = 0.0  # degrees a second and degrees
         self.push = (0.0, 0.0, 0.0)  # g
+        self.off = 40  # counts: what the gyroscope says about x when nothing turns
         self.quiet: set[str] = set()
         self.frozen = self.wrong = False
         self.mask_stops = False
@@ -78,6 +80,10 @@ class Staff:
         self.window = (0, 300)
         self.glass = [0, 0]
         self.beyond = 0
+        self.aimed = bool(settings.get("aim_mode"))  # a staff that may be held level
+        self.grip, self.rest = 0, STOWED
+        self.ahead: int | None = 2500
+        self.flags = firmware.BEAT_STRAIGHT if self.aimed else 0
         self.begin()
 
     def begin(self) -> None:
@@ -121,7 +127,7 @@ class Staff:
         if t % 5 == 0 and "motion" not in self.quiet:
             shake = 0 if self.frozen else t // 5 % 7
             up = (0.0, math.sin(math.radians(self.lean)), math.cos(math.radians(self.lean)))
-            w |= {"motion_new": 1, "gx": round(self.rate * COUNT) + 40 - shake, "gy": 30, "gz": -25}
+            w |= {"motion_new": 1, "gx": round(self.rate * COUNT) + self.off - shake, "gy": 30, "gz": -25}
             w |= {n: round(4096 * (u + p)) + shake for n, u, p in zip(("ax", "ay", "az"), up, self.push)}
         if t % 10 == 3 and "power" not in self.quiet:
             w |= {"power_new": 1, "pack_mv": 15_000, "switch_mv": 15_000 * switched, "laser_mv": 15_000 * lit,
@@ -145,6 +151,9 @@ class Staff:
                 self.glass = [swing + self.beyond + t % 7, swing + t % 5]
             w |= {"mirror_new": 1, "mirror_good": 3, "mirror_count": t & 0xff}
             w |= {f"mirror_turn{k}": a & 0xffff for k, a in enumerate(self.glass)}
+        if self.aimed and t % 10 == 7 and "aim" not in self.quiet:
+            w |= {"aim_new": 1, "aim_count": t // 10 & 0xff, "aim_mm": self.ahead or 0,
+                  "aim_bits": self.grip | self.rest | (0 if self.ahead is None else firmware.AHEAD)}
         w |= self.patch
         return [int(w[n]) for n in WORDS]
 
@@ -375,6 +384,109 @@ STEERED = {
 }
 
 
+def _level(s: Staff) -> None:
+    """Somebody takes the lit staff out of its dock and lowers it until it is level, in a second and a half."""
+    s.grip = HELD
+    s.tick(350)
+    s.rate = 60.0
+    s.tick(1500)
+    s.rate = 0.0
+    s.tick(60)
+
+
+def _hand_opens(ms: int):
+    """And closes again after so long."""
+    def go(s: Staff) -> None:
+        s.grip = 0
+        s.tick(ms)
+        s.grip = HELD
+        s.tick(900)
+    return go
+
+
+def _raised_without_a_hand(s: Staff) -> None:
+    """Held, let go while it stands, and then it leans: the leave is gone."""
+    s.grip = HELD
+    s.tick(400)
+    s.grip = 0
+    s.tick(50)
+    s.rate = 60.0
+    s.tick(300)
+
+
+def _leans_twice(s: Staff) -> None:
+    """Held beyond the limit, let go within it, and beyond it again a moment later: that first leave is gone."""
+    s.grip = HELD
+    s.tick(350)
+    for rate, ms in ((60.0, 240), (-60.0, 70)):
+        s.rate = rate
+        s.tick(ms)
+    s.grip, s.rate = 0, 60.0
+    s.tick(300)
+
+
+def _taped_down(s: Staff) -> None:
+    s.rate = 40.0
+    s.tick(500)
+
+
+def _taped_badly(s: Staff) -> None:
+    """One contact opens for a moment. That is not a hand that lets go."""
+    s.grip = firmware.GRIP_B
+    s.tick(60)
+    s.grip = HELD
+    s.tick(400)
+    _taped_down(s)
+
+
+def _swings(s: Staff) -> None:
+    """Just within the limit, and then just beyond it. Between the two lies what the gyroscope's zero is off."""
+    s.rate = -88.0
+    s.tick(300)
+    s.rate = -93.0
+    s.tick(100)
+
+
+def _rolls(s: Staff) -> None:
+    """A fast turn about its own axis does not move the light."""
+    s.patch = {"gz": 9000}
+    s.tick(200)
+
+
+HANDS = {
+    "held level": _only(300),
+    "the hand opens for a moment": _hand_opens(120),
+    "the hand stays open": _only(1200, grip=0),
+    "falls out of the hands": _only(80, push=(0.0, -0.9, 0.0)),
+    "loses a quarter of its weight": _only(120, push=(0.0, -0.25, 0.0)),
+    "loses a third of its weight": _only(120, push=(0.0, -0.33, 0.0)),
+    "swings": _swings,
+    "rolls about its own axis": _rolls,
+    "points at the floor": _only(900, rate=60.0),
+    "gyroscope and weight disagree": _only(700, patch={"ax": 2600, "ay": 3200}),
+    "gyroscope and weight say the opposite": _only(700, patch={"ay": -4090}),
+    "one contact sticks": _only(160, grip=firmware.GRIP_A),
+    "the other contact sticks": _only(160, grip=firmware.GRIP_B),
+    "one contact is late": _cut(90, grip=firmware.GRIP_A),
+    "the mirror leaves its rest": _only(40, rest=firmware.STOW_A),
+    "the mirror leaves its rest in the dark": _only(60, rest=0, flags=firmware.BEAT_STRAIGHT | firmware.BEAT_DARK),
+    "masks for the walls": _only(40, flags=0),
+    "switch and mirror silent": _only(90, quiet={"aim"}),
+    "switch and mirror say the same for ever": _only(90, patch={"aim_count": 77}),
+    "somebody ahead": _only(60, ahead=590),
+    "somebody ahead, as near as allowed": _only(60, ahead=600),
+    "somebody beside it": _only(60, mm=300),
+    "nothing heard from ahead": _only(2100, ahead=None),
+}
+
+STANDS = {
+    "leaves the dock without a hand": _taped_down,
+    "let go before it leans": _raised_without_a_hand,
+    "let go between two leans": _leans_twice,
+    "stands, and the switch is closed": _only(200, grip=HELD),
+}
+
+
 def balance() -> list[list[int]]:
     """Readings of the motion sensor, and which way the board then thinks is up: ms since the last, six numbers, three
     numbers. The board keeps that to itself, so its memory is searched for what the first reading has to give."""
@@ -400,6 +512,12 @@ def balance() -> list[list[int]]:
         if k % 300 > 280:
             turning[k % 3] = rng.choice((-40_000, 40_000))
     return rows
+
+
+def _plain(flags: int) -> Staff:
+    s = Staff()
+    s.flags, s.key = flags, "run"
+    return s.tick(300)
 
 
 def interlock() -> dict:
@@ -430,6 +548,35 @@ def interlock() -> dict:
     loose.tick(420)
     loose.key = "arm"
     runs.append(loose.tick(steered.t - 420).run("a window too wide to prove that the glass turns"))
+    stands = Staff(aim_mode=1, regrip_ms=700)
+    stands.key = "run"
+    stands.tick(420)
+    stands.key = "arm"
+    branch(stands.until("lit").tick(40), "lit, and may be held level", STANDS)
+    level = stands.fork()
+    _level(level)
+    assert level.lock.state == "lit", f"{level.lock.state}, {level.lock.fault}, {level.lock.hold}"
+    runs.append(level.run("taken into the hands", "lit, and may be held level"))
+    for twig, go in HANDS.items():
+        s = level.fork()
+        go(s)
+        runs.append(s.run(twig, "taken into the hands"))
+    for name, open_ms, go in (("the switch is taped down", 0, _taped_down),
+                              ("taped down, and not well", 0, _taped_badly),
+                              ("taped down just before the key is turned", 380, _taped_down)):
+        taped = Staff(aim_mode=1)
+        taped.key = "run"
+        taped.tick(open_ms).grip = HELD
+        taped.tick(420 - open_ms).key = "arm"
+        go(taped.until("lit").tick(40))
+        runs.append(taped.run(name))
+    off = Staff(aim_mode=1)  # 3.5 degrees a second: that much faster the turn seems to be
+    off.off, off.key = -200, "run"
+    off.tick(420).key = "arm"
+    _level(off.until("lit").tick(40))
+    off.rate = -88.0
+    runs.append(off.tick(300).run("a gyroscope that is off, and a turn just within the limit"))
+    runs.append(_plain(firmware.BEAT_STRAIGHT).run("masks for straight ahead, and a staff that cannot do it"))
     for name, made, key in (("settings outside their limits", Staff(heartbeat_ms=99), "run"),
                             ("only reset", Staff(cut=False, seed=0), "run"), ("key never turned", Staff(), "off")):
         made.key = key
@@ -452,38 +599,59 @@ SWITCHES = ("frozen", "wrong", "mask_stops", "relay_sticks", "switch_sticks", "r
 
 
 def wild(seed: int, steps: int) -> Iterator[tuple[list[int], list[int]]]:
-    """A staff to which anything may happen at any time: inputs and outputs of every step."""
+    """A staff to which anything may happen at any time: inputs and outputs of every step. Every second one is taken
+    out of its dock and held level."""
     rng = random.Random(seed)
     s = Staff(cut=seed % 2 == 0, seed=rng.randrange(65536), start=rng.randrange(2 ** 32), halt_ms=2000, boot_ms=1000,
-              arm_wait_ms=3000, hold_max_ms=1000, mirror_axes=seed % 3)
-    yield [s.head["seed"], s.head["cut"], 2000, 1000, 3000, 1000, seed % 3], []
-    s.key, left = "run", 0
-    for n in range(steps):
+              arm_wait_ms=3000, hold_max_ms=1000, mirror_axes=seed // 2 % 3, aim_mode=seed % 2, regrip_ms=400)
+    yield [s.head["seed"], s.head["cut"], 2000, 1000, 3000, 1000, seed // 2 % 3, seed % 2, 400], []
+    usual, left, rested, taken = s.flags, 0, 0, 0
+    s.key = "run"
+    for _ in range(steps):
+        lit = s.lock.state == "lit"
         if left:
             left -= 1
             if not left:  # everything is well again
                 s.patch, s.quiet, s.push = {}, set(), (0.0, 0.0, 0.0)
-                s.flags, s.mm, s.rate, s.lean, s.beyond = 0, 2500, 0.0, 0.0, 0
+                s.flags, s.mm, s.rate, s.beyond = usual, 2500, 0.0, 0
+                s.rest, s.ahead = STOWED, 2500
                 s.frozen = s.wrong = s.mask_stops = s.relay_sticks = s.switch_sticks = s.relay_dead = False
-        elif rng.random() < 0.002:
-            left = rng.choice((1, 2, 30, 200, 1200))
-            what = rng.randrange(9)
+                taken = taken if s.lock.state in ("lit", "warm", "hold") else 0
+                s.grip, s.lean = (HELD, 90.0) if taken else (0, 0.0)
+        elif 0 < taken < 1900:  # on its way into the hands
+            taken += 1
+            s.rate = 60.0 if 350 < taken <= 1850 else 0.0
+        elif s.aimed and lit and not taken and rng.random() < 0.01:
+            s.grip, taken = HELD, 1
+        elif rng.random() < (0.01 if lit else 0.0005):
+            left = rng.choice((1, 2, 30, 200, 600))
+            what = rng.randrange(9 + 5 * bool(taken))
             if what < 3:
                 s.patch = {rng.choice(WORDS[1:]): rng.choice((0, 1, rng.randrange(20_000), rng.randrange(2 ** 31)))}
             elif what == 3:
-                s.quiet = {rng.choice(("motion", "power", "beat", "node", "mirror"))}
-            elif what == 4:
+                s.quiet = {rng.choice(("motion", "power", "beat", "node", "mirror", "aim"))}
+            elif what in (4, 9):
                 s.rate, s.push = rng.uniform(-150, 150), (rng.uniform(-1, 1), 0.0, rng.uniform(-1, 1))
             elif what == 5:
-                s.flags, s.mm, s.beyond = rng.randrange(3), rng.choice((300, 2500)), rng.choice((0, 2000))
+                s.flags, s.mm, s.beyond = rng.randrange(8), rng.choice((300, 2500)), rng.choice((0, 2000))
             elif what == 6:
                 setattr(s, rng.choice(SWITCHES), True)
             elif what == 7:
                 s.hop = rng.randrange(1, 40)
-            else:
+            elif what == 8:
                 s.key = rng.choice(("off", "run"))
-        if not left and n % 1600 in (0, 250):
-            s.key = "run" if n % 1600 == 0 else "arm"
+            elif what == 10:
+                s.rate, s.push = rng.uniform(-100, 100), (0.0, rng.uniform(-0.4, 0.4), 0.0)
+            else:
+                s.grip, s.rest = rng.choice((0, 0, 1, 2, HELD)), rng.choice((STOWED, STOWED, 4, 0))
+                s.ahead = rng.choice((None, 300, 2500))
+        if not left:  # somebody turns the key, and turns it back if that leads to nothing
+            rested = 0 if lit else rested + 1
+            s.key = "arm" if lit or rested > 260 else "run"
+            if rested > 3000 or (rested > 300 and s.lock.state == "fault"):
+                rested = 0
+            if s.lock.state == "fault" and taken:  # and the staff goes back into its dock
+                s.grip, s.rate, s.lean, taken = 0, 0.0, 0.0, 0
         s.tick()
         yield s.was_in, s.was_out
 
@@ -514,7 +682,7 @@ def lines() -> dict:
     statuses = []
     for _ in range(40):
         head = [rng.randrange(65536), rng.randrange(states), rng.randrange(faults), rng.randrange(holds),
-                rng.randrange(256), rng.randrange(32), rng.randrange(4), rng.randrange(256), rng.randrange(7)]
+                rng.randrange(256), rng.randrange(128), rng.randrange(4), rng.randrange(256), rng.randrange(7)]
         tail = [rng.randrange(65536), rng.randrange(-32768, 32768), rng.randrange(65536), rng.randrange(65536),
                 rng.randrange(-32768, 32768), rng.choice((-32768, rng.randrange(-400, 900))),
                 rng.choice((-32768, rng.randrange(-400, 900))), *(rng.randrange(65536) for _ in range(4))]

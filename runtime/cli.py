@@ -11,6 +11,7 @@
     tilt-encoder    programs the REAL angle sensor of the tilt axis, before it is built in
     mirror-watch    breaks a steered mirror in every way, and times the interlock
     lean-watch      lets the staff fall, and bumps into it, and looks at what the interlock does
+    flashlight-watch  aims a staff that is held level, and drops it, and looks at what the interlock does
     picture         draws what the simulated staff projects, on this computer's graphics card, into a PNG file
 
 ``watch-board``, ``steer`` and ``tilt-encoder`` are the only commands that talk to hardware. All the rest use the
@@ -287,6 +288,14 @@ def lean_watch(args: argparse.Namespace) -> int:
     return 0 if (bool(cuts) and cuts[0].right if args.falls else not cuts) else 1
 
 
+def flashlight_watch(args: argparse.Namespace) -> int:
+    from . import flashlight_watch as watch
+
+    outcomes = watch.watch(seed=args.seed)
+    print("\n".join(watch.report(outcomes)))
+    return 0 if all(o.right for o in outcomes) else 1
+
+
 def mirror_watch(args: argparse.Namespace) -> int:
     from . import mirror_watch as watch
     print("\n".join(watch.report(args.tries)))
@@ -353,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--log", type=Path, metavar="FILE", help="play a recording of a real motion sensor (CSV)")
     p.add_argument("--falls", action="store_true", help="the recording is of a fall: the light has to go out")
     p.set_defaults(do=lean_watch)
+    p = sub.add_parser("flashlight-watch", help="hold the staff level, aim it, drop it, and look at the interlock")
+    p.set_defaults(do=flashlight_watch)
     p = sub.add_parser("picture", help="draw what the simulated staff projects, into a PNG file")
     p.add_argument("--seconds", type=float, default=1.0, help="how long after the light comes on")
     p.add_argument("--detail", type=int, choices=(1, 2), default=1, help="2 draws the scene at half the detail")

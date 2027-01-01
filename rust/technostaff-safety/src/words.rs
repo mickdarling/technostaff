@@ -71,6 +71,8 @@ words! {
         Asked = "asked",
         /// A steered mirror has not been seen to turn yet, or may turn too far for any face mask.
         Mirror = "mirror",
+        /// The staff leans, and nobody holds the grip switch.
+        Grip = "grip",
         /// All clear, but not yet for long enough.
         Settling = "settling",
     }
@@ -169,6 +171,10 @@ faults! {
     Mirror "MIRROR" 3 Key "steered mirror outside the angles its face mask was made for";
     MirrorSilent "MIRROR_SILENT" 8 Key "the mirror's own angle sensors silent";
     MirrorFrozen "MIRROR_FROZEN" 502 Key "the mirror's own angle sensors frozen";
+    Swing "SWING" 42 Key "staff held level, and turning too fast";
+    Grip "GRIP" 113 Key "the two contacts of the grip switch disagree";
+    Aim "AIM" 13 Key "crown mirror not where the computer's face masks expect it";
+    AimSilent "AIM_SILENT" 62 Key "grip switch and the mirror's resting place silent";
 }
 
 macro_rules! settings {
@@ -246,4 +252,13 @@ settings! {
     mirror_lead_ms 0 4 5 "how far ahead the glass's turning is followed";
     mirror_wide 182 4551 6372 "the most the computer may allow the glass to either side; 182 is one degree";
     mirror_swing 546 1092 3640 "how far each axis has to turn in the dark before the laser starts";
+    aim_mode 0 0 1 "1 for a staff that may be held level and shine straight ahead";
+    aim_ms 20 60 100 "silence allowed from the grip switch and the mirror's resting place";
+    grip_ms 200 300 2000 "how long the grip switch has to be held before the staff may lean";
+    regrip_ms 0 10000 30000 "how long a level staff may wait in the dark for the grip switch";
+    dip_sin2_ppm 0 250000 500000 "sine squared of how far below level it may point, 30 degrees, in millionths";
+    swing_counts 2857 5143 6857 "fastest turn while it leans, 90 degrees a second";
+    swing_ms 10 30 100 "how long that has to last";
+    weight_counts 2048 2867 3482 "acceleration below this, while it leans, is a fall; 4096 is 1 g";
+    weight_ms 20 40 80 "how long that fall has to last";
 }

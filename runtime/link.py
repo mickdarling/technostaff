@@ -15,8 +15,9 @@ from . import firmware
 BAUD = 230_400
 START, LONGEST = 0xA5, 32
 BEAT, STATUS, NODE, RING, MOTION, LAMP, MIRROR, FELT = 0x10, 0x20, 0x30, 0x31, 0x40, 0x50, 0x60, 0x70
+HAND = 0x61
 PINS = ("key_run", "key_arm", "stop1_ok", "stop2_ok", "cover_ok", "filter_ok", "relay_open", "docked")
-OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting")
+OUTS = ("solid", "pump", "light_ok", "sys_hold", "waiting", "stowed", "gripped")
 
 
 def crc16(data: bytes) -> int:
@@ -143,11 +144,13 @@ def window_counts(window: Window) -> tuple[int, ...]:
 
 
 def heartbeat(number: int, challenge: int, mask_number: int, mask_age_s: float, dark: bool = False,
-              halted: bool = False, window: Window | None = None) -> bytes:
+              halted: bool = False, window: Window | None = None, straight: bool = False) -> bytes:
     """``mask_number`` counts face masks, so only a running mask program can answer the board's challenge.
 
-    ``window``: only for a projector behind a steered mirror, and then always. See mapping/mirror_window.py."""
-    flags = (firmware.BEAT_DARK if dark else 0) | (firmware.BEAT_HALTED if halted else 0)
+    ``window``: only for a projector behind a steered mirror, and then always. See mapping/mirror_window.py.
+    ``straight``: the face masks are for light that goes straight out of the top. See docs/AXIAL_FLASHLIGHT_MODE.md."""
+    flags = ((firmware.BEAT_DARK if dark else 0) | (firmware.BEAT_HALTED if halted else 0)
+             | (firmware.BEAT_STRAIGHT if straight else 0))
     mask_number &= 0xFFFF
     age = min(65535, max(0, round(mask_age_s * 1000)))
     body = struct.pack("<BBHHH", number & 0xFF, flags, firmware.answer(challenge, mask_number), mask_number, age)
@@ -158,6 +161,15 @@ def mirror(number: int, turn: Sequence[float], good: int = 3) -> bytes:
     """What the sensors on the glass itself tell the interlock board, a thousand times a second. ``good`` has a bit for
     each axis whose sensor answered without an error."""
     return frame(MIRROR, struct.pack("<BBHH", number & 0xFF, good, *(round(a * COUNT) & 0xFFFF for a in turn)))
+
+
+def hand(number: int, grip: Sequence[bool], stowed: Sequence[bool], ahead_m: float | None) -> bytes:
+    """A staff that may be held level says a hundred times a second: the two contacts of its grip switch, the two
+    sensors that find the mirror in its resting place, and how far away the nearest thing straight ahead is."""
+    bits = sum(bit for bit, on in zip((firmware.GRIP_A, firmware.GRIP_B, firmware.STOW_A, firmware.STOW_B),
+                                      (*grip, *stowed), strict=True) if on)
+    far = 0 if ahead_m is None else min(65535, round(ahead_m * 1000))
+    return frame(HAND, struct.pack("<BBH", number & 0xFF, bits | (0 if ahead_m is None else firmware.AHEAD), far))
 
 
 def distances(number: int, sensors: int, nearest_m: float) -> bytes:

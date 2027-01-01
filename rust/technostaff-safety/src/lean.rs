@@ -156,6 +156,30 @@ impl Balance {
         self.heard.is_some() && beyond(self.felt, cos2_ppm)
     }
 
+    /// Does it point further below level than the angle with that sine squared?
+    #[must_use]
+    pub fn dips(&self, sin2_ppm: u32) -> bool {
+        let near = self.up.map(|x| x / 256);
+        let long = i64::from(near[2]);
+        near[2] < 0 && long * long * 1_000_000 > square(near) * i64::from(sin2_ppm)
+    }
+
+    /// Does it turn faster than this? Turning about its own axis does not count: the light stays where it is.
+    #[must_use]
+    pub fn swings(&self, counts: u32) -> bool {
+        let of = |i: usize| i64::from(self.last.turning[i] - self.zero[i] / 65536);
+        of(0) * of(0) + of(1) * of(1) > i64::from(counts) * i64::from(counts)
+    }
+
+    /// Do the gyroscope's up and the felt weight point further apart than the angle with that cosine squared?
+    #[must_use]
+    pub fn torn(&self, cos2_ppm: u32) -> bool {
+        // In 1,024ths, so that the squares fit.
+        let (up, felt) = (self.up.map(|x| x / 16384), self.felt.map(|x| x / 16384));
+        let dot: i64 = up.iter().zip(felt).map(|(&a, b)| i64::from(a) * i64::from(b)).sum();
+        dot <= 0 || dot * dot * 1000 < square(up) * square(felt) * i64::from(cos2_ppm / 1000)
+    }
+
     /// Is hardly anything holding it up?
     #[must_use]
     pub fn falls(&self, below: u32) -> bool {

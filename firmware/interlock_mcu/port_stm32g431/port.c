@@ -330,6 +330,11 @@ uint32_t board_seed(void) { return CHIP_ID(0) ^ CHIP_ID(1) ^ T_CNT(TIM2) ^ adc_r
 #endif
 uint32_t board_mirror_axes(void) { return MIRROR_AXES; }
 
+#ifndef AIM_MODE /* make target AIM_MODE=1 for a staff with a grip switch and a mirror that swings out of the light */
+#define AIM_MODE 0u
+#endif
+uint32_t board_aim_mode(void) { return AIM_MODE; }
+
 int32_t board_dock_mv(void) { return (int32_t)(dock_counts * 3300u / 4096u * 118u / 18u); } /* 100k over 18k */
 
 void board_read(ilk_in_t *in) {

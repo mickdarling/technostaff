@@ -4,6 +4,7 @@
 //! |---|---|---|
 //! | [`interlock`] | The interlock's rules, once a millisecond | `firmware/interlock_mcu/interlock_fsm.c` |
 //! | [`lean`] | Which way is up, and is it falling | the same |
+//! | [`hand`] | Is it held level by a hand, like a flashlight | the same |
 //! | [`link`] | Messages to and from the interlock board | `runtime/link.py`, `runtime/heartbeat_c` |
 //! | [`power`] | Heat, battery and dock | `runtime/thermal_power.py` |
 //! | [`light`] | The permit for one picture | `runtime/system.py` |
@@ -14,6 +15,7 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
+pub mod hand;
 pub mod interlock;
 pub mod lean;
 pub mod light;

@@ -125,6 +125,47 @@ MIRROR_FAULTS = {
 }
 
 
+# --- a staff that may be held level ---------------------------------------------------------------------------
+#
+# Only for the aim mode of docs/AXIAL_FLASHLIGHT_MODE.md. The Gen 1 staff has neither grip switch nor resting place. The
+# switch has two contacts, and two unlike sensors find the mirror: a magnet at its rest, and its own angle sensor.
+
+AIM_PARTS = ("grip contact A welded", "grip contact B welded", "grip wire A cut", "grip wire B cut",
+             "rest magnet sensor stuck", "grip and rest silent", "grip and rest message repeated",
+             "distance ahead silent")
+
+
+@dataclass(frozen=True)
+class AimFault:
+    text: str
+    part: str  # one of AIM_PARTS, or "" if it is something that people or the mirror do
+    seen_by: str
+    named: tuple[str, ...]  # in the firmware's table
+
+
+AIM_FAULTS = {
+    "a contact welds": AimFault("It stays closed when the hand lets go", "grip contact B welded",
+                                "black at once, for one open contact is enough; then the two disagree", ("GRIP",)),
+    "a wire of the switch breaks": AimFault("One contact never closes", "grip wire A cut",
+                                            "the two disagree as soon as somebody squeezes", ("GRIP",)),
+    "the switch is taped down": AimFault("Somebody finds holding it a nuisance", "",
+                                         "it was not seen open since the key was turned, so it counts for nothing",
+                                         ("LEAN",)),
+    "the mirror leaves its rest": AimFault("A bump, or its motor", "", "both resting sensors", ("AIM", "LEAN")),
+    "a resting sensor sticks": AimFault("The magnet sensor says yes for ever", "rest magnet sensor stuck",
+                                        "the mirror's own angle sensor, as soon as the mirror moves", ("AIM", "LEAN")),
+    "their line breaks": AimFault("Switch and sensors are silent", "grip and rest silent",
+                                  "no good message", ("AIM_SILENT",)),
+    "their processor hangs": AimFault("It sends its last message for ever", "grip and rest message repeated",
+                                      "the message's number stands still", ("AIM_SILENT",)),
+    "nobody looks ahead": AimFault("The distance sensor on the deck fails", "distance ahead silent",
+                                   "black after 0.2 s, no supply after 2 s", ("NODE",)),
+    "the computer mixes up its masks": AimFault("Masks for the walls, light straight ahead", "",
+                                                "every heartbeat says which way its masks are for", ("AIM",)),
+    "it is swung about": AimFault("Or knocked out of the hands", "", "the gyroscope", ("SWING", "FALL")),
+}
+
+
 READY = Wants()
 DEMANDS = {
     "stop button pressed": replace(READY, stop_pressed=True),

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 from hardware.electrical import interlock_logic as wiring
 from hardware.electrical import power
+from sim.flashlight_grip import Hand
 from sim.knocks import Felt
 
 from . import firmware, link, motion_chip
@@ -83,12 +84,14 @@ class Board:
     ring: RingNode | None = None  # the camera ring's own program; without one, its frames are made up here
     glass: Callable[[float], tuple[float, float]] | None = None  # s -> angles of a steered mirror in front of it, rad
     moved: Callable[[int], Felt] | None = None  # ms -> what its motion sensor feels, instead of ``lean_deg``
+    hand: Callable[[int], Hand] | None = None  # ms -> grip switch, mirror and way ahead of a staff that may be aimed
 
     SENSOR_FAULTS = (*motion_chip.FAULTS, "power monitor silent", "distance sensors silent",
                      "one distance sensor missing",
                      "controller stopped", "photodiode A dead", "photodiode B dead",
                      "projector draws too much", "main loop late", "mirror sensors silent", "mirror sensors frozen",
-                     "one mirror sensor in error", "mirror message repeated")
+                     "one mirror sensor in error", "mirror message repeated",
+                     *wiring.AIM_PARTS)
 
     def __post_init__(self) -> None:
         self.motion = motion_chip.MotionChip(self.seed)
@@ -111,6 +114,7 @@ class Board:
         self._high_us = [0, 0]
         self._node = self._glances = 0
         self._told, self._seen = b"", (0.0, 0.0)
+        self._asked, self._aimed = 0, b""
         self._shiver = random.Random(self.seed)
         self._lean = self.lean_deg
         self._pack = [0.0] * 5
@@ -121,7 +125,7 @@ class Board:
         self._talk = motion_chip.Talk()
         if not only_reset:
             self.motion.power_cut()
-        return firmware.Program(seed, 2 if self.glass else 0, only_reset)
+        return firmware.Program(seed, 2 if self.glass else 0, only_reset, self.hand is not None)
 
     # --- wiring ------------------------------------------------------------------------------------------------
     def break_part(self, name: str) -> None:
@@ -180,7 +184,8 @@ class Board:
             out.pump = 0
             return
         self._pins()
-        sent = self.sent = self.program.tick(self.now, bytes(self.to_board[:23]), self._ring() + self._mirror())
+        from_ring = self._ring() + self._mirror() + self._aim()
+        sent = self.sent = self.program.tick(self.now, bytes(self.to_board[:23]), from_ring)
         del self.to_board[:23]  # 230,400 baud
         for kind, payload in self.reader.feed(sent):
             if kind == link.STATUS:
@@ -316,6 +321,22 @@ class Board:
             self._seen = turn[0] + self._shiver.gauss(0.0, SHIVER), turn[1] + self._shiver.gauss(0.0, SHIVER)
         self._told = link.mirror(self._glances, self._seen, 1 if "one mirror sensor in error" in self.broken else 3)
         return self._told
+
+    def _aim(self) -> bytes:
+        """Grip switch, resting mirror and the sensor that looks straight ahead, a hundred times a second."""
+        if self.hand is None or self.now % 10 != 7 or "grip and rest silent" in self.broken:
+            return b""
+        if "grip and rest message repeated" in self.broken and self._aimed:
+            return self._aimed
+        h = self.hand(self.now)
+        grip, rest, ahead = list(h.grip), list(h.stowed), h.ahead_m
+        for i, one in enumerate("AB"):
+            closed = grip[i] or f"grip contact {one} welded" in self.broken
+            grip[i] = closed and f"grip wire {one} cut" not in self.broken
+        rest[0] = rest[0] or "rest magnet sensor stuck" in self.broken
+        self._asked += 1
+        self._aimed = link.hand(self._asked, grip, rest, None if "distance ahead silent" in self.broken else ahead)
+        return self._aimed
 
     def _ring(self) -> bytes:
         """The camera ring's own processor reports the nearest distance 50 times a second."""

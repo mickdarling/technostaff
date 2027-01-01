@@ -234,6 +234,56 @@ oc_stop = [225, 5];     // the mirror cannot face this way, behind a rear fin: a
 oc_stop_r = [45, 52];   // the two lugs that see to it, one on the yoke and one under the hub
 oc_stop_z = 66;         // lower end of the hub's lug, above the bar of the yoke and below its rim
 
+// ---- flashlight crown, a study: docs/AXIAL_FLASHLIGHT_MODE.md --------------------------------------
+// The open crown with a hole through its top. Heights beginning with ax_ count from the crown's own tilt axis, tilt_z.
+ax_drop = 16;           // the mirror tilts about an axis this far below tilt_z
+ax_back = 12;           // the silvered face is this far behind that axis, so that the whole tray can stand beside the beam
+ax_glass = 70;          // length of the glass, 10 mm less than the open crown's: parked, it must clear the lid
+ax_shift = 21;          // its centre, up the slope from the axis
+ax_park = 114;          // a beam's elevation that no light reaches: the mirror stands on edge, 12 degrees off upright
+ax_stop_up = 118;       // hard stop beyond it
+ax_wide = 39;           // the raster, degrees along y with the mirror at pan 0
+ax_high = 23;           // and along x
+ax_gap = 1.5;           // everything that stands still keeps this far from the raster's edge
+ax_ring_z = 62;         // underside of the ring that carries the mirror
+ax_ring_in = [50.6, 51.8, 53.0];  // its bore at ax_ring_z, 8 mm higher, and at its top
+ax_ring_h = 14;
+ax_wall_r = 53.4;       // inside of the channel for the flat cable
+ax_shelf_r = 57.4;      // the cable lies on this rim
+ax_v_r = 57.1;          // edge that runs in the rollers' grooves
+ax_v_z = 73;            // its height
+ax_v_half = 3;          // half its height; its flanks are at 45 degrees
+ax_v_flat = 0.8;        // blunt edge
+ax_lug = [54, 56.9];    // pan stop on the ring, radii
+ax_lug_top = 80.5;
+ax_skirt = [58.2, 59.5];        // outside of the cable's channel, inside the fins
+ax_skirt_z = 62.5;
+ax_roller = [3, 12, 4]; // V623ZZ: bore, outside, width
+ax_roller_d = 9.5;      // bottom of its groove. Measure it
+ax_roller_r = 62.25;
+ax_roller_a = [54, 126, 234, 306];      // beside the fins, 9 degrees off them
+ax_wheel_r = 7;         // over the rubber of the friction wheel
+ax_wheel_z = [70.4, 75.6];
+ax_motor_x = -ax_v_r - ax_wheel_r;      // the crown's own pan motor, now beside the beam
+ax_motor_z = oc_floor + oc_hub_h - motor_h_enc;  // its rotor face; the still end is under the deck
+ax_bulge = 2.4;         // wall round it
+ax_board = [24, 56, 12];        // both motor drivers and the crown board on one board, in front
+ax_board_x = 41;
+ax_cam = [51, 29];      // camera that looks along the staff
+ax_tof = [50, -28];     // and the distance sensor beside it
+ax_trigger_z = 1205;    // three-position enabling switch, under the front hand's fingers
+
+// The puck between the camera ring and the crown: turned by hand, it clicks.
+ix_h = 14;
+ix_flange = 4;
+ix_spigot = [18, 25];
+ix_run = 25.2;          // bore of the ring that turns
+ix_clicks = 48;         // 7.5 degrees each
+ix_stop = 95;           // degrees to either side
+ix_stop_r = 35;
+ix_lip_r = 27.4;         // of the cap that holds the ring down
+ix_lip_t = 3;
+
 // ---- foot --------------------------------------------------------------------------------------
 hub_z = 6;
 hub_od = 164;

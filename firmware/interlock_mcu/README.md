@@ -85,8 +85,12 @@ Times are from the event to both outputs off. The projector's supply is gone abo
 | `MIRROR` | Steered mirror outside the angles its face mask was made for | 3 | Key |
 | `MIRROR_SILENT` | The mirror's own angle sensors silent | 8 | Key |
 | `MIRROR_FROZEN` | The mirror's own angle sensors frozen | 502 | Key |
+| `SWING` | Staff held level, and turning too fast | 42 | Key |
+| `GRIP` | The two contacts of the grip switch disagree | 113 | Key |
+| `AIM` | Crown mirror not where the computer's face masks expect it | 13 | Key |
+| `AIM_SILENT` | Grip switch and the mirror's resting place silent | 62 | Key |
 
-The last three exist only for [a projector behind a steered mirror](#a-steered-mirror). The Gen 1 staff has none.
+The three with `MIRROR` exist only for [a projector behind a steered mirror](#a-steered-mirror), and the last four only for [a staff that may be held level](#held-level-like-a-flashlight). The Gen 1 staff is neither.
 
 One gap is known, and Gen 1 lives with it. If the key's *arm* contact welds, turning the key back to *run* does not stop the laser. *Off* and the stop button do. See [ELECTRICAL_AND_HARNESS.md](../../docs/ELECTRICAL_AND_HARNESS.md#1-the-laser-chain).
 
@@ -160,6 +164,64 @@ Such a projector gets an interlock board of its own, with this program built as 
 
 **Not there yet:** the two sensors, and a small processor that reads them. Every pin of the interlock's controller is taken, so their readings have to come in on the camera ring's line. No board for that is drawn, no part ordered and no such mirror built. The board also expects a scanning laser. A lamp or chip projector would need other limits for the two photodiodes.
 
+## Held level, like a flashlight
+
+A [crown with a hole in its top](../../docs/AXIAL_FLASHLIGHT_MODE.md) can shine straight out along the staff. To aim it, somebody has to hold the staff level, and there the 12° rule would cut the light at once. With `make target AIM_MODE=1` the staff may lean by more than 12°, **but only while all of this is true:**
+
+- **A hand holds the grip switch.** It has three positions: let go, held, clenched. Only the middle one closes its two contacts. It has to have been held for 0.3 s, and it has to have been seen open since the key was turned, so tape does not help.
+- **The mirror stands beside the beam,** folded back, and its ring turned to the front or the back. Two unlike ways have to say so: magnets at the resting place, and the angle sensors of both axes. And the computer has to say that its face masks are for light that goes straight out.
+- **The staff has its weight:** more than 0.7 g. The old limit of 0.4 g holds everywhere.
+- **It turns by less than 90° a second** across its own axis. Turning about that axis does not move the light and does not count.
+- **The gyroscope and the weight agree** on which way is up, within 25°.
+- **It points no more than 30° below level.**
+
+| What happens | What the board does |
+|---|---|
+| The hand opens, and the staff stays calm | Black at once, supply on. It lights again half a second after the hand is back. After 10 s: `LEAN` |
+| The hand opens, and the staff falls or swings | Black at once, then `FALL` or `SWING` |
+| The switch sticks, and the staff falls or swings | `FALL` or `SWING` |
+| Nobody ever held the switch | The 12° rule, as on every staff |
+
+This is what the program makes of simulated motions. In the last four, two things fail at once: the hand has lost the staff, and the switch does not open.
+
+| The staff | | Light | Turned by then | Supply | Why |
+|---|---|---|---:|---|---|
+| shines at the ceiling from its dock | nobody holds it | stays on | – | stays on |  |
+| is held level | trembles, wanders by 3° | stays on | – | stays on |  |
+| is raised to the ceiling | 85° in 2 s | stays on | – | stays on |  |
+| is aimed at something else | 15° in 0.5 s | stays on | – | stays on |  |
+| sweeps along a wall | 60° a second | stays on | – | stays on |  |
+| is carried level | walking, nods by 3° | stays on | – | stays on |  |
+| is knocked with a ring, level | 6 g for 5 ms | stays on | – | stays on |  |
+| is let go and held again | hand open for 2 s, the staff lies on an arm | gone after 1.04 s, then back | 2° | stays on | `grip` |
+| falls out of both hands | from level | gone after 0.04 s | 0° | off after 0.04 s | `FALL` |
+| is knocked out of the hands | 230° a second | gone after 0.03 s | 8° | off after 0.03 s | `SWING` |
+| slips from the front hand | swings down about the rear one | gone after 0.06 s | 1° | off after 0.28 s | `SWING` |
+| slips from the rear hand | swings up about the front one | gone after 0.04 s | 0° | off after 0.04 s | `FALL` |
+| goes down with its holder | a stumble, the hand clenches | gone after 0.24 s | 15° | off after 0.34 s | `FALL` |
+| points at the floor | 45° below level, in 2 s | gone after 1.24 s | 31° | off after 1.24 s | `LEAN` |
+| is swung about | 150° a second | gone after 0.33 s | 0° | off after 0.33 s | `SWING` |
+| loses its mirror | it leaves its rest after 0.5 s | gone after 0.51 s | 3° | off after 0.51 s | `AIM` |
+| topples, and nobody holds it | let go at 0.5° | gone after 1.45 s | 13° | off after 1.45 s | `LEAN` |
+| leans with its switch taped down | 20° in 3 s | gone after 1.73 s | 12° | off after 1.73 s | `LEAN` |
+| falls out of both hands, switch stuck | two things fail | gone after 0.04 s | 0° | off after 0.04 s | `FALL` |
+| slips from the front hand, switch stuck | two things fail | gone after 0.28 s | 14° | off after 0.28 s | `SWING` |
+| goes down with its holder, switch held | two things fail | gone after 0.34 s | 22° | off after 0.34 s | `FALL` |
+| topples with its switch stuck | two things fail | gone after 1.81 s | 36° | off after 1.81 s | `SWING` |
+
+`python3 -m runtime flashlight-watch` makes this table.
+
+**Nearness is measured straight ahead in this mode.** The eight sensors round the crown see only the person who holds it. One more on top looks where the light goes, and nobody may be nearer than 0.6 m there.
+
+**The staff is armed upright.** A level staff with its light off has no leave to lean, so the key does nothing there.
+
+**Limits:**
+
+- **Lower it in two seconds, not in one.** Going from upright to level in one second passes 90° a second and ends in `SWING`.
+- **A staff that topples from its dock with its switch stuck closed** goes dark only at a lean of about 36°, not at 14°.
+- **One processor passes everything on,** the camera ring's. If it hangs or its line breaks, the light goes within 62 ms. If it lies about the switch, only the motion rules are left.
+- **Nothing of this is built.** There is no switch, no magnet and no sensor on top, the camera ring's program does not send the message yet, and no real hand has been measured. The motions are made up.
+
 ## Settings
 
 A setting outside its limits stops the board at power-up. The limits belong to the safety case.
@@ -202,6 +264,15 @@ A setting outside its limits stops the board at power-up. The limits belong to t
 | `mirror_lead_ms` | 0 | **4** | 5 | How far ahead the glass's turning is followed |
 | `mirror_wide` | 182 | **4,551** | 6,372 | The most the computer may allow the glass to either side; 182 is one degree |
 | `mirror_swing` | 546 | **1,092** | 3,640 | How far each axis has to turn in the dark before the laser starts |
+| `aim_mode` | 0 | **0** | 1 | 1 for a staff that may be held level and shine straight ahead |
+| `aim_ms` | 20 | **60** | 100 | Silence allowed from the grip switch and the mirror's resting place |
+| `grip_ms` | 200 | **300** | 2,000 | How long the grip switch has to be held before the staff may lean |
+| `regrip_ms` | 0 | **10,000** | 30,000 | How long a level staff may wait in the dark for the grip switch |
+| `dip_sin2_ppm` | 0 | **250,000** | 500,000 | Sine squared of how far below level it may point, 30 degrees, in millionths |
+| `swing_counts` | 2,857 | **5,143** | 6,857 | Fastest turn while it leans, 90 degrees a second |
+| `swing_ms` | 10 | **30** | 100 | How long that has to last |
+| `weight_counts` | 2,048 | **2,867** | 3,482 | Acceleration below this, while it leans, is a fall; 4096 is 1 g |
+| `weight_ms` | 20 | **40** | 80 | How long that fall has to last |
 
 ## Prepare the controller board
 

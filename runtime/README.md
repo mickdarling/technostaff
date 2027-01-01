@@ -16,6 +16,7 @@ python3 -m runtime steer /dev/ttyUSB0 --axis pan --to 10 -10    moves one real m
 python3 -m runtime tilt-encoder /dev/spidev0.0 programs the tilt axis's angle sensor, before it is built in
 python3 -m runtime mirror-watch                breaks a steered mirror in every way, and times the interlock
 python3 -m runtime lean-watch                  lets the staff fall, bumps into it, and looks at what the interlock does
+python3 -m runtime flashlight-watch            aims a staff that is held level, drops it, and looks at the interlock
 python3 -m runtime picture                     draws what the simulated staff projects, into out/picture.png
 make -C runtime/heartbeat_c                    builds the program that answers the board; `make install` on the staff only
 ```

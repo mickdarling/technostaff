@@ -8,6 +8,7 @@
 //! What no program can do: protect an eye from a beam that has stopped moving. That takes about a microsecond, and only
 //! the filter is in time. See `docs/ARCHITECTURE.md`, section 3.
 
+use crate::hand::{Grip, Hand};
 use crate::lean::{Balance, Motion};
 use crate::words::{Fault, Hold, Release, Settings, State};
 
@@ -67,6 +68,8 @@ pub struct Beat {
     pub dark: bool,
     /// Linux is closing down. Once it has gone silent, the supply may go.
     pub halted: bool,
+    /// The face masks are for light that goes straight out of the top, past the mirror.
+    pub straight: bool,
     /// For a projector that looks into a steered mirror, and then always.
     pub window: Option<[Window; 2]>,
 }
@@ -117,6 +120,8 @@ pub struct Input {
     pub node_mm: Option<u32>,
     /// A message from the sensors on a steered mirror.
     pub glass: Option<Glass>,
+    /// A message from a staff that may be held level.
+    pub hand: Option<Hand>,
 }
 
 /// What the board does, and what it tells the computer.
@@ -242,6 +247,8 @@ struct Since {
     lean: u32,
     felt: u32,
     fall: u32,
+    weight: u32,
+    swing: u32,
     hot: u32,
     deaf: u32,
     battery: u32,
@@ -253,7 +260,7 @@ struct Since {
 }
 
 /// Remembers since when `bad` has been true, and says whether that is `ms` or longer.
-fn lasting(now: u32, since: &mut u32, bad: bool, ms: u32) -> bool {
+pub(crate) fn lasting(now: u32, since: &mut u32, bad: bool, ms: u32) -> bool {
     if !bad {
         *since = now;
     }
@@ -321,6 +328,7 @@ pub struct Interlock {
     glass_at: [u32; 3],
     glasses: u32,
     glass_number: u32,
+    grip: Grip,
 }
 
 impl Interlock {
@@ -370,6 +378,7 @@ impl Interlock {
             glass_at: [0; 3],
             glasses: 0,
             glass_number: 0,
+            grip: Grip::default(),
         }
     }
 
@@ -406,6 +415,7 @@ impl Interlock {
 
     const fn fail(&mut self, fault: Fault) {
         self.fault = fault;
+        self.grip.forget();
         self.wanted = None;
         self.arm_seen_low = false;
         self.low_since = self.now;
@@ -476,6 +486,9 @@ impl Interlock {
         // A wrong answer counts as silence. So does a computer that knows nothing of the mirror, or of one that is not
         // there: then nobody would watch it.
         if !(right(self.challenge) || right(self.last_challenge)) || beat.window.is_some() != (self.count() > 0) {
+            return;
+        }
+        if beat.straight && self.set.aim_mode == 0 {
             return;
         }
         for (axis, window) in self.axes.iter_mut().zip(beat.window.unwrap_or_default()) {
@@ -567,6 +580,22 @@ impl Interlock {
         }
     }
 
+    /// Only for a staff that may be held level.
+    fn aim_trouble(&self) -> Fault {
+        let stowed = self.grip.stowed(&self.set);
+        if self.set.aim_mode == 0 {
+            Fault::None
+        } else if self.grip.silent(&self.set) {
+            Fault::AimSilent
+        } else if !self.beat.dark && self.beat.straight != stowed {
+            Fault::Aim
+        } else if stowed && self.grip.ahead(self.set.node_lost_ms).is_none() {
+            Fault::Node
+        } else {
+            Fault::None
+        }
+    }
+
     /// Tests with a memory have to run every time, so all of them run before the first finding is returned.
     fn trouble(&mut self, input: &Input) -> Fault {
         let (now, set, known) = (self.now, self.set, self.power_at.is_some());
@@ -576,9 +605,21 @@ impl Interlock {
         let armed = self.on(ARM);
         let balance = &self.balance;
         let since = &mut self.since;
-        let lean_long = lasting(now, &mut since.lean, balance.leans(set.lean_cos2_ppm), set.lean_ms);
-        let felt_long = lasting(now, &mut since.felt, balance.feels_a_lean(set.felt_cos2_ppm), set.felt_ms);
+        let leans = balance.leans(set.lean_cos2_ppm);
+        // In somebody's hands it may lean, and other limits hold.
+        let aimed = self.grip.allows(leans, &set);
+        let (leans, feels) = if aimed {
+            (balance.dips(set.dip_sin2_ppm), balance.torn(set.felt_cos2_ppm))
+        } else {
+            (leans, balance.feels_a_lean(set.felt_cos2_ppm))
+        };
+        let lean_long = lasting(now, &mut since.lean, leans, set.lean_ms);
+        let felt_long = lasting(now, &mut since.felt, feels, set.felt_ms);
         let fall_long = lasting(now, &mut since.fall, balance.falls(set.fall_counts), set.fall_ms);
+        let light = aimed && balance.falls(set.weight_counts);
+        let light_long = lasting(now, &mut since.weight, light, set.weight_ms);
+        let swing_long = lasting(now, &mut since.swing, aimed && balance.swings(set.swing_counts), set.swing_ms);
+        let split_long = self.grip.split(&set);
         let hot_long = lasting(now, &mut since.hot, hot, 1000);
         let deaf_long = lasting(now, &mut since.deaf, deaf, 1000);
         let low = known && self.power.pack_mv < set.pack_mv as i32;
@@ -597,11 +638,13 @@ impl Interlock {
             Fault::Cover
         } else if !self.on(FILTER) {
             Fault::Filter
-        } else if fall_long {
+        } else if fall_long || light_long {
             Fault::Fall
-        } else if lean_long || felt_long {
+        } else if swing_long {
+            Fault::Swing
+        } else if lean_long || (felt_long && !aimed) {
             Fault::Lean
-        } else if self.balance.lost(now, set.motion_ms) {
+        } else if felt_long || self.balance.lost(now, set.motion_ms) {
             Fault::Motion
         } else if self.silent(self.power_at, set.power_ms) {
             Fault::Power
@@ -620,9 +663,10 @@ impl Interlock {
         } else if self.mask_age() >= set.mask_lost_ms {
             Fault::Mask
         } else {
-            match self.mirror_trouble() {
-                Fault::None if input.light.iter().any(|l| l.high_us > set.stuck_us) => Fault::BeamStuck,
-                found => found,
+            match (self.mirror_trouble(), self.aim_trouble()) {
+                (Fault::None, Fault::None) if split_long => Fault::Grip,
+                (Fault::None, Fault::None) if input.light.iter().any(|l| l.high_us > set.stuck_us) => Fault::BeamStuck,
+                (Fault::None, found) | (found, _) => found,
             }
         }
     }
@@ -634,7 +678,12 @@ impl Interlock {
     }
 
     fn hold_reason(&mut self) -> Hold {
-        let near = self.node.filter(|&(at, _)| self.age(at) < self.set.node_ms).map(|(_, mm)| mm);
+        // Light that goes straight out is watched straight ahead. The sensors round the crown see only the holder.
+        let near = if self.grip.stowed(&self.set) {
+            self.grip.ahead(self.set.node_ms)
+        } else {
+            self.node.filter(|&(at, _)| self.age(at) < self.set.node_ms).map(|(_, mm)| mm)
+        };
         let why = if self.mask_age() >= self.set.mask_ms {
             Hold::Mask
         } else if near.is_none() {
@@ -645,6 +694,8 @@ impl Interlock {
             Hold::Asked
         } else if !self.mirror_led() {
             Hold::Mirror
+        } else if self.grip.loose {
+            Hold::Grip
         } else if self.age(self.clear_at) < self.set.clear_ms {
             return Hold::Settling;
         } else {
@@ -757,6 +808,7 @@ impl Interlock {
         } else if found == Fault::None {
             self.wanted = Some(self.now);
             self.forget_swing(); // the mirror has to be seen to turn, every time
+            self.grip.forget(); // and the grip switch to be open
         }
     }
 
@@ -903,6 +955,7 @@ impl Interlock {
         }
         self.read_beat(input.beat);
         self.read_glass(input.glass);
+        self.grip.read(self.now, input.hand, &self.set);
         let found = self.trouble(input);
         self.hold = self.hold_reason();
         if self.age(self.born) >= 100 {

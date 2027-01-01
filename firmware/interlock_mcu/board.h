@@ -10,6 +10,7 @@ void board_init(void);
 uint32_t board_seed(void);        /* a number that differs from one start to the next */
 uint32_t board_was_cut(void);     /* 1: the chip's power had gone. 0: only a reset, by the watchdog for one */
 uint32_t board_mirror_axes(void); /* axes of a steered mirror in front of this projector: 0 on the Gen 1 staff */
+uint32_t board_aim_mode(void);    /* 1: a staff with a grip switch, that may be held level. 0 on the Gen 1 staff */
 uint32_t board_wait_tick(void);   /* sleeps until the next millisecond and returns the count */
 void board_read(ilk_in_t *in);    /* switches, photodiodes, sensors; clears nothing it does not own */
 int32_t board_dock_mv(void);

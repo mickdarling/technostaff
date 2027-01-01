@@ -63,7 +63,11 @@ typedef enum {
     X(NO_SUPPLY, 0, 1, "laser supply does not come up")                                                                \
     X(MIRROR, 3, 1, "steered mirror outside the angles its face mask was made for")                                    \
     X(MIRROR_SILENT, 8, 1, "the mirror's own angle sensors silent")                                                    \
-    X(MIRROR_FROZEN, 502, 1, "the mirror's own angle sensors frozen")
+    X(MIRROR_FROZEN, 502, 1, "the mirror's own angle sensors frozen")                                                  \
+    X(SWING, 42, 1, "staff held level, and turning too fast")                                                          \
+    X(GRIP, 113, 1, "the two contacts of the grip switch disagree")                                                    \
+    X(AIM, 13, 1, "crown mirror not where the computer's face masks expect it")                                        \
+    X(AIM_SILENT, 62, 1, "grip switch and the mirror's resting place silent")
 
 typedef enum {
 #define X(name, ms, release, text) ILK_F_##name,
@@ -80,6 +84,7 @@ typedef enum {
     ILK_H_NODE,     /* no distance for node_ms */
     ILK_H_ASKED,    /* the computer asks: turning fast, no picture, tracking lost */
     ILK_H_MIRROR,   /* the mirror has not been seen to turn yet, or may turn too far for any face mask */
+    ILK_H_GRIP,     /* the staff leans, and nobody holds the grip switch */
     ILK_H_SETTLING, /* all clear, but not yet for clear_ms */
     ILK_HOLDS
 } ilk_hold_t;
@@ -122,7 +127,16 @@ typedef enum {
     X(mirror_ms, 2, 5, 10, "silence allowed from the mirror's own sensors")                                            \
     X(mirror_lead_ms, 0, 4, 5, "how far ahead the glass's turning is followed")                                        \
     X(mirror_wide, 182, 4551, 6372, "the most the computer may allow the glass to either side; 182 is one degree")      \
-    X(mirror_swing, 546, 1092, 3640, "how far each axis has to turn in the dark before the laser starts")
+    X(mirror_swing, 546, 1092, 3640, "how far each axis has to turn in the dark before the laser starts")              \
+    X(aim_mode, 0, 0, 1, "1 for a staff that may be held level and shine straight ahead")                              \
+    X(aim_ms, 20, 60, 100, "silence allowed from the grip switch and the mirror's resting place")                      \
+    X(grip_ms, 200, 300, 2000, "how long the grip switch has to be held before the staff may lean")                    \
+    X(regrip_ms, 0, 10000, 30000, "how long a level staff may wait in the dark for the grip switch")                   \
+    X(dip_sin2_ppm, 0, 250000, 500000, "sine squared of how far below level it may point, 30 degrees, in millionths")  \
+    X(swing_counts, 2857, 5143, 6857, "fastest turn while it leans, 90 degrees a second")                              \
+    X(swing_ms, 10, 30, 100, "how long that has to last")                                                              \
+    X(weight_counts, 2048, 2867, 3482, "acceleration below this, while it leans, is a fall; 4096 is 1 g")              \
+    X(weight_ms, 20, 40, 80, "how long that fall has to last")
 
 typedef struct {
 #define X(name, least, usual, most, text) uint32_t name;
@@ -143,6 +157,12 @@ typedef struct {
 /* Flags in a heartbeat. */
 #define ILK_BEAT_DARK 1u   /* the computer wants black */
 #define ILK_BEAT_HALTED 2u /* Linux is closing down: once it has gone silent, the supply may go */
+#define ILK_BEAT_STRAIGHT 4u /* the face masks are for light that goes straight out of the top, past the mirror */
+
+/* What a staff with a grip switch reports. Two contacts, and two sensors that find the mirror in its resting place. */
+#define ILK_GRIP 3u
+#define ILK_STOW 12u
+#define ILK_AHEAD 16u /* the distance straight ahead is good */
 
 /* One reading of every pin. For the switches, 1 is the state that allows light. */
 typedef struct {
@@ -169,6 +189,7 @@ typedef struct {
     uint32_t window_at[ILK_AXES], window_half[ILK_AXES]; /* ... for the face masks now in the light: middle, half width */
     uint32_t mirror_new, mirror_good, mirror_count; /* from sensors on the glass that the drive does not use */
     uint32_t mirror_turn[ILK_AXES];
+    uint32_t aim_new, aim_count, aim_bits, aim_mm; /* grip switch, mirror at rest, nearest thing straight ahead */
 } ilk_in_t;
 
 typedef struct {
@@ -215,6 +236,10 @@ typedef struct {
     uint32_t turn[ILK_AXES][3], turn_at[3], turned_at[ILK_AXES], turns, mirror_count; /* newest first */
     int32_t swing_low[ILK_AXES], swing_high[ILK_AXES];
     uint32_t swing_from[ILK_AXES], swung; /* a bit for each axis that was seen to turn since the key was turned */
+    uint32_t aim_at, aims, aim_count, aim_bits, ahead_at, aheads, ahead_mm;
+    uint32_t grip_open; /* the grip switch was seen open since the key was turned: it is not taped down */
+    uint32_t grip_at, held, held_at, loose, split_at, swing_at, weight_at;
+    uint32_t nearest_mm; /* the distance that counts: round the crown, or straight ahead */
 } ilk_t;
 
 void ilk_defaults(ilk_config_t *cfg);

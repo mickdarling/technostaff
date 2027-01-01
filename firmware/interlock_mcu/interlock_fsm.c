@@ -7,7 +7,8 @@
 
 static const char *const STATE_NAMES[ILK_STATES] = {"start", "safe", "proof", "prove", "warm",
                                                     "lit",   "hold", "fault", "halt"};
-static const char *const HOLD_NAMES[ILK_HOLDS] = {"none", "mask", "near", "node", "asked", "mirror", "settling"};
+static const char *const HOLD_NAMES[ILK_HOLDS] = {"none", "mask", "near", "node", "asked", "mirror",
+                                                  "grip", "settling"};
 
 typedef struct {
     const char *name, *text;
@@ -77,6 +78,7 @@ enum { P_EMPTY, P_SWITCH, P_RELAY, P_RELEASE, P_PULL, P_MAKE };
 #define GOOD_MV 9000   /* less than this is not a working supply */
 #define EMPTY_MS 150u  /* the line's own resistor needs about 100 ms to drain it */
 #define FLAT_MS 10000u /* a battery sags for a moment when a motor starts; this is no moment */
+#define SPLIT_MS 100u  /* two contacts of one switch never close at the same moment, but they do not take this long */
 #define KEYED_MS 50u   /* the key's pulse lasts six times as long; a supply that bounces as it dies does not */
 
 uint32_t ilk_answer(uint32_t challenge, uint32_t mask_seq) {
@@ -100,8 +102,11 @@ static void next_step(ilk_t *s, uint32_t step) {
     s->stepped = s->now;
 }
 
+static void forget_grip(ilk_t *s) { s->grip_open = s->held = 0; }
+
 static void fail(ilk_t *s, uint32_t fault) {
     s->fault = fault;
+    forget_grip(s);
     s->wanted = 0;
     s->arm_seen_low = 0;
     s->low_since = s->now;
@@ -300,6 +305,7 @@ static void read_heartbeat(ilk_t *s, const ilk_in_t *in) {
         return; /* a wrong answer counts as silence */
     /* Both sides have to agree whether there is a mirror. If only one of them knows of it, nobody watches it. */
     if (!in->beat_window != !axes(s)) return;
+    if ((in->beat_flags & ILK_BEAT_STRAIGHT) && !s->cfg.aim_mode) return;
     for (uint32_t i = 0; i < ILK_AXES; i++) {
         s->window_at[i] = in->window_at[i] & 0xffffu;
         s->window_half[i] = in->window_half[i] > ILK_ANYWHERE ? ILK_ANYWHERE : in->window_half[i];
@@ -374,26 +380,106 @@ static int mirror_led(const ilk_t *s) {
     return 1;
 }
 
+/* --- held in the hands -----------------------------------------------------------------------------------
+ *
+ * A staff in its dock may not lean. One that shines straight ahead has to. What tells a hand from a fall:
+ *  - somebody holds the grip switch. It has three positions: let go, held, clenched. Only the middle one closes it.
+ *  - the staff has its weight. In a fall it has little or none.
+ *  - it turns slowly, and the way up that the gyroscope remembers is the way that the weight shows.
+ *  - the mirror stands in its resting place, so the light goes where the staff points.
+ * All four have to be true, or the 12 degrees hold as ever. sim/flashlight_grip.py has the motions. */
+
+static void read_aim(ilk_t *s, const ilk_in_t *in) {
+    if (!s->cfg.aim_mode || !in->aim_new) return;
+    if (s->aims && in->aim_count == s->aim_count) return; /* the same message again counts as silence */
+    s->aim_count = in->aim_count;
+    s->aim_bits = in->aim_bits;
+    s->aim_at = s->now;
+    s->aims++;
+    if (!(s->aim_bits & ILK_GRIP)) s->grip_open = 1;
+    if (s->aim_bits & ILK_AHEAD) {
+        s->ahead_mm = in->aim_mm;
+        s->ahead_at = s->now;
+        s->aheads++;
+    }
+}
+
+static int aim_known(const ilk_t *s) { return s->aims && age(s, s->aim_at) < s->cfg.aim_ms; }
+
+static int stowed(const ilk_t *s) { return aim_known(s) && (s->aim_bits & ILK_STOW) == ILK_STOW; }
+
+/* May the staff lean? Has to run every time. */
+static int in_hand(ilk_t *s, int leaning) {
+    int both = aim_known(s) && (s->aim_bits & ILK_GRIP) == ILK_GRIP;
+    int holding = lasting(s, &s->grip_at, both && s->grip_open, s->cfg.grip_ms);
+    s->loose = 0;
+    if (!s->cfg.aim_mode) return 0;
+    if (!leaning) {
+        s->held = 0; /* a switch let go while the staff stands gives no leave to lean */
+        return 0;
+    }
+    if (holding) s->held = 1, s->held_at = s->now;
+    s->loose = !holding;
+    /* Let go by a staff that leans: the picture is black at once, and for a while the hand may come back. */
+    return stowed(s) && s->held && age(s, s->held_at) <= s->cfg.regrip_ms;
+}
+
+/* Does it point further below level than it may? */
+static int dips(const ilk_t *s) {
+    int32_t near[3] = {s->up[0] / 256, s->up[1] / 256, s->up[2] / 256};
+    return near[2] < 0 && (int64_t)near[2] * near[2] * 1000000 > square(near) * (int64_t)s->cfg.dip_sin2_ppm;
+}
+
+/* Turning about its own axis does not count: the light stays where it is. */
+static int swings(const ilk_t *s) {
+    int64_t most = s->cfg.swing_counts, x = s->turning[0] - s->zero[0] / 65536, y = s->turning[1] - s->zero[1] / 65536;
+    return x * x + y * y > most * most;
+}
+
+/* Do the gyroscope's up and the felt weight point different ways? In 1,024ths, so that the squares fit. */
+static int torn(const ilk_t *s) {
+    int32_t up[3], felt[3];
+    int64_t dot = 0;
+    for (int i = 0; i < 3; i++) {
+        up[i] = s->up[i] / 16384, felt[i] = s->felt[i] / 16384;
+        dot += (int64_t)up[i] * felt[i];
+    }
+    return dot <= 0 || dot * dot * 1000 < square(up) * square(felt) * (int64_t)(s->cfg.felt_cos2_ppm / 1000);
+}
+
+static uint32_t aim_trouble(const ilk_t *s) {
+    if (!s->cfg.aim_mode) return ILK_F_NONE;
+    if (!aim_known(s)) return ILK_F_AIM_SILENT;
+    if (!(s->beat_flags & ILK_BEAT_DARK) && !(s->beat_flags & ILK_BEAT_STRAIGHT) != !stowed(s)) return ILK_F_AIM;
+    if (stowed(s) && (!s->aheads || age(s, s->ahead_at) >= s->cfg.node_lost_ms)) return ILK_F_NODE;
+    return ILK_F_NONE;
+}
+
 /* --- judging them --------------------------------------------------------------------------------------- */
 
 /* Tests with a memory have to run every time, so all of them run before the first finding is returned. */
 static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     const ilk_config_t *c = &s->cfg;
-    int64_t least = c->fall_counts;
+    int64_t least = c->fall_counts, light = c->weight_counts;
     int leaning = s->oriented && beyond(s->up, c->lean_cos2_ppm);
     int feeling = s->motions && beyond(s->felt, c->felt_cos2_ppm); /* in case the gyroscope lies */
     int falling = s->motions && square(s->force) < least * least;
     int hot = in->battery_dc != ILK_TEMP_BAD && in->head_dc != ILK_TEMP_BAD
               && (in->battery_dc > (int32_t)c->hot_dc || in->head_dc > (int32_t)c->hot_dc);
-    int lean_long = lasting(s, &s->lean_at, leaning, c->lean_ms);
-    int felt_long = lasting(s, &s->felt_at, feeling, c->felt_ms);
+    int aimed = in_hand(s, leaning);
+    int lean_long = lasting(s, &s->lean_at, aimed ? dips(s) : leaning, c->lean_ms);
+    int felt_long = lasting(s, &s->felt_at, aimed ? torn(s) : feeling, c->felt_ms);
     int fall_long = lasting(s, &s->fall_at, falling, c->fall_ms);
+    int light_long = lasting(s, &s->weight_at, aimed && square(s->force) < light * light, c->weight_ms);
+    int swing_long = lasting(s, &s->swing_at, aimed && swings(s), c->swing_ms);
+    int split = aim_known(s) && (s->aim_bits & ILK_GRIP) && (s->aim_bits & ILK_GRIP) != ILK_GRIP;
+    int split_long = lasting(s, &s->split_at, split, SPLIT_MS);
     int hot_long = lasting(s, &s->hot_at, hot, 1000);
     int bad_long = lasting(s, &s->bad_temp_at, in->battery_dc == ILK_TEMP_BAD || in->head_dc == ILK_TEMP_BAD, 1000);
     int flat_long = lasting(s, &s->battery_at, s->powers && s->pack_mv < (int32_t)c->pack_mv, 2000);
     int amps_long = lasting(s, &s->current_at, s->powers && s->laser_ma > (int32_t)c->laser_ma, 20);
     int pair_long = lasting(s, &s->pair_at, s->level[ARM] && s->level[STOP1] != s->level[STOP2], 20);
-    uint32_t mirror = mirror_trouble(s);
+    uint32_t mirror = mirror_trouble(s), aim = aim_trouble(s);
 
     if (s->level[ARM]) { /* both stop contacts are fed through the arming key */
         if (!s->level[STOP1] && !s->level[STOP2]) return ILK_F_STOP;
@@ -401,9 +487,10 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     }
     if (!s->level[COVER]) return ILK_F_COVER;
     if (!s->level[FILTER]) return ILK_F_FILTER;
-    if (fall_long) return ILK_F_FALL;
-    if (lean_long || felt_long) return ILK_F_LEAN;
-    if (motion_lost(s)) return ILK_F_MOTION;
+    if (fall_long || light_long) return ILK_F_FALL;
+    if (swing_long) return ILK_F_SWING;
+    if (lean_long || (felt_long && !aimed)) return ILK_F_LEAN;
+    if (felt_long || motion_lost(s)) return ILK_F_MOTION;
     if (!s->powers || age(s, s->power_at) >= c->power_ms) return ILK_F_POWER;
     if (amps_long) return ILK_F_CURRENT;
     if (flat_long) return ILK_F_BATTERY;
@@ -413,6 +500,8 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
     if (!s->nodes || age(s, s->node_at) >= c->node_lost_ms) return ILK_F_NODE;
     if (mask_age(s) >= c->mask_lost_ms) return ILK_F_MASK;
     if (mirror) return mirror;
+    if (aim) return aim;
+    if (split_long) return ILK_F_GRIP;
     if (in->light[0].high_us > c->stuck_us || in->light[1].high_us > c->stuck_us) return ILK_F_BEAM_STUCK;
     return ILK_F_NONE;
 }
@@ -420,11 +509,15 @@ static uint32_t trouble(ilk_t *s, const ilk_in_t *in) {
 static uint32_t hold_reason(ilk_t *s) {
     const ilk_config_t *c = &s->cfg;
     uint32_t why = ILK_H_NONE;
+    int ahead = stowed(s); /* the light goes straight out, and the eight sensors round the crown see only the holder */
+    int measured = ahead ? s->aheads && age(s, s->ahead_at) < c->node_ms : s->nodes && age(s, s->node_at) < c->node_ms;
+    s->nearest_mm = ahead ? s->ahead_mm : s->node_mm;
     if (mask_age(s) >= c->mask_ms) why = ILK_H_MASK;
-    else if (!s->nodes || age(s, s->node_at) >= c->node_ms) why = ILK_H_NODE;
-    else if (s->node_mm < c->near_mm) why = ILK_H_NEAR;
+    else if (!measured) why = ILK_H_NODE;
+    else if (s->nearest_mm < c->near_mm) why = ILK_H_NEAR;
     else if (s->beat_flags & ILK_BEAT_DARK) why = ILK_H_ASKED;
     else if (!mirror_led(s)) why = ILK_H_MIRROR;
+    else if (s->loose) why = ILK_H_GRIP;
     if (why) {
         s->clear_at = s->now;
         return why;
@@ -514,6 +607,7 @@ static void safe(ilk_t *s, const ilk_in_t *in, uint32_t found) {
         s->wanted = 1;
         s->wanted_at = s->now;
         forget_swing(s); /* the mirror has to be seen to turn, every time */
+        forget_grip(s);  /* and the grip switch to be open */
     }
 }
 
@@ -638,6 +732,7 @@ void ilk_step(ilk_t *s, const ilk_in_t *in, ilk_out_t *out) {
     read_sensors(s, in);
     read_heartbeat(s, in);
     read_mirror(s, in);
+    read_aim(s, in);
     found = trouble(s, in);
     s->hold = hold_reason(s);
     if (age(s, s->born) >= 100) s->settled = 1; /* the switches' first readings are in */

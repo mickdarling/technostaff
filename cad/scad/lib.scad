@@ -60,3 +60,17 @@ module cable_anchor(h) {
     hole(9, h);
     for (s = [-1, 1]) translate([0, s * 7.5, 0]) translate([0, 0, h / 2]) cube([4.2, 1.8, h], center = true);
 }
+
+// The light of a mirror that is out of the way: the raster's pyramid from the scanner up to ``top``, a gap wider on
+// every side. z = 0 is tilt_z.
+module raster_beam(top, gap) {
+    rise = top + pivot_drop;
+    a = tan(ax_high / 2) * rise;
+    b = tan(ax_wide / 2) * rise;
+    intersection() {
+        rotate([90, 0, 0]) linear_extrude(400, center = true)
+            polygon([[-gap, -pivot_drop], [gap, -pivot_drop], [a + gap, top], [-a - gap, top]]);
+        rotate([90, 0, 90]) linear_extrude(400, center = true)
+            polygon([[-gap, -pivot_drop], [gap, -pivot_drop], [b + gap, top], [-b - gap, top]]);
+    }
+}

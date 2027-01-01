@@ -87,6 +87,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | The head to build, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
+| [docs/AXIAL_FLASHLIGHT_MODE.md](docs/AXIAL_FLASHLIGHT_MODE.md) | The same crown as a giant flashlight: light straight out of the top, a crown that clicks round, and how the staff tells a hand from a fall |
 
 And to build it:
 
@@ -97,7 +98,7 @@ And to build it:
 | [docs/BUILD_AND_COMMISSIONING_MANUAL.md](docs/BUILD_AND_COMMISSIONING_MANUAL.md) | From the bench rig to the first picture, with a pass mark for every step |
 | [docs/ELECTRICAL_AND_HARNESS.md](docs/ELECTRICAL_AND_HARNESS.md) | Battery, laser interlock, boards, every wire |
 | [manufacturing/](manufacturing/cnc_rfq_package.md) | What to send to the shops: [machined parts](manufacturing/cnc_rfq_package.md), [carbon tube](manufacturing/cfrp_tube_and_galvanic_spec.md), [printed parts](manufacturing/3d_print_sls_package.md), [optics](manufacturing/optics_and_filter_spec.md) |
-| [firmware/interlock_mcu/](firmware/interlock_mcu/README.md) | The program that may cut the laser, and its 32 faults |
+| [firmware/interlock_mcu/](firmware/interlock_mcu/README.md) | The program that may cut the laser, and its 36 faults |
 | [firmware/ring_node/](firmware/ring_node/README.md) | The program in the camera ring: distance sensors, motion sensor, infrared lamps |
 | [firmware/motor_drive/](firmware/motor_drive/README.md) | The program that turns and tips the mirror |
 | [runtime/](runtime/README.md) and [docs/MINDSCOPE.md](docs/MINDSCOPE.md) | The program on the staff's computer, and the operator's screen |
