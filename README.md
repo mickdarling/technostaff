@@ -88,6 +88,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | The head to build, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
 | [docs/AXIAL_FLASHLIGHT_MODE.md](docs/AXIAL_FLASHLIGHT_MODE.md) | The same crown as a giant flashlight: light straight out of the top, a crown that clicks round, and how the staff tells a hand from a fall |
+| [docs/NEAR_GROUND.md](docs/NEAR_GROUND.md) | Light on the floor at the staff's own foot: a second small mirror in the open crown, and what it means for eyes |
 
 And to build it:
 

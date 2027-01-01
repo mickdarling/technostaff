@@ -152,7 +152,7 @@ A still projector also needs a larger mirror and loses more at steep angles, bec
 | Mirror only | 59% | 75% | 89% | 97% | 100% | 100% | 99% | 96% | 91% | 74% | −28° to +30° |
 | Projector turns too | 65% | 85% | 100% | 100% | 100% | 100% | 100% | 100% | 99% | 87% | −37° to +38° |
 
-Today's head keeps 90% from −40° to +36°. These figures leave out the fins and average over the roll. Below −28° the rim of the neck gets in the way. It is 84 mm wide, so that the camera beside the projector still fits.
+Today's head keeps 90% from −40° to +36°. These figures leave out the fins and average over the roll. Below −28° the rim of the neck gets in the way. It is 84 mm wide, so that the camera beside the projector still fits. So on the floor a picture begins about 1.2 m from the staff. [A second small mirror](NEAR_GROUND.md) would bring it to the staff's foot.
 
 ---
 

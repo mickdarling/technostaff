@@ -11,6 +11,7 @@ turret   sensors round a turning diverter: smear, light, timing, fit; writes a f
 crown    a crown that stands still, with fins and a turning mirror: shadows, stiffness; writes a figure
 crownheat  who makes heat in that staff, and what ribs round its neck do about it; writes a figure
 flashlight  the same crown with a hole in its top, for light straight out along the staff; writes four figures
+ground   the floor round the staff's own foot: a second mirror, light, eyes; writes a figure
 balance  the staff without legs: dock, balancing, falling, flywheels; writes a figure
 parallax the wall as a window that follows the viewer: error, delay, company, computers; writes a figure
 foveated a sharp picture steered by a mirror over a wide coarse one: gain, size, delay; writes two figures
@@ -50,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
                                ("crown", "the still crown with fins (about 20 s)", False),
                                ("crownheat", "heat of the still crown (about 5 s)", False),
                                ("flashlight", "light straight out of the top (about 30 s)", False),
+                               ("ground", "light on the floor near the staff (about 30 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
                                ("volume", "two modes and several viewers (about 3 s)", False),
                                ("parallax", "the wall as a window (about 3 s)", True),
@@ -93,6 +95,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "flashlight":
         from .axial_flashlight_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "ground":
+        from .near_ground_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "spine":
