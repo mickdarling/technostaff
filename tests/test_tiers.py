@@ -83,7 +83,9 @@ def test_the_numbers_in_the_text():
     assert round(ITEMS["pan_tilt"].price / tiers.steered_cost()) == 12
     fan = next(x for x in master.lines() if x.part_id == "gen2_projector")
     assert f"Three LG CineBeam Q, ${fan.quantity * fan.unit_usd:,.0f}" in PAGE and fan.quantity == 3
-    assert "$11,460" in PAGE and "**11,460**" in pages.tables()["waves"]
+    together = next(row for row in pages.tables()["waves"].splitlines() if "**Together**" in row)
+    total = re.findall(r"\*\*([\d,]+)\*\*", together)[4]  # staff, test gear, shipping, reserve, and then the budget
+    assert f"(ORDERING_PLAYBOOK.md): ${total}, and" in PAGE
     assert f"seen on {tiers.CHECKED}" in PAGE
     playbook = (ROOT / "procurement" / "ORDERING_PLAYBOOK.md").read_text()
     assert f"needs no staff: ${tiers.cost('small'):,.0f}, a webcam" in playbook

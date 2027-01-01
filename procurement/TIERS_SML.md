@@ -161,7 +161,7 @@ These are not on the cart, because each waits for something else.
 - **Three 4K projectors in a fan.** Three LG CineBeam Q, $2,997 at the price last seen, are the staff's [Gen 2 optics](../docs/HOLODECK_HIRES.md). The demo program draws for one projector, or for two with a mirror.
 - **Filming it.** No projector here can be locked to a camera's clock. Set the camera to 60 pictures a second and try shutter times until the bands disappear. Jetset Cine on an iPhone ($80 a month) tracks the camera and takes genlock. Nothing here reads it yet.
 - **Frame-locked graphics.** NVIDIA lists only professional cards for it: an RTX PRO 4000 at about $2,638 with a $700 sync card. It is worth that only for several projectors on one wall.
-- **The machined staff.** That is the [ordering playbook](ORDERING_PLAYBOOK.md): $11,460, and its first gate comes after wave 1.
+- **The machined staff.** That is the [ordering playbook](ORDERING_PLAYBOOK.md): $11,790, and its first gate comes after wave 1.
 
 ## Check first
 
