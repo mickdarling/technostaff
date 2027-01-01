@@ -5,6 +5,7 @@ import random
 
 import pytest
 
+from cad import kernel
 from cad.kernel import CadError, Mesh, box, cone, prism, read_stl, revolve, triangulate, write_stl
 from cad.scad import Program, ScadError
 
@@ -110,6 +111,25 @@ def test_stl_round_trip(tmp_path):
     path.write_bytes(path.read_bytes()[:-10])
     with pytest.raises(CadError):
         read_stl(path)
+
+
+def test_almost_the_same_plane_is_another_plane():
+    """A part from an STL file has rounded corners, and so planes that are only almost those of an exact part. One of
+    the cam crown's four mirrors was gone in a process that had read the ring's file first: tests/test_cad_cam_crown.py.
+    """
+    exact, turn = (0.6, 0.0, 0.8, 50.0), 2.4e-7
+    rounded = (0.6 + 0.8 * turn, 0.0, 0.8 - 0.6 * turn, 50.0)
+    assert kernel._plane_key(exact, 1.0) == kernel._plane_key(rounded, 1.0)
+
+    def corners(p, far):
+        return [(50.0 * p[0] - u * p[2], v, 50.0 * p[2] + u * p[0]) for u, v in ((-far, 0.0), (far, -far), (far, far))]
+
+    first = kernel.plane_id(rounded, corners(rounded, 150.0))
+    other = kernel.plane_id(exact, corners(exact, 150.0))
+    assert abs(first) != abs(other) and kernel.plane(other) == pytest.approx(exact, abs=1e-12)
+    assert kernel.plane_id(exact, corners(exact, 150.0)) == other  # found again, and the other way round as well
+    assert kernel.plane_id(tuple(-c for c in exact), corners(exact, 150.0)) == -other
+    assert abs(kernel.plane_id(exact, corners(exact, 1.0))) == abs(first)  # so near to it nobody can tell
 
 
 # --- .scad files ------------------------------------------------------------------------

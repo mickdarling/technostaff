@@ -22,6 +22,7 @@ from pathlib import Path
 Point = tuple[float, float, float]
 
 EPS = 1e-5  # a point this close to a plane is on it
+SAME = 1e-6  # and a facet belongs to a plane that is known already if its corners are this close
 WELD = 1e-4  # vertices this close are one vertex; far below any printed detail
 _BOX = 1e-2  # clearance added around the working box of a boolean
 
@@ -35,7 +36,7 @@ class CadError(Exception):
 # --- planes ---------------------------------------------------------------------
 
 _planes: list[tuple[float, float, float, float]] = [(0.0, 0.0, 0.0, 0.0)]  # ids start at 1
-_plane_ids: dict[tuple[int, int, int, int], int] = {}
+_plane_ids: dict[tuple[int, int, int, int], list[int]] = {}
 
 
 def _plane_key(p, sign):
@@ -43,18 +44,21 @@ def _plane_key(p, sign):
             round(sign * p[3] * 1e5))
 
 
-def plane_id(p: tuple[float, float, float, float]) -> int:
-    """Signed id of plane ``n.x = d``. The same plane facing the other way is ``-id``."""
-    found = _plane_ids.get(_plane_key(p, 1.0))
-    if found is None:
-        found = _plane_ids.get(_plane_key(p, -1.0))
-        if found is not None:
-            found = -found
-    if found is None:
-        found = len(_planes)
-        _planes.append(p)
-        _plane_ids[_plane_key(p, 1.0)] = found
-    return found
+def plane_id(p: tuple[float, float, float, float], on: Iterable[Point] = ()) -> int:
+    """Signed id of plane ``n.x = d``. The same plane facing the other way is ``-id``.
+
+    The points ``on`` it have to lie on the plane that is known already, too. A part from an STL file has rounded
+    corners, and so a plane that is almost that of an exact part. Far from the origin "almost" is too little: the exact
+    part's facets would be off their own plane, and a boolean could lose a piece of it.
+    """
+    for sign in (1, -1):
+        for found in _plane_ids.get(_plane_key(p, sign), ()):
+            a, b, c, d = _planes[found]
+            if all(-SAME < a * x + b * y + c * z - d < SAME for x, y, z in on):
+                return sign * found
+    _planes.append(p)
+    _plane_ids.setdefault(_plane_key(p, 1.0), []).append(len(_planes) - 1)
+    return len(_planes) - 1
 
 
 def plane(pid: int) -> tuple[float, float, float, float]:
@@ -118,7 +122,7 @@ def _facet_plane(verts) -> int:
     nx, ny, nz = nx / size, ny / size, nz / size
     k = len(verts)
     d = sum(nx * v[0] + ny * v[1] + nz * v[2] for v in verts) / k
-    return plane_id((nx, ny, nz, d))
+    return plane_id((nx, ny, nz, d), verts)
 
 
 def _split(facet: Facet, node_pid: int):
