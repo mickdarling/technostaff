@@ -30,12 +30,39 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 
 | Ask | What | Why |
 |---|---|---|
-| Ultimems | FDA accession number for the HD309. Beam width at the scanner. How fast the light goes out when the scan fails. Does the board show a picture by itself at power-on? | Without the first, customs may stop it. The rest decides the safety case |
+| Ultimems ([letter below](#a-letter-to-the-projectors-maker)) | FDA accession number for the HD309. Is the 35 °C limit for the air or for the metal? Beam width at the scanner. How fast the light goes out when the scan fails. Does the board show a picture by itself at power-on? | Without the first, customs may stop it. The second decides [whether the neck needs a fan](https://github.com/mickdarling/technostaff/issues/96). The rest decides the safety case |
 | A customs broker or the carrier | Which declaration on form 2877 fits | See [the projector's import](#the-projectors-import) |
 | Global Test Equipment, Aumictech | A week's rent for a calibrated silicon meter, 5 mW or less, 7 mm or wider opening | Could save most of $997 |
 | Arducam | Does the B0267 kit run on a Compute Module 5 with the CM5-NANO-B, two lanes, over HDMI adapters? | Nobody has reported it working. It is $309 |
 | BesTech Power | Trip current and delay of LTN4S16A16A001 | It has to trip before the wires suffer |
 | DragonPlate, Rock West | Sixteen slots in a 2 in tube, position within 0.2 mm | The scarcest service in the build |
+
+### A letter to the projector's maker
+
+Ready to send. Put your name under it. I found no e-mail address for Ultimems. [CB Insights](https://www.cbinsights.com/company/ultimems) lists an address and a telephone number in New Taipei City, which I have not checked. Or ask the shop that sells the module, Akizuki Denshi, to pass it on.
+
+> **Subject: HD309D1-H1: temperature limit and laser questions before I buy one**
+>
+> Hello,
+>
+> I am building one portable projector for my own use, as a hobby, and would like to buy your HD309D1-H1, the version with the HDMI board. It will sit in a closed aluminium housing that cools itself through fins, without a fan. Before I order, could you help me with these questions?
+>
+> 1. **Temperature.** The manual of the HD309D1-C1, the only one I could find, gives an operating environment of 0 to 35 °C. Is that the air next to the module, or the module's own case? How warm may the case get, and where should I measure it?
+> 2. **Air a little warmer than that.** In my housing I expect air of about 36 °C and a case of about 38 °C in a room at 22 °C. Is that acceptable for two hours at a time? If not, what suffers first?
+> 3. **Heat.** How much power does the module draw with a black picture, an average picture and a full white one?
+> 4. **US import.** What is the FDA (CDRH) accession number of the HD309?
+> 5. **Beam.** What are the beam's diameter at the scanning mirror and its divergence?
+> 6. **Scan failure.** If the mirror stops or slows, how quickly do the lasers go dark?
+> 7. **Power-on.** Does the HDMI board show a picture of its own before it receives a signal?
+> 8. **Timing.** Is there a frame-sync output, and how much delay does the module add to the video?
+> 9. **Optics.** Do you see any problem with a grey filter and a turning flat mirror in front of the module?
+>
+> The first and the fourth matter most to me. If you can only answer those now, that already helps.
+>
+> Thank you,
+
+- **If the limit is for the case, and it may reach 45 °C:** nothing has to be built. The staff's program may wait longer before it dims.
+- **If it is for the air, or the case has to stay below 35 °C:** the neck needs a small fan with two light traps, about $10 and 20 g. Do not order the neck before that is drawn.
 
 ## Wave 1
 

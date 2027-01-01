@@ -159,6 +159,6 @@ Nothing like that is drawn. On such a day the program can slow the computer, or 
 ## 9. Measure this first
 
 1. **Before the neck is ordered:** the projector on its cradle, in the open, for two hours. Tape one thermocouple to its metal. It shows what the metal does without any neck.
-2. Ask Ultimems which temperature the 35 °C is, and how warm the metal may get.
+2. Ask Ultimems which temperature the 35 °C is, and how warm the metal may get. [A letter is ready to send](../procurement/ORDERING_PLAYBOOK.md#a-letter-to-the-projectors-maker).
 3. With the neck: one thermocouple on the metal, one in the air beside it, one outside on the wall, one on a distance sensor's board. Lid on, white picture, two hours, in still air. Run the projector from a bench supply, because the staff's own program would dim it. **Calculated: the air 15 K above the room, the metal 18 K.** If it is more, the fan is needed. Note the current with a black, a grey and a white picture too: that closes the gap in the table of section 2.
 4. Then the same with everything running and the shaft warm.
