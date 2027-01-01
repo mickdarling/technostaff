@@ -6,7 +6,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 35 | — |
+| [1 Solved](#1-solved) | 37 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
 | [3 Design work left](#3-design-work-left) | 21 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
@@ -71,11 +71,13 @@ These can be closed once the commits are on `main` at GitHub.
 | [#85](https://github.com/mickdarling/technostaff/issues/85) | The second projector's mirror trembled with the gaze that a webcam measures | Its picture lay 25 mm beside the first one's. Now the glass rests until the look has gone 2.5° further. Found by filming the demo |
 | [#86](https://github.com/mickdarling/technostaff/issues/86) | On Linux, asking for OpenGL ES took the graphics card away from the rest of the program | Each way of drawing now takes its own turn, and gives it back. Found by GitHub's tests |
 | [#84](https://github.com/mickdarling/technostaff/issues/84) | The shadows of the crown's fins look too thick | They were. Not the metal's thickness made them, but its depth. Three of four fins are [hollow now](OPEN_CROWN.md#2-what-a-fin-looks-like): a bar of 5 to 8 cm on a wall 3 m off, and it was 7 to 17 |
-| [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | [Four of them](../cad/renders/demos/README.md), 1080p, 102 seconds together. The room and the people are made up, every picture on a wall is the program's own |
+| [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | [Four of them](../cad/renders/demos/README.md), 1080p, 109 seconds together. The room and the people are made up, every picture on a wall is the program's own |
 | [#81](https://github.com/mickdarling/technostaff/issues/81) | Are the cooling fins too small, and could they grow into the crown's posts? | On the shaft they are large enough. In the crown they were missing. [Sixteen ribs](UNIFIED_FIN_CROWN_THERMAL.md) now run from the collar up into the posts. The posts themselves shed almost nothing |
 | [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C. #96 did the rest |
 | [#96](https://github.com/mickdarling/technostaff/issues/96) | The staff would dim the open crown's picture in an ordinary room | A [quiet fan](UNIFIED_FIN_CROWN_THERMAL.md#the-fan) and two bent vents, drawn and wired. The air is at 28 °C and not 36, and the picture keeps its light in rooms up to 27 °C. To be measured in step C6 |
 | [#99](https://github.com/mickdarling/technostaff/issues/99) | Two CAD tests failed on GitHub | A drawing's mark and a parts list had not followed the new neck and the new head. GitHub is green again since `4c701a1` |
+| [#102](https://github.com/mickdarling/technostaff/issues/102) | In the film of the living room, the light went through whoever stood in it | They throw a shadow now, and see it themselves. At the worst it takes 38% of the picture. While they look into the lens, no light meets their eyes |
+| [#103](https://github.com/mickdarling/technostaff/issues/103) | A click on a film in the README offered a download | It now leads to [a page where the films play](https://mickdarling.github.io/technostaff/), which GitHub makes after every push. It waits for one switch in the repository's settings: Pages, with GitHub Actions as its source |
 
 ## 2 Bench gates
 
