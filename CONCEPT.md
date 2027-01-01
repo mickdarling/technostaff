@@ -40,7 +40,7 @@ The staff therefore comes in two generations. The studies are in [`docs/HOLODECK
 | Light on the wall | 4 lux, dark room only | 158 lux, about cinema brightness |
 | Focus | None needed at any distance | Set for each wall from the room map |
 | Staff | 4.0 kg, 25 W, carried anywhere, no legs | About 16 kg, 268 W, carried to a room and stood in a base |
-| Cost | About $2,800 for the bench and its safety gear, then $5,500 | About $5,500 on top of Gen 1 |
+| Cost | About $2,800 for the bench and its safety gear, then $5,700 | About $5,500 on top of Gen 1 |
 
 **What the goal costs.** "Sharp at any distance with no focusing" and "as sharp as the eye can see" cannot both be had: no fixed lens can hold more than about 54 pixels per degree from 1.5 to 5 m. Gen 1 keeps the first. Gen 2 takes the second.
 
@@ -112,7 +112,7 @@ The study is in [`docs/OPEN_CROWN.md`](docs/OPEN_CROWN.md), with the parts drawn
 - **Four thin steel fins carry a deck for cameras,** 11 cm above the mirror's axis. Set toward the corners of the room, they leave the middle of every wall clear. On average they take 2.9% of the light. Three are hollow where the light passes, because a deep fin throws a wide shadow. The fourth has the cables.
 - **Only the mirror turns,** 160 g and not 949 g. Cables to the deck lie flat on one fin and never move.
 - **The picture pays.** With the projector still, it rolls as the mirror turns. In front and behind it stays 39° wide. On the side walls the widest upright picture is 23°.
-- **Drawn, not yet ordered or wired.** The order sheets, the harness and the interlock still describe the head that turns.
+- **It is the head to build,** by Mick's choice of 2027-01-01. Order sheets, shop schedules and wiring are made for it. Its neck is aluminium with ribs that run up into the fins, because in a plastic one the projector would [run too warm](docs/UNIFIED_FIN_CROWN_THERMAL.md).
 
 ![The open crown in a dark room, with a whole picture on the wall in front of it](cad/renders/open_crown_wall.png)
 
@@ -195,7 +195,7 @@ The studies above changed parts of the first idea. The current Gen 1 design is:
 | Bare laser module | Fixed OD 0.5 filter right after it | By calculation the module is Class 3R as sold. The filter is estimated to bring it inside Class 2 |
 | Software decides when the laser is on | A normally-off switch in the shaft, held closed only while everything is healthy | A crash, a cut wire or a dead battery must leave the laser off |
 | Shaft in any material | 6061 aluminium. Optionally a finned aluminium section round the computer with carbon below, or carbon from end to end with heat pipes inside | The metal round the computer is its heat sink. Carbon, wood and plastic would trap the heat |
-| A whole head that turns with the mirror | Next: a crown that stands still, with four thin fins, one turning mirror and a deck for cameras. Its parts are drawn; everything to order still describes the turning head | Mick asked for it. Cameras on top need no cable that turns, and the picture on the side walls gets narrower |
+| A whole head that turns with the mirror | A crown that stands still, with four thin fins, one turning mirror and a deck for cameras. It is the head to build | Mick asked for it. Cameras on top need no cable that turns, and the picture on the side walls gets narrower |
 | One staff for carrying and standing | A staff without legs, and a dock at home | What steadies it on the floor is what makes it heavy in the hand |
 
-**Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 4.0 kg, balances 0.95 m above the floor, and runs 4.4 hours. The two have about $4,500 of parts in them, or $5,900 and 4.4 kg with the thermal spine. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.
+**Build first:** the Balanced staff without legs, and its dock. The staff is 1.74 m tall and 4.0 kg, balances 0.95 m above the floor, and runs 4.4 hours. The two have about $4,500 of parts in them, or $6,100 and 4.6 kg with the thermal spine and the open crown. **Then buy one 4K laser projector and test it on the bench** before designing the Gen 2 head around three. None of this has been built or measured yet.

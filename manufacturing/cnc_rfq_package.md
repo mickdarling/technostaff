@@ -1,20 +1,20 @@
 # Machined parts: request for quotation
 
-**Status: ready to quote, not ready to cut.** Eleven different parts, 31 pieces with spares. Two things come first:
+**Status: ready to quote, not ready to cut.** Twelve different parts, 37 pieces with spares. Two things come first:
 
 1. **Bench test passed.** Gate [R4](../docs/BUILD_AND_COMMISSIONING_MANUAL.md#stage-0-bench-rig) decides whether the projector and its filter are usable at all. No metal before that.
 2. **The carbon tube measured.** Five parts fit in it or on it, and its size is not certain enough to guess.
 
-Sizes and tolerances of every part: [`cnc_parts_schedule.csv`](cnc_parts_schedule.csv). It is generated from the CAD by `python3 -m manufacturing --write`.
+Sizes and tolerances of every part are in two schedules: [`cnc_parts_schedule.csv`](cnc_parts_schedule.csv) for shaft and dock, [`crown_cnc_schedule.csv`](crown_cnc_schedule.csv) for the head. They are generated from the CAD by `python3 -m manufacturing --write`.
 
 ## What to order, and when
 
 <!-- table: lots -->
 | Lot | Parts | Pieces, with spares | When | Estimate |
 | --- | --- | ---: | --- | ---: |
-| A | Head base, pan spindle, trunnion pin | 4 | After the bench test | $300 |
-| B | Dock base, steel | 1 | With lot A, from a laser or waterjet service | $95 |
-| C | Projector cradle | 1 | After the projector's pin holes have been measured | $130 |
+| A | Trunnion pin | 2 | After the bench test | $70 |
+| B | Crown fins and dock base, steel | 8 | With lot A, from laser or waterjet services | $158 |
+| C | Crown's projector cradle and sensor deck | 2 | After the projector's pin holes have been measured | $220 |
 | D | Switch saddles | 2 | After both switches have been measured | $60 |
 | E | Spine shoe, collars, blades, ferrule, dock socket | 23 | After the tube has been measured | $777 |
 <!-- end -->
@@ -38,10 +38,8 @@ Text for the request:
 <!-- table: fits -->
 | Part | Feature | Finished size, mm | If it is wrong |
 | --- | --- | --- | --- |
-| Pan spindle | Lower bearing seat, 40 g6 | 39.975 to 39.991 | The head wobbles or the bearing binds |
-| Pan spindle | Upper bearing seat, 45 g6 | 44.975 to 44.991 | The same |
 | Trunnion pin | Journal, 8 g6 | 7.986 to 7.995 | Backlash in the tilt axis |
-| Projector cradle | Two pin holes, 2 H7, 30.5 apart | 2.000 to 2.010 | The scanner sits off the pan axis |
+| Crown projector cradle | Two pin holes, 2 H7, 30.5 apart | 2.000 to 2.010 | The scanner sits off the pan axis |
 | Thermal spine collar | Outside, after the coat | 47.275 to 47.325 | It will not enter the tube, or the glue is too thick |
 | Dock socket | Bore | 51.500 to 51.600 | The staff sticks or rocks |
 <!-- end -->
@@ -68,7 +66,7 @@ Tolerances of the tube are from [Rock West's sheet](https://www.rockwestcomposit
 
 ## The crown that stands still
 
-An option, in place of the head base, the spindle and the projector cradle: [what to order and what to leave out](../procurement/orders/crown/README.md). Schedule: [`crown_cnc_schedule.csv`](crown_cnc_schedule.csv).
+The head to build. The closed head's three parts, head base, spindle and projector cradle, are [not ordered](../procurement/orders/closed_head/README.md). They have [a schedule of their own](closed_head_cnc_schedule.csv).
 
 <!-- table: crown -->
 | Part | Stock | Pieces, with spares | When | Estimate |
@@ -81,7 +79,7 @@ An option, in place of the head base, the spindle and the projector cradle: [wha
 
 - **Fins:** the drawing says 2.0 mm. [SendCutSend](https://sendcutsend.com/stainless-steel) sells 304 in .074 in, 1.88 mm, and then .100 in. Take the thinner one: [the crown stays stiff enough](../docs/OPEN_CROWN.md#2-what-a-fin-looks-like).
 - **Their countersinks are yours to make.** The shop does [not countersink steel](https://sendcutsend.com/services/countersinking/). Use a 90° cutter, slowly, with oil: this steel hardens under a blunt tool.
-- **Cradle:** the same pins and back wall as the one for the turning head. A shop that has quoted for one can quote for the other.
+- **Neck:** it is printed in aluminium, not machined. See the [print package](3d_print_sls_package.md#the-crown-that-stands-still).
 
 ## Hard to buy
 
@@ -101,10 +99,10 @@ python3 -m cad.step_check cad/step/*.step # read them back and measure them
 - **Open one yourself before you send any.** No CAD program has opened these files: none is installed on the computer that wrote them. Any free viewer will do. Look for 1 solid, and measure one bore.
 - **What was checked:** a second program, which shares no code with the first, reads each file. Every outline closes, every edge joins two faces, every curve lies on both within 0.0001 mm. The volume agrees with [`cad/manifest.json`](../cad/manifest.json) to 0.3%, and the rest is the flats of the mesh: with finer flats the difference shrinks as it should.
 - **Threads are plain holes** of the tapping size. The drawing and the schedule name the thread.
-- **Fits are at nominal size.** A 40 g6 seat is 40.000 in the file. The collar's outside is 47.325, its upper limit. The drawing and the schedule govern.
+- **Fits are at nominal size.** An 8 g6 journal is 8.000 in the file. The collar's outside is 47.325, its upper limit. The drawing and the schedule govern.
 - **The crown fin is 2.0 mm thick in the file,** as in its drawing, and 1.88 mm as the shop sells it.
 - If a shop cannot open them, its own CAD service can redraw the parts from the drawings.
 
 ## Inspect on arrival
 
-Gate [M1](../docs/BUILD_AND_COMMISSIONING_MANUAL.md#stage-1-mechanical) in the bench runner. Check every size in the schedule's `critical_features` with the tool in `inspect_with`. Reject a spindle whose seats are out: nothing later corrects it.
+Gate [M1](../docs/BUILD_AND_COMMISSIONING_MANUAL.md#stage-1-mechanical) in the bench runner. Check every size in the schedule's `critical_features` with the tool in `inspect_with`. Reject a cradle whose pin holes are out: nothing later corrects it.

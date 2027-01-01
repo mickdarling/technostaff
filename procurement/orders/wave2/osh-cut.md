@@ -14,4 +14,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `dock_base` | Dock base, steel, to drawing | made to order | [dock_base.svg](../../../cad/drawings/dock_base.svg) | OSH Cut | 1 | 0 | 1 | 95.00 ᵉ | 95.00 | 2 | 1-2 weeks | 7.6 kg of steel: ground freight | Xometry waterjet, or two 5/16 in discs | Order as soon as stage 0 has passed |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](osh-cut.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](osh-cut.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

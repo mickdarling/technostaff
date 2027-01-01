@@ -35,7 +35,7 @@ Everything runs at once: projector, tracking, both motors.
 | Foot: interlock, relay, fan | 1.1 | 4% |
 | All of it | 27.7 | 100% |
 
-**A third of it is made in the neck,** in a space the size of a jam jar. In today's turning head the projector stands in a wide shell with moving air. In the open crown its room is closed on all sides, because nothing but light through the dark glass may get out.
+**A third of it is made in the neck,** in a space the size of a jam jar. In the closed head the projector stands in a wide shell with moving air. In the open crown its room is closed on all sides, because nothing but light through the dark glass may get out.
 
 ## 2. The neck
 
@@ -65,9 +65,9 @@ Warm rooms:
 | The same ribs, and a fan through two light traps | 33 °C | 36 °C | 39 °C |
 | All three | 32 °C | 35 °C | 38 °C |
 
-**Which limit counts is not known.** The projector's manual says "operating environment", which is the air round it. Today's turning head keeps that air cooler, 6 K above the room, but lets the projector's metal reach 25 K above it. The ribbed neck does 14 K and 16 K. If the maker means the metal, this neck is the better one by far. That question is already on the list for Ultimems ([issue #24](https://github.com/mickdarling/technostaff/issues/24)).
+**Which limit counts is not known.** The projector's manual says "operating environment", which is the air round it. The closed head keeps that air cooler, 6 K above the room, but lets the projector's metal reach 25 K above it. The ribbed neck does 14 K and 16 K. If the maker means the metal, this neck is the better one by far. That question is already on the list for Ultimems ([issue #24](https://github.com/mickdarling/technostaff/issues/24)).
 
-**If weight matters more than silence,** there is another way: keep the nylon neck and send 0.7 L of air a second past the projector, with a small fan and two bent channels that let air through and no light. That gives what today's head has, 6 K and 25 K, for about 20 g and $10. It needs a fan that is heard in a quiet room, and two more places where laser light could leak. It is not drawn.
+**If weight matters more than silence,** there is another way: keep the nylon neck and send 0.7 L of air a second past the projector, with a small fan and two bent channels that let air through and no light. That gives what the closed head has, 6 K and 25 K, for about 20 g and $10. It needs a fan that is heard in a quiet room, and two more places where laser light could leak. It is not drawn.
 
 ## 3. Could the posts be fins?
 

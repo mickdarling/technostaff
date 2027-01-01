@@ -14,4 +14,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `pcb_contact` | Ferrule contact board, 25 mm, hard gold rings | made to order | [pcb_spec.md](../../../hardware/electrical/pcb_spec.md) | PCBWay | 1 | 4 | 1 × 5 | 120.00 ᵉ | 120.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | JLCPCB in ENIG, with less wear life | Bare boards in fives, two of them fitted with parts. Needs Gerber files, which do not exist yet |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](pcbway.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](pcbway.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

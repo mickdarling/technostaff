@@ -269,11 +269,11 @@ def spine_cost(variant: str = "balanced") -> float:
 
 # --- the crown that stands still --------------------------------------------------------------
 
-ONE_RIBBON = 0.008, 1.62  # kg and m
+ONE_RIBBON, RIBBON_USD = (0.008, 1.62), 9.0  # kg and m, and dollars
 
 
 def with_crown(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
-    """The same staff with the open crown for a head. Nothing is on its deck yet."""
+    """A staff with the closed head gets the open crown in its place. Nothing is on its deck yet."""
     d = dims("crown")
     hub = d["tilt_z"] + d["oc_floor"]
     moved = {"pan_motor": hub - 0.5 * d["motor_h_enc"], "motor_driver": hub + 8.0,
@@ -284,9 +284,9 @@ def with_crown(parts: dict[str, tuple[float, float]]) -> dict[str, tuple[float, 
 
 
 def crown_prices() -> tuple[float, float]:
-    """Dollars for the open crown's own parts, and for the parts it replaces."""
-    return (sum(r["price_usd"] * pieces(r) for r in marked(CROWN)),
-            sum(r["price_usd"] * r["balanced"] for r in bom() if r["id"] in CROWN_OUT))
+    """Dollars for the open crown's own parts with its ribbon, and for the parts and ribbons that they replace."""
+    return (sum(r["price_usd"] * pieces(r) for r in marked(CROWN)) + RIBBON_USD,
+            sum(r["price_usd"] * r["balanced"] for r in bom() if r["id"] in (*CROWN_OUT, "cable_spiral")))
 
 
 def above_the_collar(parts: dict[str, tuple[float, float]]) -> float:
@@ -332,16 +332,21 @@ def docked(variant: str = "balanced") -> dict[str, float]:
     return balance.docked(staff, dock(), 5e-4 * (d["dock_od"] - 8), 1e-3 * (d["dock_t"] + d["dock_mat"]))
 
 
-def to_order() -> dict[str, int]:
-    """Row of the parts list -> pieces, for the staff to build: Balanced, legless, thermal spine, with its dock."""
+def to_build() -> dict[str, tuple[float, float]]:
+    """The weights of the staff to build: Balanced, legless, thermal spine and open crown, without its dock."""
+    return with_crown(closed_head())
+
+
+def closed_head() -> dict[str, tuple[float, float]]:
+    """The same staff with the head that turns as a whole. Everything in the shaft was worked out with it."""
+    return off_its_legs(with_spine())
+
+
+def closed_order() -> dict[str, int]:
+    """Row of the parts list -> pieces, for the staff with the closed head, and its dock."""
     replaced = ("shaft_tube", "heat_shoe")
     return {r["id"]: r["balanced"] for r in used("balanced") if not is_foot(r) and r["id"] not in replaced} | {
         r["id"]: pieces(r) for mark in (SPINE, LEGLESS, DOCK) for r in marked(mark)}
-
-
-def to_build() -> dict[str, tuple[float, float]]:
-    """The weights of that staff, without the dock."""
-    return off_its_legs(with_spine())
 
 
 # --- heat --------------------------------------------------------------------------------
@@ -650,12 +655,12 @@ def spine_parts_table(mark: str = SPINE) -> str:
 
 
 def crown_table() -> str:
-    """The staff to build with either head."""
-    today, spent = to_build(), legless_cost()[0] + spine_cost() - cost("balanced")
+    """The staff to build, and the same with the closed head."""
+    spent = legless_cost()[0] + spine_cost() - cost("balanced")
     new, old = crown_prices()
     rows = []
-    for name, parts, dollars in (("Head that turns, as today", today, spent),
-                                 ("**Open crown**, nothing on its deck", with_crown(today), spent + new - old)):
+    for name, parts, dollars in (("**Open crown**, nothing on its deck", to_build(), spent + new - old),
+                                 ("Closed head that turns", closed_head(), spent)):
         h = carrying(parts, "spine")
         rows.append([name, f"{1e3 * above_the_collar(parts):,.0f}", f"{h['mass_kg']:.2f}", f"{h['cg_m']:.2f}",
                      f"{h['lean_torque_Nm']:.0f}", f"{h['swing_inertia_kgm2']:.2f}", money(dollars)])

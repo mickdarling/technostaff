@@ -25,4 +25,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 3 | `hot_mirror` | Hot mirror for 45 degrees, 25 mm | Edmund Optics | 43-955 | Edmund Optics | 1 | 0 | 1 | 53.00 ᵉ | 53.00 | 1 | 1-2 weeks | Glass | Thorlabs M254H45, $192.60, bands confirmed | For R13 and R14, which hold up nothing |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](edmund-optics.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](edmund-optics.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

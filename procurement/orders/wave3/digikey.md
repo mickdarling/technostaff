@@ -30,4 +30,4 @@
 | 16 | `pogo_pins` | Spring pin, 8.8 A, 3 mm of travel | Mill-Max | [7939-0-15-20-77-14-11-0](https://www.digikey.com/en/products/result?keywords=7939-0-15-20-77-14-11-0) | DigiKey | 4 | 4 | 8 | 2.00 ᵉ | 16.00 | 3 | 1-3 weeks | — | Mill-Max 0919 series | Confirm the full number at the dealer |
 | 17 | `presence_switch` | Micro switch, gold contacts, for the dock's seat | Omron | [D2F-01L](https://www.digikey.com/en/products/result?keywords=D2F-01L) | DigiKey | 1 | 1 | 2 | 0.80 ᵉ | 1.60 | 3 | 1-2 weeks | — | Omron D2F-01F, $1.39 | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](digikey.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](digikey.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

@@ -14,4 +14,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `flock` | Black flock, self-adhesive, 30 x 30 in | Thorlabs | [BFP1](https://www.thorlabs.com/NewGroupPage9_PF.cfm?Guide=10&Category_ID=14&ObjectGroup_ID=190) | Thorlabs | 1 | 0 | 1 | 37.40 | 37.40 | 2 | 1-2 weeks | — | Edmund #55 adhesive flock paper 54-585 (20 x 30 in, 2 sheets) | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

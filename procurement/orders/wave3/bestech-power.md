@@ -14,4 +14,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `bms` | Protection board, 4S, with balancing, 68 x 37 x 5 mm | BesTech Power | [LTN4S16A16A001](https://www.bestechpower.com/) | BesTech Power | 1 | 1 | 2 | 15.00 | 30.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | AA Portable Power PCB-S4A15, $17.83, from the US, trip current published, no balancing | Ask for the trip current and delay before ordering |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](bestech-power.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](bestech-power.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

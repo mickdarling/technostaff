@@ -12,4 +12,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `oscilloscope` | Oscilloscope, two channels, 200 MHz | Siglent | [SDS1202X-E](https://www.saelig.com/product/sds1202x-e.htm) | Saelig | 1 | 0 | 1 | 379.00 | 379.00 | 1 | 1-2 weeks | — | Rigol DHO812, $459, or borrow one | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](saelig.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](saelig.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

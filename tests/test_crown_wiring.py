@@ -14,6 +14,7 @@ from hardware.electrical import boards, harness, power
 from hardware.electrical import cover_switch as cover
 from hardware.electrical import interlock_logic as logic
 from procurement import crown as shop
+from procurement import master
 from sim import open_crown as study
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,13 +37,13 @@ def test_nothing_above_the_lid_can_light_the_laser():
 
 
 def test_the_shafts_harness_is_the_same_for_both_heads():
-    """So it can be made before the head is chosen."""
+    """So it stays right if the other head is ever wanted."""
     for c in harness.CABLES:
         if c.group in ("trunk", "battery", "ring", "dock") and c.id not in ("W17", "W41", "W42"):
             assert harness.CROWN_BY_ID[c.id] == c
             assert c.length("crown") == c.length("spine"), c.id
     text = (ROOT / "docs/OPEN_CROWN.md").read_text(encoding="utf-8")
-    assert f"Of its {len(harness.CROWN_CABLES)} cables, {len(harness.CROWN_CHANGED)} differ" in text
+    assert f"Of the {len(harness.CROWN_CABLES)} cables {len(harness.CROWN_CHANGED)} differ" in text
 
 
 def test_only_the_named_sockets_stay_empty():
@@ -136,8 +137,8 @@ def test_its_parts_and_plugs_can_be_bought():
 
 
 def test_the_shop_check_notices_a_missing_cable(monkeypatch):
-    fewer = tuple(x for x in shop.lines() if x.part_id != "hdmi_slim_6ft")
-    monkeypatch.setattr(shop, "lines", lambda: fewer)
+    fewer = tuple(x for x in master.crown() if x.part_id != "hdmi_slim_6ft")
+    monkeypatch.setattr(master, "crown", lambda: fewer)
     assert any(line.startswith("hdmi_slim_6ft") for line in shop.wiring())
 
 

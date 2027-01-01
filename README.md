@@ -85,7 +85,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
-| [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | A crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
+| [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | The head to build, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
 
 And to build it:
@@ -101,16 +101,17 @@ And to build it:
 | [firmware/ring_node/](firmware/ring_node/README.md) | The program in the camera ring: distance sensors, motion sensor, infrared lamps |
 | [firmware/motor_drive/](firmware/motor_drive/README.md) | The program that turns and tips the mirror |
 | [runtime/](runtime/README.md) and [docs/MINDSCOPE.md](docs/MINDSCOPE.md) | The program on the staff's computer, and the operator's screen |
+| [rust/](rust/README.md) | That program moves to Rust, piece by piece. The first piece decides whether there may be light |
 
 ![A long exposure of the simulated staff painting a room](docs/figures/sweep_long_exposure.png)
 
 The findings that change the concept:
 
-- **It is buildable** with parts on sale today: about $2,800 for a bench rig with its laser safety gear, then about $5,500 for the staff and its dock. With shipping, tax and a reserve, plan for about $11,500. Earlier versions of this page said $950 and $3,000; they left out the laser meter, the circuit boards, the spares and most of the machining.
+- **It is buildable** with parts on sale today: about $2,800 for a bench rig with its laser safety gear, then about $5,700 for the staff and its dock. With shipping, tax and a reserve, plan for about $11,800. Earlier versions of this page said $950 and $3,000; they left out the laser meter, the circuit boards, the spares and most of the machining.
 - **The shaft has to be aluminium where the computer is.** It is the heat sink. Carbon, wood or plastic would trap the heat.
-- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 4.0 kg in the hand instead of 6.9, and stands in a weighted dock at home. The carbon shaft with heat pipes, the version to order, weighs 4.4.
+- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 4.0 kg in the hand instead of 6.9, and stands in a weighted dock at home. The version to order has a carbon shaft with heat pipes and a crown that stands still, and weighs 4.6.
 - **The laser module needs a dark filter.** By the scanned-beam safety rules it is Class 3R as sold. A fixed filter is estimated to bring it inside Class 2, leaving 11 lumens, so the staff needs a dark room.
-- **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. Letting it turn with the mirror halves the mirror size.
+- **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. In the crown to build it stands still and only the mirror turns.
 - **Depth comes from the 360° cameras.** A perfectly co-linear camera sees no parallax, so it cannot measure distance. It is still the best way to check where the light lands.
 - **It paints one 39° × 23° window at a time**, not the whole room at once.
 - **Camera-based face blanking is the third layer of safety, never the first.** In simulation it protects people up to a very fast walk and fails for someone running.
@@ -162,7 +163,7 @@ And from the latest ones, on two people, film cameras and a thermal spine:
 
 ![The spine: whole, cut open, and without its carbon](cad/renders/thermal_spine.png)
 
-And from the crown that stands still:
+And from the crown that stands still, which is the head to build:
 
 ![The open crown taken apart on the left, and throwing a picture on the right](cad/renders/open_crown.png)
 
@@ -189,6 +190,7 @@ python3 -m sim crownheat  # a few seconds; the heat of that crown and of the who
 python3 -m sim volume     # about 2 s; several viewers, and a film camera
 python3 -m sim spine      # under a second; heat pipes and fins through carbon
 python3 -m sim crown      # about 10 s; the crown that stands still
+python3 -m sim crownheat  # a few seconds; the heat of that crown and of the whole staff
 ```
 
 The tests need pytest: `python3 -m venv .venv && .venv/bin/pip install -e ".[test]"`, then `.venv/bin/python -m pytest`. Those that rebuild the solids are slow, so allow an hour or more for all of them. `-k "not cad"` leaves most of those out.
@@ -225,6 +227,7 @@ python3 -m procurement                      # is the shopping list still one wit
 | `volume.py`, `volume_figures.py` | Eyes or a lens: inner and outer picture, shutter, exposure, moiré, shadows |
 | `spine.py`, `spine_figures.py` | Bars, heat pipes and pumped water in the shaft; slotted carbon; corrosion |
 | `open_crown.py`, `open_crown_figures.py` | The crown that stands still: shadows of its fins, the picture's roll, stiffness, cables |
+| `thermal_fin_crown.py`, `thermal_fin_crown_figures.py` | The crown's heat: its neck with and without ribs, posts as fins, the whole staff's ledger |
 | `airflow.c`, `airflow.py` | Solved airflow past fins, which the heat formulas are fitted to. `python3 -m sim airflow` reruns it, with a C compiler, in about ten minutes |
 | `demo.py`, `drawings.py`, `render.py`, `figures.py` | The end-to-end run and its pictures |
 

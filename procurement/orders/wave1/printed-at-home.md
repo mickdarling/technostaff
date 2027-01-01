@@ -14,4 +14,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `filter_holder` | Filter holder, OD 0.5, ASA, printed at home | made to order | [filter_holder.stl](../../../cad/stl/filter_holder.stl) | Printed at home | 1 | 0 | 1 | 0.00 ᵉ | 0.00 | 1 | 2 days | — | JLC3DP in ASA | Material: asa_filament. Needed on the bench. Print after the glass has been measured |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](printed-at-home.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](printed-at-home.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

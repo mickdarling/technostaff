@@ -16,12 +16,12 @@ from procurement import crown, master, orders, pages, reconcile
 from procurement.master import WAVES
 
 ROOT = Path(__file__).resolve().parent.parent
-LINES = {x.part_id: x for x in master.lines()}
+LINES = {x.part_id: x for x in master.listed()}  # with the closed head's own
+ORDERED = {x.part_id: x for x in master.lines()}
 PLAYBOOK = (ROOT / "procurement" / "ORDERING_PLAYBOOK.md").read_text(encoding="utf-8")
 FLAT = PLAYBOOK.replace("**", "")
 SHEETS = sorted((ROOT / "procurement" / "orders").glob("wave*/*.csv"))
-CROWN = {x.part_id: x for x in crown.lines()}
-CROWN_SHEETS = sorted(crown.FOLDER.glob("*.csv"))
+CROWN = {x.part_id: x for x in master.crown()}
 
 
 # --- the checks themselves ---------------------------------------------------------------------
@@ -38,8 +38,7 @@ def changed(monkeypatch):
     def put(**new):
         lines = tuple(replace(x, **new.get(x.part_id, {})) for x in LINES.values()
                       if new.get(x.part_id, {}) is not None)
-        master.lines.cache_clear()
-        monkeypatch.setattr(master, "lines", lambda: lines)
+        monkeypatch.setattr(master, "listed", lambda: lines)
     yield put
 
 
@@ -57,7 +56,7 @@ def changed(monkeypatch):
     ("bench rig", {"goggles": {"wave": 3}}, "goggles: needed for test R1"),
     ("bench rig", {"projector": {"wave": 3}}, "projector: the bench rig needs 1"),
     ("Gen 2 cost", {"gen2_projector": {"quantity": Decimal(2)}}, "the study says"),
-    ("order sheets and tables", {"mirror": {"spares": Decimal(1)}}, "do not add up"),
+    ("order sheets and tables", {"trunnion_pin": {"spares": Decimal(3)}}, "do not add up"),
 ])
 def test_a_mistake_in_the_list_is_found(changed, check, new, word):
     changed(**new)
@@ -72,17 +71,27 @@ def test_a_mistake_in_the_list_is_found(changed, check, new, word):
     ("fabricated parts", {"crown_cable_fin": {"spares": Decimal(0)}}, "crown_cable_fin: price or spares"),
     ("open crown", {"m3x16_pan": {"quantity": Decimal(4)}}, "m3x16_pan: 8 in the crown, 4"),
     ("open crown", {"m2p5x8_shcs": None}, "m2p5x8_shcs: on neither list"),
-    ("order sheets and tables", {"crown_mirror": {"spares": Decimal(1)}}, "crown's sheets do not add up"),
+    ("order sheets and tables", {"crown_mirror": {"spares": Decimal(1)}}, "do not add up"),
 ])
 def test_a_mistake_in_the_crowns_list_is_found(monkeypatch, check, new, word):
     lines = tuple(replace(x, **new.get(k, {})) for k, x in CROWN.items() if new.get(k, {}) is not None)
-    monkeypatch.setattr(crown, "lines", lambda: lines)
+    monkeypatch.setattr(master, "crown", lambda: lines)
     assert any(word in b for b in reconcile.CHECKS[check]()), word
 
 
+def test_the_open_crown_is_what_gets_ordered():
+    """And nothing that only the closed head needs, on any sheet of the waves."""
+    assert set(CROWN) <= set(ORDERED) and not set(master.CLOSED_HEAD) & set(ORDERED)
+    assert set(ORDERED) | set(master.CLOSED_HEAD) == set(LINES) | set(CROWN)
+    for sheet in SHEETS:
+        assert not {x.part_id for x in orders.read(sheet)} & set(master.CLOSED_HEAD), sheet
+    ribbon, both = ORDERED["ribbon_20"], LINES["ribbon_20"]  # one goes up a fin, the others are spares
+    assert ribbon.quantity == 1 and ribbon.order_units == both.order_units == 3
+
+
 def test_what_the_crown_leaves_out_is_what_it_replaces(monkeypatch):
-    short = {k: v for k, v in crown.LEFT_OUT.items() if k != "spindle"}
-    monkeypatch.setattr(crown, "LEFT_OUT", short | {"projector": "a mistake"})
+    short = {k: v for k, v in master.CLOSED_HEAD.items() if k != "spindle"}
+    monkeypatch.setattr(master, "CLOSED_HEAD", short | {"projector": "a mistake"})
     assert crown.replaced() == ["projector: left out, but still needed",
                                 "spindle: the crown replaces it, but it is still ordered"]
 
@@ -100,15 +109,18 @@ def test_the_script_runs_by_itself():
     for command in (["-m", "procurement"], [str(ROOT / "procurement" / "reconcile.py")]):
         got = subprocess.run([sys.executable, *command], cwd=ROOT, capture_output=True, text=True, timeout=600)
         assert got.returncode == 0, got.stdout + got.stderr
-        assert "FAIL" not in got.stdout and "241 lines" in got.stdout
+        assert "FAIL" not in got.stdout and f"{len(ORDERED)} lines" in got.stdout
 
 
 # --- sums, worked out again from the files alone -------------------------------------------------
 
 def test_sheets_and_list_have_the_same_dollars_and_grams():
     """Read as plain CSV, without any of the package's own code."""
-    with (ROOT / "procurement" / "master_bom.csv").open(newline="", encoding="utf-8") as f:
-        whole = list(csv.DictReader(f))
+    whole = []
+    for name in ("master_bom.csv", "crown_bom.csv"):
+        with (ROOT / "procurement" / name).open(newline="", encoding="utf-8") as f:
+            whole += [r for r in csv.DictReader(f) if r["part_id"] not in master.CLOSED_HEAD]
+    next(r for r in whole if r["part_id"] == "ribbon_20")["quantity"] = "1"
     dollars, grams, seen = Decimal(), Decimal(), Counter()
     for sheet in SHEETS:
         with sheet.open(newline="", encoding="utf-8") as f:
@@ -124,9 +136,12 @@ def test_sheets_and_list_have_the_same_dollars_and_grams():
 def test_the_parts_list_costs_what_the_shopping_list_says_without_spares():
     with weights.BOM.open(newline="", encoding="utf-8") as f:
         docs = {r["id"]: r for r in csv.DictReader(f)}
-    counts = weights.to_order()
+    counts = weights.closed_order()
     listed = sum(Decimal(docs[k]["price_usd"]) * n for k, n in counts.items())
     assert listed == sum(x.build_usd for x in LINES.values() if x.need == "staff")
+    ours, theirs = weights.crown_prices()
+    ordered = sum(x.build_usd for x in ORDERED.values() if x.need == "staff" and x.part_id not in crown.STAYS)
+    assert float(ordered) == pytest.approx(float(listed) + ours - theirs, abs=1e-6)
     legs = weights.legless_cost()
     assert float(listed) == pytest.approx(
         weights.spine_cost() + legs[0] + legs[1] - weights.cost("balanced"), abs=1e-6)
@@ -134,8 +149,11 @@ def test_the_parts_list_costs_what_the_shopping_list_says_without_spares():
 
 def test_the_staff_weighs_the_same_in_both_lists():
     dock = {r["id"] for r in weights.marked(weights.DOCK)}
-    staff = sum(x.build_g for x in LINES.values() if x.design_id and x.design_id not in dock)
-    assert float(staff) == pytest.approx(1000 * sum(kg for kg, _ in weights.to_build().values()), abs=1e-6)
+    for lines, staff in ((ORDERED, weights.to_build()), (LINES, weights.closed_head())):
+        bench_only = crown.STAYS if lines is ORDERED else ()
+        grams = sum(x.build_g for k, x in lines.items()
+                    if x.design_id and x.design_id not in dock and k not in bench_only)
+        assert float(grams) == pytest.approx(1000 * sum(kg for kg, _ in staff.values()), abs=1e-6)
     assert float(reconcile.dock_grams()) == pytest.approx(1000 * weights.dock()[0], abs=1e-6)
 
 
@@ -146,7 +164,7 @@ REQUIRED = {"Part ID", "Description", "Manufacturer", "MPN", "Vendor SKU", "Vend
             "Substitute or second source"}
 
 
-@pytest.mark.parametrize("sheet", SHEETS + CROWN_SHEETS, ids=lambda p: f"{p.parent.name}/{p.stem}")
+@pytest.mark.parametrize("sheet", SHEETS, ids=lambda p: f"{p.parent.name}/{p.stem}")
 def test_every_sheet_is_complete(sheet):
     with sheet.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -154,8 +172,7 @@ def test_every_sheet_is_complete(sheet):
     page = sheet.with_suffix(".md").read_text(encoding="utf-8")
     assert "Nothing on this sheet has been ordered" in page
     for r in rows:
-        wave = sheet.parent.name.removeprefix("wave").replace("crown", "3" if r["Vendor"] == "JLCPCB" else "2")
-        assert r["Order wave"] == wave, r["Part ID"]
+        assert r["Order wave"] == sheet.parent.name.removeprefix("wave"), r["Part ID"]
         assert f"`{r['Part ID']}`" in page and r["Substitute or second source"]
         units = Decimal(r["Order units"])
         assert units * Decimal(r["Pack"]) >= Decimal(r["Quantity"]) + Decimal(r["Spares qty"])
@@ -164,7 +181,7 @@ def test_every_sheet_is_complete(sheet):
 
 def test_links_in_the_sheets_lead_somewhere():
     for page in [orders.OUT / "README.md", crown.FOLDER / "README.md",
-                 *(p.with_suffix(".md") for p in SHEETS + CROWN_SHEETS)]:
+                 *(p.with_suffix(".md") for p in SHEETS)]:
         for target in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
             if not target.startswith("http"):
                 assert (page.parent / target.partition("#")[0]).exists(), f"{page.name}: {target}"
@@ -217,16 +234,16 @@ def test_quoted_numbers_in_the_playbook():
 
 def test_the_choice_of_head_is_priced():
     """From the two lists alone."""
-    out = sum(LINES[k].extended_usd for k in crown.LEFT_OUT)
-    buy = sum(x.extended_usd for x in CROWN.values())
-    waves = sum(x.extended_usd for x in LINES.values() if x.wave < 4 and x.need in ("staff", "test"))
-    for text in (f"| −{out:,.2f} |", f"| {buy:,.2f} |", f"**{waves - out + buy:,.2f}**",
-                 f"only the flat HDMI ribbon depends on the choice, ${LINES['hdmi_ffc'].extended_usd:.0f}"):
+    theirs = sum(LINES[k].extended_usd for k in master.CLOSED_HEAD)
+    ours = sum(x.extended_usd for x in CROWN.values())
+    closed = sum(x.extended_usd for x in LINES.values() if x.wave < 4 and x.need in ("staff", "test"))
+    for text in (f"| {theirs:,.2f} |", f"| −{ours:,.2f} |", f"**{closed - theirs + ours:,.2f}**", f"| {closed:,.2f} |",
+                 f"nobody has quoted for it: ${CROWN['crown_neck'].unit_usd:.0f} here"):
         assert text in PLAYBOOK, text
-    assert [k for k in crown.LEFT_OUT if LINES[k].wave == 1] == ["hdmi_ffc"]
     page = (crown.FOLDER / "README.md").read_text(encoding="utf-8")
-    assert "Nothing here has been ordered" in page and "Order one of them, not both" in page
-    assert set(crown.HOW) <= {x.vendor for x in CROWN.values()}
+    assert "Order one head, not both" in page and all(LINES[k].description in page for k in master.CLOSED_HEAD)
+    assert orders.read(crown.FOLDER / "closed_head.csv") == master.closed_head()
+    assert set(orders.HOW) <= {x.vendor for x in ORDERED.values()}
 
 
 def test_the_playbook_has_a_section_for_every_wave():

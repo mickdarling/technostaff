@@ -2,11 +2,11 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$587.28** for 42 lines. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 295 g, without packing.
+- To order: **$657.28** for 43 lines. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 305 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
-- **Cannot be ordered yet: the Gerber files do not exist.** Someone has to draw the boards from the [board specification](../../../hardware/electrical/pcb_spec.md), and someone else has to check them. The small parts below are fitted by the board maker from its own stock. Numbers starting with C are those of LCSC, its supplier, and so are the prices.
+- **Cannot be ordered yet: the Gerber files do not exist.** Someone has to draw the boards from the [board specification](../../../hardware/electrical/pcb_spec.md), and someone else has to check them. The small parts below are fitted by the board maker from its own stock. Numbers starting with C are those of LCSC, its supplier, and so are the prices. **The crown board is the exception:** [its files](../../../hardware/electrical/pcb_spec.md#the-crown-boards-files) are made and pass the project's own check. Have somebody look at them first, then order it with the others.
 
 ## Parts of the staff
 
@@ -54,5 +54,6 @@
 | 40 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 23 | 23 | 46 | 0.30 ᵉ | 13.80 | 3 | 2-3 weeks | — | DigiKey | — |
 | 41 | `gh_hdr_6` | Socket, JST GH, 6 ways, side entry | JST | SM06B-GHS-TB(LF)(SN) | JLCPCB | 2 | 2 | 4 | 0.45 ᵉ | 1.80 | 3 | 2-3 weeks | — | LCSC (JST) | — |
 | 42 | `gh_hdr_10` | Socket, JST GH, 10 ways, side entry | JST | SM10B-GHS-TB(LF)(SN) | JLCPCB | 3 | 3 | 6 | 0.70 ᵉ | 4.20 | 3 | 2-3 weeks | — | DigiKey BM10B-GHS-TBT | — |
+| 43 | `pcb_crown` | Crown board, 38 x 26, 2 layers, five bare, two of them with all parts fitted | made to order | [pcb_spec.md](../../../hardware/electrical/pcb_spec.md) | JLCPCB | 1 | 1 | 1 × 2 | 70.00 ᵉ | 70.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | PCBWay, or solder the nine parts by hand | Parts: hardware/electrical/crown_pcb_bom.csv. In one order with the three boards of wave 3 |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jlcpcb.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jlcpcb.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

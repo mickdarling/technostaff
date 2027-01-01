@@ -24,7 +24,7 @@ living-room demo on a tripod, $807 .......... issue #51
 wave 1: bench rig, $3,800 ................... stage 0, issue #6
         |-- light over Class 2, or a standing beam --> stop, sell the meter
         v
-waves 2 and 3, $7,700 ....................... boards need layout and review first
+waves 2 and 3, $8,000 ....................... boards need layout and review first
         |
 stage 1 mechanical -> stage 2 electrical -> stage 3 first light -> stage 4 first picture
         |                                        |
@@ -51,7 +51,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#11](https://github.com/mickdarling/technostaff/issues/11) | One ribbon could not carry 40 signals to the turning head | Three 20-way ribbons, with pins arranged so that no wrong plug can feed the projector |
 | [#12](https://github.com/mickdarling/technostaff/issues/12) | Whoever arms the staff stands inside the zone that keeps it dark | Fifteen seconds to step back, then the key has to be turned again |
 | [#13](https://github.com/mickdarling/technostaff/issues/13) | No radio on the chosen computer, and a carbon tube round it | Wireless version of the module, antenna in the plastic camera ring |
-| [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,500 with tests, shipping and reserve; the staff weighs 4.36 kg |
+| [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,800 with tests, shipping and reserve; the staff weighs 4.58 kg |
 | [#48](https://github.com/mickdarling/technostaff/issues/48) | A spike could break the switch that turns the laser off | It stood 20 V behind a clamp that lets through 39 V. Now 40 V behind 24 V, and a test compares every part |
 | [#49](https://github.com/mickdarling/technostaff/issues/49) | The interlock counted the age of a repeated face mask twice | Light dropped out after 100 ms and not after the 150 ms that the design allows |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | It can now: [fourteen files](../manufacturing/cnc_rfq_package.md#step-files) with true cylinders. No CAD program has opened them yet |
@@ -98,7 +98,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 |---|---|---|
 | [#22](https://github.com/mickdarling/technostaff/issues/22) | Measure what arrives before ordering what fits round it | Projector holes, switch threads, motor bolts, tube bore, filter thickness |
 | [#23](https://github.com/mickdarling/technostaff/issues/23) | Sixteen slots in a carbon tube, and two collars bonded blind | The scarcest service in the build and the joint nobody can see |
-| [#24](https://github.com/mickdarling/technostaff/issues/24) | The projector is rated to 35 °C and sits in a closed head | Air inside runs about 6 K over the room, the metal round the module about 25 K |
+| [#24](https://github.com/mickdarling/technostaff/issues/24) | The projector is rated to 35 °C and sits in a closed neck | By calculation the air beside it runs [14 K over the room](UNIFIED_FIN_CROWN_THERMAL.md), its metal 16 K. Two hours with a thermocouple will show it |
 | [#25](https://github.com/mickdarling/technostaff/issues/25) | Fuse, battery and plugs cannot be reached once the staff is closed | A blown 10 A fuse means taking the ferrule off and sliding the battery out |
 
 ### Stage 2: electrical, laser off
@@ -140,10 +140,10 @@ Nobody has to buy anything for these.
 | [#91](https://github.com/mickdarling/technostaff/issues/91) | A small wheel in front of the laser: clear, diffuser or shutter | Mick's choice, in place of any cover round the crown. In work on the same branch |
 | [#92](https://github.com/mickdarling/technostaff/issues/92) | Legs that a foot pushes out, to stand anywhere | Mick's wish. To be worked out: whether they fit beside the charging contacts, and how far they have to reach |
 | [#93](https://github.com/mickdarling/technostaff/issues/93) | Photographs of the whole staff and every part, rendered by night | Mick's wish. Only at night, and only while the computer has nothing else to do |
-| [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with |
+| [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with. **The first of five crates is [here](../rust/README.md):** what decides whether there may be light. Next: the touch grip |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
-| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | Worked out, drawn and wired in [OPEN_CROWN.md](OPEN_CROWN.md), with [order sheets](../procurement/orders/crown/README.md) and build steps. Its small board has its files. Open: somebody to review them, and every test on real parts |
+| [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
 
 ## 4 Buying and rules

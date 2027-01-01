@@ -2,8 +2,8 @@
 
 **Nothing on this sheet has been ordered.** Mechanical parts. After the bench rig has passed stage 0.
 
-- To order: **$158.00** for 21 lines. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 97 g, without packing.
+- To order: **$190.00** for 25 lines. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 116 g, without packing.
 - Slowest line: 1 week.
 - Ship to: ____________  Order number: ____________  Date: ____________
 - Paste *Vendor SKU* and *Order units* into the order pad. The part numbers were not checked on the site, which hides its pages from programs: compare each size with the description.
@@ -33,5 +33,9 @@
 | 19 | `m5x20_csk` | M5 x 20 countersunk screw, 18-8 stainless, pack of 50 | McMaster-Carr | [92125A214](https://www.mcmaster.com/product/92125A214/) | McMaster-Carr | 4 | 1 | 1 × 50 | 11.00 ᵉ | 11.00 | 2 | 1 week | — | ISO 10642 M5x20 A2 | — |
 | 20 | `dowel_2mm` | Dowel pin, 2 x 6 mm, m6, steel, pack of 100 | McMaster-Carr | [ISO 2338, 2 mm m6 x 6 mm](https://www.mcmaster.com/products/dowel-pins/diameter~2mm/) | McMaster-Carr | 4 | 4 | 1 × 100 | 9.00 ᵉ | 9.00 | 2 | 1 week | — | Zoro G3344643, h8, a looser fit | Two locate the projector, two hold the filter. Not 91585A129, which is 1.5 mm |
 | 21 | `shoe_sleeves` | Glass-filled nylon sleeve for M4, through the carbon | McMaster-Carr | M4 sleeve washer | McMaster-Carr | 2 | 2 | 4 | 1.50 ᵉ | 6.00 | 2 | 1 week | — | Turn them from nylon rod | — |
+| 22 | `m3x16_pan` | M3 x 16 pan head screw, 18-8 stainless, pack of 100 | any | M3 x 16 pan head, ISO 7045 | McMaster-Carr | 8 | 2 | 1 × 100 | 6.00 ᵉ | 6.00 | 2 | 1 week | — | Bolt Depot, or Accu | Fins to the neck, through both ears |
+| 23 | `m2p5x8_shcs` | M2.5 x 8 socket head screw, 18-8 stainless, pack of 100 | any | M2.5 x 8 socket head, ISO 4762 | McMaster-Carr | 4 | 2 | 1 × 100 | 9.00 ᵉ | 9.00 | 2 | 1 week | — | Bolt Depot, or Accu | Yoke to the pan motor's rotor |
+| 24 | `m2p5x8_selftap_csk` | M2.5 x 8 self-tapping countersunk screw for plastic, 18-8 stainless, pack of 100 | any | M2.5 x 8 thread-forming, countersunk | McMaster-Carr | 4 | 2 | 1 × 100 | 9.00 ᵉ | 9.00 | 2 | 1 week | — | Bolt Depot, or Accu | Lid to the neck, from the side |
+| 25 | `m2x6_more` | M2 x 6 self-tapping screw, pan head, 18-8 stainless, pack of 25 | any | 99461A915 | McMaster-Carr | 12 | 4 | 1 × 25 | 8.00 ᵉ | 8.00 | 2 | 1 week | — | Bolt Depot, or Accu | Two deck cameras and the one beside the projector. The collar takes 16 of the 25 in wave 2's pack |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](mcmaster-carr.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](mcmaster-carr.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

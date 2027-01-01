@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `hdmi_slim_aa` | Thin HDMI cable, full-size plugs, 3 ft | StarTech.com | [HDMIMM3HSS](https://startech.com/en-ca/cables/hdmimm3hss) | CDW | 1 | 0 | 1 | 11.00 ᵉ | 11.00 | 3 | 1 week | — | Any thin HDMI cable, 3.6 mm | Between the two camera-link boards. Mark it: it is not video |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](cdw.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](cdw.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

@@ -27,4 +27,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 9 | `bench_wiring` | Perfboard, wires, small transistors and resistors, 27 ohm 10 W resistor | any | assortment | DigiKey | 1 | 0 | 1 | 30.00 ᵉ | 30.00 | 1 | 1-2 weeks | — | A drawer of parts | The bench interlock, and the dummy load of stage 2 |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](digikey.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](digikey.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

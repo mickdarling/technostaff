@@ -71,7 +71,7 @@ GEAR = {
     "R4": "power_meter aperture_7mm nd_filter filter_holder asa_filament", "R5": "power_meter nd_filter",
     "R6": "power_meter hand_tools", "R7": "fast_photodiode oscilloscope bench_supply",
     "R8": "fast_photodiode oscilloscope bench_wiring", "R9": "projector bench_supply", "R10": "projector",
-    "R11": "hdmi_slim hdmi_ffc", "R12": "beam_camera ring_stand_in wide_lens projector",
+    "R11": "hdmi_slim", "R12": "beam_camera ring_stand_in wide_lens projector",
     "R13": "hot_mirror eyetap_camera eyetap_bandpass", "R14": "hot_mirror eyetap_camera eyetap_bandpass",
     "R15": "photodiode nd_filter filter_holder", "R16": "projector", "R17": "projector", "R18": "dummy_staff",
     "R19": "salt_test bench_wiring multimeter", "R20": "relay safety_mcu oscilloscope bench_wiring bench_cables"}
@@ -80,8 +80,8 @@ GEAR = {
 def fields() -> list[str]:
     """Every line can be ordered from: price, seller, lead time and a second source."""
     bad = []
-    every = (*master.lines(), *crown.lines())
-    rows = [r for path in (master.PATH, crown.PATH)
+    every = (*master.listed(), *master.crown())
+    rows = [r for path in (master.PATH, master.CROWN)
             for r in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))]
     for name, count in Counter(x.part_id for x in every).items():
         if count > 1:
@@ -129,13 +129,13 @@ def design() -> list[str]:
 
 
 def wanted() -> dict[str, int]:
-    """Rows of docs/bom.csv and how many of each: the staff with today's head, and the open crown's own parts."""
-    return weights.to_order() | {r["id"]: weights.pieces(r) for r in weights.marked(weights.CROWN)}
+    """Rows of docs/bom.csv and how many of each, for either head: all of them are in the two lists."""
+    return weights.closed_order() | {r["id"]: weights.pieces(r) for r in weights.marked(weights.CROWN)}
 
 
 def bought() -> dict[str, list[Line]]:
-    """Row of docs/bom.csv -> its lines on the shopping list or on the crown's."""
-    return master.by_design() | master.by_design(crown.lines())
+    """Row of docs/bom.csv -> its lines in the two lists, whichever head they are for."""
+    return master.by_design(master.listed()) | master.by_design(master.crown())
 
 
 def synced(row: dict[str, str]) -> dict[str, str]:
@@ -199,7 +199,9 @@ def dock_ids() -> set[str]:
 
 
 def staff_grams() -> Decimal:
-    return sum((x.build_g for x in master.pick(None, "staff") if x.design_id not in dock_ids()), Decimal())
+    """The staff with the open crown. What only the bench rig needs of its parts stays on the bench."""
+    return sum((x.build_g for x in master.pick(None, "staff") if x.design_id not in {*dock_ids(), *crown.STAYS}),
+               Decimal())
 
 
 def dock_grams() -> Decimal:
@@ -209,7 +211,7 @@ def dock_grams() -> Decimal:
 def cad_parts() -> list[str]:
     """Every fabricated part: count, spares, price and weight as in the CAD and the shop schedules."""
     bad, make = [], in_build() | in_crown()
-    ours = {x.part_id: x for x in (*master.lines(), *crown.lines()) if x.part_id in BY_NAME}
+    ours = {x.part_id: x for x in (*master.listed(), *master.crown()) if x.part_id in BY_NAME}
     for k in sorted(set(ours) ^ set(make)):
         bad.append(f"{k}: " + ("not to be made for this staff" if k in ours else "drawn, but not ordered"))
     for k in set(ours) & set(make):
@@ -226,7 +228,7 @@ def cad_parts() -> list[str]:
 
 def _count(ids: dict[str, Decimal], what: str) -> list[str]:
     """Compares counted quantities with the lines of the same name."""
-    lines = {x.part_id: x for x in master.lines()}
+    lines = {x.part_id: x for x in master.listed()}
     bad = []
     for k, n in ids.items():
         have = lines[k].quantity if k in lines else None
@@ -236,7 +238,8 @@ def _count(ids: dict[str, Decimal], what: str) -> list[str]:
 
 
 def screws() -> list[str]:
-    """Screws, washers and inserts, counted from the CAD's assembly steps."""
+    """Screws, washers and inserts, counted from the CAD's assembly steps with the closed head. The packs are bought for
+    that, and ``crown.screws`` finds that they are enough for the crown."""
     need: Counter[str] = Counter()
     d, skip = dims("spine"), ("Heat shoe", "Foot", "Service cap")
     for s in (*fasteners.SCREWS, *fasteners.LEGLESS_SCREWS, *fasteners.SPINE_SCREWS):
@@ -250,13 +253,14 @@ def screws() -> list[str]:
     for q in PRINTED:
         if found := re.match(r"(\d+) × M3", q.insert):
             need["insert_m3"] += int(found[1])
-    listed = {x.part_id for x in master.lines() if x.vendor == "McMaster-Carr" and x.design_id == "fasteners"}
+    listed = {x.part_id for x in master.listed() if x.vendor == "McMaster-Carr" and x.design_id == "fasteners"}
     return _count({k: Decimal(n) for k, n in need.items()}, "the staff") + [
         f"{k}: ordered, but nothing is held by it" for k in sorted(listed - set(need))]
 
 
 def wiring() -> list[str]:
-    """Wire by the metre, and every plug and contact, from the cut-list."""
+    """Wire by the metre, and every plug and contact, from the closed head's cut-list. ``crown.wiring`` checks that the
+    same packs are enough for the crown."""
     metres: dict[str, Decimal] = {}
     plugs: Counter[str] = Counter()
     seen = set()
@@ -273,7 +277,7 @@ def wiring() -> list[str]:
     need = {k: v for k, v in metres.items()} | {k: Decimal(n) for k, n in plugs.items() if k not in HANDMADE}
     bad = _count(need, "the cut-list")
     model = sum(c.mass() for c in harness.CABLES if c.group != "dock")
-    ours = sum(x.build_g for x in master.lines() if x.design_id in ("harness", "cable_spiral"))
+    ours = sum(x.build_g for x in master.listed() if x.design_id in ("harness", "cable_spiral"))
     if abs(float(ours) / model - 1) > 0.15:
         bad.append(f"harness: {ours} g ordered, {model:.0f} g by the wiring tables")
     return bad
@@ -305,7 +309,7 @@ def bench() -> list[str]:
 
 
 def still_crown() -> list[str]:
-    """The crown's list and what it takes off the waves: nothing twice, nothing missing, enough screws."""
+    """The crown's list and what it takes off the sheets: nothing twice, nothing missing, enough screws."""
     return crown.replaced() + crown.screws(SCREW_IDS) + crown.wiring()
 
 
@@ -324,11 +328,12 @@ def sheets() -> list[str]:
     for path in sorted(orders.OUT.glob("wave*/*.csv")):
         found += orders.read(path)
     if Counter(found) != Counter(master.lines()):
-        bad.append("the order sheets do not add up to the shopping list")
+        bad.append("the order sheets do not add up to what is to be ordered")
     if master.total(found) != master.total(master.lines()):
         bad.append(f"the sheets cost ${master.total(found)}, the list ${master.total(master.lines())}")
-    if Counter(x for path in crown.FOLDER.glob("*.csv") for x in orders.read(path)) != Counter(crown.lines()):
-        bad.append("the crown's sheets do not add up to its list")
+    spare = [x for path in crown.FOLDER.glob("*.csv") for x in orders.read(path)]
+    if {x.part_id for x in spare} & {x.part_id for x in found}:
+        bad.append("something of the closed head is on the order sheets")
     return bad
 
 
@@ -359,8 +364,7 @@ def main(argv: list[str] | None = None) -> int:
     needs = {n: master.total(master.pick(None, n)) for n in NEEDS}
     print(f"\n{len(master.lines())} lines. " + ", ".join(f"{n} ${v:,}" for n, v in needs.items()))
     print(f"Staff {staff_grams() / 1000:.3f} kg, dock {dock_grams() / 1000:.3f} kg.")
-    more, less = master.total(crown.lines()), master.total(crown.left_out())
-    print(f"With the crown that stands still: ${more:,} more, ${less:,} less.")
+    print(f"With the closed head instead: ${crown.dearer():,} less.")
     return 1 if failed else 0
 
 

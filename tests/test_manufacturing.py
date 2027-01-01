@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from cad import fasteners, weights
-from cad.assembly import dims
+from cad.assembly import CROWN_OUT, dims
 from cad.parts import BY_NAME
 from manufacturing import __main__ as build
 from manufacturing import pages, schedule
@@ -19,6 +19,9 @@ from manufacturing.schedule import (
     MACHINED,
     MANIFEST,
     PRINTED,
+    SHAFT_PRINTED,
+    TO_MACHINE,
+    TO_PRINT,
     in_build,
     in_crown,
 )
@@ -33,7 +36,7 @@ PRINTS = (HERE / "3d_print_sls_package.md").read_text(encoding="utf-8")
 OPTICS = (HERE / "optics_and_filter_spec.md").read_text(encoding="utf-8")
 MANUAL = (ROOT / "docs" / "BUILD_AND_COMMISSIONING_MANUAL.md").read_text(encoding="utf-8")
 WORDS = {n: w for n, w in enumerate("none one two three four five six seven eight nine ten eleven twelve thirteen "
-                                    "fourteen fifteen sixteen".split())}
+                                    "fourteen fifteen sixteen seventeen eighteen".split())}
 
 
 # --- schedules ----------------------------------------------------------------------------------------------
@@ -49,6 +52,18 @@ def test_tables_in_the_pages_are_current():
     assert not pages.stale()
     used = {name for p in pages.PAGES for name in re.findall(r"<!-- table: (.+?) -->", p.read_text(encoding="utf-8"))}
     assert used == set(pages.tables())
+
+
+def test_nobody_is_asked_to_make_the_closed_head():
+    """Its parts stand in two schedules of their own, and each part of either head in one schedule only."""
+    found = {}
+    for name in schedule.FILES:
+        with (HERE / name).open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                assert found.setdefault(row["part_id"], name) == name
+    closed = {k for k, name in found.items() if name.startswith("closed_head")}
+    assert closed == set(CROWN_OUT) & {m.part for m in (*MACHINED, *PRINTED)} - {"filter_holder"}
+    assert {m.part for m in TO_MACHINE} | {q.part for q in TO_PRINT} == set(found) - closed
 
 
 def test_every_fabricated_part_is_in_one_schedule():
@@ -126,32 +141,32 @@ def test_the_staff_goes_into_its_dock_for_any_tube_the_seller_may_send():
 # --- the pages -------------------------------------------------------------------------------------------------
 
 def test_counts_in_the_prose():
-    pieces = sum(pages.pieces(m.part) for m in MACHINED)
-    assert f"{WORDS[len(MACHINED)].capitalize()} different parts, {pieces} pieces with spares" in CNC
-    prints = sum(BY_NAME[q.part].qty for q in PRINTED)
-    assert f"**{WORDS[len(PRINTED)].capitalize()} different parts, {WORDS[prints]} pieces.**" in PRINTS
-    service = [q for q in PRINTED if q.process.startswith("MJF")]
+    pieces = sum(pages.pieces(m.part) for m in TO_MACHINE)
+    assert f"{WORDS[len(TO_MACHINE)].capitalize()} different parts, {pieces} pieces with spares" in CNC
+    prints = sum(BY_NAME[q.part].qty for q in TO_PRINT)
+    assert f"**{WORDS[len(TO_PRINT)].capitalize()} different parts, {WORDS[prints]} pieces.**" in PRINTS
+    service = [q for q in TO_PRINT if q.process.startswith("MJF")]
     assert f"{WORDS[len(service)].capitalize()} of them go to a service" in PRINTS
-    heavier = sum((MANIFEST[q.part]["volume_cm3"] * 1.01 - MANIFEST[q.part]["mass_g"]) * BY_NAME[q.part].qty
+    lighter = sum((MANIFEST[q.part]["mass_g"] - MANIFEST[q.part]["volume_cm3"] * 1.01) * BY_NAME[q.part].qty
                   for q in service)
-    assert abs(heavier) < 10
+    assert f"{lighter:.0f} g less for the {WORDS[len(service)]} parts" in PRINTS
     ring = MANIFEST["camera_ring"]
     assert ring["volume_cm3"] * 1.01 - ring["mass_g"] == pytest.approx(30, abs=5)
 
 
 def test_lots_hold_every_part_once():
     parts = [p for _, _, group, _ in pages.LOTS for p in group]
-    assert sorted(parts) == sorted(m.part for m in MACHINED)
+    assert sorted(parts) == sorted(m.part for m in TO_MACHINE)
+    beside = {"with the collars, as one anodising lot", "with the other fins, from one sheet", "with the cradle"}
     for _, _, group, when in pages.LOTS:
-        assert len({BY_PART[p].order for p in group} - {"with the collars, as one anodising lot"}) == 1, when
+        assert len({BY_PART[p].order for p in group} - beside) == 1, when
 
 
 def test_inserts_match_the_screws():
-    wanted = sum(int(re.match(r"(\d+) ×", q.insert)[1]) for q in PRINTED if q.insert != "none")
+    wanted = sum(int(re.match(r"(\d+) ×", q.insert)[1]) for q in TO_PRINT if q.insert != "none")
     table = PRINTS.split("<!-- inserts -->")[1].split("<!-- end -->")[0]
     assert sum(int(row.split("|")[3]) for row in table.strip().splitlines()[2:]) == wanted
-    used = sum(len(s.heads(dims())) for s in fasteners.SCREWS if s.into == "heat-set insert"
-               and "lid" not in s.step.lower())
+    used = sum(fasteners.count(s, dims("crown")) for s in fasteners.CROWN_SCREWS if s.into == "heat-set insert")
     assert used == wanted
 
 
@@ -177,7 +192,7 @@ def test_the_crown_is_made_as_it_is_drawn():
         sheet, _, height = fin.features
         assert sheet.high < MANIFEST[fin.part]["size_mm"][2] + 0.1  # what the ears of the neck leave room for
         assert height.nominal == pytest.approx(d["tilt_z"] + d["oc_floor"] - d["oc_foot_z"])
-    assert "Seven other prints" in PRINTS and len(CROWN_PRINTED) == 7
+    assert "Seven prints, six of plastic" in PRINTS and len(CROWN_PRINTED) == 7 and len(SHAFT_PRINTED) == 7
 
 
 def test_holes_in_the_tube_are_where_the_parts_are():

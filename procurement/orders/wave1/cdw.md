@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `hdmi_slim` | Thin HDMI cable, mini plug to full-size plug, 3 ft | StarTech.com | [HDMIACMM3S / 2472123](https://www.cdw.com/product/startech.com-3-ft-slim-high-speed-hdmi-to-mini-hdmi-cable-with-ethernet/2472123) | CDW | 1 | 0 | 1 | 8.99 | 8.99 | 1 | 1 week | — | DigiKey, the same part, $9.02 | Computer to the pan joint |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](cdw.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](cdw.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

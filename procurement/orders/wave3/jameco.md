@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `sleeve` | Braided sleeve, 1/4 in, 25 ft, for the laser supply and both bundles | Techflex | [CCP0.25BK25 / 162157](https://www.jameco.com/z/CCP0-25BK25-Techflex-25-Feet-Flexo-reg-1-4-Clean-Cut-Braided-Sleeve_162157.html) | Jameco | 1 | 0 | 1 | 12.95 | 12.95 | 3 | 1-2 weeks | — | Parts Express, 3/8 in | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jameco.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jameco.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

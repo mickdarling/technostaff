@@ -118,7 +118,7 @@ def _steps() -> list[Step]:
         "starts alone, how long it takes, and what it shows meanwhile.", "note")
     add("R10", 0, "Sharp at every distance", "A one-pixel grid at 1.5, 3 and 4.5 m. Can you tell the lines "
         "apart at each?", "confirm")
-    add("R11", 0, "Video through the whole cable", "0.9 m of thin HDMI cable and the 0.8 m ribbon. Count dropouts in "
+    add("R11", 0, "Video through the whole cable", "0.9 m of thin HDMI cable. Count dropouts in "
         "an hour.", "number", "dropouts", None, 0)
     add("R12", 0, "Loop from light to dark", "Light a lamp in front of the camera and time until its pixel goes dark "
         "on the wall.", "number", "ms", None, 93, why="77 ms budgeted, plus 20%: past that the masks have to grow")
@@ -131,7 +131,7 @@ def _steps() -> list[Step]:
     add("R16", 0, "Wall as a window", "Any projector, a phone on a tripod as the eye. Move the eye 0.5 m, draw again, "
         "photograph again. Do edges stay straight and corners meet within 20 mm?", "confirm")
     add("R17", 0, "Would you want it?", "Look at that picture for ten minutes. Write down what you felt.", "note")
-    add("R18", 0, "Carry it for an hour", "A 4.4 kg dummy that balances 0.95 m from the floor. Still happy with it?",
+    add("R18", 0, "Carry it for an hour", "A 4.6 kg dummy that balances 0.99 m from the floor. Still happy with it?",
         "confirm", why="before the shaft, the collar and the ferrule are cut")
     add("R19", 0, "Contacts in salt water", "Ferrule and rings in 5 mm of salt water for a minute, with 16.8 V behind "
         "the ideal diode. Current through the water.", "number", "mA", None, 1.0)
@@ -147,14 +147,14 @@ def _steps() -> list[Step]:
         "tolerance.", "confirm")
     add("M2", 1, "Metal is insulated from carbon", "Resistance between shaft and each collar, dry.", "number", "MΩ", 10,
         why="bare contact would corrode the aluminium")
-    add("M3", 1, "Runs true", "Sideways movement at the camera ring while the head turns once, by dial gauge.",
-        "number",
-        "mm", None, 0.3)
-    add("M4", 1, "Head turns freely", "±200° of pan by hand, ribbons in place. No snag, no crease?", "confirm")
+    add("M3", 1, "Runs true", "Sideways movement at the edge of the mirror's yoke while it turns from stop to stop, "
+        "by dial gauge.", "number", "mm", None, 0.3)
+    add("M4", 1, "Mirror turns freely", "From stop to stop by hand, 350°, wires in place. No snag, and "
+        "2 mm of air at every fin?", "confirm")
     add("M5", 1, "Mass", "The whole staff on a scale, with the parts that are not fitted yet laid beside it.", "number",
-        "kg", None, 4.5, why="calculated: 4.36 kg")
-    add("M6", 1, "Balance", "Height of the point where it balances on an edge.", "number", "m", 0.90, 1.00,
-        why="calculated: 0.95 m")
+        "kg", None, 4.7, why="calculated: 4.58 kg")
+    add("M6", 1, "Balance", "Height of the point where it balances on an edge.", "number", "m", 0.94, 1.04,
+        why="calculated: 0.99 m")
     add("M7", 1, "Dock holds it", "Pull at 1.5 m with a spring scale until it lifts. The least of eight directions.",
         "number", "N", 9)
     add("M8", 1, "Bump and drop", "Tip it 10 cm against a door frame, five times. Is everything still tight?",

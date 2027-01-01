@@ -140,7 +140,7 @@ def test_the_camera_under_the_mirror_sees_about_half():
     today = checks.beam_camera(0.0)
     assert seen[90.0] < seen[0.0] < seen[270.0] < today
     assert (f"{100 * seen[0.0]:.0f}% of the picture in front, {100 * seen[90.0]:.0f}% on one side wall and "
-            f"{100 * seen[270.0]:.0f}% on the other. Today it sees {100 * today:.0f}%") in PAGE
+            f"{100 * seen[270.0]:.0f}% on the other. In the closed head it sees {100 * today:.0f}%") in PAGE
 
 
 @pytest.mark.parametrize("camera", range(4))
@@ -213,10 +213,9 @@ def test_ready_made_cables_are_long_enough():
 
 
 def test_page_quotes_weight_and_price():
-    today, new = weights.to_build(), weights.with_crown(weights.to_build())
-    grams = [1e3 * weights.above_the_collar(p) for p in (today, new)]
+    grams = [1e3 * weights.above_the_collar(p) for p in (weights.closed_head(), weights.to_build())]
     ours, theirs = weights.crown_prices()
-    assert 200 < grams[1] - grams[0] < 250 and 200 < ours - theirs < 240  # the metal neck, nearly all of it
+    assert 200 < grams[1] - grams[0] < 250 and 200 < ours - theirs < 230  # the metal neck, nearly all of it
     assert f"weighs {grams[1]:,.0f} g and the closed one {grams[0]:,.0f} g" in PAGE
     assert f"${ours:.0f} against ${theirs:.0f}" in PAGE
     made = [p for p in PARTS if p.option == "crown"]

@@ -7,13 +7,14 @@ import io
 import math
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PATH = HERE / "master_bom.csv"
+CROWN = HERE / "crown_bom.csv"  # the head's own lines
 CENT = Decimal("0.01")
 
 NEEDS = {
@@ -30,6 +31,27 @@ WAVES = {
     3: ("Electronics, battery, dock and harness", "After the bench rig has passed stage 0"),
     4: ("Gen 2, optional", "Not before Gen 1 works"),
 }
+# Lines that only the closed head needs, the one that turns as a whole. Mick chose the open crown on 2027-01-01.
+CLOSED_HEAD = {
+    "hdmi_ffc": "The projector's cable no longer crosses a joint that turns. Bench test R11 then needs only the thin "
+                "cable",
+    "head_base": "The projector stands in the neck",
+    "spindle": "Only the mirror turns, on the pan motor's own shaft",
+    "projector_cradle": "The crown's cradle has a round flange",
+    "crown_shell": "Four fins, and air",
+    "bearing_cap": "Went with the spindle",
+    "pan_housing": "The neck takes its place",
+    "mirror_carrier": "The crown's mirror has another size",
+    "yoke_motor_arm": "The crown's yoke is one piece",
+    "yoke_bearing_arm": "The same",
+    "camera_bracket": "The shelf in the neck takes its place",
+    "mirror": "75 x 75 mm does not turn between the fins",
+    "window_glass": "There is no window",
+    "glass_cutting": "The same",
+    "low_bearing": "One thin bearing is enough",
+}
+# Of these the closed head uses more: the rest of the packs are spares.
+FEWER = {"ribbon_20": 1}  # one goes up a fin; the closed head's second one crosses the joint that turns
 LEAD = re.compile(r"(\d+)(?:-(\d+))? (day|week)s?")
 
 
@@ -129,8 +151,29 @@ def read(text: str) -> tuple[Line, ...]:
 
 
 @lru_cache(maxsize=1)
-def lines() -> tuple[Line, ...]:
+def listed() -> tuple[Line, ...]:
+    """Every line of the list. Those in ``CLOSED_HEAD`` are not ordered."""
     return read(PATH.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def crown() -> tuple[Line, ...]:
+    """The open crown's own lines."""
+    return read(CROWN.read_text(encoding="utf-8"))
+
+
+def lines() -> tuple[Line, ...]:
+    """What to order: the staff with the open crown, its dock, and the gear to test them."""
+    stay = [x for x in listed() if x.part_id not in CLOSED_HEAD]
+    for n, x in enumerate(stay):
+        if fewer := x.quantity - FEWER.get(x.part_id, x.quantity):
+            stay[n] = replace(x, quantity=x.quantity - fewer, spares=x.spares + fewer)
+    return (*stay, *crown())
+
+
+def closed_head() -> list[Line]:
+    """What the head that turns as a whole would need in place of the open crown's own lines."""
+    return [x for x in listed() if x.part_id in CLOSED_HEAD]
 
 
 def by_design(some: Iterable[Line] | None = None) -> dict[str, list[Line]]:

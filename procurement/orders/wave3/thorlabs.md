@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `ir_card` | Infrared card, shows where the 850 nm lamps point | Thorlabs | [VRC5](https://www.thorlabs.com/laser-viewing-cards?amp=&pn=VRC5) | Thorlabs | 1 | 0 | 1 | 157.02 | 157.02 | 3 | 1-2 weeks | — | A camera without infrared filter shows the same for nothing | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

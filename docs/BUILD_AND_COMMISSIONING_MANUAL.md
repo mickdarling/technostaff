@@ -57,7 +57,7 @@ What each costs, and what can be borrowed, is in the [Wave 1 sheet](../procureme
 ### Set up
 
 1. Screw a 600 × 300 mm board to a table against a wall. The beam runs along it to a matt black board, at least 1 m wide. Cover windows, mirrors and picture glass.
-2. **Before powering the projector, measure it:** the two locating holes, the thickness, the scanner's place. The [cradle](../cad/drawings/projector_cradle.svg) is ordered from these numbers.
+2. **Before powering the projector, measure it:** the two locating holes, the thickness, the scanner's place. The [cradle](../cad/drawings/crown_cradle.svg) is ordered from these numbers.
 3. Bolt the projector down by its own holes, with a printed copy of the cradle. It must not be able to fall over or turn.
 4. Wire the projector's supply through the emergency stop, both contacts in series. This is not the interlock yet, only a way to stop.
 5. Measure the filter's thickness. Print the [filter holder](../cad/drawings/filter_holder.svg) to suit and fit the glass as in the [optics page](../manufacturing/optics_and_filter_spec.md#3-fitting-the-filter). Keep a way to lift the whole holder off for R3.
@@ -88,14 +88,14 @@ What each costs, and what can be borrowed, is in the [Wave 1 sheet](../procureme
 | R8 | Time to darkness | Open the supply switch while the photodiode is on an oscilloscope. From the switch to the last light. *2 ms calculated, with 470 µF assumed inside the projector.* | 6 ms or less | yes |
 | R9 | Comes back by itself? | Take the supply away and give it back. Write down whether the projector starts alone, how long it takes, and what it shows meanwhile. | written down | yes |
 | R10 | Sharp at every distance | A one-pixel grid at 1.5, 3 and 4.5 m. Can you tell the lines apart at each? | yes | yes |
-| R11 | Video through the whole cable | 0.9 m of thin HDMI cable and the 0.8 m ribbon. Count dropouts in an hour. | 0 dropouts or less | yes |
+| R11 | Video through the whole cable | 0.9 m of thin HDMI cable. Count dropouts in an hour. | 0 dropouts or less | yes |
 | R12 | Loop from light to dark | Light a lamp in front of the camera and time until its pixel goes dark on the wall. *77 ms budgeted, plus 20%: past that the masks have to grow.* | 93 ms or less | yes |
 | R13 | Stray light, clean glass | The EyeTap rig with a clean window: electrons of laser light in the infrared picture, against the eye's signal. | 10 % of signal or less | no |
 | R14 | Stray light, dusty glass | The same after a week uncovered. | 30 % of signal or less | no |
 | R15 | Photodiode sees the missing filter | Reading in the light trap without the filter, divided by the reading with it. | 2.8 to 3.6 times | yes |
 | R16 | Wall as a window | Any projector, a phone on a tripod as the eye. Move the eye 0.5 m, draw again, photograph again. Do edges stay straight and corners meet within 20 mm? | yes | yes |
 | R17 | Would you want it? | Look at that picture for ten minutes. Write down what you felt. | written down | yes |
-| R18 | Carry it for an hour | A 4.4 kg dummy that balances 0.95 m from the floor. Still happy with it? *Before the shaft, the collar and the ferrule are cut.* | yes | yes |
+| R18 | Carry it for an hour | A 4.6 kg dummy that balances 0.99 m from the floor. Still happy with it? *Before the shaft, the collar and the ferrule are cut.* | yes | yes |
 | R19 | Contacts in salt water | Ferrule and rings in 5 mm of salt water for a minute, with 16.8 V behind the ideal diode. Current through the water. | 1 mA or less | yes |
 | R20 | Relay lets go | Time from the last pulse to both contacts open, on an oscilloscope. *22 ms estimated.* | 30 ms or less | yes |
 | R21 | Time to draw a picture | On the staff's computer, or a Raspberry Pi 5, which has the same chip: `python3 -m runtime picture --by es --detail 2 --time 500`. The time for 99% of the pictures. It has to name V3D, not llvmpipe. *Counted: about 5 ms, if 30% of the chip's peak can be used. A picture is due every 16.7 ms.* | 8 ms or less | yes |
@@ -130,15 +130,15 @@ Measure every size in the `critical_features` column of the [machining schedule]
 
 ### Sub-assemblies
 
-**For the crown that stands still,** build C and the upper part of B by [its own page](OPEN_CROWN.md#9-build-it). Everything else here stays.
+The head is the [crown that stands still](OPEN_CROWN.md). Its own page has [the steps](OPEN_CROWN.md#9-build-it) for B and C, and six tests of its own.
 
 Details and screw sizes are in [DRAWINGS.md](DRAWINGS.md#7-assembly-order). A driver reaches every screw at the moment it is fitted: that was checked in the CAD.
 
 | | Build | Watch for |
 |---|---|---|
 | **A. Shaft** | Slots, collars, blades, saddles, as in the [carbon page](../manufacturing/cfrp_tube_and_galvanic_spec.md) | The rod through both collars before the glue sets. It is the one chance to line up the heat pipes |
-| **B. Pan stage** | Camera core, ring, pan motor, housing, bearings, spindle | Ream the printed seats first. Bearings go in by thumb, never by hammer |
-| **C. Head** | Base, cradle, filter holder, yoke, mirror carrier, shroud | **Program the tilt encoder first,** test M9: once it is built in, nothing can reach it. Fit a dummy projector. Leave the real mirror and glass in their boxes until stage 3 |
+| **B. Collar and neck** | Camera core, ring, neck, cradle, lid with the filter | Tap the neck's sixteen threads and paint it before anything goes in. Fit a dummy projector |
+| **C. Crown** | Fins, hub with both motors, yoke, mirror tray, deck | **Program the tilt encoder first,** test M9: once it is built in, nothing can reach it. Ream the printed seats, and press the bearing in by thumb. Leave the real mirror in its box until stage 3 |
 | **D. Ferrule and dock** | Rubber tip, dock base, socket, rubber ring | The staff has to drop in and lift out with one hand |
 | **E. Heat path** | Shoe, two heat pipes | Solder below 140 °C, or the pipes burst. Test them [on the bench first](THERMAL_SPINE.md#11-build-and-test) |
 
@@ -151,10 +151,10 @@ Then join A, B, C and D without wires. In place of the cells put steel rod of th
 |---|---|---|---|---|
 | M1 | Parts match the drawings | Every machined part against its drawing. Write down what is out of tolerance. | yes | yes |
 | M2 | Metal is insulated from carbon | Resistance between shaft and each collar, dry. *Bare contact would corrode the aluminium.* | 10 MΩ or more | yes |
-| M3 | Runs true | Sideways movement at the camera ring while the head turns once, by dial gauge. | 0.3 mm or less | yes |
-| M4 | Head turns freely | ±200° of pan by hand, ribbons in place. No snag, no crease? | yes | yes |
-| M5 | Mass | The whole staff on a scale, with the parts that are not fitted yet laid beside it. *Calculated: 4.36 kg.* | 4.5 kg or less | yes |
-| M6 | Balance | Height of the point where it balances on an edge. *Calculated: 0.95 m.* | 0.9 to 1 m | yes |
+| M3 | Runs true | Sideways movement at the edge of the mirror's yoke while it turns from stop to stop, by dial gauge. | 0.3 mm or less | yes |
+| M4 | Mirror turns freely | From stop to stop by hand, 350°, wires in place. No snag, and 2 mm of air at every fin? | yes | yes |
+| M5 | Mass | The whole staff on a scale, with the parts that are not fitted yet laid beside it. *Calculated: 4.58 kg.* | 4.7 kg or less | yes |
+| M6 | Balance | Height of the point where it balances on an edge. *Calculated: 0.99 m.* | 0.94 to 1.04 m | yes |
 | M7 | Dock holds it | Pull at 1.5 m with a spring scale until it lifts. The least of eight directions. | 9 N or more | yes |
 | M8 | Bump and drop | Tip it 10 cm against a door frame, five times. Is everything still tight? | yes | yes |
 | M9 | Tilt encoder set up | **Before the yoke is closed.** The module wired to a Raspberry Pi: `python3 -m runtime tilt-encoder /dev/spidev0.0`. With its magnet on the shaft and the mirror held in the middle of its travel: the same with `--zero`. Power off and on. Does `--check` say it is ready? *It leaves its factory with one pulse a turn, and the staff has no wires to change that.* | yes | yes |
@@ -202,12 +202,12 @@ Use 14.4 V with the limit at 0.5 A. **No battery yet.**
 
 ### Harness
 
-Make every cable on the board, from the [cut list](../hardware/electrical/harness_cutlist.csv). Buzz each wire from end to end before it goes into the shaft. Then:
+Make every cable on the board, from the cut lists: [all cables](../hardware/electrical/harness_cutlist.csv), and [those above the camera collar](../hardware/electrical/crown_harness.csv), which take the place of the ones with the same numbers. Buzz each wire from end to end before it goes into the shaft. Then:
 
 - Two bundles: the interlock's in one, with the laser supply (W09) in a sleeve of its own, and the computer's in the other. They never share a tie.
 - Paint both ends of ribbon S violet and of ribbon W yellow. Swapped, they short a supply and blow a fuse.
 - **Look at the bare contacts of each ribbon.** They must be on the same side at both ends. Buzz it on the boards before power: way 1 at the ring is way 20 at the head. The other kind of ribbon also blows a fuse.
-- With the open crown, the cables above the camera collar come from [another list](../hardware/electrical/crown_harness.csv). Those in the shaft are the same.
+- **Two lists, because the first was made for the closed head.** Where a cable is in both, the crown's list counts.
 - Everything is joined on the bench and slides into the shaft as one train ([step 11](DRAWINGS.md#7-assembly-order)).
 
 ### Tests

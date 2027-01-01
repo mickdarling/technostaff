@@ -22,4 +22,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 5 | `curtain` | Blackout curtain, 5 x 9 ft | Thorlabs | [BK5](https://www.thorlabs.com/NewGroupPage9_PF.cfm?Guide=10&Category_ID=14&ObjectGroup_ID=190) | Thorlabs | 1 | 0 | 1 | 65.00 ᵉ | 65.00 | 1 | 1-2 weeks | — | Blankets | Not a certified laser barrier. A closed room with covered windows does the same |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](thorlabs.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

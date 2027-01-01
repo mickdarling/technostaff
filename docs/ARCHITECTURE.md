@@ -16,7 +16,7 @@ Contents: [1 Summary](#1-summary) · [2 Projector](#2-laser-projector) · [3 Eye
 
 ## 1. Summary
 
-The staff is buildable with parts on sale today, for roughly **$2,800** as a bench rig with its laser safety gear and **$5,500** more as a freestanding staff with its dock, before shipping, tax and reserve. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
+The staff is buildable with parts on sale today, for roughly **$2,800** as a bench rig with its laser safety gear and **$5,700** more as a freestanding staff with its dock, before shipping, tax and reserve. It will paint a sharp, geometrically correct window of about 39° × 23° anywhere around it except near straight up. It needs a dark room.
 
 **The recommended design**
 
@@ -24,8 +24,8 @@ The staff is buildable with parts on sale today, for roughly **$2,800** as a ben
 |---|---|---|
 | Projector | Ultimems HD309, 720p, 34 lm laser-scanning module | Small, documented and on sale; exposes a hardware off pin and a fault signal |
 | Brightness | Fixed OD 0.5 filter over the aperture: 34 lm becomes 11 lm | Without it the beam exceeds the Class 2 limit close up |
-| Steering | Projector and mirror pan together; only the mirror tilts | Halves the mirror and stops the picture rolling as it pans |
-| Beam-side camera | Small camera beside the projector, sharing the mirror | No beam-splitter, no lost light, no ghosts |
+| Head | [A crown that stands still](OPEN_CROWN.md): four thin fins, one turning mirror, the projector fixed in a ribbed aluminium neck | Mick's choice. Cables and cameras on top never turn. The picture rolls, and is narrower on the side walls |
+| Second camera | On the crown's deck | Above the mirror it sees the whole picture. Inside, beside a fixed projector, it would lose half of it |
 | Room camera | Ring of four wide global-shutter cameras, 230 mm below the mirror | Provides the baseline that depth needs, and an unblocked 360° view |
 | Face protection | Passive filter first, hardware cut-off second, camera blanking third | Cameras are not safety-rated parts |
 | Power | 8 × 21700 cells low in the shaft | 144 Wh, about 4.4 hours |
@@ -238,11 +238,11 @@ The weight argument for a low projector does not apply either: the module weighs
 
 The fixed projector looks simpler, but it needs a mirror at least twice as long. Its picture also rolls as the mirror pans: a quarter turn puts the frame on its side, and the largest upright 16:9 window shrinks from 39° to 20–23° wide.
 
-**The projector therefore rides the pan stage.** The cost is a cable that has to turn. A loose spiral of flat flex allowing ±200° handles it, and the software unwinds during dark moments. An HDMI slip ring would allow endless rotation, but it is expensive and a likely source of video faults.
+**In the closed head the projector therefore rides the pan stage.** The cost is a cable that has to turn. A loose spiral of flat flex allowing ±200° handles it, and the software unwinds during dark moments. An HDMI slip ring would allow endless rotation, but it is expensive and a likely source of video faults.
 
 This also keeps the yoke, wiring and shroud permanently beside or *behind* the beam. Only the steepest tilts lose a corner of the picture to the window's edge (section 4.8). The crown turning to follow the magic is a free piece of theatre.
 
-**The other way round is drawn as well.** In the [open crown](OPEN_CROWN.md) the projector stands still and one mirror of 80 × 60 mm turns above it, between four thin fins. It accepts the roll, and in return the cables and the cameras on top never turn.
+**The head to build is the other way round.** Mick chose it on 2027-01-01. In the [open crown](OPEN_CROWN.md) the projector stands still and one mirror of 80 × 60 mm turns above it, between four thin fins. It accepts the roll, and in return the cables and the cameras on top never turn. The rest of this section was worked out for the closed head; what differs is on the crown's own page.
 
 ### 4.4 Mirror
 
@@ -260,7 +260,7 @@ This also keeps the yoke, wiring and shroud permanently beside or *behind* the b
 | Fixed clear cylinder | Bends rays that miss its axis. A 3 mm acrylic wall at 65 mm radius turns a ray 20 mm off-axis by **5.5 mrad**, about 50 times the calibrated pointing error |
 | **Flat window that pans with the head** | **Chosen.** Shifts rays sideways by about a millimetre and does not bend them |
 
-The [open crown](OPEN_CROWN.md#7-an-open-crown-and-safety) is an option by now. It moves the cover switches down to a sealed lid over the projector. The dust stays.
+That table is about the closed head. The [open crown](OPEN_CROWN.md#7-an-open-crown-and-safety), which is the one to build, needs no window. Its cover switches are on a sealed lid over the projector. The dust stays.
 
 Use anti-reflection picture glass, flat and upright. Tilting it 5° was considered and dropped: the mirror already turns the beam through every angle, so for some tilt the reflection always comes back. With under 1% reflected twice, the faint ghost is masked in software where it matters. The filter does keep its 5° tilt, because the beam always meets it squarely. If the look demands a cylinder, put its two radii into the calibration model.
 
@@ -355,7 +355,7 @@ The mirror's 10 mm offset leaves it slightly out of balance: 5 mN·m with the ca
 
 **No rubber seals near these motors.** The bearings on both axes are shielded with metal (ZZ). Rubber seals (2RS) on the pan bearings would drag with over 200 mN·m by [SKF's sum](https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7), four times what the motor is counted on for here. The first parts list had them.
 
-**The [program for both motors](../firmware/motor_drive/README.md) is written** and runs on simulated motors, from half to twice as strong as assumed. Its figures are for the [crown that stands still](OPEN_CROWN.md). The head that turns as a whole is much heavier and needs its own.
+**The [program for both motors](../firmware/motor_drive/README.md) is written** and runs on simulated motors, from half to twice as strong as assumed. Its figures are for the [crown that stands still](OPEN_CROWN.md). The closed head is much heavier and would need its own.
 
 ### 5.4 Sway
 
@@ -577,9 +577,9 @@ Goal: prove the safety case, the optics and the calibration on a table, inside a
 | [Akizuki Denshi](../procurement/orders/wave1/akizuki-denshi.md) | 2 | 301 |
 | [DigiKey](../procurement/orders/wave1/digikey.md) | 9 | 227 |
 | [NoIR LaserShields](../procurement/orders/wave1/noir-lasershields.md) | 1 | 182 |
-| [Amazon](../procurement/orders/wave1/amazon.md) | 9 | 168 |
 | [Edmund Optics](../procurement/orders/wave1/edmund-optics.md) | 2 | 167 |
 | [Home Depot](../procurement/orders/wave1/home-depot.md) | 4 | 155 |
+| [Amazon](../procurement/orders/wave1/amazon.md) | 8 | 140 |
 | [Newark](../procurement/orders/wave1/newark.md) | 1 | 84 |
 | [Waveshare](../procurement/orders/wave1/waveshare.md) | 2 | 78 |
 | [MyHeatSinks](../procurement/orders/wave1/myheatsinks.md) | 1 | 75 |
@@ -590,8 +590,8 @@ Goal: prove the safety case, the optics and the calibration on a table, inside a
 | [Adafruit](../procurement/orders/wave1/adafruit.md) | 1 | 20 |
 | [TestEquity](../procurement/orders/wave1/testequity.md) | 1 | 13 |
 | [CDW](../procurement/orders/wave1/cdw.md) | 1 | 9 |
-| **Total** |  | **2,824** |
-| **With 15% contingency** |  | **3,250** |
+| **Total** |  | **2,796** |
+| **With 15% contingency** |  | **3,220** |
 <!-- end -->
 
 **Leave Phase 0 only when**
@@ -611,28 +611,28 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 <!-- table: phase 1 -->
 | Seller | Lines | Cost |
 | --- | ---: | ---: |
-| [Machine shop, by quote](../procurement/orders/wave2/machine-shop-by-quote.md) | 10 | 1,295 |
+| [Machine shop, by quote](../procurement/orders/wave2/machine-shop-by-quote.md) | 9 | 1,155 |
 | [DragonPlate](../procurement/orders/wave2/dragonplate.md) | 3 | 653 |
-| [McMaster-Carr](../procurement/orders/wave2/mcmaster-carr.md) | 21 | 158 |
-| [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 11 | 110 |
+| [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 11 | 362 |
+| [McMaster-Carr](../procurement/orders/wave2/mcmaster-carr.md) | 25 | 190 |
+| [SendCutSend](../procurement/orders/wave2/sendcutsend.md) | 3 | 135 |
 | [OSH Cut](../procurement/orders/wave2/osh-cut.md) | 1 | 95 |
-| [SendCutSend](../procurement/orders/wave2/sendcutsend.md) | 1 | 72 |
-| [Zoro](../procurement/orders/wave2/zoro.md) | 5 | 61 |
+| [Amazon](../procurement/orders/wave2/amazon.md) | 8 | 80 |
 | [Ellsworth Adhesives](../procurement/orders/wave2/ellsworth-adhesives.md) | 1 | 60 |
-| [Edmund Optics](../procurement/orders/wave2/edmund-optics.md) | 1 | 55 |
-| [Frame Destination](../procurement/orders/wave2/frame-destination.md) | 1 | 54 |
-| [Amazon](../procurement/orders/wave2/amazon.md) | 3 | 52 |
+| [Zoro](../procurement/orders/wave2/zoro.md) | 4 | 53 |
+| [First Surface Mirror](../procurement/orders/wave2/first-surface-mirror.md) | 1 | 45 |
 | [Thorlabs](../procurement/orders/wave2/thorlabs.md) | 1 | 37 |
+| [DigiKey](../procurement/orders/wave2/digikey.md) | 3 | 37 |
 | [TestEquity](../procurement/orders/wave2/testequity.md) | 1 | 33 |
-| [DigiKey](../procurement/orders/wave2/digikey.md) | 2 | 31 |
 | [Aircraft Spruce](../procurement/orders/wave2/aircraft-spruce.md) | 2 | 21 |
 | [Target](../procurement/orders/wave2/target.md) | 1 | 19 |
-| [Local glazier](../procurement/orders/wave2/local-glazier.md) | 1 | 15 |
 | [Home Depot](../procurement/orders/wave2/home-depot.md) | 1 | 12 |
 | [Rock West Composites](../procurement/orders/wave2/rock-west-composites.md) | 1 | 12 |
 | [Prusa Research](../procurement/orders/wave2/prusa-research.md) | 1 | 11 |
+| [CDW](../procurement/orders/wave2/cdw.md) | 1 | 10 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 42 | 587 |
+| [Waveshare](../procurement/orders/wave2/waveshare.md) | 1 | 6 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 43 | 657 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -650,8 +650,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,480** |
-| **With 20% contingency** |  | **6,580** |
+| **Total** |  | **5,720** |
+| **With 20% contingency** |  | **6,860** |
 <!-- end -->
 
 On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.

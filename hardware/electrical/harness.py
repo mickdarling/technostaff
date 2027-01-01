@@ -3,7 +3,7 @@
 Lengths are not typed in. Each cable has a route up the shaft, and the heights come from the CAD dimensions, so moving
 a part moves the cut length. The staff to order has the thermal spine; the plain shaft is worked out beside it.
 
-``CABLES`` is the staff with today's head. ``CROWN_CABLES`` is the same staff with the open crown: nothing in the shaft
+``CABLES`` is the staff with the closed head. ``CROWN_CABLES`` is the same staff with the open crown, the one to build: nothing in the shaft
 changes, except that the video cable goes on to the projector.
 """
 from __future__ import annotations

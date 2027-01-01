@@ -37,4 +37,4 @@
 | 19 | `crimp_tool` | Crimp tool for JST GH and Micro-Fit | Engineer | PA-09 | Amazon | 1 | 0 | 1 | 46.53 ᵉ | 46.53 | 3 | 1-2 weeks | — | Engineer PA-24, $29.95, for Micro-Fit; GH leads ready crimped | — |
 | 20 | `spot_welder` | Spot welder for nickel strip | any | for 0.15 mm nickel | Amazon | 1 | 0 | 1 | 90.00 ᵉ | 90.00 | 3 | 1-2 weeks | — | Have the pack made by someone who does it every day | Only if you have done it before |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](amazon.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](amazon.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

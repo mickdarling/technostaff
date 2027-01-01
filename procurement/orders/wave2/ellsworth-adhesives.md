@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `epoxy_struct` | Toughened epoxy, black, 50 ml, 3M DP420 | 3M | [DP420 BLACK 50ML (7100148731) / 7100148731](https://www.ellsworth.com/products/by-manufacturer/3m/adhesives/epoxy/3m-scotch-weld-dp420-epoxy-adhesive-black-50-ml-duo-pak-cartridge/) | Ellsworth Adhesives | 1 | 0 | 1 | 59.98 | 59.98 | 2 | 1 week | Has a shelf life: order when the collars are ready | ToolUp, $43.50 | Mix by hand: the gun costs more than the glue |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](ellsworth-adhesives.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](ellsworth-adhesives.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

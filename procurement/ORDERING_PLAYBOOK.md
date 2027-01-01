@@ -2,15 +2,15 @@
 
 **Nothing has been ordered, and nothing should be until you decide to.** This page says what to buy, in what order, and when to stop.
 
-**In short:** spend about $4,000 on wave 1, the bench rig and its laser safety gear. Test for a month. Only if the rig passes its gate, [issue #6](https://github.com/mickdarling/technostaff/issues/6), release waves 2 and 3, about $7,700 more. If it fails, you have lost wave 1, and you can sell the meter and the oscilloscope.
+**In short:** spend about $4,000 on wave 1, the bench rig and its laser safety gear. Test for a month. Only if the rig passes its gate, [issue #6](https://github.com/mickdarling/technostaff/issues/6), release waves 2 and 3, about $8,000 more. If it fails, you have lost wave 1, and you can sell the meter and the oscilloscope.
 
 <!-- table: waves -->
 | Wave | What | Parts of the staff, $ | Test gear, $ | Shipping, duty, tax, $ | Reserve, $ | **Budget, $** | Tools if you have none, $ | Optional, $ | Slowest line |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,043 | 1,779 | 560 | 420 | **3,800** | 729 | 302 | 1-17 weeks |
-| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,715 | 147 | 570 | 570 | **4,000** | 250 | 0 | 3-6 weeks |
-| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,584 | 35 | 520 | 520 | **3,660** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,342** | **1,961** | **1,650** | **1,510** | **11,460** | **1,116** | **760** |  |
+| [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,015 | 1,779 | 560 | 420 | **3,770** | 729 | 302 | 1-17 weeks |
+| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,885 | 147 | 610 | 610 | **4,250** | 250 | 0 | 3-6 weeks |
+| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,654 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
+|  | **Together** | **6,554** | **1,961** | **1,710** | **1,570** | **11,790** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -48,9 +48,9 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 | [Akizuki Denshi](orders/wave1/akizuki-denshi.md) | 2 | 301.44 | — | 2-4 weeks |
 | [DigiKey](orders/wave1/digikey.md) | 9 | 226.97 | — | 1-17 weeks |
 | [NoIR LaserShields](orders/wave1/noir-lasershields.md) | 1 | 181.50 | — | 1-2 weeks |
-| [Amazon](orders/wave1/amazon.md) | 14 | 167.50 | 394.00 | 2-4 weeks |
 | [Edmund Optics](orders/wave1/edmund-optics.md) | 3 | 167.00 | 53.00 | 1-2 weeks |
 | [Home Depot](orders/wave1/home-depot.md) | 4 | 155.00 | — | 1 day |
+| [Amazon](orders/wave1/amazon.md) | 13 | 139.50 | 394.00 | 2-4 weeks |
 | [Newark](orders/wave1/newark.md) | 1 | 83.52 | — | 1-2 weeks |
 | [Waveshare](orders/wave1/waveshare.md) | 2 | 77.97 | — | 1-2 weeks |
 | [MyHeatSinks](orders/wave1/myheatsinks.md) | 1 | 75.00 | — | 2-3 weeks |
@@ -64,7 +64,7 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 | [Andover](orders/wave1/andover.md) | 1 | 0.00 | 140.00 | 1-2 weeks |
 | [Printed at home](orders/wave1/printed-at-home.md) | 1 | 0.00 | — | 2 days |
 | [Saelig](orders/wave1/saelig.md) | 1 | 0.00 | 379.00 | 1-2 weeks |
-| **Sum** | **53** | **2,821.56** | **1,031.00** |  |
+| **Sum** | **52** | **2,793.56** | **1,031.00** |  |
 <!-- end -->
 
 1. **First day:** the projector, the meter and the two panel switches. They take longest.
@@ -82,56 +82,58 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 
 | Step | Order | Waits for |
 |---|---|---|
-| a | [Tube with slotting](orders/wave2/dragonplate.md), head base, spindle, trunnion pin, [dock base](orders/wave2/osh-cut.md), [mirror](orders/wave2/edmund-optics.md), glass, bearings, screws | The gate |
-| b | Projector cradle, switch saddles | Measured projector and switches |
-| c | [Nylon parts](orders/wave2/jlc3dp.md), all in one order | Measured motors and glass |
+| a | [Tube with slotting](orders/wave2/dragonplate.md), [crown fins](orders/wave2/sendcutsend.md), trunnion pin, [dock base](orders/wave2/osh-cut.md), bearings, screws | The gate |
+| a | [Mirror](orders/wave2/first-surface-mirror.md), 80 × 60 mm with two corners off | The gate, and the glass cutter's answer |
+| b | Crown's cradle and deck, switch saddles | Measured projector and switches |
+| c | [Crown's neck, in aluminium, and the nylon parts](orders/wave2/jlc3dp.md), in one order | A quote for the neck, two hours of warming up the projector on the bench, measured motors |
+| c | Crown's lid, [printed at home](orders/wave2/printed-at-home.md) | The filter's measured thickness |
 | d | Spine shoe, collars, ferrule, dock socket, [blades](orders/wave2/sendcutsend.md), then all of them to the anodiser | **Measured tube.** Two makers' tubes differ by more than the glue line |
 | e | Epoxy, solder paste | Collars back from the anodiser. Both have a shelf life |
 
 <!-- table: sheets 2 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [Machine shop, by quote](orders/wave2/machine-shop-by-quote.md) | 10 | 1,295.00 | — | 3-5 weeks |
+| [Machine shop, by quote](orders/wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
 | [DragonPlate](orders/wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
-| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 21 | 158.00 | — | 1 week |
-| [JLC3DP](orders/wave2/jlc3dp.md) | 11 | 109.61 | — | 1-2 weeks |
+| [JLC3DP](orders/wave2/jlc3dp.md) | 11 | 361.86 | — | 2-3 weeks |
+| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 25 | 190.00 | — | 1 week |
+| [SendCutSend](orders/wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
 | [OSH Cut](orders/wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [SendCutSend](orders/wave2/sendcutsend.md) | 1 | 72.00 | — | 1-2 weeks |
-| [Zoro](orders/wave2/zoro.md) | 5 | 60.87 | — | 1-2 weeks |
+| [Amazon](orders/wave2/amazon.md) | 13 | 80.00 | 250.00 | 1-2 weeks |
 | [Ellsworth Adhesives](orders/wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
-| [Edmund Optics](orders/wave2/edmund-optics.md) | 1 | 55.00 | — | 1-2 weeks |
-| [Frame Destination](orders/wave2/frame-destination.md) | 1 | 54.22 | — | 1-2 weeks |
-| [Amazon](orders/wave2/amazon.md) | 8 | 52.00 | 250.00 | 1 week |
+| [Zoro](orders/wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
+| [First Surface Mirror](orders/wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](orders/wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
+| [DigiKey](orders/wave2/digikey.md) | 3 | 37.10 | — | 1-3 weeks |
 | [TestEquity](orders/wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
-| [DigiKey](orders/wave2/digikey.md) | 2 | 31.10 | — | 1-3 weeks |
 | [Aircraft Spruce](orders/wave2/aircraft-spruce.md) | 2 | 20.50 | — | 1 week |
 | [Target](orders/wave2/target.md) | 1 | 18.99 | — | 1 week |
-| [Local glazier](orders/wave2/local-glazier.md) | 1 | 15.00 | — | 1 week |
 | [Home Depot](orders/wave2/home-depot.md) | 1 | 12.00 | — | 1 day |
 | [Rock West Composites](orders/wave2/rock-west-composites.md) | 1 | 11.99 | — | 1 week |
 | [Prusa Research](orders/wave2/prusa-research.md) | 1 | 10.99 | — | 1-2 weeks |
+| [CDW](orders/wave2/cdw.md) | 1 | 10.00 | — | 1 week |
 | [US Plastic](orders/wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
+| [Waveshare](orders/wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
 | [Printed at home](orders/wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **77** | **2,861.94** | **250.00** |  |
+| **Sum** | **87** | **3,031.80** | **250.00** |  |
 <!-- end -->
 
-Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need except STEP files, which this project cannot make: some shops will ask for them.
+Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need, with a STEP file for every part. Look at one yourself before you send any.
 
-### If the crown is to stand still
+### The head
 
-The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), with its four fins and one turning mirror, [some lines go and others come](orders/crown/README.md). Buy one head, not both.
+The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and one turning mirror: Mick's choice of 2027-01-01. The closed head, which turns as a whole, is [on none of the sheets](orders/closed_head/README.md).
 
 <!-- table: crown -->
 |  | $ |
 | --- | ---: |
-| Waves 1 to 3, with today's head | 8,302.69 |
-| [Leave out](orders/crown/README.md#leave-out), 15 lines | −574.92 |
-| [Buy instead](orders/crown/README.md#buy), 25 lines | 786.78 |
-| **Waves 1 to 3, with the crown that stands still** | **8,514.55** |
+| **Waves 1 to 3, with the open crown** | **8,514.55** |
+| The crown's own 25 lines | −786.78 |
+| [The closed head's](orders/closed_head/README.md), 15 lines | 574.92 |
+| Waves 1 to 3, with the closed head that turns | 8,302.69 |
 <!-- end -->
 
-**This can wait until the gate.** The bench rig is the same for both heads. Before wave 1, only the flat HDMI ribbon depends on the choice, $28. Shipping, duty and tax are not in this table.
+**The dearest part of it is a guess.** The neck is printed in aluminium, and nobody has quoted for it: $240 here. Upload its [STL file](../cad/stl/crown_neck.stl) to the shop first. A quote costs nothing. Shipping, duty and tax are not in this table.
 
 ## Wave 3
 
@@ -140,7 +142,7 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 <!-- table: sheets 3 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](orders/wave3/jlcpcb.md) | 42 | 587.28 | — | 2-3 weeks |
+| [JLCPCB](orders/wave3/jlcpcb.md) | 43 | 657.28 | — | 2-3 weeks |
 | [RobotShop](orders/wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](orders/wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](orders/wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -160,7 +162,7 @@ The waves buy the head that turns. For the [open crown](../docs/OPEN_CROWN.md), 
 | [IMR Batteries](orders/wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](orders/wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](orders/wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **104** | **2,619.19** | **594.99** |  |
+| **Sum** | **105** | **2,689.19** | **594.99** |  |
 <!-- end -->
 
 1. **First:** compute module, ring cameras, charger. They run out of stock. When this was checked, the compute module had.
@@ -208,13 +210,9 @@ These are sums of the sellers' lead times and guesses about weekends. No part of
 | 1 | Buying service, postage and duty for the projector | Akizuki Denshi | 2-4 weeks | A friend in Japan |
 | 1 | 21-bit magnetic encoder module, with magnet | eBay | 1-4 weeks | ams AS5047P adapter board, 14 bit, $19.40 at DigiKey: the safer buy |
 | 1 | Flat ribbon, 20 ways, 0.5 mm, 800 mm, contacts on one side | Amazon | 2-4 weeks | Any 20-pin 0.5 mm type A ribbon of this length |
-| 1 | Flat HDMI ribbon, 800 mm, with a socket end and a full-size plug end | Amazon | 2-4 weeks | Adafruit 3563, 3548 and 3551 at 500 mm, for the bench only |
 | 1 | Laser power meter, silicon, 500 pW to 5 mW, 9.5 mm opening | Thorlabs | 3-4 weeks | Coherent LaserCheck 1098293, $556 to $672, or rent: ask Global Test Equipment and Aumictech |
 | 2 | Sixteen slots and ten holes in the carbon tube, to drawing | DragonPlate | 3-6 weeks | Rock West Composites, or by hand with a jig and a diamond burr |
 | 2 | Thermal spine collar, 6061-T6, to drawing | Machine shop, by quote | 3-5 weeks | Local wire-cutting shop with 200 mm of travel |
-| 2 | Head base, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
-| 2 | Pan spindle, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
-| 2 | Projector cradle, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
 | 2 | Trunnion pin, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | Turn it on any small lathe |
 | 2 | Switch saddle, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
 | 2 | Spine heat shoe, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
@@ -222,6 +220,8 @@ These are sums of the sellers' lead times and guesses about weekends. No part of
 | 2 | Dock socket, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
 | 2 | Solder paste, melts at 138 °C, for heat pipes and shoe | TestEquity | 1-4 weeks | Chip Quik SMDLTLFP (15 g syringe); Digi-Key |
 | 2 | Short length of the same tube, slotted, to break and to soak | DragonPlate | 2-4 weeks | The 20 in left over from the long tube |
+| 2 | Crown projector cradle, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
+| 2 | Crown sensor deck, 6061-T6, to drawing | Machine shop, by quote | 2-4 weeks | A US shop: two to three times the price |
 | 3 | Compute module 5, 8 GB, wireless, no storage | PiShop.us | 1-9 weeks | TME US or Newark, the same part |
 | 3 | Four synchronised global-shutter cameras with hub board | RobotShop | 2-6 weeks | Arducam B0331, the same in colour |
 | 3 | Charger, 16.8 V, 2 A | Newark | 1-4 weeks | Tenergy TLP3000, 1.5 A, $29.99 |
@@ -286,22 +286,22 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | Field-oriented motor driver, 3-phase | 1 | 38.75 |
 | Trunnion pin, 6061-T6, to drawing | 1 | 35.00 |
 | Step-down regulator, 5 V, 2.5 A, for the projector | 1 | 31.95 |
-| Anti-reflection picture glass, 2.0 mm, 8 x 10 in | 1 | 27.11 |
 | Heat pipe, 6 x 600 mm, round, copper and water, sintered wick | 1 | 25.00 |
 | Time-of-flight distance sensor, 8 x 8 zones, the other seven | 1 | 22.95 |
 | Lithium-ion cell 21700, 5 Ah | 2 | 22.70 |
+| Flat ribbon, 20 ways, 0.5 mm, 800 mm, contacts on one side | 2 | 18.00 |
+| Crown fin, 304 stainless, .074 in sheet (1.88 mm), laser cut | 2 | 18.00 |
 | Protection board, 4S, with balancing, 68 x 37 x 5 mm | 1 | 15.00 |
-| Flat HDMI ribbon, 800 mm, with a socket end and a full-size plug end | 1 | 14.00 |
 | 21-bit magnetic encoder module, with magnet | 1 | 13.82 |
 | Safety controller board, STM32G431 | 1 | 12.78 |
-| Flat ribbon, 20 ways, 0.5 mm, 800 mm, contacts on one side | 1 | 9.00 |
+| Crown fin for the cables, 304 stainless, .074 in sheet (1.88 mm), laser cut | 1 | 9.00 |
 | Spine blade, 6061-T6, to drawing | 2 | 8.00 |
 | Spring pin, 8.8 A, 3 mm of travel | 4 | 8.00 |
 | OMNI-BLOK holder with 3 A very-fast Nano2 451 fuse | 3 | 7.50 |
 | Step-down regulator, 5 V, 0.6 A, for the safety board | 1 | 6.95 |
 | Socket, JST GH, 4 ways, side entry | 23 | 6.90 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **491.30** |
+| **All spares, with the small ones** |  | **492.08** |
 <!-- end -->
 
 ## How this is kept right

@@ -1,6 +1,6 @@
 # Technostaff: drawings and how to make the parts
 
-Forty-five custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other 21 are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), two a [finned radiator](#g-finned-radiator-an-option), four a [thermal spine](#i-thermal-spine-an-option), and ten a [crown that stands still](#j-open-crown-an-option). Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
+Forty-five custom parts turn the bought components in [BOM_AND_WEIGHTS.md](BOM_AND_WEIGHTS.md) into the staff described in [ARCHITECTURE.md](ARCHITECTURE.md). The staff itself takes 21, and its [ferrule and home dock](#h-ferrule-and-dock) three more. The other 21 are options: five make a [foot with folding legs](#f-foot-ballast-and-service-cap), two a [finned radiator](#g-finned-radiator-an-option), four a [thermal spine](#i-thermal-spine-an-option), and eleven the [crown that stands still](#j-open-crown), which is the head to build. Each has an editable OpenSCAD source, a dimensioned A3 drawing and, except for the plain tubes, an STL that is already lying the way it should be printed.
 
 ![General arrangement](../cad/drawings/assembly.svg)
 
@@ -200,7 +200,9 @@ What they weigh, how they charge the battery and how steady the dock is: [LEGLES
 
 Why the parts are this shape, how carbon and aluminium are kept apart, and the order of assembly: [THERMAL_SPINE.md](THERMAL_SPINE.md#9-the-parts).
 
-### j. Open crown, an option
+### j. Open crown
+
+**The head to build.** Groups a, b and c are the closed head, which stays here for comparison. Of them the crown uses only the clamp bars and the trunnion pin.
 
 <!-- table: drawn: j -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
@@ -220,9 +222,9 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 
 ![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)
 
-These eleven take the place of all of groups a, b and c except the clamp bars and the trunnion pin. The projector, neck, fins and deck stand still. Only the yoke, the tray and its mirror turn.
+The projector, neck, fins and deck stand still. Only the yoke, the tray and its mirror turn.
 
-- **Neck:** goes where the pan housing was, on the same four screws. The projector stands inside it.
+- **Neck:** printed in aluminium, for it has to carry the projector's heat away through its ribs ([why](UNIFIED_FIN_CROWN_THERMAL.md)). It stands on the camera ring, on the four long screws. The projector stands inside it.
 - **Lid:** a safety part, like the filter holder. Bond the glass all round, fit both pins, and check in the dark that nothing leaks.
 - **Fins:** cut from 2 mm stainless sheet. Three are hollow where the light goes past. The fourth keeps its full depth and carries the cables. Order five and two. They are what bends when the staff falls.
 - **Hub and deck:** the hub holds the pan motor and both motor drivers. The deck is its cover, with eight pairs of M3 holes and a 1/4-20 thread.
@@ -278,7 +280,7 @@ Plastic parts take M3 brass heat-set inserts, 4.0 mm hole and 5 to 6 mm long. Se
 
 ## 5. Machining and cutting
 
-Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck, and leaves out three of the seven. Send the shop the drawing and the STEP file from [`cad/step`](../cad/step). Its holes are true cylinders, but no CAD program has opened these files yet: [look at one yourself first](../manufacturing/cnc_rfq_package.md#step-files). For the flat parts that are cut from sheet, send the DXF outline from [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins. Countersinks and rounded edges are only in the drawing.
+Seven parts are machined from 6061-T6, an eighth if you fit the radiator, and three more kinds if you fit the thermal spine. The open crown has two of its own, cradle and deck. It needs no head base, no spindle and no other cradle, so three of the seven are not ordered. Send the shop the drawing and the STEP file from [`cad/step`](../cad/step). Its holes are true cylinders, but no CAD program has opened these files yet: [look at one yourself first](../manufacturing/cnc_rfq_package.md#step-files). For the flat parts that are cut from sheet, send the DXF outline from [`cad/dxf`](../cad/dxf): dock base, spine blades, crown fins. Countersinks and rounded edges are only in the drawing.
 
 | | |
 |---|---|
@@ -362,7 +364,7 @@ With the radiator, two of these change and the foot hub's screws are replaced by
 | 2 | Camera ring to the radiator | M4 × 12 countersunk | 3 | tapped 6061 |
 <!-- end -->
 
-With the open crown, steps 2 to 13 are replaced by [13 of its own](OPEN_CROWN.md#8-the-parts).
+**That is the closed head.** With the open crown, which is the one to build, steps 2 to 13 are replaced by [13 of its own](OPEN_CROWN.md#8-the-parts).
 
 The thermal spine keeps the staff's own screws, except that the shoe's two pass through [plastic sleeves in the carbon](THERMAL_SPINE.md#8-carbon-eats-aluminium).
 
@@ -372,7 +374,9 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 ## 7. Assembly order
 
-**Pan stage, on the bench**
+**With the open crown, the head to build, steps 2 to 9 are others:** they come [at the end of this section](#with-the-open-crown).
+
+**Pan stage of the closed head, on the bench**
 
 1. Fit the four cameras to the core and slide the hub board down its grooves in the camera ring. Drop the core in.
 2. Glue the eight distance sensors behind their cones. Fit the pan motor from below.
@@ -403,7 +407,9 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 **With the thermal spine,** follow [its own seven steps](THERMAL_SPINE.md#assembly).
 
-**With the open crown,** steps 2 to 9 become these:
+### With the open crown
+
+Steps 2 to 9 become these:
 
 1. Screw the neck to the camera ring. Put the head's board in, and lead all four flat cables out through their slits.
 2. On the bench, fit projector, video board and clamp bars to the cradle, and the camera shelf if you want it. Lower the cradle onto the ledge and screw it down.

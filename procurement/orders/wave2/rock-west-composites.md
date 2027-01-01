@@ -13,4 +13,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `glass_beads` | Glass beads, 0.12 mm, to space the glue | Rock West Composites | [1036-2](https://www.rockwestcomposites.com/1036-2.html) | Rock West Composites | 1 | 0 | 1 | 11.99 | 11.99 | 2 | 1 week | — | Rock West 0.0041 in (104 um) 100 g at $119.99 | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](rock-west-composites.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](rock-west-composites.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

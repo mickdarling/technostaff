@@ -15,18 +15,18 @@ PAGES = (HERE / "cnc_rfq_package.md", HERE / "cfrp_tube_and_galvanic_spec.md", H
          HERE.parent / "docs" / "BUILD_AND_COMMISSIONING_MANUAL.md")
 BLOCK = re.compile(r"(<!-- table: (.+?) -->\n)(.*?)(<!-- end -->)", re.S)
 
-LOTS = (("A", "Head base, pan spindle, trunnion pin", ("head_base", "spindle", "trunnion_pin"), "After the bench test"),
-        ("B", "Dock base, steel", ("dock_base",), "With lot A, from a laser or waterjet service"),
-        ("C", "Projector cradle", ("projector_cradle",), "After the projector's pin holes have been measured"),
+LOTS = (("A", "Trunnion pin", ("trunnion_pin",), "After the bench test"),
+        ("B", "Crown fins and dock base, steel", ("crown_fin", "crown_cable_fin", "dock_base"),
+         "With lot A, from laser or waterjet services"),
+        ("C", "Crown's projector cradle and sensor deck", ("crown_cradle", "crown_deck"),
+         "After the projector's pin holes have been measured"),
         ("D", "Switch saddles", ("switch_saddle",), "After both switches have been measured"),
         ("E", "Spine shoe, collars, blades, ferrule, dock socket",
          ("spine_shoe", "thermal_spine_collar", "spine_blade", "ferrule", "dock_socket"),
          "After the tube has been measured"))
 # (part, which feature of the schedule, its name here, what goes wrong)
-FITS = (("spindle", 0, "Lower bearing seat, 40 g6", "The head wobbles or the bearing binds"),
-        ("spindle", 1, "Upper bearing seat, 45 g6", "The same"),
-        ("trunnion_pin", 0, "Journal, 8 g6", "Backlash in the tilt axis"),
-        ("projector_cradle", 0, "Two pin holes, 2 H7, 30.5 apart", "The scanner sits off the pan axis"),
+FITS = (("trunnion_pin", 0, "Journal, 8 g6", "Backlash in the tilt axis"),
+        ("crown_cradle", 0, "Two pin holes, 2 H7, 30.5 apart", "The scanner sits off the pan axis"),
         ("thermal_spine_collar", 0, "Outside, after the coat", "It will not enter the tube, or the glue is too thick"),
         ("dock_socket", 0, "Bore", "The staff sticks or rocks"))
 

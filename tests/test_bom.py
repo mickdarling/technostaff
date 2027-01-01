@@ -228,7 +228,7 @@ def test_legless_builds():
 def test_quoted_numbers_about_the_legless_staff():
     page = PAGES["LEGLESS_STAFF.md"].replace("**", "")
     old, new = weights.handling(weights.masses("balanced")), weights.carrying(weights.legless())
-    heavy = weights.carrying(weights.legless("heavy"))
+    heavy, real = weights.carrying(weights.legless("heavy")), weights.carrying(weights.to_build())
     home, (staff, base) = weights.docked(), weights.legless_cost()
     for text, quote in (
         (page, f"{new['mass_kg']:.1f} kg instead of {old['mass_kg']:.1f} kg, balanced "
@@ -240,7 +240,7 @@ def test_quoted_numbers_about_the_legless_staff():
         (page, f"The staff costs ${staff - weights.cost('balanced'):.0f} more"),
         (page, f"and the dock ${base:.0f}"),
         (page, f"The staff's own {new['mass_kg'] * 9.81:.0f} N of weight"),
-        (page, f"with the balance point at {new['cg_m']:.2f} m"),
+        (page, f"Tape {real['mass_kg']:.1f} kg to a tube"), (page, f"with the balance point at {real['cg_m']:.2f} m"),
         (PLAIN, f"from {old['mass_kg']:.1f} to {new['mass_kg']:.1f} kg, for "
                 f"${staff - weights.cost('balanced') + base:.0f} more with the dock"),
     ):

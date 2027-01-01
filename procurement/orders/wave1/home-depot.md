@@ -15,4 +15,4 @@
 | 3 | `salt_test` | Salt, a dish and copper tape for the wet-floor test | any | household | Home Depot | 1 | 0 | 1 | 10.00 ᵉ | 10.00 | 1 | 1 day | — | From the kitchen | — |
 | 4 | `dummy_staff` | Pipe, caps and weights for the dummy staff | any | 1.5 in PVC pipe, 10 ft, and fill | Home Depot | 1 | 0 | 1 | 45.00 ᵉ | 45.00 | 1 | 1 day | — | A broomstick and bags of sand | For R18, the hour of carrying |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](home-depot.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](home-depot.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

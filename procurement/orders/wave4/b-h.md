@@ -12,4 +12,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `gen2_projector` | 4K laser projector, 500 to 600 lm | LG | [CineBeam Q PU600U](https://www.projectorcentral.com/lg-cinebeam_q_pu600u.htm) | B&H | 3 | 0 | 3 | 999.00 ᵉ | 2997.00 | 4 | 1-2 weeks | Sealed Class 1 product, already certified | LG HU710PB, the model of the study | OPTIONAL, FUTURE. The price is the maker's list price as a review site gives it. Do not order before Gen 1 works and one of these projectors has passed the bench tests in HOLODECK_HIRES.md |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](b-h.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](b-h.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

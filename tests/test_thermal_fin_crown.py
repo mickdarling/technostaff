@@ -135,7 +135,7 @@ def test_prose_matches_the_model():
             f"weigh {grams[1] - grams[0]:.0f} g",
             f"The ribbed neck does {ribs['air_K']:.0f} K and {ribs['projector_K']:.0f} K",
             f"{SAVED['fan_l_per_s']:g} L of air a second",
-            f"what today's head has, {SAVED['vented']['air_K']:.0f} K and {SAVED['vented']['projector_K']:.0f} K",
+            f"what the closed head has, {SAVED['vented']['air_K']:.0f} K and {SAVED['vented']['projector_K']:.0f} K",
             f"bring up {pipes['up_W']:.1f} of the computer's 13 W",
             f"from {room + apart['collar_K']:.0f} to {room + pipes['collar_K']:.0f} °C",
             f"to {room + pipes['air_K']:.0f} °C. The projector is the one",

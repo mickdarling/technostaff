@@ -204,7 +204,7 @@ The first two rows are where the shake alone smears a 4K picture by half a pixel
 
 ## 6. Build and test
 
-1. **Carry a dummy.** Tape 4.4 kg to a tube, the weight with the [thermal spine](THERMAL_SPINE.md), with the balance point at 0.95 m, and walk about with it for an hour before any metal is cut.
+1. **Carry a dummy.** Tape 4.6 kg to a tube, the weight with the [thermal spine](THERMAL_SPINE.md) and the [open crown](OPEN_CROWN.md), with the balance point at 0.99 m, and walk about with it for an hour before any metal is cut.
 2. **Turn the ferrule** and glue on the rubber ring. Lean 200 N on the staff on a hard floor: the tip must not slip at 15° from upright.
 3. **Build the dock.** Push at 1.5 m with a spring scale. Pass: it stands at 9 N in every direction.
 4. **Test the contacts wet.** Stand the staff in 5 mm of salt water for a minute with a full battery. Pass: under 1 mA flows, and no contact shows a voltage.

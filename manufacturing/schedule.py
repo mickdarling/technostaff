@@ -1,7 +1,7 @@
 """The machined and printed parts as a shop needs them: fits, threads, finish, masking and order.
 
 Sizes, weights and quantities come from the CAD. This file adds what a mesh cannot say. ``python3 -m manufacturing
---write`` turns both into the two schedules beside it.
+--write`` turns both into the schedules beside it: for the shaft and dock, for the crown, and for the closed head.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from cad.assembly import dims
+from cad.assembly import CROWN_OUT, dims
 from cad.dxf import FLAT
 from cad.parts import BY_NAME, PARTS, Part, values
 
@@ -141,7 +141,7 @@ MACHINED = (
              "Laser or waterjet, then countersink and break both edges 1.5", 95.0, "first"),
 )
 
-# For the crown that stands still, an option: docs/OPEN_CROWN.md. The sizes that only its parts have.
+# The head: the crown that stands still, docs/OPEN_CROWN.md. The sizes that only its parts have.
 CRADLE, FIN = values("crown_cradle"), values("crown_fin")
 SHEET = 1.88  # mm, .074 in: the nearest that the shop sells to the 2.0 of the drawing
 
@@ -227,9 +227,17 @@ CROWN_PRINTED = (
 )
 
 
+# ``MACHINED`` and ``PRINTED`` still hold the closed head, which the open crown replaces. Nobody is asked to make it.
+# The filter holder is made with either head: the bench rig needs it.
+CLOSED_HEAD = set(CROWN_OUT) - {"filter_holder"}
+SHAFT_MACHINED = tuple(m for m in MACHINED if m.part not in CLOSED_HEAD)
+SHAFT_PRINTED = tuple(q for q in PRINTED if q.part not in CLOSED_HEAD)
+TO_MACHINE, TO_PRINT = (*SHAFT_MACHINED, *CROWN_MACHINED), (*SHAFT_PRINTED, *CROWN_PRINTED)
+
+
 @lru_cache(maxsize=1)
 def in_build() -> dict[str, Part]:
-    """The fabricated parts of the staff to order: Balanced, legless, thermal spine, with its dock."""
+    """The fabricated parts of the staff with the closed head: Balanced, legless, thermal spine, with its dock."""
     legs = {"foot_hub", "foot_lid", "foot_leg", "ballast_ring", "service_endcap"}
     swapped = {"shaft_tube", "heat_shoe"}  # the carbon shaft and the spine shoe replace them
     return {p.name: p for p in PARTS if p.option in ("", "spine", "legless", "dock") and p.name not in legs | swapped}
@@ -247,7 +255,7 @@ PRINT_COLUMNS = ("part_id", "title", "quantity", "process", "orientation", "infi
                  "inserts", "ream_after", "fit", "note", "stl")
 
 
-def cnc_rows(some: tuple[Machined, ...] = MACHINED) -> list[dict]:
+def cnc_rows(some: tuple[Machined, ...]) -> list[dict]:
     out = []
     for m in some:
         p, entry = BY_NAME[m.part], MANIFEST[m.part]
@@ -266,7 +274,7 @@ def cnc_rows(some: tuple[Machined, ...] = MACHINED) -> list[dict]:
     return out
 
 
-def print_rows(some: tuple[Printed, ...] = PRINTED) -> list[dict]:
+def print_rows(some: tuple[Printed, ...]) -> list[dict]:
     out = []
     for q in some:
         p, entry = BY_NAME[q.part], MANIFEST[q.part]
@@ -280,6 +288,11 @@ def print_rows(some: tuple[Printed, ...] = PRINTED) -> list[dict]:
 
 
 FILES: dict[str, tuple[tuple[str, ...], Callable[[], list[dict]]]] = {
-    "cnc_parts_schedule.csv": (CNC_COLUMNS, cnc_rows), "print_parts_schedule.csv": (PRINT_COLUMNS, print_rows),
+    "cnc_parts_schedule.csv": (CNC_COLUMNS, lambda: cnc_rows(SHAFT_MACHINED)),
+    "print_parts_schedule.csv": (PRINT_COLUMNS, lambda: print_rows(SHAFT_PRINTED)),
     "crown_cnc_schedule.csv": (CNC_COLUMNS, lambda: cnc_rows(CROWN_MACHINED)),
-    "crown_print_schedule.csv": (PRINT_COLUMNS, lambda: print_rows(CROWN_PRINTED))}
+    "crown_print_schedule.csv": (PRINT_COLUMNS, lambda: print_rows(CROWN_PRINTED)),
+    "closed_head_cnc_schedule.csv": (CNC_COLUMNS, lambda: cnc_rows(
+        tuple(m for m in MACHINED if m.part in CLOSED_HEAD))),
+    "closed_head_print_schedule.csv": (PRINT_COLUMNS, lambda: print_rows(
+        tuple(q for q in PRINTED if q.part in CLOSED_HEAD)))}

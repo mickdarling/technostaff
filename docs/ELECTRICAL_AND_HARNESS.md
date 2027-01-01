@@ -256,9 +256,9 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 
 ## 8. With the open crown
 
-The [open crown](OPEN_CROWN.md) keeps projector and filter still, in a closed neck above the camera collar. That makes the wiring simpler and safer.
+**This is the head to build.** Sections 1 to 7 were worked out with the closed head, which turns as a whole. What differs is here. The [open crown](OPEN_CROWN.md) keeps projector and filter still, in a closed neck above the camera collar. That makes the wiring simpler and safer.
 
-| | Head that turns | Open crown |
+| | Closed head | Open crown |
 |---|---|---|
 | Laser supply | Through the turning joint | Ends in the closed neck |
 | Turns with the mirror | Three ribbons | Eight thin wires of the tilt motor |
@@ -268,7 +268,7 @@ The [open crown](OPEN_CROWN.md) keeps projector and filter still, in a closed ne
 
 - **The shaft's harness is the same.** Interlock, ring, ferrule, dock and head board are too. Four sockets stay empty: J4, J5 and J20 on the head board, J17 on the ring board.
 - **One ribbon goes up a fin,** ribbon W. It has no wire that could light the laser. If a fin is knocked and the ribbon tears, motors and deck camera stop.
-- **Two wires of cable W16 are for the crown's deck,** and lead nowhere with today's head. They are cheap now and impossible later.
+- **Two wires of cable W16 are for the crown's deck,** and lead nowhere with the closed head. They are cheap now and impossible later.
 - **The interlock does not change,** neither the board nor its program.
 
 Open questions are tracked in the [issue list](ROADMAP_AND_ISSUES.md).

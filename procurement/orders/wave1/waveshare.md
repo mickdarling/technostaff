@@ -19,4 +19,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 2 | `ring_stand_in` | The same USB camera, two more in place of the ring | Waveshare | [OV9281-1MP-USB-Camera-A, SKU 31671 / 31671](https://www.waveshare.com/OV9281-1MP-USB-Camera-A.htm) | Waveshare | 2 | 0 | 2 | 25.99 | 51.98 | 1 | 1-2 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | Arducam B0332, $60 | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](waveshare.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](waveshare.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

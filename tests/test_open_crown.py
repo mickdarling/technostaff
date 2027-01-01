@@ -330,7 +330,7 @@ def test_page_quotes_the_model():
         f"The deck twists at {frame['twist_hz']:.0f} Hz instead of {old['twist_hz']:.0f}",
         f"For each degree of difference they take {1e3 * frame['heat_w_per_k']:.0f} mW down, and "
         f"{1e3 * frame['heat_straight_w_per_k']:.0f} as first drawn",
-        f"picture is {up['0']:.0f}°, as today. On the side walls it is {up['90']:.0f}°: "
+        f"picture is {up['0']:.0f}°, as with the closed head. On the side walls it is {up['90']:.0f}°: "
         f"{metres['90']:.1f} m wide at 3 m and not {metres['0']:.1f} m",
         f"With {1e3 * frame['sensors_kg']:.0f} g of sensors on it, its slowest shake",  # tests/test_crown_grip.py
         f"{free['0']:g}° each way in front and behind, {free['90']:.0f}° on the side walls",

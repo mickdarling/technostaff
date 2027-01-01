@@ -12,4 +12,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 1 | `goggles` | Laser goggles, red, green and blue | NoIR LaserShields | [RGB filter](https://www.noirinsight.com/rgb) | NoIR LaserShields | 1 | 0 | 1 | 181.50 | 181.50 | 1 | 1-2 weeks | — | uvex Laservision F42.P1E07.1001, $296: certified, but weak from 450 to 455 nm | No European mark, 7% of the light gets through. Only for work with the filter off |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](noir-lasershields.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](noir-lasershields.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

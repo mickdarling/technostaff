@@ -16,4 +16,4 @@
 | 3 | `buck_safe` | Step-down regulator, 5 V, 0.6 A, for the safety board | Pololu | [D36V6F5 / 3792](https://www.pololu.com/product/3792) | Pololu | 1 | 1 | 2 | 6.95 | 13.90 | 3 | 1-2 weeks | — | Pololu D24V5F5 (item 2843, 5 V 500 mA, $8.95 seen, SHDN off below 0.4 V) | — |
 | 4 | `buck_laser` | Step-down regulator, 5 V, 2.5 A, for the projector | Pololu | [D36V28F5 / 3782](https://www.pololu.com/product/3782) | Pololu | 1 | 1 | 2 | 31.95 | 63.90 | 3 | 1-2 weeks | — | Pololu D24V25F5 (item 2850, 5 V 2.5 A) | — |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](pololu.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](pololu.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

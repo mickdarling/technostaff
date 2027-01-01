@@ -21,4 +21,4 @@
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 3 | `tube_coupon` | Short length of the same tube, slotted, to break and to soak | DragonPlate | 12 in of the same tube | DragonPlate | 1 | 0 | 1 | 90.00 ᵉ | 90.00 | 2 | 2-4 weeks | — | The 20 in left over from the long tube | Tests 2 and 3 of THERMAL_SPINE.md, before the long tube is cut |
 
-ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](dragonplate.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) by `python3 -m procurement --write`.
+ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](dragonplate.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

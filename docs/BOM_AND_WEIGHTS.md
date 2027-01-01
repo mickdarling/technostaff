@@ -16,7 +16,7 @@ Contents: [1 Recommendation](#1-recommendation) · [2 Three builds](#2-three-bui
 
 ## 1. Recommendation
 
-**Build the Balanced staff: a 6061 aluminium shaft, 8 cells, steel legs and two ballast rings.** It weighs 6.9 kg, runs 4.4 hours and costs about $4,100 in parts, of which $1,000 is already spent on the bench rig. **The version to order** has no legs and a carbon shaft with heat pipes: 4.4 kg and $5,900 with its dock. Every part of it, with sellers and spares, is on the [shopping list](../procurement/ORDERING_PLAYBOOK.md).
+**Build the Balanced staff: a 6061 aluminium shaft, 8 cells, steel legs and two ballast rings.** It weighs 6.9 kg, runs 4.4 hours and costs about $4,100 in parts, of which $1,000 is already spent on the bench rig. **The version to order** has no legs, a carbon shaft with heat pipes and a [crown that stands still](OPEN_CROWN.md): 4.6 kg and $ORDER with its dock. The three builds on this page still carry the closed head, which turns as a whole. Every part of it, with sellers and spares, is on the [shopping list](../procurement/ORDERING_PLAYBOOK.md).
 
 Four findings shape that choice:
 

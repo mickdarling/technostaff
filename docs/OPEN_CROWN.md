@@ -2,14 +2,16 @@
 
 > "Do **not** rotate the entire outer head assembly. Only the internal steering mirror(s) rotate inside the open optical zone." "Replace solid/half-closed housing walls with thin **radially oriented structural fins**." "A clean, easy-to-access **top mounting deck/platform** above the optical zone capable of carrying **cameras and/or sensors**." (Mick, 2026-12-30, [issue #63](https://github.com/mickdarling/technostaff/issues/63))
 
+> **This is the head to build,** from the first staff on. Mick chose it on 2027-01-01: "The Technostaff is meant to be sculptural and artistic, not an industrial enclosure." The closed head, where projector, mirror and shroud turn together, stays in the project for comparison only.
+
 **It works, and four fins are the right number.** The projector is bolted into the neck and shines straight up. One mirror on two axes hangs from a fixed deck and throws the picture out between the fins. The deck, its cameras and every cable to them stand still.
 
 - **Thin fins cost little light, but each casts a bar.** They take 2.4% of it, and 2.9% counting the cable's corner. The laser starts from a point, so a fin does not blur away as it does in a telescope: it leaves a dark bar 5 to 8 cm wide on a wall 3 m off. As first drawn it was 7 to 17 cm. [Section 2](#2-what-a-fin-looks-like) says what made it so wide.
 - **Four fins suit a room with four walls.** Set toward the corners of the room, they leave the middle of every wall clear. With three, one wall is always spoiled.
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
-- **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
+- **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as with the closed head. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 29 Hz, with the give of neck and hub counted. The staff itself rings at about 8 Hz.
-- **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,514 g and the closed one 1,287 g, for $754 against $520. Only 161 g turn, not 949 g.
+- **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,514 g and the closed one 1,287 g, for $763 against $552. Only 161 g turn, not 949 g.
 - **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C, and still too warm on a hot day: [the heat of the crown](UNIFIED_FIN_CROWN_THERMAL.md).
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
@@ -96,7 +98,7 @@ Both for a fin 40° beside the beam, where the bar is widest, and a wall 3 m off
 
 - **Chosen: flat steel, 2 mm thick, hollowed to 6 mm, all edges rounded.** Any laser-cutting shop can make it, for the same price as a straight one. Matt black paint, two thin coats.
 - **A knife edge would not be better.** To be as stiff it has to be 2.8 mm thick in the middle, and loses 2.7% where ours loses 2.4%. Straight ahead only the thickness counts. It would also have to be milled.
-- **A wider crown helps.** At 160 mm across the loss is 2.6%, at 180 mm 2.3%, counting the cable's corner. The drawn one is 150 mm: 10 mm more than today's head, because the mirror's yoke has to turn inside the fins.
+- **A wider crown helps.** At 160 mm across the loss is 2.6%, at 180 mm 2.3%, counting the cable's corner. The drawn one is 150 mm: 10 mm more than the closed head, because the mirror's yoke has to turn inside the fins.
 
 | All four of | Bar, fin straight ahead | Light lost | Deck twists at, Hz | Deck sways at, Hz | A hollow fin bends for good at, N | All fins, g |
 |---|---|---|---|---|---|---|
@@ -158,7 +160,7 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 
 - **80 × 60 × 3 mm, corners cut by 14 mm.** With square corners its tray would hit the fins. No shop has it in stock. [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) cuts 3 mm glass to size within 1.6 mm. Ask whether they cut corners, and how flat the glass is.
 - **It hangs from the hub under the deck.** The motor that turns it sits in the hub, the one that tilts it on the yoke. Nothing stands between projector and mirror.
-- **A thin bearing round the motor takes the knocks,** the same size as one that today's head uses. If the motor's screws let go, it still holds the mirror.
+- **A thin bearing round the motor takes the knocks,** the same size as one in the closed head. If the motor's screws let go, it still holds the mirror.
 - **That bearing must be a ZZ, with metal shields.** The parts list had a 2RS, with rubber seals. By [SKF's sum](https://cdn.skfmediahub.skf.com/api/public/0901d1968065e9e7) those drag with at least 122 mN·m, and the motor has about 50 to give: the mirror might never have turned. Corrected in every list. The shielded one costs the same.
 - **The yoke passes the fins with 2.2 mm to spare.** A bent fin will touch it. Turn the mirror by hand after every knock.
 - **The mirror is not balanced about the staff's axis.** Upright, that does not matter. With the staff leaning 30° it asks 12 mN·m of the motor, about a fifth of what it can give.
@@ -179,7 +181,7 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 | Camera cable, if wanted | one more camera, straight to the four-camera board in the collar | 22 | 11.5 | 500 |
 
 - **They fit:** at most 11.5 mm on a flat face of 13 mm. They come out of the neck through a slit, lie on one face of the rear right fin, one over the other, and go up through a slot in the hub. Slit and slot leave 0.7 mm for both.
-- **Ribbon W is one that today's head needs too.** It runs from the camera collar up that fin to a small board in the hub. The way is 407 mm in straight lines. The rest is folded in the neck.
+- **Ribbon W is one that the closed head needs too.** It runs from the camera collar up that fin to a small board in the hub. The way is 407 mm in straight lines. The rest is folded in the neck.
 - **The camera beside the projector moves up to the deck.** It is a USB camera, and its wires are in ribbon W. It then watches the picture on every wall.
 - **More cameras: one each for one in the collar.** The computer takes four, through one board. A camera that looks back needs 448 mm of its [500 mm cable](https://www.waveshare.com/Pi5-Camera-Cable.htm). One that looks forward needs 495 mm, which is too tight to promise: give the USB camera the front.
 - **Both motors starting at once draw 2 A,** all that their four ways [may carry](https://uk.rs-online.com/web/p/ribbon-cable/2193379). On average they take a tenth of that. Camera and sensor together may take 0.5 A.
@@ -204,14 +206,16 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 ## 7. An open crown and safety
 
+- **It may project while it charges.** Mick wants the full picture with the staff in its dock, and nothing in the wiring or the program forbids it.
+- **No cover round the crown.** Switching the laser off electrically is the first line of defence. If a mechanical shutter is ever wanted, it goes inside the neck, between the projector and the filter ([issue #91](https://github.com/mickdarling/technostaff/issues/91)).
 - **The bare laser stays closed in.** The filter becomes the window of a sealed lid over the projector. Only filtered light, inside Class 2 by calculation, enters the open part.
-- **The cover switches move to that lid.** Today they watch the shell round the head, which will be gone. Whoever opens the lid must find the laser off.
+- **The cover switches are on that lid.** In the closed head they watch the shell round it. Whoever opens the lid must find the laser off.
 - **They were drawn wrong, and that is corrected.** A magnet that stands upright over the middle of a reed switch [hardly works it](https://www.kjmagnetics.com/blog/reed-switches-and-hall-effect-sensors): the staff would never have armed. Now the magnet lies along them, 5 mm above.
 - **They let go in time, by calculation.** The laser is off when the lid has risen 5.2 mm. The lid's skirt leaves the neck at 7 mm. The magnet's pull on real switches is uncertain by about half ([`cover_switch.py`](../hardware/electrical/cover_switch.py)), so try both before the glue: closed with the lid down, open at 6 mm. They can sit anywhere from 3 to 7 mm below the magnet.
 - **Nobody can get an eye closer than the rule assumes.** At the fins, light has travelled 135 mm from the scanner. The rule starts at 100 mm.
 - **Fingers can get in.** They meet filtered light and a light mirror that turns slowly. The mirror's edge needs a rim.
 - **Dust is the daily nuisance.** The filter now looks up, 8 mm from the scanner, where a hair can cover a pixel. Wipe it, and put a cap over the crown when the staff is not in use.
-- **No camera beside the projector.** It would stand still as well, so its view through the mirror swings round the picture as the mirror turns. It sees 56% of the picture in front, 30% on one side wall and 66% on the other. Today it sees 77%. Its window is also the one opening in the lid without a filter. On the deck it watches the picture better. The lid and the shelf are still drawn for it: close that window with a black disc.
+- **No camera beside the projector.** It would stand still as well, so its view through the mirror swings round the picture as the mirror turns. It sees 56% of the picture in front, 30% on one side wall and 66% on the other. In the closed head it sees 77%. Its window is also the one opening in the lid without a filter. On the deck it watches the picture better. The lid and the shelf are still drawn for it: close that window with a black disc.
 
 ---
 
@@ -226,8 +230,8 @@ Twelve new parts and a small circuit board take the place of eleven. Projector, 
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
-| **Open crown**, nothing on its deck | 1,514 | 4.58 | 0.99 | 5 | 1.55 | 5,769 |
+| **Open crown**, nothing on its deck | 1,514 | 4.58 | 0.99 | 5 | 1.55 | 5,746 |
+| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
 <!-- end -->
 
 <!-- table: crown parts -->
@@ -251,7 +255,7 @@ Twelve new parts and a small circuit board take the place of eleven. Projector, 
 | **Total** |  |  | **754** | **1,226** |  |  |
 <!-- end -->
 
-ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
+ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown).
 
 The screws, in the order they go in. A model of a screwdriver reaches every one:
 
@@ -276,22 +280,22 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 <!-- end -->
 
 - **Nothing collides:** every pair of parts was tried, with the mirror at five tilts and six turns.
-- **The cameras in the collar see as much as today.** The feet of the fins slope upward, out of their view.
+- **The cameras in the collar see as much as under the closed head.** The feet of the fins slope upward, out of their view.
 - **The hub gives a little.** [Section 2](#2-what-a-fin-looks-like) has the sums. Not checked: how strong its plastic tabs are, and what warmth and time do to them.
 
 ---
 
 ## 9. Build it
 
-**The order sheets are ready:** [what to buy, and what to leave out](../procurement/orders/crown/README.md). Buy one head, not both. The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins their files for the laser cutter: [three hollow](../cad/dxf/crown_fin.dxf), [one straight](../cad/dxf/crown_cable_fin.dxf).
+**It is on the order sheets,** in waves 2 and 3 of the [playbook](../procurement/ORDERING_PLAYBOOK.md). What the closed head would need instead is on [a page of its own](../procurement/orders/closed_head/README.md). The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins their files for the laser cutter: [three hollow](../cad/dxf/crown_fin.dxf), [one straight](../cad/dxf/crown_cable_fin.dxf).
 
-**You can decide late.** The bench rig of wave 1 is the same for both: it tests the projector, its filter, the motors and the laser cut-off, and all of them stay. Only one $28 cable of it is for today's head. The shaft and everything in it are the same too. Of its 50 cables, 13 differ, all above the camera collar.
+**The bench rig comes first all the same.** It tests the projector, its filter, the motors and the laser cut-off. The shaft and everything in it are the same for both heads. Of the 50 cables 13 differ, all above the camera collar.
 
 Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place of its head this one:
 
 1. **Before the neck is ordered:** two hours with the projector on its cradle, and a free quote for the metal ([the heat page](UNIFIED_FIN_CROWN_THERMAL.md#9-measure-this-first)). **Before the nylon is ordered:** measure the bolt circles of both motors. Look into the pan motor. Its hole has to be open from end to end, 5 mm or more.
 2. **Lid switches, on the table.** Hold both to the wall of the neck, 5 mm below the magnet. Lid down: both closed. Lid raised on 6 mm spacers: both open. If not, slide them up or down between 3 and 7 mm. Only then glue switches and magnet.
-3. **Cradle.** Projector, clamp bars and video board as in today's head. The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
+3. **Cradle.** Projector, clamp bars and video board as in the [manual's head](BUILD_AND_COMMISSIONING_MANUAL.md). The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
 4. **Neck.** Bore it true, file the four gaps until a fin slides in, tap sixteen M3, blow all powder out and paint it matt black inside and out. Keep paint off the ledge: there the cradle hands over its heat, through a thin coat of thermal paste. Then ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
 5. **Fins.** Paint the three hollow ones first, but not where the ears hold them. Ribbon W, yellow ends, comes out of the slit at the rear right and lies flat on the fin that is not hollow. Black film over both its faces.
 6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Turn the yoke half way between its two stops: the mirror then faces the front left fin. Now its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.

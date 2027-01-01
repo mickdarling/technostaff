@@ -277,7 +277,7 @@ It is harder to push over, and it recovers from less of a lean.
 
 | Step | Buy | Proves | Go on if |
 |---|---|---|---|
-| **1. Gen 1** | As planned in [ARCHITECTURE.md](ARCHITECTURE.md#8-build-plan-and-bom), about $2,800 then $5,500 | Calibration, room map, sway correction, whole-head masks, first keyholes | The picture stays put and masks follow a walking person |
+| **1. Gen 1** | As planned in [ARCHITECTURE.md](ARCHITECTURE.md#8-build-plan-and-bom), about $2,800 then $5,700 | Calibration, room map, sway correction, whole-head masks, first keyholes | The picture stays put and masks follow a walking person |
 | **2. One 4K projector on the bench** | One PU600U, about $1,000 | The engine | It passes the five tests below |
 | **3. A pair** | A second projector | The seam | Seam within 0.3 mm at 3 m after an hour of running |
 | **4. The Gen 2 head** | Third projector, frame, stage, cameras, PC, battery: about $3,500 | The holodeck | |

@@ -1,8 +1,8 @@
 # Order sheets
 
-**Nothing has been ordered.** One sheet for each seller in each wave, generated from [`master_bom.csv`](../master_bom.csv) by `python3 -m procurement --write`. When to release which wave is in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room demo, not for the staff: see [small, medium, large](../TIERS_SML.md).
+**Nothing has been ordered.** One sheet for each seller in each wave, generated from [`master_bom.csv`](../master_bom.csv) and [`crown_bom.csv`](../crown_bom.csv) by `python3 -m procurement --write`. When to release which wave is in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room demo, not for the staff: see [small, medium, large](../TIERS_SML.md).
 
-**Which head?** The waves buy the head that turns. For the crown that stands still, [leave some lines out and buy others](crown/README.md).
+**Which head?** The waves buy the [open crown](../../docs/OPEN_CROWN.md). The closed head, which turns as a whole, is [not on the sheets](closed_head/README.md).
 
 ## Wave 1: bench rig, laser safety and test gear
 
@@ -14,9 +14,9 @@ Now.
 | [Akizuki Denshi](wave1/akizuki-denshi.md) | 2 | 301.44 | — | 2-4 weeks |
 | [DigiKey](wave1/digikey.md) | 9 | 226.97 | — | 1-17 weeks |
 | [NoIR LaserShields](wave1/noir-lasershields.md) | 1 | 181.50 | — | 1-2 weeks |
-| [Amazon](wave1/amazon.md) | 14 | 167.50 | 394.00 | 2-4 weeks |
 | [Edmund Optics](wave1/edmund-optics.md) | 3 | 167.00 | 53.00 | 1-2 weeks |
 | [Home Depot](wave1/home-depot.md) | 4 | 155.00 | — | 1 day |
+| [Amazon](wave1/amazon.md) | 13 | 139.50 | 394.00 | 2-4 weeks |
 | [Newark](wave1/newark.md) | 1 | 83.52 | — | 1-2 weeks |
 | [Waveshare](wave1/waveshare.md) | 2 | 77.97 | — | 1-2 weeks |
 | [MyHeatSinks](wave1/myheatsinks.md) | 1 | 75.00 | — | 2-3 weeks |
@@ -30,7 +30,7 @@ Now.
 | [Andover](wave1/andover.md) | 1 | 0.00 | 140.00 | 1-2 weeks |
 | [Printed at home](wave1/printed-at-home.md) | 1 | 0.00 | — | 2 days |
 | [Saelig](wave1/saelig.md) | 1 | 0.00 | 379.00 | 1-2 weeks |
-| **Sum** | **53** | **2,821.56** | **1,031.00** |  |
+| **Sum** | **52** | **2,793.56** | **1,031.00** |  |
 
 ## Wave 2: mechanical parts
 
@@ -38,29 +38,29 @@ After the bench rig has passed stage 0.
 
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [Machine shop, by quote](wave2/machine-shop-by-quote.md) | 10 | 1,295.00 | — | 3-5 weeks |
+| [Machine shop, by quote](wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
 | [DragonPlate](wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
-| [McMaster-Carr](wave2/mcmaster-carr.md) | 21 | 158.00 | — | 1 week |
-| [JLC3DP](wave2/jlc3dp.md) | 11 | 109.61 | — | 1-2 weeks |
+| [JLC3DP](wave2/jlc3dp.md) | 11 | 361.86 | — | 2-3 weeks |
+| [McMaster-Carr](wave2/mcmaster-carr.md) | 25 | 190.00 | — | 1 week |
+| [SendCutSend](wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
 | [OSH Cut](wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [SendCutSend](wave2/sendcutsend.md) | 1 | 72.00 | — | 1-2 weeks |
-| [Zoro](wave2/zoro.md) | 5 | 60.87 | — | 1-2 weeks |
+| [Amazon](wave2/amazon.md) | 13 | 80.00 | 250.00 | 1-2 weeks |
 | [Ellsworth Adhesives](wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
-| [Edmund Optics](wave2/edmund-optics.md) | 1 | 55.00 | — | 1-2 weeks |
-| [Frame Destination](wave2/frame-destination.md) | 1 | 54.22 | — | 1-2 weeks |
-| [Amazon](wave2/amazon.md) | 8 | 52.00 | 250.00 | 1 week |
+| [Zoro](wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
+| [First Surface Mirror](wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
+| [DigiKey](wave2/digikey.md) | 3 | 37.10 | — | 1-3 weeks |
 | [TestEquity](wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
-| [DigiKey](wave2/digikey.md) | 2 | 31.10 | — | 1-3 weeks |
 | [Aircraft Spruce](wave2/aircraft-spruce.md) | 2 | 20.50 | — | 1 week |
 | [Target](wave2/target.md) | 1 | 18.99 | — | 1 week |
-| [Local glazier](wave2/local-glazier.md) | 1 | 15.00 | — | 1 week |
 | [Home Depot](wave2/home-depot.md) | 1 | 12.00 | — | 1 day |
 | [Rock West Composites](wave2/rock-west-composites.md) | 1 | 11.99 | — | 1 week |
 | [Prusa Research](wave2/prusa-research.md) | 1 | 10.99 | — | 1-2 weeks |
+| [CDW](wave2/cdw.md) | 1 | 10.00 | — | 1 week |
 | [US Plastic](wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
+| [Waveshare](wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
 | [Printed at home](wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **77** | **2,861.94** | **250.00** |  |
+| **Sum** | **87** | **3,031.80** | **250.00** |  |
 
 ## Wave 3: electronics, battery, dock and harness
 
@@ -68,7 +68,7 @@ After the bench rig has passed stage 0.
 
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](wave3/jlcpcb.md) | 42 | 587.28 | — | 2-3 weeks |
+| [JLCPCB](wave3/jlcpcb.md) | 43 | 657.28 | — | 2-3 weeks |
 | [RobotShop](wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -88,7 +88,7 @@ After the bench rig has passed stage 0.
 | [IMR Batteries](wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **104** | **2,619.19** | **594.99** |  |
+| **Sum** | **105** | **2,689.19** | **594.99** |  |
 
 ## Wave 4: Gen 2, optional
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from decimal import Decimal
 from pathlib import Path
 
@@ -25,25 +25,37 @@ RIGHT = {"#", "Qty", "Spares", "Order", "Unit $", "Extended $", "Wave"}
 # What to send or do besides the list. Links are from orders/waveN/.
 HOW = {
     "Machine shop, by quote": "Ask three shops. Send the "
-        "[machining package](../../../manufacturing/cnc_rfq_package.md), its "
-        "[schedule](../../../manufacturing/cnc_parts_schedule.csv), the drawings named below and the part's file "
-        "from [`cad/step`](../../../cad/step). **Check first which parts wait for a measurement**: the schedule's "
-        "column *order* says so.",
-    "JLC3DP": "Upload the STL files named below. Settings and what to ream afterwards are in the "
-        "[print package](../../../manufacturing/3d_print_sls_package.md). All in one order, one colour.",
+        "[machining package](../../../manufacturing/cnc_rfq_package.md), its schedules for the "
+        "[shaft](../../../manufacturing/cnc_parts_schedule.csv) and the "
+        "[crown](../../../manufacturing/crown_cnc_schedule.csv), the drawings named below and the part's file "
+        "from [`cad/step`](../../../cad/step). **Check first which parts wait for a measurement**: the schedules' "
+        "column *order* says so. The crown's cradle waits until the projector has been measured.",
+    "JLC3DP": "Upload the STL files named below. **Choose the material for each: the crown's neck is aluminium 6061, "
+        "printed in metal, and the others are nylon, in one colour.** Upload the neck first and look at its price, "
+        "which is a guess here. Settings and what to ream and tap afterwards are in the "
+        "[print package](../../../manufacturing/3d_print_sls_package.md).",
     "Printed at home": "Not an order: a list of print jobs. Settings are in the "
         "[print package](../../../manufacturing/3d_print_sls_package.md). The filament is on Amazon's sheet in wave 1.",
     "JLCPCB": "**Cannot be ordered yet: the Gerber files do not exist.** Someone has to draw the boards from the "
         "[board specification](../../../hardware/electrical/pcb_spec.md), and someone else has to check them. The "
         "small parts below are fitted by the board maker from its own stock. Numbers starting with C are "
-        "those of LCSC, its supplier, and so are the prices.",
+        "those of LCSC, its supplier, and so are the prices. **The crown board is the exception:** "
+        "[its files](../../../hardware/electrical/pcb_spec.md#the-crown-boards-files) are made and pass the project's "
+        "own check. Have somebody look at them first, then order it with the others.",
     "PCBWay": "**Cannot be ordered yet: the Gerber files do not exist.** Hard gold on the rings, at least 0.75 µm. "
         "See the [board specification](../../../hardware/electrical/pcb_spec.md).",
     "DragonPlate": "Ask for the slotting before buying the tube, and buy the tube from whoever will slot it. Send the "
         "[tube specification](../../../manufacturing/cfrp_tube_and_galvanic_spec.md) and the "
         "[drawing](../../../cad/drawings/spine_tube.svg).",
-    "SendCutSend": "Upload [`spine_blade.dxf`](../../../cad/dxf/spine_blade.dxf), in millimetres. Order bare, without "
-        "their anodising. The blades then go to the anodiser with the collars, so that the black matches.",
+    "SendCutSend": "Two orders, both in millimetres. **The crown's fins come first:** upload their DXF files, choose "
+        "304 stainless, .074 in, and no other service. The shop does "
+        "[not countersink](https://sendcutsend.com/services/countersinking/) steel, and it does not sell "
+        "[2.0 mm](https://sendcutsend.com/stainless-steel). At home: round both long edges, then countersink the two "
+        "holes that the drawing names. **The spine's blades wait for the measured tube:** "
+        "[`spine_blade.dxf`](../../../cad/dxf/spine_blade.dxf), bare, without their anodising. They then go to the "
+        "anodiser with the collars, so that the black matches.",
+    "First Surface Mirror": "Write first: do they cut corners, and how flat is their 3 mm glass? Ask for a price for "
+        "two. The second costs little when it is cut with the first.",
     "OSH Cut": "Upload [`dock_base.dxf`](../../../cad/dxf/dock_base.dxf), in millimetres. Countersinks and powder coat "
         "at the same shop, if it will.",
     "DigiKey": "The site takes the CSV beside this page: choose *MPN* and *Order units* as columns. Check every match.",
@@ -129,14 +141,9 @@ TITLES = {"staff": "Parts of the staff", "test": "Test and safety gear", "tool":
 
 def sheet_md(wave: int, vendor: str, lines: list[Line]) -> str:
     what, when = WAVES[wave]
-    return sheet_page(f"Wave {wave}: {vendor}", f"{what}. {when}", vendor, lines, HOW, master.PATH.name)
-
-
-def sheet_page(title: str, when: str, vendor: str, lines: list[Line], how: Mapping[str, str], source: str) -> str:
-    """``source`` is the list that the sheet was made from."""
     need = due(lines)
-    out = [f"# {title}", "",
-           f"**Nothing on this sheet has been ordered.** {when}.", "",
+    out = [f"# Wave {wave}: {vendor}", "",
+           f"**Nothing on this sheet has been ordered.** {what}. {when}.", "",
            f"- To order: **${master.total(need):,.2f}** for {len(need)} {'line' if len(need) == 1 else 'lines'}"
            + "".join(f"; {TITLES[n].lower()}: ${master.total(got):,.2f}" for n in ("tool", "option")
                      if (got := [x for x in lines if x.need == n])) + ". Shipping, duty and tax are not in these sums."]
@@ -144,8 +151,8 @@ def sheet_page(title: str, when: str, vendor: str, lines: list[Line], how: Mappi
         out.append(f"- Weight of the staff's own parts on this sheet: {weight:,.0f} g, without packing.")
     out += [f"- Slowest line: {slowest(lines)}.",
             "- Ship to: ____________  Order number: ____________  Date: ____________"]
-    if vendor in how:
-        out.append(f"- {how[vendor]}")
+    if vendor in HOW:
+        out.append(f"- {HOW[vendor]}")
     n = 1
     for need_kind in NEEDS:
         got = [x for x in lines if x.need == need_kind]
@@ -154,7 +161,8 @@ def sheet_page(title: str, when: str, vendor: str, lines: list[Line], how: Mappi
             n += len(got)
     out += ["", "ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the "
             f"[CSV]({slug(vendor)}.csv). **Check every price and stock before paying.** This page is generated from "
-            f"[`{source}`](../../{source}) by `python3 -m procurement --write`.", ""]
+            "[`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by "
+            "`python3 -m procurement --write`.", ""]
     return "\n".join(out)
 
 
@@ -162,11 +170,12 @@ def index() -> str:
     """The list of sheets."""
     out = ["# Order sheets", "",
            "**Nothing has been ordered.** One sheet for each seller in each wave, generated from "
-           "[`master_bom.csv`](../master_bom.csv) by `python3 -m procurement --write`. When to release which wave is "
+           "[`master_bom.csv`](../master_bom.csv) and [`crown_bom.csv`](../crown_bom.csv) by "
+           "`python3 -m procurement --write`. When to release which wave is "
            "in the [ordering playbook](../ORDERING_PLAYBOOK.md). The three `demo_tier` carts are for the living-room "
            "demo, not for the staff: see [small, medium, large](../TIERS_SML.md).", "",
-           "**Which head?** The waves buy the head that turns. For the crown that stands still, "
-           "[leave some lines out and buy others](crown/README.md)."]
+           "**Which head?** The waves buy the [open crown](../../docs/OPEN_CROWN.md). The closed head, which turns as "
+           "a whole, is [not on the sheets](closed_head/README.md)."]
     for wave, (what, when) in WAVES.items():
         title = what if wave == 4 else what.lower()
         out += ["", f"## Wave {wave}: {title}", "", f"{when}.", "", sheets_table(wave, "")]
