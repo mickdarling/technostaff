@@ -11,6 +11,8 @@
 - **The crown can turn by hand, in clicks of 7.5°.** It stands still until somebody wants a fin out of a picture. Then every direction gets a clean picture at least 37° wide.
 - **A held staff and a falling one can be told apart.** The staff may lean only while a hand holds a three-position switch, the mirror is parked, the staff has its weight, and it turns slowly. In simulation, light that has lost its hand is gone within 0.06 s. With the switch stuck closed as well, a staff lost while aiming goes dark within 0.34 s.
 
+- **There is a further step.** With [the mirror on a cam](CAM_CROWN.md) the walls get back most of that light, and a ring above it lights the floor at the staff's foot.
+
 **What I would do.** Build the open crown first, as it is drawn. Then make this as a second top for it: neck, lid, fins, projector and both motors stay. Leave out the clicks until a fin really annoys you. **And do not aim the lit staff by hand before the switch, the parking sensors and the distance sensor on top exist.** Until then the staff goes dark when it leans by 12°, and that is right.
 
 > **Status:** eight parts drawn, checked for collisions and traced with light on a computer. The safety program can do it, and it is switched off by default. Nothing is built, and no real hand has held it ([section 9](#9-not-known-and-not-done)).

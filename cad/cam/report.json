@@ -1,0 +1,248 @@
+{
+ "parts": {
+  "cam_plate": {
+   "title": "Cam plate, cut from sheet",
+   "material": "al6061",
+   "size_mm": [
+    49.0,
+    3.0,
+    68.5
+   ],
+   "volume_cm3": 4.07,
+   "mass_g": 11.0
+  },
+  "cam_yoke": {
+   "title": "Yoke whose free arm carries the cam plate",
+   "material": "pa12cf",
+   "size_mm": [
+    114.8,
+    114.8,
+    112.1
+   ],
+   "volume_cm3": 35.93,
+   "mass_g": 38.1
+  },
+  "cam_cradle": {
+   "title": "Cradle with the two rails",
+   "material": "al6061",
+   "size_mm": [
+    35.5,
+    69.1,
+    60.4
+   ],
+   "volume_cm3": 7.47,
+   "mass_g": 20.2
+  },
+  "cam_tray": {
+   "title": "Sliding tray for the glass",
+   "material": "pa12cf",
+   "size_mm": [
+    73.1,
+    59.2,
+    23.6
+   ],
+   "volume_cm3": 8.44,
+   "mass_g": 8.9
+  },
+  "cam_hub": {
+   "title": "The flashlight crown's hub, drilled for the ring",
+   "material": "pa12cf",
+   "size_mm": [
+    157.2,
+    150.0,
+    47.5
+   ],
+   "volume_cm3": 74.85,
+   "mass_g": 79.3
+  },
+  "cam_deck": {
+   "title": "The flashlight crown's deck, its motor turned too",
+   "material": "al6061",
+   "size_mm": [
+    157.2,
+    150.0,
+    3.0
+   ],
+   "volume_cm3": 25.81,
+   "mass_g": 69.7
+  },
+  "cam_ring": {
+   "title": "Ring with four mirrors on its underside",
+   "material": "pa12cf",
+   "size_mm": [
+    199.0,
+    199.0,
+    19.4
+   ],
+   "volume_cm3": 59.4,
+   "mass_g": 63.0
+  }
+ },
+ "wall": {
+  "0": {
+   "-50": {
+    "clean": 0.625,
+    "blocked": {
+     "cam_cradle": 0.04464,
+     "cam_rails": 0.008929,
+     "crown_fins": 0.07143,
+     "crown_neck": 0.25
+    }
+   },
+   "-30": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "-15": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "0": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "15": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "25": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "30": {
+    "clean": 1.0,
+    "blocked": {}
+   }
+  },
+  "90": {
+   "-50": {
+    "clean": 0.6071,
+    "blocked": {
+     "crown_neck": 0.3929
+    }
+   },
+   "-30": {
+    "clean": 0.7857,
+    "blocked": {
+     "crown_neck": 0.2143
+    }
+   },
+   "-15": {
+    "clean": 0.9464,
+    "blocked": {
+     "crown_lid": 0.01786,
+     "crown_neck": 0.03571
+    }
+   },
+   "0": {
+    "clean": 1.0,
+    "blocked": {}
+   },
+   "15": {
+    "clean": 0.9286,
+    "blocked": {
+     "mirror size": 0.07143
+    }
+   },
+   "25": {
+    "clean": 0.7857,
+    "blocked": {
+     "cam_ring": 0.07143,
+     "mirror size": 0.1429
+    }
+   },
+   "30": {
+    "clean": 0.7143,
+    "blocked": {
+     "cam_panes": 0.05357,
+     "cam_ring": 0.01786,
+     "mirror size": 0.2143
+    }
+   }
+  }
+ },
+ "foot": {
+  "0": {
+   "44": {
+    "clean": 0.175,
+    "blocked": {
+     "mirror size": 0.825
+    }
+   },
+   "52": {
+    "clean": 0.1833,
+    "blocked": {
+     "mirror size": 0.8167
+    }
+   },
+   "60": {
+    "clean": 0.2083,
+    "blocked": {
+     "mirror size": 0.7917
+    }
+   }
+  },
+  "90": {
+   "44": {
+    "clean": 0.1083,
+    "blocked": {
+     "mirror size": 0.8917
+    }
+   },
+   "52": {
+    "clean": 0.1167,
+    "blocked": {
+     "mirror size": 0.8833
+    }
+   },
+   "60": {
+    "clean": 0.125,
+    "blocked": {
+     "mirror size": 0.875
+    }
+   }
+  }
+ },
+ "straight": {
+  "0": {
+   "el": 114.0,
+   "pan": 0.0,
+   "clean": 1.0,
+   "blocked": {}
+  },
+  "180": {
+   "el": 114.0,
+   "pan": 180.0,
+   "clean": 1.0,
+   "blocked": {}
+  }
+ },
+ "swept_mm": {
+  "mirror": 56.61,
+  "yoke": 57.8,
+  "over_the_lid": 1.425
+ },
+ "moving": {
+  "turns": {
+   "grams": 24.76,
+   "deep": 17.07,
+   "up": 8.25,
+   "kg_m2": 1.006e-05
+  },
+  "slides": {
+   "grams": 36.7,
+   "deep": 3.354,
+   "up": 19.54,
+   "kg_m2": 1.351e-05
+  }
+ },
+ "hanging": {
+  "grams": 559.1,
+  "ring_g": 111.1,
+  "more_than_flashlight_g": 135.8,
+  "sway": 27.62,
+  "twist": 30.78
+ },
+ "pairs": 757,
+ "collisions": 0
+}

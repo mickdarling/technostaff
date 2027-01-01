@@ -8,21 +8,22 @@ include <lib.scad>
 
 out_r = oc_across / 2;
 
-module axial_deck() {
+// ``turn``: as in axial_hub.
+module axial_deck(turn = 0) {
     difference() {
         union() {
             bar(oc_deck_t, out_r, top = 0.8);
-            translate([ax_motor_x, 0, 0]) cylinder(h = oc_deck_t, r = motor_d / 2 + 0.4 + ax_bulge, $fn = fn_big);
+            rotate(turn) translate([ax_motor_x, 0, 0]) cylinder(h = oc_deck_t, r = motor_d / 2 + 0.4 + ax_bulge, $fn = fn_big);
         }
         intersection() {
             translate([0, 0, -oc_floor - oc_hub_h]) raster_beam(oc_floor + oc_hub_h + oc_deck_t + 1, ax_gap);
             translate([0, 0, -1]) cylinder(h = 9, r = out_r - 2.8, $fn = fn_big);
         }
-        for (a = [0, 90, 155, 205, 270]) rotate(a) translate([68.5, 0, oc_deck_t]) countersunk(3.4, 6.4, 6);
+        for (a = turn == 0 ? [0, 90, 155, 205, 270] : [0, 90, 158 + turn, 220 + turn, 270]) rotate(a) translate([68.5, 0, oc_deck_t]) countersunk(3.4, 6.4, 6);
         for (a = [0, 180], y = [-10, 10]) rotate(a) translate([oc_post_x - 8, y, -1]) hole(2.5, oc_deck_t + 2);
         // The motor's still end. Slots let the wheel be pressed against the ring.
-        translate([ax_motor_x, 0, -1]) motor_slots(3.2, oc_deck_t + 2, [45, 135, 225, 315]);
-        translate([ax_motor_x, 0, -1]) hole(9, oc_deck_t + 2);
+        rotate(turn) translate([ax_motor_x, 0, -1]) motor_slots(3.2, oc_deck_t + 2, [45, 135, 225, 315]);
+        rotate(turn) translate([ax_motor_x, 0, -1]) hole(9, oc_deck_t + 2);
         // Cables: the three in front, and the one behind.
         translate([59, 0, -1]) rotate(90) slot(-5, 5, 5, oc_deck_t + 2);
         translate([-44, 19.5, -1]) rotate(90) slot(-3, 3, 3.5, oc_deck_t + 2);

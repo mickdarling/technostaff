@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 33 | — |
+| [1 Solved](#1-solved) | 34 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 20 | Now |
+| [3 Design work left](#3-design-work-left) | 21 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -74,6 +74,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | [Four of them](../cad/renders/demos/README.md), 1080p, 102 seconds together. The room and the people are made up, every picture on a wall is the program's own |
 | [#81](https://github.com/mickdarling/technostaff/issues/81) | Are the cooling fins too small, and could they grow into the crown's posts? | On the shaft they are large enough. In the crown they were missing. [Sixteen ribs](UNIFIED_FIN_CROWN_THERMAL.md) now run from the collar up into the posts. The posts themselves shed almost nothing |
 | [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C. What is left of that problem is #96 |
+| [#99](https://github.com/mickdarling/technostaff/issues/99) | Two CAD tests failed on GitHub | A drawing's mark and a parts list had not followed the new neck and the new head. GitHub is green again since `4c701a1` |
 
 ## 2 Bench gates
 
@@ -134,7 +135,7 @@ Nobody has to buy anything for these.
 | [#79](https://github.com/mickdarling/technostaff/issues/79) | It looks like a metal tube | Mick wants a shape with style that a shop can still make |
 | [#80](https://github.com/mickdarling/technostaff/issues/80) | A walking staff for the street, with a small rubber tip | Mick's wish. To be worked out: the taper, shocks at every step, the dock, and dark while walking |
 | [#82](https://github.com/mickdarling/technostaff/issues/82) | A picture on the pavement that stays put while Mick walks | An idea of Mick's. Needs a beam that can never rise to eye level |
-| [#88](https://github.com/mickdarling/technostaff/issues/88) | A picture on the floor close to the staff | Worked out and drawn in [NEAR_GROUND.md](NEAR_GROUND.md): a fixed mirror under the hub brings the picture from 1.2 m to 15.5 cm from the staff, and takes 9° of height on the walls. Open: whether the ring of #97 replaces it, the staff's own program, and a rule for light at the feet of the person who carries the staff |
+| [#88](https://github.com/mickdarling/technostaff/issues/88) | A picture on the floor close to the staff | Worked out and drawn in [NEAR_GROUND.md](NEAR_GROUND.md): a fixed mirror under the hub brings the picture from 1.2 m to 15.5 cm from the staff, and takes 9° of height on the walls. Open: whether [the ring of #97](CAM_CROWN.md) replaces it, the staff's own program, and a rule for light at the feet of the person who carries the staff |
 | [#89](https://github.com/mickdarling/technostaff/issues/89) | A camera that looks out along the projector's own light, in the crown's neck | Mick's wish. Drawn on a branch of its own, and not merged yet |
 | [#90](https://github.com/mickdarling/technostaff/issues/90) | The picture should stay on its place while the staff tilts or falls | Mick saw in the film that it leans with the staff, until the light is cut. In work on a branch, with a new film |
 | [#91](https://github.com/mickdarling/technostaff/issues/91) | A small wheel in front of the laser: clear, diffuser or shutter | Mick's choice, in place of any cover round the crown. In work on the same branch |
@@ -143,8 +144,9 @@ Nobody has to buy anything for these.
 | [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with. **The first of five crates is [here](../rust/README.md):** what decides whether there may be light. Next: the touch grip |
 | [#95](https://github.com/mickdarling/technostaff/issues/95) | The camera of #89 and the wheel of #91 each redraw the crown's lid | They do not fit together yet: one lid has to hold both |
 | [#96](https://github.com/mickdarling/technostaff/issues/96) | The staff would dim the open crown's picture in an ordinary room | The air round the projector ends at 36 °C, and the program dims from 33 °C. [40 to 76% of the light is left](UNIFIED_FIN_CROWN_THERMAL.md#how-much-light-that-leaves). To be settled before the neck is ordered: ask the projector's maker, measure it, or draw a small fan |
-| [#97](https://github.com/mickdarling/technostaff/issues/97) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring above it with a mirror that looks down | Mick's wish, and the newer way to #76 and #88. To be worked out: the cam's shape, how near to the foot the light gets, and which shadows fins and neck throw there |
+| [#97](https://github.com/mickdarling/technostaff/issues/97) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring above it with a mirror that looks down | Worked out and drawn in [CAM_CROWN.md](CAM_CROWN.md): light straight up, on the walls up to +24°, and on the floor from 13.5 cm, without bars. The crown grows to 215 mm. Open: whether Mick wants the ring, the staff's own program, a lower hood for the camera of #89, and real slides to measure |
 | [#98](https://github.com/mickdarling/technostaff/issues/98) | A grip with parts to swap, for either hand, and a saddle that carries the staff | Mick's wish, in place of the first layout of #77. To be worked out: where thumb and fingers land, the sockets, and a strap that never traps a hand |
+| [#100](https://github.com/mickdarling/technostaff/issues/100) | The hood of #89's camera is too high for the two crowns that shine straight up | Their mirror runs into it on the way to its parked place. 6 mm lower would do. It does not hold up the first build |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |

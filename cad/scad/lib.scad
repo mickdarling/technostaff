@@ -74,3 +74,10 @@ module raster_beam(top, gap) {
             polygon([[-gap, -pivot_drop], [gap, -pivot_drop], [b + gap, top], [-b - gap, top]]);
     }
 }
+
+// How far the cam crown's mirror is behind its axis when it faces ``n`` degrees above level, from the slopes in cc_cam. As in
+// sim/cam_crown.py.
+function cam_part(n, i) = let (a = cc_cam[i], b = cc_cam[i + 1], from = min(max(n, a[0]), b[0]))
+    0.5 * (a[1] + (b[1] - a[1]) * (from - a[0]) / (b[0] - a[0]) + b[1]) * (b[0] - from);
+function cam_sum(n, i) = i < 0 ? 0 : cam_part(n, i) + cam_sum(n, i - 1);
+function cam_back(n) = cc_parked - cam_sum(n, len(cc_cam) - 2);

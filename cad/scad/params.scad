@@ -284,6 +284,40 @@ ix_stop_r = 35;
 ix_lip_r = 27.4;         // of the cap that holds the ring down
 ix_lip_t = 3;
 
+// ---- cam crown, a study: docs/CAM_CROWN.md ---------------------------------------------------------
+// The flashlight crown with a mirror that slides while it turns, and a ring of mirrors round its top.
+// How far the silvered face is behind the tilt axis changes with the way that it faces. Each row: degrees above level, and
+// mm per degree there; in between, the slope changes evenly. The same table is in sim/cam_crown.py, which says what it
+// is good for. ``cam_back`` in lib.scad adds it up.
+cc_cam = [[-81, -0.35], [-73, -0.72], [-56, -0.72], [-34, 0], [-16, 0], [-2, 0.536], [12, 0]];
+cc_parked = 11;         // the setback at the last of them
+cc_ends = [-82, 15];    // where the slot stops the roller: the hard stops
+cc_follow = 20;         // the roller's middle behind the silvered face
+cc_roller = [2, 5, 2.5];        // MR52ZZ: bore, outside, width
+cc_slot = 5.04;         // the slot that it runs in
+cc_plate_t = 3;         // of the cam plate, cut from sheet
+cc_screws = [[-70, 25], [-42, 16], [3, 18.5]];  // where it is screwed down: direction as in cc_cam, and out from the axis
+cc_wide = 52;           // the glass, along the axis: 8 mm less than the open crown's
+cc_cheek_t = 2.65;      // the cradle's cheeks end at the same place as the other crowns' tray, oc_cheek_y1
+cc_slide = [8, 15.5, 4];        // a miniature ball slide, size 3, long block: width, length, height with its rail
+cc_rail = [3, 2.6, 42]; // its rail: width, height, length
+cc_rail_x = 14;         // up the slope from the axis
+cc_rail_z = 1;          // the rail's front end, from the axis towards the light
+cc_block_z = 3;         // the block's front end, from the silvered face
+cc_wall = [26.25, 27.85];       // the tray's side walls, which the blocks are screwed to
+cc_ring_in = 78;        // the four mirrors of the ring: inner edge at the middle of a side, outer edge
+cc_ring_out = 98;
+cc_ring_z = 94;         // height of the inner edge above tilt_z
+cc_ring_lean = 16.5;    // degrees from level, outer edge lower
+cc_ring_cut = 106;      // their corners are cut round at this radius
+cc_ring_rim = 1.5;      // of the frame, round the glass
+cc_ring_glass = 2;      // thick
+cc_ring_back = 2.5;     // the frame behind it
+cc_ring_gap = 1;        // between two mirrors
+cc_motor_a = 22;        // the pan motor's turn from straight behind, towards the cable's fin: there the mirror cannot look anyway
+cc_collar = [75.2, 77.7];       // the ring's sleeve round the hub
+cc_collar_screws = [20, 70, 110, 160, 250, 290, 340];
+
 // ---- foot --------------------------------------------------------------------------------------
 hub_z = 6;
 hub_od = 164;

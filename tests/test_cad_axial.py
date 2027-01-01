@@ -30,11 +30,20 @@ def test_nothing_collides(pool):
 def test_every_new_item_is_tried():
     """Only the deck shares no height with anything: things stand on it or hang under it."""
     seen = {n for j in crown.jobs() for n in j[:2]}
-    assert {*crown.TILT, *crown.PAN, *crown.STILL} - seen == {"axial_deck"} and "crown_fins" in seen
+    assert {*crown.TILT, *crown.PAN, *crown.STILL} - seen == {"axial_deck"}
+    assert {"crown_fins", "crown_cable_fin"} <= seen
     assert crown.PARK in crown.TILTS and crown.STOP == max(crown.TILTS)
     deck = crown.place("axial_deck")
     for other in ("axial_hub", "axial_pan_motor", "axial_camera", "axial_tof", "axial_board", "crown_posts"):
         assert asm.overlap(deck, crown.place(other)) <= asm.TOUCH_MM3, other
+
+
+def test_no_item_of_the_open_crown_is_forgotten():
+    """The fin with the cables was, when it became a part of its own. Only what ends below the lid may be left out."""
+    left = {i for i in (*asm.CROWN, *asm.CROWN_MOVED) if i not in crown.KEPT + crown.OUT + crown.PAN}
+    left -= {"trunnion_pin", "trunnion_bearing"}  # on the open crown's own yoke, which is not used
+    lid = crown.place("crown_lid").hi[2]
+    assert all(crown.place(i).hi[2] < lid for i in left), left
 
 
 def test_the_tray_passes_over_the_lid():

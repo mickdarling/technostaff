@@ -28,8 +28,8 @@ REACH = 0.22  # m of light drawn past the crown
 MODES = {"wall": 0.125, "straight": -0.125}  # m to the right of the middle
 
 LOOK = {"light": "camera_ring", "nylon": "crown_neck axial_hub", "anodised": "axial_deck crown_cradle axial_wheel",
-        "carbon": "shaft_tube", "steel": "crown_fins axial_pan_motor axial_rollers axial_bearing axial_tilt_motor "
-                                         "axial_pin",
+        "carbon": "shaft_tube", "steel": "crown_fins crown_cable_fin axial_pan_motor axial_rollers axial_bearing "
+                                         "axial_tilt_motor axial_pin",
         "black": "crown_lid crown_films axial_yoke axial_tray crown_shelf module_clamps ring_cameras axial_cable",
         "board": "axial_board axial_camera axial_tof deck_cameras beam_camera", "case": "projector",
         "glass": "filter_glass", "mirror": "axial_mirror"}

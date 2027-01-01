@@ -12,7 +12,7 @@
 - **The light stays Class 2, as everywhere on this staff. It is not Class 1.** But from any place an eye can be, it is inside the Class 1 limit by calculation, even for somebody who stares ([section 5](#5-eyes-children-and-pets)).
 - **Under today's safety rules a staff in the hand stays dark.** The laser goes off when somebody is within 60 cm, and whoever holds the staff always is. So this works in the dock, with people a step away.
 
-- **There is a newer idea.** [Issue #97](https://github.com/mickdarling/technostaff/issues/97) puts this mirror on a ring above the crown, outside fins and ribs.
+- **There is a newer way.** [A ring of mirrors above the crown](CAM_CROWN.md) lights the floor outside fins and ribs, so it draws no bars. It keeps more height on the walls, +24°. But it makes the crown 215 mm wide, and one position lights half as large a piece of floor.
 
 **Your decision:** a light round the feet of the person who carries the staff needs a new rule in place of the 60 cm one. The numbers below say that the light would allow it. I have not changed the rule.
 

@@ -201,7 +201,7 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 - **Ready to plug in:** one USB camera and one serial port with 5 V, both on the board under the deck. A second [ring processor](../firmware/ring_node/README.md) with a motion sensor could use that port.
 - **Good first use: two or four wide cameras.** They stand 359 mm above the ones in the collar, not 230 mm as mirror and collar do now. That cuts the depth error at 3 m from 18 mm to 11 mm for a single point. Two posts for them are drawn.
 - **Keep the weight down.** Everything on the deck is at the top of the staff, 1.76 m up.
-- **There is a second top, as a study.** It has a hole where this one has its pan motor, and its mirror can swing out of the beam. Then the staff shines [straight ahead, like a flashlight](AXIAL_FLASHLIGHT_MODE.md).
+- **There is a second top, as a study.** It has a hole where this one has its pan motor, and its mirror can swing out of the beam. Then the staff shines [straight ahead, like a flashlight](AXIAL_FLASHLIGHT_MODE.md). A third one puts the mirror [on a cam, under a ring of mirrors](CAM_CROWN.md), and lights the floor at the staff's foot as well.
 
 ---
 

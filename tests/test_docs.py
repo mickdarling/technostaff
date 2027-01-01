@@ -11,6 +11,7 @@ from cad import weights
 from sim import (
     axial_flashlight_figures,
     balance_figures,
+    cam_crown_figures,
     eyetap_tables,
     holodeck_tables,
     open_crown_figures,
@@ -35,7 +36,7 @@ PAGES = ["README.md", "CONCEPT.md", "docs/ARCHITECTURE.md", "docs/BOM_AND_WEIGHT
          "docs/HOLODECK_PARALLAX.md", "docs/FOVEATED_PROJECTION.md", "docs/WEEKEND_DEMO_QUICKSTART.md",
          "docs/OPEN_SOURCE_STACK.md", "docs/THIRD_PARTY_LICENSES.md",
          "docs/THERMAL_SPINE.md", "docs/OPEN_CROWN.md", "docs/UNIFIED_FIN_CROWN_THERMAL.md",
-         "docs/AXIAL_FLASHLIGHT_MODE.md", "docs/NEAR_GROUND.md", "docs/MINDSCOPE.md",
+         "docs/AXIAL_FLASHLIGHT_MODE.md", "docs/NEAR_GROUND.md", "docs/CAM_CROWN.md", "docs/MINDSCOPE.md",
          "runtime/README.md",
          "procurement/ORDERING_PLAYBOOK.md", "procurement/TIERS_SML.md", "docs/ELECTRICAL_AND_HARNESS.md",
          "docs/BUILD_AND_COMMISSIONING_MANUAL.md", "docs/ROADMAP_AND_ISSUES.md",
@@ -312,7 +313,8 @@ STUDIES = (("MULTISENSOR_TURRET.md", "turret", turret_figures, TURRET),
            ("HOLODECK_PARALLAX.md", "volume", volume_figures, VOLUME),
            ("THERMAL_SPINE.md", "spine", spine_figures, SPINE),
            ("OPEN_CROWN.md", "crown", open_crown_figures, numbers("open_crown.json")),
-           ("AXIAL_FLASHLIGHT_MODE.md", "flashlight", axial_flashlight_figures, numbers("axial_flashlight.json")))
+           ("AXIAL_FLASHLIGHT_MODE.md", "flashlight", axial_flashlight_figures, numbers("axial_flashlight.json")),
+           ("CAM_CROWN.md", "cam", cam_crown_figures, numbers("cam_crown.json")))
 
 
 @pytest.mark.parametrize("name, command, make, data", [
