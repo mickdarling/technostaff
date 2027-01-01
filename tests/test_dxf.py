@@ -84,20 +84,36 @@ def test_outline_times_thickness_is_the_part(name):
         whole = area(edge(name)) - sum(round_edge)
     assert whole == pytest.approx(sum(dxf.area(s) * (1 if n == 0 else -1) for n, s in enumerate(dxf.outline(name))),
                                   rel=1e-4)
-    assert 1.0 <= whole * dxf.thickness(name) / body.mesh().volume() < 1.03
+    assert 1.0 <= whole * dxf.thickness(name) / body.mesh().volume() < 1.035
 
 
-def test_the_fin_has_its_size_and_its_holes():
-    fin = values("crown_fin")
-    x, y = zip(*edge("crown_fin"))
+@pytest.mark.parametrize("name", ["crown_fin", "crown_cable_fin"])
+def test_the_fin_has_its_size_and_its_holes(name):
+    fin = values(name)
+    x, y = zip(*edge(name))
     assert max(x) - min(x) == pytest.approx(fin.out_x - fin.seat_x, abs=0.01)
     assert max(y) - min(y) == pytest.approx(fin.tab_top, abs=0.01)
     foot = [(fin.foot_hole_x, z) for z in fin.foot_holes]
     want = sorted([*foot, ((fin.tab_x[0] + fin.tab_x[1]) / 2, fin.tab_hole)])
-    got = circles("crown_fin")
+    got = circles(name)
     assert len(got) == 4
     for (x0, y0, d), at in zip(got, want):
         assert (x0, y0) == pytest.approx(at, abs=0.02) and d == pytest.approx(3.2, abs=0.05)
+
+
+def test_only_the_inner_edge_of_three_fins_is_hollow():
+    """The same blank. At the mirror's height 6 mm are left of the one, and all 15 of the other."""
+    d = dims("crown")
+    hollow, straight = edge("crown_fin"), edge("crown_cable_fin")
+    for z, want in ((d["tilt_z"] - d["oc_foot_z"], d["oc_waist"]), (40.0 + d["tilt_z"] - d["oc_foot_z"], None)):
+        deep = []
+        for line in (hollow, straight):
+            cut = [x0 + (x1 - x0) * (z - y0) / (y1 - y0) for (x0, y0), (x1, y1) in zip(line, line[1:] + line[:1])
+                   if (y0 <= z) != (y1 <= z)]
+            assert len(cut) == 2 and max(cut) == pytest.approx(0.5 * d["oc_across"], abs=0.02)
+            deep.append(max(cut) - min(cut))
+        assert deep[1] == pytest.approx(15.0, abs=0.02)
+        assert deep[0] == pytest.approx(want, abs=0.05) if want else 6.5 < deep[0] < 10.0
 
 
 def test_the_blade_and_the_dock_have_theirs():

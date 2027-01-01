@@ -75,7 +75,8 @@ An option, in place of the head base, the spindle and the projector cradle: [wha
 | --- | --- | ---: | --- | ---: |
 | Crown projector cradle | 6061-T6 bar, Ø3.25 in | 1 | After the projector has been measured | $150 |
 | Crown sensor deck | 6061-T6 plate, Ø6 in × 3/8 | 1 | With the cradle | $70 |
-| Crown fin | 304 stainless sheet, .074 in | 6 | First | $54 |
+| Crown fin | 304 stainless sheet, .074 in | 5 | First | $45 |
+| Crown fin for the cables | 304 stainless sheet, .074 in | 2 | With the other fins, from one sheet | $18 |
 <!-- end -->
 
 - **Fins:** the drawing says 2.0 mm. [SendCutSend](https://sendcutsend.com/stainless-steel) sells 304 in .074 in, 1.88 mm, and then .100 in. Take the thinner one: [the crown stays stiff enough](../docs/OPEN_CROWN.md#2-what-a-fin-looks-like).

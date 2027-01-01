@@ -51,9 +51,10 @@ def _plan(svg: Svg, cx: float, cy: float, k: float, pan: float) -> None:
     c, s = math.cos(turn), math.sin(turn)
     points = [(slope * (x + crown.mirror_shift), y) for x, y in shape]
     svg.path([at(x * c - y * s, x * s + y * c) for x, y in points], AQUA, 2.0, GLASS, close=True, opacity=0.92)
-    for a in crown.azimuths:
-        svg.path([at(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a))
-                  for x, y in crown.fin.outline()], INK, 1.0, INK, close=True)
+    for a, fin in crown.standing:  # pale: where it is deepest, above and below. Dark: what the light meets
+        for shape, fill in ((fin, "#c9c9c9"), (fin.slim, INK)):
+            svg.path([at(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a))
+                      for x, y in shape.outline()], fill, 1.0, fill, close=True)
     svg.circle(*at(*image), 5, SURFACE, BLUE, 2.2)
     if not dark:
         x, y = at(*image)
@@ -61,6 +62,8 @@ def _plan(svg: Svg, cx: float, cy: float, k: float, pan: float) -> None:
         svg.text(*at(8, 0), "mirror", 11.5, INK, "middle")
         x, y = polar(crown.fin.outer, crown.azimuths[3])
         svg.text(x + 8, y + 2, "fin", 11.5, INK, halo=True)
+        x, y = polar(crown.cable.outer, crown.azimuths[crown.cable_fin])
+        svg.text(x + 8, y + 10, "the cables' fin", 11.5, INK, halo=True)
         x, y = at(-46, -53)
         svg.text(x + 26, y + 4, "neck, below (dashed)", 11.5, MUTED, halo=True)
     for a, b in dark:
@@ -71,12 +74,13 @@ def _plan(svg: Svg, cx: float, cy: float, k: float, pan: float) -> None:
 def draw(path: Path) -> None:
     svg = Svg(1000, 640, "A crown that stands still while its mirror turns",
               "Two plans of the crown, with the beam between two fins and across one, a chart of the light the fins "
-              "take against the mirror's turn for three and four fins, and a chart of the widest upright picture.")
-    svg.heading("Four fins leave every wall clear. Between walls, one of them casts a hard bar",
+              "take against the mirror's turn, with the fins as first drawn for comparison, and a chart of the widest "
+              "upright picture.")
+    svg.heading("Four fins leave every wall clear. Between walls, one of them casts a thin dark bar",
                 f"Above: the crown from above, to scale, {2 * oc.GEN1.top[-1][0]:.0f} mm across. Blue: the picture. "
                 "Grey: a fin's shadow.")
     for cx, pan, title, line in ((250, 0.0, "At a wall", "nothing in the way"),
-                                 (750, 38.0, "Toward a corner", "a bar 7 to 12 cm wide, 3 m away")):
+                                 (750, 38.0, "Toward a corner", "a bar 5 to 8 cm wide, 3 m away")):
         _plan(svg, cx, 268, 1.02, pan)
         svg.text(cx - 210, 92, title, 13, INK, weight="600")
         svg.text(cx - 210, 108, line, 12, MUTED)
@@ -92,10 +96,9 @@ def draw(path: Path) -> None:
             svg.line(ax.px(v), ax.y, ax.px(v), ax.y + ax.h, GRID, dash="3 3")
             svg.text(ax.px(v), ax.y + ax.h + 18, name, 11.5, MUTED, "middle")
         svg.text(ax.x + ax.w / 2, ax.y + ax.h + 38, "where the mirror points", 12, MUTED, "middle")
-    for n, first, colour in ((3, 60.0, ORANGE), (4, 45.0, BLUE)):
-        crown = replace(oc.GEN1, fins=n, first=first)
+    for crown, colour in ((oc.STRAIGHT, ORANGE), (oc.GEN1, BLUE)):
         left.plot(turns, [100 * oc.in_shadow(crown, math.radians(t)) for t in turns], colour, 2.0)
-    left.legend((("four fins", BLUE), ("three fins", ORANGE)))
+    left.legend((("now, hollow but for the cables' fin", BLUE), ("as first drawn", ORANGE)))
     turning = replace(oc.GEN1, turning=True)
     right.plot(turns, [oc.upright(t, turning) for t in turns], AQUA, 2.0)
     right.plot(turns, [oc.upright(t) for t in turns], BLUE, 2.0)
@@ -118,10 +121,29 @@ def count(r: dict) -> list[str]:
                    "Walls clear at their middle"], rows)
 
 
-def shape(r: dict) -> list[str]:
-    rows = [[name, *(f"{v:.1f}°" for v in by.values())] for name, by in r["shadow_deg"].items()]
-    return _table(["Edge of the fin", *(f"Fin {off}° beside the beam" if off != "0" else "Fin straight ahead"
-                                        for off in r["shadow_deg"]["round"])], rows)
+def bar(r: dict) -> list[str]:
+    """Of a fin 40 degrees beside the beam: at the picture's edge, where it is widest."""
+    old, new = (r["bar"][k]["40"] for k in ("straight", "hollow"))
+    rows = [[name, *(f"{b[a] - (b[less] if less else 0.0):.1f}°" for b in (old, new))]
+            for name, a, less in (("2 mm of steel", "metal", ""), ("What covers it", "covered", "metal"),
+                                  ("Its depth, seen a little from the side", "whole", "covered"))]
+    return _table(["What makes it wide", "As first drawn", "Now"],
+                  [*rows, ["**The bar**", *(f"**{b['whole']:.1f}°, {b['cm']:.0f} cm**" for b in (old, new))]])
+
+
+NAMES = {"straight": "15 mm deep all the way, as first drawn", "knife, straight": "knife edges, 15 mm deep",
+         "knife, hollow": "knife edges, 6 mm left", "round, 6 deep all the way": "6 mm deep all the way"}
+
+
+def waist(r: dict) -> list[str]:
+    rows = []
+    for name, w in (r["waist"] | r["as_stiff"]).items():
+        text = NAMES.get(name, f"hollow, {name} mm left")
+        rows.append([f"**{text}**" if name == "6" else text, f"{w['thick_mm']:.1f}", f"{w['ahead_deg']:.1f}°",
+                     f"{w['aside_deg']:.1f}°", _pct(w["elsewhere"], 1), f"{w['twist_hz']:.0f}", f"{w['sway_hz']:.0f}",
+                     f"{w['grab_n']:.0f}"])
+    return _table(["Three fins that are", "Thick, mm", "Bar, fin straight ahead", "Bar, fin 40° beside", "Light lost",
+                   "Deck twists at, Hz", "Deck sways at, Hz", "Bends for good at, N"], rows)
 
 
 def aim(r: dict) -> list[str]:
@@ -133,11 +155,11 @@ def aim(r: dict) -> list[str]:
 
 
 def sheet(r: dict) -> list[str]:
-    rows = [[f"**{name}**" if name.startswith("2 mm s") else name, _pct(s["lost"], 1), f"{s['twist_hz']:.0f}",
-             f"{s['sway_hz']:.0f}", f"{s['pinch_mm']:.1f}", _pct(s["pinch_yield"]), f"{s['grams']:.0f}"]
+    rows = [[f"**{name}**" if name.startswith("2 mm s") else name, f"{s['ahead_deg']:.1f}°", _pct(s["elsewhere"], 1),
+             f"{s['twist_hz']:.0f}", f"{s['sway_hz']:.0f}", f"{s['grab_n']:.0f}", f"{s['grams']:.0f}"]
             for name, s in r["sheet"].items()]
-    return _table(["Four fins of", "Light lost", "Deck twists at, Hz", "Deck sways at, Hz",
-                   "A fin gives under 50 N, mm", "Of its yield point", "All fins, g"], rows)
+    return _table(["All four of", "Bar, fin straight ahead", "Light lost", "Deck twists at, Hz", "Deck sways at, Hz",
+                   "A hollow fin bends for good at, N", "All fins, g"], rows)
 
 
 def round_a_fin(r: dict) -> list[str]:
@@ -154,7 +176,7 @@ def ribbons(r: dict) -> list[str]:
                    for c in oc.RIBBONS])
 
 
-TABLES = (count, round_a_fin, shape, aim, sheet, ribbons)
+TABLES = (count, round_a_fin, bar, waist, sheet, aim, ribbons)
 
 
 def report() -> dict:

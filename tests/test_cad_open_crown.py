@@ -10,7 +10,7 @@ import pytest
 from cad import assembly as asm
 from cad import checks, fasteners, weights
 from cad import open_crown as crown
-from cad.parts import BY_NAME, PARTS
+from cad.parts import BY_NAME, PARTS, solid
 from hardware.electrical import harness
 from procurement import master
 from sim import open_crown as study
@@ -33,8 +33,8 @@ def test_nothing_collides(pool):
 
 
 def test_a_collision_would_be_noticed():
-    """A yoke 6 mm off its place runs into a fin."""
-    off = 6.0 * math.sqrt(0.5)
+    """A yoke 12 mm off its place runs into a fin, hollow as that is."""
+    off = 12.0 * math.sqrt(0.5)
     yoke = crown.place("crown_yoke", None, -45.0).transform(((1, 0, 0, off), (0, 1, 0, off), (0, 0, 1, 0)))
     assert asm.overlap(yoke, crown.place("crown_fins")) > asm.TOUCH_MM3
 
@@ -75,11 +75,18 @@ def test_the_study_uses_the_drawn_sizes():
     assert (g.fin.inner, g.fin.outer, g.fin.thick) == (D["oc_fin_in"], D["oc_across"] / 2, D["oc_fin_t"])
     assert (g.mirror_long, g.mirror_wide) == tuple(D["oc_mirror"])
     assert (g.corner, g.mirror_shift, g.throw) == (D["oc_corner"], D["oc_shift"], D["pivot_drop"])
-    assert g.fin.cover == D["oc_film"] and g.first == D["oc_fin_a"]
+    assert (g.fin.waist, g.fin.cover, g.cable.cover) == (D["oc_waist"], D["oc_paint"], D["oc_film"])
+    assert g.first == D["oc_fin_a"] and g.cable_fin == D["oc_cable_fin"]
+    fin = defaultdict(lambda: 99.0)  # the innermost corner at each height
+    for x, _, z in (v for f in solid("crown_fin").facets for v in f.verts):
+        fin[round(z, 3)] = min(x, fin[round(z, 3)])
+    for z, x in fin.items():  # the arcs of the drawing against the study's parabolas
+        if 62.0 < z < 206.0:
+            assert x == pytest.approx(g.fin.outer - g.fin.depth(z + D["oc_foot_z"] - D["tilt_z"]), abs=0.06)
     assert g.top[-1] == (D["oc_across"] / 2, hub) and g.lid[-1][0] == D["oc_neck_od"] / 2
-    solid = crown.place("crown_lid")  # its three rims
+    rims = crown.place("crown_lid")  # all three
     for r, z in g.lid:
-        at = [v[2] - D["tilt_z"] for f in solid.facets for v in f.verts if abs(math.hypot(v[0], v[1]) - r) < 0.05]
+        at = [v[2] - D["tilt_z"] for f in rims.facets for v in f.verts if abs(math.hypot(v[0], v[1]) - r) < 0.05]
         assert max(at) == pytest.approx(z, abs=0.05), (r, lid.title)
     yoke = crown.place("crown_yoke")
     assert min(v[2] for f in yoke.facets for v in f.verts
@@ -192,11 +199,10 @@ def test_bearing_and_mirror_are_drawn_at_their_listed_size():
 
 
 def test_ready_made_cables_are_long_enough():
-    """Ribbon W goes up fin 0, front left. Every other fin is free for a camera's own cable."""
+    """Ribbon W goes up the rear right fin, the only one that is not hollow, and a camera's own cable on top of it."""
     ribbon, camera = (r.long for r in study.RIBBONS)
-    up = sum(crown.cable_run(0, None))
-    back = min(sum(crown.cable_run(fin, 180.0)) for fin in (1, 2))
-    front = min(sum(crown.cable_run(fin, 0.0)) for fin in (1, 2, 3))
+    fin = study.GEN1.cable_fin
+    up, back, front = (sum(crown.cable_run(fin, look)) for look in (None, 180.0, 0.0))
     assert up < harness.CROWN_BY_ID["W48"].length("crown") - 60 and ribbon == harness.CROWN_BY_ID["W48"].stock_mm
     assert up + 100 < ribbon and back + 50 < camera
     assert front < camera < front + 50  # it would reach, but nobody should count on it
@@ -213,7 +219,7 @@ def test_page_quotes_weight_and_price():
     assert f"weighs {grams[1]:,.0f} g and today's {grams[0]:,.0f} g" in PAGE
     assert f"${ours:.0f} against ${theirs:.0f}" in PAGE
     made = [p for p in PARTS if p.option == "crown"]
-    assert len(made) == 10 and {p.group for p in made} == {"j"}
+    assert len(made) == 11 and {p.group for p in made} == {"j"}
 
 
 def test_nobody_can_wind_the_wires_up():

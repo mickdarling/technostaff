@@ -45,12 +45,12 @@ EYE = (-1.55, -0.95, 1.62)  # m from the staff's foot: whoever looks on is also 
 LIMIT = 12.0  # degrees, lean_cos2_ppm in firmware/interlock_mcu/interlock_fsm.h
 SLOWER = 400.0  # how many times slower the mirror is shown
 
-LOOKS = {"crown_fins": STEEL, "tilt_motor": STEEL, "pan_motor": STEEL, "camera_ring": GREY_NYLON,
+LOOKS = {"crown_cable_fin": STEEL, "tilt_motor": STEEL, "pan_motor": STEEL, "camera_ring": GREY_NYLON,
          "ferrule": ALUMINIUM, "shaft_tube": ALUMINIUM, "trunnion_pin": STEEL, "stop_button": RED_CAP,
          "key_switch": STEEL, "crown_mirror": MIRROR, "switch_saddles": ALUMINIUM}
 STILL = ("shaft_tube", "camera_ring", "ring_cameras", "tof_boards", "ferrule", "tip_ring", "stop_button", "key_switch",
          "switch_saddles", "projector", "pan_motor", "filter_glass", "crown_neck", "crown_posts", "crown_fins",
-         "crown_films", "crown_hub", "crown_deck", "crown_lid", "deck_cameras",
+         "crown_cable_fin", "crown_films", "crown_hub", "crown_deck", "crown_lid", "deck_cameras",
          "beam_camera")
 TURN = ("crown_yoke", "trunnion_pin", "trunnion_bearing", "tilt_motor")  # with the mirror's azimuth
 TIP = ("crown_tray", "crown_mirror")  # and these also with its tilt

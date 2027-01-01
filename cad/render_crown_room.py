@@ -37,7 +37,7 @@ HIDDEN = {"cells", "battery_sleds", "safety_sled", "relay", "compute_sled", "pro
           "ribbon_couplers", "supply_and_fan", "interlock_board", "protection_board", "main_fuse", "safety_loom",
           "work_loom", "battery_wires", "crown_shelf", "module_clamps", "top_bearing"}
 TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")
-SHADES = ("crown_fins", "crown_films", "crown_hub", "crown_deck", "crown_neck", "crown_lid")
+SHADES = ("crown_fins", "crown_cable_fin", "crown_films", "crown_hub", "crown_deck", "crown_neck", "crown_lid")
 
 
 # --- plain Python ----------------------------------------------------------------------------------
@@ -166,9 +166,9 @@ def draw(folder: Path, name: str, out: Path, share: float) -> None:
     grey = studio.paint("aluminium", (0.42, 0.44, 0.47), 0.34, 1.0)
     red = studio.paint("stop", (0.62, 0.03, 0.02), 0.35)
     mirror = studio.paint("mirror", (0.92, 0.94, 0.96), 0.02, 1.0)
-    look = {"crown_fins": steel, "tilt_motor": steel, "pan_motor": steel, "camera_ring": light_grey, "shaft_tube": grey,
-            "ferrule": grey, "trunnion_pin": steel, "stop_button": red, "key_switch": steel, "crown_mirror": mirror,
-            "switch_saddles": grey}
+    look = {"crown_cable_fin": steel, "tilt_motor": steel, "pan_motor": steel, "camera_ring": light_grey,
+            "shaft_tube": grey, "ferrule": grey, "trunnion_pin": steel, "stop_button": red, "key_switch": steel,
+            "crown_mirror": mirror, "switch_saddles": grey}
 
     room = bpy.data.collections.new("lit by the projector")
     staff = bpy.data.collections.new("staff")

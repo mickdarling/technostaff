@@ -220,7 +220,7 @@ PAN = MOTOR | dict(
     inertia=2.35e-4,  # CAD, with the motor's rotor
     unbalance=0.0244, lean=0.0,  # N m, CAD: 160 g, 15.5 mm off the axis
     stop_low=-math.radians(175.0), stop_high=math.radians(175.0),
-    deck_inertia=1.5e-3, deck_stiff=60.0, deck_loss=0.02,  # it twists at 31 Hz: docs/OPEN_CROWN.md
+    deck_inertia=1.5e-3, deck_stiff=46.0, deck_loss=0.02,  # it twists at 28 Hz: docs/OPEN_CROWN.md
     sensor_noise=1.05e-3, sensor_offset=2.0)  # maker: 0.06 degrees rms
 TILT = MOTOR | dict(
     inertia=1.0e-4, unbalance=0.0, lean=0.0, drag=0.003, sticky=0.003,

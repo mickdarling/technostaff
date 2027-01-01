@@ -209,7 +209,8 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 | Crown lid, OD 0.5 window | [drawing](../cad/drawings/crown_lid.svg) · [stl](../cad/stl/crown_lid.stl) · [scad](../cad/scad/crown_lid.scad) | 1 | ASA, matt black | 3D print, upside down, on its flat top, 100% infill, support under the cone | 84 × 84 × 22 | 32.2 | Glass seat +0.2/0 | — |
 | Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [step](../cad/step/crown_cradle.step) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.4 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
 | Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 28.5 × 43.4 | 4.4 | Lens axis ±0.3 | — |
-| Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [step](../cad/step/crown_fin.step) · [scad](../cad/scad/crown_fin.scad) | 4 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
+| Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [step](../cad/step/crown_fin.step) · [scad](../cad/scad/crown_fin.scad) | 3 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 45.4 | 2.0 sheet, holes +0.1/0 | — |
+| Crown fin for the cables | [drawing](../cad/drawings/crown_cable_fin.svg) · [stl](../cad/stl/crown_cable_fin.stl) · [step](../cad/step/crown_cable_fin.step) · [scad](../cad/scad/crown_cable_fin.scad) | 1 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
 | Crown hub | [drawing](../cad/drawings/crown_hub.svg) · [stl](../cad/stl/crown_hub.stl) · [scad](../cad/scad/crown_hub.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 50% infill, support inside the drum | 150 × 150 × 45.5 | 101 | Bearing seat +0.05/0 | 6061, turned |
 | Crown sensor deck | [drawing](../cad/drawings/crown_deck.svg) · [stl](../cad/stl/crown_deck.stl) · [step](../cad/step/crown_deck.step) · [scad](../cad/scad/crown_deck.scad) | 1 | 6061-T6 aluminium | CNC | 150 × 150 × 8 | 143 | ±0.2 | — |
 | Deck camera post | [drawing](../cad/drawings/crown_post.svg) · [stl](../cad/stl/crown_post.stl) · [scad](../cad/scad/crown_post.scad) | 2 | PA12-CF nylon | 3D print, on its face, 100% infill | 30 × 32 × 11.4 | 2.8 | ±0.2 | — |
@@ -219,11 +220,11 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 
 ![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)
 
-These ten take the place of all of groups a, b and c except the clamp bars and the trunnion pin. The projector, neck, fins and deck stand still. Only the yoke, the tray and its mirror turn.
+These eleven take the place of all of groups a, b and c except the clamp bars and the trunnion pin. The projector, neck, fins and deck stand still. Only the yoke, the tray and its mirror turn.
 
 - **Neck:** goes where the pan housing was, on the same four screws. The projector stands inside it.
 - **Lid:** a safety part, like the filter holder. Bond the glass all round, fit both pins, and check in the dark that nothing leaks.
-- **Fins:** four alike, cut from 2 mm stainless sheet. Order six. They are what bends when the staff falls.
+- **Fins:** cut from 2 mm stainless sheet. Three are hollow where the light goes past. The fourth keeps its full depth and carries the cables. Order five and two. They are what bends when the staff falls.
 - **Hub and deck:** the hub holds the pan motor and both motor drivers. The deck is its cover, with eight pairs of M3 holes and a 1/4-20 thread.
 - **Yoke and tray:** check the 2.2 mm between yoke and fins by turning the mirror by hand, after every knock.
 

@@ -56,16 +56,43 @@ def test_eye_level_edges_by_walking_along_the_line(pan):
 
 def test_only_a_fin_straight_ahead_is_edge_on():
     """The light starts behind the axis, so a radial fin further round shows some of its side."""
-    widths = [b - a for off in (0, 10, 20, 30) for a, b in [oc.shadow(GEN1.fin, math.radians(off), GEN1.throw)]]
-    assert widths == sorted(widths) and widths[-1] > 2.0 * widths[0]
-    centred = [b - a for off in (0, 10, 20, 30) for a, b in [oc.shadow(GEN1.fin, math.radians(off), 0.0)]]
+    def widths(fin, throw):
+        return [b - a for off in (0, 10, 20, 30) for a, b in [oc.shadow(fin, math.radians(off), throw)]]
+    straight, hollow = (widths(fin, GEN1.throw) for fin in (GEN1.cable, GEN1.fin.slim))
+    assert straight == sorted(straight) and straight[-1] > 2.0 * straight[0]
+    assert hollow == sorted(hollow) and hollow[-1] < 1.5 * hollow[0]
+    centred = widths(GEN1.cable, 0.0)
     assert max(centred) == pytest.approx(min(centred))  # if it started on the axis, none would
+
+
+def test_most_of_a_wide_shadow_was_never_the_metal():
+    """Issue #84: 2 mm of steel, and a bar 17 cm wide on a wall 3 m away."""
+    old, new = REPORT["bar"]["straight"]["40"], REPORT["bar"]["hollow"]["40"]
+    assert old["metal"] < 0.3 * old["whole"] and old["whole"] - old["covered"] > 2.0 * old["metal"]
+    assert old["cm"] > 17.0 and new["cm"] < 0.5 * old["cm"]
+    assert REPORT["bar"]["hollow"]["0"]["cm"] < 0.75 * REPORT["bar"]["straight"]["0"]["cm"]
+    # Followed by single rays: how much of a level line on the wall is dark, 40 degrees beside the fin.
+    for crown, want in ((GEN1, new), (oc.STRAIGHT, old)):
+        q = (-crown.throw, 0.0)
+        rays = [math.radians(0.01 * k) for k in range(4000)]
+        azimuth = math.radians(40.0)
+        dark = sum(oc._stops(crown.fin, azimuth, q, (math.cos(a), math.sin(a)), 0.0, 0.0) for a in rays)
+        assert 0.01 * dark == pytest.approx(want["whole"], abs=0.02)
+
+
+def test_a_hollow_fin_is_deepest_at_its_ends():
+    fin = GEN1.fin
+    assert fin.ends == (GEN1.held, GEN1.top[-1][1]) and GEN1.cable.ends == fin.ends
+    assert [fin.depth(z) for z in (*fin.ends, 0.0)] == [15.0, 15.0, 6.0]
+    assert fin.at(0.0).deep == 6.0 and fin.at(40.0).deep == pytest.approx(7.70, abs=0.01)
+    assert GEN1.cable.at(0.0) is GEN1.cable and GEN1.cable_fin == 2 and GEN1.azimuths[2] == math.radians(GEN1.stop)
 
 
 def test_four_fins_suit_four_walls():
     count = REPORT["count"]
     assert [count[n]["clear_walls"] for n in "3456"] == [3, 4, 0, 0]
-    assert count["3"]["lost"] < count["4"]["lost"] < 0.05
+    assert count["3"]["lost"] < count["4"]["lost"] < 0.03
+    assert count["4"]["elsewhere"] < 0.6 * REPORT["waist"]["straight"]["elsewhere"]
     askew = replace(GEN1, first=0.0)
     assert oc.round_trip(askew, 5.0)["clear_walls"] == 0  # the same fins, an eighth of a turn round
     for wall in (0, 90, 180, 270):
@@ -161,9 +188,9 @@ def test_section_by_counting_little_squares(shape):
 
 def test_a_post_by_adding_up_its_bends():
     """The guided-post formula against integrating the curvature of one fin twice."""
-    frame = oc.Frame(replace(GEN1, fins=4))
+    frame, fin = oc.Frame(oc.STRAIGHT), GEN1.cable
     h, steps = GEN1.fin_length, 4000
-    stiff = GEN1.fin.metal.stretch * sum(0.5 * i for i in GEN1.fin.section()[1:]) * GEN1.fins
+    stiff = fin.metal.stretch * sum(0.5 * i for i in fin.section()[1:]) * GEN1.fins
     force, slope, moved = 100.0, 0.0, 0.0
     for k in range(steps):
         z = h * (k + 0.5) / steps
@@ -173,37 +200,93 @@ def test_a_post_by_adding_up_its_bends():
     assert moved == pytest.approx(frame.push(force)[0], rel=1e-3)
 
 
+def _solve(a: list[list[float]], b: list[float]) -> list[float]:
+    """Gauss, with the largest pivot."""
+    n, rows = len(b), [[*r, x] for r, x in zip(a, b, strict=True)]
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(rows[i][k]))
+        rows[k], rows[p] = rows[p], rows[k]
+        for i in range(k + 1, min(n, k + 5)):  # nothing is farther than four places from the diagonal
+            f = rows[i][k] / rows[k][k]
+            if f:
+                rows[i] = [x - f * y for x, y in zip(rows[i], rows[k])]
+    x = [0.0] * n
+    for k in reversed(range(n)):
+        x[k] = (rows[k][n] - sum(rows[k][j] * x[j] for j in range(k + 1, n))) / rows[k][k]
+    return x
+
+
+@pytest.mark.parametrize("fin", [GEN1.fin, GEN1.cable], ids=["hollow", "straight"])
+@pytest.mark.parametrize("way", [0, 1], ids=["weak", "strong"])
+def test_a_fin_as_a_chain_of_little_beams(fin, way):
+    """What one fin gives when its top is moved, or its middle pushed, by another method: forty short beams in a row."""
+    n, (low, high) = 40, fin.ends
+    h = (high - low) / n
+    k = [[0.0] * (2 * n + 2) for _ in range(2 * n + 2)]  # for each joint: how far it moved, how far it turned
+    stiff = []
+    for i in range(n):
+        ei = fin.metal.stretch * fin.at(low + (i + 0.5) * h).section()[1 + way]
+        stiff.append(ei)
+        one = [[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h],
+               [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]]
+        for a in range(4):
+            for b in range(4):
+                k[2 * i + a][2 * i + b] += ei / h**3 * one[a][b]
+    free = range(2, 2 * n)
+    inside = [[k[a][b] for b in free] for a in free]
+    moved = _solve(inside, [-k[a][2 * n] for a in free])  # the top goes 1 mm to the side
+    force = k[2 * n][2 * n] + sum(k[2 * n][b] * x for b, x in zip(free, moved))
+    assert force == pytest.approx(oc.post(fin).guided(way)[0], rel=0.01)
+    if way == 0:
+        push = [0.0] * len(free)
+        push[2 * (n // 2) - 2] = 10.0
+        gives = _solve(inside, push)
+        assert gives[2 * (n // 2) - 2] == pytest.approx(oc.Frame().pinch(10.0, fin)[0], rel=0.01)
+        # The bending in each short beam, from how its two ends turned.
+        turn = [0.0, 0.0, *gives, 0.0, 0.0]
+        bends = [abs(turn[2 * i + 3] - turn[2 * i + 1]) / h * 0.5 * fin.thick * fin.metal.stretch for i in range(n)]
+        assert max(bends) / fin.metal.yields == pytest.approx(oc.Frame().pinch(10.0, fin)[1], rel=0.04)
+
+
 def test_deck_holds_still_and_does_not_survive_a_fall():
-    frame = REPORT["frame"]
+    frame, old = REPORT["frame"], REPORT["waist"]["straight"]
     assert frame["twist_hz"] < frame["sway_hz"]  # radial fins are weakest in twist
     assert frame["twist_hz"] > 5 * 7.6  # well above the note of the staff itself: docs/LEGLESS_STAFF.md
-    assert frame["push_100N"][1] < 0.3 and frame["pinch_50N"][1] < 0.5
-    assert frame["grab_n"] == pytest.approx(50.0 / frame["pinch_50N"][1], rel=1e-3)
+    assert frame["twist_hz"] > 0.85 * old["twist_hz"]  # a hollow middle costs little: a post bends at its ends
+    assert frame["push_100N"][1] < 1.0 and frame["pinch_20N"][1] < 0.5
+    assert frame["grab_n"] == pytest.approx(20.0 / frame["pinch_20N"][1], rel=1e-3)
     assert frame["fall"] > 100
+
+
+def test_the_fins_never_carried_heat():
+    """About a tenth of a watt for ten degrees, hollow or not: steel conducts poorly, and there is little of it."""
+    frame = REPORT["frame"]
+    assert frame["heat_w_per_k"] < frame["heat_straight_w_per_k"] < 0.013
+    plain = 4 * GEN1.cable.section()[0] * oc.STEEL.conducts / GEN1.fin_length
+    assert frame["heat_straight_w_per_k"] == pytest.approx(plain, rel=1e-3)
 
 
 def test_the_sheet_that_shops_sell_will_do():
     """SendCutSend's nearest to 2.0 mm is .074 in."""
-    sold = replace(GEN1, fin=replace(GEN1.fin, thick=1.88))
-    frame, lost = oc.Frame(sold), oc.round_trip(sold)["lost"]
-    assert frame.hertz()[1] > 5 * 7.6 and lost < REPORT["count"]["4"]["lost"]
-    assert (f"loses {100 * lost:.1f}%, twists at {frame.hertz()[1]:.0f} Hz and bends for good at about "
-            f"{frame.grab():.0f} N") in (ROOT / "docs/OPEN_CROWN.md").read_text()
+    sold, drawn = (REPORT["sheet"][f"{t} mm stainless steel 304"] for t in ("1.88", "2"))
+    assert sold["twist_hz"] > 4.5 * 7.6 and sold["lost"] < drawn["lost"]
+    assert (f"loses {100 * sold['elsewhere']:.1f}%, twists at {sold['twist_hz']:.0f} Hz and bends for good at about "
+            f"{sold['grab_n']:.0f} N") in (ROOT / "docs/OPEN_CROWN.md").read_text()
 
 
-def test_a_knife_edge_is_better_only_if_it_is_milled():
-    knife = oc.knife_as_stiff()
-    assert oc.Frame(knife).twist() == pytest.approx(oc.Frame().twist(), rel=1e-6)
-    assert REPORT["knife"]["lost"] < 0.85 * REPORT["count"]["4"]["lost"]
-    assert knife.fin.flat == 0.0 and not oc.ribbons_fit(knife)
+def test_a_knife_edge_would_not_be_better():
+    """A knife must be thicker to be as stiff, and head-on that is what counts."""
+    for name, other in REPORT["as_stiff"].items():
+        assert other["twist_hz"] == pytest.approx(REPORT["frame"]["twist_hz"], rel=1e-3), name
+        assert other["elsewhere"] > REPORT["waist"]["6"]["elsewhere"] and other["thick_mm"] > GEN1.fin.thick, name
 
 
 # --- cables -----------------------------------------------------------------------------------------------------------
 
 def test_flat_cables_fit_on_the_fins():
-    assert oc.ribbons_fit() and GEN1.fin.flat == 13.0
+    assert oc.ribbons_fit() and GEN1.cable.flat == 13.0
     assert {r.name: r.wide for r in oc.RIBBONS} == {"ribbon W": 10.5, "camera cable, if wanted": 11.5}
-    assert not oc.ribbons_fit(replace(GEN1, fin=replace(GEN1.fin, inner=63.0)))
+    assert not oc.ribbons_fit(replace(GEN1, cable=replace(GEN1.cable, inner=63.0)))
 
 
 def test_the_ways_of_the_ribbon_carry_what_they_must():
@@ -226,24 +309,36 @@ def test_grooves_would_cost_more_than_half_the_stiffness():
 def test_page_quotes_the_model():
     text = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", (ROOT / "docs/OPEN_CROWN.md").read_text().replace("*", ""))
     r, frame, up = REPORT, REPORT["frame"], REPORT["upright_deg"]
-    bars = [3000.0 * math.tan(math.radians(r["shadow_deg"]["round"][off])) / 10.0 for off in ("0", "20")]
+    bars = [r["bar"][kind][off]["cm"] for kind in ("hollow", "straight") for off in ("0", "40")]
+    now, was = r["bar"]["hollow"]["40"], r["bar"]["straight"]["40"]
     metres = {pan: 6.0 * math.tan(math.radians(0.5 * up[pan])) for pan in ("0", "90")}
     three = oc.free_each_side(replace(GEN1, fins=3, first=60.0), 0.0)
-    free, lost, k = r["free_each_side_deg"], r["count"]["4"]["lost"], r["k_mirror"]
-    knife, wide, sigma = r["knife"], r["wider_crown"], r["deck_cameras"]["depth_sigma_mm"]
-    steel, light = (r["sheet"][f"2 mm {m.name}"]["grams"] for m in (oc.STEEL, oc.ALUMINIUM))
+    free, four, k = r["free_each_side_deg"], r["count"]["4"], r["k_mirror"]
+    knife, wide, sigma = r["as_stiff"]["knife, hollow"], r["wider_crown"], r["deck_cameras"]["depth_sigma_mm"]
+    old = r["waist"]["straight"]
     for quote in (
-        f"take {100 * r['count']['4']['lost']:.1f}% on average",
-        f"a black bar {bars[0]:.0f} to {bars[1]:.0f} cm wide on a wall 3 m off",
+        f"take {100 * four['elsewhere']:.1f}% of it, and {100 * four['lost']:.1f}% counting the cable's corner",
+        f"a dark bar {bars[0]:.0f} to {bars[1]:.0f} cm wide on a wall 3 m off. As first drawn it was "
+        f"{bars[2]:.0f} to {bars[3]:.0f} cm",
+        f"| 2 mm of steel | {was['metal']:.1f}° | {now['metal']:.1f}° |",
+        f"| What covers it | {was['covered'] - was['metal']:.1f}° | {now['covered'] - now['metal']:.1f}° |",
+        f"| Its depth, seen a little from the side | {was['whole'] - was['covered']:.1f}° | "
+        f"{now['whole'] - now['covered']:.1f}° |",
+        f"| The bar | {was['whole']:.1f}°, {was['cm']:.0f} cm | {now['whole']:.1f}°, {now['cm']:.0f} cm |",
+        f"The beam itself is {r['edge']['beam_mm']:g} mm wide there, so the bar's edges fade over "
+        f"{r['edge']['blur_deg']:.2f}°, {300 * math.radians(r['edge']['blur_deg']):.0f} cm on that wall",
+        f"The deck twists at {frame['twist_hz']:.0f} Hz instead of {old['twist_hz']:.0f}",
+        f"For each degree of difference they take {1e3 * frame['heat_w_per_k']:.0f} mW down, and "
+        f"{1e3 * frame['heat_straight_w_per_k']:.0f} as first drawn",
         f"picture is {up['0']:.0f}°, as today. On the side walls it is {up['90']:.0f}°: "
         f"{metres['90']:.1f} m wide at 3 m and not {metres['0']:.1f} m",
         f"With {1e3 * frame['sensors_kg']:.0f} g of sensors on it, its slowest shake",  # tests/test_crown_grip.py
         f"{free['0']:g}° each way in front and behind, {free['90']:.0f}° on the side walls",
-        f"{2 * GEN1.fin.cover + GEN1.fin.thick:g} mm over all",
-        f"{knife['thick_mm']:.1f} mm in the middle, it loses {100 * knife['lost']:.1f}% and not {100 * lost:.1f}%",
+        f"{2 * GEN1.cable.cover + GEN1.cable.thick:g} mm over all",
+        f"it has to be {knife['thick_mm']:.1f} mm thick in the middle, and loses {100 * knife['elsewhere']:.1f}% where "
+        f"ours loses {100 * four['elsewhere']:.1f}%",
         f"At 160 mm across the loss is {100 * wide['160']:.1f}%, at 180 mm {100 * wide['180']:.1f}%",
-        f"Steel is worth its {round(steel) - round(light)} g",
-        f"at about {frame['grab_n']:.0f} N on its middle",
+        f"at about {frame['grab_n']:.0f} N on its middle. A straight one took {old['grab_n']:.0f} N",
         f"widens by {k['may_widen']:.2f} mm for each mm of path. This one widens by {k['widens']:.2f}",
         f"{GEN1.mirror_long:.0f} × {GEN1.mirror_wide:.0f} × 3 mm, corners cut by {GEN1.corner:.0f} mm",
         f"at most {r['ribbons']['wide_mm']} mm on a flat face of {r['ribbons']['flat_mm']:.0f} mm",
@@ -254,7 +349,7 @@ def test_page_quotes_the_model():
         "| " + " | ".join(f"{up[p]:.0f}°" for p in ("0", "15", "30", "45", "60", "90")) + " |",
     ):
         assert quote in text, quote
-    assert 15.5 <= three < 16.0 and frame["fall"] == pytest.approx(170, rel=0.02)
+    assert 18.0 <= three < 20.0 and frame["fall"] == pytest.approx(540, rel=0.02)
     assert r["ribbons"]["way_share"] == {k: pytest.approx(oc.way_share(k), abs=0.001) for k in oc.SUPPLY}
     for wall in ("0", "90"):
         assert all(r["fins_at_walls"][wall][el] == 0 for el in ("-20", "-10", "0", "10", "20"))

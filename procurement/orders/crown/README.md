@@ -2,7 +2,7 @@
 
 **Nothing here has been ordered.** These sheets are for the [open crown](../../../docs/OPEN_CROWN.md), with its four fins and one turning mirror. It takes the place of today's head. **Order one of them, not both.**
 
-- **Buy** what is on these sheets: $585.78, together with wave 2.
+- **Buy** what is on these sheets: $602.78, together with wave 2.
 - **Leave out** 15 lines of the other sheets: $574.92.
 - **You can decide late.** Only $28.00 of wave 1 depends on the head. The other $546.92 waits until the bench rig has passed.
 
@@ -13,15 +13,15 @@
 | [Machine shop, by quote](machine-shop-by-quote.md) | 2 | 220.00 | 2-4 weeks |
 | [JLC3DP](jlc3dp.md) | 6 | 123.00 | 1-2 weeks |
 | [JLCPCB](jlcpcb.md) | 1 | 70.00 | 2-3 weeks |
-| [SendCutSend](sendcutsend.md) | 1 | 54.00 | 1-2 weeks |
+| [SendCutSend](sendcutsend.md) | 2 | 63.00 | 1-2 weeks |
 | [First Surface Mirror](first-surface-mirror.md) | 1 | 45.00 | 1-3 weeks |
 | [McMaster-Carr](mcmaster-carr.md) | 4 | 32.00 | 1 week |
-| [Amazon](amazon.md) | 4 | 20.00 | 1-2 weeks |
+| [Amazon](amazon.md) | 5 | 28.00 | 1-2 weeks |
 | [CDW](cdw.md) | 1 | 10.00 | 1 week |
 | [DigiKey](digikey.md) | 1 | 6.00 | 1-2 weeks |
 | [Waveshare](waveshare.md) | 1 | 5.78 | 1-2 weeks |
 | [Printed at home](printed-at-home.md) | 1 | 0.00 | 2 days |
-| **Sum** | **23** | **585.78** |  |
+| **Sum** | **25** | **602.78** |  |
 
 | Step | Order | Waits for |
 |---|---|---|

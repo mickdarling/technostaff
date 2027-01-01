@@ -57,19 +57,37 @@ class Projector:
 
 @dataclass(frozen=True)
 class Plate:
-    """An upright plate that points at the pan axis, such as a fin of the open crown. Metres, in the staff's frame."""
+    """An upright plate that points at the pan axis, such as a fin of the open crown. Metres, in the staff's frame.
+
+    Its inner edge may be hollow: only ``waist`` deep at the height ``slim``, and as deep as the rest from ``low``
+    downward and from ``high`` upward.
+    """
 
     name: str
     azimuth: float
     inner: float
     outer: float
     thick: float
+    waist: float = 0.0  # 0: as deep all the way
+    low: float = 0.0
+    slim: float = 0.0
+    high: float = 0.0
+
+    def begins(self, height: float) -> float:
+        """How far from the axis its inner edge is, at a height."""
+        if not self.waist:
+            return self.inner
+        up = (height - self.slim) / ((self.high if height > self.slim else self.low) - self.slim)
+        return max(self.inner, self.outer - self.waist - (self.outer - self.inner - self.waist) * up * up)
 
     def hit(self, p: Vec, d: Vec, reach: float) -> bool:
-        """Does the ray from ``p`` along ``d`` meet the plate within ``reach``? Its height does not matter."""
+        """Does the ray from ``p`` along ``d`` meet the plate within ``reach``?"""
         c, s = math.cos(self.azimuth), math.sin(self.azimuth)
         near, far = 0.0, reach
-        for at, way, low, high in ((p[0] * c + p[1] * s, d[0] * c + d[1] * s, self.inner, self.outer),
+        along, out = p[0] * c + p[1] * s, d[0] * c + d[1] * s
+        # Its depth is taken where the ray passes the slimmest place, a hair higher or lower than where it would begin.
+        inner = self.begins(p[2] + (self.outer - 0.5 * self.waist - along) / (out or 1e-12) * d[2])
+        for at, way, low, high in ((along, out, inner, self.outer),
                                    (p[1] * c - p[0] * s, d[1] * c - d[0] * s, -0.5 * self.thick, 0.5 * self.thick)):
             if abs(way) < 1e-12:
                 if not low <= at <= high:
@@ -96,7 +114,12 @@ class StaffParams:
     fins: int = 0  # plates round a crown that stands still, the first at 45 degrees: docs/OPEN_CROWN.md
     fin_inner: float = 0.060
     fin_outer: float = 0.075
-    fin_thick: float = 0.0028  # with the cables on it
+    fin_thick: float = 0.0022  # with its paint
+    fin_waist: float = 0.0  # how deep a fin is at the mirror's height. 0: as deep as elsewhere
+    fin_low: float = -0.059  # heights from the tilt axis at which a hollow fin is at its full depth again
+    fin_high: float = 0.092
+    cable_fin: int = -1  # this one is not hollow, and has the cables on it
+    cable_fin_thick: float = 0.0028
 
     proj_distance: float = 0.060  # MEMS pivot to tilt axis
     decentre: tuple[float, float] = (0.0, 0.0)
@@ -284,7 +307,10 @@ class Staff:
         return (
             Cylinder("neck", (0.0, 0.0), p.neck_radius, 0.0, top),
             Cylinder("ring", (0.0, 0.0), p.ring_radius + 0.012, p.ring_height - 0.02, p.ring_height + 0.02),
-            *(Plate(f"fin {k + 1}", math.radians(45.0) + math.tau * k / p.fins, p.fin_inner, p.fin_outer, p.fin_thick)
+            *(Plate(f"fin {k + 1}", math.radians(45.0) + math.tau * k / p.fins, p.fin_inner, p.fin_outer,
+                    *((p.cable_fin_thick,) if k == p.cable_fin else
+                      (p.fin_thick, p.fin_waist, p.mirror_height + p.fin_low, p.mirror_height,
+                       p.mirror_height + p.fin_high)))
               for k in range(p.fins)),
         )
 

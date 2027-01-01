@@ -1,28 +1,35 @@
 """How firmly do plastic ears hold the open crown's fins, and what does that do to the deck?
 
-    python3 -m cad.crown_grip      # needs numpy; a few minutes
+    python3 -m cad.crown_grip      # needs numpy; seconds, or a few minutes if neck or hub have changed
 
 ``sim.open_crown.Frame`` takes both ends of a fin as rigid. Here neck and hub are cut into small cubes and solved for
 how much they give where the screws hold each fin. Four beams and a rigid deck are then put on them, and the
-lowest notes of the whole are found. The results are kept in ``crown_grip.json``, so nothing else needs numpy.
+lowest notes of the whole are found. The results are kept in ``crown_grip.json``, so nothing else needs numpy. How neck
+and hub give is kept there too, so new fins need no new solution. A run that was stopped goes on where it was.
 
 Units: newtons, millimetres, kilograms. Each fin has its own axes: x away from the staff, y across the sheet, z up.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import lru_cache
 from pathlib import Path
 
-from sim.open_crown import DECK, GEN1, SENSORS, Crown
+from sim.open_crown import DECK, GEN1, SENSORS, STRAIGHT, Crown, Fin, post
 
 from . import assembly as asm
 from .parts import solid, values
 
 RESULTS = Path(__file__).with_name("crown_grip.json")
+STEPS = Path(__file__).resolve().parents[1] / "out" / "crown_grip"  # finished solutions of a run; not kept
+# Part, and size of its cubes in mm. In cubes of 1 mm the same neck gave 33.1 and 28.4 Hz, against 32.9 and 27.9 in
+# these: no reason to do eight times the work. The hub's floor is only 3 mm thick and needs the finer ones.
+SOLVED = (("neck", 2.0), ("hub", 1.0))
 NYLON, METAL = 1700.0, 69e3  # stiffness: sintered PA12, by estimate, and aluminium
 POISSON = 0.4
 LEAN = 12.0  # degrees: the interlock switches the laser off beyond that
@@ -221,11 +228,14 @@ def hub_grip() -> dict:
 GRIPS = {"neck": neck_grip, "hub": hub_grip}
 
 
-def gives(which: str, size: float) -> list:
-    """24 x 24: how all four ends move, each in its fin's own axes, when one is pushed or turned. For a stiffness of 1.
+def shape(which: str) -> str:
+    """A short word that changes when the part does."""
+    return hashlib.sha256((RESULTS.parent / "stl" / f"crown_{which}.stl").read_bytes()).hexdigest()[:16]
 
-    One end is loaded in its six ways. The part looks the same after every quarter turn, so that is enough.
-    """
+
+@lru_cache(maxsize=1)
+def _ready(which: str, size: float) -> tuple:
+    """The part as cubes, and for each of its four fins the corners that hold it."""
     np = _np()
     grip = GRIPS[which]()
     full, low = cubes(grip["name"], size)
@@ -237,44 +247,77 @@ def gives(which: str, size: float) -> list:
         for sx, sy, sz in grip["screws"]:
             near |= (abs(own[:, 1] - sy) < 0.01) & (np.hypot(own[:, 0] - sx, own[:, 2] - sz) < PATCH + 0.01)
         fits.append((np.flatnonzero(near), np.linalg.pinv(rigid(own[near], grip["end"]))))
-    first = np.zeros((24, 6))
-    for way in range(6):
-        spots, fit = fits[0]
-        force = np.zeros(block.count)
-        np.add.at(force, (3 * spots[:, None] + np.arange(3)).ravel(), fit[way])
-        moved = block.solve(force).reshape(-1, 3)
-        print(f"{which}, cubes of {size:g} mm, way {way + 1} of 6: {block.steps} steps", flush=True)
-        for turns, (spots, fit) in enumerate(fits):
-            first[6 * turns:6 * turns + 6, way] = fit @ (moved[spots] @ quarter(turns)[:3, :3]).ravel()
-    whole = np.zeros((24, 24))
+    return block, fits
+
+
+def pushed(job: tuple[str, float, int]) -> list[float]:
+    """24 numbers: how all four ends move, each in its fin's own axes, when the first is pushed or turned in one way.
+    For a stiffness of 1."""
+    which, size, way = job
+    done = STEPS / f"{which}_{shape(which)}_{size:g}mm_{way}.json"
+    if done.exists():
+        return json.loads(done.read_text(encoding="utf-8"))
+    np = _np()
+    block, fits = _ready(which, size)
+    spots, fit = fits[0]
+    force = np.zeros(block.count)
+    np.add.at(force, (3 * spots[:, None] + np.arange(3)).ravel(), fit[way])
+    moved = block.solve(force).reshape(-1, 3)
+    out = [float(f"{x:.9g}") for turns, (spots, fit) in enumerate(fits)
+           for x in fit @ (moved[spots] @ quarter(turns)[:3, :3]).ravel()]
+    print(f"{which}, cubes of {size:g} mm, way {way + 1} of 6: {block.steps} steps", flush=True)
+    STEPS.mkdir(parents=True, exist_ok=True)
+    done.write_text(json.dumps(out), encoding="utf-8")
+    return out
+
+
+def all_ends(columns: list[list[float]]):
+    """24 x 24, from the six ways of one end. The part looks the same after every quarter turn, so they are enough."""
+    np = _np()
+    first, whole = np.array(columns).T, np.zeros((24, 24))
     for loaded in range(4):
         for seen in range(4):
             whole[6 * seen:6 * seen + 6, 6 * loaded:6 * loaded + 6] = first[6 * ((seen - loaded) % 4):][:6]
-    return (0.5 * (whole + whole.T)).tolist()
+    return 0.5 * (whole + whole.T)
+
+
+def solutions() -> dict[str, dict]:
+    """How neck and hub give: out of the kept results if the part is still the same, or solved again."""
+    kept = json.loads(RESULTS.read_text(encoding="utf-8")).get("gives", {}) if RESULTS.exists() else {}
+    out = {f"{which}, {size:g} mm": {"part": shape(which)} for which, size in SOLVED}
+    jobs = [(which, size, way) for which, size in SOLVED for way in range(6)
+            if kept.get(f"{which}, {size:g} mm", {}).get("part") != shape(which)]
+    with ProcessPoolExecutor(6) as pool:
+        fresh = dict(zip(jobs, pool.map(pushed, jobs)))
+    for (which, size), (name, entry) in zip(SOLVED, out.items()):
+        again = (which, size, 0) in fresh
+        entry["ways"] = [fresh[which, size, way] for way in range(6)] if again else kept[name]["ways"]
+    return out
 
 
 # --- fins and deck on top -------------------------------------------------------------------------------------
 
-def beam(crown: Crown = GEN1):
-    """12 x 12 stiffness of one fin, lower end first, in its own axes."""
+def beam(fin: Fin = GEN1.fin):
+    """12 x 12 stiffness of one fin, lower end first, in its own axes. Its middle line is taken as straight."""
     np = _np()
-    area, weak, strong = crown.fin.section()
-    m, h = crown.fin.metal, crown.fin_length
+    bar, h = post(fin), fin.ends[1] - fin.ends[0]
     k = np.zeros((12, 12))
 
     def pair(a: int, b: int, stiff: float) -> None:
         for i, j, s in ((a, a, 1), (b, b, 1), (a, b, -1), (b, a, -1)):
             k[i, j] += s * stiff
 
-    pair(2, 8, m.stretch * area / h)
-    pair(5, 11, m.shear * area * crown.fin.thick**2 / 3.0 / h)
+    pair(2, 8, bar.squash())
+    pair(5, 11, bar.spin())
     # Moving along x bends the fin about y, the strong way; moving along y about x, the weak way.
-    for move, turn, second, sign in ((0, 4, strong, 1.0), (1, 3, weak, -1.0)):
-        ei = m.stretch * second
+    for move, turn, way, sign in ((0, 4, 1, 1.0), (1, 3, 0, -1.0)):
+        a, b, c = bar.bends(way)
+        top = fin.ends[1]
+        b, c = top * a - b, top * top * a - 2.0 * top * b + c  # counted from its upper end
+        upper = np.linalg.inv([[c, b], [b, a]])  # its upper end, when the lower one is held
+        moved = np.array([[-1.0, -h * sign, 1.0, 0.0], [0.0, -sign, 0.0, sign]])
         at = [move, turn, move + 6, turn + 6]
-        s = sign * 6 * ei / h**2
-        k[np.ix_(at, at)] += [[12 * ei / h**3, s, -12 * ei / h**3, s], [s, 4 * ei / h, -s, 2 * ei / h],
-                              [-12 * ei / h**3, -s, 12 * ei / h**3, -s], [s, 2 * ei / h, -s, 4 * ei / h]]
+        k[np.ix_(at, at)] += moved.T @ upper @ moved
     return k
 
 
@@ -282,10 +325,10 @@ def deck(neck, hub, crown: Crown = GEN1):
     """6 x 6 stiffness of the deck about the point where the staff's axis meets the hub's underside."""
     np = _np()
     n = crown.fins
-    one, k, soft, reach = beam(crown), np.zeros((12 * n, 12 * n)), np.zeros((12 * n, 12 * n)), []
-    for f in range(n):
+    k, soft, reach = np.zeros((12 * n, 12 * n)), np.zeros((12 * n, 12 * n)), []
+    for f, (_, fin) in enumerate(crown.standing):
         at = [*range(6 * f, 6 * f + 6), *range(6 * (n + f), 6 * (n + f) + 6)]
-        k[np.ix_(at, at)] = one
+        k[np.ix_(at, at)] = beam(fin)
         turn = quarter(f)
         spot = turn[:3, :3] @ np.array([0.5 * (crown.fin.inner + crown.fin.outer), 0.0, 0.0])
         whole = np.eye(6)
@@ -316,28 +359,35 @@ def notes(stiff) -> dict[str, float]:
     return {"twist_hz": float(hertz[twist]), "sway_hz": others[0], "next_hz": others[2]}
 
 
-def main() -> None:
+def cases(neck, hub) -> dict[str, dict[str, float]]:
+    """What the deck does on ends of each kind. Both matrices are for a stiffness of 1."""
     np = _np()
-    out: dict = {"stiffness_taken": {"nylon": NYLON, "aluminium": METAL}}
-    with ProcessPoolExecutor(3) as pool:
-        coarse, neck, hub = map(np.array, pool.map(gives, ("neck", "neck", "hub"), (2.0, 1.0, 1.0)))
-    none = np.zeros((24, 24))
-    sold = replace(GEN1, fin=replace(GEN1.fin, thick=1.88))
-    cases = {"rigid ends": (none, none, GEN1), "nylon": (neck / NYLON, hub / NYLON, GEN1),
-             "nylon, 1.88 mm fins": (neck / NYLON, hub / NYLON, sold),
-             "nylon neck, metal hub": (neck / NYLON, hub / METAL, GEN1),
-             "metal neck, nylon hub": (neck / METAL, hub / NYLON, GEN1),
-             "both metal": (neck / METAL, hub / METAL, GEN1),
-             "nylon, neck in coarse cubes": (coarse / NYLON, hub / NYLON, GEN1)}
-    for name, case in cases.items():
-        stiff = deck(*case)
+    none, out = np.zeros((24, 24)), {}
+    sold = replace(GEN1, fin=replace(GEN1.fin, thick=1.88), cable=replace(GEN1.cable, thick=1.88))
+    for name, lower, upper, crown in (
+            ("rigid ends", none, none, GEN1), ("nylon", neck / NYLON, hub / NYLON, GEN1),
+            ("nylon, 1.88 mm fins", neck / NYLON, hub / NYLON, sold),
+            ("nylon, four straight fins", neck / NYLON, hub / NYLON, STRAIGHT),
+            ("nylon neck, metal hub", neck / NYLON, hub / METAL, GEN1),
+            ("metal neck, nylon hub", neck / METAL, hub / NYLON, GEN1),
+            ("both metal", neck / METAL, hub / METAL, GEN1)):
+        stiff = deck(lower, upper, crown)
         loose, pull = np.linalg.inv(stiff), 9.81 * math.sin(math.radians(LEAN)) * (sum(DECK.values()) + SENSORS)
         out[name] = notes(stiff) | {"twist_Nmm": float(stiff[5, 5]), "sway_N_mm": float(1 / loose[0, 0]),
                                     "lean_mm": float(pull * loose[0, 0]), "lean_mrad": float(1e3 * pull * loose[4, 0])}
+    return out
+
+
+def main() -> None:
+    solved = solutions()
+    neck, hub = (all_ends(s["ways"]) for s in solved.values())
+    out: dict = {"stiffness_taken": {"nylon": NYLON, "aluminium": METAL}} | cases(neck, hub)
+    for name in [k for k, v in out.items() if "twist_hz" in v]:
         print(name, {k: round(v, 1) for k, v in out[name].items()})
     out["one end, mrad per N m, nylon"] = {
         which: {"about the radius": 1e6 * c[3, 3] / NYLON, "about the tangent": 1e6 * c[4, 4] / NYLON}
         for which, c in (("neck", neck), ("hub", hub))}
+    out["gives"] = solved
     RESULTS.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
 

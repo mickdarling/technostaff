@@ -165,9 +165,17 @@ CROWN_MACHINED = (
               band("Holes Ø", 3.2, 0.0, 0.2, "an M3 screw drops through"),
               band("Lowest corner to the shoulders", round(FIN.shoulder, 2), 0.13, 0.13,
                    "calipers. All four that are used within 0.1 of each other: they hold the deck level")),
+             ("Flat within 0.3 over its length",), "none", "none from the shop: matt black paint at home", "none",
+             "Laser cut. At home: every long edge a full round, then two holes countersunk Ø6.2, side +y",
+             9.0, "first", spare=2),
+    Machined("crown_cable_fin", "304 stainless sheet, .074 in", "A: one flat side",
+             (band("Thickness", SHEET, 0.13, 0.13, "micrometer"),
+              band("Holes Ø", 3.2, 0.0, 0.2, "an M3 screw drops through"),
+              band("Lowest corner to the shoulders", round(FIN.shoulder, 2), 0.13, 0.13,
+                   "within 0.1 of the other three")),
              ("Flat within 0.3 over its length",), "none", "none from the shop: black film at home", "none",
              "Laser cut. At home: both long edges a full round, then two holes countersunk Ø6.2, cable side",
-             9.0, "first", spare=2),
+             9.0, "with the other fins, from one sheet", spare=1),
 )
 BY_PART = {m.part: m for m in (*MACHINED, *CROWN_MACHINED)}
 

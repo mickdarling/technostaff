@@ -621,17 +621,17 @@
   "title": "Crown fin",
   "material": "inox",
   "process": "cut",
-  "quantity": 4,
+  "quantity": 3,
   "stl": "stl/crown_fin.stl",
-  "triangles": 624,
+  "triangles": 676,
   "size_mm": [
    31.5,
    222.5,
    2.0
   ],
-  "volume_cm3": 7.43,
-  "mass_g": 59.4,
-  "height_mm": 1633.1
+  "volume_cm3": 5.68,
+  "mass_g": 45.4,
+  "height_mm": 1624.1
  },
  "crown_hub": {
   "title": "Crown hub",
@@ -712,5 +712,21 @@
   "volume_cm3": 19.92,
   "mass_g": 21.1,
   "height_mm": 1658.1
+ },
+ "crown_cable_fin": {
+  "title": "Crown fin for the cables",
+  "material": "inox",
+  "process": "cut",
+  "quantity": 1,
+  "stl": "stl/crown_cable_fin.stl",
+  "triangles": 624,
+  "size_mm": [
+   31.5,
+   222.5,
+   2.0
+  ],
+  "volume_cm3": 7.43,
+  "mass_g": 59.4,
+  "height_mm": 1633.1
  }
 }

@@ -27,12 +27,12 @@ STILL = asm.fixed(OPTION)
 NEAR = tuple(i for i in STILL
              if i in asm.CROWN + asm.CROWN_MOVED + asm.PAN + ("tof_boards", "camera_ring", "camera_core"))
 TILTS = (-55.0, -30.0, 0.0, 30.0, 55.0)
-PANS = (0.0, 15.0, 30.0, 45.0, 60.0, 75.0)  # the fins repeat every 90 degrees
+PANS = (0.0, 15.0, 30.0, 45.0, 60.0, 75.0)  # the fins' inner edges repeat every 90 degrees
 
 # Everything that turns, and everything that light may meet on its way. The rest is below the neck's floor.
 LIT = ("crown_tray", "crown_yoke", "trunnion_pin", "trunnion_bearing", "tilt_motor", "pan_motor", "top_bearing",
-       "crown_neck", "crown_lid", "crown_fins", "crown_films", "crown_hub", "crown_deck", "beam_camera", "crown_shelf",
-       "photodiodes", "filter_eye")
+       "crown_neck", "crown_lid", "crown_fins", "crown_cable_fin", "crown_films",
+       "crown_hub", "crown_deck", "beam_camera", "crown_shelf", "photodiodes", "filter_eye")
 
 
 @lru_cache(maxsize=512)
@@ -95,7 +95,8 @@ def cable_run(fin: int, look: float | None = 0.0) -> tuple[float, float]:
     way = [gate, on(face, turn, slit + 20.0), on(face, turn, d["tilt_z"] + d["oc_floor"] + 6.0)]
     if look is None:
         socket = place("crown_board")
-        way.append((socket.hi[0], 0.5 * (socket.lo[1] + socket.hi[1]), socket.hi[2]))
+        side = socket.hi if math.cos(turn) > 0 else socket.lo
+        way.append((side[0], 0.5 * (socket.lo[1] + socket.hi[1]), socket.hi[2]))
     else:  # the connector is at the camera's lower edge
         way += [on(*slot, top - d["oc_deck_t"]), on(*slot, top), on(d["oc_post_x"], math.radians(look), top + 6.0)]
     door = FRONT if math.cos(turn) > 0 else REAR

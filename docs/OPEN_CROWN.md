@@ -4,16 +4,17 @@
 
 **It works, and four fins are the right number.** The projector is bolted into the neck and shines straight up. One mirror on two axes hangs from a fixed deck and throws the picture out between the fins. The deck, its cameras and every cable to them stand still.
 
-- **Fins cost little light but cast a hard bar.** Four fins of 2 mm steel take 4.2% on average. The laser starts from a point, so a fin does not blur away as it does in a telescope: it leaves a black bar 7 to 12 cm wide on a wall 3 m off.
+- **Thin fins cost little light, but each casts a bar.** They take 2.4% of it, and 2.9% counting the cable's corner. The laser starts from a point, so a fin does not blur away as it does in a telescope: it leaves a dark bar 5 to 8 cm wide on a wall 3 m off. As first drawn it was 7 to 17 cm. [Section 2](#2-what-a-fin-looks-like) says what made it so wide.
 - **Four fins suit a room with four walls.** Set toward the corners of the room, they leave the middle of every wall clear. With three, one wall is always spoiled.
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as today. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
-- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 28 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
-- **It costs no weight, and $42.** The new head weighs 1,240 g and today's 1,287 g, for $562 against $520. Only 161 g turn, not 949 g.
+- **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 22 Hz, with the give of the plastic ears counted. The staff itself rings at about 8 Hz.
+- **It costs no weight, and $50.** The new head weighs 1,196 g and today's 1,287 g, for $570 against $520. Only 161 g turn, not 949 g.
+- **The plastic neck is too warm for the projector.** It is closed all round, so heat stays in it: about 55 °C in a room at 22 °C, where the projector's maker allows 35 °C. Do not order the neck yet. [Issue #87](https://github.com/mickdarling/technostaff/issues/87) is about the cure.
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
-> **Status:** ten parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
+> **Status:** twelve parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
 
 [![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
 
@@ -31,78 +32,100 @@ python3 -m sim crown --tables    # about 10 s; the figure, open_crown.json and t
 
 | Fins | Light lost, average | Worst direction | Directions without any shadow | Walls clear at their middle |
 |---|---|---|---|---|
-| 3 | 3.1% | 7% | 36% | 3 of 4 |
-| **4** | 4.2% | 7% | 18% | 4 of 4 |
-| 5 | 5.2% | 11% | 2% | 0 of 4 |
-| 6 | 6.3% | 15% | 0% | 0 of 4 |
+| 3 | 2.3% | 7% | 40% | 3 of 4 |
+| **4** | 2.9% | 7% | 21% | 4 of 4 |
+| 5 | 3.5% | 10% | 5% | 0 of 4 |
+| 6 | 4.1% | 12% | 0% | 0 of 4 |
 
 - **Point the fins at the corners of the room.** Turned an eighth of a turn, the same four fins spoil all four walls.
-- **At a wall there is a little room to move:** 3.75° each way in front and behind, 13° on the side walls, where the picture stands on end. The walls stay clear from 20° down to 20° up.
-- **If you use only one wall, take three fins.** Then there are almost 16° to spare each way.
+- **At a wall there is a little room to move:** 5.75° each way in front and behind, 14° on the side walls, where the picture stands on end. The walls stay clear from 20° down to 20° up.
+- **If you use only one wall, take three fins.** Then there are 19° to spare each way.
 
 **Lighting a spot behind a fin.** The light seems to start 60 mm behind the axis, and that point moves when the mirror turns. So a fin hides a spot from one mirror angle and not from the next:
 
 | The spot you want to light is | Turn the mirror aside by | Clean picture round it, at least 3° to each side |
 |---|---|---|
-| straight behind a fin | 8.5° | 14° |
-| 5° beside it | 2.5° | 17° |
-| 10° beside it | 2.8° | 27° |
-| 20° beside it | 13.2° | 36° |
+| straight behind a fin | 8.2° | 14° |
+| 5° beside it | 2.0° | 18° |
+| 10° beside it | 4.2° | 29° |
+| 20° beside it | 16.5° | 39° |
 
 | Straight at a wall | Turned to a corner, the worst direction |
 |---|---|
 | [![A whole picture on the wall](../cad/renders/open_crown_wall.png)](../cad/renders/open_crown_wall.png) | [![A smaller picture across the corner, with a black bar down the middle](../cad/renders/open_crown_corner.png)](../cad/renders/open_crown_corner.png) |
 
-Both are drawn in Blender, with the real parts throwing the shadows: `python3 cad/render_crown_room.py`. The room is 6 m square, the staff stands in its middle, and the bars then fall into its four corners. The brightness is chosen by eye. The real picture is dim and wants a dark room.
+Both are drawn in Blender, with the real parts throwing the shadows: `python3 cad/render_crown_room.py`. The room is 6 m square, the staff stands in its middle, and the bars then fall into its four corners. The brightness is chosen by eye. The real picture is dim and wants a dark room. The bars are as wide as they will be, for the parts themselves cast them. Their edges are drawn too hard: Blender's lamp is a point.
 
 A picture that sweeps round the room will show each bar as it passes.
 
-**The staff's program knows the fins.** It switches off what would hit one, so that the fin does not glow. Ask it for a spot behind a fin, and it turns the mirror aside until the spot has clean picture round it. In simulation it calibrates this crown as well as today's head, without the camera beside the projector. Try it: `python3 -m runtime --crown still run-mock`.
+**The staff's program knows the fins.** It switches off what would hit one, so that the fin does not glow. It knows how deep each fin is at every height. Ask it for a spot behind a fin, and it turns the mirror aside until the spot has clean picture round it. In simulation it calibrates this crown as well as today's head, without the camera beside the projector. Try it: `python3 -m runtime --crown still run-mock`.
 
 ---
 
 ## 2. What a fin looks like
 
-**Radial fins point at the axis, and the light does not come from there.** A fin straight ahead is seen edge-on. One further round shows some of its side:
+> "The shadow it's casting with the radial fins looks really thick compared to what it should be." "They just need to be stiff." (Mick, 2026-12-31, [issue #84](https://github.com/mickdarling/technostaff/issues/84))
 
-| Edge of the fin | Fin straight ahead | Fin 10° beside the beam | Fin 20° beside the beam | Fin 30° beside the beam | Fin 40° beside the beam |
-|---|---|---|---|---|---|
-| plate | 1.3° | 1.8° | 2.4° | 3.0° | 3.6° |
-| round | 1.3° | 1.7° | 2.2° | 2.7° | 3.3° |
-| knife | 1.3° | 1.3° | 1.3° | 1.7° | 2.3° |
+**You were right: it was not the metal.** The light seems to start 60 mm behind the axis, and a radial fin points at the axis. So only a fin straight ahead is seen edge-on. One at the picture's edge shows its side, and that made most of the bar:
 
-- **Chosen: flat steel, 2 × 15 mm, with rounded edges.** Any laser-cutting shop can make it. The cables lie flat on its faces under a matt black film, 2.8 mm over all.
-- **A knife edge is the better second version.** Thick enough to be as stiff, 2.8 mm in the middle, it loses 3.4% and not 4.2%. It has to be milled, and a flat cable does not lie on it.
-- **A wider crown helps as well.** At 160 mm across the loss is 3.8%, at 180 mm 3.2%. The drawn one is 150 mm: 10 mm more than today's head, because the mirror's yoke has to turn inside the fins.
+| What makes it wide | As first drawn | Now |
+|---|---|---|
+| 2 mm of steel | 1.0° | 0.9° |
+| What covers it | 0.3° | 0.0° |
+| Its depth, seen a little from the side | 2.0° | 0.6° |
+| **The bar** | **3.3°, 17 cm** | **1.5°, 8 cm** |
 
-| Four fins of | Light lost | Deck twists at, Hz | Deck sways at, Hz | A fin gives under 50 N, mm | Of its yield point | All fins, g |
+Both for a fin 40° beside the beam, where the bar is widest, and a wall 3 m off.
+
+- **Deep and thin was the wrong way round.** Stiffening a fin by making it deeper makes its shadow wider, wherever it does not stand straight ahead.
+- **So the fins are hollow now.** A post held at both ends bends most at its ends and not at all near its middle, and the middle is where the light goes past. There only 6 mm of the 15 are left. The deck twists at 38 Hz instead of 45.
+- **One fin keeps its full depth, for the cables.** It stands at the rear right, behind the mirror's stop, where the picture never faces straight. The other three carry nothing but paint.
+- **A wall 3 m away shows each millimetre of fin as 24 mm.** That is the limit: at 2.2 mm with its paint, a fin straight ahead leaves 5 cm.
+- **The edges are soft.** The beam itself is 0.8 mm wide there, so the bar's edges fade over 0.35°, 2 cm on that wall. A fin as thin as the beam would leave no black at all, but 0.8 mm of steel would wobble.
+
+| Three fins that are | Thick, mm | Bar, fin straight ahead | Bar, fin 40° beside | Light lost | Deck twists at, Hz | Deck sways at, Hz | Bends for good at, N |
+|---|---|---|---|---|---|---|---|
+| 15 mm deep all the way, as first drawn | 2.0 | 1.3° | 3.3° | 4.2% | 45 | 145 | 111 |
+| hollow, 10 mm left | 2.0 | 1.0° | 2.2° | 2.9% | 42 | 112 | 79 |
+| hollow, 8 mm left | 2.0 | 1.0° | 1.8° | 2.7% | 40 | 97 | 65 |
+| **hollow, 6 mm left** | 2.0 | 1.0° | 1.5° | 2.4% | 38 | 80 | 51 |
+| hollow, 4 mm left | 2.0 | 1.0° | 1.2° | 2.2% | 36 | 61 | 36 |
+| knife edges, 15 mm deep | 2.4 | 1.2° | 2.3° | 2.7% | 38 | 84 | 43 |
+| knife edges, 6 mm left | 2.8 | 1.3° | 1.3° | 2.7% | 38 | 52 | 29 |
+| 6 mm deep all the way | 2.3 | 1.1° | 1.6° | 2.6% | 38 | 40 | 53 |
+
+- **Chosen: flat steel, 2 mm thick, hollowed to 6 mm, all edges rounded.** Any laser-cutting shop can make it, for the same price as a straight one. Matt black paint, two thin coats.
+- **A knife edge would not be better.** To be as stiff it has to be 2.8 mm thick in the middle, and loses 2.7% where ours loses 2.4%. Straight ahead only the thickness counts. It would also have to be milled.
+- **A wider crown helps.** At 160 mm across the loss is 2.6%, at 180 mm 2.3%, counting the cable's corner. The drawn one is 150 mm: 10 mm more than today's head, because the mirror's yoke has to turn inside the fins.
+
+| All four of | Bar, fin straight ahead | Light lost | Deck twists at, Hz | Deck sways at, Hz | A hollow fin bends for good at, N | All fins, g |
 |---|---|---|---|---|---|---|
-| 1.5 mm stainless steel 304 | 3.8% | 29 | 126 | 1.1 | 81% | 106 |
-| **2 mm stainless steel 304** | 4.2% | 45 | 145 | 0.5 | 47% | 141 |
-| 3 mm stainless steel 304 | 5.0% | 82 | 175 | 0.2 | 21% | 208 |
-| 2 mm aluminium 6061-T6 | 4.2% | 27 | 86 | 1.4 | 36% | 47 |
-| 3 mm aluminium 6061-T6 | 5.0% | 49 | 105 | 0.4 | 17% | 70 |
-| 4 mm aluminium 6061-T6 | 5.8% | 74 | 120 | 0.2 | 10% | 92 |
+| 1.5 mm stainless steel 304 | 0.8° | 2.0% | 25 | 70 | 30 | 74 |
+| 1.88 mm stainless steel 304 | 0.9° | 2.3% | 35 | 77 | 45 | 92 |
+| **2 mm stainless steel 304** | 1.0° | 2.4% | 38 | 80 | 51 | 97 |
+| 2.5 mm stainless steel 304 | 1.2° | 2.8% | 53 | 89 | 77 | 120 |
+| 2 mm aluminium 6061-T6 | 1.0° | 2.4% | 23 | 48 | 65 | 33 |
+| 3 mm aluminium 6061-T6 | 1.4° | 3.2% | 41 | 58 | 137 | 48 |
 
-- **Radial fins are weakest when the deck twists,** because all of them then bend the thin way. Steel is worth its 94 g for that.
-- **Cables on the faces, not in grooves.** Grooves for them, 0.5 mm deep, would take more than half the stiffness out of a 3 mm fin.
-- **The shop's sheet will do.** [SendCutSend](https://sendcutsend.com/stainless-steel) has no 2.0 mm. Its nearest is .074 in, 1.88 mm: that loses 4.1%, twists at 41 Hz and bends for good at about 95 N. Order that one.
-- **Do not lift the staff by the crown.** A fin starts to bend for good at about 108 N on its middle, a firm grab.
-- **It will not survive a fall.** The head lands at 6.7 m/s with about 170 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
+- **The shop's sheet will do.** [SendCutSend](https://sendcutsend.com/materials/stainless-steel/) has no 2.0 mm. Its nearest is .074 in, 1.88 mm: that loses 2.3%, twists at 35 Hz and bends for good at about 45 N. Order that one. The next thinner, .060 in, makes the bar a fifth narrower, and then the deck twists at 25 Hz.
+- **The cables' fin is 2.8 mm over all,** with cables and film. Cables lie on its face, not in grooves. Grooves for them, 0.5 mm deep, would take more than half the stiffness out of a 3 mm fin.
+- **Do not lift the staff by the crown.** A hollow fin starts to bend for good at about 51 N on its middle. A straight one took 111 N. That is the price of the thin shadow: a firm grab bends it.
+- **It will not survive a fall.** The head lands at 6.7 m/s with about 540 times the energy the fins can spring back from. They would bend, the mirror would break, and the fins are cheap to replace.
+- **The fins do not cool anything,** and never did. For each degree of difference they take 8 mW down, and 12 as first drawn. The motors' heat leaves through the deck.
 
-**The ears are nylon, and they give.** The table above takes both ends of a fin as rigid. [`cad/crown_grip.py`](../cad/crown_grip.py) cuts neck and hub into 290,000 small cubes, works out how much each end of a fin can move, and puts fins and deck on top:
+**The ears are nylon, and they give.** The table above takes both ends of a fin as rigid. [`cad/crown_grip.py`](../cad/crown_grip.py) cuts neck and hub into 120,000 small cubes, works out how much each end of a fin can move, and puts fins and deck on top:
 
 | Neck and hub | Deck twists at, Hz | Deck sways at, Hz |
 |---|---|---|
-| Rigid, as in the table above | 45 | 144 |
-| Nylon, fins of 2 mm | 33 | 28 |
-| Nylon, as ordered, fins of 1.88 mm | 31 | 28 |
-| Neck and hub of aluminium | 44 | 88 |
+| Rigid, as in the table above | 38 | 80 |
+| Nylon, fins of 2 mm | 29 | 23 |
+| Nylon, as ordered, fins of 1.88 mm | 28 | 22 |
+| Neck and hub of aluminium | 38 | 61 |
 
-- **Order nylon.** The slowest shake falls to 28 Hz, and it is a sway, for the neck's wall gives where the ears pull on it. That is still over three times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.1 mrad: under a millimetre on a wall 3 m away.
-- **If pictures from the deck shake all the same,** aluminium for the neck alone gives 35 Hz, for the hub alone 34, for both 44.
+- **Order nylon.** The slowest shake falls to 22 Hz, and it is a sway, for the neck's wall gives where the ears pull on it. That is still nearly three times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.1 mrad: under a millimetre on a wall 3 m away.
+- **If pictures from the deck shake all the same,** aluminium for the neck alone gives 30 Hz, for the hub alone 32, for both 38.
 - **Taken, not known:** nylon as stiff as 1.7 GPa, an estimate for sintered PA12. It softens when warm and creeps under a steady load. The fins are held at their screws only, the deck itself is rigid, and 300 g stand on it.
-- To try it: `python3 -m cad.crown_grip`, a few minutes, with numpy.
+- To try it: `python3 -m cad.crown_grip`, with numpy. It takes seconds for new fins, and a few minutes once neck or hub have changed.
 
 ---
 
@@ -148,17 +171,17 @@ Today's head keeps 90% from −40° to +36°. These figures leave out the fins a
 
 ## 5. What goes up the fins
 
-**One flat cable, on one fin.** The first plan had four. The laser's supply and the video now end in the closed neck, because the projector stands there. So nothing on a fin can light the laser, whatever happens to the cable.
+**One flat cable, on the one fin that is not hollow.** The first plan had four. The laser's supply and the video now end in the closed neck, because the projector stands there. So nothing on a fin can light the laser, whatever happens to the cable.
 
 | Flat cable | Carries | Ways | Wide, mm | Length sold, mm |
 |---|---|---|---|---|
 | Ribbon W | battery voltage for both motors and their serial lines, a USB camera, a serial port for a sensor | 20 | 10.5 | 800 |
 | Camera cable, if wanted | one more camera, straight to the four-camera board in the collar | 22 | 11.5 | 500 |
 
-- **They fit:** at most 11.5 mm on a flat face of 13 mm. Each comes out of the neck through a slit, lies on one face of its fin, and goes up through a slot in the hub.
-- **Ribbon W is one that today's head needs too.** It runs from the camera collar up a front fin to a small board in the hub. The way is 405 mm in straight lines. The rest is folded in the neck.
+- **They fit:** at most 11.5 mm on a flat face of 13 mm. They come out of the neck through a slit, lie on one face of the rear right fin, one over the other, and go up through a slot in the hub. Slit and slot leave 0.7 mm for both.
+- **Ribbon W is one that today's head needs too.** It runs from the camera collar up that fin to a small board in the hub. The way is 407 mm in straight lines. The rest is folded in the neck.
 - **The camera beside the projector moves up to the deck.** It is a USB camera, and its wires are in ribbon W. It then watches the picture on every wall.
-- **More cameras: one each for one in the collar.** The computer takes four, through one board. A camera that looks back needs 448 mm of its [500 mm cable](https://www.waveshare.com/Pi5-Camera-Cable.htm). One that looks forward needs 474 mm, which is too tight to promise: give the USB camera the front.
+- **More cameras: one each for one in the collar.** The computer takes four, through one board. A camera that looks back needs 448 mm of its [500 mm cable](https://www.waveshare.com/Pi5-Camera-Cable.htm). One that looks forward needs 495 mm, which is too tight to promise: give the USB camera the front.
 - **Both motors starting at once draw 2 A,** all that their four ways [may carry](https://uk.rs-online.com/web/p/ribbon-cable/2193379). On average they take a tenth of that. Camera and sensor together may take 0.5 A.
 - **Motor drivers lie in the hub,** so no motor wire goes up a fin.
 - **Not known:** how wide a camera cable is between its ends (more than 12 mm, and it does not pass the hub), how thick it is, taken as 0.3 mm, and whether camera pictures survive the way down to the computer. All three can be tried on a table, for $3.
@@ -198,13 +221,13 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`.
 
-Ten new parts and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
+Twelve new parts and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
 
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Head that turns, as today | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
-| **Open crown**, nothing on its deck | 1,240 | 4.31 | 0.96 | 5 | 1.53 | 5,577 |
+| **Open crown**, nothing on its deck | 1,196 | 4.27 | 0.95 | 5 | 1.52 | 5,585 |
 <!-- end -->
 
 <!-- table: crown parts -->
@@ -214,7 +237,8 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 | Lid with the filter's seat | 1 | Printed at home | 0.00 ᵉ | 32.2 | 84 x 84 x 22 | Black ASA from the filament already on the list. Must not leak light |
 | Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.4 | 75.4 x 75.4 x 59 | Also the projector's heat path |
 | Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
-| Fin, 2 mm stainless | 4 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges and countersink two holes at home. Order six: they bend first |
+| Fin, 2 mm stainless, hollow where light passes | 3 | SendCutSend | 9.00 ᵉ | 45.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges, countersink two holes and paint it black at home. Order five: they bend first |
+| Fin for the cables, 2 mm stainless | 1 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | The one behind the mirror's stop. Laser cut with the others, and one spare |
 | Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 100.6 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
 | Sensor deck | 1 | Machine shop, by quote | 70.00 ᵉ | 142.6 | 150 x 150 x 8 | Turned from 6061 plate, drilled, tapped, anodised |
 | Camera post for the deck | 2 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 2.8 | 30 x 32 x 11.4 | For a 25 mm board camera |
@@ -223,8 +247,8 @@ Ten new parts and a small circuit board take the place of eleven. Projector, fil
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
 | Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Files in hardware/pcb/crown |
 | 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
-| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 52.00 ᵉ | 21.25 | — |  |
-| **Total** |  |  | **562** | **952** |  |  |
+| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 60.00 ᵉ | 19.75 | — |  |
+| **Total** |  |  | **570** | **909** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown-an-option).
@@ -259,7 +283,7 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 ## 9. Build it
 
-**The order sheets are ready:** [what to buy, and what to leave out](../procurement/orders/crown/README.md). Buy one head, not both. The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins a [file for the laser cutter](../cad/dxf/crown_fin.dxf).
+**The order sheets are ready:** [what to buy, and what to leave out](../procurement/orders/crown/README.md). Buy one head, not both. The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins their files for the laser cutter: [three hollow](../cad/dxf/crown_fin.dxf), [one straight](../cad/dxf/crown_cable_fin.dxf).
 
 **You can decide late.** The bench rig of wave 1 is the same for both: it tests the projector, its filter, the motors and the laser cut-off, and all of them stay. Only one $28 cable of it is for today's head. The shaft and everything in it are the same too. Of its 50 cables, 13 differ, all above the camera collar.
 
@@ -269,7 +293,7 @@ Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place
 2. **Lid switches, on the table.** Hold both to the wall of the neck, 5 mm below the magnet. Lid down: both closed. Lid raised on 6 mm spacers: both open. If not, slide them up or down between 3 and 7 mm. Only then glue switches and magnet.
 3. **Cradle.** Projector, clamp bars and video board as in today's head. The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
 4. **Neck.** Ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
-5. **Fins.** Ribbon W, yellow ends, comes out of the slit at the front left and lies flat on that fin. Black film over both faces of all four.
+5. **Fins.** Paint the three hollow ones first, but not where the ears hold them. Ribbon W, yellow ends, comes out of the slit at the rear right and lies flat on the fin that is not hollow. Black film over both its faces.
 6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Turn the yoke half way between its two stops: the mirror then faces the front left fin. Now its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
 7. **Join.** Hub on the fins, ribbon W into the crown board, then mirror and deck.
 

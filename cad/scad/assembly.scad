@@ -44,6 +44,7 @@ use <crown_lid.scad>
 use <crown_cradle.scad>
 use <crown_shelf.scad>
 use <crown_fin.scad>
+use <crown_cable_fin.scad>
 use <crown_hub.scad>
 use <crown_deck.scad>
 use <crown_post.scad>
@@ -143,7 +144,9 @@ module at_crown_neck() { translate([0, 0, pan_z]) crown_neck(); }
 module at_crown_lid() { translate([0, 0, tilt_z + oc_rim]) crown_lid(); }
 module at_crown_cradle() { translate([0, 0, deck_z]) crown_cradle(); }
 module at_crown_shelf() { translate([0, 0, deck_z]) crown_shelf(); }
-module at_crown_fins() { for (k = [0:3]) rotate(oc_fin_a + 90 * k) translate([0, 0, oc_foot_z]) crown_fin(); }
+module by_fin(k) { rotate(oc_fin_a + 90 * k) children(); }
+module at_crown_fins() { for (k = [0:3]) if (k != oc_cable_fin) by_fin(k) translate([0, 0, oc_foot_z]) crown_fin(); }
+module at_crown_cable_fin() { by_fin(oc_cable_fin) translate([0, 0, oc_foot_z]) crown_cable_fin(); }
 module at_crown_hub() { translate([0, 0, tilt_z + oc_floor]) crown_hub(); }
 module at_crown_deck() { translate([0, 0, oc_deck_z]) crown_deck(); }
 module at_crown_posts() { for (a = [0, 180]) rotate(a) translate([oc_post_x, 0, oc_deck_z + oc_deck_t]) crown_post(); }
@@ -154,12 +157,12 @@ module at_crown_drives() { translate([0, 0, tilt_z + oc_floor + oc_floor_t]) cro
 // The head board of the turning head, hung under the cradle by its two brackets.
 module at_crown_electronics() { translate([-12, 0, deck_z - base_t - 3 - head_board[2]]) interface_board(head_board, -8, 0); }
 module at_crown_board() {
-    translate([oc_board_at[0], oc_board_at[1], tilt_z + oc_floor + oc_floor_t + oc_boss]) crown_board();
+    translate([oc_board_at[0], oc_board_at[1], tilt_z + oc_floor + oc_floor_t + oc_boss]) rotate(180) crown_board();
 }
-// Flat cable and black film on both faces of each fin, from the slit in the neck to the hub.
+// Flat cable and black film on both faces of one fin, from the slit in the neck to the hub.
 module at_crown_films() {
     low = tilt_z + oc_rim - 24;
-    for (k = [0:3], s = [-1, 1]) rotate(oc_fin_a + 90 * k)
+    for (s = [-1, 1]) by_fin(oc_cable_fin)
         translate([oc_fin_in + oc_fin_t / 2 + 0.6, s * (oc_fin_t + oc_film) / 2 - oc_film / 2, low])
             cube([oc_across / 2 - oc_fin_in - oc_fin_t - 1.2, oc_film, tilt_z + oc_floor - low]);
 }
@@ -259,7 +262,7 @@ module body() {
 
 module still_crown() {
     color("#26282c") { at_crown_neck(); at_crown_lid(); at_crown_films(); }
-    color("#b9bcc0") { at_crown_fins(); at_crown_cradle(); }
+    color("#b9bcc0") { at_crown_fins(); at_crown_cable_fin(); at_crown_cradle(); }
     color("#c9ccd0") { at_crown_hub(); at_crown_deck(); }
     color("#3a3d42") { at_crown_shelf(); at_crown_posts(); at_module_clamps(); }
     color("#5c6670") at_projector();

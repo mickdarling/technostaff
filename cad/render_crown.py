@@ -32,13 +32,16 @@ HEAD = ("crown_hub", "crown_drives", "crown_board", "pan_motor", "top_bearing", 
         "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")
 DECK = ("crown_deck", "crown_posts", "deck_cameras")
 NECK = ("camera_ring", "ring_cameras", "shaft_tube", "crown_neck", "crown_lid", "crown_cradle", "projector",
-        "filter_glass", "crown_shelf", "beam_camera", "module_clamps", "crown_fins", "crown_films")
+        "filter_glass", "crown_shelf", "beam_camera", "module_clamps", "crown_fins", "crown_cable_fin",
+        "crown_films")
 TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")
 UP = {item: up for items, up in ((HEAD, 125.0), (DECK, 205.0)) for item in items}
 
 LOOK = {"light": "camera_ring", "nylon": "crown_neck crown_hub", "anodised": "crown_deck crown_cradle",
-        "carbon": "shaft_tube", "steel": "crown_fins pan_motor top_bearing trunnion_bearing tilt_motor trunnion_pin",
-        "black": "crown_lid crown_films crown_yoke crown_tray crown_posts crown_shelf module_clamps ring_cameras",
+        "carbon": "shaft_tube", "steel": "crown_cable_fin pan_motor top_bearing trunnion_bearing tilt_motor "
+                                           "trunnion_pin",
+        "black": "crown_lid crown_fins crown_films crown_yoke crown_tray crown_posts crown_shelf module_clamps "
+                 "ring_cameras",
         "board": "crown_drives crown_board deck_cameras beam_camera", "case": "projector", "glass": "filter_glass",
         "mirror": "crown_mirror"}
 WEARS = {item: name for name, items in LOOK.items() for item in items.split()}

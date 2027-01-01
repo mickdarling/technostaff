@@ -23,7 +23,7 @@ OUT = Path(__file__).resolve().parent / "dxf"
 Flat = tuple[float, float]
 
 # part -> (axis the sheet's thickness runs along, side it is drawn from)
-FLAT = {"crown_fin": ("y", -1), "spine_blade": ("y", -1), "dock_base": ("z", 1)}
+FLAT = {"crown_fin": ("y", -1), "crown_cable_fin": ("y", -1), "spine_blade": ("y", -1), "dock_base": ("z", 1)}
 
 
 @dataclass(frozen=True)

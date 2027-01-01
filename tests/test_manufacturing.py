@@ -157,7 +157,7 @@ def test_inserts_match_the_screws():
 
 def test_the_crown_is_made_as_it_is_drawn():
     """Threads, inserts and sizes of the schedule, counted again in the screws and measured in the solids."""
-    d, (cradle, deck, fin) = dims("crown"), CROWN_MACHINED
+    d, (cradle, deck, *fins) = dims("crown"), CROWN_MACHINED
     into = {}
     for s in fasteners.CROWN_SCREWS[1:]:  # the first step goes into the camera ring's own inserts
         into[s.into, s.size.split()[0]] = into.get((s.into, s.size.split()[0]), 0) + fasteners.count(s, d)
@@ -170,9 +170,11 @@ def test_the_crown_is_made_as_it_is_drawn():
     assert wall.low == pytest.approx(D["mod_wid"] + 0.2)  # the projector slides in between
     assert flange.high < d["oc_neck_od"] - 2 * d["oc_neck_wall"]  # and the flange into the neck
     assert deck.features[0].nominal == MANIFEST["crown_deck"]["size_mm"][0]
-    sheet, _, height = fin.features
-    assert sheet.high < MANIFEST["crown_fin"]["size_mm"][2] + 0.1  # what the ears of the neck leave room for
-    assert height.nominal == pytest.approx(d["tilt_z"] + d["oc_floor"] - d["oc_foot_z"])
+    assert [f.part for f in fins] == ["crown_fin", "crown_cable_fin"]
+    for fin in fins:
+        sheet, _, height = fin.features
+        assert sheet.high < MANIFEST[fin.part]["size_mm"][2] + 0.1  # what the ears of the neck leave room for
+        assert height.nominal == pytest.approx(d["tilt_z"] + d["oc_floor"] - d["oc_foot_z"])
     assert "Seven other prints" in PRINTS and len(CROWN_PRINTED) == 7
 
 

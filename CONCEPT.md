@@ -109,8 +109,8 @@ The study is in [`docs/HOLODECK_PARALLAX.md`](docs/HOLODECK_PARALLAX.md).
 
 The study is in [`docs/OPEN_CROWN.md`](docs/OPEN_CROWN.md), with the parts drawn.
 
-- **Four thin steel fins carry a deck for cameras,** 11 cm above the mirror's axis. Set toward the corners of the room, they leave the middle of every wall clear. On average they take 4.2% of the light.
-- **Only the mirror turns,** 160 g and not 949 g. Cables to the deck lie flat on the fins and never move.
+- **Four thin steel fins carry a deck for cameras,** 11 cm above the mirror's axis. Set toward the corners of the room, they leave the middle of every wall clear. On average they take 2.9% of the light. Three are hollow where the light passes, because a deep fin throws a wide shadow. The fourth has the cables.
+- **Only the mirror turns,** 160 g and not 949 g. Cables to the deck lie flat on one fin and never move.
 - **The picture pays.** With the projector still, it rolls as the mirror turns. In front and behind it stays 39° wide. On the side walls the widest upright picture is 23°.
 - **Drawn, not yet ordered or wired.** The order sheets, the harness and the interlock still describe the head that turns.
 

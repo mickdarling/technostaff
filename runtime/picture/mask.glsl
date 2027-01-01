@@ -5,8 +5,8 @@ out vec4 light;
 vec2 slope(vec2 pixel) { return (pixel - order[LENS].xy) * order[LENS].zw; }
 
 bool blocked(int k, vec3 p, vec3 d) {  // by a round part of the staff, or by a fin, within 5 m
-    vec4 a = order[BLOCKER + 2 * k];
-    vec2 b = order[BLOCKER + 2 * k + 1].xy;
+    vec4 a = order[BLOCKER + 3 * k];
+    vec2 b = order[BLOCKER + 3 * k + 1].xy;
     float low = 0.0, high = 5.0;
     if (a.x < 0.5) {
         vec2 o = p.xy - a.yz;
@@ -21,6 +21,12 @@ bool blocked(int k, vec3 p, vec3 d) {  // by a round part of the staff, or by a 
         vec2 at = vec2(p.x * a.y + p.y * a.z, p.y * a.y - p.x * a.z);
         vec2 way = vec2(d.x * a.y + d.y * a.z, d.y * a.y - d.x * a.z);
         way = mix(way, vec2(1e-9), lessThan(abs(way), vec2(1e-9)));
+        vec4 hollow = order[BLOCKER + 3 * k + 2];  // sim/staff.py, Plate.begins
+        if (hollow.x > 0.0) {
+            float up = p.z + (b.y - 0.5 * hollow.x - at.x) / way.x * d.z - hollow.y;
+            up /= (up > 0.0 ? hollow.w : hollow.z) - hollow.y;
+            b.x = max(b.x, b.y - hollow.x - (b.y - b.x - hollow.x) * up * up);
+        }
         vec2 s = (b - at.x) / way.x, t = (vec2(-a.w, a.w) - at.y) / way.y;
         low = max(low, max(min(s.x, s.y), min(t.x, t.y)));
         high = min(high, min(max(s.x, s.y), max(t.x, t.y)));

@@ -10,62 +10,151 @@
     },
     "fin_length_mm": 151.0
   },
-  "shadow_deg": {
-    "plate": {
-      "0": 1.337,
-      "10": 1.82,
-      "20": 2.386,
-      "30": 2.971,
-      "40": 3.585
+  "bar": {
+    "straight": {
+      "0": {
+        "metal": 0.8987,
+        "covered": 1.258,
+        "whole": 1.326,
+        "cm": 6.942
+      },
+      "20": {
+        "metal": 0.9082,
+        "covered": 1.26,
+        "whole": 2.235,
+        "cm": 11.7
+      },
+      "40": {
+        "metal": 0.9541,
+        "covered": 1.267,
+        "whole": 3.274,
+        "cm": 17.14
+      }
     },
-    "round": {
-      "0": 1.326,
-      "10": 1.744,
-      "20": 2.235,
-      "30": 2.742,
-      "40": 3.274
+    "hollow": {
+      "0": {
+        "metal": 0.8681,
+        "covered": 0.9549,
+        "whole": 0.9696,
+        "cm": 5.077
+      },
+      "20": {
+        "metal": 0.8767,
+        "covered": 0.9574,
+        "whole": 1.236,
+        "cm": 6.471
+      },
+      "40": {
+        "metal": 0.922,
+        "covered": 0.9654,
+        "whole": 1.539,
+        "cm": 8.06
+      }
+    }
+  },
+  "waist": {
+    "straight": {
+      "lost": 0.04196,
+      "elsewhere": 0.04181,
+      "worst": 0.0749,
+      "ahead_deg": 1.326,
+      "aside_deg": 3.274,
+      "thick_mm": 2.0,
+      "sway_hz": 144.6,
+      "twist_hz": 44.97,
+      "grab_n": 111.2,
+      "grams": 140.6
     },
-    "knife": {
-      "0": 1.258,
-      "10": 1.259,
-      "20": 1.26,
-      "30": 1.705,
-      "40": 2.316
+    "10": {
+      "lost": 0.03243,
+      "elsewhere": 0.02915,
+      "worst": 0.05116,
+      "ahead_deg": 1.0,
+      "aside_deg": 2.164,
+      "thick_mm": 2.0,
+      "sway_hz": 111.8,
+      "twist_hz": 41.65,
+      "grab_n": 78.62,
+      "grams": 116.5
+    },
+    "8": {
+      "lost": 0.03057,
+      "elsewhere": 0.02667,
+      "worst": 0.0464,
+      "ahead_deg": 0.9847,
+      "aside_deg": 1.847,
+      "thick_mm": 2.0,
+      "sway_hz": 96.68,
+      "twist_hz": 40.07,
+      "grab_n": 65.0,
+      "grams": 106.8
+    },
+    "6": {
+      "lost": 0.02881,
+      "elsewhere": 0.02433,
+      "worst": 0.04425,
+      "ahead_deg": 0.9696,
+      "aside_deg": 1.539,
+      "thick_mm": 2.0,
+      "sway_hz": 79.82,
+      "twist_hz": 38.27,
+      "grab_n": 50.85,
+      "grams": 97.15
+    },
+    "4": {
+      "lost": 0.02714,
+      "elsewhere": 0.02211,
+      "worst": 0.04217,
+      "ahead_deg": 0.9549,
+      "aside_deg": 1.241,
+      "thick_mm": 2.0,
+      "sway_hz": 60.52,
+      "twist_hz": 36.09,
+      "grab_n": 35.88,
+      "grams": 87.48
     }
   },
   "count": {
     "3": {
-      "lost": 0.03145,
-      "worst": 0.074,
-      "free": 0.3583,
-      "clear_walls": 3
+      "lost": 0.02295,
+      "worst": 0.0711,
+      "free": 0.3972,
+      "clear_walls": 3,
+      "elsewhere": 0.01686,
+      "elsewhere_worst": 0.0494
     },
     "4": {
-      "lost": 0.04192,
-      "worst": 0.07274,
-      "free": 0.1778,
-      "clear_walls": 4
+      "lost": 0.02881,
+      "worst": 0.0749,
+      "free": 0.2139,
+      "clear_walls": 4,
+      "elsewhere": 0.02433,
+      "elsewhere_worst": 0.04425
     },
     "5": {
-      "lost": 0.05247,
-      "worst": 0.11,
-      "free": 0.01667,
-      "clear_walls": 0
+      "lost": 0.03479,
+      "worst": 0.09665,
+      "free": 0.05,
+      "clear_walls": 0,
+      "elsewhere": 0.03114,
+      "elsewhere_worst": 0.05822
     },
     "6": {
-      "lost": 0.06295,
-      "worst": 0.1466,
+      "lost": 0.04119,
+      "worst": 0.1166,
       "free": 0.0,
-      "clear_walls": 0
+      "clear_walls": 0,
+      "elsewhere": 0.03666,
+      "elsewhere_worst": 0.07782
     }
   },
   "free_each_side_deg": {
-    "0": 3.75,
-    "90": 12.75
+    "0": 5.75,
+    "90": 14.25
   },
   "fins_at_walls": {
     "0": {
-      "-30": 0.005952,
+      "-30": 0.0,
       "-20": 0.0,
       "-10": 0.0,
       "0": 0.0,
@@ -84,30 +173,64 @@
     }
   },
   "wider_crown": {
-    "150": 0.04192,
-    "160": 0.03799,
-    "180": 0.0319
+    "150": 0.02881,
+    "160": 0.02648,
+    "180": 0.02281
   },
-  "knife": {
-    "thick_mm": 2.8,
-    "lost": 0.03447
+  "as_stiff": {
+    "knife, straight": {
+      "lost": 0.03071,
+      "elsewhere": 0.02687,
+      "worst": 0.0475,
+      "ahead_deg": 1.17,
+      "aside_deg": 2.316,
+      "thick_mm": 2.403,
+      "sway_hz": 83.73,
+      "twist_hz": 38.27,
+      "grab_n": 42.53,
+      "grams": 100.5
+    },
+    "knife, hollow": {
+      "lost": 0.03048,
+      "elsewhere": 0.02655,
+      "worst": 0.05259,
+      "ahead_deg": 1.307,
+      "aside_deg": 1.321,
+      "thick_mm": 2.811,
+      "sway_hz": 52.38,
+      "twist_hz": 38.27,
+      "grab_n": 28.55,
+      "grams": 81.01
+    },
+    "round, 6 deep all the way": {
+      "lost": 0.02992,
+      "elsewhere": 0.0258,
+      "worst": 0.0471,
+      "ahead_deg": 1.104,
+      "aside_deg": 1.631,
+      "thick_mm": 2.309,
+      "sway_hz": 39.87,
+      "twist_hz": 38.27,
+      "grab_n": 52.56,
+      "grams": 81.04
+    }
   },
   "round_a_fin": {
     "0": {
-      "pan": -8.5,
-      "clean": 13.59
+      "pan": -8.25,
+      "clean": 13.75
     },
     "5": {
-      "pan": 2.5,
-      "clean": 17.36
+      "pan": 2.0,
+      "clean": 18.04
     },
     "10": {
-      "pan": -2.75,
-      "clean": 26.64
+      "pan": -4.25,
+      "clean": 28.89
     },
     "20": {
-      "pan": -13.25,
-      "clean": 35.99
+      "pan": -16.5,
+      "clean": 38.92
     }
   },
   "aim": {
@@ -223,70 +346,101 @@
   },
   "sheet": {
     "1.5 mm stainless steel 304": {
-      "lost": 0.03777,
-      "sway_hz": 126.1,
-      "twist_hz": 29.38,
-      "pinch_mm": 1.15,
-      "pinch_yield": 0.8149,
-      "grams": 106.3
+      "lost": 0.02483,
+      "elsewhere": 0.02043,
+      "worst": 0.03659,
+      "ahead_deg": 0.7507,
+      "aside_deg": 1.392,
+      "thick_mm": 1.5,
+      "sway_hz": 69.56,
+      "twist_hz": 25.08,
+      "grab_n": 29.58,
+      "grams": 73.67
+    },
+    "1.88 mm stainless steel 304": {
+      "lost": 0.02785,
+      "elsewhere": 0.02339,
+      "worst": 0.04243,
+      "ahead_deg": 0.9171,
+      "aside_deg": 1.504,
+      "thick_mm": 1.88,
+      "sway_hz": 77.48,
+      "twist_hz": 34.95,
+      "grab_n": 45.3,
+      "grams": 91.56
     },
     "2 mm stainless steel 304": {
-      "lost": 0.04192,
-      "sway_hz": 144.6,
-      "twist_hz": 44.97,
-      "pinch_mm": 0.4924,
-      "pinch_yield": 0.4653,
-      "grams": 140.6
+      "lost": 0.02881,
+      "elsewhere": 0.02433,
+      "worst": 0.04425,
+      "ahead_deg": 0.9696,
+      "aside_deg": 1.539,
+      "thick_mm": 2.0,
+      "sway_hz": 79.82,
+      "twist_hz": 38.27,
+      "grab_n": 50.85,
+      "grams": 97.15
     },
-    "3 mm stainless steel 304": {
-      "lost": 0.05021,
-      "sway_hz": 175.3,
-      "twist_hz": 81.61,
-      "pinch_mm": 0.1504,
-      "pinch_yield": 0.2132,
-      "grams": 207.7
+    "2.5 mm stainless steel 304": {
+      "lost": 0.03278,
+      "elsewhere": 0.02823,
+      "worst": 0.05223,
+      "ahead_deg": 1.188,
+      "aside_deg": 1.687,
+      "thick_mm": 2.5,
+      "sway_hz": 89.0,
+      "twist_hz": 53.01,
+      "grab_n": 76.73,
+      "grams": 120.1
     },
     "2 mm aluminium 6061-T6": {
-      "lost": 0.04192,
-      "sway_hz": 86.46,
-      "twist_hz": 26.89,
-      "pinch_mm": 1.377,
-      "pinch_yield": 0.3624,
-      "grams": 47.47
+      "lost": 0.02881,
+      "elsewhere": 0.02433,
+      "worst": 0.04425,
+      "ahead_deg": 0.9696,
+      "aside_deg": 1.539,
+      "thick_mm": 2.0,
+      "sway_hz": 47.73,
+      "twist_hz": 22.88,
+      "grab_n": 65.28,
+      "grams": 32.79
     },
     "3 mm aluminium 6061-T6": {
-      "lost": 0.05021,
-      "sway_hz": 104.8,
-      "twist_hz": 48.8,
-      "pinch_mm": 0.4207,
-      "pinch_yield": 0.1661,
-      "grams": 70.11
-    },
-    "4 mm aluminium 6061-T6": {
-      "lost": 0.05849,
-      "sway_hz": 120.4,
-      "twist_hz": 74.19,
-      "pinch_mm": 0.1831,
-      "pinch_yield": 0.09639,
-      "grams": 92.02
+      "lost": 0.03675,
+      "elsewhere": 0.03213,
+      "worst": 0.06047,
+      "ahead_deg": 1.405,
+      "aside_deg": 1.835,
+      "thick_mm": 3.0,
+      "sway_hz": 58.33,
+      "twist_hz": 41.29,
+      "grab_n": 136.8,
+      "grams": 48.09
     }
   },
   "frame": {
-    "grab_n": 107.5,
+    "grab_n": 50.85,
     "load_kg": 0.855,
     "sensors_kg": 0.3,
-    "sway_hz": 144.6,
-    "twist_hz": 44.97,
+    "sway_hz": 79.82,
+    "twist_hz": 38.27,
     "push_100N": [
-      0.1417,
-      0.251
+      0.465,
+      0.8103
     ],
-    "pinch_50N": [
-      0.4924,
-      0.4653
+    "pinch_20N": [
+      0.3389,
+      0.3933
     ],
-    "fall": 170.7,
-    "fins_g": 140.6
+    "grab_cable_fin_n": 111.2,
+    "fall": 542.0,
+    "fins_g": 97.15,
+    "heat_w_per_k": 0.008151,
+    "heat_straight_w_per_k": 0.01249
+  },
+  "edge": {
+    "beam_mm": 0.8,
+    "blur_deg": 0.3472
   },
   "ribbons": {
     "fit": true,

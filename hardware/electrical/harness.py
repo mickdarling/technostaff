@@ -255,7 +255,7 @@ CROWN_CABLES: list[Cable] = [c for c in CABLES if c.id not in _R and c.id != "W2
             grams=2, stock_mm=200, strain="one tie at the camera core"),
     replace(_R["W48"], name="Ribbon W: motors, deck camera, deck sensor", a=E("ring.J20", "ribbon", "ring_top"),
             b=E("crown.J20", "ribbon", "drum"), slack=120,
-            strain="flat on one face of a front fin, under black film; what is too long is folded in the neck"),
+            strain="flat on the rear right fin, the one that is not hollow, under black film; what is too long is folded in the neck"),
     replace(_R["W22"], strain="tie to the cradle"),
     replace(_R["W23"], strain="tie to the cradle"),
     replace(_R["W28"], slack=180, strain=LID_LOOP), replace(_R["W29"], slack=180, strain=LID_LOOP),

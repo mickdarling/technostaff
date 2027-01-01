@@ -882,11 +882,13 @@ def _crown_shelf(p):
                "The lens axis is 22 mm from the scanner and level with it. Tighten, calibrate, leave alone."))
 
 
-def _crown_fin(p):
+def _crown_fin(p, hollow: bool = True):
     hole = (p.foot_hole_x, -p.edge, p.foot_holes[0])
+    waist = (Dim("front", (p.out_x - p.oc_waist, -p.edge, p.slim_z), (p.out_x, 0, p.slim_z), "h", "bottom"),) * hollow
     return Sheet(
         views=(("front", "right", "iso"),),
         marks=(
+            *waist,
             Dim("front", (p.seat_x, -p.edge, 0), (p.tab_x[0], -p.edge, p.tab_top), "v", "left"),
             Dim("front", (p.out_x - p.edge, -p.edge, p.low_edge), (p.out_x - p.edge, -p.edge, p.shoulder), "v",
                 "right"),
@@ -896,10 +898,17 @@ def _crown_fin(p):
             Hole("front", ((p.tab_x[0] + p.tab_x[1]) / 2, -p.edge, p.tab_hole), 3.2, (26, 10), "Ø3.2"),
             Dim("right", (p.out_x - p.edge, -p.edge, 40), (p.out_x - p.edge, p.edge, 40), "h", "bottom"),
         ),
-        notes=("Laser cut from 304 sheet, 2 mm or .074 in (1.88), flat within 0.3. Then round both long edges, R1.0.",
-               "Countersink the hole in the tab and the uppermost in the foot, Ø6.2, on the cable's side: from +y.",
-               "Flat cable on one face, matt black film over both, from the slit in the neck upward.",
-               "Four alike: keep one or two spare, for these are what bends when the staff falls."))
+        notes=("Laser cut from 304 sheet, 2 mm or .074 in (1.88), flat within 0.3. Then round every long edge, R1.0.",
+               "Countersink the hole in the tab and the uppermost in the foot, Ø6.2: from +y.",
+               *(("Hollow where the light passes: two arcs, upright at the mirror's height. Matt black paint all over, "
+                  "two thin coats.", "Three alike, and two spare, for these are what bends when the staff falls.")
+                 if hollow else
+                 ("For the cables: they lie on the +y face, one over the other. Matt black film goes over both faces.",
+                  "One, for the corner behind the mirror's stop. Keep a spare."))))
+
+
+def _crown_cable_fin(p):
+    return _crown_fin(p, hollow=False)
 
 
 def _crown_hub(p):
@@ -1080,8 +1089,10 @@ PARTS = [
          fit="Pin holes Ø2.0 H7, pitch ±0.05", instead="PA12-CF print, short bench tests only: it traps heat"),
     Part("crown_shelf", "j", "Crown camera shelf", "pa12cf", "print", _crown_shelf, infill=0.6, option="crown",
          lay=(0, 90), supports="under the tray", fit="Lens axis ±0.3", bed="on its column"),
-    Part("crown_fin", "j", "Crown fin", "inox", "cut", _crown_fin, qty=4, option="crown", lay=(90, 0),
+    Part("crown_fin", "j", "Crown fin", "inox", "cut", _crown_fin, qty=3, option="crown", lay=(90, 0),
          fit="2.0 sheet, holes +0.1/0"),
+    Part("crown_cable_fin", "j", "Crown fin for the cables", "inox", "cut", _crown_cable_fin, option="crown",
+         lay=(90, 0), fit="2.0 sheet, holes +0.1/0"),
     Part("crown_hub", "j", "Crown hub", "pa12cf", "print", _crown_hub, infill=0.5, option="crown",
          lay=(180, 0), supports="inside the drum", fit="Bearing seat +0.05/0", instead="6061, turned",
          bed="upside down, on its rim"),

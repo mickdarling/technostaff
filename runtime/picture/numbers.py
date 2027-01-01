@@ -37,7 +37,8 @@ PARTS = {
     "MIRROR": (4, 1),  # a point of it + shift; normal + half length; long side + half width; short side + corner
     "ZONE": (PEOPLE, 2),  # near end + radius; far end
     "SPOT": (SPOTS, 1),  # eyes that the camera in the beam sees: x, y, radius, all in pixels
-    "BLOCKER": (BLOCKERS, 2),  # 0, x, y, radius; from, to  -  or 1, cos, sin, half thickness; inner, outer
+    "BLOCKER": (BLOCKERS, 3),  # 0, x, y, radius; from, to  -  or 1, cos, sin, half thickness; inner, outer; its waist,
+                               # the height of that, and the heights below and above at which it is at its full depth
     "BAN": (NEVER, 3),  # a door or a window: three rows from slope to place on it + 0, width, height
     "SURFACE": (SURFACES, 8),  # the same three rows + 0, width, height; corner + plain light; right + rule;
     #                            up + picture's light; shared eye + share of depth; normal
@@ -157,7 +158,8 @@ def pack(order: Order, stamp: int = 0, cell: int = CELL, detail: int = 1) -> arr
         if isinstance(b, Cylinder):
             put("BLOCKER", k, (0.0, *b.xy, b.radius), (b.z0, b.z1))
         elif isinstance(b, Plate):
-            put("BLOCKER", k, (1.0, math.cos(b.azimuth), math.sin(b.azimuth), 0.5 * b.thick), (b.inner, b.outer))
+            put("BLOCKER", k, (1.0, math.cos(b.azimuth), math.sin(b.azimuth), 0.5 * b.thick), (b.inner, b.outer),
+                (b.waist, b.slim, b.low, b.high))
         else:
             raise DoesNotFit(f"the shaders do not know the shape of {b}")
     for k, (s, (u, v, w)) in enumerate(never):
