@@ -56,8 +56,7 @@ def test_airflow_runs_settled_and_balance(name):
     """No longer changing, and the heat the metal lost left with the air."""
     r = thermal.runs()[name]
     assert r["watts"] == pytest.approx(r["half_second_before"], rel=0.002)
-    # Air only 10 K warmer, in wide gaps, takes longest to settle.
-    assert r["carried_off"] == pytest.approx(r["watts"], rel=0.015 if name == "neck ribs" else 0.012)
+    assert r["carried_off"] == pytest.approx(r["watts"], rel=0.012)
     assert 0 < r["fastest"] < 1.0
     if not name.startswith("air at"):
         assert 1e4 * thermal.as_fins(r["case"]).area == pytest.approx(r["area_cm2"], rel=0.005)
