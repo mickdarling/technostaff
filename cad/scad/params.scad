@@ -53,6 +53,7 @@ filter_screw_y = [-10.8, 26.6];  // its holder's screws into the cradle
 beam_cam_offset = 22;   // lens axis from the scanner, along -y
 beam_cam_board = 25;    // square board
 beam_cam_pcb = 26;      // board height above the head base
+oc_shelf_screw = [24, -25, -18.6];  // the open crown's camera shelf: x of both screws, and y of each
 
 // ---- crown head -----------------------------------------------------------------
 head_od = 139.7;        // 5.5 in tube
@@ -212,6 +213,12 @@ oc_foot_z = 1535;       // lowest corner of a fin
 oc_neck_od = 84;        // wide enough for the beam camera beside the projector
 oc_neck_wall = 4;
 oc_rim = -52;           // top of the neck
+oc_vent_z = [130, 58];  // middles of the windows for the air, above pan_z: in at the front, out at the rear
+oc_vent_y = [1.8, 14];  // each window, from and to, beside the rib in the middle
+oc_vent_h = 30;
+oc_vent_x = 29.7;       // inner face of the two vents, from the axis
+oc_vent_screw = [8, 17.8];  // M2.5 from outside: one up on one side, one down on the other
+oc_fan = [10, 30, 30];  // the fan stands on the front one
 oc_mirror = [80, 60];   // cut from stock glass: along the slope, along the axis
 oc_corner = 14;         // cut off each corner, so that the mirror turns inside the fins
 oc_shift = 15;          // its centre, up the slope from the axis

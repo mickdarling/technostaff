@@ -152,7 +152,7 @@ def _steps() -> list[Step]:
     add("M4", 1, "Mirror turns freely", "From stop to stop by hand, 350°, wires in place. No snag, and "
         "2 mm of air at every fin?", "confirm")
     add("M5", 1, "Mass", "The whole staff on a scale, with the parts that are not fitted yet laid beside it.", "number",
-        "kg", None, 4.7, why="calculated: 4.58 kg")
+        "kg", None, 4.7, why="calculated: 4.60 kg")
     add("M6", 1, "Balance", "Height of the point where it balances on an edge.", "number", "m", 0.94, 1.04,
         why="calculated: 0.99 m")
     add("M7", 1, "Dock holds it", "Pull at 1.5 m with a spring scale until it lifts. The least of eight directions.",

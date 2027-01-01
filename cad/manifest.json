@@ -559,15 +559,15 @@
   "process": "melt",
   "quantity": 1,
   "stl": "stl/crown_neck.stl",
-  "triangles": 15552,
+  "triangles": 16642,
   "size_mm": [
    150.0,
    150.0,
    158.0
   ],
-  "volume_cm3": 189.73,
-  "mass_g": 512.3,
-  "height_mm": 1523.2
+  "volume_cm3": 186.95,
+  "mass_g": 504.8,
+  "height_mm": 1523.1
  },
  "crown_lid": {
   "title": "Crown lid, OD 0.5 window",
@@ -610,12 +610,28 @@
   "triangles": 776,
   "size_mm": [
    25.6,
-   28.5,
+   27.7,
    43.4
   ],
-  "volume_cm3": 4.14,
-  "mass_g": 4.4,
-  "height_mm": 1560.3
+  "volume_cm3": 3.19,
+  "mass_g": 3.4,
+  "height_mm": 1562.1
+ },
+ "crown_vent": {
+  "title": "Crown vent",
+  "material": "pa12cf",
+  "process": "print",
+  "quantity": 2,
+  "stl": "stl/crown_vent.stl",
+  "triangles": 1780,
+  "size_mm": [
+   40.4,
+   31.0,
+   12.15
+  ],
+  "volume_cm3": 6.96,
+  "mass_g": 7.4,
+  "height_mm": 1532.9
  },
  "crown_fin": {
   "title": "Crown fin",

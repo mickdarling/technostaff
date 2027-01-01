@@ -46,7 +46,8 @@ OUTPUTS = ("stl", "drawings", "renders")
 # Assembly item that holds a part, where the names differ.
 ITEM = {"module_clamp": "module_clamps", "battery_sled": "battery_sleds", "foot_leg": "foot_legs",
         "ballast_ring": "ballast", "switch_saddle": "switch_saddles", "spine_blade": "spine_blades",
-        "thermal_spine_collar": "spine_collars", "crown_fin": "crown_fins", "crown_post": "crown_posts"}
+        "thermal_spine_collar": "spine_collars", "crown_fin": "crown_fins", "crown_post": "crown_posts",
+        "crown_vent": "crown_vents"}
 
 
 def laid_down(part: Part) -> Solid:

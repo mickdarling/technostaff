@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 34 | — |
+| [1 Solved](#1-solved) | 35 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 22 | Now |
+| [3 Design work left](#3-design-work-left) | 21 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -51,7 +51,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#11](https://github.com/mickdarling/technostaff/issues/11) | One ribbon could not carry 40 signals to the turning head | Three 20-way ribbons, with pins arranged so that no wrong plug can feed the projector |
 | [#12](https://github.com/mickdarling/technostaff/issues/12) | Whoever arms the staff stands inside the zone that keeps it dark | Fifteen seconds to step back, then the key has to be turned again |
 | [#13](https://github.com/mickdarling/technostaff/issues/13) | No radio on the chosen computer, and a carbon tube round it | Wireless version of the module, antenna in the plastic camera ring |
-| [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,800 with tests, shipping and reserve; the staff weighs 4.58 kg |
+| [#14](https://github.com/mickdarling/technostaff/issues/14) | The parts list was half complete, so cost doubled and weight grew | The whole build is about $11,800 with tests, shipping and reserve; the staff weighs 4.60 kg |
 | [#48](https://github.com/mickdarling/technostaff/issues/48) | A spike could break the switch that turns the laser off | It stood 20 V behind a clamp that lets through 39 V. Now 40 V behind 24 V, and a test compares every part |
 | [#49](https://github.com/mickdarling/technostaff/issues/49) | The interlock counted the age of a repeated face mask twice | Light dropped out after 100 ms and not after the 150 ms that the design allows |
 | [#39](https://github.com/mickdarling/technostaff/issues/39) | Machine shops will ask for STEP files, and this repository cannot write them | It can now: [fourteen files](../manufacturing/cnc_rfq_package.md#step-files) with true cylinders. No CAD program has opened them yet |
@@ -73,7 +73,8 @@ These can be closed once the commits are on `main` at GitHub.
 | [#84](https://github.com/mickdarling/technostaff/issues/84) | The shadows of the crown's fins look too thick | They were. Not the metal's thickness made them, but its depth. Three of four fins are [hollow now](OPEN_CROWN.md#2-what-a-fin-looks-like): a bar of 5 to 8 cm on a wall 3 m off, and it was 7 to 17 |
 | [#75](https://github.com/mickdarling/technostaff/issues/75) | Films of the program at work, made by one command | [Four of them](../cad/renders/demos/README.md), 1080p, 102 seconds together. The room and the people are made up, every picture on a wall is the program's own |
 | [#81](https://github.com/mickdarling/technostaff/issues/81) | Are the cooling fins too small, and could they grow into the crown's posts? | On the shaft they are large enough. In the crown they were missing. [Sixteen ribs](UNIFIED_FIN_CROWN_THERMAL.md) now run from the collar up into the posts. The posts themselves shed almost nothing |
-| [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C. What is left of that problem is #96 |
+| [#87](https://github.com/mickdarling/technostaff/issues/87) | The projector would overheat in the open crown's plastic neck | The neck is aluminium with ribs: 36 °C in a room at 22 °C, where plastic gave 55. Its maker allows 35 °C. #96 did the rest |
+| [#96](https://github.com/mickdarling/technostaff/issues/96) | The staff would dim the open crown's picture in an ordinary room | A [quiet fan](UNIFIED_FIN_CROWN_THERMAL.md#the-fan) and two bent vents, drawn and wired. The air is at 28 °C and not 36, and the picture keeps its light in rooms up to 27 °C. To be measured in step C6 |
 | [#99](https://github.com/mickdarling/technostaff/issues/99) | Two CAD tests failed on GitHub | A drawing's mark and a parts list had not followed the new neck and the new head. GitHub is green again since `4c701a1` |
 
 ## 2 Bench gates
@@ -99,7 +100,7 @@ No calculation can close these. Each needs a part on a table and somebody to mea
 |---|---|---|
 | [#22](https://github.com/mickdarling/technostaff/issues/22) | Measure what arrives before ordering what fits round it | Projector holes, switch threads, motor bolts, tube bore, filter thickness |
 | [#23](https://github.com/mickdarling/technostaff/issues/23) | Sixteen slots in a carbon tube, and two collars bonded blind | The scarcest service in the build and the joint nobody can see |
-| [#24](https://github.com/mickdarling/technostaff/issues/24) | The projector is rated to 35 °C and sits in a closed neck | By calculation the air beside it runs [14 K over the room](UNIFIED_FIN_CROWN_THERMAL.md), its metal 16 K. Two hours with a thermocouple will show it |
+| [#24](https://github.com/mickdarling/technostaff/issues/24) | The projector is rated to 35 °C and sits in a closed neck | By calculation the air beside it runs [6 K over the room](UNIFIED_FIN_CROWN_THERMAL.md), its metal 13 K, and without the fan 14 and 16. Two hours with a thermocouple will show it |
 | [#25](https://github.com/mickdarling/technostaff/issues/25) | Fuse, battery and plugs cannot be reached once the staff is closed | A blown 10 A fuse means taking the ferrule off and sliding the battery out |
 
 ### Stage 2: electrical, laser off
@@ -143,7 +144,6 @@ Nobody has to buy anything for these.
 | [#93](https://github.com/mickdarling/technostaff/issues/93) | Photographs of the whole staff and every part, rendered by night | Mick's wish. Only at night, and only while the computer has nothing else to do |
 | [#94](https://github.com/mickdarling/technostaff/issues/94) | The staff's own program in Rust | Mick's decision. Python stays as the model and as the reference that Rust has to agree with. **The first of five crates is [here](../rust/README.md):** what decides whether there may be light. Next: the touch grip |
 | [#95](https://github.com/mickdarling/technostaff/issues/95) | The camera of #89 and the wheel of #91 each redraw the crown's lid | They do not fit together yet: one lid has to hold both |
-| [#96](https://github.com/mickdarling/technostaff/issues/96) | The staff would dim the open crown's picture in an ordinary room | The air round the projector ends at 36 °C, and the program dims from 33 °C. [40 to 76% of the light is left](UNIFIED_FIN_CROWN_THERMAL.md#how-much-light-that-leaves). To be settled before the neck is ordered: ask the projector's maker, measure it, or draw a small fan |
 | [#97](https://github.com/mickdarling/technostaff/issues/97) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring above it with a mirror that looks down | Worked out and drawn in [CAM_CROWN.md](CAM_CROWN.md): light straight up, on the walls up to +24°, and on the floor from 13.5 cm, without bars. The crown grows to 215 mm. Open: whether Mick wants the ring, the staff's own program, a lower hood for the camera of #89, and real slides to measure |
 | [#98](https://github.com/mickdarling/technostaff/issues/98) | A grip with parts to swap, for either hand, and a saddle that carries the staff | Mick's wish, in place of the first layout of #77. To be worked out: where thumb and fingers land, the sockets, and a strap that never traps a hand |
 | [#100](https://github.com/mickdarling/technostaff/issues/100) | The hood of #89's camera is too high for the two crowns that shine straight up | Their mirror runs into it on the way to its parked place. 6 mm lower would do. It does not hold up the first build |

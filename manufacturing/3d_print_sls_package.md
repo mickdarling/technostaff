@@ -1,6 +1,6 @@
 # Printed parts: what to send to a nylon printing service
 
-**Fourteen different parts, seventeen pieces.** Ten of them go to a service as MJF or SLS nylon, and the crown's neck goes there too, in aluminium. The filter holder and the crown's lid are printed at home in black ASA. The camera ring can go either way.
+**Fifteen different parts, nineteen pieces.** Eleven of them go to a service as MJF or SLS nylon, and the crown's neck goes there too, in aluminium. The filter holder and the crown's lid are printed at home in black ASA. The camera ring can go either way.
 
 Every part, with its print position, inserts and reaming: [`print_parts_schedule.csv`](print_parts_schedule.csv) for shaft and bench rig, [`crown_print_schedule.csv`](crown_print_schedule.csv) for the head. Files: [`cad/stl`](../cad/stl), in millimetres, closed bodies, already lying the way they print.
 
@@ -21,7 +21,7 @@ Every part, with its print position, inserts and reaming: [`print_parts_schedule
 
 ## Printing at home instead
 
-The drawings assume this. Material, infill and position are in the schedule, and nozzle settings are in [DRAWINGS.md](../docs/DRAWINGS.md#4-printing). The weights in the parts list are for home printing at the infill given. Solid nylon from a service comes to 17 g less for the ten parts. A nylon camera ring is about 30 g heavier than the ASA one, high up on the staff.
+The drawings assume this. Material, infill and position are in the schedule, and nozzle settings are in [DRAWINGS.md](../docs/DRAWINGS.md#4-printing). The weights in the parts list are for home printing at the infill given. Solid nylon from a service comes to 18 g less for the eleven parts. A nylon camera ring is about 30 g heavier than the ASA one, high up on the staff.
 
 ## Why the filter holder stays at home
 
@@ -46,6 +46,7 @@ It is a safety part: no light may leave it except through the glass. Dyed nylon 
 | Part | Do this |
 |---|---|
 | Crown neck | Bore it true, file the four gaps until a 2.0 mm sheet slides in, tap sixteen M3. Blow all powder out. Matt black paint inside and out, but not on the ledge |
+| Crown vents | Blow every channel free of powder. Hold them against a lamp in the dark: no point of light may come straight through |
 | Crown hub | Ream or bore the bearing seat: 58 +0.05/0. As printed it is out by up to 0.3 |
 | Crown yoke | Rim down to Ø45 g6 for the thin bearing. Ream the small seat to 16 +0.03/0 |
 | Crown mirror tray | Ream the spigot hole to 8 H7. Check the cheeks: parallel within 0.2 |
@@ -55,7 +56,7 @@ It is a safety part: no light may leave it except through the glass. Dyed nylon 
 
 ## The crown that stands still
 
-The head to build. Seven prints, six of plastic and one, the neck, of aluminium. The filter holder is not in it, but the bench rig needs that one. The closed head's seven prints are [not ordered](../procurement/orders/closed_head/README.md).
+The head to build. Eight different prints, seven of plastic and one, the neck, of aluminium. The filter holder is not in it, but the bench rig needs that one. The closed head's seven prints are [not ordered](../procurement/orders/closed_head/README.md).
 
 - **The neck is printed in metal,** because it has to take the projector's heat away ([why](../docs/UNIFIED_FIN_CROWN_THERMAL.md)). Choose 6061 and not AlSi10Mg if the shop has both: it conducts better. Threads are not printed. Tap sixteen M3 by hand, and bore the inside true.
 - **Neck and hub carry the deck.** The hub is nylon and gives a little: [how much](../docs/OPEN_CROWN.md#2-what-a-fin-looks-like). If the deck shakes, have it machined.

@@ -16,6 +16,7 @@ from .holodeck_tables import _table
 from .thermal import PROJECTOR_LIMIT, ROOM
 
 ORDER = ("nylon", "nylon_fan", "metal", "ribs_8", "ribs", "ribs_24")
+DRAWN = (*ORDER, "ribs_fan")
 
 # --- figure ---------------------------------------------------------------------------------------------------
 
@@ -70,8 +71,8 @@ def _side(svg: Svg, cx: float, floor: float, k: float) -> None:
 def draw(r: dict, path: Path) -> None:
     svg = Svg(1000, 530, "Ribs round the neck of the open crown, and what they do for the projector",
               "Left, the crown from the side with ribs that sweep up into its posts. Right, the temperature round the "
-              "projector in a 22 degree room for six necks, against the projector's limit of 35 degrees.")
-    svg.heading("Plastic bakes the projector. An aluminium neck with ribs up to the light brings it near its limit",
+              "projector in a 22 degree room for seven necks, against the projector's limit of 35 degrees.")
+    svg.heading("Plastic bakes the projector. Metal ribs bring it near its limit, and a quiet fan well below",
                 f"Calculated, in still air at {ROOM:.0f} °C, with the projector and its {r['lower_W']:.1f} W of "
                 "neighbours running all the time")
     _side(svg, 180, 448, 1.0)
@@ -82,11 +83,12 @@ def draw(r: dict, path: Path) -> None:
     x = plot.px(PROJECTOR_LIMIT)
     svg.line(x, plot.y - 4, x, plot.y + plot.h, CRITICAL, 1.5, "5 4")
     svg.text(x, plot.y - 10, f"its maker's limit, {PROJECTOR_LIMIT:.0f} °C", 12, INK, "middle", halo=True)
-    for n, key in enumerate(ORDER):
+    for n, key in enumerate(DRAWN):
         neck = r["necks"][key]
-        y = plot.y + 14 + 51 * n
-        svg.text(plot.x - 12, y + 17, neck["name"], 12.5, INK, "end", weight="600" if key == "ribs" else "normal")
-        svg.rect(plot.x, y, plot.px(neck["air_C"]) - plot.x, 24, BLUE if key == "ribs" else PALE, rx=2)
+        y = plot.y + 10 + 44 * n
+        mine = key == "ribs_fan"
+        svg.text(plot.x - 12, y + 17, neck["name"], 12.5, INK, "end", weight="600" if mine else "normal")
+        svg.rect(plot.x, y, plot.px(neck["air_C"]) - plot.x, 24, BLUE if mine else PALE, rx=2)
         end = plot.px(neck["air_C"])
         svg.text((x if x - 24 < end < x else end) + 6, y + 17, f"{neck['air_C']:.0f}", 12.5, INK, halo=True)
     svg.save(path)
@@ -122,8 +124,7 @@ def rooms(r: dict) -> list[str]:
     rows = [[r["necks"][k]["name"], *(f"{r['necks'][k]['by_room'][t]:.0f} °C" for t in ROOMS)]
             for k in ("nylon", "metal", "ribs")]
     for name, key in (("The same ribs, distance sensors on half the time", "rest"),
-                      ("The same ribs, and a fan through two light traps", "both"),
-                      ("All three", "everything")):
+                      ("**The same ribs, and the fan**", "both"), ("All three", "everything")):
         rows.append([name, *(f"{r[key]['by_room'][t]:.0f} °C" for t in ROOMS)])
     return _table(["Air round the projector, in a room at", *(f"{t} °C" for t in ROOMS)], rows)
 
@@ -134,11 +135,27 @@ def light(r: dict) -> list[str]:
         return low if low == high else f"{low.removesuffix('%')} to {high}"
 
     rows = []
-    for key, name in (("ribs", "**Aluminium with 16 ribs**"), ("rest", "Distance sensors on half the time"),
-                      ("both", "A fan through two light traps"), ("everything", "Both")):
+    for key, name in (("ribs", "16 ribs, no fan, or the fan has failed"),
+                      ("rest", "No fan, distance sensors on half the time"), ("both", "**16 ribs and the fan**"),
+                      ("bad", "The same, with every guess about the air on the bad side")):
         of = r["light"][key]
         rows.append([name, *(cell(of["by_room"][t]) for t in ROOMS), f"{of['full_to_C']:.0f} °C"])
     return _table(["Share of the picture's light, in a room at", *(f"{t} °C" for t in ROOMS), "Full light up to"], rows)
+
+
+def fans(r: dict) -> list[str]:
+    rows = [[f"{f['name'].split('-')[0]}{', **chosen**' if k == 'quiet' else ''}", f"{f['l_per_s']:.2f} L/s",
+             f"{f['dBA']:.0f} dB(A)", f"{f['W']:.2f} W", f"{f['air_K']:.0f} K", f"{f['full_to_C']:.0f} °C"]
+            for k, f in r["fans"].items()]
+    return _table(["Fan from Sunon, 30 × 30 × 10 mm, 5 V", "Air through the neck", "Noise at 1 m", "Draws",
+                   "Air round the projector, above the room", "Full light up to"], rows)
+
+
+def blown(r: dict) -> list[str]:
+    rows = [[n["name"], f"{n['air_C']:.0f} °C", f"{n['projector_C']:.0f} °C", f"{n['full_to_C']:.0f} °C"]
+            for n in (r["necks"][k] for k in ("nylon_blown", "metal_fan", "ribs_fan"))]
+    return _table([f"Neck with the fan, in a room at {ROOM:.0f} °C", "Air round the projector", "The projector's metal",
+                   "Full light up to"], rows)
 
 
 def posts(r: dict) -> list[str]:
@@ -166,7 +183,7 @@ def longer(r: dict) -> list[str]:
                    f"Under {heat.GRIP:.0f} °C?"], rows)
 
 
-TABLES = (loads, necks, rooms, light, posts, shaft, longer)
+TABLES = (loads, necks, rooms, light, fans, blown, posts, shaft, longer)
 
 
 def run(out: str, tables: bool = False) -> int:

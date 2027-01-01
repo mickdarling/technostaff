@@ -2,6 +2,7 @@
 //
 // The lens sits beam_cam_offset from the scanner, level with it, and looks up through the lid's
 // second window into the same mirror. z = 0 is the top of the cradle's flange. Print it on its side.
+// It stands beside the fan and goes in after it, so the camera can come out while the fan stays.
 include <lib.scad>
 
 tray_t = 4;
@@ -10,7 +11,7 @@ half = beam_cam_board / 2 + 0.2;
 y0 = -beam_cam_offset - half - 2.3;
 y1 = -beam_cam_offset + half;
 column_x = 15.4;
-column_y = [-29, -8.5];
+column_y = [-29, -15.6];                        // the fan begins at y = -15
 
 module crown_shelf() {
     difference() {
@@ -27,7 +28,7 @@ module crown_shelf() {
         // M2 screws with washers grip the edges of the board, so its hole pattern does not matter.
         for (x = [-half - 0.9, half + 1.2], y = [-7, 5])
             translate([x, -beam_cam_offset + y, tray_z - 1]) hole(1.6, tray_t + 2);
-        for (y = [-24, -13]) translate([24, y, -1]) slot(-0.6, 0.6, 3.4, 8);
+        for (k = [1, 2]) translate([oc_shelf_screw[0], oc_shelf_screw[k], -1]) slot(-0.6, 0.6, 3.4, 8);
     }
 }
 

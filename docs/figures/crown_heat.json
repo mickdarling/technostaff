@@ -20,10 +20,12 @@
       "boards_K": 51.22,
       "sheds_W_per_K": 0.3742,
       "joint_W_per_K": 0.09639,
+      "below_K": 35.97,
       "air_C": 54.97,
       "projector_C": 66.6,
       "wall_C": 44.45,
       "warmest_room_C": -0.4279,
+      "full_to_C": -2.675,
       "by_room": {
         "22": 54.97,
         "25": 57.65,
@@ -40,10 +42,12 @@
       "boards_K": 50.49,
       "sheds_W_per_K": 0.3746,
       "joint_W_per_K": 0.09639,
+      "below_K": 35.24,
       "air_C": 54.05,
       "projector_C": 62.94,
       "wall_C": 46.28,
       "warmest_room_C": 0.7086,
+      "full_to_C": -1.529,
       "by_room": {
         "22": 54.05,
         "25": 56.74,
@@ -60,10 +64,12 @@
       "boards_K": 50.89,
       "sheds_W_per_K": 0.4216,
       "joint_W_per_K": 3.424,
+      "below_K": 35.64,
       "air_C": 42.98,
       "projector_C": 44.83,
       "wall_C": 42.23,
       "warmest_room_C": 13.26,
+      "full_to_C": 11.06,
       "by_room": {
         "22": 42.98,
         "25": 45.72,
@@ -80,10 +86,12 @@
       "boards_K": 46.12,
       "sheds_W_per_K": 0.5831,
       "joint_W_per_K": 3.424,
+      "below_K": 30.87,
       "air_C": 37.74,
       "projector_C": 39.77,
       "wall_C": 36.81,
       "warmest_room_C": 19.05,
+      "full_to_C": 16.9,
       "by_room": {
         "22": 37.74,
         "25": 40.54,
@@ -100,10 +108,12 @@
       "boards_K": 44.43,
       "sheds_W_per_K": 0.6788,
       "joint_W_per_K": 3.424,
+      "below_K": 29.18,
       "air_C": 36.0,
       "projector_C": 38.06,
       "wall_C": 35.06,
       "warmest_room_C": 20.94,
+      "full_to_C": 18.83,
       "by_room": {
         "22": 36.0,
         "25": 38.85,
@@ -120,10 +130,12 @@
       "boards_K": 43.38,
       "sheds_W_per_K": 0.756,
       "joint_W_per_K": 3.424,
+      "below_K": 28.13,
       "air_C": 34.93,
       "projector_C": 36.99,
       "wall_C": 33.96,
       "warmest_room_C": 22.08,
+      "full_to_C": 19.99,
       "by_room": {
         "22": 34.93,
         "25": 37.81,
@@ -140,10 +152,12 @@
       "boards_K": 42.86,
       "sheds_W_per_K": 0.8013,
       "joint_W_per_K": 3.424,
+      "below_K": 27.61,
       "air_C": 34.38,
       "projector_C": 36.46,
       "wall_C": 33.41,
       "warmest_room_C": 22.63,
+      "full_to_C": 20.58,
       "by_room": {
         "22": 34.38,
         "25": 37.31,
@@ -160,14 +174,82 @@
       "boards_K": 47.71,
       "sheds_W_per_K": 0.5271,
       "joint_W_per_K": 3.424,
+      "below_K": 32.46,
       "air_C": 39.25,
       "projector_C": 41.3,
       "wall_C": 38.3,
       "warmest_room_C": 17.45,
+      "full_to_C": 15.32,
       "by_room": {
         "22": 39.25,
         "25": 42.05,
         "28": 44.86
+      }
+    },
+    "ribs_fan": {
+      "name": "16 ribs and the fan",
+      "projector_K": 13.23,
+      "cradle_K": 12.13,
+      "air_K": 6.471,
+      "wall_K": 10.52,
+      "lower_wall_K": 11.19,
+      "boards_K": 30.63,
+      "sheds_W_per_K": 0.6211,
+      "joint_W_per_K": 3.424,
+      "below_K": 10.89,
+      "air_C": 28.47,
+      "projector_C": 35.23,
+      "wall_C": 32.52,
+      "warmest_room_C": 28.62,
+      "full_to_C": 26.59,
+      "by_room": {
+        "22": 28.47,
+        "25": 31.43,
+        "28": 34.38
+      }
+    },
+    "nylon_blown": {
+      "name": "Nylon, and the fan",
+      "projector_K": 29.07,
+      "cradle_K": 27.97,
+      "air_K": 10.77,
+      "wall_K": 12.88,
+      "lower_wall_K": 14.64,
+      "boards_K": 34.26,
+      "sheds_W_per_K": 0.335,
+      "joint_W_per_K": 0.09639,
+      "below_K": 14.83,
+      "air_C": 32.77,
+      "projector_C": 51.07,
+      "wall_C": 34.88,
+      "warmest_room_C": 24.27,
+      "full_to_C": 22.23,
+      "by_room": {
+        "22": 32.77,
+        "25": 35.71,
+        "28": 38.66
+      }
+    },
+    "metal_fan": {
+      "name": "Aluminium, smooth, and the fan",
+      "projector_K": 16.79,
+      "cradle_K": 15.69,
+      "air_K": 8.091,
+      "wall_K": 14.41,
+      "lower_wall_K": 14.62,
+      "boards_K": 33.68,
+      "sheds_W_per_K": 0.3797,
+      "joint_W_per_K": 3.424,
+      "below_K": 13.26,
+      "air_C": 30.09,
+      "projector_C": 38.79,
+      "wall_C": 36.41,
+      "warmest_room_C": 27.0,
+      "full_to_C": 24.96,
+      "by_room": {
+        "22": 30.09,
+        "25": 33.03,
+        "28": 35.97
       }
     }
   },
@@ -176,16 +258,45 @@
     "ribs": 37.37
   },
   "peak_room_C": 19.49,
-  "vented": {
-    "air_K": 6.011,
-    "projector_K": 25.42,
-    "air_C": 28.01
-  },
-  "fan_l_per_s": 0.7,
   "hub": {
     "watts": 2.5,
     "deck_K": 7.859,
     "deck_C": 29.86
+  },
+  "fan": {
+    "l_per_s": 0.2637,
+    "low": 0.1959,
+    "high": 0.3208,
+    "Pa": 7.711,
+    "out_K": 10.89,
+    "white_K": 6.983,
+    "white_metal_K": 14.72
+  },
+  "fans": {
+    "quiet": {
+      "name": "MF30100V3-1000U-A99",
+      "l_per_s": 0.2637,
+      "dBA": 10.2,
+      "W": 0.23,
+      "air_K": 6.471,
+      "full_to_C": 26.59
+    },
+    "middle": {
+      "name": "MF30100V2-1000U-A99",
+      "l_per_s": 0.4365,
+      "dBA": 21.0,
+      "W": 0.4,
+      "air_K": 5.22,
+      "full_to_C": 27.83
+    },
+    "strong": {
+      "name": "MF30100V1-1000U-A99",
+      "l_per_s": 0.4849,
+      "dBA": 23.0,
+      "W": 0.6,
+      "air_K": 5.001,
+      "full_to_C": 28.05
+    }
   },
   "rest": {
     "by_room": {
@@ -197,19 +308,19 @@
   },
   "both": {
     "by_room": {
-      "22": 33.04,
-      "25": 35.93,
-      "28": 38.83
+      "22": 28.47,
+      "25": 31.43,
+      "28": 34.38
     },
-    "warmest_room_C": 24.03
+    "warmest_room_C": 28.62
   },
   "everything": {
     "by_room": {
-      "22": 31.79,
-      "25": 34.69,
-      "28": 37.6
+      "22": 28.04,
+      "25": 31.0,
+      "28": 33.96
     },
-    "warmest_room_C": 25.32
+    "warmest_room_C": 29.06
   },
   "light": {
     "ribs": {
@@ -249,19 +360,19 @@
     "both": {
       "by_room": {
         "22": [
-          0.9927,
-          0.9967
+          0.9999,
+          0.9999
         ],
         "25": [
-          0.4137,
-          0.7371
+          0.9999,
+          0.9999
         ],
         "28": [
-          0.4001,
-          0.4787
+          0.7235,
+          0.823
         ]
       },
-      "full_to_C": 21.96
+      "full_to_C": 26.59
     },
     "everything": {
       "by_room": {
@@ -270,15 +381,32 @@
           0.9999
         ],
         "25": [
-          0.6615,
-          0.8496
+          0.9999,
+          0.9999
         ],
         "28": [
-          0.4001,
-          0.5926
+          0.8086,
+          0.8781
         ]
       },
-      "full_to_C": 23.25
+      "full_to_C": 27.03
+    },
+    "bad": {
+      "by_room": {
+        "22": [
+          0.9999,
+          0.9999
+        ],
+        "25": [
+          0.9999,
+          0.9999
+        ],
+        "28": [
+          0.6635,
+          0.7888
+        ]
+      },
+      "full_to_C": 26.28
     }
   },
   "no_warm_air": 34.71,

@@ -444,7 +444,7 @@ def eyes(rate: float = 120.0) -> dict[str, float]:
 # --- in the hands ---------------------------------------------------------------------------------------------------
 
 FRONT_HAND, REAR_HAND = 1.205, 0.70  # m from the tip: under the grip switch, and near the arming key
-ORDERED = Body(((4.58, 0.99, 0.0),))  # the staff to build, with the open crown on it: ``cad.weights.to_build``
+ORDERED = Body(((4.60, 0.99, 0.0),))  # the staff to build, with the open crown on it: ``cad.weights.to_build``
 
 
 def hold(front: float = FRONT_HAND, rear: float = REAR_HAND, body: Body = ORDERED) -> dict[str, float]:
@@ -614,7 +614,7 @@ def top_stiffness(hollow: bool = True, glued: bool = False, step: int = 15) -> d
 
 
 # The open crown with its metal neck and nylon hub: its slowest sway and its twist. From cad/crown_grip.json.
-TODAY = {"sway_hz": 30.0, "twist_hz": 31.1, "kg": oc.Frame().load}
+TODAY = {"sway_hz": 29.9, "twist_hz": 31.0, "kg": oc.Frame().load}
 
 
 def shakes(carried: float) -> dict[str, float]:

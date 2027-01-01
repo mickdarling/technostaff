@@ -33,6 +33,7 @@ rib_out = oc_across / 2;                // flush with the posts
 rib_low = 32;                           // above the distance sensors' view
 rib_knee = top - (rib_out - outer);     // deepest here. Above, they slope down from the rim at 45 degrees
 rib_swell = 1.5;
+vent_head = sqrt(pow(outer - thin, 2) - pow(oc_vent_screw[0], 2));  // where the heads of the vents' screws lie
 
 function rib_edge(z) = z > rib_knee ? outer + top - z
     : outer + (rib_out - outer) * pow((z - rib_low) / (rib_knee - rib_low), rib_swell);
@@ -105,6 +106,13 @@ module crown_neck() {
         for (a = flange_bolt_a) rotate(a) translate([flange_bolt_r, 0, ledge - 8]) hole(tap, 9);
         // The lid's four screws, from the side.
         for (a = [0:90:270]) rotate(a) translate([outer, 0, lid_screw]) rotate([0, 90, 0]) countersunk(2.7, 5, 8);
+        // Two windows for the air, each in two halves beside a rib, and a screw above and below for the vent behind it.
+        for (k = [0, 1]) rotate(180 * k) translate([0, 0, oc_vent_z[k]]) {
+            for (y = [oc_vent_y[0], -oc_vent_y[1]]) translate([bore - 8, y, -oc_vent_h / 2])
+                cube([outer - bore + 9, oc_vent_y[1] - oc_vent_y[0], oc_vent_h]);
+            for (s = [-1, 1]) translate([vent_head, s * oc_vent_screw[0], s * oc_vent_screw[1]]) rotate([0, 90, 0])
+                countersunk(2.7, 5, 8);
+        }
         for (a = [22.5:45:337.5]) rotate(a) translate([body_ir - 1, 0, tof_z - pan_z]) rotate([0, 90, 0])
             cylinder(h = body_wall + 2, d1 = 6, d2 = 15, $fn = fn_hole);
     }

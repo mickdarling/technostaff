@@ -613,16 +613,16 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | --- | ---: | ---: |
 | [Machine shop, by quote](../procurement/orders/wave2/machine-shop-by-quote.md) | 9 | 1,155 |
 | [DragonPlate](../procurement/orders/wave2/dragonplate.md) | 3 | 653 |
-| [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 11 | 362 |
-| [McMaster-Carr](../procurement/orders/wave2/mcmaster-carr.md) | 25 | 190 |
+| [JLC3DP](../procurement/orders/wave2/jlc3dp.md) | 12 | 370 |
+| [McMaster-Carr](../procurement/orders/wave2/mcmaster-carr.md) | 26 | 198 |
 | [SendCutSend](../procurement/orders/wave2/sendcutsend.md) | 3 | 135 |
 | [OSH Cut](../procurement/orders/wave2/osh-cut.md) | 1 | 95 |
-| [Amazon](../procurement/orders/wave2/amazon.md) | 8 | 80 |
+| [Amazon](../procurement/orders/wave2/amazon.md) | 9 | 85 |
 | [Ellsworth Adhesives](../procurement/orders/wave2/ellsworth-adhesives.md) | 1 | 60 |
+| [DigiKey](../procurement/orders/wave2/digikey.md) | 4 | 55 |
 | [Zoro](../procurement/orders/wave2/zoro.md) | 4 | 53 |
 | [First Surface Mirror](../procurement/orders/wave2/first-surface-mirror.md) | 1 | 45 |
 | [Thorlabs](../procurement/orders/wave2/thorlabs.md) | 1 | 37 |
-| [DigiKey](../procurement/orders/wave2/digikey.md) | 3 | 37 |
 | [TestEquity](../procurement/orders/wave2/testequity.md) | 1 | 33 |
 | [Aircraft Spruce](../procurement/orders/wave2/aircraft-spruce.md) | 2 | 21 |
 | [Target](../procurement/orders/wave2/target.md) | 1 | 19 |
@@ -632,7 +632,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [CDW](../procurement/orders/wave2/cdw.md) | 1 | 10 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
 | [Waveshare](../procurement/orders/wave2/waveshare.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 43 | 657 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 43 | 658 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -650,8 +650,8 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,720** |
-| **With 20% contingency** |  | **6,860** |
+| **Total** |  | **5,760** |
+| **With 20% contingency** |  | **6,910** |
 <!-- end -->
 
 On the plain aluminium shaft it would cost about $1,400 less. On its legs, the ferrule and dock in place of the foot add $380.

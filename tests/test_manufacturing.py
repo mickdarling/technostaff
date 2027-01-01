@@ -36,7 +36,7 @@ PRINTS = (HERE / "3d_print_sls_package.md").read_text(encoding="utf-8")
 OPTICS = (HERE / "optics_and_filter_spec.md").read_text(encoding="utf-8")
 MANUAL = (ROOT / "docs" / "BUILD_AND_COMMISSIONING_MANUAL.md").read_text(encoding="utf-8")
 WORDS = {n: w for n, w in enumerate("none one two three four five six seven eight nine ten eleven twelve thirteen "
-                                    "fourteen fifteen sixteen seventeen eighteen".split())}
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
 
 
 # --- schedules ----------------------------------------------------------------------------------------------
@@ -192,7 +192,8 @@ def test_the_crown_is_made_as_it_is_drawn():
         sheet, _, height = fin.features
         assert sheet.high < MANIFEST[fin.part]["size_mm"][2] + 0.1  # what the ears of the neck leave room for
         assert height.nominal == pytest.approx(d["tilt_z"] + d["oc_floor"] - d["oc_foot_z"])
-    assert "Seven prints, six of plastic" in PRINTS and len(CROWN_PRINTED) == 7 and len(SHAFT_PRINTED) == 7
+    assert "Eight different prints, seven of plastic" in PRINTS
+    assert len(CROWN_PRINTED) == 8 and len(SHAFT_PRINTED) == 7
 
 
 def test_holes_in_the_tube_are_where_the_parts_are():

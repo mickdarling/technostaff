@@ -97,7 +97,8 @@ def _crown_heights() -> dict[str, float]:
     head = d["deck_z"] - d["base_t"] - 3 - d["head_board"][2]
     return heights("spine") | {
         "ring_top": d["tube_top_z"] + 45, "head": head + 20, "head_low": head + 2, "filter": d["tilt_z"] + d["oc_rim"] + 6,
-        "cover": d["tilt_z"] + d["oc_rim"] - 11, "drum": drum + 5, "pan": drum - 20, "deck": d["oc_deck_z"] + d["oc_deck_t"] + 6}
+        "cover": d["tilt_z"] + d["oc_rim"] - 11, "drum": drum + 5, "pan": drum - 20, "deck": d["oc_deck_z"] + d["oc_deck_t"] + 6,
+        "neck_fan": d["pan_z"] + d["oc_vent_z"][0]}
 
 
 def _w(nets: str, gauge: int) -> tuple[tuple[str, int], ...]:
@@ -273,6 +274,9 @@ CROWN_CABLES: list[Cable] = [c for c in CABLES if c.id not in _R and c.id != "W2
     replace(_R["W24"], name="Deck camera", a=E("crown.J3", "gh", "drum"), b=E("beam_camera.X1", "camera plug", "deck"), slack=130,
             strain="through a slot in the deck; tie to the camera's post",
             note="the camera that stands beside the projector in today's head"),
+    Cable("W52", "Fan in the neck", E("head.J10", "gh", "head"), E("crown_fan.X1", "solder", "neck_fan"), _w("FAN_5V GND", 28),
+          70, group="head", strain="down through the cradle's front opening, with black foam round it",
+          note="the fan's own leads are long enough: put the plug on them. Red is plus"),
 ]
 CROWN_BY_ID = {c.id: c for c in CROWN_CABLES}
 CROWN_CHANGED = [c for c in CROWN_CABLES if BY_ID.get(c.id) != c]

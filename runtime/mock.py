@@ -234,8 +234,9 @@ class MockStaff:
         b = self.board
         if b.head_c is not None:
             # The open crown's ribbed neck, from sim/thermal_fin_crown.py: with a picture, with a black one, and with
-            # the distance sensors alone.
-            goal = self.room_c + (14.0 if b.light else 10.0 if b.laser_v > 5 else 6.0)
+            # the distance sensors alone. Its fan runs from the laser's supply.
+            light, black = (14.0, 10.1) if b.fan_stuck else (6.5, 5.0)
+            goal = self.room_c + (light if b.light else black if b.laser_v > 5 else 6.0)
             b.head_c += dt * (goal - b.head_c) / 240
         full = 144.0 * 0.85
         self._pack_wh = min(full, self._pack_wh - dt / 3600 * b.pack_v * b.pack_a)

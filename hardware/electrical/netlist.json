@@ -1181,6 +1181,26 @@
       "2": "GND"
      },
      "why": "beside U1"
+    },
+    "J10": {
+     "part": "gh_hdr_4",
+     "value": "FAN",
+     "pins": {
+      "1": "FAN_5V",
+      "2": "GND",
+      "3": "NC",
+      "4": "NC"
+     },
+     "why": "only the open crown has one. It runs while the laser has its supply"
+    },
+    "D3": {
+     "part": "schottky_40",
+     "value": "SS14",
+     "pins": {
+      "A": "L5V",
+      "K": "FAN_5V"
+     },
+     "why": "one way only: a fan that still turns after a stop cannot feed the projector"
     }
    }
   },
@@ -2851,6 +2871,10 @@
    "interlock.J5.4",
    "estop.X1.22"
   ],
+  "FAN_5V": [
+   "head.J10.1",
+   "head.D3.K"
+  ],
   "FAN_PWM": [
    "computer.X1.FAN_N",
    "fan.X1.N"
@@ -2969,6 +2993,7 @@
    "head.J9.4",
    "head.TH1.2",
    "head.C4.2",
+   "head.J10.2",
    "ring.J1.1",
    "ring.J1.2",
    "ring.J1.3",
@@ -3116,6 +3141,7 @@
    "head.R1.1",
    "head.J2.1",
    "head.J2.2",
+   "head.D3.A",
    "projector.X1.VBUS",
    "projector.X1.VBUS2"
   ],

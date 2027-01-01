@@ -73,6 +73,7 @@ class Board:
     falling: bool = False
     battery_c: float | None = 24.0
     head_c: float | None = 26.0
+    fan_stuck: bool = False  # the open crown's fan, which cools the projector
     open_volts: float = 15.4  # of the battery, without load
     other_amps: float = 1.0  # everything except the laser
     dock_volts: float = 0.0  # on the ferrule's contacts

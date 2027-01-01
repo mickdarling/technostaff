@@ -11,12 +11,13 @@
 - **No spot is always dark.** Turn the mirror a few degrees and the bar moves away from the spot.
 - **The real price is the picture's shape.** With the projector still, the picture rolls over as the mirror turns. In front and behind, the widest upright picture is 39°, as with the closed head. On the side walls it is 23°: 1.2 m wide at 3 m and not 2.1 m. Turning the staff a quarter in its dock swaps the walls.
 - **The deck is steady enough for cameras.** With 300 g of sensors on it, its slowest shake is at about 29 Hz, with the give of neck and hub counted. The staff itself rings at about 8 Hz.
-- **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,514 g and the closed one 1,287 g, for $763 against $552. Only 161 g turn, not 949 g.
-- **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C. That is still too warm for a full picture: after an hour or two the staff dims it to 40 to 76% of its light, unless a small fan helps ([the heat of the crown](UNIFIED_FIN_CROWN_THERMAL.md#how-much-light-that-leaves), [#96](https://github.com/mickdarling/technostaff/issues/96)).
+- **It is heavier and dearer, because its neck has to cool the projector.** The new head weighs 1,532 g and the closed one 1,287 g, for $793 against $552. Only 161 g turn, not 949 g.
+- **The neck is aluminium with ribs, and the ribs run up into the posts.** In a closed plastic neck the projector would stand in air of about 55 °C, and its maker allows 35 °C. With the ribs it is 36 °C in a room at 22 °C.
+- **A quiet fan in the neck does the rest.** It brings that air to 28 °C, and the picture keeps all its light in any room up to 27 °C. The air goes in and out through two bent vents that let almost no light out ([the fan](UNIFIED_FIN_CROWN_THERMAL.md#the-fan)).
 
 **What I would do.** Build it as you described. Keep the projector on a round flange, so that a small motor can turn it later. That would give back the wide picture everywhere, and the crown would still stand still ([section 3](#3-the-picture-rolls)).
 
-> **Status:** twelve parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
+> **Status:** thirteen parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
 
 [![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
 
@@ -122,7 +123,7 @@ Both for a fin 40° beside the beam, where the bar is widest, and a wall 3 m off
 | Rigid, as in the table above | 38 | 80 |
 | Aluminium neck, nylon hub, fins of 2 mm | 31 | 30 |
 | The same, as ordered, fins of 1.88 mm | 29 | 30 |
-| Both of aluminium | 38 | 60 |
+| Both of aluminium | 38 | 59 |
 
 - **A nylon hub will do.** The slowest shake falls to 29 Hz, and it is a twist. That is still nearly four times the 7.6 Hz of the staff itself. Leaning the staff by 12° tips the mirror by 0.01 mrad: less than a tenth of a millimetre on a wall 3 m away.
 - **If pictures from the deck shake all the same,** aluminium for the hub too gives 38 Hz.
@@ -226,22 +227,24 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`. In these pictures the neck is still the first one, of plastic and without ribs. New ones are for a quiet night: [issue #93](https://github.com/mickdarling/technostaff/issues/93).
 
-Twelve new parts and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
+Thirteen new parts, a fan and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
 
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Open crown**, nothing on its deck | 1,514 | 4.58 | 0.99 | 5 | 1.55 | 5,746 |
-| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,535 |
+| **Open crown**, nothing on its deck | 1,532 | 4.60 | 0.99 | 5 | 1.55 | 5,777 |
+| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,536 |
 <!-- end -->
 
 <!-- table: crown parts -->
 | Item | Qty | Source | $ each | g each | Size, mm | Notes |
 | --- | ---: | --- | ---: | ---: | --- | --- |
-| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 240.00 ᵉ | 512.3 | 150 x 150 x 158 | Aluminium 6061, printed in metal. The projector stands inside, sixteen places for ribs outside. The price is a guess: ask for a quote |
+| Neck | 1 | [JLC3DP](https://jlc3dp.com/) | 240.00 ᵉ | 504.8 | 150 x 150 x 158 | Aluminium 6061, printed in metal. The projector stands inside, sixteen places for ribs and two windows for air outside. The price is a guess: ask for a quote |
 | Lid with the filter's seat | 1 | Printed at home | 0.00 ᵉ | 32.2 | 84 x 84 x 22 | Black ASA from the filament already on the list. Must not leak light |
 | Projector cradle on a round flange | 1 | Machine shop, by quote | 150.00 ᵉ | 94.4 | 75.4 x 75.4 x 59 | Also the projector's heat path |
-| Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 4.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
+| Shelf for the beam camera | 1 | [JLC3DP](https://jlc3dp.com/) | 3.00 ᵉ | 3.4 | 25.6 x 28.5 x 43.4 | Leave it out with the camera |
+| Vent that lets air through and no light | 2 | [JLC3DP](https://jlc3dp.com/) | 4.00 ᵉ | 7.4 | 40.4 x 31 x 12.2 | Two alike, in the neck's wall: one in front, one low at the back |
+| Quiet 30 mm fan, 2.5 CFM, 10 dBA | 1 | [DigiKey](https://www.digikey.com/en/products/detail/sunon-fans/MF30100V3-1000U-A99/20195663) | 9.00 ᵉ | 7.8 | 30 x 30 x 10 | On the front vent: sends room air past the projector. The same type as in the shaft |
 | Fin, 2 mm stainless, hollow where light passes | 3 | SendCutSend | 9.00 ᵉ | 45.4 | 31.5 x 222.5 x 2 | Laser cut, 1.88 mm at this shop. Round the long edges, countersink two holes and paint it black at home. Order five: they bend first |
 | Fin for the cables, 2 mm stainless | 1 | SendCutSend | 9.00 ᵉ | 59.4 | 31.5 x 222.5 x 2 | The one behind the mirror's stop. Laser cut with the others, and one spare |
 | Hub, a shallow drum | 1 | [JLC3DP](https://jlc3dp.com/) | 38.00 ᵉ | 100.6 | 150 x 150 x 45.5 | Holds pan motor, thin bearing and both motor drivers |
@@ -252,8 +255,8 @@ Twelve new parts and a small circuit board take the place of eleven. Projector, 
 | First-surface mirror, 80 x 60 x 3, corners cut 14 x 45 deg | 1 | [First Surface Mirror](https://www.firstsurfacemirror.com/glass-first-surface-mirror/) | 45.00 ᵉ | 33.2 | 80 x 60 x 3 | Cut within 1.6 mm. Ask whether they cut corners, and how flat 3 mm glass is. Seam the edges |
 | Board in the hub, 38 x 26 mm | 1 | [JLCPCB](https://jlcpcb.com/) | 70.00 ᵉ | 5 | 38 x 26 x 6 | Joins ribbon W to both motor drivers, a USB camera and a serial port. Files in hardware/pcb/crown |
 | 6 ft HDMI cable, short ribbon, one camera cable | 1 | several | 15.89 ᵉ | 24 | several | The ribbon up the fin is one of today's. The camera cable is only for a second camera on the deck |
-| Matt black film, cover glass, pins, a magnet and four packs of screws | 1 | several | 60.00 ᵉ | 19.75 | — |  |
-| **Total** |  |  | **754** | **1,226** |  |  |
+| Matt black film, foam, cover glass, pins, a magnet and five packs of screws | 1 | several | 73.00 ᵉ | 23.75 | — |  |
+| **Total** |  |  | **784** | **1,244** |  |  |
 <!-- end -->
 
 ᵉ marks an estimate. Cameras for the deck are not in these figures. The drawings are in [DRAWINGS.md, group j](DRAWINGS.md#j-open-crown).
@@ -264,20 +267,23 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 | Step | Joint | Screw | Qty | Into |
 |---:|---|---|---:|---|
 | 1 | Crown neck and camera core to the camera ring | M3 × 16 countersunk | 4 | heat-set insert |
-| 2 | Clamp bars over the projector | M2.5 × 10 pan head | 4 | tapped 6061 |
-| 3 | Camera shelf to the cradle | M3 × 8 socket head, washer | 2 | tapped 6061 |
-| 4 | Head board's brackets to the cradle, from below | M3 × 6 pan head | 2 | tapped 6061 |
-| 5 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | tapped 6061 |
-| 6 | Lid to the neck | M2.5 × 8 self-tapping, countersunk | 4 | plastic |
-| 7 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | tapped 6061 |
-| 8 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | tapped 6061 |
-| 9 | Pan motor to the hub | M3 × 8 pan head | 4 | motor |
-| 10 | Crown board to the hub's two posts | M2 × 6 self-tapping | 2 | plastic |
-| 11 | Yoke to the pan motor's rotor | M2.5 × 8 socket head | 4 | motor |
-| 12 | Tilt motor to the yoke | M3 × 6 pan head | 4 | motor |
-| 13 | Fins to the hub, through its wall | M3 × 8 countersunk | 4 | heat-set insert |
-| 14 | Deck to the hub | M3 × 8 countersunk | 4 | heat-set insert |
-| 15 | Camera posts to the deck | M3 × 6 pan head, washer | 4 | tapped 6061 |
+| 2 | Fan to the front vent, blowing away from it | M2.5 × 16 self-tapping, pan head | 3 | plastic |
+| 3 | Rear vent to the neck, from outside | M2.5 × 8 self-tapping, countersunk | 2 | plastic |
+| 4 | Clamp bars over the projector | M2.5 × 10 pan head | 4 | tapped 6061 |
+| 5 | Head board's brackets to the cradle, from below | M3 × 6 pan head | 2 | tapped 6061 |
+| 6 | Cradle to the neck's ledge | M3 × 10 countersunk | 4 | tapped 6061 |
+| 7 | Front vent and fan to the neck, from outside | M2.5 × 8 self-tapping, countersunk | 2 | plastic |
+| 8 | Camera shelf to the cradle | M3 × 8 socket head | 2 | tapped 6061 |
+| 9 | Lid to the neck | M2.5 × 8 self-tapping, countersunk | 4 | plastic |
+| 10 | Fins to the neck, through both ears | M3 × 16 pan head | 8 | tapped 6061 |
+| 11 | Fins to the tall ears, under the cable | M3 × 8 countersunk | 4 | tapped 6061 |
+| 12 | Pan motor to the hub | M3 × 8 pan head | 4 | motor |
+| 13 | Crown board to the hub's two posts | M2 × 6 self-tapping | 2 | plastic |
+| 14 | Yoke to the pan motor's rotor | M2.5 × 8 socket head | 4 | motor |
+| 15 | Tilt motor to the yoke | M3 × 6 pan head | 4 | motor |
+| 16 | Fins to the hub, through its wall | M3 × 8 countersunk | 4 | heat-set insert |
+| 17 | Deck to the hub | M3 × 8 countersunk | 4 | heat-set insert |
+| 18 | Camera posts to the deck | M3 × 6 pan head, washer | 4 | tapped 6061 |
 <!-- end -->
 
 - **Nothing collides:** every pair of parts was tried, with the mirror at five tilts and six turns.
@@ -290,14 +296,14 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 **It is on the order sheets,** in waves 2 and 3 of the [playbook](../procurement/ORDERING_PLAYBOOK.md). What the closed head would need instead is on [a page of its own](../procurement/orders/closed_head/README.md). The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins their files for the laser cutter: [three hollow](../cad/dxf/crown_fin.dxf), [one straight](../cad/dxf/crown_cable_fin.dxf).
 
-**The bench rig comes first all the same.** It tests the projector, its filter, the motors and the laser cut-off. The shaft and everything in it are the same for both heads. Of the 50 cables 13 differ, all above the camera collar.
+**The bench rig comes first all the same.** It tests the projector, its filter, the motors and the laser cut-off. The shaft and everything in it are the same for both heads. Of the 51 cables 14 differ, all above the camera collar.
 
 Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place of its head this one:
 
 1. **Before the neck is ordered:** two hours with the projector on its cradle, and a free quote for the metal ([the heat page](UNIFIED_FIN_CROWN_THERMAL.md#9-measure-this-first)). **Before the nylon is ordered:** measure the bolt circles of both motors. Look into the pan motor. Its hole has to be open from end to end, 5 mm or more.
 2. **Lid switches, on the table.** Hold both to the wall of the neck, 5 mm below the magnet. Lid down: both closed. Lid raised on 6 mm spacers: both open. If not, slide them up or down between 3 and 7 mm. Only then glue switches and magnet.
 3. **Cradle.** Projector, clamp bars and video board as in the [manual's head](BUILD_AND_COMMISSIONING_MANUAL.md). The head board hangs below the flange on its two brackets. Three of its sockets stay empty: J4, J5 and J20. Feed the small plug of the video cable down through the cradle.
-4. **Neck.** Bore it true, file the four gaps until a fin slides in, tap sixteen M3, blow all powder out and paint it matt black inside and out. Keep paint off the ledge: there the cradle hands over its heat, through a thin coat of thermal paste. Then ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Then neck, cradle and lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
+4. **Neck.** Bore it true, file the four gaps until a fin slides in, tap sixteen M3, blow all powder out and paint it matt black inside and out. Keep paint off the ledge: there the cradle hands over its heat, through a thin coat of thermal paste. Then ribbon S, violet ends, from the ring board up to the head board. Lay the spare 0.7 m of video cable in the neck, as four turns 60 mm across. Rear vent first, then the cradle. Lower the front vent with its fan beside the projector, 4 mm off the wall, and press it outward into its window. Black silicone goes round the edge of both, and black foam round the wires in the cradle's front opening: without it the air passes the projector by. The fan plugs into J10 on the head board. Then the camera's shelf and the lid. The lid's wires have a loop of 120 mm, so that it can lie beside the neck.
 5. **Fins.** Paint the three hollow ones first, but not where the ears hold them. Ribbon W, yellow ends, comes out of the slit at the rear right and lies flat on the fin that is not hollow. Black film over both its faces.
 6. **Hub, on the table.** Pan motor, thin bearing, both drivers and the crown board. Then the yoke with the tilt motor. Turn the yoke half way between its two stops: the mirror then faces the front left fin. Now its eight wires go up through the pan motor, tied above and below it with 5 mm to spare.
 7. **Join.** Hub on the fins, ribbon W into the crown board, then mirror and deck.
@@ -309,9 +315,9 @@ Then try these, together with the manual's own tests:
 | C1 | Turn the mirror by hand from stop to stop, ten times. Look at the wires in the motor and at the gap to each fin | It stops on both sides of the rear right fin. Nothing catches, and 2 mm of air at every fin |
 | C2 | Armed, with a resistor in the projector's place: lift the lid slowly, with a ruler beside it | Off before the lid has risen 7 mm |
 | C3 | Pull ribbon W while armed | The motors stop. The supply on the resistor does not change |
-| C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else |
+| C4 | Dark room, a bright lamp in the neck, lid on | Light comes out of the filter, and nowhere else. After ten minutes in the dark you may just see the slots of the vents, never a bright point in them |
 | C5 | Both motors at full speed for ten minutes | Ribbon W is no more than hand-warm |
-| C6 | White picture, lid on, two hours in still air, the projector on a bench supply. One thermocouple on its metal, one in the air beside it | The air is no more than 15 K above the room, the metal no more than 18 K |
+| C6 | White picture, lid on, two hours in still air, the projector on a bench supply. One thermocouple on its metal, one in the air beside it | The air is no more than 10 K above the room, the metal no more than 18 K. Calculated: 7 and 15. Then the same with the fan unplugged: 15 and 18 |
 
 **The crown board can be made.** Its [files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) agree with the wiring, by a program that reads them back. Have somebody look at them before you order.
 

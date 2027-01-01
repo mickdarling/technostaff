@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<title>Ribs round the neck of the open crown, and what they do for the projector</title><desc>Left, the crown from the side with ribs that sweep up into its posts. Right, the temperature round the projector in a 22 degree room for six necks, against the projector&#x27;s limit of 35 degrees.</desc>
+<title>Ribs round the neck of the open crown, and what they do for the projector</title><desc>Left, the crown from the side with ribs that sweep up into its posts. Right, the temperature round the projector in a 22 degree room for seven necks, against the projector&#x27;s limit of 35 degrees.</desc>
 <rect width="1000" height="530" fill="#ffffff"/>
-<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Plastic bakes the projector. An aluminium neck with ribs up to the light brings it near its limit</text>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Plastic bakes the projector. Metal ribs bring it near its limit, and a quiet fan well below</text>
 <text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Calculated, in still air at 22 °C, with the projector and its 3.0 W of neighbours running all the time</text>
 <path d="M30.0 160.8L160.0 230.8L200.0 230.8L330.0 160.8L330.0 280.8L210.0 280.8L150.0 280.8L30.0 280.8Z" fill="#b6d5f8" stroke="none" stroke-width="2.0" stroke-linejoin="round" opacity="0.45"/>
 <path d="M142.0 508.0L218.0 508.0L218.0 448.0L142.0 448.0Z" fill="#f3f3f3" stroke="#9a9a9a" stroke-width="1.2" stroke-linejoin="round" opacity="1.0"/>
@@ -38,22 +38,25 @@
 <text x="825.0" y="486.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">°C</text>
 <line x1="777.8" y1="124.0" x2="777.8" y2="448.0" stroke="#dc3c3d" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
 <text x="777.8" y="118.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">its maker&#x27;s limit, 35 °C</text>
-<text x="678.0" y="159.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Nylon, as first drawn</text>
-<rect x="690.0" y="142.0" width="222.5" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="918.5" y="159.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">55</text>
-<text x="678.0" y="210.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Nylon, and a fan inside</text>
-<rect x="690.0" y="193.0" width="216.3" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="912.3" y="210.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">54</text>
-<text x="678.0" y="261.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium, smooth</text>
-<rect x="690.0" y="244.0" width="141.6" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="837.6" y="261.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">43</text>
-<text x="678.0" y="312.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium with 8 ribs</text>
-<rect x="690.0" y="295.0" width="106.2" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="802.2" y="312.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">38</text>
-<text x="678.0" y="363.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="600">Aluminium with 16 ribs</text>
-<rect x="690.0" y="346.0" width="94.5" height="24.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="790.5" y="363.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">36</text>
-<text x="678.0" y="414.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium with 24 ribs</text>
-<rect x="690.0" y="397.0" width="87.3" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="783.8" y="414.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">35</text>
+<text x="678.0" y="155.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Nylon, as first drawn</text>
+<rect x="690.0" y="138.0" width="222.5" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="918.5" y="155.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">55</text>
+<text x="678.0" y="199.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Nylon, and a fan inside</text>
+<rect x="690.0" y="182.0" width="216.3" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="912.3" y="199.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">54</text>
+<text x="678.0" y="243.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium, smooth</text>
+<rect x="690.0" y="226.0" width="141.6" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="837.6" y="243.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">43</text>
+<text x="678.0" y="287.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium with 8 ribs</text>
+<rect x="690.0" y="270.0" width="106.2" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="802.2" y="287.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">38</text>
+<text x="678.0" y="331.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium with 16 ribs</text>
+<rect x="690.0" y="314.0" width="94.5" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="790.5" y="331.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">36</text>
+<text x="678.0" y="375.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal">Aluminium with 24 ribs</text>
+<rect x="690.0" y="358.0" width="87.3" height="24.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="783.8" y="375.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">35</text>
+<text x="678.0" y="419.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="600">16 ribs and the fan</text>
+<rect x="690.0" y="402.0" width="43.7" height="24.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="739.7" y="419.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">28</text>
 </svg>

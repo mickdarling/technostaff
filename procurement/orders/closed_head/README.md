@@ -2,7 +2,7 @@
 
 **The waves buy the [open crown](../../../docs/OPEN_CROWN.md).** That is Mick's choice of 2027-01-01. The closed head, where projector, mirror and shroud turn together, stays in this project for comparison. Its parts are still drawn and tested. **Order one head, not both.**
 
-Whoever wants it all the same buys these 15 lines for $574.92, and leaves out the crown's 25, $786.78.
+Whoever wants it all the same buys these 15 lines for $574.92, and leaves out the crown's 29, $825.78.
 
 ## Buy
 
@@ -38,6 +38,8 @@ Whoever wants it all the same buys these 15 lines for $574.92, and leaves out th
 | Crown yoke, nylon PA12, MJF, dyed black | [JLC3DP](../wave2/jlc3dp.md) | 2 | 12.00 |
 | Crown mirror tray, nylon PA12, MJF, dyed black | [JLC3DP](../wave2/jlc3dp.md) | 2 | 8.00 |
 | Crown camera shelf, nylon PA12, MJF, dyed black | [JLC3DP](../wave2/jlc3dp.md) | 2 | 3.00 |
+| Crown vent, nylon PA12, MJF, dyed black | [JLC3DP](../wave2/jlc3dp.md) | 2 | 8.00 |
+| Quiet 30 mm fan, 5 V, for the neck | [DigiKey](../wave2/digikey.md) | 2 | 18.00 |
 | Deck camera post, nylon PA12, MJF, dyed black | [JLC3DP](../wave2/jlc3dp.md) | 2 | 6.00 |
 | Crown lid with the filter's seat, ASA, printed at home | [Printed at home](../wave2/printed-at-home.md) | 2 | 0.00 |
 | Crown board, 38 x 26, 2 layers, five bare, two of them with all parts fitted | [JLCPCB](../wave3/jlcpcb.md) | 3 | 70.00 |
@@ -53,8 +55,10 @@ Whoever wants it all the same buys these 15 lines for $574.92, and leaves out th
 | M3 x 16 pan head screw, 18-8 stainless, pack of 100 | [McMaster-Carr](../wave2/mcmaster-carr.md) | 2 | 6.00 |
 | M2.5 x 8 socket head screw, 18-8 stainless, pack of 100 | [McMaster-Carr](../wave2/mcmaster-carr.md) | 2 | 9.00 |
 | M2.5 x 8 self-tapping countersunk screw for plastic, 18-8 stainless, pack of 100 | [McMaster-Carr](../wave2/mcmaster-carr.md) | 2 | 9.00 |
+| M2.5 x 16 self-tapping screw for plastic, pan head, 18-8 stainless, pack of 25 | [McMaster-Carr](../wave2/mcmaster-carr.md) | 2 | 8.00 |
+| Black foam, soft, 10 mm, one small sheet | [Amazon](../wave2/amazon.md) | 2 | 5.00 |
 | M2 x 6 self-tapping screw, pan head, 18-8 stainless, pack of 25 | [McMaster-Carr](../wave2/mcmaster-carr.md) | 2 | 8.00 |
-| **Sum** |  |  | **786.78** |
+| **Sum** |  |  | **825.78** |
 
 The flat ribbons of wave 1 serve both heads. Three are ordered: the crown uses one, and this head two. Its cables are in the [first cut list](../../../hardware/electrical/harness_cutlist.csv).
 

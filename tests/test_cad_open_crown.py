@@ -215,11 +215,11 @@ def test_ready_made_cables_are_long_enough():
 def test_page_quotes_weight_and_price():
     grams = [1e3 * weights.above_the_collar(p) for p in (weights.closed_head(), weights.to_build())]
     ours, theirs = weights.crown_prices()
-    assert 200 < grams[1] - grams[0] < 250 and 200 < ours - theirs < 230  # the metal neck, nearly all of it
+    assert 200 < grams[1] - grams[0] < 250 and 200 < ours - theirs < 250  # the metal neck, nearly all of it
     assert f"weighs {grams[1]:,.0f} g and the closed one {grams[0]:,.0f} g" in PAGE
     assert f"${ours:.0f} against ${theirs:.0f}" in PAGE
     made = [p for p in PARTS if p.option == "crown"]
-    assert len(made) == 11 and {p.group for p in made} == {"j"}
+    assert len(made) == 12 and {p.group for p in made} == {"j"}
 
 
 def test_nobody_can_wind_the_wires_up():

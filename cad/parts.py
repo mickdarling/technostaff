@@ -818,15 +818,37 @@ def _crown_neck(p):
             Dim("right", (0, -low + 0.6, 0), (0, low - 0.6, 0), "h", "bottom", "Ø{}"),
             Hole("right", (out, 0, p.lid_screw), 5.0, (34, 16), "4 × Ø2.7, countersunk, lid"),
             Note("right", at(low, 22.5, p.tof_z - p.pan_z - 7), (40, -10), "8 cones Ø6 to Ø15, distance sensors"),
+            Note("right", (p.vent_head, p.oc_vent_y[1], p.oc_vent_z[0] - 8), (40, -6),
+                 "air: 2 × 12.2 × 30, and low behind"),
         ),
         notes=(f"Four pairs of ears at 45°, {p.ear:g} wide, {p.ear_t:g} thick, {2 * p.gap:g} apart, {2 * ear:g} "
                "across: the tall one has three M3 threads, the low one two Ø3.4 holes.",
                f"These are {p.fin_screws[0]:g}, {p.fin_screws[1]:g} and {p.fin_screws[2]:g} above the fin's lowest "
                f"corner. Wall {p.thin:g} between the ears. Holes Ø7.4 through the ribs let a screwdriver pass.",
-               f"{p.ribs:g} places for ribs, {p.rib_t:g} thick, every {360 / p.ribs:g}°. At 45° and every 90° from "
-               "there stands a post, and the rib ends below it.",
+               f"{p.ribs:g} places for ribs, {p.rib_t:g} thick, every {360 / p.ribs:g}°: four are posts'. Windows for "
+               f"air at 0° and 180°, their middles {p.oc_vent_z[0]:g} and {p.oc_vent_z[1]:g} up.",
                "Printed in 6061. Bore the inside, file the gaps until a 2.0 sheet slides in, tap all sixteen M3, paint "
                "it matt black inside and out."))
+
+
+def _crown_vent(p):
+    y, z, out = p.oc_vent_y, p.oc_vent_h / 2, p.oc_neck_od / 2
+    return Sheet(
+        views=(("right", "left", "iso"), ("A", "top")), cuts={"A": ("y", 0.5 * (p.way_y[0] + p.way_y[1]))},
+        marks=(
+            Dim("right", (out, y[0] + p.free, z), (out, y[1] - p.free, z), "h", "top", "2 × {}"),
+            Dim("right", (out, y[1], -z + p.free), (out, y[1], z - p.free), "v", "right"),
+            Hole("left", (p.face, p.fan_hole / 2, p.fan_hole / 2), 2.05, (30, 12), "4 × Ø2.05 × 7, fan, 24 apart"),
+            Dim("left", (p.face, -p.half, -p.high), (p.face, p.half, -p.high), "h", "bottom"),
+            Dim("left", (p.face, p.half, -p.high), (p.face, p.half, p.high), "v", "left"),
+            Dim("A", (p.face, 0, p.high), (out - 0.1, 0, p.high), "h", "top"),
+        ),
+        notes=(f"Ten channels, {p.way_h:g} high and {p.way_y[1] - p.way_y[0]:g} wide, up and down again at 45°. "
+               "Hold the print against a lamp: nothing may be seen through it.",
+               "Print it in matt black on its flat face. Clear powder or strings out of every channel. Two are alike; "
+               "the fan stands on the front one.",
+               f"Two Ø2.05 holes for the screws from outside, {p.oc_vent_screw[0]:g} beside and {p.oc_vent_screw[1]:g} "
+               "above and below the middle. Black silicone round the edge when it goes in."))
 
 
 def _crown_lid(p):
@@ -1094,6 +1116,8 @@ PARTS = [
          fit="Pin holes Ø2.0 H7, pitch ±0.05", instead="PA12-CF print, short bench tests only: it traps heat"),
     Part("crown_shelf", "j", "Crown camera shelf", "pa12cf", "print", _crown_shelf, infill=0.6, option="crown",
          lay=(0, 90), supports="under the tray", fit="Lens axis ±0.3", bed="on its column"),
+    Part("crown_vent", "j", "Crown vent", "pa12cf", "print", _crown_vent, qty=2, infill=1.0, option="crown",
+         lay=(0, -90), fit="Noses -0.15 all round", bed="on its flat face"),
     Part("crown_fin", "j", "Crown fin", "inox", "cut", _crown_fin, qty=3, option="crown", lay=(90, 0),
          fit="2.0 sheet, holes +0.1/0"),
     Part("crown_cable_fin", "j", "Crown fin for the cables", "inox", "cut", _crown_cable_fin, option="crown",

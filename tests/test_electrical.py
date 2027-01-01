@@ -361,7 +361,7 @@ def test_no_two_cables_want_the_same_pin_of_a_plug(cables):
 
 
 def test_every_connector_on_a_made_board_is_used():
-    ends = {e.at for c in harness.CABLES for e in (c.a, c.b)}
+    ends = {e.at for c in (*harness.CABLES, harness.CROWN_BY_ID["W52"]) for e in (c.a, c.b)}
     for b in boards.MADE:
         for c in b.components.values():
             if c.ref[0] == "J":

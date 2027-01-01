@@ -9,7 +9,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from . import draw, harness, interlock_logic, power
-from .boards import ALL, BOARDS, CROWN, MADE, MATES, NC, SPLICES, Board, nets
+from .boards import ALL, BOARDS, CROWN, CROWN_FAN, MADE, MATES, NC, SPLICES, Board, nets
 
 HERE = Path(__file__).resolve().parent
 MASTER = HERE.parent.parent / "procurement" / "master_bom.csv"
@@ -62,7 +62,7 @@ def crown_netlist() -> dict:
     before = nets()
     return {
         "about": "The open crown: what differs from netlist.json. Generated as that file is. Not built, not measured.",
-        "boards": _boards([CROWN]),
+        "boards": _boards([CROWN, CROWN_FAN]),
         "nets": {n: pins for n, pins in nets(ALL).items() if before.get(n) != pins},
         "left_out": sorted(set(harness.BY_ID) - set(harness.CROWN_BY_ID)),
         "cables": _cables(harness.CROWN_CHANGED, "crown"),

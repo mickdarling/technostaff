@@ -119,6 +119,27 @@
      "why": "a plug that people touch"
     }
    }
+  },
+  "crown_fan": {
+   "title": "Fan on the front vent of the neck",
+   "made_to_order": false,
+   "size_mm": [
+    0,
+    0
+   ],
+   "layers": 0,
+   "where": "neck, in front of the projector",
+   "components": {
+    "X1": {
+     "part": "crown_fan",
+     "value": "30 mm fan",
+     "pins": {
+      "P": "FAN_5V",
+      "N": "GND"
+     },
+     "why": "sends room air past the projector"
+    }
+   }
   }
  },
  "nets": {
@@ -202,6 +223,11 @@
    "crown.J20.17",
    "crown.J4.2",
    "crown.D2.IO1"
+  ],
+  "FAN_5V": [
+   "head.J10.1",
+   "head.D3.K",
+   "crown_fan.X1.P"
   ],
   "GND": [
    "interlock.J1.2",
@@ -302,6 +328,7 @@
    "head.J9.4",
    "head.TH1.2",
    "head.C4.2",
+   "head.J10.2",
    "ring.J1.1",
    "ring.J1.2",
    "ring.J1.3",
@@ -402,7 +429,8 @@
    "crown.C1.2",
    "crown.C2.2",
    "crown.D1.GND",
-   "crown.D2.GND"
+   "crown.D2.GND",
+   "crown_fan.X1.N"
   ],
   "PAN_RX": [
    "head.J20.5",
@@ -640,6 +668,16 @@
     "5V_SYS",
     "CAM_DM",
     "CAM_DP",
+    "GND"
+   ]
+  },
+  "W52": {
+   "name": "Fan in the neck",
+   "from": "head.J10",
+   "to": "crown_fan.X1",
+   "length_mm": 130,
+   "nets": [
+    "FAN_5V",
     "GND"
    ]
   }

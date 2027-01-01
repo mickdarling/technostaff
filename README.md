@@ -173,7 +173,7 @@ And from the crown that stands still, which is the head to build:
 - **The outside of the head need not turn.** One mirror of 80 × 60 mm hangs inside four steel fins, 2 mm thick and hollow where the light passes, and 161 g turn instead of 949 g.
 - **The fins cost under 3% of the light.** Pointed at the corners of the room, they leave the middle of all four walls clear. Toward a corner, one casts a dark bar 5 to 8 cm wide at 3 m.
 - **The price is the picture on the side walls,** 23° wide there and not 39°, because the picture rolls as the mirror turns.
-- **Its neck has to be metal.** In plastic the projector would stand in air of 55 °C. Sixteen aluminium ribs bring that to 36 °C, and they run up into the fins. That is still 1 °C too warm, so the staff would dim the picture after an hour or two ([#96](https://github.com/mickdarling/technostaff/issues/96)).
+- **Its neck has to be metal.** In plastic the projector would stand in air of 55 °C. Sixteen aluminium ribs bring that to 36 °C, and they run up into the fins. A [quiet fan](docs/UNIFIED_FIN_CROWN_THERMAL.md#the-fan) brings it to 28 °C, and then the picture keeps all its light in any room up to 27 °C.
 
 ## Run the simulator
 Python 3.10 or newer. No packages needed except pytest for the tests.

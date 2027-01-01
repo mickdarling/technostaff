@@ -164,6 +164,13 @@ def _yoke_motor(d):
     return [(px, y, d["tilt_z"] + pz) for px, pz, _ in around(r, (45, 135, 225, 315), 0.0)]
 
 
+def _vent(d, k):
+    """Heads of one vent's two screws: the front one's (0) or the rear one's (1)."""
+    (y, z), side = d["oc_vent_screw"], 1 - 2 * k
+    return [(side * values("crown_neck").vent_head, side * s * y, d["pan_z"] + d["oc_vent_z"][k] + s * z)
+            for s in (-1, 1)]
+
+
 def _crown_board(d):
     (x, y), z = d["oc_board_at"], d["oc_floor"] + d["oc_floor_t"] + d["oc_boss"] + d["oc_board"][2]
     return [(x + s * 15.5, y + s * 9.5, d["tilt_z"] + z) for s in (-1, 1)]
@@ -172,15 +179,23 @@ def _crown_board(d):
 CROWN_SCREWS = (
     Screws("Crown neck and camera core to the camera ring", "M3 × 16", "countersunk", "heat-set insert",
            lambda d: around(d["collar_bolt_r"], (45, 135, 225, 315), d["pan_z"] + d["pan_floor"]), UP, NECK),
+    Screws("Fan to the front vent, blowing away from it", "M2.5 × 16", "self-tapping, pan head", "plastic",
+           lambda d: [(d["oc_vent_x"] - d["oc_fan"][0] - 1.5, y, d["pan_z"] + d["oc_vent_z"][0] + z)
+                      for y, z in ((-12.0, 12.0), (12.0, 12.0), (-12.0, -12.0))], (-1.0, 0.0, 0.0),
+           ("crown_fan",), reach=40.0),
+    Screws("Rear vent to the neck, from outside", "M2.5 × 8", "self-tapping, countersunk", "plastic",
+           lambda d: _vent(d, 1), (-1.0, 0.0, 0.0), (*NECK, "crown_vents")),
     Screws("Clamp bars over the projector", "M2.5 × 10", "pan head", "tapped 6061", _cradle, (1.0, 0.0, 0.0), ENGINE),
-    Screws("Camera shelf to the cradle", "M3 × 8", "socket head, washer", "tapped 6061",
-           lambda d: [(24.0, y, d["deck_z"] + 5.0) for y in (-24.0, -13.0)], UP, (*ENGINE, "crown_shelf")),
     Screws("Head board's brackets to the cradle, from below", "M3 × 6", "pan head", "tapped 6061",
-           lambda d: [(-17.0, y, d["deck_z"] - d["base_t"] - 1.0) for y in (-13.5, 13.5)], DOWN,
-           (*ENGINE, "crown_shelf")),
+           lambda d: [(-17.0, y, d["deck_z"] - d["base_t"] - 1.0) for y in (-13.5, 13.5)], DOWN, ENGINE),
     Screws("Cradle to the neck's ledge", "M3 × 10", "countersunk", "tapped 6061",
            lambda d: around(34.0, (20, 160, 200, 340), d["deck_z"]), UP,
-           (*NECK, *ENGINE, "crown_shelf", "beam_camera")),
+           (*NECK, *ENGINE)),
+    Screws("Front vent and fan to the neck, from outside", "M2.5 × 8", "self-tapping, countersunk", "plastic",
+           lambda d: _vent(d, 0), (1.0, 0.0, 0.0), (*NECK, *ENGINE, "crown_vents", "crown_fan")),
+    Screws("Camera shelf to the cradle", "M3 × 8", "socket head", "tapped 6061",
+           lambda d: [(d["oc_shelf_screw"][0], y, d["deck_z"] + 5.0) for y in d["oc_shelf_screw"][1:]], UP,
+           (*NECK, *ENGINE, "crown_vents", "crown_fan", "crown_shelf", "beam_camera")),
     Screws("Lid to the neck", "M2.5 × 8", "self-tapping, countersunk", "plastic",
            lambda d: around(d["oc_neck_od"] / 2, (0, 90, 180, 270), d["tilt_z"] + d["oc_rim"] - 4.0), OUT,
            (*NECK, *ENGINE, "crown_lid")),

@@ -12,7 +12,7 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
 | [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
 | Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
-| [`netlist.json`](../hardware/electrical/netlist.json) | 137 nets, every pin |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 138 nets, every pin |
 | [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
 | [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
 | [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
@@ -269,6 +269,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 - **The shaft's harness is the same.** Interlock, ring, ferrule, dock and head board are too. Four sockets stay empty: J4, J5 and J20 on the head board, J17 on the ring board.
 - **One ribbon goes up a fin,** ribbon W. It has no wire that could light the laser. If a fin is knocked and the ribbon tears, motors and deck camera stop.
 - **Two wires of cable W16 are for the crown's deck,** and lead nowhere with the closed head. They are cheap now and impossible later.
+- **A small fan hangs on the laser's supply:** cable W52 from J10 on the head board, which stays empty with the closed head. It [cools the projector](UNIFIED_FIN_CROWN_THERMAL.md#the-fan) and runs exactly when the projector can. Diode D3 lets current go to the fan and none come back, so a fan that runs down cannot light the laser. Its 0.23 W is not in the tables above.
 - **The interlock does not change,** neither the board nor its program.
 
 Open questions are tracked in the [issue list](ROADMAP_AND_ISSUES.md).

@@ -218,6 +218,8 @@ CROWN_PRINTED = (
     Printed("crown_lid", "ASA at home, 100% infill, matt black", "none", "glass seat Ø25.4 +0.2/0",
             "A safety part: only the glass may let light out. Not in dyed nylon"),
     Printed("crown_shelf", SLS, "none", "none", "M2 self-tapping into Ø1.6"),
+    Printed("crown_vent", SLS, "none", "none",
+            "All powder out of the ten channels. Held against a lamp it must stay dark. M2.5 self-tapping into Ø2.05"),
     Printed("crown_hub", SLS, "8 × M3", "bearing seat Ø58 +0.05/0",
             "A printed seat comes out ±0.3: leave 0.3 for the reamer or a lathe"),
     Printed("crown_post", SLS, "none", "none", "M2 self-tapping into Ø1.6"),

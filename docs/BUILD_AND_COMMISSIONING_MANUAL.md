@@ -153,7 +153,7 @@ Then join A, B, C and D without wires. In place of the cells put steel rod of th
 | M2 | Metal is insulated from carbon | Resistance between shaft and each collar, dry. *Bare contact would corrode the aluminium.* | 10 MΩ or more | yes |
 | M3 | Runs true | Sideways movement at the edge of the mirror's yoke while it turns from stop to stop, by dial gauge. | 0.3 mm or less | yes |
 | M4 | Mirror turns freely | From stop to stop by hand, 350°, wires in place. No snag, and 2 mm of air at every fin? | yes | yes |
-| M5 | Mass | The whole staff on a scale, with the parts that are not fitted yet laid beside it. *Calculated: 4.58 kg.* | 4.7 kg or less | yes |
+| M5 | Mass | The whole staff on a scale, with the parts that are not fitted yet laid beside it. *Calculated: 4.60 kg.* | 4.7 kg or less | yes |
 | M6 | Balance | Height of the point where it balances on an edge. *Calculated: 0.99 m.* | 0.94 to 1.04 m | yes |
 | M7 | Dock holds it | Pull at 1.5 m with a spring scale until it lifts. The least of eight directions. | 9 N or more | yes |
 | M8 | Bump and drop | Tip it 10 cm against a door frame, five times. Is everything still tight? | yes | yes |

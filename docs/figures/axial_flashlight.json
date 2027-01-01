@@ -262,11 +262,11 @@
     "sweeping": 1.076
   },
   "hold": {
-    "mass_kg": 4.58,
+    "mass_kg": 4.6,
     "cg_m": 0.99,
-    "front_N": 25.8,
-    "rear_N": 19.13,
-    "one_hand_Nm": 9.66
+    "front_N": 25.91,
+    "rear_N": 19.21,
+    "one_hand_Nm": 9.702
   },
   "stiffness": {
     "closed, deck loose": {

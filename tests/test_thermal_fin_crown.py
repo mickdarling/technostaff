@@ -11,7 +11,7 @@ import pytest
 from cad.parts import solid, values
 from runtime.mock import MockStaff
 from runtime.thermal_power import LIMITS, PowerManager
-from sim import airflow, thermal
+from sim import airflow, neck_air, thermal
 from sim import thermal_fin_crown as heat
 from sim.thermal_fin_crown_figures import TABLES
 from sim.trades import LOADS_W
@@ -19,8 +19,9 @@ from sim.trades import LOADS_W
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = json.loads((ROOT / "docs/figures/crown_heat.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "docs/UNIFIED_FIN_CROWN_THERMAL.md").read_text(encoding="utf-8")
+NECK_G = json.loads((ROOT / "cad/manifest.json").read_text(encoding="utf-8"))["crown_neck"]["mass_g"]
 PLAIN = re.sub(r"[*`]", "", PAGE)
-LIGHT = SAVED["light"]["ribs"]
+LIGHT, VENT = SAVED["light"], json.loads((ROOT / "cad/neck_vent.json").read_text(encoding="utf-8"))["vent"]
 
 
 # --- the model --------------------------------------------------------------------------------------------------
@@ -83,6 +84,7 @@ def test_where_picture_and_heat_come_to_rest(falls):
 def test_the_simulated_staff_warms_its_head_as_the_study_says():
     """It used to warm by the closed head's 9 K, and so no test could ever see the picture dimmed."""
     staff = MockStaff()
+    staff.board.fan_stuck = True  # with the fan: tests/test_crown_fan.py
     for name, watts, live in (("light", heat.PROJECTOR, True), ("black", 0.5 * heat.PROJECTOR, False)):
         staff.board.head_c = staff.room_c
         staff.board.light, staff.board.laser_v = live, 12.0
@@ -151,28 +153,32 @@ def test_saved_numbers_are_today_s():
 
 def test_prose_matches_the_model():
     ribs, nylon, metal = (SAVED["necks"][k] for k in ("ribs", "nylon", "metal"))
-    rooms, pipes, apart = ribs["by_room"], SAVED["joined"]["pipes"], SAVED["joined"]["apart"]
+    pipes, apart = SAVED["joined"]["pipes"], SAVED["joined"]["apart"]
     room, white = thermal.ROOM, heat.settled(heat.CHOSEN, watts=heat.AT_ITS_PEAK)
+    fan, blown, both = SAVED["fan"], SAVED["necks"]["ribs_fan"], LIGHT["both"]
     grams = [1e3 * thermal.AL_RHO * (n - 4) * heat.RIBS.face * heat.RIBS.thick for n in (16, 24)]
     share = SAVED["posts"]["steel"] / SAVED["posts"]["ribs"]
     for text in (
             f"bake at about {nylon['air_C']:.0f} °C",
-            f"at {ribs['air_C']:.0f} °C in a room at 22 °C, and the projector's own metal at "
-            f"{ribs['projector_C']:.0f} °C",
-            f"The neck is at {ribs['wall_C']:.0f} °C to the touch",
-            f"{rooms['25']:.0f} °C at 25 °C, {rooms['28']:.0f} °C at 28 °C",
-            f"dims the picture from {LIMITS['head'].easy:.0f} °C on and stops it at {LIMITS['head'].stop:.0f} °C",
+            f"to {ribs['air_C']:.0f} °C in a room at 22 °C",
+            f"dims the picture from {LIMITS['head'].easy:.0f} °C on",
+            f"the air is at {blown['air_C']:.0f} °C and the projector's own metal at {blown['projector_C']:.0f} °C",
+            f"all its light in any room up to {both['full_to_C']:.0f} °C",
+            "At 28 °C it has {:.0f} to {:.0f}% left".format(*(100 * x for x in both["by_room"]["28"])),
+            f"the air {blown['air_K']:.0f} K above the room, the metal {blown['projector_K']:.0f} K",
+            f"gives {fan['l_per_s']:.2f} L/s here, {fan['low']:.2f} to {fan['high']:.2f}",
+            f"would move {1e3 * neck_air.CFM * neck_air.FAN.curve[-1][0]:.1f}",
+            f"with the projector's metal at {SAVED['necks']['nylon_blown']['projector_C']:.0f} °C",
+            f"with the fan: the air {fan['white_K']:.0f} K above the room, the metal {fan['white_metal_K']:.0f} K",
+            f"full light ends at {LIGHT['bad']['full_to_C']:.0f} °C and not at {both['full_to_C']:.0f}",
+            f"weighs {NECK_G:.0f} g",
             f"shed {100 * share:.0f}% of what the ribbed neck does",
-            "at 22 °C, {:.0f} to {:.0f}% of its light is left".format(*(100 * x for x in LIGHT["by_room"]["22"])),
-            f"keeps all of it only up to {LIGHT['full_to_C']:.0f} °C",
+            "{:.0f} to {:.0f}% of the light would be left".format(*(100 * x for x in LIGHT["ribs"]["by_room"]["22"])),
             f"all the light up to {LIMITS['head'].easy:.0f} °C, {100 * heat.allowed(LIMITS['head'].full):.0f}% at "
             f"{LIMITS['head'].full:.0f} °C, none at {LIMITS['head'].stop:.0f} °C",
-            f"Calculated: the air {white['air_K']:.0f} K above the room, the metal {white['projector_K']:.0f} K",
+            f"With the fan unplugged: {white['air_K']:.0f} K and {white['projector_K']:.0f} K",
             f"Metal alone gains {nylon['air_C'] - metal['air_C']:.0f} degrees",
             f"weigh {grams[1] - grams[0]:.0f} g",
-            f"The ribbed neck does {ribs['air_K']:.0f} K and {ribs['projector_K']:.0f} K",
-            f"{SAVED['fan_l_per_s']:g} L of air a second",
-            f"what the closed head has, {SAVED['vented']['air_K']:.0f} K and {SAVED['vented']['projector_K']:.0f} K",
             f"bring up {pipes['up_W']:.1f} of the computer's 13 W",
             f"from {room + apart['collar_K']:.0f} to {room + pipes['collar_K']:.0f} °C",
             f"to {room + pipes['air_K']:.0f} °C. The projector is the one",
@@ -184,9 +190,14 @@ def test_prose_matches_the_model():
             f"make {thermal.GEN2_ENGINES_W:.0f} W",
             f"gave {SAVED['airflow']['airflow']:.1f} W/m²K",
             f"gives {SAVED['airflow']['formula']:.1f}",
-            f"stand near {room + ribs['boards_K']:.0f} °C",
-            f"another {SAVED['peak']['ribs'] - ribs['air_C']:.1f} K warmer"):
+            f"stand near {room + blown['boards_K']:.0f} °C, and {room + ribs['boards_K']:.0f} °C without the fan",
+            f"the air another {fan['white_K'] - blown['air_K']:.1f} K warmer, and "
+            f"{SAVED['peak']['ribs'] - ribs['air_C']:.1f} K without the fan"):
         assert text in PLAIN, text
+    for kind, row in zip(VENT.values(), ("Matt black, as they should be", "Black and glossy",
+                                         "Grey with dust, and glossy")):
+        assert (f"| {row} | {100 * kind['share']:.3f}% | {kind['stray_uW']:.2f} µW | "
+                f"{100 * kind['of_limit']:.2f}% |") in PLAIN
     assert heat.AL_K / heat.NYLON_K == pytest.approx(600, rel=0.1)
     light = heat.CHOSEN.outside(13.0, room, heat.LEDGE, heat.HIGH)
     assert 0.35 < light[1] / sum(light) < 0.6  # "about half of its heat leaves as radiation"

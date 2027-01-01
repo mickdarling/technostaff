@@ -207,10 +207,11 @@ Why the parts are this shape, how carbon and aluminium are kept apart, and the o
 <!-- table: drawn: j -->
 | Part | Files | Qty | Material | How | Size, mm | g each | Fit that matters | Or |
 | --- | --- | ---: | --- | --- | --- | ---: | --- | --- |
-| Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | 6061-T6 aluminium | 3D print in metal | 150 × 150 × 158 | 512 | Bore +0.1/0, ears' gaps +0.1/0 | nylon for tests of ten minutes: it traps heat |
+| Crown neck | [drawing](../cad/drawings/crown_neck.svg) · [stl](../cad/stl/crown_neck.stl) · [scad](../cad/scad/crown_neck.scad) | 1 | 6061-T6 aluminium | 3D print in metal | 150 × 150 × 158 | 505 | Bore +0.1/0, ears' gaps +0.1/0 | nylon for tests of ten minutes: it traps heat |
 | Crown lid, OD 0.5 window | [drawing](../cad/drawings/crown_lid.svg) · [stl](../cad/stl/crown_lid.stl) · [scad](../cad/scad/crown_lid.scad) | 1 | ASA, matt black | 3D print, upside down, on its flat top, 100% infill, support under the cone | 84 × 84 × 22 | 32.2 | Glass seat +0.2/0 | — |
 | Crown projector cradle | [drawing](../cad/drawings/crown_cradle.svg) · [stl](../cad/stl/crown_cradle.stl) · [step](../cad/step/crown_cradle.step) · [scad](../cad/scad/crown_cradle.scad) | 1 | 6061-T6 aluminium | CNC | 75.4 × 75.4 × 59 | 94.4 | Pin holes Ø2.0 H7, pitch ±0.05 | PA12-CF print, short bench tests only: it traps heat |
-| Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 28.5 × 43.4 | 4.4 | Lens axis ±0.3 | — |
+| Crown camera shelf | [drawing](../cad/drawings/crown_shelf.svg) · [stl](../cad/stl/crown_shelf.stl) · [scad](../cad/scad/crown_shelf.scad) | 1 | PA12-CF nylon | 3D print, on its column, 60% infill, support under the tray | 25.6 × 27.7 × 43.4 | 3.4 | Lens axis ±0.3 | — |
+| Crown vent | [drawing](../cad/drawings/crown_vent.svg) · [stl](../cad/stl/crown_vent.stl) · [scad](../cad/scad/crown_vent.scad) | 2 | PA12-CF nylon | 3D print, on its flat face, 100% infill | 40.4 × 31 × 12.15 | 7.4 | Noses -0.15 all round | — |
 | Crown fin | [drawing](../cad/drawings/crown_fin.svg) · [stl](../cad/stl/crown_fin.stl) · [step](../cad/step/crown_fin.step) · [scad](../cad/scad/crown_fin.scad) | 3 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 45.4 | 2.0 sheet, holes +0.1/0 | — |
 | Crown fin for the cables | [drawing](../cad/drawings/crown_cable_fin.svg) · [stl](../cad/stl/crown_cable_fin.stl) · [step](../cad/step/crown_cable_fin.step) · [scad](../cad/scad/crown_cable_fin.scad) | 1 | 304 stainless sheet | laser or waterjet | 31.5 × 222.5 × 2 | 59.4 | 2.0 sheet, holes +0.1/0 | — |
 | Crown hub | [drawing](../cad/drawings/crown_hub.svg) · [stl](../cad/stl/crown_hub.stl) · [scad](../cad/scad/crown_hub.scad) | 1 | PA12-CF nylon | 3D print, upside down, on its rim, 50% infill, support inside the drum | 150 × 150 × 45.5 | 101 | Bearing seat +0.05/0 | 6061, turned |
@@ -411,8 +412,8 @@ Not counted: M2 screws and cable ties that hold boards to the sleds, 4 × M1.6 o
 
 Steps 2 to 9 become these:
 
-1. Screw the neck to the camera ring. Put the head's board in, and lead all four flat cables out through their slits.
-2. On the bench, fit projector, video board and clamp bars to the cradle, and the camera shelf if you want it. Lower the cradle onto the ledge and screw it down.
+1. Screw the neck to the camera ring, and the rear vent into its window from inside. Put the head's board in, and lead all four flat cables out through their slits. Screw the fan to the other vent.
+2. On the bench, fit projector, video board and clamp bars to the cradle. Lower it onto the ledge and screw it down. Lower the front vent with its fan beside the projector, press it outward into its window and fit its two screws from outside. The camera's shelf comes last, if you want it.
 3. Bond the filter into the lid and check it in the dark. Screw the lid on.
 4. Screw the fins to the neck's ears. Lay the cables on the fins and cover them with the black film.
 5. On the bench, bond the thin bearing into the hub, fit the pan motor, then the yoke with the tilt motor, then the tray, and the mirror last.
@@ -429,7 +430,7 @@ Every item below is a test in [`tests/`](../tests) and runs with `python3 -m pyt
 
 | Check | Result |
 |---|---|
-| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 42 |
+| Every STL is one closed body: each edge shared by exactly two triangles, facing outward, with positive volume | All 44 |
 | Every printed part fits a 220 × 220 × 220 mm printer | Yes |
 | Every dimension line on every drawing ends on a visible edge or face of the part | Yes |
 | No two parts occupy the same space, with the mirror and head at several angles | Yes |

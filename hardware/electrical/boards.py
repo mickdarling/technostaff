@@ -220,6 +220,9 @@ def _head() -> Board:
     b.two("R9", "smd_passives", "150R", "3V3_SAFE", "FILTER_LED")
     b.two("TH1", "ntc_smd", "10k NTC", "HEAD_T", "GND", "on the edge nearest the projector")
     b.two("C4", "smd_passives", "100n", "3V3_SAFE", "GND", "beside U1")
+    b.plug("J10", "gh_hdr_4", "FAN", "FAN_5V GND NC NC", "only the open crown has one. It runs while the laser has its supply")
+    b.add("D3", "schottky_40", "SS14", "one way only: a fan that still turns after a stop cannot feed the projector",
+          A="L5V", K="FAN_5V")
     return b
 
 
@@ -395,7 +398,9 @@ BOARDS: dict[str, Board] = {b.name: b for b in
                             (_interlock(), _head(), _ring(), _contact(), _dock(), *_modules())}
 MADE = [b for b in BOARDS.values() if b.made]
 CROWN = _crown()  # ordered only with the open crown
-ALL = {**BOARDS, CROWN.name: CROWN}
+CROWN_FAN = Board("crown_fan", "Fan on the front vent of the neck", (0, 0), 0, "neck, in front of the projector", made=False)
+CROWN_FAN.add("X1", "crown_fan", "30 mm fan", "sends room air past the projector", P="FAN_5V", N="GND")
+ALL = {**BOARDS, CROWN.name: CROWN, CROWN_FAN.name: CROWN_FAN}
 
 
 # The gold rings and the spring pins touch only while the staff stands in the dock.

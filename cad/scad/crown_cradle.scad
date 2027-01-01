@@ -51,7 +51,7 @@ module crown_cradle() {
         // Two brackets under the flange carry the head board, M3 tapped.
         for (y = [-13.5, 13.5]) translate([-17, y, -base_t - 1]) hole(2.5, base_t + 2);
         // The camera's shelf, M3 tapped.
-        for (y = [-24, -13]) translate([24, y, -base_t - 1]) hole(2.5, base_t + 2);
+        for (k = [1, 2]) translate([oc_shelf_screw[0], oc_shelf_screw[k], -base_t - 1]) hole(2.5, base_t + 2);
     }
 }
 

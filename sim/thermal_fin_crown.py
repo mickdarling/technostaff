@@ -4,8 +4,9 @@
 
 ``thermal`` cools the computer with fins on the shaft. In the open crown the projector stands in a neck that is closed
 all round, because nothing but filtered light may get out. This module follows its heat from the projector through the
-cradle, the ledge and the wall to the room, for a neck of plastic or of metal, with and without ribs, and with the
-computer's heat piped up to it. The air outside is the model that ``thermal`` checks against solved airflow.
+cradle, the ledge and the wall to the room, for a neck of plastic or of metal, with and without ribs, with a small fan
+that sends room air through it, and with the computer's heat piped up to it. ``neck_air`` says how much air that is. The
+air outside is the model that ``thermal`` checks against solved airflow.
 
 Lengths are metres, temperatures kelvin above the room unless a name ends in ``_C``, conductances W/K.
 """
@@ -17,7 +18,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
-from . import spine
+from . import neck_air, spine
 from .thermal import (
     AL_K,
     AL_RHO,
@@ -192,43 +193,56 @@ def solve(matrix: list[list[float]], right: list[float]) -> list[float]:
     return out
 
 
-CRADLE, UPPER, LOWER, BOARD = range(4)
+CRADLE, UPPER, LOWER, BOARD, AIR, BELOW = range(6)
+FAN, FAN_W = neck_air.settles(), neck_air.FAN.watts  # m3/s that it sends past the projector, and what it draws
+BLOWN_AIR = 8.0  # W/m2K where that stream passes, 0.1 to 0.5 m/s. By estimate, 6 to 12
+BOARD_FACES = 0.0070  # m2 of the distance sensors' boards and the head board
+WINDOWS = 0.95  # share of the neck's skin that its two windows leave
 
 
 def settled(neck: Neck, room: float = ROOM, watts: float = PROJECTOR, lower: float = LOWER_W, extra: float = 0.0,
-            draught: float | None = None, vent: float = 0.0) -> dict[str, float]:
+            draught: float | None = None, vent: float = 0.0, blown: float = BLOWN_AIR) -> dict[str, float]:
     """Temperatures when nothing changes any more. Four bodies: cradle, wall above and below the ledge, lower boards.
 
     ``extra`` watts come up from the computer into the wall. ``draught`` is how much warmer than the room the air is
-    that rises past the neck, from the fins on the shaft. ``vent`` is room air in m3/s that a fan sends past it.
+    that rises past the neck, from the fins on the shaft. ``vent`` is air in m3/s that a fan draws in over the ledge and
+    blows out below it. Then the air in both rooms is a body of its own, because it comes from outside and not from the
+    wall. It is taken as warm as the draught when it comes in, and as well mixed: both are on the warm side.
     """
     draught = drift() if draught is None else draught
-    inside = STIRRED_AIR if neck.fan or vent else INSIDE_AIR
-    carried = 1007.0 * 1.19 * vent  # W/K, if it left as warm as the projector
-    taken = carried * (1.0 - math.exp(-inside * PARTS_UP / carried)) if vent else 0.0
+    inside = blown if vent else STIRRED_AIR if neck.fan else INSIDE_AIR
+    carried = 1007.0 * 1.19 * vent  # W/K of the stream
     bore_up, bore_low = math.pi * BORE * (HIGH - LEDGE), math.pi * BORE * LEDGE
     joint, along = neck.joint(), neck.conducts * math.pi * 0.5 * (WIDE + BORE) * neck.wall / (0.5 * HIGH)
-    temps = [20.0, 10.0, 10.0, 20.0]
+    bodies = 6 if vent else 4
+    temps = [20.0, 10.0, 10.0, 20.0, 10.0, 10.0][:bodies]
     for _ in range(60):
         glow = 0.77 * SIGMA_SB * 4.0 * (KELVIN + room + 0.5 * (temps[CRADLE] + temps[UPPER])) ** 3
-        gap = 1.0 / (1.0 / (inside * PARTS_UP) + 1.0 / (inside * bore_up)) + glow * PARTS_SEEN
+        still = 1.0 / (1.0 / (inside * PARTS_UP) + 1.0 / (inside * bore_up))
+        gap = glow * PARTS_SEEN + (0.0 if vent else still)
         under = 1.0 / (1.0 / ((INSIDE_AIR + glow) * PARTS_DOWN) + 1.0 / ((INSIDE_AIR + glow) * bore_low))
         over = LID / (1.0 / (INSIDE_AIR + glow) + 0.0035 / 0.17 + 1.0 / (4.5 + 5.0))
         links = [(CRADLE, UPPER, gap + 0.5 * joint), (CRADLE, LOWER, under + 0.5 * joint), (UPPER, LOWER, along),
                  (BOARD, LOWER, BOARDS)]
-        heat = [watts, 0.5 * extra, 0.5 * extra, lower]
-        out = [over + taken, 0.0, 0.0, 0.0]
+        heat = [watts, 0.5 * extra, 0.5 * extra, lower, carried * draught, FAN_W][:bodies]
+        out = [over, 0.0, 0.0, 0.0, carried, carried][:bodies]
+        if vent:
+            links += [(CRADLE, AIR, inside * PARTS_UP), (UPPER, AIR, inside * bore_up),
+                      (LOWER, BELOW, inside * bore_low), (BOARD, BELOW, inside * BOARD_FACES)]
         shed = []
         for body, (low, high) in ((UPPER, (LEDGE, HIGH)), (LOWER, (0.0, LEDGE))):
             air, light = neck.outside(temps[body] - 0.5 * draught, room, low, high)
             through = neck.conducts / neck.wall * math.pi * WIDE * (high - low)
             skin = through / (through + air + light)  # its outer face against its middle, as a share
+            skin *= WINDOWS if vent else 1.0
             out[body] += skin * (air + light)
             heat[body] += skin * air * draught
             shed.append(skin * (air + light))
-        matrix = [[0.0] * 4 for _ in range(4)]
-        for i in range(4):
+        matrix = [[0.0] * bodies for _ in range(bodies)]
+        for i in range(bodies):
             matrix[i][i] = out[i] + 1e-9
+        if vent:
+            matrix[BELOW][AIR] -= carried  # the lower room gets its air from the upper one
         for i, j, g in links:
             matrix[i][i] += g
             matrix[j][j] += g
@@ -239,10 +253,12 @@ def settled(neck: Neck, room: float = ROOM, watts: float = PROJECTOR, lower: flo
         temps = [0.5 * (a + b) for a, b in zip(new, temps)]
         if done:
             break
-    cradle, upper, low_wall, boards = temps
-    return {"projector_K": cradle + watts / PAD, "cradle_K": cradle, "air_K": 0.5 * (cradle + upper), "wall_K": upper,
+    cradle, upper, low_wall, boards = temps[:4]
+    air = temps[AIR] if vent else 0.5 * (cradle + upper)
+    return {"projector_K": cradle + watts / PAD, "cradle_K": cradle, "air_K": air, "wall_K": upper,
             "lower_wall_K": low_wall, "boards_K": boards, "sheds_W_per_K": sum(shed), "joint_W_per_K": joint,
-            "air_C": room + 0.5 * (cradle + upper), "projector_C": room + cradle + watts / PAD, "wall_C": room + upper}
+            "below_K": temps[BELOW] if vent else 0.5 * (boards + low_wall),
+            "air_C": room + air, "projector_C": room + cradle + watts / PAD, "wall_C": room + upper}
 
 
 @lru_cache(maxsize=None)
@@ -264,19 +280,6 @@ NECKS = {
     "ribs_36": replace(CHOSEN, name="Aluminium with 36 ribs", ribs=replace(RIBS, count=36)),
     "short": replace(CHOSEN, name="16 ribs, half as deep", ribs=replace(RIBS, reach=0.0585)),
 }
-
-
-FAN = 0.7e-3  # m3/s: what a quiet 30 mm fan might move through two light traps. By estimate, to be measured
-
-
-def vented(flow: float = FAN, watts: float = PROJECTOR) -> dict[str, float]:
-    """The plastic neck with a fan that draws room air past the projector, in and out through light traps. Its wall then
-    hardly matters. The projector itself stays warmer than in metal, for only air touches it."""
-    carried = 1007.0 * 1.19 * flow
-    wall = 1.0 / (1.0 / (STIRRED_AIR * math.pi * BORE * (HIGH - LEDGE)) + 1.0 / (9.5 * math.pi * WIDE * (HIGH - LEDGE)))
-    air_rise = watts / (carried + wall)
-    cradle = air_rise + watts / (STIRRED_AIR * PARTS_UP + DRAWN.joint())
-    return {"air_K": air_rise, "projector_K": cradle + watts / PAD, "air_C": ROOM + air_rise}
 
 
 def hub() -> dict[str, float]:
@@ -409,16 +412,29 @@ def case() -> dict[str, float]:
 
 def report(rooms: Sequence[float] = ROOMS) -> dict:
     necks, half = {}, LOWER_W - 0.5 * RANGE  # the distance sensors on half the time
-    ways = {"ribs": {}, "rest": {"lower": half}, "both": {"vent": FAN}, "everything": {"lower": half, "vent": FAN}}
-    for key, neck in NECKS.items():
-        necks[key] = {"name": neck.name, **settled(neck), "warmest_room_C": warmest_room(neck),
-                      "by_room": {f"{r:g}": settled(neck, r)["air_C"] for r in rooms}}
+    slow, fast = neck_air.spread()
+    ways = {"ribs": {}, "rest": {"lower": half}, "both": {"vent": FAN}, "everything": {"lower": half, "vent": FAN},
+            "bad": {"vent": slow, "blown": 6.0}}
+    fanned = {"ribs_fan": ("16 ribs and the fan", CHOSEN), "nylon_blown": ("Nylon, and the fan", DRAWN),
+              "metal_fan": ("Aluminium, smooth, and the fan", NECKS["metal"])}
+    blown, white = settled(CHOSEN, vent=FAN), settled(CHOSEN, vent=FAN, watts=AT_ITS_PEAK)
+    for key, name, neck, how in (*((k, n.name, n, {}) for k, n in NECKS.items()),
+                                 *((k, name, n, {"vent": FAN}) for k, (name, n) in fanned.items())):
+        necks[key] = {"name": name, **settled(neck, **how), "warmest_room_C": warmest_room(neck, **how),
+                      "full_to_C": warmest_room(neck, DIMS[0], **how),
+                      "by_room": {f"{r:g}": settled(neck, r, **how)["air_C"] for r in rooms}}
     steel, aluminium = post_takes(16.0, 2.0e-3, 6.0e-3), post_takes(AL_K, 2.0e-3, 6.0e-3)
     return {
         "ledger": ledger(), "lower_W": LOWER_W, "projector_W": PROJECTOR, "drift_K": drift(),
         "necks": necks, "peak": {k: settled(NECKS[k], watts=AT_ITS_PEAK)["air_C"] for k in ("nylon", "ribs")},
         "peak_room_C": warmest_room(CHOSEN, watts=AT_ITS_PEAK),
-        "vented": vented(), "fan_l_per_s": 1e3 * FAN, "hub": hub(),
+        "hub": hub(),
+        "fan": {"l_per_s": 1e3 * FAN, "low": 1e3 * slow, "high": 1e3 * fast, "Pa": neck_air.resists(FAN),
+                "out_K": blown["below_K"], "white_K": white["air_K"], "white_metal_K": white["projector_K"]},
+        "fans": {k: {"name": f.name, "l_per_s": 1e3 * (flow := neck_air.settles(f)), "dBA": f.decibels, "W": f.watts,
+                     "air_K": settled(CHOSEN, vent=flow)["air_K"],
+                     "full_to_C": warmest_room(CHOSEN, DIMS[0], vent=flow)}
+                 for k, f in neck_air.FANS.items()},
         "rest": {"by_room": {f"{r:g}": settled(CHOSEN, r, lower=half)["air_C"] for r in rooms},
                  "warmest_room_C": warmest_room(CHOSEN, lower=half)},
         "both": {"by_room": {f"{r:g}": settled(CHOSEN, r, vent=FAN)["air_C"] for r in rooms},

@@ -245,6 +245,10 @@ head,J9,FILTER,1,3V3_SAFE,
 head,J9,FILTER,2,FILTER_LED,
 head,J9,FILTER,3,FILTER_OK,
 head,J9,FILTER,4,GND,
+head,J10,FAN,1,FAN_5V,only the open crown has one. It runs while the laser has its supply
+head,J10,FAN,2,GND,only the open crown has one. It runs while the laser has its supply
+head,J10,FAN,3,NC,only the open crown has one. It runs while the laser has its supply
+head,J10,FAN,4,NC,only the open crown has one. It runs while the laser has its supply
 ring,J1,RIBBON S,1,GND,laser and safety
 ring,J1,RIBBON S,2,GND,laser and safety
 ring,J1,RIBBON S,3,GND,laser and safety

@@ -40,16 +40,16 @@ After the bench rig has passed stage 0.
 | --- | ---: | ---: | ---: | --- |
 | [Machine shop, by quote](wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
 | [DragonPlate](wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
-| [JLC3DP](wave2/jlc3dp.md) | 11 | 361.86 | — | 2-3 weeks |
-| [McMaster-Carr](wave2/mcmaster-carr.md) | 25 | 190.00 | — | 1 week |
+| [JLC3DP](wave2/jlc3dp.md) | 12 | 369.86 | — | 2-3 weeks |
+| [McMaster-Carr](wave2/mcmaster-carr.md) | 26 | 198.00 | — | 1 week |
 | [SendCutSend](wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
 | [OSH Cut](wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [Amazon](wave2/amazon.md) | 13 | 80.00 | 250.00 | 1-2 weeks |
+| [Amazon](wave2/amazon.md) | 14 | 85.00 | 250.00 | 1-2 weeks |
 | [Ellsworth Adhesives](wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
+| [DigiKey](wave2/digikey.md) | 4 | 55.10 | — | 1-3 weeks |
 | [Zoro](wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
 | [First Surface Mirror](wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
-| [DigiKey](wave2/digikey.md) | 3 | 37.10 | — | 1-3 weeks |
 | [TestEquity](wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
 | [Aircraft Spruce](wave2/aircraft-spruce.md) | 2 | 20.50 | — | 1 week |
 | [Target](wave2/target.md) | 1 | 18.99 | — | 1 week |
@@ -60,7 +60,7 @@ After the bench rig has passed stage 0.
 | [US Plastic](wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Waveshare](wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
 | [Printed at home](wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **87** | **3,031.80** | **250.00** |  |
+| **Sum** | **91** | **3,070.80** | **250.00** |  |
 
 ## Wave 3: electronics, battery, dock and harness
 
@@ -68,7 +68,7 @@ After the bench rig has passed stage 0.
 
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](wave3/jlcpcb.md) | 43 | 657.28 | — | 2-3 weeks |
+| [JLCPCB](wave3/jlcpcb.md) | 43 | 657.96 | — | 2-3 weeks |
 | [RobotShop](wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -88,7 +88,7 @@ After the bench rig has passed stage 0.
 | [IMR Batteries](wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **105** | **2,689.19** | **594.99** |  |
+| **Sum** | **105** | **2,689.87** | **594.99** |  |
 
 ## Wave 4: Gen 2, optional
 

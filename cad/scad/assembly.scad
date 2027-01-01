@@ -43,6 +43,7 @@ use <crown_neck.scad>
 use <crown_lid.scad>
 use <crown_cradle.scad>
 use <crown_shelf.scad>
+use <crown_vent.scad>
 use <crown_fin.scad>
 use <crown_cable_fin.scad>
 use <crown_hub.scad>
@@ -144,6 +145,8 @@ module at_crown_neck() { translate([0, 0, pan_z]) crown_neck(); }
 module at_crown_lid() { translate([0, 0, tilt_z + oc_rim]) crown_lid(); }
 module at_crown_cradle() { translate([0, 0, deck_z]) crown_cradle(); }
 module at_crown_shelf() { translate([0, 0, deck_z]) crown_shelf(); }
+module at_crown_vents() { for (k = [0, 1]) rotate(180 * k) translate([0, 0, pan_z + oc_vent_z[k]]) crown_vent(); }
+module at_crown_fan() { translate([oc_vent_x - 0.1, 0, pan_z + oc_vent_z[0]]) small_fan(oc_fan); }
 module by_fin(k) { rotate(oc_fin_a + 90 * k) children(); }
 module at_crown_fins() { for (k = [0:3]) if (k != oc_cable_fin) by_fin(k) translate([0, 0, oc_foot_z]) crown_fin(); }
 module at_crown_cable_fin() { by_fin(oc_cable_fin) translate([0, 0, oc_foot_z]) crown_cable_fin(); }
@@ -267,7 +270,7 @@ module still_crown() {
     color("#3a3d42") { at_crown_shelf(); at_crown_posts(); at_module_clamps(); }
     color("#5c6670") at_projector();
     color("#2f6b45") { at_video_board(); at_beam_camera(); at_crown_electronics(); at_crown_drives(); at_crown_board(); at_deck_cameras(); }
-    color("#1b1e22") { at_photodiodes(); at_filter_eye(); at_reed_switches(); }
+    color("#1b1e22") { at_photodiodes(); at_filter_eye(); at_reed_switches(); at_crown_vents(); at_crown_fan(); }
     color("#54506b") at_filter_glass();
     color("#7a7d82") { at_pan_motor(); at_top_bearing(); }
 }

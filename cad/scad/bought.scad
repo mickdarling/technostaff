@@ -104,6 +104,20 @@ module fuse_holder() {
     translate([0, -8, 0]) cube([10, 16, 40]);
 }
 
+// A 30 mm fan that blows toward -x. Its back is at x = 0. Sunon's drawing has holes in three of its corners.
+module small_fan(size) {
+    translate([-size[0], 0, 0]) {
+        difference() {
+            translate([0, -size[1] / 2, -size[2] / 2]) cube(size);
+            translate([-1, 0, 0]) rotate([0, 90, 0]) cylinder(h = size[0] + 2, d = size[1] - 2, $fn = fn_hole);
+            for (at = [[-12, 12], [12, 12], [-12, -12]]) translate([-1, at[0], at[1]]) rotate([0, 90, 0])
+                hole(3.2, size[0] + 2);
+        }
+        translate([1, 0, 0]) rotate([0, 90, 0]) cylinder(h = size[0] - 2, d = 15, $fn = fn_hole);
+        translate([0.5, -size[1] / 2 + 0.5, -1]) cube([1, size[1] - 1, 2]);
+    }
+}
+
 // 5 V regulator, the camera cable's lower adapter and the fan, on the compute sled's beam side.
 module supply_and_fan() {
     translate([0, -15.7, 103]) cube([11.5, 25.4, 25.4]);

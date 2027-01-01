@@ -53,8 +53,9 @@ TILT = ("axial_tray", "axial_mirror")
 PAN = ("axial_yoke", "axial_pin", "axial_bearing", "axial_tilt_motor")
 STILL = ("axial_hub", "axial_deck", "axial_pan_motor", "axial_wheel", "axial_rollers", "axial_board", "axial_camera",
          "axial_tof", "axial_cable")
-KEPT = ("crown_neck", "crown_lid", "crown_cradle", "crown_shelf", "crown_fins", "crown_cable_fin", "crown_films",
-        "crown_posts", "deck_cameras", "projector", "filter_glass", "beam_camera", "photodiodes", "filter_eye",
+KEPT = ("crown_neck", "crown_lid", "crown_cradle", "crown_shelf", "crown_vents", "crown_fan", "crown_fins",
+        "crown_cable_fin", "crown_films", "crown_posts", "deck_cameras", "projector", "filter_glass", "beam_camera",
+        "photodiodes", "filter_eye",
         "module_clamps")
 PUCK = ("index_base", "index_ring", "index_cap")
 OUT = ("crown_hub", "crown_deck", "crown_yoke", "crown_tray", "crown_mirror", "top_bearing", "pan_motor", "tilt_motor",

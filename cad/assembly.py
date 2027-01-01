@@ -40,7 +40,8 @@ SPINE_MOVED = ("compute_sled", "processor", "accelerator", "switch_saddles", "ke
 # A crown that stands still, on four fins. Only the tray, the yoke and what is on them turn.
 CROWN_TILT = ("crown_tray", "crown_mirror")
 CROWN_PAN = ("crown_yoke", "trunnion_pin", "trunnion_bearing", "tilt_motor")
-CROWN_FIXED = ("crown_neck", "crown_lid", "crown_cradle", "crown_shelf", "crown_fins", "crown_cable_fin",
+CROWN_FIXED = ("crown_neck", "crown_lid", "crown_cradle", "crown_shelf", "crown_vents", "crown_fan", "crown_fins",
+               "crown_cable_fin",
                "crown_hub", "crown_deck", "crown_posts", "crown_films", "crown_drives", "crown_board",
                "crown_electronics", "deck_cameras")
 CROWN = CROWN_TILT + CROWN_PAN[:1] + CROWN_FIXED

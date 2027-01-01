@@ -2,15 +2,15 @@
 
 **Nothing has been ordered, and nothing should be until you decide to.** This page says what to buy, in what order, and when to stop.
 
-**In short:** spend about $4,000 on wave 1, the bench rig and its laser safety gear. Test for a month. Only if the rig passes its gate, [issue #6](https://github.com/mickdarling/technostaff/issues/6), release waves 2 and 3, about $8,000 more. If it fails, you have lost wave 1, and you can sell the meter and the oscilloscope.
+**In short:** spend about $4,000 on wave 1, the bench rig and its laser safety gear. Test for a month. Only if the rig passes its gate, [issue #6](https://github.com/mickdarling/technostaff/issues/6), release waves 2 and 3, about $8,100 more. If it fails, you have lost wave 1, and you can sell the meter and the oscilloscope.
 
 <!-- table: waves -->
 | Wave | What | Parts of the staff, $ | Test gear, $ | Shipping, duty, tax, $ | Reserve, $ | **Budget, $** | Tools if you have none, $ | Optional, $ | Slowest line |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,015 | 1,779 | 560 | 420 | **3,770** | 729 | 302 | 1-17 weeks |
-| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,885 | 147 | 610 | 610 | **4,250** | 250 | 0 | 3-6 weeks |
-| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,654 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,554** | **1,961** | **1,710** | **1,570** | **11,790** | **1,116** | **760** |  |
+| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,924 | 147 | 610 | 610 | **4,290** | 250 | 0 | 3-6 weeks |
+| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,655 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
+|  | **Together** | **6,594** | **1,961** | **1,710** | **1,570** | **11,830** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -30,7 +30,7 @@ Send these questions on the same day. The answers take weeks and cost nothing.
 
 | Ask | What | Why |
 |---|---|---|
-| Ultimems ([letter below](#a-letter-to-the-projectors-maker)) | FDA accession number for the HD309. Is the 35 °C limit for the air or for the metal? Beam width at the scanner. How fast the light goes out when the scan fails. Does the board show a picture by itself at power-on? | Without the first, customs may stop it. The second decides [whether the neck needs a fan](https://github.com/mickdarling/technostaff/issues/96). The rest decides the safety case |
+| Ultimems ([letter below](#a-letter-to-the-projectors-maker)) | FDA accession number for the HD309. Is the 35 °C limit for the air or for the metal? Beam width at the scanner. How fast the light goes out when the scan fails. Does the board show a picture by itself at power-on? | Without the first, customs may stop it. The second says how warm the room may be ([#24](https://github.com/mickdarling/technostaff/issues/24)). No order waits for it. The rest decides the safety case |
 | A customs broker or the carrier | Which declaration on form 2877 fits | See [the projector's import](#the-projectors-import) |
 | Global Test Equipment, Aumictech | A week's rent for a calibrated silicon meter, 5 mW or less, 7 mm or wider opening | Could save most of $997 |
 | Arducam | Does the B0267 kit run on a Compute Module 5 with the CM5-NANO-B, two lanes, over HDMI adapters? | Nobody has reported it working. It is $309 |
@@ -45,10 +45,10 @@ Ready to send. Put your name under it. I found no e-mail address for Ultimems. [
 >
 > Hello,
 >
-> I am building one portable projector for my own use, as a hobby, and would like to buy your HD309D1-H1, the version with the HDMI board. It will sit in a closed aluminium housing that cools itself through fins, without a fan. Before I order, could you help me with these questions?
+> I am building one portable projector for my own use, as a hobby, and would like to buy your HD309D1-H1, the version with the HDMI board. It will sit in a closed aluminium housing with cooling ribs and a small quiet fan. Before I order, could you help me with these questions?
 >
 > 1. **Temperature.** The manual of the HD309D1-C1, the only one I could find, gives an operating environment of 0 to 35 °C. Is that the air next to the module, or the module's own case? How warm may the case get, and where should I measure it?
-> 2. **Air a little warmer than that.** In my housing I expect air of about 36 °C and a case of about 38 °C in a room at 22 °C. Is that acceptable for two hours at a time? If not, what suffers first?
+> 2. **Air a little warmer than that.** In my housing I expect air of about 28 °C and a case of about 35 °C in a room at 22 °C, and each about 6 °C more in a room at 28 °C. Is that acceptable for two hours at a time? If not, what suffers first?
 > 3. **Heat.** How much power does the module draw with a black picture, an average picture and a full white one?
 > 4. **US import.** What is the FDA (CDRH) accession number of the HD309?
 > 5. **Beam.** What are the beam's diameter at the scanning mirror and its divergence?
@@ -61,8 +61,11 @@ Ready to send. Put your name under it. I found no e-mail address for Ultimems. [
 >
 > Thank you,
 
-- **If the limit is for the case, and it may reach 45 °C:** nothing has to be built. The staff's program may wait longer before it dims.
-- **If it is for the air, or the case has to stay below 35 °C:** the neck needs a small fan with two light traps, about $10 and 20 g. Do not order the neck before that is drawn.
+The neck need not wait for the answer, because [its fan](../docs/UNIFIED_FIN_CROWN_THERMAL.md#the-fan) is drawn now. What it changes:
+
+- **If the limit is for the air:** nothing. The staff's program already dims by the air.
+- **If it is for the case, and that may reach 45 °C:** the program may wait longer before it dims.
+- **If the case has to stay below 35 °C:** a room at 22 °C is the warmest for a full picture, and the program has to dim earlier.
 
 ## Wave 1
 
@@ -122,16 +125,16 @@ Ready to send. Put your name under it. I found no e-mail address for Ultimems. [
 | --- | ---: | ---: | ---: | --- |
 | [Machine shop, by quote](orders/wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
 | [DragonPlate](orders/wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
-| [JLC3DP](orders/wave2/jlc3dp.md) | 11 | 361.86 | — | 2-3 weeks |
-| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 25 | 190.00 | — | 1 week |
+| [JLC3DP](orders/wave2/jlc3dp.md) | 12 | 369.86 | — | 2-3 weeks |
+| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 26 | 198.00 | — | 1 week |
 | [SendCutSend](orders/wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
 | [OSH Cut](orders/wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [Amazon](orders/wave2/amazon.md) | 13 | 80.00 | 250.00 | 1-2 weeks |
+| [Amazon](orders/wave2/amazon.md) | 14 | 85.00 | 250.00 | 1-2 weeks |
 | [Ellsworth Adhesives](orders/wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
+| [DigiKey](orders/wave2/digikey.md) | 4 | 55.10 | — | 1-3 weeks |
 | [Zoro](orders/wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
 | [First Surface Mirror](orders/wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](orders/wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
-| [DigiKey](orders/wave2/digikey.md) | 3 | 37.10 | — | 1-3 weeks |
 | [TestEquity](orders/wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
 | [Aircraft Spruce](orders/wave2/aircraft-spruce.md) | 2 | 20.50 | — | 1 week |
 | [Target](orders/wave2/target.md) | 1 | 18.99 | — | 1 week |
@@ -142,7 +145,7 @@ Ready to send. Put your name under it. I found no e-mail address for Ultimems. [
 | [US Plastic](orders/wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Waveshare](orders/wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
 | [Printed at home](orders/wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **87** | **3,031.80** | **250.00** |  |
+| **Sum** | **91** | **3,070.80** | **250.00** |  |
 <!-- end -->
 
 Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need, with a STEP file for every part. Look at one yourself before you send any.
@@ -154,10 +157,10 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 <!-- table: crown -->
 |  | $ |
 | --- | ---: |
-| **Waves 1 to 3, with the open crown** | **8,514.55** |
-| The crown's own 25 lines | −786.78 |
+| **Waves 1 to 3, with the open crown** | **8,554.23** |
+| The crown's own 29 lines | −825.78 |
 | [The closed head's](orders/closed_head/README.md), 15 lines | 574.92 |
-| Waves 1 to 3, with the closed head that turns | 8,302.69 |
+| Waves 1 to 3, with the closed head that turns | 8,303.37 |
 <!-- end -->
 
 **The dearest part of it is a guess.** The neck is printed in aluminium, and nobody has quoted for it: $240 here. Upload its [STL file](../cad/stl/crown_neck.stl) to the shop first. A quote costs nothing. Shipping, duty and tax are not in this table.
@@ -169,7 +172,7 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 <!-- table: sheets 3 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](orders/wave3/jlcpcb.md) | 43 | 657.28 | — | 2-3 weeks |
+| [JLCPCB](orders/wave3/jlcpcb.md) | 43 | 657.96 | — | 2-3 weeks |
 | [RobotShop](orders/wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](orders/wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](orders/wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -189,7 +192,7 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 | [IMR Batteries](orders/wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](orders/wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](orders/wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **105** | **2,689.19** | **594.99** |  |
+| **Sum** | **105** | **2,689.87** | **594.99** |  |
 <!-- end -->
 
 1. **First:** compute module, ring cameras, charger. They run out of stock. When this was checked, the compute module had.
@@ -322,13 +325,14 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | 21-bit magnetic encoder module, with magnet | 1 | 13.82 |
 | Safety controller board, STM32G431 | 1 | 12.78 |
 | Crown fin for the cables, 304 stainless, .074 in sheet (1.88 mm), laser cut | 1 | 9.00 |
+| Quiet 30 mm fan, 5 V, for the neck | 1 | 9.00 |
 | Spine blade, 6061-T6, to drawing | 2 | 8.00 |
 | Spring pin, 8.8 A, 3 mm of travel | 4 | 8.00 |
 | OMNI-BLOK holder with 3 A very-fast Nano2 451 fuse | 3 | 7.50 |
+| Socket, JST GH, 4 ways, side entry | 24 | 7.20 |
 | Step-down regulator, 5 V, 0.6 A, for the safety board | 1 | 6.95 |
-| Socket, JST GH, 4 ways, side entry | 23 | 6.90 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **492.08** |
+| **All spares, with the small ones** |  | **501.38** |
 <!-- end -->
 
 ## How this is kept right

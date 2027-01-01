@@ -22,7 +22,8 @@ STAYS = {"filter_holder": "the bench rig of wave 1 needs it"}  # replaced in the
 # Screws that only the crown has. Every other one comes out of a pack of wave 2.
 SCREW_IDS = {("M3 × 16", "pan head"): "m3x16_pan", ("M2.5 × 8", "socket head"): "m2p5x8_shcs",
              ("M2.5 × 8", "self-tapping, countersunk"): "m2p5x8_selftap_csk",
-             ("M3 × 6", "pan head, washer"): "m3x6_pan"}
+             ("M2.5 × 16", "self-tapping, pan head"): "m2p5x16_selftap",
+             ("M3 × 8", "socket head"): "m3x8_shcs", ("M3 × 6", "pan head, washer"): "m3x6_pan"}
 CAMERA_SCREWS = {"m2x6_more": 12}  # four for each deck camera and the one beside the projector: no step in the CAD
 CHOSEN = {"crown_camera_cable"}  # cables that no wiring table has: they come with a camera of your choice
 
