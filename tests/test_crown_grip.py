@@ -23,7 +23,8 @@ def test_saved_results_belong_to_today_s_crown():
     """If this fails, run: python3 -m cad.crown_grip"""
     sway, twist = Frame().hertz()
     rigid = SAVED["rigid ends"]
-    assert rigid["twist_hz"] == pytest.approx(twist, rel=1e-6)
+    # One straight fin among hollow ones: while the deck twists it also moves aside a little. The frame leaves that out.
+    assert rigid["twist_hz"] < twist and rigid["twist_hz"] == pytest.approx(twist, rel=1e-3)
     assert rigid["sway_hz"] == pytest.approx(sway, rel=0.02)  # there the deck may tilt a little as well
     assert rigid["twist_Nmm"] == pytest.approx(Frame().twist(), rel=1e-6)
 
