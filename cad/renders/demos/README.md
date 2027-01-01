@@ -4,27 +4,33 @@ Made by `python3 -m demos.render_video_showcase`. **Simulated:** the room, the p
 
 | Film | Shows | Length | Made by |
 |---|---|---:|---|
-| [A wall turns into a window](demo_living_room_instantiated.mp4) | A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past | 30 s | `2626fdb` |
+| [A wall turns into a window](demo_living_room_instantiated.mp4) | A projector finds its wall with stripes and a webcam. Then the wall is a window for whoever walks past. In the light they see their own shadow, and when they turn round no light meets their eyes | 37 s | `d27661c` |
 | [A sharp picture that follows your eyes](demo_foveated_steering.mp4) | Two projectors and a mirror: small print turns sharp wherever somebody looks. Then the mirror's cable is pulled | 26 s | `2626fdb` |
 | [Dark where the eyes are](demo_eye_safety_masking.mp4) | Somebody walks through the beam and looks into the lens. Their eyes stay dark, also when the graphics card's program is broken and paints everything white | 22 s | `2626fdb` |
 | [Knock it over, and it is dark](demo_open_crown_safety.mp4) | The staff is nudged and stays lit. It is knocked over and goes dark. A mirror's motor runs away, and it goes dark too | 24 s | `fcfae4d` |
 
 ## A wall turns into a window
 
-`demo_living_room_instantiated.mp4`, 1920 x 1080, 913 frames
+`demo_living_room_instantiated.mp4`, 1920 x 1080, 1108 frames
 
 ![demo living room instantiated scan](demo_living_room_instantiated_scan.jpg)
 ![demo living room instantiated grid](demo_living_room_instantiated_grid.jpg)
 ![demo living room instantiated window](demo_living_room_instantiated_window.jpg)
+![demo living room instantiated own shadow](demo_living_room_instantiated_own_shadow.jpg)
+![demo living room instantiated into the lens](demo_living_room_instantiated_into_the_lens.jpg)
+![demo living room instantiated behind](demo_living_room_instantiated_behind.jpg)
 ![demo living room instantiated held still](demo_living_room_instantiated_held_still.jpg)
 
 | Measured in the film | |
 |---|---:|
 | Spots on the wall that the made-up webcam read from the stripes | 11718 |
 | Most that the picture is off its place after the scan, mm | 0.695 |
-| Usual error of the eyes that the window is drawn for, cm | 3.255 |
-| The same, and only one picture in twenty is worse, cm | 7.865 |
-| The processor's work for one picture, ms | 9.808 |
+| Usual error of the eyes that the window is drawn for, cm | 5.471 |
+| The same, and only one picture in twenty is worse, cm | 15.794 |
+| The processor's work for one picture, ms | 6.328 |
+| Most of the picture that the walker's body took away, % | 38.055 |
+| Light on the walker's eyes while they looked into the lens, lux | 0 |
+| What a white pixel would have thrown there, lux | 4801.72 |
 
 ## A sharp picture that follows your eyes
 

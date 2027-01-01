@@ -6,20 +6,26 @@
   "demo_living_room_instantiated_scan.jpg",
   "demo_living_room_instantiated_grid.jpg",
   "demo_living_room_instantiated_window.jpg",
+  "demo_living_room_instantiated_own_shadow.jpg",
+  "demo_living_room_instantiated_into_the_lens.jpg",
+  "demo_living_room_instantiated_behind.jpg",
   "demo_living_room_instantiated_held_still.jpg"
  ],
- "seconds": 30.4,
- "frames": 913,
+ "seconds": 36.9,
+ "frames": 1108,
  "size": [
   1920,
   1080
  ],
- "program": "2626fdb",
+ "program": "d27661c",
  "found": {
   "spots": 11718,
   "scan_mm": 0.695,
-  "eye_cm": 3.255,
-  "eye_cm_95": 7.865,
-  "draw_ms": 9.808
+  "eye_cm": 5.471,
+  "eye_cm_95": 15.794,
+  "draw_ms": 6.328,
+  "shade": 38.055,
+  "look_lux": 0.0,
+  "look_white": 4801.724
  }
 }
