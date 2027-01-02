@@ -13,7 +13,7 @@ wall = 3;
 tab_x = (oc_fin_in + out_r) / 2;
 tab_hole = 11;                          // as in crown_hub
 screw_r = 68.5;
-function screws(turn) = turn == 0 ? [0, 90, 155, 205, 270] : [0, 90, 158 + turn, 220 + turn, 270];
+function screws(turn) = turn == 0 ? [0, 90, 155, 205, 270] : [0, 90, v13 ? 158 : 158 + turn, 220 + turn, 270];
 motor_r = motor_d / 2 + 0.4;
 cup_low = ax_motor_z - 1 - oc_floor;
 post_low = ax_v_z + ax_roller[2] / 2 + 0.4 - oc_floor;
@@ -44,7 +44,7 @@ module axial_hub(turn = 0) {
             rotate(turn) translate([ax_motor_x, 0, cup_low]) cylinder(h = oc_hub_h - cup_low, r = motor_r + ax_bulge, $fn = fn_big);
             for (a = screws(turn)) rotate(a) translate([out_r - wall - 6.5, -4.5, oc_floor_t - 0.5])
                 cube([8, 9, oc_hub_h - oc_floor_t + 0.5]);
-            for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) translate([tab_x - 5, -8, oc_floor_t - 0.5])
+            for (a = [oc_fin_a:oc_pitch:oc_fin_a + 360 - oc_pitch]) rotate(a) translate([tab_x - 5, -8, oc_floor_t - 0.5])
                 cube([11, 6.95, 13]);
             skirt(turn);
             for (a = ax_roller_a) rotate(a) translate([ax_roller_r, 0, post_low]) cylinder(h = 0.5 - post_low, d = 9, $fn = fn_hole);
@@ -63,7 +63,7 @@ module axial_hub(turn = 0) {
         for (a = ax_roller_a) rotate(a) translate([ax_roller_r, 0, post_low - 1]) hole(4.0, 9);
         for (a = ax_roller_a) rotate(a) translate([ax_roller_r, 0, post_low - 20]) hole(5.7, 14);
         for (p = board_screws) translate([p[0], p[1], 0.8]) hole(1.6, 10);
-        for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
+        for (a = [oc_fin_a:oc_pitch:oc_fin_a + 360 - oc_pitch]) rotate(a) {
             translate([tab_x - 6, -1.05, -1]) cube([12, 2.75, oc_hub_h]);
             translate([tab_x, 0, tab_hole]) rotate([90, 0, 0]) hole(4.0, 9);
             translate([tab_x, 1, tab_hole]) rotate([-90, 0, 0]) hole(6.6, 50);

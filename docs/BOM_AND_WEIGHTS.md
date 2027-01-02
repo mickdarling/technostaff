@@ -1,5 +1,8 @@
 # Technostaff: parts, weights and materials
 
+> **G1 v1.0 · Open-crown build list and earlier comparisons**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 What to buy, what it weighs, and what changes when the staff is made from something else. The design is in [ARCHITECTURE.md](ARCHITECTURE.md) and the fabricated parts are in [DRAWINGS.md](DRAWINGS.md).
 
 Every number below is worked out from [`bom.csv`](bom.csv), which has one row per part. Change a price, weight or quantity there, then run:
@@ -30,6 +33,8 @@ Four findings shape that choice:
 If a warm grip matters, put a wooden sleeve where the hand goes and keep the aluminium underneath.
 
 ![The staff to build: a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](../cad/renders/overview.png)
+
+*G1 v1.0 · Four-fin reference assembly*
 
 The picture shows the version to order, with the [thermal spine](THERMAL_SPINE.md) and the [open crown](OPEN_CROWN.md). It weighs 4.6 kg.
 

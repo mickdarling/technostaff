@@ -67,10 +67,18 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 
 `python3 -m demos.living_room_demo simulate` shows it in a made-up room, with nothing to install. On a real wall it has not run yet.
 
+## Current hardware study · G1 v1.3
+
+[![G1 v1.3 three-fin plan, parked mirror cross-section, grip clearance and two load cases](docs/figures/g1-v1.3.svg)](docs/THREE_FIN.md)
+
+**G1 v1.3-L** is the walking staff at an estimated 4.73 kg. With the tip planted, the ground carries the weight and the hand guides it. **G1 v1.3-H** adds three spring-loaded legs and a screen for supported use at 5.17 kg. Both have a 120° front opening and a clear central path through the annulus. The full axial image still clips at the edges. [See the tests, limits and version guide](docs/THREE_FIN.md).
+
 ## Where it stands
 Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).
 
-![The staff to build: a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](cad/renders/overview.png)
+**G1 v1.0 · Archived four-fin reference used by the order sheets**
+
+![The original open crown on a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](cad/renders/overview.png)
 
 | Read | For |
 |---|---|
@@ -85,7 +93,8 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
-| [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | The head to build, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
+| [docs/THREE_FIN.md](docs/THREE_FIN.md) | G1 v1.3 three-fin crown, axial image, hand clearance and load cases |
+| [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | G1 v1.0, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
 | [docs/AXIAL_FLASHLIGHT_MODE.md](docs/AXIAL_FLASHLIGHT_MODE.md) | The same crown as a giant flashlight: light straight out of the top, a crown that clicks round, and how the staff tells a hand from a fall |
 | [docs/FREESTANDING_LEGS.md](docs/FREESTANDING_LEGS.md) | Legs that a foot pushes out, so the staff stands anywhere: how many, how far, and how a foot opens them |
@@ -114,7 +123,7 @@ The findings that change the concept:
 
 - **It is buildable** with parts on sale today: about $2,800 for a bench rig with its laser safety gear, then about $5,700 for the staff and its dock. With shipping, tax and a reserve, plan for about $11,800. Earlier versions of this page said $950 and $3,000; they left out the laser meter, the circuit boards, the spares and most of the machining.
 - **The shaft has to be aluminium where the computer is.** It is the heat sink. Carbon, wood or plastic would trap the heat.
-- **One staff cannot be both light and steady.** So the legs came off. The staff weighs 4.0 kg in the hand instead of 6.9, and stands in a weighted dock at home. The version to order has a carbon shaft with heat pipes and a crown that stands still, and weighs 4.6.
+- **Earlier dock study (G1 v0.9-D).** The legs came off. The staff weighs 4.0 kg in the hand instead of 6.9, and stands in a weighted dock at home. The version to order has a carbon shaft with heat pipes and a crown that stands still, and weighs 4.6.
 - **The laser module needs a dark filter.** By the scanned-beam safety rules it is Class 3R as sold. A fixed filter is estimated to bring it inside Class 2, leaving 11 lumens, so the staff needs a dark room.
 - **The projector sits under the crown, not down in the shaft.** The picture spreads too fast to travel up the tube. In the crown to build it stands still and only the mirror turns.
 - **Depth comes from the 360° cameras.** A perfectly co-linear camera sees no parallax, so it cannot measure distance. It is still the best way to check where the light lands.
@@ -154,6 +163,8 @@ And from the studies of the turret, the legless staff and the window:
 - **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror. A strong pulsed laser could freeze it, but the camera would still see an eye only once a turn, five times a second and not 120. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
 - **The staff cannot usefully balance itself.** A 5° lean and a small knock take about 10 kg of gyroscopes. A heavy rim on the mirror's spindle removes less than 0.002% of the sway; the same weight on a soft spring works far better.
 
+**G1 v0.9-D · Dock study**
+
 ![The staff in its dock, the dock, and the ferrule from below](cad/renders/legless.png)
 
 And from the latest ones, on two people, film cameras and a thermal spine:
@@ -166,9 +177,11 @@ And from the latest ones, on two people, film cameras and a thermal spine:
 - **A thermal spine works for Gen 1, with heat pipes.** Two of them lift the computer's 13 W to sixteen fins through the carbon, and hold it to 40 °C in silence. A solid aluminium bar would let it reach 123 °C.
 - **It does not cool Gen 2.** Ordinary heat pipes run dry 0.25 m below the crown. Pumped water gets further, but a metre of fins sheds only 88 of 355 W in silence.
 
+**G1 v1.0 · Original thermal spine**
+
 ![The spine: whole, cut open, and without its carbon](cad/renders/thermal_spine.png)
 
-And from the crown that stands still, which is the head to build:
+**G1 v1.0 · Original open crown with four posts**
 
 ![The open crown taken apart on the left, and throwing a picture on the right](cad/renders/open_crown.png)
 

@@ -1,5 +1,8 @@
 # A grip for either hand, with controls you can swap
 
+> **G1 v1.3-L / H · Grip B / C component references, original load cases**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "stop overloading the thumb, distribute controls naturally across the thumb and fingers like a mouse + stick, make control modules/shells swappable, and make the layout ambidextrous for left- and right-handed users" (Mick, 2027-01-01, [issue #98](https://github.com/mickdarling/technostaff/issues/98))
 
 **It works on paper: one grip fits a left and a right hand, a small and a large one, and no part is made for one side only.** The thumb comes from behind, on its own side. The fingers come round the front. How far they come depends on the hand, so the lower half of the grip turns round the shaft. The same turn that fits it to a large hand also fits it to the other hand.
@@ -12,6 +15,8 @@
 
 [![Six views of a jointed wooden hand on the grip: a right and a left hand from the holder's side, a right hand with the strap, and a small right, a large right and a large left hand from the far side](figures/grip_hands.svg)](figures/grip_hands.svg)
 
+*G1 v1.3-L / v1.3-H · Grip reference · Hand positions*
+
 **What I would do.** Print the sleeves and set A in plain plastic, without any electronics, and let five people hold it with 4.8 kg hanging from it. It takes about 180 g of plastic and some screws. Everything on this page about comfort is my arithmetic, and that test is worth more than all of it ([section 8](#8-what-nobody-knows-yet)).
 
 **Your decisions:**
@@ -22,6 +27,8 @@
 > **Status:** calculated, drawn as parts, and tried for collisions. Nothing is printed, nothing is on the order sheets, and no program runs in it yet.
 
 [![The grip with its three sets of controls, from the holder's side and from the far side](figures/grip_configs.svg)](figures/grip_configs.svg)
+
+*G1 v1.3-L / v1.3-H · Grip reference · Control sets A–C*
 
 The pictures show the real parts. The hand is a stand-in made of rods, with the lengths of the hand model. The numbers come from [`sim/grip.py`](../sim/grip.py), the parts and their checks from [`cad/modular_grip.py`](../cad/modular_grip.py), and the contacts from [`hardware/electrical/grip_bay.py`](../hardware/electrical/grip_bay.py):
 
@@ -38,6 +45,8 @@ python3 -m hardware.electrical.grip_bay   # the tables about contacts and prices
 A hand round a shaft is like a string of known length. How long it is follows from the thickest rod that thumb and middle finger can just close round, and that has been measured on many people. This shaft is 50.8 mm thick, and with the grip on it 57.8 mm. Even the large hand does not quite close round that.
 
 [![Four hands round the shaft from above, and how far their thumbs have to go](figures/grip_reach.svg)](figures/grip_reach.svg)
+
+*G1 v1.3-L / v1.3-H · Grip reference · Reach*
 
 | Hand | Length | Thickest rod it closes round | Lower sleeve, right hand | Left hand | Three fingers on their buttons | The hand may turn by |
 |---|---|---|---|---|---|---|
@@ -78,6 +87,8 @@ The body sizes are [NASA's table of 1978](https://www.denix.osd.mil/ergo-wg/deni
 ## 3. What you can see
 
 [![A person with the staff in hand, and three views along the line of sight: screen and right hand, screen and left hand, thumbstick](figures/grip_sight.svg)](figures/grip_sight.svg)
+
+*G1 v1.3-L / v1.3-H · Grip reference · Screen angles*
 
 | The screen leans by | Seen at a slant of, arm a little ahead | With the elbow at the body | Lines of text that fit | Stands out from the shaft's middle |
 |---|---|---|---|---|
@@ -128,6 +139,8 @@ With this grip on it the staff weighs 4.8 kg. Held by friction alone, a hand wou
 ## 5. How it is put together
 
 [![The grip taken apart, and the five modules side by side](figures/grip_parts.svg)](figures/grip_parts.svg)
+
+*G1 v1.3-L / v1.3-H · Grip reference · Parts*
 
 - **Two sleeves of two halves each.** They go round the shaft from both sides, so the crown stays on. Under them lie strips of silicone, half a millimetre thick.
 - **The upper sleeve is clamped and stays.** Four screws hold it with more than 1,100 N, and a jerk of three times the staff's weight pulls with 142 N. On the tube that is 0.4 MPa, which carbon does not mind.

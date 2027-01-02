@@ -1,5 +1,8 @@
 # A crown that stands still, with fins and one turning mirror
 
+> **G1 v1.0 · Four-fin open crown**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "Do **not** rotate the entire outer head assembly. Only the internal steering mirror(s) rotate inside the open optical zone." "Replace solid/half-closed housing walls with thin **radially oriented structural fins**." "A clean, easy-to-access **top mounting deck/platform** above the optical zone capable of carrying **cameras and/or sensors**." (Mick, 2026-12-30, [issue #63](https://github.com/mickdarling/technostaff/issues/63))
 
 > **This is the head to build,** from the first staff on. Mick chose it on 2027-01-01: "The Technostaff is meant to be sculptural and artistic, not an industrial enclosure." The closed head, where projector, mirror and shroud turn together, stays in the project for comparison only.
@@ -20,6 +23,8 @@
 > **Status:** thirteen parts drawn, checked for collisions and traced with light on a computer. The wiring, one new circuit board and the lid's switches are designed as well. Nothing is built ([section 9](#9-build-it)).
 
 [![The crown from above at a wall and toward a corner, the light the fins take, and the widest upright picture](figures/open_crown.svg)](figures/open_crown.svg)
+
+*G1 v1.0 · Four-post geometry*
 
 Every calculated number comes from [`sim/open_crown.py`](../sim/open_crown.py):
 
@@ -225,6 +230,8 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 [![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)](../cad/renders/open_crown.png)
 
+*G1 v1.0 · Four-fin render*
+
 Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`. They were drawn again on the night of 1 January, with the neck as it is now: metal, ribbed, with its vents and fan ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
 Thirteen new parts, a fan and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
@@ -322,5 +329,7 @@ Then try these, together with the manual's own tests:
 **The crown board can be made.** Its [files](../hardware/electrical/pcb_spec.md#the-crown-boards-files) agree with the wiring, by a program that reads them back. Have somebody look at them before you order.
 
 [![Crown board, front and back](../hardware/pcb/crown/crown.svg)](../hardware/pcb/crown/crown.svg)
+
+*G1 v1.0 · Crown circuit board*
 
 **Not done yet:** the head board has no copper drawn. The [board specification](../hardware/electrical/pcb_spec.md) says what it needs.

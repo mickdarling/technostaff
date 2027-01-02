@@ -1,5 +1,8 @@
 # One crown, two modes: round the walls, and straight ahead like a flashlight
 
+> **G1 v1.1 · Axial flashlight study**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "With the radial-vane version of the crown (#63), the crown does not need to rotate like the previous one did, though it could still rotate if we wanted it to in certain circumstances. Come up with some interesting optical routing to actually project linearly along the staff itself — straight up/away from the crown — if one was holding the staff like a giant flashlight." (Mick, 2026-12-31, [issue #76](https://github.com/mickdarling/technostaff/issues/76))
 
 **It works, and the simplest way is the best: a hole in the top, and a mirror that swings out of the beam.** In the [open crown](OPEN_CROWN.md) the projector already shines straight up the staff. Only the mirror and what hangs over it are in the way. Here the mirror hangs in an open ring, and its own tilt motor folds it back beside the beam. The light then leaves without meeting any glass after the projector's filter.
@@ -19,7 +22,11 @@
 
 [![Two sections through the crown: the mirror sends the light to a wall, and the mirror parked beside a beam that goes straight up. Below, the deck from above and the light by direction](figures/axial_flashlight_modes.svg)](figures/axial_flashlight_modes.svg)
 
+*G1 v1.1 · Mirror positions*
+
 [![The same crown twice: on the left its light goes straight out of the top, on the right to a wall](../cad/renders/axial_flashlight.png)](../cad/renders/axial_flashlight.png)
+
+*G1 v1.1 · Axial crown render*
 
 The picture was drawn again on the night of 1 January, with the ribbed neck ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
@@ -46,6 +53,8 @@ python3 cad/render_flashlight.py        # the picture above; needs Blender
 | Colours stay together | **yes** | yes | no: red and blue 10 dots apart |
 
 [![Sections through the three crowns with their rays](figures/axial_flashlight_options.svg)](figures/axial_flashlight_options.svg)
+
+*G1 v1.1 · Optical alternatives*
 
 - **Today's mirror cannot get out of the way.** Its glass lies on the axis it turns about. Even edge-on it stands in the middle of the light and lets 52% past at best. And the hub above it is solid.
 - **The periscope's trouble is the picture's size, not its mirrors.** The picture grows by 0.71 mm for each mm of path, and beside a middle of 48 mm there is no room for it. A middle of only 24 mm still needs a crown 280 mm across. The largest picture that comes out whole is 17° × 10°.
@@ -139,6 +148,8 @@ The files are in [`cad/axial/`](../cad/axial/), the sources in [`cad/scad/`](../
 
 [![Plans of the crown with a fin in the picture and turned until it is free, and the widest clean picture by direction](figures/axial_flashlight_clicks.svg)](figures/axial_flashlight_clicks.svg)
 
+*G1 v1.1 · Control timing*
+
 | Crown | Directions with a clean picture | Widest upright picture, average | Worst direction |
 |---|---|---|---|
 | Fixed | 20% | 5° | 0° |
@@ -166,6 +177,8 @@ Today the staff goes dark when it leans by 12°. A flashlight is level. So the 1
 6. **It points no more than 30° below level.**
 
 [![Felt weight and turning rate, in good hands and in three accidents](figures/axial_flashlight_grip.svg)](figures/axial_flashlight_grip.svg)
+
+*G1 v1.1 · Load and movement*
 
 **A calm hand that opens is no accident.** The light goes at once, and it is back half a second after the hand is. Only a staff that then falls or swings, or lies about for ten seconds, needs the key again.
 

@@ -1,5 +1,8 @@
 # Finned radiator: the computer's heat out at the top of the shaft
 
+> **G1 v0.9-R · Alternative radiator**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 Mick's idea is a set of metal fins round the shaft near the crown. This page works out which way the fins should run, how much heat they shed, and what else changes if they are fitted. The part is drawn, but it is an option. The standard builds do not have it.
 
 Every calculated number comes from [`sim/thermal.py`](../sim/thermal.py), checked against solved airflow from [`sim/airflow.c`](../sim/airflow.c):
@@ -19,6 +22,8 @@ Contents: [1 Summary](#1-summary) · [2 What has to be cooled](#2-what-has-to-be
 **Run the fins up the shaft, and fit the radiator if you want a silent staff with a cool grip.** Sixteen vertical fins, cut into a 281 mm aluminium section under the camera ring, carry away the computer's 13 W in still air. The hottest metal reaches 43 °C in a 22 °C room.
 
 ![Hottest metal and weight for seven shafts](figures/radiator_thermal_compare.svg)
+
+*G1 v0.9-R · Heat comparison*
 
 | Question | Answer |
 |---|---|
@@ -127,6 +132,8 @@ The fins are only part of the path. Heat first has to spread from a shoe that co
 
 ![Section through the collar, and temperature against height](figures/radiator_section.svg)
 
+*G1 v0.9-R · Radiator section*
+
 ## 5. Carbon below the radiator
 
 **Heat no longer stands in the way.** Bare carbon would pass 100 °C at the shoe. Below a radiator it carries only 0.7 W. At the middle of the grip the tube is within 1 °C of the room.
@@ -179,6 +186,8 @@ The brief guessed 25 to 45 W. The collar can do that, but only at 59 to 83 °C. 
 ## 8. The part
 
 ![The radiator on the staff](../cad/renders/radiator.png)
+
+*G1 v0.9-R · Upper radiator render*
 
 [Drawing](../cad/drawings/radiator_collar.svg) · [STL](../cad/stl/radiator_collar.stl) · [OpenSCAD source](../cad/scad/radiator_collar.scad) · [Lower tube drawing](../cad/drawings/lower_tube.svg)
 

@@ -1,5 +1,8 @@
 # The staff without legs, and its dock at home
 
+> **G1 v0.9-D · Dock and ferrule study**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "We will not have the legs at all unless for home storage and a charging stand." (Mick, 2026-12-26)
 
 So the legs are gone. The shaft now ends in a plain machined ferrule with a rubber tip, and a separate weighted dock holds the staff up at home and charges it. This page gives the parts and the new weights. It also answers two further questions: could the staff balance itself, and would a heavy flywheel at the top steady it?
@@ -21,6 +24,8 @@ Contents: [1 Summary](#1-summary) · [2 Ferrule and dock](#2-the-ferrule-and-the
 
 ![Three silhouettes, the weight of a balancer, and how the parked staff rings](figures/legless_staff.svg)
 
+*G1 v0.9-D · Dock geometry*
+
 - **It is much better to carry.** 4.0 kg instead of 6.9 kg, balanced 0.26 m below the hand instead of 0.64 m. Holding it at a 30° lean takes 5 N·m instead of 22.
 - **It cannot stand by itself, so it needs a hand or the dock.** In the dock it tips at 22° and takes a push of 11 N at shoulder height, about the same as on its legs.
 - **Dropping the legs does not make balancing easier.** The torque that pulls it over is the same as before, 3.3 N·m at a 5° lean. The legs and ballast sat on the floor, where they hardly counted.
@@ -33,6 +38,8 @@ Contents: [1 Summary](#1-summary) · [2 Ferrule and dock](#2-the-ferrule-and-the
 ## 2. The ferrule and the dock
 
 ![The staff in its dock, the dock, and the ferrule from below](../cad/renders/legless.png)
+
+*G1 v0.9-D · Dock and ferrule render*
 
 **The ferrule** is one turned piece, flush with the shaft, held by three flush screws. A rubber ring takes the wear, like the tip of a walking stick. The charging contacts sit inside that ring, 6 mm clear of the floor. Undo the three screws and the battery slides out.
 

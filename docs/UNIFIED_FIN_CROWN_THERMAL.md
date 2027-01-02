@@ -1,5 +1,8 @@
 # Ribs that grow into the crown, and where the heat really is
 
+> **G1 v1.0 · Four posts, 16 neck ribs**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "Those radiator fins might be too small." "Some of the radiator fins could extend up and become the crown radial posts." (Mick, 2026-12-31, [issue #81](https://github.com/mickdarling/technostaff/issues/81))
 
 **The ribs can grow up to the crown, and they are needed there more than on the shaft.** The sums found a fault: in the open crown's closed plastic neck the projector would bake at about 55 °C ([issue #87](https://github.com/mickdarling/technostaff/issues/87)). Its maker allows 35 °C. So the neck is aluminium now, with ribs in line with the fins below it. They sweep out into the crown's four posts and end under the light.
@@ -13,6 +16,8 @@
 - **It costs weight.** The metal neck weighs 505 g, the plastic one 195 g. Fan and vents add 23 g.
 
 ![The crown from the side with ribs that run up into its posts, and the temperature round the projector for seven necks](figures/crown_heat.svg)
+
+*G1 v1.0 · Neck cooling model*
 
 > **Status:** calculated and drawn. Nothing is built, no temperature has been measured, and the neck's price is a guess until a shop has quoted it.
 
@@ -87,6 +92,8 @@ The first number holds if a darker picture makes no less heat at all, the second
 ### The fan
 
 [![A vent from the side, cut open and from behind: ten channels that go up and come down again](../cad/drawings/crown_vent.svg)](../cad/drawings/crown_vent.svg)
+
+*G1 v1.0 · Vent drawing*
 
 Room air comes in through a vent in front, where a fan of 30 mm is screwed to it. It passes the projector, goes down through the opening that the cables use, and leaves through a second vent low at the back. Both vents are the same printed part. Each of its ten channels goes up at 45° and comes down again, so nothing can look through.
 
@@ -177,6 +184,8 @@ Nothing like that is drawn. On such a day the program can slow the computer, or 
 ## 7. The part
 
 [![The neck of the open crown, with its ribs and ears](../cad/drawings/crown_neck.svg)](../cad/drawings/crown_neck.svg)
+
+*G1 v1.0 · Neck drawing*
 
 - **Two windows for the vents,** one in front and one low at the back. They take 5% of the wall. The neck is as stiff as before: its slowest shake stays at 29 Hz.
 - **Printed in metal.** [JLC3DP](https://jlc3dp.com/help/article/aluminium6061) prints 6061 aluminium. It states 172 W/m·K, walls of more than 2.0 mm recommended and more than 1.5 mm at least, ±0.3 mm up to 100 mm and ±0.4% above. The neck's wall is 2.2 mm between the ears, and the ribs are 1.6 mm.

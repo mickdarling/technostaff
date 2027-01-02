@@ -225,7 +225,8 @@ def test_the_page_quotes_the_numbers():
         f"would sway only {thin['sway']['Hz']:.1f} times a second",
         f"push it down from {100 * s3['sleeve_m'][0]:.0f} to {100 * s3['sleeve_m'][1]:.0f} cm above the floor",
         f"carries {s3['strut_N']:.0f} N", f"sees {s3['leg_MPa']:.0f} MPa",
-        "Corrected on 2 January 2027", "figures/legs.svg", "I would take three",
+        "Corrected on 2 January 2027", "figures/legs.svg", "Selected for G1 v1.3-H",
+        f"three spring-loaded legs with feet {100 * s3['reach_m']:.0f} cm from the axis",
     ):
         assert quote in PAGE, quote
     assert "docs/FREESTANDING_LEGS.md" in (ROOT / "README.md").read_text()

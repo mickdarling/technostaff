@@ -1,0 +1,139 @@
+{
+  "version": "G1 v1.3",
+  "angles_deg": [
+    60,
+    180,
+    300
+  ],
+  "fin_only_half_pan_deg": [
+    5.75,
+    19.0
+  ],
+  "park_clear_mm": 2.091694412349493,
+  "old": {
+    "grip_start_mm": 1101.5,
+    "collar_gap_mm": -18.5,
+    "blade_gap_mm": 1.5,
+    "face_cm2": 645.12
+  },
+  "new": {
+    "grip_start_mm": 1101.5,
+    "collar_gap_mm": 61.5,
+    "blade_gap_mm": 81.5,
+    "face_cm2": 714.24
+  },
+  "loads": {
+    "changes_g": {
+      "v1.2 top vs open": 20.8,
+      "one fewer steel fin": -45.4,
+      "spine_blade removed": -219.2,
+      "spine_blade fitted": 226.1,
+      "thermal_spine_collar removed": -356.4,
+      "thermal_spine_collar fitted": 285.2,
+      "crown_neck removed": -504.8,
+      "crown_neck fitted": 531.6,
+      "grip B": 186,
+      "grip C vs B": 22,
+      "three legs": 423.1
+    },
+    "L": {
+      "kg": 4.726,
+      "balance_m": 0.997,
+      "weight_N": 46.4,
+      "planted_N": {
+        "0": 0.0,
+        "5": 3.37,
+        "10": 6.8,
+        "15": 10.33
+      },
+      "horizontal_Nm": 9.34
+    },
+    "H": {
+      "kg": 5.171,
+      "balance_m": 0.927,
+      "weight_N": 50.7,
+      "planted_N": {
+        "0": 0.0,
+        "5": 3.43,
+        "10": 6.92,
+        "15": 10.51
+      },
+      "horizontal_Nm": 13.79
+    }
+  },
+  "overlap_mm3": {
+    "crown_fins / axial_rollers": 0.0,
+    "crown_cable_fin / cam_pan_motor": 0.0,
+    "crown_films / cam_pan_motor": 0.0,
+    "crown_cable_fin / cam_wheel": 0.0,
+    "crown_fins / cam_hub": 0.0,
+    "crown_cable_fin / cam_hub": 0.0,
+    "crown_fins / crown_neck": 0.0,
+    "crown_cable_fin / crown_neck": 0.0,
+    "cam_hub / cam_pan_motor": 0.0,
+    "cam_hub / axial_rollers": 0.0
+  },
+  "light": {
+    "v1.2 first shadow -1": {
+      "el": 0,
+      "pan": -9,
+      "clean": 0.9940476190476191,
+      "blocked": {
+        "crown_fins": 0.005952380952380952
+      }
+    },
+    "v1.2 first shadow +1": {
+      "el": 0,
+      "pan": 9,
+      "clean": 0.9940476190476191,
+      "blocked": {
+        "crown_fins": 0.005952380952380952
+      }
+    },
+    "v1.3 first shadow -1": {
+      "el": 0,
+      "pan": -22,
+      "clean": 0.9970238095238095,
+      "blocked": {
+        "crown_fins": 0.002976190476190476
+      }
+    },
+    "v1.3 first shadow +1": {
+      "el": 0,
+      "pan": 22,
+      "clean": 0.9970238095238095,
+      "blocked": {
+        "crown_fins": 0.002976190476190476
+      }
+    },
+    "axial": {
+      "1.0": {
+        "clean": 0.9785841760856633,
+        "blocked": {
+          "cam_yoke": 0.017846519928613924,
+          "crown_fins": 0.0035693039857227844
+        }
+      },
+      "0.95": {
+        "clean": 0.9952409280190363,
+        "blocked": {
+          "cam_yoke": 0.001189767995240928,
+          "crown_fins": 0.0035693039857227844
+        }
+      },
+      "0.9": {
+        "clean": 1.0,
+        "blocked": {}
+      }
+    },
+    "side_park": {
+      "clean": 0.7941701368233195,
+      "blocked": {
+        "cam_mirror": 0.024390243902439015,
+        "cam_tray": 0.17073170731707393,
+        "cam_yoke": 0.00892325996430696,
+        "crown_fins": 0.001784651992861392
+      }
+    }
+  }
+}

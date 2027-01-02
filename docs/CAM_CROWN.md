@@ -1,5 +1,8 @@
 # One crown for walls, ceiling and the floor at its foot
 
+> **G1 v1.2 · Four-fin cam and four reflector panes**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "Mount the crown steering mirror on a non-circular cam and restore the top crown ring with a downward-facing mirror surface" (Mick, 2027-01-01, [issue #97](https://github.com/mickdarling/technostaff/issues/97))
 
 **It works, by calculation and on the real parts in the CAD model, and it needs no third motor.** A slot cut in a plate slides the mirror while the tilt motor turns it. Near its axis the mirror lights walls and ceiling. Far back it looks steeply down. At the end it stands beside the beam, and the light goes straight up. Aimed steeply up, it lights a ring of four flat mirrors round the crown's top, and they send the light down to the staff's foot.
@@ -19,7 +22,11 @@
 
 [![Three sections of the crown: the mirror aimed at a wall, drawn back beside the beam, and aimed up at the ring, which sends the light down. Below them the cam plate, and the ring from below](figures/cam_crown_states.svg)](figures/cam_crown_states.svg)
 
+*G1 v1.2 · Four-fin cam positions*
+
 [![Three charts: how far the cam holds the mirror behind its axis, how much of the picture leaves four different crowns, and where on the floor a picture can lie](figures/cam_crown.svg)](figures/cam_crown.svg)
+
+*G1 v1.2 · Cam geometry and clearances*
 
 Photographs by Blender have to wait for a quiet night: [issue #93](https://github.com/mickdarling/technostaff/issues/93). The numbers come from [`sim/cam_crown.py`](../sim/cam_crown.py), and those of the real parts from [`cad/cam_crown.py`](../cad/cam_crown.py):
 

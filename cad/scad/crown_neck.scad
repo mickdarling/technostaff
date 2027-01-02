@@ -1,10 +1,10 @@
 // Crown neck: the fixed housing under the open crown, in place of the pan stage and its bearings.
 //
 // Aluminium, printed in metal: the projector heats it from inside, and nothing but the wall takes the heat away. Ribs
-// sweep up from the collar, in line with its fins. With the four posts they make a ring of 16, and they end under the
+// sweep up from the collar in 16 positions (18 on v1.3), including the post locations. They end under the
 // light. Plastic of this shape would bake the projector: docs/UNIFIED_FIN_CROWN_THERMAL.md.
 // The projector stands inside on its cradle, whose round flange rests on the ledge. Boards go
-// in from above, below that ledge. Four pairs of ears hold the fins; beside each pair a slit lets
+// in from above, below that ledge. Paired ears hold the fins; beside each pair a slit lets
 // the flat cable out. The ear away from the cable is tall: it reaches as high as the light allows,
 // so that less of the fin can bend. The eight distance sensors look out near the bottom, as before.
 // Print it upright. z = 0 is at pan_z.
@@ -27,7 +27,7 @@ fin_screws = [12, 28, 47];              // as in crown_fin; the third has only t
 lid_screw = top - 4;
 tap = 2.5;                              // M3, cut into the metal
 thin = 2.2;                             // the wall between the ears. It stays thicker at the ears and round the rim
-ribs = 16;                              // four of these places are the posts'
+ribs = v13 ? 18 : 16;                 // align ribs with vents and posts
 rib_t = 1.6;                            // about the least that the shop prints in aluminium
 rib_out = oc_across / 2;                // flush with the posts
 rib_low = 32;                           // above the distance sensors' view
@@ -51,12 +51,12 @@ module rib() {
 module all_ribs() {
     difference() {
         for (k = [0:ribs - 1]) rotate(oc_fin_a + k * 360 / ribs)
-            if (k % (ribs / 4) > 0) rib();
+            if (k % (ribs / oc_count) > 0) rib();
             else intersection() {
                 rib();
                 translate([0, -ear_t, 0]) cube([2 * rib_out, 2 * ear_t, foot - 1]);
             }
-        for (a = [oc_fin_a:90:oc_fin_a + 270], z = fin_screws) rotate(a)
+        for (a = [oc_fin_a:oc_pitch:oc_fin_a + 360 - oc_pitch], z = fin_screws) rotate(a)
             translate([outer + 5.5, ear_t, foot + z]) rotate([-90, 0, 0]) hole(7.4, 60);
         for (a = [0:90:270]) rotate(a) translate([outer - 0.5, 0, lid_screw]) rotate([0, 90, 0]) hole(6, 12);
     }
@@ -66,7 +66,7 @@ module all_ribs() {
 module spare() {
     difference() {
         rotate_extrude($fn = fn_big) translate([outer - thin, 36]) square([thin + 1, top - 9 - 36]);
-        for (a = [0, 90]) rotate(oc_fin_a + a)
+        for (a = v13 ? [0, 120, 240] : [0, 90]) rotate(oc_fin_a + a)
             translate([-outer - 2, -ear_t - 3, 30]) cube([2 * outer + 4, 2 * ear_t + 6, top]);
     }
 }
@@ -88,16 +88,18 @@ module crown_neck() {
                 [bore, 34], [body_ir, 34 - (bore - body_ir)], [body_ir, pan_floor], [20, pan_floor]]);
               spare();
             }
-            for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
+            for (a = [oc_fin_a:oc_pitch:oc_fin_a + 360 - oc_pitch]) rotate(a) {
                 fin_ear(gap, low_ear);
                 fin_ear(-gap - ear_t, tall_ear);
             }
         }
-        for (a = [oc_fin_a:90:oc_fin_a + 270]) rotate(a) {
+        for (a = [oc_fin_a:oc_pitch:oc_fin_a + 360 - oc_pitch]) rotate(a) {
             for (z = fin_screws) translate([outer + 5.5, -gap + 0.5, foot + z]) rotate([90, 0, 0]) hole(tap, 5.5);
             for (z = [fin_screws[0], fin_screws[1]]) translate([outer + 5.5, 10, foot + z]) rotate([90, 0, 0]) hole(3.4, 10);
             // The slit for the cable, which then lies on the fin's face.
             translate([bore - 1, -gap, foot + 37]) cube([oc_neck_wall + 2, gap + 1.7, 14]);
+        }
+        for (a = [45:90:315]) rotate(a) {
             // Screws into the camera collar, and a way past the ledge for the screwdriver.
             translate([collar_bolt_r, 0, pan_floor]) countersunk(3.4, 6.4, 6);
             translate([collar_bolt_r, 0, ledge - 12]) hole(7.4, 14);

@@ -147,8 +147,8 @@ module at_crown_cradle() { translate([0, 0, deck_z]) crown_cradle(); }
 module at_crown_shelf() { translate([0, 0, deck_z]) crown_shelf(); }
 module at_crown_vents() { for (k = [0, 1]) rotate(180 * k) translate([0, 0, pan_z + oc_vent_z[k]]) crown_vent(); }
 module at_crown_fan() { translate([oc_vent_x - 0.1, 0, pan_z + oc_vent_z[0]]) small_fan(oc_fan); }
-module by_fin(k) { rotate(oc_fin_a + 90 * k) children(); }
-module at_crown_fins() { for (k = [0:3]) if (k != oc_cable_fin) by_fin(k) translate([0, 0, oc_foot_z]) crown_fin(); }
+module by_fin(k) { rotate(oc_fin_a + oc_pitch * k) children(); }
+module at_crown_fins() { for (k = [0:oc_count - 1]) if (k != oc_cable_fin) by_fin(k) translate([0, 0, oc_foot_z]) crown_fin(); }
 module at_crown_cable_fin() { by_fin(oc_cable_fin) translate([0, 0, oc_foot_z]) crown_cable_fin(); }
 module at_crown_hub() { translate([0, 0, tilt_z + oc_floor]) crown_hub(); }
 module at_crown_deck() { translate([0, 0, oc_deck_z]) crown_deck(); }

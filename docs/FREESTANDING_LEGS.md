@@ -1,5 +1,8 @@
 # Legs that a foot pushes out
 
+> **G1 v1.3-H · Tripod reference, stability calculated on the earlier 4.602 kg body**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 > "Maybe we should have push-down legs so it can stand on its own wherever it goes … you just push down a little, I can push it down with my foot even, and the legs would go out from the staff." (issue [#92](https://github.com/mickdarling/technostaff/issues/92))
 
 **It can be done, with three legs.** They are hinged low on the tube and fold up along it for walking. Step on a sleeve above them and push it down until it clicks: the legs swing out and the staff stands on them. The feet land 50 cm from the staff, and each leg is 48 cm long. Four legs could be 35 cm long, but four rock on a floor that is not flat.
@@ -7,6 +10,8 @@
 > **Corrected on 2 January 2027.** The first version advised four legs. It was wrong in three ways. It stood an older, lighter staff on them, 4.0 kg where the one to build has 4.6. It said that all feet touch on any floor, and only three do. And it compared legs on a sloping floor with the dock on a level one.
 
 ![How hard a push tips the staff on three, four or five legs, and three legs folded and open](figures/legs.svg)
+
+*G1 v1.3-H · Tripod comparison on the original 4.602 kg body*
 
 - **Why three.** Three feet stand firm on any floor. With four, one foot hangs in the air as soon as its spot is more than 2.5 mm too high or too low; up to there the legs bend enough. Then the staff rocks to and fro at a touch. With one foot on the edge of an 8 mm rug it rocks by 0.9°, and the picture on a wall 3 m away moves 5 cm up and down. Three feet on the same rug lean the staff by 0.6°, and there it stays.
 - **What three cost.** The staff tips over the line between two feet. With three, that line passes half the feet's distance from the staff, with four 71% of it. So three have to reach 50 cm out instead of 35.5: more to trip over.
@@ -50,6 +55,6 @@ With the whole staff on one foot, which is worse than just before it tips:
 - **No CAD yet.** The sleeves, hinges, legs, struts, catch and spring need drawing, and a printed model needs trying by foot. Photographs wait for a quiet night (#93).
 - **The staff's program** does not know the legs. On legs it is neither docked nor held, and no rule is needed for that.
 
-**Your decision:** three legs, as you asked, with feet 50 cm out? Or four, 35.5 cm out, that can rock? I would take three.
+**Selected for G1 v1.3-H** — three spring-loaded legs with feet 50 cm from the axis. Recheck stability with the revised mass distribution and test the latch before relying on it.
 
 > **Status:** calculated with `python3 -m sim legs`. Nothing is drawn, built or tried.

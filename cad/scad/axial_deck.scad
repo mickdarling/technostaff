@@ -19,7 +19,7 @@ module axial_deck(turn = 0) {
             translate([0, 0, -oc_floor - oc_hub_h]) raster_beam(oc_floor + oc_hub_h + oc_deck_t + 1, ax_gap);
             translate([0, 0, -1]) cylinder(h = 9, r = out_r - 2.8, $fn = fn_big);
         }
-        for (a = turn == 0 ? [0, 90, 155, 205, 270] : [0, 90, 158 + turn, 220 + turn, 270]) rotate(a) translate([68.5, 0, oc_deck_t]) countersunk(3.4, 6.4, 6);
+        for (a = turn == 0 ? [0, 90, 155, 205, 270] : [0, 90, v13 ? 158 : 158 + turn, 220 + turn, 270]) rotate(a) translate([68.5, 0, oc_deck_t]) countersunk(3.4, 6.4, 6);
         for (a = [0, 180], y = [-10, 10]) rotate(a) translate([oc_post_x - 8, y, -1]) hole(2.5, oc_deck_t + 2);
         // The motor's still end. Slots let the wheel be pressed against the ring.
         rotate(turn) translate([ax_motor_x, 0, -1]) motor_slots(3.2, oc_deck_t + 2, [45, 135, 225, 315]);

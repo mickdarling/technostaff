@@ -1,5 +1,8 @@
 # Thermal spine: metal inside the shaft, blades through the carbon
 
+> **G1 v1.0 · Ø76 mm spine, 160 mm blades**
+> [Current G1 v1.3 drawing and version guide](THREE_FIN.md) · Measurements and conclusions below apply to the configuration shown here.
+
 Mick's idea is a carbon shaft with a metal spine inside it. Aluminium blades stand on the spine and come out through slots in the carbon, so that the whole shaft sheds heat while the carbon keeps it stiff and cool to hold. This page works out how to carry the heat, what the slots cost, and what happens where carbon meets aluminium. The parts are drawn, as an option.
 
 Every calculated number comes from [`sim/spine.py`](../sim/spine.py), with the blades checked against solved airflow from [`sim/airflow.c`](../sim/airflow.c):
@@ -20,6 +23,8 @@ Contents: [1 Summary](#1-summary) · [2 Where it fits](#2-where-it-fits) · [3 T
 **The idea works for Gen 1, if heat pipes carry the heat and not a solid bar.** Two copper heat pipes, 6 mm thick, lift the computer's 13 W into two rows of blades. The hottest metal reaches 40 °C in a 22 °C room, with no fan and no pump. That is the coolest shaft in this study.
 
 ![The spine: whole, cut open, and without its carbon](../cad/renders/thermal_spine.png)
+
+*G1 v1.0 · Two banks of 160 mm blades*
 
 | Question | Answer |
 |---|---|
@@ -77,6 +82,8 @@ What is inside decides whether the blades get any heat to shed:
 **A heat pipe moves heat as steam.** Water boils at the warm end, condenses at the cool end and soaks back through a wick. Over this length it conducts [over a hundred times better than aluminium](https://www.electronics-cooling.com/2016/08/design-considerations-when-using-heat-pipes/) of the same size.
 
 ![Temperature up the shaft, and what each kind of pipe can lift](figures/thermal_spine_heat.svg)
+
+*G1 v1.0 · Thermal estimates*
 
 ## 4. Heat pipes and gravity
 
@@ -201,6 +208,8 @@ A glass layer is not a cure by itself. [In one long test](https://iopscience.iop
 ## 9. The parts
 
 ![Assembly, section and one blade in its slot](../cad/drawings/thermal_spine.svg)
+
+*G1 v1.0 · Spine section*
 
 [Collar drawing](../cad/drawings/thermal_spine_collar.svg) · [blade](../cad/drawings/spine_blade.svg) · [heat shoe](../cad/drawings/spine_shoe.svg) · [slotted tube](../cad/drawings/spine_tube.svg) · [collar STL](../cad/stl/thermal_spine_collar.stl) · [collar source](../cad/scad/thermal_spine_collar.scad)
 

@@ -202,8 +202,8 @@ def _tree(item: str, el: float | None, pan: float) -> tuple:
                          for f in place(item, el, pan).facets for i in range(1, len(f.verts) - 1)])
 
 
-def _hits(legs: list[tuple], el: float, pan: float, items: Iterable[str]) -> list[str | None]:
-    trees = [(i, _tree(i, el if i in TILT else None, pan if i in TILT + PAN else 0.0)) for i in items]
+def _hits(legs: list[tuple], el: float, pan: float, items: Iterable[str], tree_for=_tree) -> list[str | None]:
+    trees = [(i, tree_for(i, el if i in TILT else None, pan if i in TILT + PAN else 0.0)) for i in items]
     return [next((i for i, tree in trees if crown._met(tree, leg)), None) for leg in legs]
 
 
@@ -212,21 +212,24 @@ def _raster(at, grid: tuple[int, int]) -> list[tuple[float, float]]:
             for i in range(grid[0]) for j in range(grid[1])]
 
 
-def wall(el: float, pan: float = 0.0, grid: tuple[int, int] = (14, 8), spread: float = 0.75) -> dict:
+def wall(el: float, pan: float = 0.0, grid: tuple[int, int] = (14, 8), spread: float = 0.75,
+         *, tree_for=_tree) -> dict:
     """Steered: what leaves the crown of a raster aimed at ``el`` and ``pan`` degrees, and what stops the rest."""
     at = study.optics(CROWN, pan, el)
     spots = [at.trace(u, v) for u, v in _raster(at, grid)]
     legs = crown._legs(at, [s for s in spots if s is not None], spread)
-    return {"el": el, "pan": pan} | axial._tally(_hits(legs, el, pan, LIT), 4, len(spots))
+    return {"el": el, "pan": pan} | axial._tally(_hits(legs, el, pan, LIT, tree_for), 4, len(spots))
 
 
-def straight(pan: float = 0.0, el: float = PARK, grid: tuple[int, int] = (20, 12), spread: float = 0.75) -> dict:
+def straight(pan: float = 0.0, el: float = PARK, grid: tuple[int, int] = (20, 12),
+             spread: float = 0.75, *, tree_for=_tree) -> dict:
     """Retracted: what goes straight out of the top, past the parked mirror."""
     z, legs = D["tilt_z"] - D["pivot_drop"], []
     for i, j in product(range(grid[0]), range(grid[1])):
         way = unit((HIGH * ((2 * j + 1) / grid[1] - 1), WIDE * ((2 * i + 1) / grid[0] - 1), 1.0))
         legs += [((dx, dy, z), way, 320.0) for dx, dy in ((-spread, 0), (spread, 0), (0, -spread), (0, spread))]
-    return {"el": el, "pan": pan} | axial._tally(_hits(legs, el, pan, (*LIT, "cam_mirror")), 4, grid[0] * grid[1])
+    return {"el": el, "pan": pan} | axial._tally(_hits(legs, el, pan, (*LIT, "cam_mirror"), tree_for), 4,
+                                                      grid[0] * grid[1])
 
 
 BELOW = ("camera_ring",)  # what light from the ring still has to pass, besides what light for the walls may meet
