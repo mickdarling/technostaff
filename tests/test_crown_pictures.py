@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
-from cad import render_crown, render_crown_room, render_staff
+from cad import render_crown, render_crown_room, render_exploded, render_staff
 from sim import open_crown as oc
 from sim.staff import aim
 
@@ -23,6 +23,14 @@ def test_picture_is_whole_and_in_the_page(name, size):
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == size
     page = "DRAWINGS" if name == "staff_studio" else "OPEN_CROWN"
     assert f"renders/{name}.png" in (ROOT / f"docs/{page}.md").read_text()
+
+
+def test_the_exploded_view_moves_every_part_once():
+    grouped = [i for items, *_ in render_exploded.GROUPS.values() for i in items]
+    assert sorted(grouped) == sorted(render_exploded.jobs()) == sorted(asm.legless("crown") + asm.DOCK)
+    assert set(render_exploded.WEARS) <= set(grouped) and set(render_exploded.NAMES) == set(render_exploded.GROUPS)
+    rows = {row for *_, row in render_exploded.GROUPS.values()}
+    assert rows == {0, 1} and len(render_exploded.ROWS) == 2
 
 
 def test_the_studio_picture_is_the_staff_to_build_in_its_dock():
