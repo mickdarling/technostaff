@@ -62,6 +62,8 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 
 ## Interlock board: where things go
 
+**Do not lay the board out from this sketch: it does not fit yet ([#108](https://github.com/mickdarling/technostaff/issues/108)).** The parts would cover 90% of the front, the row with HEAD, LINK, STOP and KEY is 42.8 mm wide on a board of 39, and the lower left screw lies 2 mm under the relay.
+
 ```text
 top edge, toward the computer
 +---------------------------------------+

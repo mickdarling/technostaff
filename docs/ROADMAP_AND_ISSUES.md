@@ -8,7 +8,7 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 |---|---:|---|
 | [1 Solved](#1-solved) | 39 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 23 | Now |
+| [3 Design work left](#3-design-work-left) | 24 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -155,6 +155,7 @@ Nobody has to buy anything for these.
 | [#105](https://github.com/mickdarling/technostaff/issues/105) | Three Blender plates of the crown failed a blind reading | Their faults are fixed. Two are still misread by somebody who has not read the page, and stay out of the photo album: on the corner plate a fin's shadow falls on the corner, and on the floor plate the light runs behind a rib |
 | [#104](https://github.com/mickdarling/technostaff/issues/104) | The floor watch of #101 has no parts yet | The printed band for the seven sensors has a model that fits (`cad/foot_band.py`). Open: a second channel switch on the ring board, and seven cables down the tube. Only with a floor mirror |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics, parts lists, and for two of them a plan of where every part goes. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
+| [#108](https://github.com/mickdarling/technostaff/issues/108) | The interlock board's parts and plugs do not fit on it | Its front would be 90% full, one row of plugs is 4 mm wider than the board, and a screw lies under the relay. Comes before its layout (#36). To try: low parts on the back, and one plug for stop and key |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |
 | [#63](https://github.com/mickdarling/technostaff/issues/63) | A crown that stands still: fins, one turning mirror, a deck for cameras | **The head to build,** by Mick's choice. Worked out, drawn, wired and on the order sheets: [OPEN_CROWN.md](OPEN_CROWN.md). Its small board has its files. Open: somebody to review them, and every test on real parts |
 | [#50](https://github.com/mickdarling/technostaff/issues/50) | A mirror over the projector needs the interlock's two sensors moved | Concerns the EyeTap and the sensor turret only, which are options. The staff to order fits |
