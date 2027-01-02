@@ -20,7 +20,8 @@ DESIGNS = {
     "G1 v1.2": "The same with a cam that moves the mirror aside, and a ring of four mirrors for the floor",
     "G1 v1.3-L": "Three posts, touch pad, plain foot: to walk with",
     "G1 v1.3-H": "Three posts, round screen, three spring-loaded legs: to stand",
-    "G1 v1.4-H": "v1.3-H with a grip and crown that come off on a cable",
+    "G1 v1.4-H": "v1.3-H with a grip and crown that come off on a cable, wound up by hand outside. Replaced by v1.5-H",
+    "G1 v1.5-H": "v1.3-H with a grip and crown that come off on a cable from the middle of the shaft. The latest",
     "G1": "True for every G1: the same projector and the same filter",
     "G2": "Study of a larger head with three 4K projectors. It has no number yet",
     "Demo": "Projectors from a shop on a stand. No staff",
@@ -80,7 +81,9 @@ FIGURES = {
 
 # These say it themselves, in larger letters than a line at the bottom.
 OWN = {"g1-v1.3.svg": "G1 v1.3", "g1-v1.3-H_tripod.svg": "G1 v1.3-H", "g1-v1.4-h.svg": "G1 v1.4-H",
-       "g1-v1.3-H_tripod.png": "G1 v1.3-H"}
+       "g1-v1.3-H_tripod.png": "G1 v1.3-H",
+       **{f"g1-v1.5-h-{name}": "G1 v1.5-H" for name in ("film.gif", "overview.jpg", "handheld.jpg", "steps.jpg",
+                                                        "spool.jpg", "inside.jpg")}}
 
 PLATES = {
     "axial_flashlight.png": ("G1 v1.1", "four posts, mirror aside and mirror in the light"),
