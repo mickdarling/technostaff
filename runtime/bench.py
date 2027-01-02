@@ -29,6 +29,7 @@ BARE, FILTERED = RasterBeam(), RasterBeam(lumens=34.0 * 10 ** -0.5)
 DISTANCES = (0.100, 0.125, 0.160, 0.200, 0.400)  # m from the scanning mirror, ARCHITECTURE.md section 3.6
 METER_ERROR = 0.10  # a good hand-held meter, plus the aim of its 7 mm opening
 CLASS2_MW = 1.0  # the plain Class 2 number. A scanned beam may have a little more close up; nobody needs that here
+CLASS1_LONG_MW = 0.39  # Class 1 through a 7 mm opening for more than 10 s of visible light: sim/near_ground.py
 
 
 def aperture_mw(r: float, beam: RasterBeam = FILTERED) -> float:
@@ -252,6 +253,15 @@ def _steps() -> list[Step]:
     add("L7", 3, "Fall", "Tip the staff over into your hand. Dark before 20°? First with the "
         "resistor in place: `watch-board --log`, then "
         "`lean-watch --falls --log`.", "confirm")
+    add("L8", 3, "Floor mirror: the light at the foot", "Only with a floor mirror. The staff in its dock, a white "
+        "picture on the floor at its foot. The 7 mm opening looks up into the light, 30 cm above the floor and then "
+        "80 cm, where it is strongest. The higher reading.", "number", "mW", None,
+        round(CLASS1_LONG_MW * (1 - METER_ERROR), 2), gate=False,
+        why="Class 1 for a child or a cat that looks up into it (#101). Calculated: 10% and 15% of the limit")
+    add("L9", 3, "Floor mirror: somebody at the foot", "Only with a floor mirror. A dark bag as big as a cat, then a "
+        "child's jumper on a box 40 cm high, at ten places round the staff within 60 cm, in daylight. Dark at every "
+        "one, and lit again when it is taken away?", "confirm", gate=False,
+        why="the five sensors below the grip (#101). How much of a zone a dark coat has to fill is a guess")
     # --- 4: calibration --------------------------------------------------------------------------------------------
     add("C1", 4, "Self-test", "python3 -m runtime selftest. Everything ok?", "confirm")
     add("C2", 4, "Calibration", "python3 -m runtime calibrate. How far the rays miss each other.", "number", "mrad",
