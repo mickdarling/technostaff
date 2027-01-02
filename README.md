@@ -70,7 +70,7 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 ## Where it stands
 Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).
 
-![The staff, its head, and the head with the shroud off](cad/renders/overview.png)
+![The staff with its open crown, the crown, and the crown with its fins off](cad/renders/overview.png)
 
 | Read | For |
 |---|---|

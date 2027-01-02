@@ -37,11 +37,12 @@ The staff is drawn without legs, in its home dock. For the foot with folding leg
 
 ## 2. The look
 
-The staff should read as one quiet instrument: a cylinder on a cylinder on a cylinder.
+The staff should read as one quiet instrument: a slim shaft, a collar, and on top a crown that light comes out of.
 
-![Whole staff, head, and head with the shroud off](../cad/renders/overview.png)
+![Whole staff with its open crown, the crown, and the crown with its fins off](../cad/renders/overview.png)
 
-- **Three diameters only:** 140 mm head, 76 mm body, 51 mm shaft. Each step is square and has a fine edge break.
+- **The open crown on top,** 150 mm across: a ribbed neck, four fins, and a deck for cameras. Nothing in it turns but the mirror ([OPEN_CROWN.md](OPEN_CROWN.md)). It replaces the closed 140 mm head, which stays in the CAD as an older option.
+- **Below it, two diameters:** 76 mm collar, 51 mm shaft. Each step is square and has a fine edge break.
 - **Two colours:** light grey outside, matt black for whatever moves or touches the floor. The emergency stop is the only red.
 - **Nothing decorative.** Every opening on the outside is a lens, a sensor, a light or a screw.
 - **Few visible fasteners.** The shroud's screws are underneath it. The screws that hold the shaft are flush and small.

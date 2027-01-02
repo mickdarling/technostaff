@@ -29,7 +29,7 @@ Four findings shape that choice:
 
 If a warm grip matters, put a wooden sleeve where the hand goes and keep the aluminium underneath.
 
-![The staff, its head, and the head with the shroud off](../cad/renders/overview.png)
+![The staff with its open crown, the crown, and the crown with its fins off](../cad/renders/overview.png)
 
 ---
 
