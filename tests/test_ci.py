@@ -21,6 +21,18 @@ def test_every_package_is_compiled():
     assert packages <= listed, packages - listed
 
 
+def test_no_step_goes_on_after_a_failure():
+    """In ``a && b`` the shell forgives ``a``, even with ``set -e``, and goes on with the next line. So GCC's errors in
+    the firmware once went unnoticed. (``run: >`` makes one line of all its lines, so nothing comes after it.)"""
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        text = path.read_text()
+        for indent, block in re.findall(r"^( +)run: [|]-?\n((?:\1 +.*\n|\n)+)", text, re.M):
+            lines = [line.split("#")[0].strip() for line in block.splitlines()]
+            lines = [line for line in lines if line]
+            assert not [line for line in lines[:-1] if "&&" in line or "||" in line], path.name
+    assert re.search(r'make -C "\$program" clean all CC=gcc\n +make -C "\$program" clean all CC=clang\n', CI)
+
+
 def test_the_workflow_can_only_read_the_repository():
     assert re.search(r"^permissions:\n  contents: read$", CI, re.M)
     assert "secrets." not in CI and "pull_request_target" not in CI

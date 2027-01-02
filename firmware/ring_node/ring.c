@@ -71,7 +71,7 @@ uint32_t ring_foot(const ring_zone_t zone[RING_ZONES], uint16_t *doubt) {
     uint32_t nearest = RING_FAR_MM, unsure = 0;
     for (uint32_t z = 0; z < RING_ZONES; z++) {
         const ring_foot_zone_t *f = &RING_FOOT_TABLE[z];
-        uint32_t mm = zone[z].mm > 0 ? (uint32_t)zone[z].mm : 0;
+        uint32_t mm = zone[z].mm > 0 ? (uint32_t)zone[z].mm : 0, empty = f->empty_mm;
         uint32_t status = zone[z].status;
         int blind = !zone[z].targets || status == 255;
         if (blind || (status != 5 && status != 6 && status != 9)) {
@@ -80,11 +80,11 @@ uint32_t ring_foot(const ring_zone_t zone[RING_ZONES], uint16_t *doubt) {
         }
         if (blind) {
             nearest = 0; /* there is always a floor to see. Without it, a cat would not be seen either */
-        } else if (mm + RING_FOOT_MARGIN_MM < f->empty_mm) {
+        } else if (mm + RING_FOOT_MARGIN_MM < empty) {
             uint32_t place = foot_place(f, mm);
             place = place > RING_FOOT_AHEAD_MM ? place - RING_FOOT_AHEAD_MM : 0;
             if (place < nearest) nearest = place;
-        } else if (mm > f->empty_mm + RING_FOOT_SLACK_MM) {
+        } else if (mm > empty + RING_FOOT_SLACK_MM) {
             nearest = 0;
         }
     }
