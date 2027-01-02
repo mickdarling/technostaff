@@ -208,7 +208,7 @@ def _paints() -> dict:
     grey = studio.paint("aluminium", (0.42, 0.44, 0.47), 0.34, 1.0)
     mirror = studio.paint("mirror", (0.92, 0.94, 0.96), 0.02, 1.0)
     light = studio.paint("light", (0.62, 0.63, 0.65), 0.45)
-    return {None: black, "crown_cable_fin": steel, "tilt_motor": steel, "pan_motor": steel, "trunnion_pin": steel,
+    return {None: black, "tilt_motor": steel, "pan_motor": steel, "trunnion_pin": steel,
             "trunnion_bearing": steel, "key_switch": steel, "camera_ring": light, "shaft_tube": studio.carbon(),
             "ferrule": grey, "switch_saddles": grey, "crown_mirror": mirror, "glass": mirror,
             "stop_button": studio.paint("stop", (0.62, 0.03, 0.02), 0.35),

@@ -28,9 +28,9 @@ REACH = 0.22  # m of light drawn past the crown
 MODES = {"wall": 0.125, "straight": -0.125}  # m to the right of the middle
 
 LOOK = {"light": "camera_ring", "nylon": "crown_neck axial_hub", "anodised": "axial_deck crown_cradle axial_wheel",
-        "carbon": "shaft_tube", "steel": "crown_fins crown_cable_fin axial_pan_motor axial_rollers axial_bearing "
-                                         "axial_tilt_motor axial_pin",
-        "black": "crown_lid crown_films axial_yoke axial_tray crown_shelf module_clamps ring_cameras axial_cable",
+        "carbon": "shaft_tube", "steel": "axial_pan_motor axial_rollers axial_bearing axial_tilt_motor axial_pin",
+        "black": "crown_fins crown_cable_fin crown_lid crown_films axial_yoke axial_tray crown_shelf module_clamps "
+                 "ring_cameras axial_cable",
         "board": "axial_board axial_camera axial_tof deck_cameras beam_camera", "case": "projector",
         "glass": "filter_glass", "mirror": "axial_mirror"}
 WEARS = {item: name for name, items in LOOK.items() for item in items.split()}
@@ -58,7 +58,10 @@ def export(folder: Path) -> None:
 
 
 def light() -> dict[str, list]:
-    """Solids of light in metres on the staff. The edges are the raster's."""
+    """Solids of light in metres on the staff. The edges are the raster's.
+
+    Straight up, the light is drawn from the top of the deck on: inside the crown the fins would show it through solid
+    parts. Its footprint there is the deck's window, which is cut to the same raster."""
     from cad import axial_crown as ax
     from sim.axial_flashlight import FLASH, HIGH, WIDE
     from sim.staff import aim
@@ -73,10 +76,14 @@ def light() -> dict[str, list]:
 
     glass = [up(q) for q, _ in corners]
     far = [up(tuple(q[k] + REACH * d[k] for k in range(3))) for q, d in corners]
-    start, high = up(optics.origin), ax.D["oc_deck_z"] / 1000 + REACH - optics.origin[2] - raised
-    top = [[start[0] + i * HIGH * high, start[1] + j * WIDE * high, start[2] + high]
-           for i, j in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
-    return {"wall": [[start] * 4 + glass, glass + far], "straight": [[start] * 4 + top]}
+    start = up(optics.origin)
+    deck = (ax.D["oc_deck_z"] + ax.D["oc_deck_t"]) / 1000 - start[2]
+
+    def across(high: float) -> list[list[float]]:
+        return [[start[0] + i * HIGH * high, start[1] + j * WIDE * high, start[2] + high]
+                for i, j in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
+
+    return {"wall": [[start] * 4 + glass, glass + far], "straight": [across(deck) + across(deck + REACH)]}
 
 
 def draw(meshes: Path, out: Path, share: float) -> None:

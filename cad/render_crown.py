@@ -38,10 +38,9 @@ TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_b
 UP = {item: up for items, up in ((HEAD, 125.0), (DECK, 205.0)) for item in items}
 
 LOOK = {"light": "camera_ring", "nylon": "crown_neck crown_hub", "anodised": "crown_deck crown_cradle",
-        "carbon": "shaft_tube", "steel": "crown_cable_fin pan_motor top_bearing trunnion_bearing tilt_motor "
-                                           "trunnion_pin",
-        "black": "crown_lid crown_fins crown_films crown_yoke crown_tray crown_posts crown_shelf module_clamps "
-                 "ring_cameras crown_vents crown_fan",
+        "carbon": "shaft_tube", "steel": "pan_motor top_bearing trunnion_bearing tilt_motor trunnion_pin",
+        "black": "crown_lid crown_fins crown_cable_fin crown_films crown_yoke crown_tray crown_posts crown_shelf "
+                 "module_clamps ring_cameras crown_vents crown_fan",
         "board": "crown_drives crown_board deck_cameras beam_camera", "case": "projector", "glass": "filter_glass",
         "mirror": "crown_mirror"}
 WEARS = {item: name for name, items in LOOK.items() for item in items.split()}

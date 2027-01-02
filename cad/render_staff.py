@@ -65,7 +65,7 @@ def draw(meshes: Path, out: Path, share: float) -> None:
              "red": studio.paint("stop", (0.62, 0.03, 0.02), 0.35),
              "mirror": studio.paint("mirror", (0.93, 0.95, 0.96), 0.02, 1.0)}
     look = {"camera_ring": "light", "shaft_tube": "aluminium", "ferrule": "aluminium", "switch_saddles": "aluminium",
-            "crown_neck": "black", "crown_fins": "steel", "crown_cable_fin": "steel", "tilt_motor": "steel",
+            "crown_neck": "black", "tilt_motor": "steel",
             "pan_motor": "steel", "trunnion_pin": "steel", "key_switch": "steel", "crown_deck": "anodised",
             "crown_mirror": "mirror", "stop_button": "red", "dock_mat": "rubber", "tip_ring": "rubber",
             "dock_base": "plate", "dock_socket": "anodised"}

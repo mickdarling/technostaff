@@ -27,6 +27,8 @@ SIZE = 1200, 900
 HALF, CEILING = 3.0, 2.6  # m: half the room's side, and its height
 DOCK = 0.0209  # m the docked staff stands above the floor
 VIEWS = {"open_crown_wall": 0.0, "open_crown_corner": 45.0}  # degrees the mirror has turned
+LENS = {"open_crown_wall": 28.0, "open_crown_corner": 38.0}  # mm: the picture in the corner is smaller, so nearer
+EXPOSURE = {"open_crown_wall": 0.0, "open_crown_corner": 0.9}  # stops: and dimmer, spread over two walls
 TEXELS = 1600, 900
 EYE = (-1.20, -0.76, 1.74)  # m, behind the staff and to one side; it goes round with the mirror
 LOOKS_AT = (3.0, 0.22, 1.50)
@@ -166,7 +168,7 @@ def draw(folder: Path, name: str, out: Path, share: float) -> None:
     grey = studio.paint("aluminium", (0.42, 0.44, 0.47), 0.34, 1.0)
     red = studio.paint("stop", (0.62, 0.03, 0.02), 0.35)
     mirror = studio.paint("mirror", (0.92, 0.94, 0.96), 0.02, 1.0)
-    look = {"crown_cable_fin": steel, "tilt_motor": steel, "pan_motor": steel, "camera_ring": light_grey,
+    look = {"tilt_motor": steel, "pan_motor": steel, "camera_ring": light_grey,
             "shaft_tube": grey, "ferrule": grey, "trunnion_pin": steel, "stop_button": red, "key_switch": steel,
             "crown_mirror": mirror, "switch_saddles": grey}
 
@@ -215,8 +217,9 @@ def draw(folder: Path, name: str, out: Path, share: float) -> None:
                                                    ((-0.8, -1.7, 2.1), (0.5, 0.5), 5.0, (1.0, 0.86, 0.70)))):
         rim = studio.soft_light(f"rim {k}", round_(at), round_((0.0, 0.0, 1.55)), size, watts, colour)
         rim.light_linking.receiver_collection = staff
-    camera = studio.add_camera(scene, 28.0)
+    camera = studio.add_camera(scene, LENS[name])
     studio.aim(camera, round_(EYE), round_(LOOKS_AT))
+    scene.view_settings.exposure = EXPOSURE[name]
     scene.render.resolution_x, scene.render.resolution_y = SIZE
     scene.render.resolution_percentage = round(100 * share)
     where = studio.cycles(scene, 384)
@@ -232,22 +235,25 @@ def main(argv: list[str]) -> int:
 
     out = Path(argv[0]) if argv else HERE / "renders"
     share = argv[1] if len(argv) > 1 else "1.0"
+    views = argv[2].split(",") if len(argv) > 2 else list(VIEWS)  # some of them only
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         studio.export(folder, jobs())
         for name, pan in VIEWS.items():
+            if name not in views:
+                continue
             picture, light = slide(pan)
             (folder / f"{name}.png").write_bytes(png_bytes(*TEXELS, picture))
             (folder / f"{name}.json").write_text(json.dumps(light))
         code = 0
-        for name in VIEWS:  # one after the other: they share the graphics chip
+        for name in views:  # one after the other: they share the graphics chip
             log = folder / f"{name}.log"
             code = studio.start(str(Path(__file__).resolve()), str(folder), name, str(out.resolve()), share,
                                 log=log).wait()
             if code:
                 print(log.read_text()[-3000:])
                 break
-    print(f"wrote {', '.join(VIEWS)} to {out}" if not code else "Blender failed")
+    print(f"wrote {', '.join(views)} to {out}" if not code else "Blender failed")
     return code
 
 
