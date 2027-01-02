@@ -35,7 +35,7 @@ A floor mirror ([#88, #97](../../docs/NEAR_GROUND.md#a-floor-watch-for-the-staff
 
 - **They look at the floor, so they always see something.** [`feet.h`](feet.h) holds what each zone sees of the empty floor and the dock, from `sim/foot_watch.py`. Whatever comes 100 mm nearer is somebody.
 - **Where that somebody is.** A zone does not say where in it the thing is, so the program takes the one of its middle and corners that is nearest the staff, and then 150 mm nearer still, for a head that reaches in ahead of the body that the zone sees. That distance goes to the interlock with the crown's, and its 60 cm rule decides.
-- **Fail dark.** A sensor below the grip whose reading is old counts as somebody at the foot. So does a floor that is 250 mm farther than it should be: then the staff is not standing in its dock.
+- **Fail dark.** A sensor below the grip whose reading is old counts as somebody at the foot. So does a floor that is 250 mm farther than it should be: then the staff is not standing in its dock. And so does a zone that sees nothing twice running, or in the first reading after a start: there is always a floor to see, and what hides the floor hides a cat too. A covered window does that, and perhaps a very dark carpet, which the bench has to show.
 - **The interlock is not changed.** It still counts the crown's eight.
 - **The price:** all thirteen need 56% of the bus, and are ready after 30 seconds.
 

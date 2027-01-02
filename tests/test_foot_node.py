@@ -34,8 +34,18 @@ def test_the_empty_floor_is_nobody():
     assert ring_node.foot(EMPTY_FLOOR) == (FAR, 0)
     just = [(t, s, mm - SET["FOOT_MARGIN_MM"] + 1) for t, s, mm in EMPTY_FLOOR]
     assert ring_node.foot(just)[0] == FAR  # a rug, or a low box, is not somebody
-    silent = [(0, 255, 0)] * 16
-    assert ring_node.foot(silent) == (FAR, 0)  # nothing seen is no news
+
+
+@pytest.mark.parametrize("zone", [0, 6, 15])
+@pytest.mark.parametrize("nothing", [(0, 0, 0), (1, 255, 1600)], ids=["no target", "no valid range"])
+def test_a_zone_that_does_not_see_the_floor_counts_as_somebody(zone, nothing):
+    """There is always a floor to see. One empty reading may be chance; two running are a covered window."""
+    hidden = list(EMPTY_FLOOR)
+    hidden[zone] = nothing
+    once = ring_node.foot(hidden)
+    assert once == (FAR, 1 << zone)
+    assert ring_node.foot(hidden, once[1]) == (0, 1 << zone)
+    assert ring_node.foot(EMPTY_FLOOR, once[1]) == (FAR, 0)  # and the floor is back
 
 
 @pytest.mark.parametrize("zone", [0, 7, 15])
@@ -165,6 +175,23 @@ def test_a_silent_sensor_below_the_grip_counts_as_somebody():
     staff.node.mute.add(SENSORS + 2)
     staff.dark_within(SET["FRESH_MS"] + SET["SEND_MS"] + 200)
     assert staff.board.program.hold == "near"
+
+
+def test_a_covered_window_below_the_grip_puts_the_light_out():
+    staff = Staff()
+    staff.lit()
+    staff.node.floor = {3: [(0, 255, 0)] * 16}  # tape over one of the five
+    assert staff.dark_within(400) <= 2 * SET["PERIOD_MS"] + SET["SEND_MS"] + 50
+    assert staff.board.program.hold == "near"
+
+
+def test_a_window_covered_from_the_start_is_never_good_news():
+    """Not even for the first reading after the sensor has started."""
+    node, reader, told = RingNode(quick=True, feet=FEET, floor={1: [(0, 255, 0)] * 16}), link.Reader(), []
+    for _ in range(1500):
+        for _, p in reader.feed(node.tick()[0]):
+            told.append(int.from_bytes(p[2:4], "little"))
+    assert len(told) > 50 and set(told) == {0}
 
 
 def test_lifted_out_of_the_dock_it_goes_dark():

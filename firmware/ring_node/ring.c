@@ -73,12 +73,14 @@ uint32_t ring_foot(const ring_zone_t zone[RING_ZONES], uint16_t *doubt) {
         const ring_foot_zone_t *f = &RING_FOOT_TABLE[z];
         uint32_t mm = zone[z].mm > 0 ? (uint32_t)zone[z].mm : 0;
         uint32_t status = zone[z].status;
-        if (!zone[z].targets || status == 255) continue; /* nothing seen is no news: somebody would be seen */
-        if (status != 5 && status != 6 && status != 9) {
+        int blind = !zone[z].targets || status == 255;
+        if (blind || (status != 5 && status != 6 && status != 9)) {
             unsure |= 1u << z;
             if (!((uint32_t)*doubt >> z & 1u)) continue;
         }
-        if (mm + RING_FOOT_MARGIN_MM < f->empty_mm) {
+        if (blind) {
+            nearest = 0; /* there is always a floor to see. Without it, a cat would not be seen either */
+        } else if (mm + RING_FOOT_MARGIN_MM < f->empty_mm) {
             uint32_t place = foot_place(f, mm);
             place = place > RING_FOOT_AHEAD_MM ? place - RING_FOOT_AHEAD_MM : 0;
             if (place < nearest) nearest = place;
@@ -110,7 +112,7 @@ static void load(ring_eyes_t *e, uint32_t i) {
     e->tried[i] = 1;
     e->tried_at[i] = now;
     e->wait_ms[i] = e->wait_ms[i] < RING_RETRY_MOST_MS / 2 ? 2 * e->wait_ms[i] : RING_RETRY_MOST_MS;
-    e->doubt[i] = 0;
+    e->doubt[i] = i < RING_SENSORS ? 0u : 0xffffu; /* below the grip, the first reading has to show the floor */
     e->out->loads++;
     /* Nobody was asked while this one was loaded, so none of the others is to blame for its silence. */
     for (uint32_t j = 0; j < RING_ALL; j++) e->heard_at[j] = now;

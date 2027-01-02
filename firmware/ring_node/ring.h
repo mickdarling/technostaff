@@ -92,7 +92,8 @@ uint32_t ring_nearest(const ring_zone_t zone[RING_ZONES], uint16_t *doubt);
 
 /* The same for a sensor below the grip, which looks down at the floor: how far from the staff's axis the nearest
  * somebody is, in mm, less FOOT_AHEAD_MM. Somebody is whatever comes FOOT_MARGIN_MM nearer than the empty floor. 0 if
- * the floor is farther than it should be: then the staff is not standing in its dock. */
+ * the floor is farther than it should be: then the staff is not standing in its dock. 0 also if a zone sees nothing in
+ * two readings running: a covered window, or a floor too dark to see, hides whoever is there as well. */
 uint32_t ring_foot(const ring_zone_t zone[RING_ZONES], uint16_t *doubt);
 
 const char *ring_setting_name(uint32_t i);
