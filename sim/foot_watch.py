@@ -446,6 +446,58 @@ def table(way: Way) -> list[list[dict[str, float]]]:
     return out
 
 
+def st_order(way: Way, sensor: int) -> list[Zone]:
+    """One sensor's zones in the order ST's driver gives them: row by row from the top, each from the sensor's left.
+
+    If the real order turns out mirrored left to right, nothing changes, because the floor and the dock are the same on
+    both sides. If it is upside down, the top row sees the near floor where it expects the far one, and the light goes
+    out. The bench step checks it either way."""
+    zones = way.watching[sensor]
+    return [zones[(ZONES - 1 - col) * ZONES + (ZONES - 1 - row)] for row in range(ZONES) for col in range(ZONES)]
+
+
+def readings(way: Way, who: Placed) -> list[list[tuple[int, int, int]]]:
+    """What each sensor gives the ring node with ``who`` there: targets, status and mm for each zone, in ST's order."""
+    out = []
+    for k, s in enumerate(way.sensors):
+        row = []
+        for z in st_order(way, k):
+            got = reading([min(who.hit(s.at, d), bare) for d, bare in zip(z.rays, z.bare)])
+            row.append((0, 255, 0) if math.isinf(got) else (1, 5, round(1000.0 * got)))
+        out.append(row)
+    return out
+
+
+Q = 16384  # the ring node's directions are whole numbers, in parts of this
+
+
+def c_table(way: Way = CHOSEN) -> str:
+    """The ring node's table: for each zone, the distance of the empty floor or dock, and five directions, those of
+    the zone's middle and corners, outward and across. In the sensor's own frame, so one table serves all five."""
+    s = way.sensors[0]
+    if any(abs(a) > 1e-12 for a in (s.at[1], s.axis[1])):
+        raise ValueError("the table is made with the first sensor facing along x")
+    lines = []
+    for z in st_order(way, 0):
+        ways = (z.middle, *z.corners)
+        out = ", ".join(str(round(Q * d[0])) for d in ways)
+        across = ", ".join(str(round(Q * d[1])) for d in ways)
+        lines.append(f"    {{{round(1000.0 * z.calm)}, {{{out}}}, {{{across}}}}},")
+    return "\n".join([
+        "/* The floor round the staff's foot as the sensors below the grip see it (#101). Do not edit: it is made by",
+        " *     python3 -m sim.foot_watch > firmware/ring_node/feet.h",
+        f" * {len(way.sensors)} sensors, {1000 * s.at[2]:.0f} mm above the floor with the staff in its dock, "
+        f"{1000 * math.hypot(s.at[0], s.at[1]):.0f} mm from its axis,",
+        f" * tipped {way.tilt:g} degrees down. For each zone, in ST's order: the distance of the empty floor or dock "
+        "in mm,",
+        f" * then the directions of the zone's middle and four corners, outward and across, in parts of {Q}. */",
+        "#ifndef RING_FEET_H", "#define RING_FEET_H", "", "#include <stdint.h>", "",
+        f"#define RING_FOOT_AT_MM {1000 * math.hypot(s.at[0], s.at[1]):.0f}u",
+        f"#define RING_FOOT_Q {Q}",
+        "", "typedef struct {", "    uint16_t empty_mm;", "    int16_t out[5], across[5];", "} ring_foot_zone_t;", "",
+        "static const ring_foot_zone_t RING_FOOT_TABLE[16] = {", *lines, "};", "", "#endif", ""])
+
+
 def floor_seen(way: Way) -> tuple[float, float]:
     """From and to, in m from the axis, the ring of floor that every direction's zones reach."""
     near, far = [], []
@@ -458,3 +510,7 @@ def floor_seen(way: Way) -> tuple[float, float]:
                     near.append(rho)
                     far.append(rho)
     return (min(near), max(far)) if near else (math.inf, math.inf)
+
+
+if __name__ == "__main__":
+    print(c_table(), end="")

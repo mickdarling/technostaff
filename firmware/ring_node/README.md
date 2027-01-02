@@ -29,6 +29,16 @@ Frames have the same form as the interlock's: see [`link.h`](../interlock_mcu/li
 
 The sensors can divide their view into 4 × 4 or 8 × 8 zones. The multiplexer between them and the processor allows 400 kHz. At 15 readings a second from eight sensors, 8 × 8 would fill 86% of that before the first question "is a reading ready?". 4 × 4 needs 35%. At 1 m a zone is then 20 cm wide, about a face.
 
+## Five more below the grip, for a floor mirror
+
+A floor mirror ([#88, #97](../../docs/NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot)) lights the floor beside the staff's foot, where the eight sensors in the crown do not look. For it the program is built with `RING_FEET=5`: five more sensors, in a band just below the grip and tipped 60° down, on a second switch at address 0x71 ([#101](https://github.com/mickdarling/technostaff/issues/101)). Built without, it is the program it was.
+
+- **They look at the floor, so they always see something.** [`feet.h`](feet.h) holds what each zone sees of the empty floor and the dock, from `sim/foot_watch.py`. Whatever comes 100 mm nearer is somebody.
+- **Where that somebody is.** A zone does not say where in it the thing is, so the program takes the one of its middle and corners that is nearest the staff, and then 150 mm nearer still, for a head that reaches in ahead of the body that the zone sees. That distance goes to the interlock with the crown's, and its 60 cm rule decides.
+- **Fail dark.** A sensor below the grip whose reading is old counts as somebody at the foot. So does a floor that is 250 mm farther than it should be: then the staff is not standing in its dock.
+- **The interlock is not changed.** It still counts the crown's eight.
+- **The price:** all thirteen need 56% of the bus, and are ready after 30 seconds.
+
 ## Settings
 
 | Setting | Value | Meaning |
@@ -44,6 +54,9 @@ The sensors can divide their view into 4 × 4 or 8 × 8 zones. The multiplexer b
 | `LAMP_MS` | 500 | Lamps go out this long after the computer last asked for them |
 | `LAMP_MOST` | 60 | Brightest the lamps may be set, in percent |
 | `STALL_MS` | 5,000 | A sensor core that hangs this long restarts the processor |
+| `FOOT_MARGIN_MM` | 100 | Below the grip: this much nearer than the empty floor is somebody |
+| `FOOT_AHEAD_MM` | 150 | Below the grip: report them this much nearer, for a head in front of the body |
+| `FOOT_SLACK_MM` | 250 | Below the grip: this much farther than the floor means the staff is not in its dock |
 
 ## Build it
 
@@ -59,3 +72,5 @@ The sensors can divide their view into 4 × 4 or 8 × 8 zones. The multiplexer b
 3. Hold a hand at 0.5 m in front of each sensor in turn. Then a dark coat, which reflects little infrared.
 4. The sensors behind their cones do not see the cones themselves. If they do, ST's crosstalk calibration is needed.
 5. Motion samples arrive 416 times a second while a sensor loads.
+6. With a floor mirror: stand the staff in its dock on a wooden floor, on tile, and on a dark carpet. Every zone below the grip reads within 100 mm of `feet.h`. Cover one corner of each window with a card: the right zone changes.
+7. A black cat, or a dark bag of the size of one, beside the staff in daylight: the light goes out.

@@ -37,6 +37,7 @@ enum {
 #define BUS i2c1
 #define BUS_HZ 400000u /* the most the multiplexer allows */
 #define MUX 0x70u
+#define MUX_FEET 0x71u /* the second switch, for the sensors below the grip (#101): its A0 is tied high */
 #define IMU spi0
 #define IMU_HZ 8000000u
 #define LAMP_STEPS 1000u /* PWM steps; at 125 MHz / 125 the lamps flicker at 1 kHz */
@@ -170,13 +171,19 @@ int port_motion(ring_motion_t *m) {
 
 /* --- the distance sensors ------------------------------------------------------------------------------------- */
 
-static VL53L5CX_Configuration sensor[RING_SENSORS];
+static VL53L5CX_Configuration sensor[RING_ALL];
 
 uint32_t port_ms(void) { return to_ms_since_boot(get_absolute_time()); }
 
+/* All sensors have one address, so only the chosen one may be on the bus. With two switches the other one is opened. */
 static int choose(uint32_t i) {
-    uint8_t bit = (uint8_t)(1u << i);
-    return i2c_write_timeout_us(BUS, MUX, &bit, 1, false, 2000) == 1;
+    uint8_t bit = (uint8_t)(i < RING_SENSORS ? 1u << i : 0u);
+    if (i2c_write_timeout_us(BUS, MUX, &bit, 1, false, 2000) != 1) return 0;
+    if (RING_FEET) {
+        bit = (uint8_t)(i < RING_SENSORS ? 0u : 1u << (i - RING_SENSORS));
+        if (i2c_write_timeout_us(BUS, MUX_FEET, &bit, 1, false, 2000) != 1) return 0;
+    }
+    return 1;
 }
 
 void port_bus_reset(void) {

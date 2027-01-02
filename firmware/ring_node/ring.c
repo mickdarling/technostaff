@@ -1,5 +1,6 @@
 #include "ring.h"
 
+#include "feet.h"
 #include "port.h"
 
 static uint32_t age(uint32_t now, uint32_t then) { return now - then; } /* right across the clock's wrap */
@@ -40,10 +41,59 @@ uint32_t ring_nearest(const ring_zone_t zone[RING_ZONES], uint16_t *doubt) {
     return nearest;
 }
 
+static uint32_t root(uint64_t v) {
+    uint64_t r = 0, bit = 1ull << 62;
+    while (bit > v) bit >>= 2;
+    for (; bit; bit >>= 2) {
+        if (v >= r + bit) {
+            v -= r + bit;
+            r = (r >> 1) + bit;
+        } else {
+            r >>= 1;
+        }
+    }
+    return (uint32_t)r;
+}
+
+/* A zone does not say where in it the thing is. So take the one of its middle and corners that is nearest the axis. */
+static uint32_t foot_place(const ring_foot_zone_t *f, uint32_t mm) {
+    uint32_t best = RING_FAR_MM;
+    for (int k = 0; k < 5; k++) {
+        int64_t x = (int64_t)RING_FOOT_AT_MM * RING_FOOT_Q + (int64_t)mm * f->out[k];
+        int64_t y = (int64_t)mm * f->across[k];
+        uint32_t rho = (root((uint64_t)(x * x + y * y)) + RING_FOOT_Q / 2) / RING_FOOT_Q;
+        if (rho < best) best = rho;
+    }
+    return best;
+}
+
+uint32_t ring_foot(const ring_zone_t zone[RING_ZONES], uint16_t *doubt) {
+    uint32_t nearest = RING_FAR_MM, unsure = 0;
+    for (uint32_t z = 0; z < RING_ZONES; z++) {
+        const ring_foot_zone_t *f = &RING_FOOT_TABLE[z];
+        uint32_t mm = zone[z].mm > 0 ? (uint32_t)zone[z].mm : 0;
+        uint32_t status = zone[z].status;
+        if (!zone[z].targets || status == 255) continue; /* nothing seen is no news: somebody would be seen */
+        if (status != 5 && status != 6 && status != 9) {
+            unsure |= 1u << z;
+            if (!((uint32_t)*doubt >> z & 1u)) continue;
+        }
+        if (mm + RING_FOOT_MARGIN_MM < f->empty_mm) {
+            uint32_t place = foot_place(f, mm);
+            place = place > RING_FOOT_AHEAD_MM ? place - RING_FOOT_AHEAD_MM : 0;
+            if (place < nearest) nearest = place;
+        } else if (mm > f->empty_mm + RING_FOOT_SLACK_MM) {
+            nearest = 0;
+        }
+    }
+    *doubt = (uint16_t)unsure;
+    return nearest;
+}
+
 void ring_eyes_start(ring_eyes_t *e, ring_shared_t *shared) {
     e->out = shared;
     e->next = 0;
-    for (uint32_t i = 0; i < RING_SENSORS; i++) {
+    for (uint32_t i = 0; i < RING_ALL; i++) {
         e->up[i] = e->heard_at[i] = e->tried[i] = e->tried_at[i] = 0;
         e->wait_ms[i] = RING_RETRY_MS;
         e->doubt[i] = e->count[i] = 0;
@@ -63,12 +113,12 @@ static void load(ring_eyes_t *e, uint32_t i) {
     e->doubt[i] = 0;
     e->out->loads++;
     /* Nobody was asked while this one was loaded, so none of the others is to blame for its silence. */
-    for (uint32_t j = 0; j < RING_SENSORS; j++) e->heard_at[j] = now;
+    for (uint32_t j = 0; j < RING_ALL; j++) e->heard_at[j] = now;
 }
 
 void ring_eyes_step(ring_eyes_t *e) {
     uint32_t i = e->next, now = port_ms();
-    e->next = (i + 1) % RING_SENSORS;
+    e->next = (i + 1) % RING_ALL;
     e->out->turns++;
     if (!e->up[i]) {
         if (!e->tried[i] || age(now, e->tried_at[i]) >= e->wait_ms[i]) load(e, i);
@@ -78,7 +128,7 @@ void ring_eyes_step(ring_eyes_t *e) {
     if (port_sensor_ready(i) > 0) {
         ring_zone_t zone[RING_ZONES];
         if (port_sensor_read(i, zone)) {
-            uint32_t mm = ring_nearest(zone, &e->doubt[i]);
+            uint32_t mm = i < RING_SENSORS ? ring_nearest(zone, &e->doubt[i]) : ring_foot(zone, &e->doubt[i]);
             e->heard_at[i] = now;
             e->wait_ms[i] = RING_RETRY_MS;
             e->count[i]++;
@@ -108,14 +158,18 @@ static int fresh(const ring_main_t *m, uint32_t i, uint32_t now) {
     return m->heard[i] && age(now, m->at[i]) < RING_FRESH_MS;
 }
 
-/* Number, how many of the eight answered lately, nearest distance: what link_read_node() on the other side expects. */
+/* Number, how many of the eight answered lately, nearest distance: what link_read_node() on the other side expects.
+ * A sensor below the grip that has nothing fresh to say counts as somebody at the staff's foot. */
 static void tell_interlock(ring_main_t *m, uint32_t now) {
     uint8_t body[LINK_NODE_BYTES], frame[LINK_FRAME_MAX];
     uint32_t answered = 0, nearest = RING_FAR_MM;
-    for (uint32_t i = 0; i < RING_SENSORS; i++) {
-        if (!fresh(m, i, now)) continue;
-        answered++;
-        if (m->mm[i] < nearest) nearest = m->mm[i];
+    for (uint32_t i = 0; i < RING_ALL; i++) {
+        uint32_t mm = fresh(m, i, now) ? m->mm[i] : 0;
+        if (i < RING_SENSORS) {
+            if (!fresh(m, i, now)) continue;
+            answered++;
+        }
+        if (mm < nearest) nearest = mm;
     }
     body[0] = m->frames++;
     body[1] = (uint8_t)answered;
@@ -162,7 +216,7 @@ void ring_main_step(ring_main_t *m, uint32_t now) {
     if (age(now, m->lamp_at) >= RING_LAMP_MS) m->lamp = 0;
     port_lamps(m->lamp);
 
-    for (uint32_t i = 0; i < RING_SENSORS; i++) {
+    for (uint32_t i = 0; i < RING_ALL; i++) {
         uint32_t said = m->eyes->said[i];
         if (said >> 16 == m->count[i]) continue;
         m->count[i] = said >> 16;

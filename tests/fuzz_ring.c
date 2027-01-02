@@ -18,14 +18,14 @@ int main(void) {
     link_rx_t rx = {0};
     b.period_us = 66667, b.bus_hz = 400000, b.read_bytes = 124;
     b.first_ms = 0xffffffffu - 40000u; /* the clock wraps on the way */
-    for (uint32_t i = 0; i < RING_SENSORS; i++) b.start_us[i] = 200000;
+    for (uint32_t i = 0; i < RING_ALL; i++) b.start_us[i] = 200000;
     host_start(&p, &b);
     for (uint32_t now = 1; now <= 200000; now++) {
-        if (!rnd(3000)) b.absent[rnd(RING_SENSORS)] ^= 1;
-        if (!rnd(3000)) b.mute[rnd(RING_SENSORS)] ^= 1;
+        if (!rnd(3000)) b.absent[rnd(RING_ALL)] ^= 1;
+        if (!rnd(3000)) b.mute[rnd(RING_ALL)] ^= 1;
         if (now % 20000 < 10000) memset(b.absent, 0, sizeof b.absent), memset(b.mute, 0, sizeof b.mute);
         for (int k = 0; k < 4; k++) {
-            ring_zone_t *z = &b.zone[rnd(RING_SENSORS)][rnd(RING_ZONES)];
+            ring_zone_t *z = &b.zone[rnd(RING_ALL)][rnd(RING_ZONES)];
             z->targets = (uint8_t)rnd(3), z->status = (uint8_t)rnd(256), z->mm = (int16_t)(rnd(65536) - 32768);
         }
         for (b.command_n = 0; b.command_n < rnd(64); b.command_n++) b.command[b.command_n] = (uint8_t)rnd(256);

@@ -1,4 +1,4 @@
-/* A processor made of memory, with eight simulated sensors on a bus that takes as long as the real one. */
+/* A processor made of memory, with simulated sensors on a bus that takes as long as the real one. */
 #include <string.h>
 
 #include "../port.h"
@@ -7,20 +7,20 @@ typedef struct {
     uint64_t eyes_us; /* the sensor core's clock */
     uint64_t busy_us; /* how much of that the bus was in use */
     /* The world: the simulation fills this in. */
-    uint32_t start_us[RING_SENSORS]; /* time to load this sensor */
-    uint32_t absent[RING_SENSORS];   /* answers nothing at all */
-    uint32_t mute[RING_SENSORS];     /* loads, but never has a reading */
+    uint32_t start_us[RING_ALL]; /* time to load this sensor */
+    uint32_t absent[RING_ALL];   /* answers nothing at all */
+    uint32_t mute[RING_ALL];     /* loads, but never has a reading */
     uint32_t period_us, bus_hz, read_bytes, first_ms, motion_n, command_n;
-    ring_zone_t zone[RING_SENSORS][RING_ZONES];
+    ring_zone_t zone[RING_ALL][RING_ZONES];
     ring_motion_t motion[8];
     uint8_t command[64];
     /* What the program did. */
     uint32_t interlock_n, computer_n, lamps, fed, resets;
     uint8_t interlock[64], computer[256];
     /* The sensors' own memory. */
-    uint64_t started_at[RING_SENSORS];
-    uint32_t running[RING_SENSORS], made[RING_SENSORS], taken[RING_SENSORS];
-    ring_zone_t held[RING_SENSORS][RING_ZONES];
+    uint64_t started_at[RING_ALL];
+    uint32_t running[RING_ALL], made[RING_ALL], taken[RING_ALL];
+    ring_zone_t held[RING_ALL][RING_ZONES];
 } host_t;
 
 typedef struct {
@@ -106,7 +106,7 @@ void host_tick(host_program_t *p, host_t *board, uint32_t now, uint32_t stalled)
     h = board;
     motion_at = command_at = 0;
     h->interlock_n = h->computer_n = 0;
-    for (uint32_t i = 0; i < RING_SENSORS; i++) { /* a sensor keeps what it saw when its reading was complete */
+    for (uint32_t i = 0; i < RING_ALL; i++) { /* a sensor keeps what it saw when its reading was complete */
         uint64_t at = (uint64_t)now * 1000u;
         uint32_t made;
         if (!h->running[i] || h->mute[i] || at < h->started_at[i]) continue;

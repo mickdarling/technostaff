@@ -296,14 +296,16 @@ def _compile(tmp_path, *arguments):
     return done
 
 
-def test_compiles_without_a_single_warning(tmp_path):
+@pytest.mark.parametrize("feet", [0, ring_node.FEET])
+def test_compiles_without_a_single_warning(tmp_path, feet):
     for name in ring_node.LOGIC:
-        _compile(tmp_path, "-std=c99", *STRICT, "-c", str(SOURCE / name), "-o", "x.o")
+        _compile(tmp_path, "-std=c99", *STRICT, f"-DRING_FEET={feet}u", "-c", str(SOURCE / name), "-o", "x.o")
 
 
-def test_no_undefined_behaviour_under_random_input(tmp_path):
+@pytest.mark.parametrize("feet", [0, ring_node.FEET])
+def test_no_undefined_behaviour_under_random_input(tmp_path, feet):
     _compile(tmp_path, "-std=c99", "-g", "-O1", "-fsanitize=undefined,address", "-fno-sanitize-recover=all", "-I",
-             str(SOURCE), str(SOURCE / "ring.c"), str(SOURCE / "../interlock_mcu/link.c"),
+             str(SOURCE), f"-DRING_FEET={feet}u", str(SOURCE / "ring.c"), str(SOURCE / "../interlock_mcu/link.c"),
              str(ROOT / "tests" / "fuzz_ring.c"), "-o", "fuzz")
     done = subprocess.run([str(tmp_path / "fuzz")], capture_output=True, text=True, timeout=300)
     assert done.returncode == 0, done.stdout + done.stderr[-2000:]
@@ -338,3 +340,6 @@ def test_the_page_quotes_the_settings_and_the_sums():
         assert f"| `{name}` | {value:,} | {text[0].upper() + text[1:]} |" in page, name
     assert f"{100 * ring_node.bus_share(16):.0f}%" in page and f"{100 * ring_node.bus_share(64):.0f}%" in page
     assert f"{8 * ring_node.start_s():.0f} seconds" in page and "never run" in page
+    every = ring_node.SENSORS + ring_node.FEET
+    assert f"all thirteen need {100 * ring_node.bus_share(sensors=every):.0f}% of the bus, and are ready after " \
+           f"{every * ring_node.start_s():.0f} seconds" in page and every == 13
