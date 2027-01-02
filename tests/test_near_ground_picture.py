@@ -44,7 +44,9 @@ def test_light_starts_and_lands_where_the_model_says():
     for scanner, one, two, floor in light["rays"]:
         assert scanner[2] < one[2] < two[2] and floor[2] < 0.01  # up, up, and down
         assert two[0] == pytest.approx(0.0315, abs=0.018) and 0.15 < floor[0] < 0.6
-        assert all(abs(p[1]) < 1e-9 for p in (scanner, one, two, floor))  # all in the plane of the cut
+        # just behind the cut, beside the rib that stands in its plane, and on floor that is really lit
+        assert all(-1e-9 < p[1] < 0.02 for p in (scanner, one, two, floor)) and floor[1] > 0.0
+        assert ng.pixel(at, floor[0], floor[1]) is not None
 
 
 def test_slide_is_dark_where_no_light_reaches_the_floor(monkeypatch):

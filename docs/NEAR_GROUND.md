@@ -22,7 +22,7 @@
 
 Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_near_ground.py`. Brightness is chosen by eye. The picture was drawn again on the night of 1 January, with the ribbed neck ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
-Two near edges are named, and they measure different things. 16 cm is where the light can begin, in the worst direction round the staff, with the mirrors turned to suit. 19 to 52 cm is what one position of the mirrors lights at once. In the cut-through on the right, the rays lie in the plane of a rib and are drawn as if it were not there; the real light passes beside it ([#105](https://github.com/mickdarling/technostaff/issues/105)).
+Two near edges are named, and they measure different things. 16 cm is where the light can begin, in the worst direction round the staff, with the mirrors turned to suit. 19 to 52 cm is what one position of the mirrors lights at once. In the cut-through on the right, the seven rays pass just beside the rib that stands in the plane of the cut: in that plane itself the rib stops the light ([#105](https://github.com/mickdarling/technostaff/issues/105)).
 
 [![Two sections of the crown, the whole staff from the side, and the floor that each mirror lights](figures/near_ground.svg)](figures/near_ground.svg)
 

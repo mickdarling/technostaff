@@ -121,6 +121,26 @@ def _shadow(far: float) -> list[float]:
     return [*dark[len(dark) // 2], 0.0]
 
 
+def beside_the_rib(study, at) -> float:
+    """The column of the picture nearest its middle whose light gets down past the neck, behind the cut.
+
+    The middle column lies in the plane of a rib, which stops it. The first column beside the rib sends down as many
+    rays as it would with no rib at all."""
+    proj = at.last.proj
+    bare = study.setting(study.without_fins(study.GEN1), study.SECOND, 0.0, EL)
+
+    def down(setting, u: float) -> list:
+        return [(q, d) for fate, q, d in (study.follow(setting, u, float(v), study.SECOND)
+                                           for v in range(2, proj.height, 4)) if fate == "floor"]
+
+    for k in range(1, 100):
+        for u in (0.5 * proj.width - k, 0.5 * proj.width + k):
+            real = down(at, u)
+            if real and len(real) == len(down(bare, u)) and study.lands(*real[0])[1] > 0.0:
+                return u
+    raise ValueError("no light gets past the neck behind the cut")
+
+
 def describe() -> dict:
     """Where the light starts and goes, in metres with the floor at 0. ``legs`` are clouds of points to wrap."""
     from sim import near_ground as study
@@ -145,12 +165,12 @@ def describe() -> dict:
                 ones.append(raised(hit[0]))
                 twos.append(raised(tuple(c / 1000 for c in q)))
                 ground.append([x, y, 0.002])
-    middle = []  # in the plane of the cut, where a rib of the neck stands: drawn as if it were not there
-    bare = study.setting(study.without_fins(study.GEN1), study.SECOND, 0.0, EL)
+    middle = []  # a rib stands in the plane of the cut and stops the light there; take the light just beside it
+    column = beside_the_rib(study, at)
     for v in range(2, proj.height, 4):
-        fate, q, d = study.follow(bare, 0.5 * proj.width, float(v), study.SECOND)
+        fate, q, d = study.follow(at, column, float(v), study.SECOND)
         if fate == "floor":
-            hit = at.first.trace(0.5 * proj.width, float(v))
+            hit = at.first.trace(column, float(v))
             assert hit is not None
             middle.append([start[0], raised(hit[0]), raised(tuple(c / 1000 for c in q)), [*study.lands(q, d), 0.002]])
     rays = [middle[round(k * (len(middle) - 1) / 6)] for k in range(7)]
@@ -177,7 +197,7 @@ def labels(light: dict, ring: dict) -> dict[str, list]:
     _, low, high, _ = light["rays"][0]
     edge = light["rays"][-1][2] if light["rays"][-1][2][0] > high[0] else high
     down = light["rays"][0] if light["rays"][0][3][0] < light["rays"][-1][3][0] else light["rays"][-1]
-    past = [down[2][k] + 0.085 * (down[3][k] - down[2][k]) for k in range(3)]
+    past = [down[2][k] + 0.04 * (down[3][k] - down[2][k]) for k in range(3)]  # above the neck, where it shows
     spot = max(light["legs"][2][len(light["legs"][1]) // 2:], key=lambda p: p[0] + p[1])
     return {
         "floor": [
