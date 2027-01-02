@@ -1,0 +1,460 @@
+"""Who notices a crawling child or a cat beside the staff's foot (#101).
+
+A floor mirror (#88, #97) lights the floor from 14 cm beside the staff. The rule that nobody may be within 60 cm of
+the light rests on sensors that see them, and the crown's eight distance sensors look level: 30 cm out they see
+nothing below 1.34 m. This compares ways to close that gap by following the rays of every zone of every sensor.
+
+Each sensor is ST's VL53L5CX, as in the crown: 45 by 45 degrees, read as 4 by 4 zones. A zone gives the distance of
+the nearest thing that fills enough of it. Pointed at the floor it always sees something, so it keeps the distances
+of the empty floor and the dock, and counts what comes nearer than those by a margin. From the zone's direction and
+that distance it knows where the thing is, and so how far it is from the staff. That distance then meets the 60 cm
+rule as the crown's sensors' distances do.
+
+Heights are above the floor, with the staff in its dock, which lifts it by 21 mm. Only the dock matters: in the hand
+the staff is dark anyway, because whoever holds it is nearer than 60 cm. Everything here is geometry. How much of a
+zone a cat has to fill, and how dark a coat may be, are for the bench.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
+from functools import cached_property
+
+Vec = tuple[float, float, float]
+
+LIFT = 0.021  # m: the dock's plate and its rubber mat lift the staff this much
+SHAFT = 0.0254  # radius of the 2 in tube
+DOCK = ((0.140, 0.0, LIFT), (0.052, LIFT, LIFT + 0.009), (0.032, LIFT, LIFT + 0.110))  # plate, flange, sleeve
+GRIP = ((0.037, LIFT + 1.1015, LIFT + 1.266), (0.051, LIFT + 1.199, LIFT + 1.209))  # sleeves and their hooks (#98)
+COLLAR = LIFT + 1.308  # underside of the camera collar
+CROWN = (LIFT + 1.452, 0.038)  # the crown's eight distance sensors: height and distance from the axis
+HALF = math.radians(22.5)  # half the field of a VL53L5CX, each way
+CORNER = math.atan(math.sqrt(2.0) * math.tan(HALF))  # from its axis to a corner of the field
+ZONES = 4  # zones across, each way, as the ring node reads them
+RAYS = 4  # rays across one zone, each way
+ENOUGH = 0.25  # share of a zone that a thing has to fill to be reported. Assumed: the bench measures it
+MARGIN = 0.10  # m: nearer than the empty room by this much counts as somebody
+REACH = 2.0  # m: farther than this, a dark coat in a lit room gives no answer. Assumed
+NEAR = 0.60  # m: the interlock's near_mm
+AHEAD = 0.15  # m: a head reaches this far in front of the body that the zone sees. So the place is reported nearer
+LIT = (0.135, 1.21)  # m from the axis: the floor that #97 and #88 can light, together
+
+
+# --- rays ------------------------------------------------------------------------------------------------------------
+
+def _upright(o: Vec, d: Vec, r: float, z0: float, z1: float) -> float:
+    """Where a ray first meets an upright cylinder round the staff's axis, its ends included. Infinite if nowhere."""
+    best = math.inf
+    a = d[0] * d[0] + d[1] * d[1]
+    if a > 1e-12:
+        b = o[0] * d[0] + o[1] * d[1]
+        c = o[0] * o[0] + o[1] * o[1] - r * r
+        disc = b * b - a * c
+        if disc >= 0.0:
+            s = math.sqrt(disc)
+            for t in ((-b - s) / a, (-b + s) / a):
+                if t > 1e-9 and z0 <= o[2] + t * d[2] <= z1:
+                    best = t
+                    break
+    if abs(d[2]) > 1e-12:
+        for z in (z0, z1):
+            t = (z - o[2]) / d[2]
+            if 1e-9 < t < best:
+                x, y = o[0] + t * d[0], o[1] + t * d[1]
+                if x * x + y * y <= r * r:
+                    best = t
+    return best
+
+
+def empty(o: Vec, d: Vec) -> float:
+    """How far a ray goes in the room with nobody in it: floor, dock, tube and grip."""
+    best = -o[2] / d[2] if d[2] < 0.0 else math.inf
+    for r, z0, z1 in (*DOCK, (SHAFT, LIFT, COLLAR), *GRIP):
+        best = min(best, _upright(o, d, r, z0, z1))
+    return best
+
+
+# --- sensors -------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Sensor:
+    at: Vec
+    axis: Vec
+    side: Vec
+    up: Vec  # the field's other direction, square to the axis and the side
+
+    @staticmethod
+    def on_staff(height: float, r: float, azimuth: float, tilt: float) -> Sensor:
+        """On the staff ``r`` out from its axis, facing outward at ``azimuth`` degrees and ``tilt`` below level."""
+        a, e = math.radians(azimuth), math.radians(-tilt)
+        return Sensor((r * math.cos(a), r * math.sin(a), height),
+                      (math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)),
+                      (-math.sin(a), math.cos(a), 0.0),
+                      (-math.sin(e) * math.cos(a), -math.sin(e) * math.sin(a), math.cos(e)))
+
+    def way(self, u: float, v: float) -> Vec:
+        """The direction of angles ``u`` across and ``v`` up from the axis, as the field is laid out."""
+        tu, tv = math.tan(u), math.tan(v)
+        w = tuple(self.axis[k] + tu * self.side[k] + tv * self.up[k] for k in range(3))
+        n = math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2])
+        return w[0] / n, w[1] / n, w[2] / n
+
+    def zone_ways(self, i: int, j: int) -> tuple[Vec, list[Vec], list[Vec]]:
+        """A zone's middle, its corners, and the rays that sample it."""
+        step = 2.0 * HALF / ZONES
+
+        def angle(k: int, part: float) -> float:
+            return -HALF + step * (k + part)
+
+        rays = [self.way(angle(i, (a + 0.5) / RAYS), angle(j, (b + 0.5) / RAYS))
+                for a in range(RAYS) for b in range(RAYS)]
+        corners = [self.way(angle(i, a), angle(j, b)) for a in (0, 1) for b in (0, 1)]
+        return self.way(angle(i, 0.5), angle(j, 0.5)), corners, rays
+
+
+def reading(ranges: Sequence[float]) -> float:
+    """What a zone reports: the nearest distance that at least ``ENOUGH`` of it shares."""
+    ranked = sorted(ranges)
+    got = ranked[max(0, math.ceil(ENOUGH * len(ranked)) - 1)]
+    return got if got <= REACH else math.inf
+
+
+@dataclass
+class Zone:
+    middle: Vec
+    corners: list[Vec]
+    rays: list[Vec]
+    bare: list[float]  # each ray's distance in the empty room
+    calm: float  # what the zone reports in the empty room
+
+    def nearest(self, at: Vec, distance: float) -> float:
+        """The least distance from the staff's axis of anything that this zone could have seen so far away.
+
+        A zone does not say where in it the thing is, and 1 m away it is 20 cm wide. So take its nearest corner."""
+        return min(math.hypot(at[0] + distance * d[0], at[1] + distance * d[1]) for d in (self.middle, *self.corners))
+
+
+@dataclass(frozen=True)
+class Way:
+    """One way to watch the floor: some sensors, placed and tilted."""
+
+    name: str
+    words: str
+    sensors: tuple[Sensor, ...]
+    height: float | None = None  # where the new ones sit, above the floor
+    tilt: float | None = None  # degrees below level
+    parts: int = 0  # new sensors to buy
+
+    @cached_property
+    def watching(self) -> list[list[Zone]]:
+        out = []
+        for s in self.sensors:
+            row = []
+            for i in range(ZONES):
+                for j in range(ZONES):
+                    middle, corners, rays = s.zone_ways(i, j)
+                    bare = [empty(s.at, d) for d in rays]
+                    row.append(Zone(middle, corners, rays, bare, reading(bare)))
+            out.append(row)
+        return out
+
+
+def ring(name: str, words: str, count: int, height: float, r: float, tilt: float, turned: float = 0.0,
+         parts: int | None = None) -> Way:
+    """``count`` sensors evenly round the staff."""
+    return Way(name, words, tuple(Sensor.on_staff(height, r, turned + k * 360.0 / count, tilt) for k in range(count)),
+               height, tilt, count if parts is None else parts)
+
+
+BAND = LIFT + 1.085  # just below the grip: a printed band round the tube
+LOW = LIFT + 0.450
+WAYS = (
+    ring("today", "The crown's eight, level, as drawn", 8, CROWN[0], CROWN[1], 0.0, 22.5, parts=0),
+    ring("crown_down", "The crown's eight, tipped 22.5° down", 8, CROWN[0], CROWN[1], 22.5, 22.5, parts=0),
+    ring("collar", "Four under the collar, 65° down", 4, COLLAR - 0.004, 0.034, 65.0),
+    ring("low", "Four 45 cm up the tube, 30° down", 4, LOW, 0.030, 30.0),
+    ring("band_4", "Four below the grip, 60° down", 4, BAND, 0.030, 60.0),
+    ring("band_5", "Five below the grip, 60° down", 5, BAND, 0.030, 60.0),
+    ring("band_6", "Six below the grip, 60° down", 6, BAND, 0.030, 60.0),
+)
+BY_NAME = {w.name: w for w in WAYS}
+CHOSEN = BY_NAME["band_5"]
+
+
+# --- who is there --------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Box:
+    middle: Vec  # along the body's heading, across it, and up; from the body's own origin
+    half: Vec
+
+
+@dataclass(frozen=True)
+class Ball:
+    middle: Vec
+    r: float
+
+
+@dataclass(frozen=True)
+class Body:
+    """A crawling child or a cat, standing with its head at ``head`` m. Its origin is under the head."""
+
+    name: str
+    head: float
+    parts: tuple[Box | Ball, ...]
+
+
+def child(head: float = 0.40) -> Body:
+    """On all fours, about a year old. Torso 40 cm, head 15 cm across, hands and knees on the floor."""
+    k = head / 0.40
+    return Body(f"child, head at {100 * head:.0f} cm", head, (
+        Ball((0.0, 0.0, head), 0.075),
+        Box((-0.27, 0.0, 0.32 * k), (0.20, 0.11, 0.10 * k)),
+        *(Box((-0.10, s * 0.08, 0.125 * k), (0.03, 0.03, 0.125 * k)) for s in (-1, 1)),
+        *(Box((-0.42, s * 0.07, 0.05 * k), (0.12, 0.035, 0.05 * k)) for s in (-1, 1))))
+
+
+def cat(head: float = 0.25) -> Body:
+    """A house cat: body 40 cm long and 13 across, on four thin legs."""
+    k = head / 0.25
+    return Body(f"cat, head at {100 * head:.0f} cm", head, (
+        Ball((0.0, 0.0, head), 0.05),
+        Box((-0.24, 0.0, 0.185 * k), (0.20, 0.065, 0.065 * k)),
+        *(Box((x, s * 0.045, 0.06 * k), (0.02, 0.02, 0.06 * k)) for x in (-0.08, -0.40) for s in (-1, 1))))
+
+
+def standing() -> Body:
+    """The legs of somebody who stands: all that the band sees of them."""
+    return Body("somebody standing", 1.60, tuple(Box((0.0, s * 0.10, 0.42), (0.07, 0.06, 0.42)) for s in (-1, 1)))
+
+
+BODIES = (child(0.30), child(0.50), cat(0.20), cat(0.30))
+
+
+@dataclass(frozen=True)
+class Placed:
+    body: Body
+    x: float  # m: where the head is, over the floor
+    y: float
+    heading: float  # degrees
+
+    @cached_property
+    def turn(self) -> tuple[float, float]:
+        a = math.radians(self.heading)
+        return math.cos(a), math.sin(a)
+
+    def world(self, p: Vec) -> Vec:
+        c, s = self.turn
+        return self.x + c * p[0] - s * p[1], self.y + s * p[0] + c * p[1], p[2]
+
+    @cached_property
+    def bound(self) -> tuple[Vec, float]:
+        """A ball round all of it."""
+        points = []
+        for part in self.body.parts:
+            if isinstance(part, Ball):
+                points.append((self.world(part.middle), part.r))
+            else:
+                m, h = part.middle, part.half
+                points += [(self.world((m[0] + a * h[0], m[1] + b * h[1], m[2] + c * h[2])), 0.0)
+                           for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+        mid = tuple(sum(p[k] for p, _ in points) / len(points) for k in range(3))
+        return mid, max(math.dist(mid, p) + r for p, r in points)  # type: ignore[arg-type]
+
+    @cached_property
+    def nearest(self) -> float:
+        """Its least distance from the staff's axis, over the floor."""
+        c, s = self.turn
+        best = math.inf
+        for part in self.body.parts:
+            if isinstance(part, Ball):
+                x, y, _ = self.world(part.middle)
+                best = min(best, max(0.0, math.hypot(x, y) - part.r))
+            else:
+                # the axis, seen from the box's own middle, in the box's directions
+                mx, my, _ = self.world(part.middle)
+                u, v = -mx * c - my * s, mx * s - my * c
+                du, dv = max(0.0, abs(u) - part.half[0]), max(0.0, abs(v) - part.half[1])
+                best = min(best, math.hypot(du, dv))
+        return best
+
+    def hit(self, o: Vec, d: Vec) -> float:
+        """Where a ray first meets the body. Infinite if it misses."""
+        c, s = self.turn
+        best = math.inf
+        for part in self.body.parts:
+            if isinstance(part, Ball):
+                m = self.world(part.middle)
+                oc = (m[0] - o[0], m[1] - o[1], m[2] - o[2])
+                along = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2]
+                gap = oc[0] * oc[0] + oc[1] * oc[1] + oc[2] * oc[2] - along * along
+                if gap <= part.r * part.r and along > 0.0:
+                    best = min(best, along - math.sqrt(part.r * part.r - gap))
+                continue
+            m = self.world(part.middle)
+            rel = (o[0] - m[0], o[1] - m[1], o[2] - m[2])
+            p = (c * rel[0] + s * rel[1], -s * rel[0] + c * rel[1], rel[2])
+            q = (c * d[0] + s * d[1], -s * d[0] + c * d[1], d[2])
+            low, high = 0.0, best
+            for k in range(3):
+                if abs(q[k]) < 1e-12:
+                    if abs(p[k]) > part.half[k]:
+                        high = -1.0
+                        break
+                    continue
+                t1, t2 = (-part.half[k] - p[k]) / q[k], (part.half[k] - p[k]) / q[k]
+                low, high = max(low, min(t1, t2)), min(high, max(t1, t2))
+                if low > high:
+                    break
+            if low <= high and high > 0.0:
+                best = min(best, low)
+        return best
+
+
+def _may_see(s: Sensor, middle: Vec, r: float) -> bool:
+    w = (middle[0] - s.at[0], middle[1] - s.at[1], middle[2] - s.at[2])
+    n = math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2])
+    if n <= r:
+        return True
+    off = math.acos(max(-1.0, min(1.0, (w[0] * s.axis[0] + w[1] * s.axis[1] + w[2] * s.axis[2]) / n)))
+    return off - math.asin(r / n) < CORNER
+
+
+def found(way: Way, who: Placed) -> float:
+    """The distance from the staff's axis that the ring node reports: that of the nearest thing any zone sees, less
+    ``AHEAD``. Infinite if no zone sees anything."""
+    middle, r = who.bound
+    best = math.inf
+    for s, zones in zip(way.sensors, way.watching):
+        if not _may_see(s, middle, r):
+            continue
+        for z in zones:
+            ranges, changed = [], False
+            for d, bare in zip(z.rays, z.bare):
+                oc = (middle[0] - s.at[0], middle[1] - s.at[1], middle[2] - s.at[2])
+                along = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2]
+                if oc[0] * oc[0] + oc[1] * oc[1] + oc[2] * oc[2] - along * along > r * r:
+                    ranges.append(bare)
+                    continue
+                t = who.hit(s.at, d)
+                changed |= t < bare
+                ranges.append(min(t, bare))
+            if not changed:
+                continue
+            got = reading(ranges)
+            if got < z.calm - MARGIN:
+                best = min(best, max(0.0, z.nearest(s.at, got) - AHEAD))
+    return best
+
+
+def fits(who: Placed) -> bool:
+    """Not inside the dock's sleeve or the tube."""
+    return who.nearest >= 0.055
+
+
+def placements(body: Body, way: Way, headings: int = 8, step: float = 0.05, far: float = 0.9,
+               ) -> Iterator[Placed]:
+    """Heads on a polar grid over one sector between two of the new sensors, facing every way."""
+    count = len(way.sensors)
+    sector = 360.0 / count
+    turned = math.degrees(math.atan2(way.sensors[0].at[1], way.sensors[0].at[0]))
+    for k in range(1, round(far / step) + 1):
+        rho = k * step
+        for a in range(4):
+            angle = math.radians(turned + sector * a / 4)
+            for h in range(headings):
+                who = Placed(body, rho * math.cos(angle), rho * math.sin(angle), 360.0 * h / headings)
+                if fits(who):
+                    yield who
+
+
+def judge(way: Way, body: Body, headings: int = 8, step: float = 0.05) -> dict[str, float | None]:
+    """Of the bodies that come within 60 cm: the share that turns the light off, and the nearest one that does not."""
+    inside = caught = 0
+    missed, seen_far = math.inf, 0
+    beyond = 0
+    for who in placements(body, way, headings, step):
+        got = found(way, who)
+        if who.nearest < NEAR:
+            inside += 1
+            if got < NEAR:
+                caught += 1
+            else:
+                missed = min(missed, who.nearest)
+        elif who.nearest < LIT[1]:
+            beyond += 1
+            seen_far += got < math.inf
+    return {"caught": caught / inside if inside else None, "nearest_missed_m": None if math.isinf(missed) else missed,
+            "seen_beyond": seen_far / beyond if beyond else None, "tried": inside}
+
+
+def darkens_to(way: Way, step: float = 0.02) -> float:
+    """The farthest from the staff that somebody who stands there still turns the light off."""
+    worst = 0.0
+    for k in range(round(0.6 / step)):
+        r = NEAR + step * (k + 1)
+        for a in range(0, 360, 15):
+            for turn in (0.0, 90.0):
+                who = Placed(standing(), r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), a + turn)
+                if found(way, who) < NEAR:
+                    worst = max(worst, who.nearest)
+    return worst
+
+
+def grid(way: Way, body: Body, step: float = 0.06, far: float = 0.9, headings: int = 8,
+         ) -> tuple[list[list[float | None]], float]:
+    """For a map: for each head's place on the floor, the share of headings that turn the light off.
+
+    ``None`` where the head cannot be, or where the body stays farther than 60 cm. Also the least distance from the
+    staff of a body that is missed."""
+    n = round(far / step)
+    missed = math.inf
+    rows: list[list[float | None]] = []
+    for j in range(-n, n + 1):
+        row: list[float | None] = []
+        for i in range(-n, n + 1):
+            x, y = i * step, j * step
+            hits = tries = 0
+            for h in range(headings):
+                who = Placed(body, x, y, 360.0 * h / headings)
+                if math.hypot(x, y) > far or not fits(who) or who.nearest >= NEAR:
+                    continue
+                tries += 1
+                if found(way, who) < NEAR:
+                    hits += 1
+                else:
+                    missed = min(missed, who.nearest)
+            row.append(hits / tries if tries else None)
+        rows.append(row)
+    return rows, missed
+
+
+# --- what the ring node keeps --------------------------------------------------------------------------------------
+
+def table(way: Way) -> list[list[dict[str, float]]]:
+    """For each new sensor and zone: the zone's middle, as two angles, and the distance of the empty room.
+
+    The ring node keeps these. A reading nearer by ``MARGIN`` is somebody, and the middle turns it into a place."""
+    out = []
+    for s, zones in zip(way.sensors, way.watching):
+        out.append([{"down": math.degrees(-math.asin(z.middle[2])),
+                     "aside": math.degrees(math.atan2(s.axis[0] * z.middle[1] - s.axis[1] * z.middle[0],
+                                                      s.axis[0] * z.middle[0] + s.axis[1] * z.middle[1])),
+                     "empty_m": z.calm} for z in zones])
+    return out
+
+
+def floor_seen(way: Way) -> tuple[float, float]:
+    """From and to, in m from the axis, the ring of floor that every direction's zones reach."""
+    near, far = [], []
+    for s, zones in zip(way.sensors, way.watching):
+        for z in zones:
+            for d, bare in zip(z.rays, z.bare):
+                p = tuple(s.at[k] + bare * d[k] for k in range(3))
+                if abs(p[2]) < 1e-6 and bare <= REACH:
+                    rho = math.hypot(p[0], p[1])
+                    near.append(rho)
+                    far.append(rho)
+    return (min(near), max(far)) if near else (math.inf, math.inf)

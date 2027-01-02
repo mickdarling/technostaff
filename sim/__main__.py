@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
                                ("crownheat", "heat of the still crown (about 5 s)", False),
                                ("flashlight", "light straight out of the top (about 30 s)", False),
                                ("ground", "light on the floor near the staff (about 30 s)", False),
+                               ("foot", "sensors that watch the floor at the staff's foot (about 2 minutes)", False),
                                ("cam", "a mirror on a cam and a ring over it (about 30 s)", False),
                                ("grip", "hands on the modular grip (about 1 s)", False),
                                ("balance", "the staff without legs (about 2 s)", False),
@@ -111,6 +112,10 @@ def main(argv: list[str] | None = None) -> int:
         return run(args.out, tables=args.tables)
     if args.command == "ground":
         from .near_ground_figures import run
+
+        return run(args.out, tables=args.tables)
+    if args.command == "foot":
+        from .foot_watch_figures import run
 
         return run(args.out, tables=args.tables)
     if args.command == "spine":

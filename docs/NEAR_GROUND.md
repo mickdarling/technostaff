@@ -182,7 +182,33 @@ A second mirror only 45 mm out instead of 49 would give back 2° of that, and wo
 
 - The distance sensors look level. 30 cm from the staff they see nothing lower than 1.34 m.
 - The collar's cameras do not see the floor within 50 cm. Of somebody 30 cm from the staff they see nothing lower than 60 cm.
-- So a crawling child or a cat right beside the staff may not be noticed ([#101](https://github.com/mickdarling/technostaff/issues/101)). **There the light itself has to be safe, and by the numbers above it is.** The 60 cm rule stays as the second line.
+- So today a crawling child or a cat right beside the staff may not be noticed. By the numbers above the light itself would be safe there, but the rule that nobody may be within 60 cm rests on sensors that see them. **Five more sensors close the gap** ([below](#a-floor-watch-for-the-staffs-foot)).
+
+### A floor watch for the staff's foot
+
+> "No sensor looks at the floor beside the staff" (issue [#101](https://github.com/mickdarling/technostaff/issues/101))
+
+**Five more distance sensors of the same kind, in a band just below the grip and tipped 60° down, see every crawling child and every cat that comes within 60 cm of the staff.** That is in the model, with heads at 20 to 50 cm. Each square on the maps is a place for a head, tried facing eight ways. The only miss is a cat whose nearest point is 59.9 cm from the staff, on the line itself.
+
+![Five sensors below the grip, and where they see a child and a cat](figures/foot_watch.svg)
+
+| Sensors | New | Floor seen from the axis | Children, head at 30 and 50 cm | Cats, head at 20 and 30 cm | Nearest missed |
+|---|---|---|---|---|---|
+| The crown's eight, level, as drawn | 0 | not at all | 0%, 0% | 0%, 0% | 6 cm |
+| The crown's eight, tipped 22.5° down | 0 | not at all | 0%, 0% | 0%, 0% | 6 cm |
+| Four under the collar, 65° down | 4 | 0.30 to 1.53 m | 99%, 99% | 90%, 94% | 6 cm |
+| Four 45 cm up the tube, 30° down | 4 | 0.41 to 1.94 m | 95%, 90% | 92%, 90% | 6 cm |
+| Four below the grip, 60° down | 4 | 0.20 to 1.54 m | 99%, 99% | 99%, 99% | 45 cm |
+| Five below the grip, 60° down | 5 | 0.20 to 1.54 m | 100%, 100% | 100%, 100% | none |
+| Six below the grip, 60° down | 6 | 0.20 to 1.54 m | 100%, 100% | 100%, 100% | none |
+
+- **How a sensor that looks down tells a cat from the floor.** It always sees something. Each of its 16 zones keeps the distance of the empty floor and the dock, worked out from where the band sits. Whatever comes 10 cm nearer than that is somebody. The zone's direction says where they are, and their distance from the staff goes to the safety controller like those of the crown's sensors. The controller's 60 cm rule stays as it is.
+- **15 cm are added for a head.** A zone 1 m away is about 20 cm wide, and it reports the nearest thing that fills a quarter of it. A cat's head can reach into the circle while only its body fills a zone. So the band reports everything 15 cm nearer than it is. The price: somebody who stands up to 85 cm from a staff with a floor mirror darkens it too, where the crown's sensors allow 60.
+- **Why not somewhere else.** The crown's own eight would have to look almost straight down, and would then lose the people they watch today. Under the collar the grip is in the way, so a cat that lies against the dock goes unseen. 45 cm up the tube they see the floor only from 41 cm out, and need windows cut in the tube. Four below the grip leave a gap between two of them: a body that lies straight toward the staff is missed 45 cm out. Six see nothing that five miss.
+- **Beyond 60 cm** the collar's cameras see the floor, and the face mask covers every face they find. No rule covers a cat there, and none is needed: 30 cm above the floor the light is at a tenth of the Class 1 limit.
+- **Only with a floor mirror.** The crown that gets built first lights the floor from 1.2 m out, and needs none of it.
+- **What it takes:** five VL53L5CX at $22.95, a second channel switch on the ring board beside the first, five thin cables down the tube from the collar to the band, and the band. **Not done yet:** the band's drawing, the board, the cables, and the program of the ring node, which is the next step.
+- **Assumed, and for the bench:** that a zone reports a thing that fills a quarter of it, also a black cat in daylight 1.5 m away; and the light at 30 cm and 80 cm above the floor, which so far is only calculated.
 
 **Two other rules still hold, and both suit this.** Leaning more than 12° switches the laser off until somebody arms it again. Turning faster than 120° a second keeps it dark, so the jump from one position to the next is dark too.
 
