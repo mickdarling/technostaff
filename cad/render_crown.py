@@ -53,7 +53,7 @@ def jobs() -> dict[str, tuple]:
     return {i: (i, BOX, "crown" if i in asm.CROWN_MOVED else "", None) for i in (*NECK, *HEAD, *DECK)}
 
 
-def light() -> dict[str, list]:
+def light(reach: float = REACH) -> dict[str, list]:
     """Two solids of light, in metres on the staff: scanner to mirror, mirror to the room. The edge is the raster's."""
     from cad import assembly as asm
     from sim.open_crown import GEN1
@@ -68,7 +68,7 @@ def light() -> dict[str, list]:
         return [p[0], p[1], p[2] + raised]
 
     glass = [up(q) for q, _ in corners]
-    far = [up(tuple(q[k] + REACH * d[k] for k in range(3))) for q, d in corners]
+    far = [up(tuple(q[k] + reach * d[k] for k in range(3))) for q, d in corners]
     return {"rising": [up(optics.origin)] * 4 + glass, "leaving": glass + far}
 
 
@@ -128,7 +128,7 @@ def draw(meshes: Path, out: Path, share: float) -> None:
         for item, name in WEARS.items():
             up = UP.get(item, 0.0) / 1000 if column == "apart" else 0.0
             thing = studio.load(meshes / f"{item}.stl", paint[name], (at[0], at[1], at[2] + up))
-            pan = 0.0 if item not in TURNS else PAN if column == "whole" else -60.0
+            pan = 0.0 if item not in TURNS else PAN  # the same in both, so they read as one mechanism
             thing.rotation_euler.z = math.radians(TURN + pan)
         if column == "whole":
             for name, points in json.loads((meshes / "light.json").read_text()).items():

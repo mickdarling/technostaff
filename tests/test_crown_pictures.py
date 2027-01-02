@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
-from cad import render_crown, render_crown_room
+from cad import render_crown, render_crown_room, render_staff
 from sim import open_crown as oc
 from sim.staff import aim
 
@@ -15,13 +15,28 @@ ROOT = Path(__file__).resolve().parent.parent
 RENDERS = ROOT / "cad/renders"
 
 
-@pytest.mark.parametrize("name, size", [("open_crown", render_crown.SIZE),
+@pytest.mark.parametrize("name, size", [("open_crown", render_crown.SIZE), ("staff_studio", render_staff.SIZE),
                                         *((n, render_crown_room.SIZE) for n in render_crown_room.VIEWS)])
 def test_picture_is_whole_and_in_the_page(name, size):
     data = (RENDERS / f"{name}.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 200_000  # not an empty frame
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == size
-    assert f"renders/{name}.png" in (ROOT / "docs/OPEN_CROWN.md").read_text()
+    page = "DRAWINGS" if name == "staff_studio" else "OPEN_CROWN"
+    assert f"renders/{name}.png" in (ROOT / f"docs/{page}.md").read_text()
+
+
+def test_the_studio_picture_is_the_staff_to_build_in_its_dock():
+    """The open crown, no legs, the dock; inside parts left out only where nothing shows them."""
+    drawn = set(render_staff.jobs())
+    whole = set(asm.legless("crown") + asm.DOCK)
+    assert drawn == whole - render_staff.HIDDEN and render_staff.HIDDEN <= whole
+    assert not drawn & set(asm.LEGS) and "crown_shell" not in drawn
+    assert {"crown_fins", "crown_neck", "crown_mirror", "dock_base", "ferrule", "stop_button"} <= drawn
+    light, model = render_staff.light(), render_crown.light(render_staff.REACH)
+    assert render_crown.REACH != render_staff.REACH  # its own length, without changing the other picture's
+    for name, points in light.items():
+        for a, b in zip(points, model[name]):
+            assert a[:2] == pytest.approx(b[:2]) and a[2] == pytest.approx(b[2] + render_staff.DOCK)
 
 
 def test_every_part_of_the_crown_is_shown():

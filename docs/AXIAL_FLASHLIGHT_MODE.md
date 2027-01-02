@@ -21,7 +21,7 @@
 
 [![The same crown twice: on the left its light goes straight out of the top, on the right to a wall](../cad/renders/axial_flashlight.png)](../cad/renders/axial_flashlight.png)
 
-The picture still shows the first neck, of plastic and without ribs. A new one is for a quiet night: [issue #93](https://github.com/mickdarling/technostaff/issues/93).
+The picture was drawn again on the night of 1 January, with the ribbed neck ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
 The calculated numbers come from [`sim/axial_flashlight.py`](../sim/axial_flashlight.py), and those of the real parts from [`cad/axial_crown.py`](../cad/axial_crown.py):
 

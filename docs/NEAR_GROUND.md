@@ -20,7 +20,7 @@
 
 [![The staff in its dock with a lit patch of floor at its foot, and the crown with both mirrors](../cad/renders/near_ground_projection.png)](../cad/renders/near_ground_projection.png)
 
-Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_near_ground.py`. Brightness is chosen by eye. The neck in the picture is the first one, without ribs: [issue #93](https://github.com/mickdarling/technostaff/issues/93).
+Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_near_ground.py`. Brightness is chosen by eye. The picture was drawn again on the night of 1 January, with the ribbed neck ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
 [![Two sections of the crown, the whole staff from the side, and the floor that each mirror lights](figures/near_ground.svg)](figures/near_ground.svg)
 

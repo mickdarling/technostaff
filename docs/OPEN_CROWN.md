@@ -225,7 +225,7 @@ A flat round plate, 150 mm across, 0.11 m above the mirror's axis. It is the lid
 
 [![The open crown taken apart on the left, and throwing a picture on the right](../cad/renders/open_crown.png)](../cad/renders/open_crown.png)
 
-Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`. In these pictures the neck is still the first one, of plastic and without ribs. New ones are for a quiet night: [issue #93](https://github.com/mickdarling/technostaff/issues/93).
+Blender draws this from the parts themselves, with the light where the model says it goes: `python3 cad/render_crown.py`. They were drawn again on the night of 1 January, with the neck as it is now: metal, ribbed, with its vents and fan ([issue #93](https://github.com/mickdarling/technostaff/issues/93)).
 
 Thirteen new parts, a fan and a small circuit board take the place of eleven. Projector, filter, both motors, one of the two thin bearings and every sensor in the collar stay as they are.
 

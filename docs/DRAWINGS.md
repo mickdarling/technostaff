@@ -41,6 +41,10 @@ The staff should read as one quiet instrument: a slim shaft, a collar, and on to
 
 ![Whole staff with its open crown, the crown, and the crown with its fins off](../cad/renders/overview.png)
 
+[![The staff to build, standing in its dock, drawn in Blender](../cad/renders/staff_studio.png)](../cad/renders/staff_studio.png)
+
+The same staff in Blender, standing in its dock: `python3 cad/render_staff.py`. The light leaving the crown is traced by the model. The grip of #98 and the legs of #92 are studies and are not drawn.
+
 - **The open crown on top,** 150 mm across: a ribbed neck, four fins, and a deck for cameras. Nothing in it turns but the mirror ([OPEN_CROWN.md](OPEN_CROWN.md)). It replaces the closed 140 mm head, which stays in the CAD as an older option.
 - **Below it, two diameters:** 76 mm collar, 51 mm shaft. Each step is square and has a fine edge break.
 - **Two colours:** light grey outside, matt black for whatever moves or touches the floor. The emergency stop is the only red.
