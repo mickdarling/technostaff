@@ -28,6 +28,7 @@ from sim.knocks import MOTIONS, Felt, Motion
 from sim.open_crown import GEN1
 from sim.staff import Optics, aim, tilted
 from sim.vec import Mat, Rigid, Vec, add, matmul, rot_z, scale, sub, transpose
+from sim.versions import label
 
 from .living_room import MAIN, SIDE
 from .page import BAR, BLUE, GREEN, GRID, ORANGE, QUIET, RED, TEXT, Graph, Page, np
@@ -163,7 +164,7 @@ class OpenCrown:
     def __init__(self, reel: Reel):
         self.reel, self.size = reel, reel.size
         self.quick = reel.size.haste > 1.0
-        self.page = Page(self.size.width)
+        self.page = Page(self.size.width, label(reel.path.name) or "")
         self.main, self.close = (Stage(*self.page.room_for(w, h), self.size.fine) for w, h in (
             MAIN[2:], (SIDE[1], SIDE[1] * 9 / 16)))
         self.crown = Crown(FEW if self.quick else STILL + TURN + TIP + STAND)

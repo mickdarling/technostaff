@@ -23,7 +23,7 @@ ORANGE: Colour = (231, 102, 36)
 GREEN: Colour = (53, 182, 99)
 RED: Colour = (238, 106, 106)
 BAR, FOOT = 92, 56  # height of the title and of the last line
-HONEST = "SIMULATED: the room, the people and the sensors.   REAL: the program, which made every projected picture."
+HONEST = "SIMULATED: room, people, sensors.   REAL: the program, which made every projected picture."
 
 
 def missing() -> str | None:
@@ -33,8 +33,9 @@ def missing() -> str | None:
 
 
 class Page:
-    def __init__(self, width: int = WIDE):
+    def __init__(self, width: int = WIDE, design: str = ""):
         self.k = width / WIDE
+        self.design = design  # which hardware is seen: sim/versions.py
         self.width, self.height = width, 2 * round(0.5 * HIGH * self.k)
         self.raster = Raster(self.width, self.height)
         self.data = self.raster.view  # the same memory
@@ -142,6 +143,7 @@ class Page:
         self.write(runs, WIDE - 40, 58, 24, QUIET, 400, "right")
         self.box(0, HIGH - FOOT, WIDE, FOOT, PAGE)
         self.write(HONEST, 40, HIGH - 19, 24, QUIET)
+        self.write(self.design, WIDE - 40, HIGH - 19, 24, TEXT, 600, "right")
 
     def label(self, words: str, x: float, y: float, colour: Colour = TEXT, size: float = 26) -> None:
         """Words on a photograph, on a dark strip so that they can be read on anything."""

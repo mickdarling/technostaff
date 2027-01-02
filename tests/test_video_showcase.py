@@ -13,8 +13,9 @@ from pathlib import Path
 import pytest
 
 from demos import render_video_showcase as show
-from demos.showcase.page import HONEST
+from demos.showcase.page import HONEST, WIDE, Page
 from demos.showcase.reel import FULL, PLAYS, QUICK
+from sim.versions import FILMS, label
 
 WHY = show.missing()
 needs_all = pytest.mark.skipif(WHY is not None, reason=str(WHY))
@@ -145,6 +146,21 @@ def test_the_real_thing_is_1080p_and_honest():
     assert "SIMULATED" in HONEST and "REAL" in HONEST
 
 
+@needs_all
+@pytest.mark.parametrize("name", [n for n in FILMS if n.startswith("demo_")])
+def test_every_frame_says_which_design_it_shows(name, monkeypatch):
+    said, write = [], Page.write
+
+    def heard(self, words, x, y, *more, **named):
+        said.append((words, x, write(self, words, x, y, *more, **named)))
+        return said[-1][-1]
+
+    monkeypatch.setattr(Page, "write", heard)
+    Page(WIDE, label(name)).titles("title", "programs")
+    honest, design = (next(s for s in said if s[0] == w) for w in (HONEST, label(name)))
+    assert design[2] == WIDE - 40 and design[2] - Page().long(design[0], 24, 600) > honest[2] + 30, "side by side"
+
+
 @pytest.mark.skipif(not DONE, reason="no films are kept here")
 def test_the_kept_films_and_their_page_belong_together():
     notes = [json.loads(p.with_suffix(".json").read_text(encoding="utf-8")) for p in DONE]
@@ -152,6 +168,7 @@ def test_the_kept_films_and_their_page_belong_together():
     assert (show.OUT / "README.md").read_text(encoding="utf-8") == show.summary(show.OUT)
     for path, note in zip(DONE, notes):
         assert note["size"] == [1920, 1080] and path.stat().st_size < 12e6
+        assert note["design"] == label(path.name), "drawn before its name was settled: make the film again"
         assert CLAIMS[note["film"]](note["found"]), note
         assert all((show.OUT / s).exists() for s in note["stills"])
         assert path.name in (show.ROOT / "README.md").read_text(encoding="utf-8")

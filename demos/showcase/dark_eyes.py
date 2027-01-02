@@ -22,6 +22,7 @@ from mapping.raster import CARD, Raster
 from mapping.webcam_eye_tracker import TRACKERS, SyntheticTracker
 from runtime.demo_rig import DemoRig, placed
 from sim.vec import Vec, add, angle_between, dist, dot, sub
+from sim.versions import label
 
 from .living_room import FLOOR, MAIN, SIDE, body, furniture
 from .page import BAR, GREEN, GRID, ORANGE, QUIET, RED, TEXT, Graph, Page, as_array, ease
@@ -84,7 +85,7 @@ class Sent:
 class DarkEyes:
     def __init__(self, reel: Reel):
         self.reel, self.size = reel, reel.size
-        self.page = Page(self.size.width)
+        self.page = Page(self.size.width, label(reel.path.name) or "")
         rig = self.rig = replace(DemoRig.for_tier("small"), draw_width=self.size.draw, tracker="synthetic")
         self.gear = MadeUpGear(rig)
         rig.to_pixel = [list(row) for row in self.gear.beam.wall_to_pixel(rig.wall)]  # as film 1 leaves it
