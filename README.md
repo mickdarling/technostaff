@@ -67,7 +67,13 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 
 `python3 -m demos.living_room_demo simulate` shows it in a made-up room, with nothing to install. On a real wall it has not run yet.
 
-## Current hardware study · G1 v1.3
+## G1 v1.4-H · Detachable grip and projector
+
+[![G1 v1.4-H tethered crown, tripod base and three views of the release](docs/figures/g1-v1.4-h.svg)](docs/TETHERED_HEAD.md)
+
+The heavy version can leave its battery, computer and cooling spine on the tripod. The detachable grip and crown would put about **2.55 kg in hand**. A low USB-C cable outlet gives about **1.34 m of sideways reach** at a 1.2 m grip height. [See the joint, weight budget and cable study](docs/TETHERED_HEAD.md). This is a cold fit study. The latch, electronics and load strength still need testing.
+
+## G1 v1.3 · Walking staff and original tripod
 
 [![G1 v1.3 three-fin plan, parked mirror cross-section, grip clearance and two load cases](docs/figures/g1-v1.3.svg)](docs/THREE_FIN.md)
 
@@ -93,6 +99,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
+| [docs/TETHERED_HEAD.md](docs/TETHERED_HEAD.md) | G1 v1.4-H detachable grip, release joint and USB-C payout |
 | [docs/THREE_FIN.md](docs/THREE_FIN.md) | G1 v1.3 three-fin crown, axial image, hand clearance and load cases |
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | G1 v1.0, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |

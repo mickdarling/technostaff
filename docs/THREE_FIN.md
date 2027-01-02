@@ -18,6 +18,7 @@ Hardware numbers identify a drawing family independently of the software version
 | [G1 v1.2](CAM_CROWN.md) | Four posts, cam slide and four reflector panes | Direct comparison for the optics |
 | **G1 v1.3-L** | Three posts, rear cable fin, touch pad, plain foot | Walking, tip planted between swings |
 | **G1 v1.3-H** | Same head, round screen, three spring-loaded legs | Supported, floor mock-up |
+| [G1 v1.4-H](TETHERED_HEAD.md) | Keyed release below grip and low USB-C payout | Detachable head on the tripod version |
 
 ## Steering and straight light
 

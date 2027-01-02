@@ -1,0 +1,131 @@
+{
+  "version": "G1 v1.4-H",
+  "joint": {
+    "split_mm": 1071.0,
+    "collar_mm": 44.0,
+    "lower_gap_mm": 9.0,
+    "upper_gap_mm": 8.5
+  },
+  "coupling": {
+    "worst_overlap_mm3": 0.0,
+    "samples": 116,
+    "locked_2mm_mm3": 545.44,
+    "misaligned_mm3": 80.0,
+    "pilot_clearance_mm": 0.25,
+    "lift_clearance_mm": 4.0,
+    "solid_aluminium_g": {
+      "base": 62.5,
+      "grip": 62.0,
+      "keeper": 23.0,
+      "pilot": 52.6
+    }
+  },
+  "nominal": {
+    "reference_kg": 5.403,
+    "upper_kg": 2.3239,
+    "hand_kg": 2.5539,
+    "base_kg": 3.4291,
+    "assembled_kg": 5.983,
+    "hand_N": 25.05,
+    "above_hook_mm": 278,
+    "horizontal_Nm": 6.96,
+    "dry_base_kg": 3.3791,
+    "dry_base_cg_m": 0.4505
+  },
+  "low": {
+    "reference_kg": 5.403,
+    "upper_kg": 2.3239,
+    "hand_kg": 2.4439,
+    "base_kg": 3.3391,
+    "assembled_kg": 5.783,
+    "hand_N": 23.97,
+    "above_hook_mm": 293,
+    "horizontal_Nm": 7.03,
+    "dry_base_kg": 3.2791,
+    "dry_base_cg_m": 0.4418
+  },
+  "high": {
+    "reference_kg": 5.403,
+    "upper_kg": 2.3239,
+    "hand_kg": 2.7439,
+    "base_kg": 3.5691,
+    "assembled_kg": 6.313,
+    "hand_N": 26.92,
+    "above_hook_mm": 253,
+    "horizontal_Nm": 6.81,
+    "dry_base_kg": 3.5291,
+    "dry_base_cg_m": 0.4626
+  },
+  "payout": {
+    "one_loop_mm": 468,
+    "stowed_margin_mm": 85,
+    "reach_m": {
+      "1.2": 1.34,
+      "1.5": 1.14,
+      "1.8": 0.79
+    }
+  },
+  "tip_N": {
+    "0.4": {
+      "0": 18.12,
+      "45": 13.75,
+      "90": 20.97
+    },
+    "1.071": {
+      "0": 6.82,
+      "45": 7.28,
+      "90": 20.97
+    }
+  },
+  "upper_g": {
+    "projector": 47.0,
+    "nd_filter": 2.5,
+    "module_clamp": 1.8,
+    "optics_supplies": 10.0,
+    "pan_motor": 72.0,
+    "tilt_motor": 64.0,
+    "tilt_encoder": 3.0,
+    "motor_driver": 20.0,
+    "top_bearing": 38.0,
+    "trunnion_bearing": 4.0,
+    "cable_spiral": 8.0,
+    "trunnion_pin": 1.8,
+    "ring_cameras": 60.0,
+    "ring_lens": 30.4,
+    "beam_camera": 8.0,
+    "ir_flood": 10.4,
+    "tof": 4.0,
+    "imu": 1.7,
+    "camera_ring": 157.5,
+    "camera_core": 10.5,
+    "stop_button": 20.0,
+    "interlock_sensors": 3.35,
+    "grip_wrap": 30.0,
+    "crown_neck": 531.6,
+    "crown_lid": 32.2,
+    "crown_cradle": 94.4,
+    "crown_shelf": 3.4,
+    "crown_vent": 14.8,
+    "crown_fan": 7.8,
+    "crown_fin": 136.2,
+    "crown_cable_fin": 59.4,
+    "crown_hub": 100.6,
+    "crown_deck": 142.6,
+    "crown_post": 5.6,
+    "crown_yoke": 35.5,
+    "crown_tray": 21.1,
+    "crown_mirror": 33.2,
+    "crown_board": 5.0,
+    "crown_cables": 24.0,
+    "crown_sundries": 23.75,
+    "upper tube": 98.74,
+    "harness": 88.41,
+    "fasteners": 32.11,
+    "circuit_boards": 29.33,
+    "switch_saddle": 3.3,
+    "camera_link": 9.5,
+    "top change": 20.8,
+    "fin change": -45.4,
+    "grip C": 208.0
+  }
+}
