@@ -22,6 +22,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from sim.versions import label
+
 from .showcase import page, stage
 from .showcase.reel import FULL, QUICK, Reel, Size, commit
 
@@ -94,7 +96,8 @@ def make(number: int, out: Path, size: Size) -> dict[str, Any]:
         reel.path.unlink(missing_ok=True)  # half a film looks like a whole one
         raise
     reel.close()
-    note = {"film": number, "title": module.TITLE, "file": reel.path.name, "stills": [p.name for p in reel.stills],
+    note = {"film": number, "title": module.TITLE, "design": label(reel.path.name), "file": reel.path.name,
+            "stills": [p.name for p in reel.stills],
             "seconds": round(reel.seconds, 1), "frames": reel.frames, "size": [reel.width, reel.height],
             "program": state, "found": {k: round(v, 3) for k, v in numbers.items()}}
     reel.path.with_suffix(".json").write_text(json.dumps(note, indent=1) + "\n", encoding="utf-8")
@@ -112,9 +115,10 @@ def summary(out: Path) -> str:
              "the motors. **Real:** the program. It made every picture that is on a wall here, and the light is "
              "followed from the lens to the wall or the eye. No real wall has been lit yet.", "",
              "Click a title and the film plays in your browser.", "",
-             "| Film | Shows | Length | File | Made by |", "|---|---|---:|---|---|"]
+             "| Film | Shows | Design | Length | File | Made by |", "|---|---|---|---:|---|---|"]
     for n in notes:
-        lines.append(f"| [{n['title']}]({PAGES}#{ANCHORS[n['film']]}) | {SHOWS[n['film']]} | {n['seconds']:.0f} s | "
+        lines.append(f"| [{n['title']}]({PAGES}#{ANCHORS[n['film']]}) | {SHOWS[n['film']]} | {n['design']} | "
+                     f"{n['seconds']:.0f} s | "
                      f"[MP4]({n['file']}) | `{n['program']}` |")
     for n in notes:
         w, h = n["size"]

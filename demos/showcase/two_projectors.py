@@ -21,6 +21,7 @@ from runtime.demo_rig import DemoRig, placed
 from runtime.pair_rig import Second
 from sim.parallax import Wall, drawn_at
 from sim.vec import Vec, add, angle_between, cross, dist, scale, sub, unit
+from sim.versions import label
 
 from .living_room import FLOOR, MAIN, OAK, SIDE, SOFA, WHITE
 from .page import BAR, BLUE, GREEN, GRID, ORANGE, QUIET, TEXT, Graph, Page, as_array, ease, np
@@ -91,7 +92,7 @@ def pane(spot: Vec, n: Vec, side: Vec, up: Vec, half: tuple[float, float], above
 class TwoProjectors:
     def __init__(self, reel: Reel):
         self.reel, self.size = reel, reel.size
-        self.page = Page(self.size.width)
+        self.page = Page(self.size.width, label(reel.path.name) or "")
         rig = self.rig = replace(DemoRig.for_tier("medium"), draw_width=self.size.draw, tracker="synthetic")
         second = Second.beside(rig)
         second.draw_width, second.filter = self.size.draw, 0.3  # light enough to be sharp all over the wall

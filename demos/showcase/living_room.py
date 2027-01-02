@@ -26,6 +26,7 @@ from mapping.raster import Raster
 from mapping.webcam_eye_tracker import TRACKERS, Sighting, SyntheticTracker, Traits
 from runtime.demo_rig import DemoRig, placed
 from sim.vec import Vec, add, angle_between, cross, dist, scale, sub, unit
+from sim.versions import label
 
 from .page import BAR, BLUE, CARD, GREEN, GRID, ORANGE, QUIET, TEXT, Graph, Page, as_array, cv, ease, np
 from .reel import Reel
@@ -255,7 +256,7 @@ def body(path: Callable[[float], tuple[Vec, Vec, Vec]], t: float, walked: float)
 class LivingRoom:
     def __init__(self, reel: Reel):
         self.reel, self.size = reel, reel.size
-        self.page = Page(self.size.width)
+        self.page = Page(self.size.width, label(reel.path.name) or "")
         self.rig = DemoRig.for_tier("small")
         # At its usual place, low before the wall, the eye camera sees people who stand from two metres on. Above the
         # picture it also sees somebody who comes near.
