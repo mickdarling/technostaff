@@ -261,7 +261,7 @@ def _steps() -> list[Step]:
     add("L9", 3, "Floor mirror: somebody at the foot", "Only with a floor mirror. A dark bag as big as a cat, then a "
         "child's jumper on a box 40 cm high, at ten places round the staff within 60 cm, in daylight. Dark at every "
         "one, and lit again when it is taken away?", "confirm", gate=False,
-        why="the five sensors below the grip (#101). How much of a zone a dark coat has to fill is a guess")
+        why="the seven sensors of the floor watch (#101). How much of a zone a dark coat has to fill is a guess")
     # --- 4: calibration --------------------------------------------------------------------------------------------
     add("C1", 4, "Self-test", "python3 -m runtime selftest. Everything ok?", "confirm")
     add("C2", 4, "Calibration", "python3 -m runtime calibrate. How far the rays miss each other.", "number", "mrad",

@@ -112,7 +112,7 @@ static void load(ring_eyes_t *e, uint32_t i) {
     e->tried[i] = 1;
     e->tried_at[i] = now;
     e->wait_ms[i] = e->wait_ms[i] < RING_RETRY_MOST_MS / 2 ? 2 * e->wait_ms[i] : RING_RETRY_MOST_MS;
-    e->doubt[i] = i < RING_SENSORS ? 0u : 0xffffu; /* below the grip, the first reading has to show the floor */
+    e->doubt[i] = i < RING_SENSORS ? 0u : 0xffffu; /* one that looks down has to show the floor first */
     e->out->loads++;
     /* Nobody was asked while this one was loaded, so none of the others is to blame for its silence. */
     for (uint32_t j = 0; j < RING_ALL; j++) e->heard_at[j] = now;
@@ -161,7 +161,7 @@ static int fresh(const ring_main_t *m, uint32_t i, uint32_t now) {
 }
 
 /* Number, how many of the eight answered lately, nearest distance: what link_read_node() on the other side expects.
- * A sensor below the grip that has nothing fresh to say counts as somebody at the staff's foot. */
+ * A sensor of the floor watch that has nothing fresh to say counts as somebody at the staff's foot. */
 static void tell_interlock(ring_main_t *m, uint32_t now) {
     uint8_t body[LINK_NODE_BYTES], frame[LINK_FRAME_MAX];
     uint32_t answered = 0, nearest = RING_FAR_MM;

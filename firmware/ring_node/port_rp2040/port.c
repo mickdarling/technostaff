@@ -37,7 +37,7 @@ enum {
 #define BUS i2c1
 #define BUS_HZ 400000u /* the most the multiplexer allows */
 #define MUX 0x70u
-#define MUX_FEET 0x71u /* the second switch, for the sensors below the grip (#101): its A0 is tied high */
+#define MUX_FEET 0x71u /* the second switch, for the floor watch (#101): its A0 is tied high */
 #define IMU spi0
 #define IMU_HZ 8000000u
 #define LAMP_STEPS 1000u /* PWM steps; at 125 MHz / 125 the lamps flicker at 1 kHz */

@@ -1,5 +1,5 @@
 /* The small processor in the camera ring: eight distance sensors, the motion sensor and the infrared lamps. With a
- * floor mirror (#88, #97) also five distance sensors below the grip, which watch the floor at the staff's foot (#101).
+ * floor mirror (#88, #97) also seven distance sensors on the tube, which watch the floor at the staff's foot (#101).
  *
  * Two loops on two cores. Loading a sensor takes about two seconds, and that must never hold up the motion sensor, the
  * lamps or the line to the interlock.
@@ -18,7 +18,7 @@
 
 #define RING_SENSORS 8u
 #ifndef RING_FEET
-#define RING_FEET 0u /* sensors below the grip: none for the crown that gets built first, 5 with a floor mirror */
+#define RING_FEET 0u /* the floor watch: none for the crown that gets built first, 7 with a floor mirror */
 #endif
 #define RING_ALL (RING_SENSORS + RING_FEET)
 #define RING_ZONES 16u    /* each sensor sees 4 x 4 zones; 8 x 8 at this rate would fill the bus */
@@ -36,9 +36,9 @@
     X(LAMP_MS, 500, "lamps go out this long after the computer last asked for them")                                   \
     X(LAMP_MOST, 60, "brightest the lamps may be set, in percent")                                                     \
     X(STALL_MS, 5000, "a sensor core that hangs this long restarts the processor")                                   \
-    X(FOOT_MARGIN_MM, 100, "below the grip: this much nearer than the empty floor is somebody")                        \
-    X(FOOT_AHEAD_MM, 150, "below the grip: report them this much nearer, for a head in front of the body")            \
-    X(FOOT_SLACK_MM, 250, "below the grip: this much farther than the floor means the staff is not in its dock")
+    X(FOOT_MARGIN_MM, 100, "floor watch: this much nearer than the empty floor is somebody")                           \
+    X(FOOT_AHEAD_MM, 150, "floor watch: report them this much nearer, for a head in front of the body")               \
+    X(FOOT_SLACK_MM, 250, "floor watch: this much farther than the floor means the staff is not in its dock")
 
 enum {
 #define X(name, value, text) RING_##name = value,
@@ -90,7 +90,7 @@ void ring_main_step(ring_main_t *m, uint32_t now);
  * doubt there too; ``doubt`` remembers which were. */
 uint32_t ring_nearest(const ring_zone_t zone[RING_ZONES], uint16_t *doubt);
 
-/* The same for a sensor below the grip, which looks down at the floor: how far from the staff's axis the nearest
+/* The same for a sensor of the floor watch, which looks down at the floor: how far from the staff's axis the nearest
  * somebody is, in mm, less FOOT_AHEAD_MM. Somebody is whatever comes FOOT_MARGIN_MM nearer than the empty floor. 0 if
  * the floor is farther than it should be: then the staff is not standing in its dock. 0 also if a zone sees nothing in
  * two readings running: a covered window, or a floor too dark to see, hides whoever is there as well. */

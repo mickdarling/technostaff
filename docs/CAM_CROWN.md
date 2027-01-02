@@ -193,7 +193,7 @@ If you would rather have no gap than light close to the shaft, choose 14.5°. It
 - **From 18 cm of path on** it is inside the Class 1 limit, by my calculation.
 - **A face that bends over the staff,** 1.5 m above the floor and under the ring, meets 28% of that limit.
 - **The mirror under the yoke is a little better here.** Its light first meets an eye at 18 cm, just inside the limit.
-- **The sensors see what they saw before.** Those on the deck look up, and the ring lies below them. Those on the collar look level, far under it. So their blind spot stays as well: a crawling child or a cat beside the staff is not seen. [Five more sensors below the grip](NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot) see them, for either floor mirror ([#101](https://github.com/mickdarling/technostaff/issues/101)).
+- **The sensors see what they saw before.** Those on the deck look up, and the ring lies below them. Those on the collar look level, far under it. So their blind spot stays as well: a crawling child or a cat beside the staff is not seen. [Seven more sensors on the tube](NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot) see them, for either floor mirror ([#101](https://github.com/mickdarling/technostaff/issues/101)).
 - **The 60 cm rule stays.** In the hand the staff is dark, because whoever holds it is nearer than that. So the ring works in the dock, with people a step away.
 
 ---

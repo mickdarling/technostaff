@@ -74,7 +74,7 @@ def _borderline(zones: list[list[tuple[int, int, int]]]) -> bool:
 def test_the_c_program_reports_what_the_study_finds():
     """For bodies all round the staff, the ring node's C and the study agree to 3 mm."""
     rng, tried = random.Random(101), 0
-    for body in (*fw.BODIES, fw.standing()):
+    for body in (*fw.BODIES, *fw.RESTING, fw.standing()):
         for _ in range(12):
             r, a = rng.uniform(0.1, 1.1), rng.uniform(0.0, 2.0 * math.pi)
             who = fw.Placed(body, r * math.cos(a), r * math.sin(a), rng.uniform(0.0, 360.0))
@@ -96,7 +96,7 @@ def test_the_c_program_reports_what_the_study_finds():
 # --- the whole chain: sensors, ring node, interlock -------------------------------------------------------------
 
 class Staff:
-    """A board with its interlock, and a ring node with the five sensors below the grip."""
+    """A board with its interlock, and a ring node with the seven sensors of the floor watch."""
 
     def __init__(self):
         self.node = RingNode(quick=True, feet=FEET)
@@ -169,7 +169,7 @@ def test_somebody_a_step_away_keeps_the_light(staff):
     staff.comes(None)
 
 
-def test_a_silent_sensor_below_the_grip_counts_as_somebody():
+def test_a_silent_sensor_of_the_floor_watch_counts_as_somebody():
     staff = Staff()
     staff.lit()
     staff.node.mute.add(SENSORS + 2)
@@ -177,10 +177,10 @@ def test_a_silent_sensor_below_the_grip_counts_as_somebody():
     assert staff.board.program.hold == "near"
 
 
-def test_a_covered_window_below_the_grip_puts_the_light_out():
+def test_a_covered_window_of_the_floor_watch_puts_the_light_out():
     staff = Staff()
     staff.lit()
-    staff.node.floor = {3: [(0, 255, 0)] * 16}  # tape over one of the five
+    staff.node.floor = {3: [(0, 255, 0)] * 16}  # tape over one of the seven
     assert staff.dark_within(400) <= 2 * SET["PERIOD_MS"] + SET["SEND_MS"] + 50
     assert staff.board.program.hold == "near"
 

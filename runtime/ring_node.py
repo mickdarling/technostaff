@@ -1,7 +1,7 @@
 """The camera ring's own C program, compiled for this computer, with eight simulated distance sensors.
 
 As with the interlock, there is no second version in Python: firmware/ring_node/ is what the tests run. With
-``feet=5`` it is built for a staff with a floor mirror, with five more sensors below the grip that look down (#101).
+``feet=7`` it is built for a staff with a floor mirror, with seven more sensors on the tube that look down (#101).
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .firmware import U32
 SOURCE = Path(__file__).resolve().parents[1] / "firmware" / "ring_node"
 LOGIC = ("ring.c", "../interlock_mcu/link.c", "port_host/port.c")
 SENSORS, ZONES = 8, 16
-FEET = 5  # below the grip, with a floor mirror
+FEET = 7  # of the floor watch, with a floor mirror
 SENSOR_HZ = 15.0
 
 # --- the bus --------------------------------------------------------------------------------------------------
@@ -59,7 +59,7 @@ def _host(count: int) -> type[ct.Structure]:
 
 Host = _host(SENSORS)
 HOSTS = {0: Host, FEET: _host(SENSORS + FEET)}
-# What the sensors below the grip see of the empty floor: the ring node's own table, as a reading.
+# What the sensors of the floor watch see of the empty floor: the ring node's own table, as a reading.
 EMPTY_FLOOR = [(1, 5, int(mm)) for mm in re.findall(r"^    \{(\d+),", (SOURCE / "feet.h").read_text(), re.M)]
 
 
@@ -95,7 +95,7 @@ def nearest(zones: list[tuple[int, int, int]], doubt: int = 0) -> tuple[int, int
 
 
 def foot(zones: list[tuple[int, int, int]], doubt: int = 0) -> tuple[int, int]:
-    """One reading of a sensor below the grip. Returns the distance it reports from the staff's axis in mm, less the
+    """One reading of a sensor of the floor watch. Returns the distance it reports from the staff's axis in mm, less the
     allowance for a head, and which zones were in doubt."""
     c_zones = (Zone * ZONES)(*(Zone(*z) for z in zones))
     c_doubt = ct.c_uint16(doubt)
@@ -112,7 +112,7 @@ class RingNode:
     stalled: bool = False  # the sensor core hangs
     quick: bool = False  # load the sensors in no time, for tests about something else
     first_ms: int = 0
-    feet: int = 0  # sensors below the grip: 0, or FEET with a floor mirror. They are numbered after the crown's eight
+    feet: int = 0  # sensors that look at the floor: 0, or FEET with a floor mirror. Numbered after the crown's eight
     floor: dict[int, list[tuple[int, int, int]]] = field(default_factory=dict)  # what one of them sees, if not the
     # empty floor: targets, status and mm for each zone
 

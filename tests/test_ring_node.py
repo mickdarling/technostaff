@@ -341,5 +341,5 @@ def test_the_page_quotes_the_settings_and_the_sums():
     assert f"{100 * ring_node.bus_share(16):.0f}%" in page and f"{100 * ring_node.bus_share(64):.0f}%" in page
     assert f"{8 * ring_node.start_s():.0f} seconds" in page and "never run" in page
     every = ring_node.SENSORS + ring_node.FEET
-    assert f"all thirteen need {100 * ring_node.bus_share(sensors=every):.0f}% of the bus, and are ready after " \
-           f"{every * ring_node.start_s():.0f} seconds" in page and every == 13
+    assert f"all fifteen need {100 * ring_node.bus_share(sensors=every):.0f}% of the bus, and are ready after " \
+           f"{every * ring_node.start_s():.0f} seconds" in page and every == 15

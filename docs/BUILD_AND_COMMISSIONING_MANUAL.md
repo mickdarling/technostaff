@@ -276,7 +276,7 @@ Do them on the bench first, then again with everything in the shaft.
 | L6 | Cover off, light off | Lift the cover while it projects. | yes | yes |
 | L7 | Fall | Tip the staff over into your hand. Dark before 20°? First with the resistor in place: `watch-board --log`, then `lean-watch --falls --log`. | yes | yes |
 | L8 | Floor mirror: the light at the foot | Only with a floor mirror. The staff in its dock, a white picture on the floor at its foot. The 7 mm opening looks up into the light, 30 cm above the floor and then 80 cm, where it is strongest. The higher reading. *Class 1 for a child or a cat that looks up into it (#101). Calculated: 10% and 15% of the limit.* | 0.35 mW or less | no |
-| L9 | Floor mirror: somebody at the foot | Only with a floor mirror. A dark bag as big as a cat, then a child's jumper on a box 40 cm high, at ten places round the staff within 60 cm, in daylight. Dark at every one, and lit again when it is taken away? *The five sensors below the grip (#101). How much of a zone a dark coat has to fill is a guess.* | yes | no |
+| L9 | Floor mirror: somebody at the foot | Only with a floor mirror. A dark bag as big as a cat, then a child's jumper on a box 40 cm high, at ten places round the staff within 60 cm, in daylight. Dark at every one, and lit again when it is taken away? *The seven sensors of the floor watch (#101). How much of a zone a dark coat has to fill is a guess.* | yes | no |
 <!-- end -->
 
 **If one reading of L3 or L4 is over its mark, nobody uses the staff.** Unplug the projector and go back to stage 0.

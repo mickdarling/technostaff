@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -14,22 +16,70 @@ from .figures import BLUE, CRITICAL, GRID, INK, MUTED, ORANGE, Svg
 from .holodeck_tables import _table
 
 MAPS = (fw.child(0.30), fw.cat(0.20))  # the lowest of each: the hardest to see from above
+CELL = 0.06  # m: one square of a map
+SCATTERED = 500  # bodies of each kind, anywhere within 60 cm
+EVERYBODY = (*fw.BODIES, *fw.RESTING)
 
 
-def report(step: float = 0.05, headings: int = 8, cell: float = 0.06) -> dict[str, Any]:
+HARDER = (fw.ENOUGH, 0.35, 0.50)  # shares of a zone that a thing may have to fill
+
+
+def _out(w: fw.Way) -> float:
+    return math.hypot(*w.sensors[0].at[:2])
+
+
+def _turned(w: fw.Way) -> float:
+    return math.degrees(math.atan2(w.sensors[0].at[1], w.sensors[0].at[0]))
+
+
+def _part(job: tuple[str, str, int]) -> Any:
+    """One piece of the report, for a worker of its own."""
+    what, way, k = job
+    w = fw.BY_NAME[way]
+    if what == "judge":
+        return fw.judge(w, fw.BODIES[k])
+    if what == "map":
+        return fw.grid(w, MAPS[k], CELL)
+    if what == "seams":  # k counts the bodies, and then starts again with a harder assumption
+        kept = fw.ENOUGH
+        try:
+            fw.ENOUGH = HARDER[k // len(EVERYBODY)]
+            return fw.seams(fw.ring("fresh", "", len(w.sensors), w.height or 0.0, _out(w), w.tilt or 0.0, _turned(w)),
+                            EVERYBODY[k % len(EVERYBODY)])
+        finally:
+            fw.ENOUGH = kept
+    if what == "scattered":
+        return fw.scattered(w, EVERYBODY[k], SCATTERED, seed=101 + k)
+    return fw.darkens_to(w)
+
+
+def report() -> dict[str, Any]:
+    chosen = fw.CHOSEN
+    jobs = [("judge", w.name, k) for w in fw.WAYS for k in range(len(fw.BODIES))]
+    jobs += [("seams", w.name, k) for w in fw.WAYS if w.parts for k in range(len(EVERYBODY))]
+    jobs += [("seams", chosen.name, k) for k in range(len(EVERYBODY), len(HARDER) * len(EVERYBODY))]
+    jobs += [("map", chosen.name, k) for k in range(len(MAPS))]
+    jobs += [("scattered", chosen.name, k) for k in range(len(EVERYBODY))] + [("standing", chosen.name, 0)]
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        done = dict(zip(jobs, pool.map(_part, jobs)))
     ways = {}
     for w in fw.WAYS:
         near, far = fw.floor_seen(w)
         ways[w.name] = {"words": w.words, "new_sensors": w.parts, "height_m": w.height, "tilt_deg": w.tilt,
                         "floor_from_m": near, "floor_to_m": far,
-                        "bodies": {b.name: fw.judge(w, b, headings, step) for b in fw.BODIES}}
-    chosen = fw.CHOSEN
-    maps = {b.name: fw.grid(chosen, b, cell) for b in MAPS}
+                        "blocked_zones": sum(z.calm < 0.4 for zones in w.watching for z in zones),
+                        "seams_missed_m": min(done["seams", w.name, k]
+                                              for k in range(len(EVERYBODY))) if w.parts else None,
+                        "bodies": {b.name: done["judge", w.name, k] for k, b in enumerate(fw.BODIES)}}
+    maps = {b.name: done["map", chosen.name, k] for k, b in enumerate(MAPS)}
     return {"chosen": chosen.name, "ways": ways, "maps": {k: rows for k, (rows, _) in maps.items()},
-            "map_missed_m": {k: missed for k, (_, missed) in maps.items()}, "cell_m": cell,
-            "standing_dark_to_m": fw.darkens_to(chosen),
+            "map_missed_m": {k: missed for k, (_, missed) in maps.items()}, "cell_m": CELL,
+            "scattered": {b.name: done["scattered", chosen.name, k] for k, b in enumerate(EVERYBODY)},
+            "harder": {f"{e:g}": min(done["seams", chosen.name, j * len(EVERYBODY) + k] for k in range(len(EVERYBODY)))
+                       for j, e in enumerate(HARDER)},
+            "standing_dark_to_m": done["standing", chosen.name, 0],
             "rules": {"near_m": fw.NEAR, "ahead_m": fw.AHEAD, "margin_m": fw.MARGIN, "enough": fw.ENOUGH,
-                      "reach_m": fw.REACH, "band_m": fw.BAND, "lit_m": list(fw.LIT), "lift_m": fw.LIFT},
+                      "reach_m": fw.REACH, "band_m": chosen.height, "lit_m": list(fw.LIT), "lift_m": fw.LIFT},
             "zones": fw.table(chosen)}
 
 
@@ -42,7 +92,7 @@ def compare(result: dict[str, Any]) -> list[str]:
     rows = []
     for w in result["ways"].values():
         b = list(w["bodies"].values())
-        missed = [x["nearest_missed_m"] for x in b if x["nearest_missed_m"] is not None]
+        missed = [m for m in (w["seams_missed_m"], *(x["nearest_missed_m"] for x in b)) if m is not None]
         floor = "not at all" if w["floor_from_m"] is None else f"{w['floor_from_m']:.2f} to {w['floor_to_m']:.2f} m"
         rows.append([w["words"], str(w["new_sensors"]), floor, f"{share(b[0]['caught'])}, {share(b[1]['caught'])}",
                      f"{share(b[2]['caught'])}, {share(b[3]['caught'])}",
@@ -68,9 +118,15 @@ def _side(svg: Svg, x0: float, y0: float, k: float) -> None:
     svg.rect(*at(-0.037, fw.GRIP[0][2]), k * 0.074, k * (fw.GRIP[0][2] - fw.GRIP[0][1]), fill=GRID, stroke=MUTED,
              width=0.8)
     svg.text(*at(0.06, 1.19), "grip", 11, MUTED)
+    for low, high in fw.BLADE_ROWS:
+        for side in (-1, 1):
+            svg.rect(*at(fw.SHAFT if side > 0 else -fw.BLADE_TIP, high), k * (fw.BLADE_TIP - fw.SHAFT),
+                     k * (high - low), fill=MUTED, opacity=0.6)
+    svg.text(*at(0.06, 0.90), "cooling blades", 11, MUTED)
     for (z, r, tilt, colour, far, words, where) in (
             (fw.CROWN[0], fw.CROWN[1], 0.0, MUTED, 0.42, "crown's sensors, level", (0.47, fw.CROWN[0])),
-            (fw.BAND, 0.030, 60.0, BLUE, None, "new band, 60° down", (0.50, 1.02))):
+            (fw.WATCH, 0.030, fw.CHOSEN.tilt or 0.0, BLUE, None, f"new band, {fw.CHOSEN.tilt:g}° down",
+             (0.42, 0.80))):
         top, low = math.radians(tilt - 22.5), math.radians(tilt + 22.5)
         ends = []
         for a in (top, low):
@@ -91,10 +147,10 @@ def _side(svg: Svg, x0: float, y0: float, k: float) -> None:
     svg.circle(*at(0.72, 0.21), k * 0.05, fill=ORANGE, opacity=0.6)
     for x in (0.78, 1.06):
         svg.line(*at(x, 0.13), *at(x, 0.0), ORANGE, 2.0, opacity=0.6)
-    svg.text(*at(0.38, 0.47), "child", 11, INK)
-    svg.text(*at(0.84, 0.30), "cat", 11, INK)
-    svg.line(*at(0.6, -0.02), *at(0.6, 0.66), INK, 1.0, dash="4 3")
-    svg.text(*at(0.61, 0.69), "60 cm", 11, INK)
+    svg.text(*at(0.37, 0.305), "child", 11, INK)
+    svg.text(*at(0.85, 0.17), "cat", 11, INK)
+    svg.line(*at(0.6, -0.02), *at(0.6, 0.58), INK, 1.0, dash="4 3")
+    svg.text(*at(0.61, 0.56), "60 cm", 11, INK)
 
 
 def _map(svg: Svg, cx: float, cy: float, k: float, rows: list[list[float | None]], cell: float, title: str,
@@ -123,10 +179,10 @@ def _map(svg: Svg, cx: float, cy: float, k: float, rows: list[list[float | None]
 def draw(path: Path, result: dict[str, Any]) -> None:
     chosen = fw.CHOSEN
     svg = Svg(1000, 600, "Who the floor watch sees beside the staff's foot",
-              "Five distance sensors below the grip, tipped 60 degrees down, and the places where a crawling child's "
-              "or a cat's head can be within 60 cm of the staff.")
+              "Seven distance sensors on the tube below the cooling blades, tipped 55 degrees down, and the places "
+              "where a crawling child's or a cat's head can be within 60 cm of the staff.")
     svg.heading("A floor watch at the staff's foot (#101)",
-                "Five more distance sensors below the grip, tipped 60° down. A square: a head there, facing eight ways")
+                "Seven more distance sensors on the tube, tipped 55° down. A square: a head there, facing eight ways")
     _side(svg, 66, 545, 262)
     cell = result["cell_m"]
     for (name, rows), cx in zip(result["maps"].items(), (566, 846)):
