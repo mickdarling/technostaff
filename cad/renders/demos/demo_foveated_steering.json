@@ -1,6 +1,7 @@
 {
  "film": 2,
  "title": "A sharp picture that follows your eyes",
+ "design": "Demo \u00b7 two projectors and a mirror, no staff",
  "file": "demo_foveated_steering.mp4",
  "stills": [
   "demo_foveated_steering_set_up.jpg",
@@ -13,7 +14,7 @@
   1920,
   1080
  ],
- "program": "2626fdb",
+ "program": "6e2d118",
  "found": {
   "sharper": 2.046,
   "patch_cm": 120.383,

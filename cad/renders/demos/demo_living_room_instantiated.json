@@ -1,6 +1,7 @@
 {
  "film": 1,
  "title": "A wall turns into a window",
+ "design": "Demo \u00b7 one projector on a stand, no staff",
  "file": "demo_living_room_instantiated.mp4",
  "stills": [
   "demo_living_room_instantiated_scan.jpg",
@@ -17,13 +18,13 @@
   1920,
   1080
  ],
- "program": "d27661c",
+ "program": "6e2d118",
  "found": {
   "spots": 11718,
   "scan_mm": 0.695,
   "eye_cm": 5.471,
   "eye_cm_95": 15.794,
-  "draw_ms": 6.328,
+  "draw_ms": 6.073,
   "shade": 38.055,
   "look_lux": 0.0,
   "look_white": 4801.724
