@@ -88,6 +88,7 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | The head to build, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
 | [docs/AXIAL_FLASHLIGHT_MODE.md](docs/AXIAL_FLASHLIGHT_MODE.md) | The same crown as a giant flashlight: light straight out of the top, a crown that clicks round, and how the staff tells a hand from a fall |
+| [docs/FREESTANDING_LEGS.md](docs/FREESTANDING_LEGS.md) | Legs that a foot pushes out, so the staff stands anywhere: how many, how far, and how a foot opens them |
 | [docs/NEAR_GROUND.md](docs/NEAR_GROUND.md) | Light on the floor at the staff's own foot: a second small mirror in the open crown, and what it means for eyes |
 | [docs/CAM_CROWN.md](docs/CAM_CROWN.md) | One crown for walls, ceiling and floor: the mirror on a cam, and a ring of mirrors above it |
 | [docs/MODULAR_GRIP.md](docs/MODULAR_GRIP.md) | A grip for a left or a right hand: thumbstick, mouse buttons, touch surface and screen to swap, and a hook that carries the staff |
