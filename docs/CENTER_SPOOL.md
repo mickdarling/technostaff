@@ -64,7 +64,7 @@ It lies where the shaft was nearly empty, between the cooling blades. Two things
 
 The unit weighs about as much as in v1.4-H and is still **top-heavy**: it balances 275 mm above the hooks. Carry it upright, with two hands for anything longer than a moment.
 
-The pull to tip the base is only about twice the pull of the cable. Somebody who walks on when the cable has ended knocks the base over. So the last 30 cm of the cable should have another colour, and a sensor on one wheel could warn earlier.
+The pull to tip the base is only about twice the pull of the cable. Somebody who walks on when the cable has ended can pull the base over. So the last 30 cm of the cable should have another colour, and a sensor on one wheel could warn earlier.
 
 The pulls stand on a guess: that the cable is 2 N·mm harder to bend than to let straighten. Up to 4.4 N·mm the springs still bring it home. Cable weight, wheel friction and everything electrical are estimates as well.
 
@@ -75,7 +75,7 @@ The pulls stand on a guess: that the cable is 2 N·mm harder to bend than to let
 - 648 pairs of parts, with the cable in, half out and out, while the ring turns, while the unit lifts, and with the legs folded. None overlap.
 - The cable touches only its wheels, the guide at the top and the bell. To everything else it keeps at least 0.5 mm, and 1.1 mm to itself.
 - Locked, the unit cannot rise by 1 mm. Unlocked, nothing holds it. Turned by 120°, it does not go in.
-- The tenon takes 40 N·m, about three times what the staff's own weight does when it is held level, at 16 MPa. That is a small part of what aluminium bears.
+- Held level by the grip alone, with its legs folded, the staff bends the joint with 19 N·m. At 40 N·m the tenon is stressed to 16 MPa, a small part of what aluminium bears. A stumble or a fall can do more, and has not been worked out.
 
 **Not checked. Only hardware can tell:**
 
@@ -83,7 +83,7 @@ The pulls stand on a guess: that the cable is 2 N·mm harder to bend than to let
 - Whether the cable runs back in by itself, also slowly, sideways, and after a year.
 - Play and wear in the joint, glue, shocks, dust, and a hand in the way.
 - How long the springs last, and what happens when one breaks.
-- Heat. The cartridge now fills part of the shaft between the blades.
+- Heat. The cartridge fills part of the shaft between the blades, and the cable lies close to the warm heat pipes.
 - Everything electrical.
 
 ## The open question: the cable
@@ -98,7 +98,7 @@ The wheels bend the cable to a radius of **15 mm**. More does not fit in the sha
 | [Cicoil, flat USB](https://cicoil.com/usb-cable/flex), for ten million bends | flat | 38 mm |
 | **Needed here** | **4 mm** | **15 mm** |
 
-Those figures are for millions of bends, and this staff needs thousands. But L-com, which sells both kinds, says that an [ordinary USB cable fails after about a thousand](https://l-com.com/usb-usb-30-high-flex-type-a-male-to-type-c-male-cable). Each trip out and back bends it up to ten times, so that would be a hundred trips. Length is a second limit: the lead is 2.6 m, and passive USB-C cables for 5 Gb/s [end at about 2 m](https://cablematters.com/blog/USB-C/how-long-can-a-usb-c-cable-be).
+Newnex and Cicoil speak of millions of bends, and this staff needs thousands. But L-com, which sells both kinds, says that an [ordinary USB cable fails after about a thousand](https://l-com.com/usb-usb-30-high-flex-type-a-male-to-type-c-male-cable). Each trip out and back bends it up to ten times, so that would be a hundred trips. Length is a second limit: the lead is 2.6 m, and passive USB-C cables for 5 Gb/s [end at about 2 m](https://cablematters.com/blog/USB-C/how-long-can-a-usb-c-cable-be).
 
 Three ways on, in this order:
 

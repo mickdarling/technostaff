@@ -82,6 +82,7 @@
   },
   "joint": {
     "moment_Nm": 40.0,
+    "level_Nm": 19.0,
     "tenon_MPa": 15.7,
     "side_N": 1224,
     "bearing_MPa": 1.16

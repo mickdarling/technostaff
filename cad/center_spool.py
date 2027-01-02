@@ -407,12 +407,20 @@ def reach(hook: float) -> dict[str, float]:
 
 # --- all of it --------------------------------------------------------------------------------------------------------
 
+def level_moment() -> float:
+    """N m in the joint when the staff is held level by the grip alone, its legs folded: the base hangs from it."""
+    kg, z = masses()["base"]
+    z += tether.TRIPOD_KG * (tripod.model.CHOSEN.centre[0] - tether.OPEN_CG) / kg
+    return kg * G * (S["cs_split"] / 1000 - z)
+
+
 def joint_strength(moment: float = 40.0) -> dict[str, float]:
-    """Nominal stresses when ``moment`` N m bends the seated joint: the weight held level, 14 N m, about three times."""
+    """Nominal stresses when ``moment`` N m bends the seated joint, about twice ``level_moment``."""
     r, hole, long = S["cs_tenon"], S["cs_bore"], S["cs_throat"][1] - S["cs_split"]
     section = math.pi * (r**4 - hole**4) / (4 * r)
     side = 1000 * moment / (2 * long / 3)  # N on each end of the tenon
-    return {"moment_Nm": moment, "tenon_MPa": round(1000 * moment / section, 1), "side_N": round(side),
+    return {"moment_Nm": moment, "level_Nm": round(level_moment(), 1),
+            "tenon_MPa": round(1000 * moment / section, 1), "side_N": round(side),
             "bearing_MPa": round(side / (2 * r * long / 2), 2)}
 
 

@@ -112,6 +112,14 @@ def test_no_gram_is_lost_between_the_halves():
     assert {k: now[k] for k in now if k != "parts_g"} == {k: v for k, v in KEPT["masses"].items() if k != "parts_g"}
 
 
+def test_the_joint_is_loaded_with_twice_what_the_hanging_base_does():
+    level = c.level_moment()
+    assert level > 15.5, "more than at the hook, which is nearer to the balance point"
+    assert 2.0 < c.joint_strength()["moment_Nm"] / level < 2.5
+    assert KEPT["joint"] == c.joint_strength() and f"with {level:.0f} N·m" in PAGE
+    assert f"to {KEPT['joint']['tenon_MPa']:.0f} MPa" in PAGE and c.joint_strength()["tenon_MPa"] < 276 / 10
+
+
 # --- the film ---------------------------------------------------------------------------------------------------------
 
 def test_in_the_film_the_legs_are_down_before_the_ring_turns():
