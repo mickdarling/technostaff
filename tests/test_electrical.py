@@ -166,7 +166,7 @@ def test_the_distance_sensors_get_the_voltage_their_linear_regulator_does_not_ha
     feeds = {c.pins["VIN"] for b in boards.BOARDS.values() for c in b.components.values() if c.part == "tof"}
     assert feeds == {"3V3_TOF"}
     ring = boards.BOARDS["ring"].components
-    assert all(ring[f"J{8 + k}"].pins["1"] == "3V3_TOF" for k in range(8))
+    assert all(ring[ref].pins["1"] == "3V3_TOF" for ref in ("J8", "J9"))
     assert (ring["U4"].pins["VIN"], ring["U4"].pins["FB"]) == ("5V_SYS", "3V3_TOF")
     amps = 0.1  # Pololu's typical figure for one board; 0.15 at its peak
     assert 8 * amps * 3.3 == pytest.approx(power.LOADS_W[power.TOF], rel=0.1)

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from cad.drawings import DIM, FAINT, INK, Paper
 
-from . import harness
+from . import harness, places
 from .boards import ALL, NC, Board, Component
 
 RED, GREEN, VIOLET = "#a3262a", "#2f6b45", "#6b3fa0"
@@ -297,9 +297,64 @@ def harness_map() -> str:
     return p.svg()
 
 
+def plan(name: str) -> str:
+    """Where the parts of a board lie, its front beside its back, each as somebody sees it who looks at that side."""
+    b, p = ALL[name], Paper(f"{ALL[name].title}, plan", "Where each part lies on the front and on the back.")
+    w, h = b.size_mm
+    share = places.covered(name)
+    _title(p, f"{b.title}: where the parts go", "A plan, not a layout: it has no tracks. Hatched: the pins of a part on the other "
+           "side. Arrows: where a plug goes in. Grey: what holds the board, and its edge.")
+    scale = min((W - 60) / (2 * w), (H - 70) / h)
+    for side, x0 in ((places.FRONT, 20.0), (places.BACK, 40.0 + w * scale)):
+        flip = 1 if side == places.FRONT else -1  # seen from behind, left and right change places
+        mx, my = x0 + w * scale / 2, 36 + h * scale / 2
+
+        def sheet(box, mx=mx, my=my, flip=flip):
+            a, z = sorted((mx + flip * scale * box[0], mx + flip * scale * box[2]))
+            return a, my - scale * box[3], z - a, scale * (box[3] - box[1])
+
+        p.text(x0, 31, f"{side.capitalize()}, {share[side]:.0%} covered", 4.0, anchor="start", weight="bold")
+        p.rect(*sheet((-w / 2, -h / 2, w / 2, h / 2)), fill="#e3e5e8", width=0.5)
+        p.rect(*sheet(places.PLANS[name].usable), fill="#ffffff", width=0.2, stroke="#c9ccd0")
+        for held in places.PLANS[name].held:
+            p.rect(*sheet(held), fill="#e3e5e8", stroke="#c9ccd0", width=0.2)
+        lanes = places.mouths(name)
+        for s in places.spots(name):
+            if s.side != side:
+                continue
+            x, y, wide, high = sheet(s.box)
+            c = b.components[s.ref]
+            if s.pins:
+                for k in range(int(wide / 2)):
+                    p.path([[(x + 2 * k, y + high), (min(x + 2 * k + high, x + wide), y + max(0.0, 2 * k + high - wide))]],
+                           stroke=FAINT, width=0.15)
+                p.rect(x, y, wide, high, fill="none", stroke=FAINT, width=0.25)
+                continue
+            laser = LASER_NETS & set(c.pins.values())
+            p.rect(x, y, wide, high, fill=PALE["laser" if laser else "plug" if s.ref in lanes else "ic"], width=0.35)
+            size = 3.2 if wide > 24 else 2.4
+            if wide > 24:
+                p.text(x + wide / 2, y + high / 2 - 0.4, s.ref, size, weight="bold", halo=False)
+                p.text(x + wide / 2, y + high / 2 + 3.4, c.value, min(2.6, 1.55 * wide / len(c.value)), halo=False)
+            else:
+                up = high > wide
+                p.text(x + wide / 2 - (0.9 if up else 0), y + high / 2 + (0 if up else 0.9), s.ref, size, halo=False, turn=90 if up else 0)
+            if s.ref in lanes:
+                lx, ly, lw, lh = sheet(lanes[s.ref][0])
+                cx, cy = lx + lw / 2, ly + lh / 2
+                dx, dy = x + wide / 2 - cx, y + high / 2 - cy
+                n = max(abs(dx), abs(dy))
+                ux, uy = (dx / n if abs(dx) > abs(dy) else 0.0), (dy / n if abs(dy) >= abs(dx) else 0.0)
+                tip = (x + wide / 2 - ux * (wide / 2 - 1), y + high / 2 - uy * (high / 2 - 1))
+                _wire(p, [(tip[0] - 7 * ux, tip[1] - 7 * uy), tip], colour=GREEN, width=0.4)
+    p.text(10, H - 6, places.PLANS[name].why, 3.0, anchor="start", halo=False)
+    return p.svg()
+
+
 def sheets() -> dict[str, str]:
     """File name -> SVG text."""
-    out = {"block_diagram.svg": block_diagram(), "laser_chain.svg": laser_chain(), "harness_map.svg": harness_map()}
+    out = {"block_diagram.svg": block_diagram(), "laser_chain.svg": laser_chain(), "harness_map.svg": harness_map(),
+           **{f"plan_{name}.svg": plan(name) for name in places.PLANS}}
     for b in ALL.values():
         if b.made:
             pages = board_sheets(b)

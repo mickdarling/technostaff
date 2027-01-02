@@ -50,7 +50,7 @@ def changed(monkeypatch):
     ("fabricated parts", {"battery_sled": {"quantity": Decimal(1)}}, "battery_sled: 1"),
     ("fabricated parts", {"ferrule": {"unit_usd": Decimal(71)}}, "ferrule: price"),
     ("screws and inserts", {"m3x10_csk": {"quantity": Decimal(7)}}, "m3x10_csk: 8 in the staff, 7"),
-    ("wire and plugs", {"gh_hsg_4": {"quantity": Decimal(22)}}, "gh_hsg_4: 23"),
+    ("wire and plugs", {"gh_hsg_4": {"quantity": Decimal(22)}}, "gh_hsg_4: 15"),
     ("wire and plugs", {"wire_26": {"quantity": Decimal(12)}}, "wire_26: 12.23"),
     ("board components", {"relay": {"quantity": Decimal(2)}}, "relay: 1 in the board tables, 2"),
     ("bench rig", {"goggles": {"wave": 3}}, "goggles: needed for test R1"),

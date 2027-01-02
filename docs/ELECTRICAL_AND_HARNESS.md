@@ -200,9 +200,9 @@ The head swings ±200°. Three flat ribbons wind up between the pan bearings, 80
 | Ferrule contact board | Three gold rings and the diode behind them |
 | Dock control board | Decides whether the dock's pins may be live |
 
-What a layout engineer needs is in the [board specification](../hardware/electrical/pcb_spec.md).
+What a layout engineer needs is in the [board specification](../hardware/electrical/pcb_spec.md), with a plan of where the parts of the ring board and the head board go.
 
-51 cables, 273 g on the staff. The first parts list allowed 150 g. Lengths come from the CAD heights, so they follow when a part moves.
+57 cables, 267 g on the staff. The first parts list allowed 150 g. Lengths come from the CAD heights, so they follow when a part moves.
 
 | Gauge | Metres | Used for |
 |---|---|---|
@@ -210,7 +210,7 @@ What a layout engineer needs is in the [board specification](../hardware/electri
 | 20 | 8.0 | Battery feeds, laser supply, motors, charging |
 | 22 | 0.5 | 5 V to the computer |
 | 26 | 12.2 | Stop, key, motor phases, projector |
-| 28 | 34.3 | Signals |
+| 28 | 33.1 | Signals |
 
 **Plugs.** Molex Micro-Fit for power, JST GH for signals. Both lock. Micro-Fit takes wire no thicker than 1.85 mm over the insulation, which rules out common 18 AWG silicone wire. GH takes 26 to 30 AWG. Buy GH leads ready crimped: the contacts are tiny.
 

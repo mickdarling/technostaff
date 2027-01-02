@@ -1474,84 +1474,38 @@
      }
     },
     "J8": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 0",
+     "part": "gh_hdr_10",
+     "value": "DISTANCE 0-3",
      "pins": {
       "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF0_SDA",
-      "4": "TOF0_SCL"
-     }
+      "4": "TOF0_SCL",
+      "5": "TOF1_SDA",
+      "6": "TOF1_SCL",
+      "7": "TOF2_SDA",
+      "8": "TOF2_SCL",
+      "9": "TOF3_SDA",
+      "10": "TOF3_SCL"
+     },
+     "why": "half the ring each: eight plugs of their own found no edge to look over (#107). The supply goes to the first sensor, and on from board to board"
     },
     "J9": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 1",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF1_SDA",
-      "4": "TOF1_SCL"
-     }
-    },
-    "J10": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 2",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF2_SDA",
-      "4": "TOF2_SCL"
-     }
-    },
-    "J11": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 3",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF3_SDA",
-      "4": "TOF3_SCL"
-     }
-    },
-    "J12": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 4",
+     "part": "gh_hdr_10",
+     "value": "DISTANCE 4-7",
      "pins": {
       "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF4_SDA",
-      "4": "TOF4_SCL"
-     }
-    },
-    "J13": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 5",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF5_SDA",
-      "4": "TOF5_SCL"
-     }
-    },
-    "J14": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 6",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF6_SDA",
-      "4": "TOF6_SCL"
-     }
-    },
-    "J15": {
-     "part": "gh_hdr_4",
-     "value": "DISTANCE 7",
-     "pins": {
-      "1": "3V3_TOF",
-      "2": "GND",
-      "3": "TOF7_SDA",
-      "4": "TOF7_SCL"
-     }
+      "4": "TOF4_SCL",
+      "5": "TOF5_SDA",
+      "6": "TOF5_SCL",
+      "7": "TOF6_SDA",
+      "8": "TOF6_SCL",
+      "9": "TOF7_SDA",
+      "10": "TOF7_SCL"
+     },
+     "why": "half the ring each: eight plugs of their own found no edge to look over (#107). The supply goes to the first sensor, and on from board to board"
     },
     "J16": {
      "part": "gh_hdr_6",
@@ -2764,12 +2718,6 @@
    "ring.C6.1",
    "ring.J8.1",
    "ring.J9.1",
-   "ring.J10.1",
-   "ring.J11.1",
-   "ring.J12.1",
-   "ring.J13.1",
-   "ring.J14.1",
-   "ring.J15.1",
    "tof0.X1.VIN",
    "tof1.X1.VIN",
    "tof2.X1.VIN",
@@ -3091,12 +3039,6 @@
    "ring.C6.2",
    "ring.J8.2",
    "ring.J9.2",
-   "ring.J10.2",
-   "ring.J11.2",
-   "ring.J12.2",
-   "ring.J13.2",
-   "ring.J14.2",
-   "ring.J15.2",
    "ring.J16.2",
    "ring.J17.2",
    "ring.U3.GND",
@@ -3403,72 +3345,72 @@
   ],
   "TOF1_SCL": [
    "ring.U2.SC1",
-   "ring.J9.4",
+   "ring.J8.6",
    "tof1.X1.SCL"
   ],
   "TOF1_SDA": [
    "ring.U2.SD1",
-   "ring.J9.3",
+   "ring.J8.5",
    "tof1.X1.SDA"
   ],
   "TOF2_SCL": [
    "ring.U2.SC2",
-   "ring.J10.4",
+   "ring.J8.8",
    "tof2.X1.SCL"
   ],
   "TOF2_SDA": [
    "ring.U2.SD2",
-   "ring.J10.3",
+   "ring.J8.7",
    "tof2.X1.SDA"
   ],
   "TOF3_SCL": [
    "ring.U2.SC3",
-   "ring.J11.4",
+   "ring.J8.10",
    "tof3.X1.SCL"
   ],
   "TOF3_SDA": [
    "ring.U2.SD3",
-   "ring.J11.3",
+   "ring.J8.9",
    "tof3.X1.SDA"
   ],
   "TOF4_SCL": [
    "ring.U2.SC4",
-   "ring.J12.4",
+   "ring.J9.4",
    "tof4.X1.SCL"
   ],
   "TOF4_SDA": [
    "ring.U2.SD4",
-   "ring.J12.3",
+   "ring.J9.3",
    "tof4.X1.SDA"
   ],
   "TOF5_SCL": [
    "ring.U2.SC5",
-   "ring.J13.4",
+   "ring.J9.6",
    "tof5.X1.SCL"
   ],
   "TOF5_SDA": [
    "ring.U2.SD5",
-   "ring.J13.3",
+   "ring.J9.5",
    "tof5.X1.SDA"
   ],
   "TOF6_SCL": [
    "ring.U2.SC6",
-   "ring.J14.4",
+   "ring.J9.8",
    "tof6.X1.SCL"
   ],
   "TOF6_SDA": [
    "ring.U2.SD6",
-   "ring.J14.3",
+   "ring.J9.7",
    "tof6.X1.SDA"
   ],
   "TOF7_SCL": [
    "ring.U2.SC7",
-   "ring.J15.4",
+   "ring.J9.10",
    "tof7.X1.SCL"
   ],
   "TOF7_SDA": [
    "ring.U2.SD7",
-   "ring.J15.3",
+   "ring.J9.9",
    "tof7.X1.SDA"
   ],
   "VDOCK": [
@@ -4243,43 +4185,37 @@
   },
   "W33": {
    "name": "Distance sensor 1",
-   "from": "ring.J9",
+   "from": "ring.J8",
    "to": "tof1.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF1_SDA",
     "TOF1_SCL"
    ]
   },
   "W34": {
    "name": "Distance sensor 2",
-   "from": "ring.J10",
+   "from": "ring.J8",
    "to": "tof2.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF2_SDA",
     "TOF2_SCL"
    ]
   },
   "W35": {
    "name": "Distance sensor 3",
-   "from": "ring.J11",
+   "from": "ring.J8",
    "to": "tof3.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF3_SDA",
     "TOF3_SCL"
    ]
   },
   "W36": {
    "name": "Distance sensor 4",
-   "from": "ring.J12",
+   "from": "ring.J9",
    "to": "tof4.X1",
    "length_mm": 150,
    "nets": [
@@ -4291,38 +4227,92 @@
   },
   "W37": {
    "name": "Distance sensor 5",
-   "from": "ring.J13",
+   "from": "ring.J9",
    "to": "tof5.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF5_SDA",
     "TOF5_SCL"
    ]
   },
   "W38": {
    "name": "Distance sensor 6",
-   "from": "ring.J14",
+   "from": "ring.J9",
    "to": "tof6.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF6_SDA",
     "TOF6_SCL"
    ]
   },
   "W39": {
    "name": "Distance sensor 7",
-   "from": "ring.J15",
+   "from": "ring.J9",
    "to": "tof7.X1",
    "length_mm": 150,
    "nets": [
-    "3V3_TOF",
-    "GND",
     "TOF7_SDA",
     "TOF7_SCL"
+   ]
+  },
+  "W53": {
+   "name": "Supply, distance sensor 0 to 1",
+   "from": "tof0.X1",
+   "to": "tof1.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
+   ]
+  },
+  "W54": {
+   "name": "Supply, distance sensor 1 to 2",
+   "from": "tof1.X1",
+   "to": "tof2.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
+   ]
+  },
+  "W55": {
+   "name": "Supply, distance sensor 2 to 3",
+   "from": "tof2.X1",
+   "to": "tof3.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
+   ]
+  },
+  "W56": {
+   "name": "Supply, distance sensor 4 to 5",
+   "from": "tof4.X1",
+   "to": "tof5.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
+   ]
+  },
+  "W57": {
+   "name": "Supply, distance sensor 5 to 6",
+   "from": "tof5.X1",
+   "to": "tof6.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
+   ]
+  },
+  "W58": {
+   "name": "Supply, distance sensor 6 to 7",
+   "from": "tof6.X1",
+   "to": "tof7.X1",
+   "length_mm": 50,
+   "nets": [
+    "3V3_TOF",
+    "GND"
    ]
   },
   "W40": {

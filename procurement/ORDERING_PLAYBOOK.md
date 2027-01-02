@@ -9,8 +9,8 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,015 | 1,779 | 560 | 420 | **3,770** | 729 | 302 | 1-17 weeks |
 | [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,924 | 147 | 610 | 610 | **4,290** | 250 | 0 | 3-6 weeks |
-| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,657 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,596** | **1,961** | **1,710** | **1,570** | **11,830** | **1,116** | **760** |  |
+| [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,654 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
+|  | **Together** | **6,593** | **1,961** | **1,710** | **1,570** | **11,830** | **1,116** | **760** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -157,10 +157,10 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 <!-- table: crown -->
 |  | $ |
 | --- | ---: |
-| **Waves 1 to 3, with the open crown** | **8,556.21** |
+| **Waves 1 to 3, with the open crown** | **8,553.65** |
 | The crown's own 29 lines | −825.78 |
 | [The closed head's](orders/closed_head/README.md), 15 lines | 574.92 |
-| Waves 1 to 3, with the closed head that turns | 8,305.35 |
+| Waves 1 to 3, with the closed head that turns | 8,302.79 |
 <!-- end -->
 
 **The dearest part of it is a guess.** The neck is printed in aluminium, and nobody has quoted for it: $240 here. Upload its [STL file](../cad/stl/crown_neck.stl) to the shop first. A quote costs nothing. Shipping, duty and tax are not in this table.
@@ -172,7 +172,7 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 <!-- table: sheets 3 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](orders/wave3/jlcpcb.md) | 45 | 659.94 | — | 2-3 weeks |
+| [JLCPCB](orders/wave3/jlcpcb.md) | 45 | 657.94 | — | 2-3 weeks |
 | [RobotShop](orders/wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](orders/wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](orders/wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -181,7 +181,7 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 | [Waveshare](orders/wave3/waveshare.md) | 3 | 192.87 | — | 1-2 weeks |
 | [PCBWay](orders/wave3/pcbway.md) | 1 | 120.00 | — | 2-3 weeks |
 | [Battery Junction](orders/wave3/battery-junction.md) | 1 | 113.50 | — | 1-2 weeks |
-| [DigiKey](orders/wave3/digikey.md) | 17 | 110.78 | — | 1-3 weeks |
+| [DigiKey](orders/wave3/digikey.md) | 17 | 110.22 | — | 1-3 weeks |
 | [Newark](orders/wave3/newark.md) | 3 | 110.18 | — | 1-4 weeks |
 | [Home Depot](orders/wave3/home-depot.md) | 1 | 35.00 | — | 1 day |
 | [BesTech Power](orders/wave3/bestech-power.md) | 1 | 30.00 | — | 2-3 weeks |
@@ -192,7 +192,7 @@ The waves buy the [open crown](../docs/OPEN_CROWN.md), with its four fins and on
 | [IMR Batteries](orders/wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](orders/wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](orders/wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **107** | **2,691.85** | **594.99** |  |
+| **Sum** | **107** | **2,689.29** | **594.99** |  |
 <!-- end -->
 
 1. **First:** compute module, ring cameras, charger. They run out of stock. When this was checked, the compute module had.
@@ -329,10 +329,10 @@ The tube is 1.83 m long, over the size that parcel services take without a surch
 | Spine blade, 6061-T6, to drawing | 2 | 8.00 |
 | Spring pin, 8.8 A, 3 mm of travel | 4 | 8.00 |
 | OMNI-BLOK holder with 3 A very-fast Nano2 451 fuse | 3 | 7.50 |
-| Socket, JST GH, 4 ways, side entry | 24 | 7.20 |
 | Step-down regulator, 5 V, 0.6 A, for the safety board | 1 | 6.95 |
+| JST GH contact, 26 to 30 AWG | 91 | 5.46 |
 | U.FL extension lead, 36 in | 1 | 5.00 |
-| **All spares, with the small ones** |  | **502.37** |
+| **All spares, with the small ones** |  | **502.09** |
 <!-- end -->
 
 ## How this is kept right

@@ -256,8 +256,10 @@ def _ring() -> Board:
     b.two("C5", "smd_passives", "22u 10V", "3V3_TOF", "GND")
     b.two("C6", "smd_passives", "22u 10V", "3V3_TOF", "GND")
     b.two("C7", "smd_passives", "100n", "TOF_BST", "TOF_SW")
-    for k in range(8):
-        b.plug(f"J{8 + k}", "gh_hdr_4", f"DISTANCE {k}", f"3V3_TOF GND TOF{k}_SDA TOF{k}_SCL")
+    for ref, name, four in (("J8", "DISTANCE 0-3", range(4)), ("J9", "DISTANCE 4-7", range(4, 8))):
+        b.plug(ref, "gh_hdr_10", name, "3V3_TOF GND " + " ".join(f"TOF{k}_SDA TOF{k}_SCL" for k in four),
+               "half the ring each: eight plugs of their own found no edge to look over (#107). The supply goes to the first "
+               "sensor, and on from board to board")
     b.plug("J16", "gh_hdr_6", "MOTION", "3V3_NODE GND IMU_SCK IMU_MOSI IMU_MISO IMU_CS")
     b.plug("J17", "gh_hdr_4", "PAN DRIVER", "VMOT GND PAN_TX PAN_RX")
     b.add("U3", "ir_driver", "AL8860", "constant current; PWM pin is low, and the lamps dark, until the node drives it",

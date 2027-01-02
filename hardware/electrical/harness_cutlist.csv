@@ -96,38 +96,38 @@ W31,1,Filter sensor,head,3V3_SAFE,head.J9,1,filter_eye.X1,C,wire_28,28,orange,12
 W31,2,Filter sensor,head,FILTER_LED,head.J9,2,filter_eye.X1,A,wire_28,28,white,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
 W31,3,Filter sensor,head,FILTER_OK,head.J9,3,filter_eye.X1,E,wire_28,28,blue,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
 W31,4,Filter sensor,head,GND,head.J9,4,filter_eye.X1,K,wire_28,28,black,120,120,1 x gh_hsg_4; 4 x gh_contact,solder,glue in the filter holder's groove,
-W32,1,Distance sensor 0,ring,3V3_TOF,ring.J8,1,tof0.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W32,2,Distance sensor 0,ring,GND,ring.J8,2,tof0.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W32,3,Distance sensor 0,ring,TOF0_SDA,ring.J8,3,tof0.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W32,4,Distance sensor 0,ring,TOF0_SCL,ring.J8,4,tof0.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W33,1,Distance sensor 1,ring,3V3_TOF,ring.J9,1,tof1.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W33,2,Distance sensor 1,ring,GND,ring.J9,2,tof1.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W33,3,Distance sensor 1,ring,TOF1_SDA,ring.J9,3,tof1.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W33,4,Distance sensor 1,ring,TOF1_SCL,ring.J9,4,tof1.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W34,1,Distance sensor 2,ring,3V3_TOF,ring.J10,1,tof2.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W34,2,Distance sensor 2,ring,GND,ring.J10,2,tof2.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W34,3,Distance sensor 2,ring,TOF2_SDA,ring.J10,3,tof2.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W34,4,Distance sensor 2,ring,TOF2_SCL,ring.J10,4,tof2.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W35,1,Distance sensor 3,ring,3V3_TOF,ring.J11,1,tof3.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W35,2,Distance sensor 3,ring,GND,ring.J11,2,tof3.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W35,3,Distance sensor 3,ring,TOF3_SDA,ring.J11,3,tof3.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W35,4,Distance sensor 3,ring,TOF3_SCL,ring.J11,4,tof3.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W36,1,Distance sensor 4,ring,3V3_TOF,ring.J12,1,tof4.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W36,2,Distance sensor 4,ring,GND,ring.J12,2,tof4.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W36,3,Distance sensor 4,ring,TOF4_SDA,ring.J12,3,tof4.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W36,4,Distance sensor 4,ring,TOF4_SCL,ring.J12,4,tof4.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W37,1,Distance sensor 5,ring,3V3_TOF,ring.J13,1,tof5.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W37,2,Distance sensor 5,ring,GND,ring.J13,2,tof5.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W37,3,Distance sensor 5,ring,TOF5_SDA,ring.J13,3,tof5.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W37,4,Distance sensor 5,ring,TOF5_SCL,ring.J13,4,tof5.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W38,1,Distance sensor 6,ring,3V3_TOF,ring.J14,1,tof6.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W38,2,Distance sensor 6,ring,GND,ring.J14,2,tof6.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W38,3,Distance sensor 6,ring,TOF6_SDA,ring.J14,3,tof6.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W38,4,Distance sensor 6,ring,TOF6_SCL,ring.J14,4,tof6.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W39,1,Distance sensor 7,ring,3V3_TOF,ring.J15,1,tof7.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W39,2,Distance sensor 7,ring,GND,ring.J15,2,tof7.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W39,3,Distance sensor 7,ring,TOF7_SDA,ring.J15,3,tof7.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
-W39,4,Distance sensor 7,ring,TOF7_SCL,ring.J15,4,tof7.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_4; 4 x gh_contact,solder,through the pan housing floor,
+W32,1,Distance sensor 0,ring,3V3_TOF,ring.J8,1,tof0.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W32,2,Distance sensor 0,ring,GND,ring.J8,2,tof0.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W32,3,Distance sensor 0,ring,TOF0_SDA,ring.J8,3,tof0.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W32,4,Distance sensor 0,ring,TOF0_SCL,ring.J8,4,tof0.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W33,1,Distance sensor 1,ring,TOF1_SDA,ring.J8,5,tof1.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W33,2,Distance sensor 1,ring,TOF1_SCL,ring.J8,6,tof1.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W34,1,Distance sensor 2,ring,TOF2_SDA,ring.J8,7,tof2.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W34,2,Distance sensor 2,ring,TOF2_SCL,ring.J8,8,tof2.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W35,1,Distance sensor 3,ring,TOF3_SDA,ring.J8,9,tof3.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W35,2,Distance sensor 3,ring,TOF3_SCL,ring.J8,10,tof3.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W36,1,Distance sensor 4,ring,3V3_TOF,ring.J9,1,tof4.X1,VIN,wire_28,28,orange,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W36,2,Distance sensor 4,ring,GND,ring.J9,2,tof4.X1,GND,wire_28,28,black,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W36,3,Distance sensor 4,ring,TOF4_SDA,ring.J9,3,tof4.X1,SDA,wire_28,28,white,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W36,4,Distance sensor 4,ring,TOF4_SCL,ring.J9,4,tof4.X1,SCL,wire_28,28,blue,150,150,1 x gh_hsg_10; 4 x gh_contact,solder,through the pan housing floor,brings the supply for four sensors
+W37,1,Distance sensor 5,ring,TOF5_SDA,ring.J9,5,tof5.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W37,2,Distance sensor 5,ring,TOF5_SCL,ring.J9,6,tof5.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W38,1,Distance sensor 6,ring,TOF6_SDA,ring.J9,7,tof6.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W38,2,Distance sensor 6,ring,TOF6_SCL,ring.J9,8,tof6.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W39,1,Distance sensor 7,ring,TOF7_SDA,ring.J9,9,tof7.X1,SDA,wire_28,28,white,150,150,2 x gh_contact,solder,through the pan housing floor,
+W39,2,Distance sensor 7,ring,TOF7_SCL,ring.J9,10,tof7.X1,SCL,wire_28,28,blue,150,150,2 x gh_contact,solder,through the pan housing floor,
+W53,1,"Supply, distance sensor 0 to 1",ring,3V3_TOF,tof0.X1,VIN,tof1.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W53,2,"Supply, distance sensor 0 to 1",ring,GND,tof0.X1,GND,tof1.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W54,1,"Supply, distance sensor 1 to 2",ring,3V3_TOF,tof1.X1,VIN,tof2.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W54,2,"Supply, distance sensor 1 to 2",ring,GND,tof1.X1,GND,tof2.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W55,1,"Supply, distance sensor 2 to 3",ring,3V3_TOF,tof2.X1,VIN,tof3.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W55,2,"Supply, distance sensor 2 to 3",ring,GND,tof2.X1,GND,tof3.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W56,1,"Supply, distance sensor 4 to 5",ring,3V3_TOF,tof4.X1,VIN,tof5.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W56,2,"Supply, distance sensor 4 to 5",ring,GND,tof4.X1,GND,tof5.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W57,1,"Supply, distance sensor 5 to 6",ring,3V3_TOF,tof5.X1,VIN,tof6.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W57,2,"Supply, distance sensor 5 to 6",ring,GND,tof5.X1,GND,tof6.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W58,1,"Supply, distance sensor 6 to 7",ring,3V3_TOF,tof6.X1,VIN,tof7.X1,VIN,wire_28,28,orange,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
+W58,2,"Supply, distance sensor 6 to 7",ring,GND,tof6.X1,GND,tof7.X1,GND,wire_28,28,black,50,50,solder,solder,glue to the wall between the two,"two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the staff goes dark"
 W40,1,Motion sensor,ring,3V3_NODE,ring.J16,1,imu.X1,VCC,wire_28,28,white,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
 W40,2,Motion sensor,ring,GND,ring.J16,2,imu.X1,GND,wire_28,28,black,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,
 W40,3,Motion sensor,ring,IMU_SCK,ring.J16,3,imu.X1,SCK,wire_28,28,blue,110,110,1 x gh_hsg_6; 6 x gh_contact,solder,tie to the camera core,

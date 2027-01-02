@@ -196,7 +196,7 @@ MASSES = {
     "camera collar": (0.271, 1.383),
     "compute bay": (0.206, 1.045),
     "shaft tube": (0.904, 0.676),
-    "grip, switches, wiring": (0.441, 0.972),
+    "grip, switches, wiring": (0.438, 0.973),
     "battery and safety bay": (0.841, 0.223),
     "foot and ballast": (2.984, 0.024),
 }

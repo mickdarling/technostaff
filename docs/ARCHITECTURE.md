@@ -633,7 +633,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [CDW](../procurement/orders/wave2/cdw.md) | 1 | 10 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
 | [Waveshare](../procurement/orders/wave2/waveshare.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 45 | 660 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 45 | 658 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -642,7 +642,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Waveshare](../procurement/orders/wave3/waveshare.md) | 3 | 193 |
 | [PCBWay](../procurement/orders/wave3/pcbway.md) | 1 | 120 |
 | [Battery Junction](../procurement/orders/wave3/battery-junction.md) | 1 | 114 |
-| [DigiKey](../procurement/orders/wave3/digikey.md) | 17 | 111 |
+| [DigiKey](../procurement/orders/wave3/digikey.md) | 17 | 110 |
 | [Newark](../procurement/orders/wave3/newark.md) | 3 | 110 |
 | [Home Depot](../procurement/orders/wave3/home-depot.md) | 1 | 35 |
 | [BesTech Power](../procurement/orders/wave3/bestech-power.md) | 1 | 30 |
@@ -651,7 +651,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,762** |
+| **Total** |  | **5,759** |
 | **With 20% contingency** |  | **6,910** |
 <!-- end -->
 

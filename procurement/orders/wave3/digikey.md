@@ -2,7 +2,7 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$110.78** for 17 lines. Shipping, duty and tax are not in these sums.
+- To order: **$110.22** for 17 lines. Shipping, duty and tax are not in these sums.
 - Weight of the staff's own parts on this sheet: 58 g, without packing.
 - Slowest line: 1-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
@@ -23,10 +23,10 @@
 | 9 | `mf_hsg_2x2` | Micro-Fit plug, 2 rows of 2 | Molex | [43025-0400](https://www.digikey.com/en/products/result?keywords=43025-0400) | DigiKey | 1 | 1 | 2 | 0.55 ᵉ | 1.10 | 3 | 1-2 weeks | — | Mouser | — |
 | 10 | `mf_hsg_4` | Micro-Fit plug, 4 ways | Molex | [43645-0400](https://www.digikey.com/en/products/result?keywords=43645-0400) | DigiKey | 1 | 1 | 2 | 0.55 ᵉ | 1.10 | 3 | 1-2 weeks | — | Mouser | — |
 | 11 | `mf_contact` | Micro-Fit contact, 20 to 24 AWG | Molex | [43030-0007](https://www.digikey.com/en/products/result?keywords=43030-0007) | DigiKey | 22 | 22 | 44 | 0.13 ᵉ | 5.72 | 3 | 1-2 weeks | — | Mouser | — |
-| 12 | `gh_hsg_4` | JST GH plug, 4 ways | JST | [GHR-04V-S](https://www.digikey.com/en/products/result?keywords=GHR-04V-S) | DigiKey | 23 | 7 | 30 | 0.14 ᵉ | 4.20 | 3 | 1-2 weeks | — | LCSC C160418 | — |
+| 12 | `gh_hsg_4` | JST GH plug, 4 ways | JST | [GHR-04V-S](https://www.digikey.com/en/products/result?keywords=GHR-04V-S) | DigiKey | 15 | 7 | 22 | 0.14 ᵉ | 3.08 | 3 | 1-2 weeks | — | LCSC C160418 | — |
 | 13 | `gh_hsg_6` | JST GH plug, 6 ways | JST | [GHR-06V-S](https://www.digikey.com/en/products/result?keywords=GHR-06V-S) | DigiKey | 2 | 2 | 4 | 0.18 ᵉ | 0.72 | 3 | 1-2 weeks | — | Mouser | — |
-| 14 | `gh_hsg_10` | JST GH plug, 10 ways | JST | [GHR-10V-S](https://www.digikey.com/en/products/result?keywords=GHR-10V-S) | DigiKey | 3 | 2 | 5 | 0.28 ᵉ | 1.40 | 3 | 1-2 weeks | — | Mouser | — |
-| 15 | `gh_contact` | JST GH contact, 26 to 30 AWG | JST | [SSHL-002T-P0.2](https://www.digikey.com/en/products/result?keywords=SSHL-002T-P0.2) | DigiKey | 121 | 79 | 200 | 0.06 ᵉ | 12.00 | 3 | 1-2 weeks | — | Pre-crimped leads, JST AGHGH28K305, $0.52 | Tiny. If crimping fails, solder short pre-crimped leads to the wire |
+| 14 | `gh_hsg_10` | JST GH plug, 10 ways | JST | [GHR-10V-S](https://www.digikey.com/en/products/result?keywords=GHR-10V-S) | DigiKey | 5 | 2 | 7 | 0.28 ᵉ | 1.96 | 3 | 1-2 weeks | — | Mouser | — |
+| 15 | `gh_contact` | JST GH contact, 26 to 30 AWG | JST | [SSHL-002T-P0.2](https://www.digikey.com/en/products/result?keywords=SSHL-002T-P0.2) | DigiKey | 109 | 91 | 200 | 0.06 ᵉ | 12.00 | 3 | 1-2 weeks | — | Pre-crimped leads, JST AGHGH28K305, $0.52 | Tiny. If crimping fails, solder short pre-crimped leads to the wire |
 | 16 | `pogo_pins` | Spring pin, 8.8 A, 3 mm of travel | Mill-Max | [7939-0-15-20-77-14-11-0](https://www.digikey.com/en/products/result?keywords=7939-0-15-20-77-14-11-0) | DigiKey | 4 | 4 | 8 | 2.00 ᵉ | 16.00 | 3 | 1-3 weeks | — | Mill-Max 0919 series | Confirm the full number at the dealer |
 | 17 | `presence_switch` | Micro switch, gold contacts, for the dock's seat | Omron | [D2F-01L](https://www.digikey.com/en/products/result?keywords=D2F-01L) | DigiKey | 1 | 1 | 2 | 0.80 ᵉ | 1.60 | 3 | 1-2 weeks | — | Omron D2F-01F, $1.39 | — |
 

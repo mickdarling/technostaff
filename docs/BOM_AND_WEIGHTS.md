@@ -56,7 +56,7 @@ All three share the same head, cameras, computer and safety system. Only the sha
 | First sway mode, rigid foot | 7.0 Hz | 7.8 Hz | 7.8 Hz |
 | **Runtime** | **2.2 h** | **4.3 h** | **8.6 h** |
 | Heat shoe above room temperature | 30 K | 27 K | 27 K |
-| **Parts cost, USD** | **4,030** | **4,096** | **4,333** |
+| **Parts cost, USD** | **4,028** | **4,094** | **4,331** |
 <!-- end -->
 
 **Lightweight Handheld** is for carrying and pointing. One hand can hold it upright. Holding it at a 30° lean takes about 8 N·m, like a 1.6 kg weight at half a metre. It stands on its legs but starts to fall at 15°, only 3° after the lean sensor has cut the laser, so never leave it standing near people. One ballast ring raises that to 17°.
@@ -91,14 +91,14 @@ The heat shoe column is how warm the shoe gets where it presses on the shaft wal
 <!-- table: matrix -->
 | Shaft | Lightweight Handheld | Balanced Everyday | Heavy-Duty Long-Runtime |
 | --- | ---: | ---: | ---: |
-| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,954 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,096** | **8.4 kg · 0.52 m · 28 N·m · 12.4 N · $4,333** |
-| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,030** | 6.7 kg · 0.56 m · 21 N·m · 10.0 N · $4,172 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,409 |
-| Carbon, roll-wrapped, 2 × 1/16 in | 4.1 kg · 0.85 m · 7 N·m · 6.1 N · $4,187 | 6.5 kg · 0.56 m · 21 N·m · 9.7 N · $4,329 | 8.0 kg · 0.51 m · 27 N·m · 11.9 N · $4,566 |
-| Titanium grade 2, 2 × 0.035 in | 4.4 kg · 0.84 m · 8 N·m · 6.5 N · $4,309 | 6.9 kg · 0.56 m · 22 N·m · 10.2 N · $4,451 | 8.3 kg · 0.51 m · 28 N·m · 12.3 N · $4,688 |
-| Walnut, bored or staved | 4.7 kg · 0.83 m · 9 N·m · 6.9 N · $4,014 | 7.1 kg · 0.57 m · 22 N·m · 10.5 N · $4,156 | 8.6 kg · 0.52 m · 29 N·m · 12.7 N · $4,393 |
-| Ash, bored or staved | 4.8 kg · 0.82 m · 9 N·m · 7.1 N · $4,004 | 7.2 kg · 0.57 m · 23 N·m · 10.7 N · $4,146 | 8.7 kg · 0.52 m · 29 N·m · 12.9 N · $4,383 |
-| PA12-CF, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $4,054 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,196 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,433 |
-| ASA, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $3,944 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,086 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,323 |
+| 6061-T6, 2 × 0.065 in | 4.5 kg · 0.83 m · 8 N·m · 6.7 N · $3,952 | **6.9 kg · 0.56 m · 22 N·m · 10.3 N · $4,094** | **8.4 kg · 0.52 m · 28 N·m · 12.4 N · $4,331** |
+| 6061-T6, 2 × 0.049 in | **4.3 kg · 0.84 m · 8 N·m · 6.3 N · $4,028** | 6.7 kg · 0.56 m · 21 N·m · 9.9 N · $4,169 | 8.2 kg · 0.51 m · 28 N·m · 12.1 N · $4,406 |
+| Carbon, roll-wrapped, 2 × 1/16 in | 4.1 kg · 0.85 m · 7 N·m · 6.1 N · $4,185 | 6.5 kg · 0.56 m · 21 N·m · 9.7 N · $4,327 | 8.0 kg · 0.51 m · 27 N·m · 11.9 N · $4,564 |
+| Titanium grade 2, 2 × 0.035 in | 4.4 kg · 0.84 m · 8 N·m · 6.5 N · $4,307 | 6.9 kg · 0.56 m · 22 N·m · 10.1 N · $4,449 | 8.3 kg · 0.51 m · 28 N·m · 12.3 N · $4,686 |
+| Walnut, bored or staved | 4.7 kg · 0.83 m · 9 N·m · 6.9 N · $4,012 | 7.1 kg · 0.57 m · 22 N·m · 10.5 N · $4,154 | 8.6 kg · 0.52 m · 29 N·m · 12.7 N · $4,391 |
+| Ash, bored or staved | 4.8 kg · 0.82 m · 9 N·m · 7.1 N · $4,002 | 7.2 kg · 0.57 m · 23 N·m · 10.7 N · $4,144 | 8.7 kg · 0.52 m · 29 N·m · 12.9 N · $4,381 |
+| PA12-CF, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $4,052 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,194 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,431 |
+| ASA, seven printed sections | 4.3 kg · 0.84 m · 8 N·m · 6.4 N · $3,942 | 6.8 kg · 0.56 m · 21 N·m · 10.0 N · $4,084 | 8.2 kg · 0.51 m · 28 N·m · 12.2 N · $4,321 |
 <!-- end -->
 
 Three notes on that table:
@@ -125,7 +125,7 @@ Three notes on that table:
 | ASA, printed | 278 | 6.93 | 0.56 | 10.3 N | 6 K | 25 K | 7 | **Chosen.** Light, one print, no supports, easy to change |
 | ASA, printed, with a 30 mm fan inside | 278 | 6.93 | 0.56 | 10.3 N | 7 K | 15 K | 25 | **First remedy** if the projector runs hot. The fan fits behind the mirror |
 | PA12-CF, printed | 276 | 6.93 | 0.56 | 10.3 N | 6 K | 25 K | 48 | Tougher and matt black; dearer, no cooler |
-| 6061 tube, 5.5 × 0.125 in, with a bonded roof | 702 | 7.36 | 0.63 | 10.9 N | 7 K | 10 K | 160 | Second remedy: coolest and silent, 420 g more at the top |
+| 6061 tube, 5.5 × 0.125 in, with a bonded roof | 702 | 7.35 | 0.63 | 10.9 N | 7 K | 10 K | 160 | Second remedy: coolest and silent, 420 g more at the top |
 | Carbon tube, 5.5 in class | 403 | 7.06 | 0.58 | 10.5 N | 6 K | 24 K | 300 | Heavier than the hollow-filled print, and forty times the price |
 <!-- end -->
 
@@ -246,7 +246,7 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Emergency stop, two normally-closed contacts, 16 mm hole | E1E19-F620RA-F41 | [DigiKey](https://www.digikey.com/en/products/detail/mean-well-usa-inc/E1E19-F620RA-F41/22534783) | 1 | 12.83 | 20 ᵉ | 16 mm panel | — |
 | Key switch, off, run, arm, 16 mm hole | AS6M-3KT2PG | [DigiKey](https://www.digikey.com/en/products/result?keywords=AS6M-3KT2PG) | 1 | 26.03 ᵉ | 21 ᵉ | 16 mm panel | — |
 | Scan photodiodes, filter sensor, reed switches, thermistor, thermostat | — | several | 1 | 17.40 ᵉ | 3.35 ᵉ | — | — |
-| Interlock, head and ring boards, with every component | hardware/electrical/pcb_spec.md | [JLCPCB](https://jlcpcb.com/) | 1 | 541.14 ᵉ | 44 ᵉ | — | 0.3 |
+| Interlock, head and ring boards, with every component | hardware/electrical/pcb_spec.md | [JLCPCB](https://jlcpcb.com/) | 1 | 540.14 ᵉ | 44 ᵉ | — | 0.3 |
 | Safety switch sled | cad/scad/safety_sled.scad | [JLC3DP](https://jlc3dp.com/) | 1 | 8.05 ᵉ | 30.7 | 45.31 x 46.4 x 130 | — |
 | Switch saddle | cad/scad/switch_saddle.scad | Machine shop, by quote | 2 | 30.00 ᵉ | 3.3 | 24 x 24 x 6.51 | — |
 <!-- end -->
@@ -259,7 +259,7 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | 6061-T6 tube, 2 x 0.065 in, cut to 1318 | 4604 | [Speedy Metals](https://speedymetals.com/p-4604-2-od-x-065-wall-tube-6061-t6-aluminum.aspx) | 0 / 1 / 1 | 29.86 | 904 | dia 50.8 x 1318 | — |
 | 6061-T6 tube, 2 x 0.049 in, cut to 1318 | 4603 | [Speedy Metals](https://speedymetals.com/p-4603-2-od-x-049-wall-tube-6061-t6-aluminum.aspx) | 1 / 0 / 0 | 105.60 | 687 | dia 50.8 x 1318 | — |
 | Grip wrap, cork or leather, 115 mm of shaft | cork tape, black | [Target](https://www.target.com/p/velo-cork-handlebar-tape-black/-/A-89283869) | 1 | 18.99 | 30 ᵉ | — | — |
-| Wire, plugs, contacts, two thin HDMI cables, sleeve and heat-shrink | — | several | 1 | 171.88 ᵉ | 255.053 ᵉ | — | — |
+| Wire, plugs, contacts, two thin HDMI cables, sleeve and heat-shrink | — | several | 1 | 170.60 ᵉ | 252.613 ᵉ | — | — |
 | Screws, nuts, inserts, dowels and two brackets | — | several | 1 | 154.99 ᵉ | 64.22 ᵉ | — | — |
 <!-- end -->
 
@@ -331,10 +331,10 @@ The projector's manual gives 0–35 °C as its *operating environment*, which is
 | Cameras and sensors | 817 | 308 | 817 | 308 | 817 | 308 |
 | Compute | 581 | 186 | 581 | 186 | 581 | 186 |
 | Battery and charging | 185 | 437 | 272 | 806 | 446 | 1,545 |
-| Laser safety | 720 | 173 | 720 | 173 | 720 | 173 |
-| Shaft | 451 | 1,036 | 376 | 1,253 | 376 | 1,253 |
+| Laser safety | 719 | 173 | 719 | 173 | 719 | 173 |
+| Shaft | 450 | 1,034 | 374 | 1,251 | 374 | 1,251 |
 | Foot | 81 | 873 | 136 | 2,941 | 199 | 3,670 |
-| **Total** | **4,030** | **4,279** | **4,096** | **6,933** | **4,333** | **8,400** |
+| **Total** | **4,028** | **4,276** | **4,094** | **6,931** | **4,331** | **8,398** |
 <!-- end -->
 
 This covers one staff with no spares, test gear, shipping, tax or tools. The [ordering playbook](../procurement/ORDERING_PLAYBOOK.md) adds them, and splits the whole into what the bench rig needs first and what comes later. These sums went up by $1,250 when the shopping list was made: circuit boards, real plugs and wire, printing by a service, and whole packs of screws had been guessed far too low.
@@ -366,15 +366,15 @@ A finned aluminium section under the camera ring takes over from the shaft wall 
 <!-- table: radiator -->
 | Build | Shaft | Shaft, g | Staff, kg | CG, m | Push to topple, N | Grip above CG, m | Wrist torque, N·m | Hottest metal, K above room | Parts, $ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Lightweight Handheld** | as it is | 689 | 4.28 | 0.84 | 6.3 | 0.37 | 8 | 30 | 4,030 |
-|  | collar, carbon below | 917 | 4.52 | 0.88 | 6.7 | 0.07 | 2 | 21 | 4,572 |
-|  | collar, aluminium below | 1,066 | 4.67 | 0.87 | 6.9 | 0.08 | 2 | 18 | 4,415 |
-| **Balanced Everyday** | as it is | 907 | 6.93 | 0.56 | 10.3 | 0.64 | 22 | 27 | 4,096 |
-|  | collar, carbon below | 917 | 6.96 | 0.60 | 10.3 | 0.36 | 12 | 21 | 4,714 |
-|  | collar, aluminium below | 1,244 | 7.28 | 0.60 | 10.8 | 0.36 | 13 | 18 | 4,481 |
-| **Heavy-Duty Long-Runtime** | as it is | 907 | 8.40 | 0.52 | 12.4 | 0.69 | 28 | 27 | 4,333 |
-|  | collar, carbon below | 917 | 8.42 | 0.54 | 12.5 | 0.41 | 17 | 21 | 4,951 |
-|  | collar, aluminium below | 1,244 | 8.75 | 0.54 | 13.0 | 0.41 | 18 | 18 | 4,718 |
+| **Lightweight Handheld** | as it is | 689 | 4.28 | 0.84 | 6.3 | 0.37 | 8 | 30 | 4,028 |
+|  | collar, carbon below | 917 | 4.52 | 0.88 | 6.7 | 0.07 | 2 | 21 | 4,570 |
+|  | collar, aluminium below | 1,066 | 4.67 | 0.87 | 6.9 | 0.08 | 2 | 18 | 4,413 |
+| **Balanced Everyday** | as it is | 907 | 6.93 | 0.56 | 10.3 | 0.64 | 22 | 27 | 4,094 |
+|  | collar, carbon below | 917 | 6.95 | 0.60 | 10.3 | 0.36 | 12 | 21 | 4,712 |
+|  | collar, aluminium below | 1,244 | 7.28 | 0.59 | 10.8 | 0.36 | 13 | 18 | 4,479 |
+| **Heavy-Duty Long-Runtime** | as it is | 907 | 8.40 | 0.52 | 12.4 | 0.69 | 28 | 27 | 4,331 |
+|  | collar, carbon below | 917 | 8.42 | 0.54 | 12.5 | 0.41 | 17 | 21 | 4,949 |
+|  | collar, aluminium below | 1,244 | 8.75 | 0.54 | 13.0 | 0.41 | 18 | 18 | 4,716 |
 <!-- end -->
 
 The last temperature column is for 13 W, the same heat in every row.

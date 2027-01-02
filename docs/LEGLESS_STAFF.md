@@ -93,12 +93,12 @@ The base weighs 7.6 kg. It is round, so it tips at the same angle in every direc
 <!-- table: legless -->
 | Build | Staff, kg | CG, m | CG below the grip, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | With dock, kg | Tips past | Push at 1.5 m, N | Parts, $ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Lightweight Handheld**, on legs | 4.28 | 0.84 | 0.37 | 8 | 2.2 | — | 15° | 6.3 | 4,030 |
-| legless, with the dock | 3.46 | 1.04 | 0.17 | 3 | 1.1 | 11.6 | 23° | 10.4 | 4,149 + 315 |
-| **Balanced Everyday**, on legs | 6.93 | 0.56 | 0.64 | 22 | 5.5 | — | 22° | 10.3 | 4,096 |
-| legless, with the dock | 4.04 | 0.95 | 0.26 | 5 | 1.4 | 12.2 | 22° | 10.9 | 4,160 + 315 |
-| **Heavy-Duty Long-Runtime**, on legs | 8.40 | 0.52 | 0.69 | 28 | 6.8 | — | 24° | 12.4 | 4,333 |
-| legless, with the dock | 4.78 | 0.89 | 0.32 | 8 | 1.7 | 13.0 | 22° | 11.5 | 4,334 + 315 |
+| **Lightweight Handheld**, on legs | 4.28 | 0.84 | 0.37 | 8 | 2.2 | — | 15° | 6.3 | 4,028 |
+| legless, with the dock | 3.46 | 1.04 | 0.17 | 3 | 1.1 | 11.6 | 23° | 10.4 | 4,147 + 315 |
+| **Balanced Everyday**, on legs | 6.93 | 0.56 | 0.64 | 22 | 5.5 | — | 22° | 10.3 | 4,094 |
+| legless, with the dock | 4.04 | 0.95 | 0.26 | 5 | 1.4 | 12.2 | 22° | 10.9 | 4,158 + 315 |
+| **Heavy-Duty Long-Runtime**, on legs | 8.40 | 0.52 | 0.69 | 28 | 6.8 | — | 24° | 12.4 | 4,331 |
+| legless, with the dock | 4.78 | 0.89 | 0.32 | 7 | 1.7 | 13.0 | 22° | 11.5 | 4,332 + 315 |
 <!-- end -->
 
 The three builds still differ in shaft, battery and runtime. Without ballast, the Heavy build weighs 4.8 kg, less than the Balanced one did on its legs. It becomes a staff to carry.
@@ -121,7 +121,7 @@ An upright staff on a point falls faster the further it leans. The lean grows by
 | 2° | 1.3 | 1.1 | 0.7 | 2.7 |
 | 3° | 2.0 | 1.6 | 1.0 | 3.1 |
 | 5° | 3.3 | 2.7 | 1.7 | 3.7 |
-| 8° | 5.2 | 4.4 | 2.7 | 4.7 |
+| 8° | 5.2 | 4.4 | 2.6 | 4.7 |
 
 The old 6.9 kg staff needs 3.3 N·m at 5° too. **A fingertip can hold it:** 2.7 N at the grip is a quarter of a kilogram.
 
@@ -188,8 +188,8 @@ A rim whose weight sits off its axis shakes the head once per turn.
 
 | 200 g rim, weight off centre by at most | 1,800 rpm, µm | 3,600 rpm, µm | While spinning up to 3,600, µm |
 |---|---|---|---|
-| Held | 253 | 218 | 18 |
-| Parked | 1207 | 35 | 35 |
+| Held | 254 | 218 | 18 |
+| Parked | 1203 | 35 | 35 |
 | Balance grade G2.5 allows | 13 | 7 | — |
 | Balance grade G6.3 allows | 33 | 17 | — |
 

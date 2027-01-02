@@ -232,8 +232,8 @@ Thirteen new parts, a fan and a small circuit board take the place of eleven. Pr
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Open crown**, nothing on its deck | 1,532 | 4.60 | 0.99 | 5 | 1.55 | 5,778 |
-| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,537 |
+| **Open crown**, nothing on its deck | 1,532 | 4.60 | 0.99 | 5 | 1.55 | 5,776 |
+| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,534 |
 <!-- end -->
 
 <!-- table: crown parts -->
@@ -296,7 +296,7 @@ The screws, in the order they go in. A model of a screwdriver reaches every one:
 
 **It is on the order sheets,** in waves 2 and 3 of the [playbook](../procurement/ORDERING_PLAYBOOK.md). What the closed head would need instead is on [a page of its own](../procurement/orders/closed_head/README.md). The metal and the prints have [their](../manufacturing/crown_cnc_schedule.csv) [schedules](../manufacturing/crown_print_schedule.csv), and the fins their files for the laser cutter: [three hollow](../cad/dxf/crown_fin.dxf), [one straight](../cad/dxf/crown_cable_fin.dxf).
 
-**The bench rig comes first all the same.** It tests the projector, its filter, the motors and the laser cut-off. The shaft and everything in it are the same for both heads. Of the 51 cables 14 differ, all above the camera collar.
+**The bench rig comes first all the same.** It tests the projector, its filter, the motors and the laser cut-off. The shaft and everything in it are the same for both heads. Of the 57 cables 14 differ, all above the camera collar.
 
 Build the staff by the [manual](BUILD_AND_COMMISSIONING_MANUAL.md), and in place of its head this one:
 

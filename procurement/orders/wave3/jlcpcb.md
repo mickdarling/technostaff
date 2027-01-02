@@ -2,7 +2,7 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$659.94** for 45 lines. Shipping, duty and tax are not in these sums.
+- To order: **$657.94** for 45 lines. Shipping, duty and tax are not in these sums.
 - Weight of the staff's own parts on this sheet: 305 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
@@ -53,9 +53,9 @@
 | 39 | `led_smd` | LED, green, 0603 | any | 0603 green | JLCPCB | 2 | 2 | 4 | 0.02 ᵉ | 0.08 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 40 | `smd_passives` | Resistors and capacitors, 0603 to 1210, values in pcb_bom.csv | any | see pcb_bom.csv | JLCPCB | 85 | 85 | 170 | 0.03 ᵉ | 5.10 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
 | 41 | `ffc20_zif` | Ribbon socket, 20 ways, 0.5 mm, bottom contacts | Hirose | FH12-20S-0.5SH(55) | JLCPCB | 4 | 4 | 8 | 0.60 ᵉ | 4.80 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 42 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 24 | 24 | 48 | 0.30 ᵉ | 14.40 | 3 | 2-3 weeks | — | DigiKey | — |
+| 42 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 16 | 16 | 32 | 0.30 ᵉ | 9.60 | 3 | 2-3 weeks | — | DigiKey | — |
 | 43 | `gh_hdr_6` | Socket, JST GH, 6 ways, side entry | JST | SM06B-GHS-TB(LF)(SN) | JLCPCB | 2 | 2 | 4 | 0.45 ᵉ | 1.80 | 3 | 2-3 weeks | — | LCSC (JST) | — |
-| 44 | `gh_hdr_10` | Socket, JST GH, 10 ways, side entry | JST | SM10B-GHS-TB(LF)(SN) | JLCPCB | 3 | 3 | 6 | 0.70 ᵉ | 4.20 | 3 | 2-3 weeks | — | DigiKey BM10B-GHS-TBT | — |
+| 44 | `gh_hdr_10` | Socket, JST GH, 10 ways, side entry | JST | SM10B-GHS-TB(LF)(SN) | JLCPCB | 5 | 5 | 10 | 0.70 ᵉ | 7.00 | 3 | 2-3 weeks | — | DigiKey BM10B-GHS-TBT | — |
 | 45 | `pcb_crown` | Crown board, 38 x 26, 2 layers, five bare, two of them with all parts fitted | made to order | [pcb_spec.md](../../../hardware/electrical/pcb_spec.md) | JLCPCB | 1 | 1 | 1 × 2 | 70.00 ᵉ | 70.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | PCBWay, or solder the nine parts by hand | Parts: hardware/electrical/crown_pcb_bom.csv. In one order with the three boards of wave 3 |
 
 ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jlcpcb.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

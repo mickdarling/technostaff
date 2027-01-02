@@ -68,7 +68,7 @@ After the bench rig has passed stage 0.
 
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [JLCPCB](wave3/jlcpcb.md) | 45 | 659.94 | — | 2-3 weeks |
+| [JLCPCB](wave3/jlcpcb.md) | 45 | 657.94 | — | 2-3 weeks |
 | [RobotShop](wave3/robotshop.md) | 1 | 309.12 | — | 2-6 weeks |
 | [Pololu](wave3/pololu.md) | 4 | 306.35 | — | 1-2 weeks |
 | [Commonlands](wave3/commonlands.md) | 1 | 236.00 | — | 1-2 weeks |
@@ -77,7 +77,7 @@ After the bench rig has passed stage 0.
 | [Waveshare](wave3/waveshare.md) | 3 | 192.87 | — | 1-2 weeks |
 | [PCBWay](wave3/pcbway.md) | 1 | 120.00 | — | 2-3 weeks |
 | [Battery Junction](wave3/battery-junction.md) | 1 | 113.50 | — | 1-2 weeks |
-| [DigiKey](wave3/digikey.md) | 17 | 110.78 | — | 1-3 weeks |
+| [DigiKey](wave3/digikey.md) | 17 | 110.22 | — | 1-3 weeks |
 | [Newark](wave3/newark.md) | 3 | 110.18 | — | 1-4 weeks |
 | [Home Depot](wave3/home-depot.md) | 1 | 35.00 | — | 1 day |
 | [BesTech Power](wave3/bestech-power.md) | 1 | 30.00 | — | 2-3 weeks |
@@ -88,7 +88,7 @@ After the bench rig has passed stage 0.
 | [IMR Batteries](wave3/imr-batteries.md) | 1 | 1.49 | — | 1-2 weeks |
 | [Akizuki Denshi](wave3/akizuki-denshi.md) | 1 | 0.00 | 301.44 | 2-4 weeks |
 | [Thorlabs](wave3/thorlabs.md) | 1 | 0.00 | 157.02 | 1-2 weeks |
-| **Sum** | **107** | **2,691.85** | **594.99** |  |
+| **Sum** | **107** | **2,689.29** | **594.99** |  |
 
 ## Wave 4: Gen 2, optional
 

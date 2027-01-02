@@ -255,14 +255,14 @@
     },
     "mechanics": {
       "stability_3_feet_0.20m": {
-        "mass_kg": 6.934,
-        "cg_m": 0.5644,
+        "mass_kg": 6.931,
+        "cg_m": 0.5643,
         "tip_angle_deg": 10.05,
-        "push_to_tip_N": 4.535
+        "push_to_tip_N": 4.533
       },
       "stability_5_feet_0.28m": {
-        "mass_kg": 6.934,
-        "cg_m": 0.5644,
+        "mass_kg": 6.931,
+        "cg_m": 0.5643,
         "tip_angle_deg": 21.87,
         "push_to_tip_N": 10.27
       },

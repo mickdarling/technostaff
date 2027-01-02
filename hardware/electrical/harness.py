@@ -209,9 +209,16 @@ CABLES: list[Cable] = [
     Cable("W31", "Filter sensor", E("head.J9", "gh", "head"), E("filter_eye.X1", "solder", "filter"),
           _w("3V3_SAFE FILTER_LED FILTER_OK GND", 28), 60, group="head", strain="glue in the filter holder's groove"),
     # --- camera ring ---
-    *[Cable(f"W{32 + k}", f"Distance sensor {k}", E(f"ring.J{8 + k}", "gh", "ring"), E(f"tof{k}.X1", "solder", "tof"),
-            _w(f"3V3_TOF GND TOF{k}_SDA TOF{k}_SCL", 28), 60, group="ring", strain="through the pan housing floor")
+    # Four share a plug. Its one supply pin feeds the first of them, and each passes the supply on to the next.
+    *[Cable(f"W{32 + k}", f"Distance sensor {k}", E(f"ring.J{8 + k // 4}", "gh", "ring"), E(f"tof{k}.X1", "solder", "tof"),
+            _w(("" if k % 4 else "3V3_TOF GND ") + f"TOF{k}_SDA TOF{k}_SCL", 28), 60, group="ring",
+            strain="through the pan housing floor", note="" if k % 4 else "brings the supply for four sensors")
       for k in range(8)],
+    *[Cable(f"W{53 + n}", f"Supply, distance sensor {k} to {k + 1}", E(f"tof{k}.X1", "solder", "tof"),
+            E(f"tof{k + 1}.X1", "solder", "tof"), _w("3V3_TOF GND", 28), 50, group="ring", strain="glue to the wall between the two",
+            note="two wires in one hole: twist them before soldering. If one breaks, the sensors after it fall silent, and the "
+                 "staff goes dark")
+      for n, k in enumerate((0, 1, 2, 4, 5, 6))],
     Cable("W40", "Motion sensor", E("ring.J16", "gh", "ring"), E("imu.X1", "solder", "imu"),
           _w("3V3_NODE GND IMU_SCK IMU_MOSI IMU_MISO IMU_CS", 28), 40, group="ring", strain="tie to the camera core"),
     Cable("W41", "Pan driver", E("ring.J17", "gh", "ring"), E("pan_driver.X1", "solder", "ring"),

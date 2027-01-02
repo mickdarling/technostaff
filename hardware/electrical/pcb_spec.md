@@ -15,7 +15,7 @@ Sources: [`netlist.json`](netlist.json) for connections, [`pcb_bom.csv`](pcb_bom
 | Dock control board | 32 × 45 | 2 | 1.6 | HASL or ENIG | Box on the charger's lead |
 | Crown board, only for the [open crown](../../docs/OPEN_CROWN.md) | 38 × 26 | 2 | 1.6 | HASL or ENIG | Hub of the crown, on two posts |
 
-Order five of each, which is the usual minimum, with the surface-mount parts fitted on one side. Solder the relay, the controller's sockets and the plugs by hand.
+Order five of each, which is the usual minimum, with the surface-mount parts fitted on the front. Solder the relay, the controller's sockets and the plugs by hand, and on the ring and head boards everything on the back.
 
 ## Rules for the layout
 
@@ -33,11 +33,32 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 - Tracks for `PACK_F`, `VPACK`, `VPACK_S` and `VSW`: 3 mm wide in 1 oz copper, or a filled area. `VMOT`, `VSYS_F` and the laser path: 1.5 mm.
 - Four-wire connections to the two current shunts.
 - `CAM_DP` and `CAM_DM`: 90 Ω pair, matched within 2 mm. On a two-layer board the ground beside the tracks sets it, not the one on the back: 0.3 mm wide, 0.2 mm apart and 0.25 mm from the ground copper make about 97 Ω.
-- Leave the back of the head and ring boards clear for a motor driver, 41 × 30 mm, on 1 mm foam and two ties.
 - Photodiode loads (`PDK_A`, `PDK_B`): under 10 mm of track, away from the switching supply.
 - Ring board: `U4` with `C4`, `L2`, `C5`, `C6` and `C7` in one tight group, `TOF_SW` as short as it goes, and no sensor signal beneath it. It switches 1.1 million times a second.
 - Conformal coating on the interlock and ferrule boards, not on the rings or plugs.
 - Print the board name, version, and pin 1 of every plug. Print "RIBBON S" and "RIBBON W" beside their sockets, with a violet and a yellow block.
+
+## Ring and head board: where things go
+
+[![Plan of the ring board: plugs along the upper and lower edges of both sides, the controller on the back](plan_ring.svg)](plan_ring.svg)
+
+[![Plan of the head board: plugs along the lower edge and the sides, the projector's supply on the back](plan_head.svg)](plan_head.svg)
+
+**The parts of these two boards do not fit on one side** ([#107](https://github.com/mickdarling/technostaff/issues/107)). Both backs were once kept clear for a motor driver of the closed head. The open crown has its drivers in the hub, so the backs are free, and the plans use them. [`places.py`](places.py) has the place of every part. [Its test](../../tests/test_places.py) looks for parts that want the same place, and for anything in the staff that stands in the way of a part or of a plug.
+
+| | Ring board | Head board |
+|---|---|---|
+| Covered, of what is usable | front: 48%, back: 58% | front: 52%, back: 56% |
+| Highest part, front | 6 mm | 8 mm |
+| Highest part, back | 10 mm | 12 mm |
+| Plugs look | up to the crown, down to the shaft | down and to both sides. Never up: the cradle is 3 mm above |
+| Held by | grooves, 2.4 mm at each side | two brackets at the upper corners, 7 × 7 mm |
+
+- **Four distance sensors share a plug.** With a plug for each, the ring board's plugs needed 205 mm of edge, where both sides together have 189. Now `J8` and `J9` have ten ways. The supply goes to the first sensor of each four, and from there on from board to board. If that wire breaks, sensors fall silent and the staff goes dark.
+- **The power plugs of the ring board stand on its back,** because nothing higher than 8 mm fits between its front and the camera hub. Their pins come out between the plugs in front.
+- Plug `J17` in before the board goes into its grooves, if the closed head is ever built. That head also needs another place for both motor drivers.
+- The ring controller's USB socket looks to the side, into a groove. Load its program before the board goes in.
+- **Not certain:** the outlines of the Micro-Fit plugs, whose drawing I could not read, of the controller board and of the 100 µF can, and on which edge the supply module has its pins. Look at the makers' drawings first. The places are a proposal. Nobody has drawn a track yet.
 
 ## Interlock board: where things go
 

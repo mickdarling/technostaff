@@ -44,148 +44,166 @@
 <path d="M34.00 213.06L34.00 228.75" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="34.00" y="211.46" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W01</text>
 <text x="35.20" y="230.25" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 35.20 230.25)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">170</text>
-<path d="M41.63 228.75L41.63 230.75" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="41.63" y="227.15" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W49</text>
-<text x="42.83" y="232.25" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 42.83 232.25)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">60</text>
-<path d="M49.27 213.06L49.27 228.75" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49.27" y="211.46" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W02</text>
-<text x="50.47" y="230.25" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 50.47 230.25)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">220</text>
-<path d="M56.90 213.06L56.90 250.72" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="56.90" y="211.46" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W03</text>
-<text x="58.10" y="252.22" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 58.10 252.22)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">350</text>
-<path d="M64.53 225.61L64.53 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="64.53" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W04</text>
-<text x="65.73" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 65.73 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>
-<path d="M72.16 225.61L72.16 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="72.16" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W50</text>
-<text x="73.36" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 73.36 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>
-<path d="M79.80 250.72L79.80 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="79.80" y="249.12" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W51</text>
-<text x="81.00" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 81.00 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">280</text>
-<path d="M87.43 213.06L87.43 225.61" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="87.43" y="211.46" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W05</text>
-<text x="88.63" y="227.11" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 88.63 227.11)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M95.06 225.61L95.06 250.72" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="95.06" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W06</text>
-<text x="96.26" y="252.22" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 96.26 252.22)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">260</text>
-<path d="M102.69 190.80L102.69 210.37" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="102.69" y="189.20" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W07</text>
-<text x="103.89" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 103.89 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">220</text>
-<path d="M110.33 75.90L110.33 210.37" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="110.33" y="74.30" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W08</text>
-<text x="111.53" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 111.53 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
-<path d="M117.96 75.90L117.96 210.37" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="117.96" y="74.30" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W09</text>
-<text x="119.16" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 119.16 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
-<path d="M125.59 75.90L125.59 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="125.59" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W10</text>
-<text x="126.79" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 126.79 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
-<path d="M133.22 88.30L133.22 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="133.22" y="86.70" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W11</text>
-<text x="134.42" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 134.42 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">950</text>
-<path d="M140.86 144.78L140.86 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.86" y="143.18" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W12</text>
-<text x="142.06" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 142.06 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">570</text>
-<path d="M148.49 197.52L148.49 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="148.49" y="195.92" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W13</text>
-<text x="149.69" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 149.69 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">180</text>
-<path d="M156.12 190.80L156.12 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="156.12" y="189.20" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W14</text>
-<text x="157.32" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 157.32 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
-<path d="M163.76 75.90L163.76 190.80" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="163.76" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W15</text>
-<text x="164.96" y="192.30" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 164.96 192.30)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">890</text>
-<path d="M171.39 75.90L171.39 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="171.39" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W16</text>
-<text x="172.59" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 172.59 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">940</text>
-<path d="M179.02 75.90L179.02 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="179.02" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W17</text>
-<text x="180.22" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 180.22 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">910</text>
-<path d="M186.65 75.90L186.65 202.01" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="186.65" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W18</text>
-<text x="187.85" y="203.51" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 187.85 203.51)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">980</text>
-<path d="M194.29 71.42L194.29 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="194.29" y="69.82" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W19</text>
-<text x="195.49" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 195.49 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">850</text>
-<path d="M201.92 48.56L201.92 75.90" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="201.92" y="46.96" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W20</text>
-<text x="203.12" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 203.12 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
-<path d="M209.55 48.56L209.55 75.90" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="209.55" y="46.96" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W48</text>
-<text x="210.75" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 210.75 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
-<path d="M217.18 48.56L217.18 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="217.18" y="46.96" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W21</text>
-<text x="218.38" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 218.38 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
-<path d="M224.82 45.42L224.82 48.56" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="224.82" y="43.82" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W22</text>
-<text x="226.02" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 226.02 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">90</text>
-<path d="M232.45 45.42L232.45 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="232.45" y="43.82" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W23</text>
-<text x="233.65" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 233.65 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">90</text>
-<path d="M240.08 45.12L240.08 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.08" y="43.52" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W24</text>
-<text x="241.28" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 241.28 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
-<path d="M247.71 48.56L247.71 50.56" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="247.71" y="46.96" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W25</text>
-<text x="248.91" y="52.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 248.91 52.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">80</text>
-<path d="M255.35 33.47L255.35 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="255.35" y="31.87" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W26</text>
-<text x="256.55" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 256.55 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">200</text>
-<path d="M262.98 33.47L262.98 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262.98" y="31.87" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W27</text>
-<text x="264.18" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 264.18 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">270</text>
-<path d="M270.61 40.04L270.61 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="270.61" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W28</text>
-<text x="271.81" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 271.81 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
-<path d="M278.24 40.04L278.24 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="278.24" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W29</text>
-<text x="279.44" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 279.44 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
-<path d="M285.88 48.56L285.88 50.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="285.88" y="46.96" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W30</text>
-<text x="287.08" y="52.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 287.08 52.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">110</text>
-<path d="M293.51 40.04L293.51 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="293.51" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W31</text>
-<text x="294.71" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 294.71 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
-<path d="M301.14 63.05L301.14 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="301.14" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W32</text>
-<text x="302.34" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 302.34 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M308.78 63.05L308.78 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="308.78" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W33</text>
-<text x="309.98" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 309.98 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M316.41 63.05L316.41 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="316.41" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W34</text>
-<text x="317.61" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 317.61 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M324.04 63.05L324.04 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="324.04" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W35</text>
-<text x="325.24" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 325.24 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M331.67 63.05L331.67 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="331.67" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W36</text>
-<text x="332.87" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 332.87 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M339.31 63.05L339.31 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="339.31" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W37</text>
-<text x="340.51" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 340.51 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M346.94 63.05L346.94 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="346.94" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W38</text>
-<text x="348.14" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 348.14 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M354.57 63.05L354.57 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="354.57" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W39</text>
-<text x="355.77" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 355.77 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M362.20 66.34L362.20 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="362.20" y="64.74" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W40</text>
-<text x="363.40" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 363.40 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">110</text>
-<path d="M369.84 75.90L369.84 77.90" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="369.84" y="74.30" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W41</text>
-<text x="371.04" y="79.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 371.04 79.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">80</text>
-<path d="M377.47 63.35L377.47 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="377.47" y="61.75" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W42</text>
-<text x="378.67" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 378.67 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
-<path d="M385.10 69.18L385.10 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="385.10" y="67.58" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W43</text>
-<text x="386.30" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 386.30 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">250</text>
-<path d="M392.73 181.09L392.73 202.01" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="392.73" y="179.49" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W44</text>
-<text x="393.93" y="203.51" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 393.93 203.51)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">180</text>
-<path d="M400.37 75.90L400.37 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="400.37" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W45</text>
-<text x="401.57" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 401.57 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">880</text>
+<path d="M40.80 228.75L40.80 230.75" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40.80" y="227.15" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W49</text>
+<text x="42.00" y="232.25" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 42.00 232.25)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">60</text>
+<path d="M47.60 213.06L47.60 228.75" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47.60" y="211.46" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W02</text>
+<text x="48.80" y="230.25" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 48.80 230.25)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">220</text>
+<path d="M54.40 213.06L54.40 250.72" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54.40" y="211.46" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W03</text>
+<text x="55.60" y="252.22" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 55.60 252.22)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">350</text>
+<path d="M61.20 225.61L61.20 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.20" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W04</text>
+<text x="62.40" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 62.40 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>
+<path d="M68.00 225.61L68.00 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68.00" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W50</text>
+<text x="69.20" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 69.20 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">480</text>
+<path d="M74.80 250.72L74.80 278.86" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74.80" y="249.12" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W51</text>
+<text x="76.00" y="280.36" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 76.00 280.36)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">280</text>
+<path d="M81.60 213.06L81.60 225.61" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="81.60" y="211.46" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W05</text>
+<text x="82.80" y="227.11" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 82.80 227.11)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M88.40 225.61L88.40 250.72" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88.40" y="224.01" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W06</text>
+<text x="89.60" y="252.22" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 89.60 252.22)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">260</text>
+<path d="M95.20 190.80L95.20 210.37" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95.20" y="189.20" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W07</text>
+<text x="96.40" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 96.40 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">220</text>
+<path d="M102.00 75.90L102.00 210.37" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102.00" y="74.30" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W08</text>
+<text x="103.20" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 103.20 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
+<path d="M108.80 75.90L108.80 210.37" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108.80" y="74.30" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W09</text>
+<text x="110.00" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 110.00 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
+<path d="M115.60 75.90L115.60 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115.60" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W10</text>
+<text x="116.80" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 116.80 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">1020</text>
+<path d="M122.40 88.30L122.40 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122.40" y="86.70" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W11</text>
+<text x="123.60" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 123.60 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">950</text>
+<path d="M129.20 144.78L129.20 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="129.20" y="143.18" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W12</text>
+<text x="130.40" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 130.40 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">570</text>
+<path d="M136.00 197.52L136.00 210.37" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136.00" y="195.92" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W13</text>
+<text x="137.20" y="211.87" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 137.20 211.87)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">180</text>
+<path d="M142.80 190.80L142.80 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.80" y="189.20" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W14</text>
+<text x="144.00" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 144.00 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
+<path d="M149.60 75.90L149.60 190.80" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="149.60" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W15</text>
+<text x="150.80" y="192.30" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 150.80 192.30)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">890</text>
+<path d="M156.40 75.90L156.40 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="156.40" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W16</text>
+<text x="157.60" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 157.60 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">940</text>
+<path d="M163.20 75.90L163.20 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="163.20" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W17</text>
+<text x="164.40" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 164.40 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">910</text>
+<path d="M170.00 75.90L170.00 202.01" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170.00" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W18</text>
+<text x="171.20" y="203.51" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 171.20 203.51)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">980</text>
+<path d="M176.80 71.42L176.80 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176.80" y="69.82" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W19</text>
+<text x="178.00" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 178.00 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">850</text>
+<path d="M183.60 48.56L183.60 75.90" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="183.60" y="46.96" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W20</text>
+<text x="184.80" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 184.80 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
+<path d="M190.40 48.56L190.40 75.90" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190.40" y="46.96" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W48</text>
+<text x="191.60" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 191.60 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
+<path d="M197.20 48.56L197.20 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="197.20" y="46.96" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W21</text>
+<text x="198.40" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 198.40 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">800</text>
+<path d="M204.00 45.42L204.00 48.56" fill="none" stroke="#6b3fa0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204.00" y="43.82" font-size="2.3" fill="#6b3fa0" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W22</text>
+<text x="205.20" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 205.20 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">90</text>
+<path d="M210.80 45.42L210.80 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210.80" y="43.82" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W23</text>
+<text x="212.00" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 212.00 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">90</text>
+<path d="M217.60 45.12L217.60 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="217.60" y="43.52" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W24</text>
+<text x="218.80" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 218.80 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
+<path d="M224.40 48.56L224.40 50.56" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224.40" y="46.96" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W25</text>
+<text x="225.60" y="52.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 225.60 52.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">80</text>
+<path d="M231.20 33.47L231.20 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="231.20" y="31.87" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W26</text>
+<text x="232.40" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 232.40 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">200</text>
+<path d="M238.00 33.47L238.00 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238.00" y="31.87" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W27</text>
+<text x="239.20" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 239.20 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">270</text>
+<path d="M244.80 40.04L244.80 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244.80" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W28</text>
+<text x="246.00" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 246.00 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
+<path d="M251.60 40.04L251.60 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="251.60" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W29</text>
+<text x="252.80" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 252.80 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
+<path d="M258.40 48.56L258.40 50.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="258.40" y="46.96" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W30</text>
+<text x="259.60" y="52.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 259.60 52.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">110</text>
+<path d="M265.20 40.04L265.20 48.56" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="265.20" y="38.44" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W31</text>
+<text x="266.40" y="50.06" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 266.40 50.06)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">120</text>
+<path d="M272.00 63.05L272.00 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="272.00" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W32</text>
+<text x="273.20" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 273.20 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M278.80 63.05L278.80 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278.80" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W33</text>
+<text x="280.00" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 280.00 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M285.60 63.05L285.60 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="285.60" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W34</text>
+<text x="286.80" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 286.80 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M292.40 63.05L292.40 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.40" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W35</text>
+<text x="293.60" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 293.60 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M299.20 63.05L299.20 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="299.20" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W36</text>
+<text x="300.40" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 300.40 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M306.00 63.05L306.00 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="306.00" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W37</text>
+<text x="307.20" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 307.20 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M312.80 63.05L312.80 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312.80" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W38</text>
+<text x="314.00" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 314.00 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M319.60 63.05L319.60 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="319.60" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W39</text>
+<text x="320.80" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 320.80 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M326.40 63.05L326.40 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="326.40" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W53</text>
+<text x="327.60" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 327.60 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M333.20 63.05L333.20 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="333.20" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W54</text>
+<text x="334.40" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 334.40 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M340.00 63.05L340.00 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340.00" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W55</text>
+<text x="341.20" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 341.20 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M346.80 63.05L346.80 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="346.80" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W56</text>
+<text x="348.00" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 348.00 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M353.60 63.05L353.60 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="353.60" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W57</text>
+<text x="354.80" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 354.80 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M360.40 63.05L360.40 65.05" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360.40" y="61.45" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W58</text>
+<text x="361.60" y="66.55" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 361.60 66.55)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">50</text>
+<path d="M367.20 66.34L367.20 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367.20" y="64.74" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W40</text>
+<text x="368.40" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 368.40 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">110</text>
+<path d="M374.00 75.90L374.00 77.90" fill="none" stroke="#a3262a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.00" y="74.30" font-size="2.3" fill="#a3262a" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W41</text>
+<text x="375.20" y="79.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 375.20 79.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">80</text>
+<path d="M380.80 63.35L380.80 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="380.80" y="61.75" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W42</text>
+<text x="382.00" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 382.00 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">150</text>
+<path d="M387.60 69.18L387.60 75.90" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="387.60" y="67.58" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W43</text>
+<text x="388.80" y="77.40" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 388.80 77.40)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">250</text>
+<path d="M394.40 181.09L394.40 202.01" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.40" y="179.49" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W44</text>
+<text x="395.60" y="203.51" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 395.60 203.51)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">180</text>
+<path d="M401.20 75.90L401.20 197.52" fill="none" stroke="#191919" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="401.20" y="74.30" font-size="2.3" fill="#191919" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">W45</text>
+<text x="402.40" y="199.02" font-size="2.2" fill="#8a8f96" text-anchor="start" font-weight="normal" transform="rotate(90 402.40 199.02)" stroke="#ffffff" stroke-width="1" paint-order="stroke" stroke-linejoin="round">880</text>
 </g></svg>

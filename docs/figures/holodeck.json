@@ -374,20 +374,20 @@
         "76.2 mm shaft, 3.2 mm wall": 9.368
       },
       "today": {
-        "mass_kg": 6.933,
+        "mass_kg": 6.931,
         "cg_m": 0.5643,
         "tip_angle_deg": 21.87,
         "push_to_tip_N": 10.27
       },
       "gen2": {
         "mass_kg": 15.75,
-        "cg_m": 0.8086,
+        "cg_m": 0.8087,
         "tip_angle_deg": 15.65,
         "push_to_tip_N": 23.34
       },
-      "load_W": 267.7,
-      "runtime_h_600Wh": 1.715,
-      "runtime_h_todays_battery": 0.4115,
+      "load_W": 268.0,
+      "runtime_h_600Wh": 1.713,
+      "runtime_h_todays_battery": 0.411,
       "head_and_support_usd": 5469,
       "extras_usd": {
         "pan stage and slip ring for the heavier head": 450,
