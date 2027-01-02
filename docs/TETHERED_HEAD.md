@@ -1,5 +1,7 @@
 # G1 v1.4-H · A detachable projector and grip
 
+> **Replaced by [G1 v1.5-H](CENTER_SPOOL.md).** There the cable comes out of the middle of the staff and goes back in by itself. Here it hung outside and had to be wound up by hand, and that was turned down. This page stays for its weights and its list of what one USB-C lead has to do.
+
 **Plant the heavy staff on its three legs, then lift the grip and everything above it as one unit.** The battery, computer, cooling spine and key stay on the floor. The stop, controls, cameras, projector and three-fin crown stay in hand. A single continuous USB-C cable pays out from the base. The [v1.3-L walking staff](THREE_FIN.md) stays unchanged.
 
 ![G1 v1.4-H detached configuration and release joint in three positions](figures/g1-v1.4-h.svg)

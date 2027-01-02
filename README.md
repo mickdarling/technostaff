@@ -2,6 +2,8 @@
 
 Personal hobby project inspired by the **Techno-Mages of Babylon 5**: a self-contained, battery-powered **focus-free laser projection-mapping staff** that houses power and compute inside the shaft, steers an eye-level laser beam 360° from the staff crown/finial, and uses co-linear + 360° vision to map the surrounding room and conjure calibrated real-time projections on any wall, ceiling, or object around the wielder.
 
+**Latest design: [G1 v1.5-H, the staff whose grip lifts off on a cable from its middle →](docs/CENTER_SPOOL.md)** ([see it move](#latest-design-g1-v15-h--the-cable-lives-inside-the-staff))
+
 > **Status:** Personal R&D & prototyping (strictly isolated from Dollhouse business and research work).
 >
 > **Why Claude is building this (and why it’s a hobby sandbox):** I’m canceling my Claude subscription because I can no longer trust Claude on legitimate math or software development — it wastes too much time, routinely fails to obey instructions when it actually matters, and Anthropic has shown a pattern of adding telemetry/spyware into literally everything they deploy. Rather than let my remaining paid tokens go to waste before the cancellation takes effect, I handed Claude Opus a harmless, zero-danger sci-fi hobby project and let it run. I give it creative direction, constraints, and design critiques (for instance, when I reviewed the first generation of CAD renders, I hated the plain "metal tube" look and bulky triple-projector stack, so I sent it back with a stack of industrial-design, tactile-control, axial-flashlight, walking-staff, thermal-fin-post, and live-video-demo notes in [#75](https://github.com/mickdarling/technostaff/issues/75)–[#82](https://github.com/mickdarling/technostaff/issues/82)).
@@ -67,11 +69,15 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 
 `python3 -m demos.living_room_demo simulate` shows it in a made-up room, with nothing to install. On a real wall it has not run yet.
 
-## G1 v1.4-H · Detachable grip and projector
+## Latest design: G1 v1.5-H · The cable lives inside the staff
 
-[![G1 v1.4-H tethered crown, tripod base and three views of the release](docs/figures/g1-v1.4-h.svg)](docs/TETHERED_HEAD.md)
+[![Legs down, ring turned, grip and crown lifted off, and the cable running out of the middle of the staff and back in](cad/renders/g1-v1.5-h/g1-v1.5-h-film.gif)](docs/CENTER_SPOOL.md)
 
-The heavy version can leave its battery, computer and cooling spine on the tripod. The detachable grip and crown would put about **2.55 kg in hand**. A low USB-C cable outlet gives about **1.34 m of sideways reach** at a 1.2 m grip height. [See the joint, weight budget and cable study](docs/TETHERED_HEAD.md). This is a cold fit study. The latch, electronics and load strength still need testing.
+The heavy staff stands on its legs. Turn the gold ring, and the grip lifts off with the controls and the projector crown: **2.6 kg in the hand** in place of 6.0. Its USB-C cable comes **out of the middle of the staff**, up to 1.6 m. Springs pull it back in, and nothing of it is left to see.
+
+[![The staff joined, the base on its legs, and the unit in the hand, with every part named](cad/renders/g1-v1.5-h/g1-v1.5-h-overview.jpg)](docs/CENTER_SPOOL.md)
+
+**[Every part, how it comes apart, and what is still open](docs/CENTER_SPOOL.md).** It is a design study: checked for fit in CAD, not built. It needs a thinner, softer cable than any found so far. The walking staff without legs, [v1.3-L](docs/THREE_FIN.md), stays the one to carry.
 
 ## G1 v1.3 · Walking staff and original tripod
 
@@ -99,7 +105,8 @@ Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmw
 | [docs/LEGLESS_STAFF.md](docs/LEGLESS_STAFF.md) | The staff without legs, its charging dock, and whether it could balance itself |
 | [docs/HOLODECK_PARALLAX.md](docs/HOLODECK_PARALLAX.md) | The Volume in a Stick: a wall as a window for one person, for several at once, or for a film camera |
 | [docs/THERMAL_SPINE.md](docs/THERMAL_SPINE.md) | Heat pipes inside a carbon shaft, with fins through slots in it |
-| [docs/TETHERED_HEAD.md](docs/TETHERED_HEAD.md) | G1 v1.4-H detachable grip, release joint and USB-C payout |
+| [docs/CENTER_SPOOL.md](docs/CENTER_SPOOL.md) | **Latest:** G1 v1.5-H, whose grip and crown lift off on a cable that lives inside the shaft |
+| [docs/TETHERED_HEAD.md](docs/TETHERED_HEAD.md) | G1 v1.4-H, the earlier detachable grip with its cable outside. Replaced by v1.5-H |
 | [docs/THREE_FIN.md](docs/THREE_FIN.md) | G1 v1.3 three-fin crown, axial image, hand clearance and load cases |
 | [docs/OPEN_CROWN.md](docs/OPEN_CROWN.md) | G1 v1.0, a crown that stands still: thin fins, one turning mirror, and a deck for cameras on top |
 | [docs/UNIFIED_FIN_CROWN_THERMAL.md](docs/UNIFIED_FIN_CROWN_THERMAL.md) | Where the staff's heat is made, and ribs that carry the projector's out of the crown's neck |
@@ -274,6 +281,7 @@ python3 cad/render_crown_room.py   # about 5 minutes
 python3 cad/render_staff.py        # the whole staff in its dock, about 3 minutes
 python3 cad/render_exploded.py     # the staff taken apart, about 4 minutes
 python3 cad/render_tripod.py       # the three legs of G1 v1.3-H, folded and open, about 3 minutes
+python3 cad/render_center_spool.py # G1 v1.5-H with every part named. --film draws its film. Needs Chrome and FFmpeg too
 python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --share 0.4 for a small draft in half that
 ```
 
