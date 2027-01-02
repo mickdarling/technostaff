@@ -24,6 +24,7 @@ Contents: [1 Summary](#1-summary) · [2 Ferrule and dock](#2-the-ferrule-and-the
 - **It is much better to carry.** 4.0 kg instead of 6.9 kg, balanced 0.26 m below the hand instead of 0.64 m. Holding it at a 30° lean takes 5 N·m instead of 22.
 - **It cannot stand by itself, so it needs a hand or the dock.** In the dock it tips at 22° and takes a push of 11 N at shoulder height, about the same as on its legs.
 - **Dropping the legs does not make balancing easier.** The torque that pulls it over is the same as before, 3.3 N·m at a 5° lean. The legs and ballast sat on the floor, where they hardly counted.
+- **The version to order is heavier, and heavier at the top.** With the [thermal spine](THERMAL_SPINE.md) and the [open crown](OPEN_CROWN.md) it weighs 4.6 kg. In the same dock it tips at 20° instead of 22°, and takes the same push of 11 N. It falls just as fast, so the lean cut-off and the fall detection hold for both.
 - **It should not try to balance itself.** Catching a 5° lean and a small knock takes about 10 kg of gyroscopes in a 4.0 kg staff. If the power fails they stop helping at once, and the staff falls in 1.3 s.
 - **A flywheel on the diverter does not steady it.** A 100 to 300 g rim takes away less than 0.002% of the sway. The same 200 g on a soft spring cuts the parked staff's ringing to 15%.
 

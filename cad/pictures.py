@@ -15,7 +15,7 @@ from .views import VIEWS, View, linear, looking, section_loops, shade, visible_l
 LIGHT, DARK, METAL, STEEL, BOARD = "#d6d7d9", "#3a3d42", "#adb0b4", "#7a7d82", "#2f6b45"
 COLOURS = {
     LIGHT: "crown_shell pan_housing camera_ring shaft_tube",
-    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe ferrule switch_saddles",
+    METAL: "head_base spindle projector_cradle trunnion_pin heat_shoe ferrule spine_shoe",
     DARK: "module_clamps filter_holder camera_bracket yoke_motor_arm yoke_bearing_arm mirror_carrier camera_core "
           "bearing_cap compute_sled safety_sled battery_sleds foot_hub foot_lid service_endcap "
           "foot_legs dock_base dock_socket",
@@ -30,11 +30,11 @@ COLOURS = {
     "#b3261e": "stop_button",
     "#5d6168": "radiator_collar", "#3f4248": "lower_tube",
     # the open crown, the head that gets built
-    "#8a8e94": "crown_neck crown_cradle", "#4a4e55": "crown_hub crown_deck crown_posts crown_yoke crown_tray",
-    "#9da1a6": "crown_fins crown_cable_fin", "#25282c": "crown_lid crown_shelf crown_vents crown_fan crown_films "
+    "#585c63": "crown_neck crown_cradle", "#4a4e55": "crown_hub crown_deck crown_posts crown_yoke crown_tray",
+    "#52565d": "crown_fins crown_cable_fin", "#25282c": "crown_lid crown_shelf crown_vents crown_fan crown_films "
                                                          "deck_cameras",
     "#e6edf3": "crown_mirror", "#2f6b46": "crown_drives crown_board crown_electronics",
-    "#2b2e33": "spine_tube", "#8f949b": "spine_blades spine_collars spine_shoe", "#b5713a": "heat_pipes",
+    "#2b2e33": "spine_tube", "#585b62": "spine_blades spine_collars switch_saddles", "#b5713a": "heat_pipes",
 }
 COLOUR = {item: linear(c) for c, items in COLOURS.items() for item in items.split()}
 
@@ -65,7 +65,7 @@ def heights(z0: float, z1: float):
 
 HEAD = heights(1296.0, 1760.0)
 CROWN_HEAD = heights(1296.0, 1800.0)
-CROWNED = asm.legless("crown")  # the staff to build: the open crown, no legs
+CROWNED = asm.legless("built")  # the staff to build: the open crown, the carbon tube with its blades, no legs
 FINS_OFF = tuple(i for i in CROWNED if i not in ("crown_fins", "crown_cable_fin", "crown_films"))
 BACK_HALF = (-400.0, 0.0, 1296.0), (400.0, 400.0, 1760.0)
 FOOT = heights(-10.0, 420.0)
@@ -79,14 +79,14 @@ HOME, TIP = heights(-30.0, 330.0), heights(-10.0, 150.0)
 
 # name -> panels side by side: (items, trim, view, mm per pixel, option fitted)
 RENDERS = {
-    "overview": [(CROWNED, None, "iso", 1.45, "crown"), (CROWNED, CROWN_HEAD, "iso", 0.40, "crown"),
-                 (FINS_OFF, CROWN_HEAD, "iso", 0.40, "crown")],
+    "overview": [(CROWNED, None, "iso", 1.45, "built"), (CROWNED, CROWN_HEAD, "iso", 0.40, "built"),
+                 (FINS_OFF, CROWN_HEAD, "iso", 0.40, "built")],
     "shaft_inside": [(INSIDE, None, "lying", 0.42, ""), (COMPUTE, None, "lying", 0.42, "")],
     "foot": [(asm.ITEMS, FOOT, "iso", 0.62, ""), (asm.ITEMS, FOOT, "iso_low", 0.62, "")],
     "radiator": [(FINNED, None, "iso", 1.45, "radiator"), (FINNED, COLLAR, "iso", 0.42, "radiator")],
-    "legless": [(CROWNED + asm.DOCK, None, "iso", 1.45, "crown"),
-                (CROWNED + asm.DOCK, HOME, "iso", 0.62, "crown"),
-                (CROWNED, TIP, "iso_low", 0.30, "crown")],
+    "legless": [(CROWNED + asm.DOCK, None, "iso", 1.45, "built"),
+                (CROWNED + asm.DOCK, HOME, "iso", 0.62, "built"),
+                (CROWNED, TIP, "iso_low", 0.30, "built")],
 }
 # Staff on its side, foot to the left, seen from the front and a little above.
 EXTRA_VIEWS = {"lying": looking((0.8, -0.55, 0.0), up=(0.55, 0.8, 0.0))}

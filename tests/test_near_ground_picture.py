@@ -24,7 +24,7 @@ def test_picture_is_whole_and_in_the_page():
 def test_it_shows_the_parts_of_the_staff():
     shown = set(picture.items())
     assert set(picture.NEW) <= shown and {*asm.CROWN_TILT, *asm.CROWN_PAN[:1], "crown_fins", "dock_base"} <= shown
-    everything = {*asm.legless("crown"), *asm.DOCK, *picture.NEW}
+    everything = {*asm.legless("built"), *asm.DOCK, *picture.NEW}
     assert shown <= everything and {*picture.CUT, *picture.WHOLE} <= everything
     assert set(picture.SHADES) <= shown
 

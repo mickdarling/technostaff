@@ -48,7 +48,7 @@ WARM, COOL = (1.0, 0.45, 0.12), (0.16, 0.50, 1.0)
 def items() -> tuple[str, ...]:
     from cad import assembly as asm
 
-    return tuple(i for i in asm.legless("crown") + asm.DOCK if i not in HIDDEN) + NEW
+    return tuple(i for i in asm.legless("built") + asm.DOCK if i not in HIDDEN) + NEW
 
 
 def _write(job: tuple[str, str, bool]) -> str:
@@ -61,7 +61,7 @@ def _write(job: tuple[str, str, bool]) -> str:
     item, path, half = job
     if not Path(path).exists():
         solid = (near_ground.part(item) if item in NEW else near_ground.yoke() if item == "crown_yoke" else
-                 crown.place(item, EL if item in asm.CROWN_TILT else None))
+                 crown.place(item, EL) if item in asm.CROWN_TILT else asm.place(item, None, "built"))
         if half:
             solid = solid & box((-200.0, 0.0, 1400.0), (200.0, 200.0, 1900.0))
         write_stl(Path(path), solid.mesh(), item)
@@ -229,8 +229,8 @@ def _paints() -> dict:
     mirror = studio.paint("mirror", (0.92, 0.94, 0.96), 0.02, 1.0)
     light = studio.paint("light", (0.62, 0.63, 0.65), 0.45)
     return {None: black, "tilt_motor": steel, "pan_motor": steel, "trunnion_pin": steel,
-            "trunnion_bearing": steel, "key_switch": steel, "camera_ring": light, "shaft_tube": studio.carbon(),
-            "ferrule": grey, "switch_saddles": grey, "crown_mirror": mirror, "glass": mirror,
+            "trunnion_bearing": steel, "key_switch": steel, "camera_ring": light, "spine_tube": studio.carbon(),
+            "ferrule": grey, "crown_mirror": mirror, "glass": mirror,
             "stop_button": studio.paint("stop", (0.62, 0.03, 0.02), 0.35),
             "dock_base": studio.paint("dock", (0.10, 0.11, 0.125), 0.4, 0.6)}
 

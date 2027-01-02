@@ -35,9 +35,9 @@ LOOKS_AT = (3.0, 0.22, 1.50)
 
 HIDDEN = {"cells", "battery_sleds", "safety_sled", "relay", "compute_sled", "processor", "accelerator", "contact_board",
           "dock_contacts", "camera_board", "crown_cradle", "crown_electronics", "video_board", "crown_drives",
-          "crown_board", "photodiodes", "filter_eye", "reed_switches", "camera_core", "heat_shoe", "ring_electronics",
+          "crown_board", "photodiodes", "filter_eye", "reed_switches", "camera_core", "spine_shoe", "ring_electronics",
           "ribbon_couplers", "supply_and_fan", "interlock_board", "protection_board", "main_fuse", "safety_loom",
-          "work_loom", "battery_wires", "crown_shelf", "module_clamps", "top_bearing"}
+          "work_loom", "battery_wires", "crown_shelf", "module_clamps", "top_bearing", "heat_pipes"}
 TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")
 SHADES = ("crown_fins", "crown_cable_fin", "crown_films", "crown_hub", "crown_deck", "crown_neck", "crown_lid")
 
@@ -110,8 +110,7 @@ def slide(pan: float) -> tuple[list[tuple[float, float, float]], dict]:
 def jobs() -> dict[str, tuple]:
     from cad import assembly as asm
 
-    return {i: (i, None, "crown" if i in asm.CROWN_MOVED else "", None)
-            for i in asm.legless("crown") + asm.DOCK if i not in HIDDEN}
+    return {i: (i, None, "built", None) for i in asm.legless("built") + asm.DOCK if i not in HIDDEN}
 
 
 # --- inside Blender ----------------------------------------------------------------------------------
@@ -169,8 +168,8 @@ def draw(folder: Path, name: str, out: Path, share: float) -> None:
     red = studio.paint("stop", (0.62, 0.03, 0.02), 0.35)
     mirror = studio.paint("mirror", (0.92, 0.94, 0.96), 0.02, 1.0)
     look = {"tilt_motor": steel, "pan_motor": steel, "camera_ring": light_grey,
-            "shaft_tube": grey, "ferrule": grey, "trunnion_pin": steel, "stop_button": red, "key_switch": steel,
-            "crown_mirror": mirror, "switch_saddles": grey}
+            "spine_tube": studio.carbon(), "ferrule": grey, "trunnion_pin": steel, "stop_button": red,
+            "key_switch": steel, "crown_mirror": mirror}
 
     room = bpy.data.collections.new("lit by the projector")
     staff = bpy.data.collections.new("staff")

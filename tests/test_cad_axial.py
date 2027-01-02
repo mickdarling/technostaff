@@ -77,11 +77,11 @@ def test_the_puck_turns_and_clicks_without_touching(pool):
 def test_the_grip_switch_misses_everything_in_the_shaft():
     """Only the shaft itself is in its way: that is the hole which has to be made."""
     switch = crown.place("aim_trigger")
-    near = [i for i in asm.legless("crown") if i != "shaft_tube"
-            and asm.place(i, option="crown").lo[2] < switch.hi[2] and asm.place(i, option="crown").hi[2] > switch.lo[2]]
+    near = [i for i in asm.legless("built") if i != "spine_tube"
+            and asm.place(i, option="built").lo[2] < switch.hi[2] and asm.place(i, option="built").hi[2] > switch.lo[2]]
     assert near, "something must run past it"
     assert {i: round(v, 1) for i, v in map(crown.trigger_clash, near) if v > asm.TOUCH_MM3} == {}
-    assert crown.trigger_clash("shaft_tube")[1] > asm.TOUCH_MM3
+    assert crown.trigger_clash("spine_tube")[1] > asm.TOUCH_MM3
 
 
 def test_what_turns_stays_inside_the_fins():

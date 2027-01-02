@@ -29,7 +29,7 @@ This needs Python only. The generator reads the `.scad` files itself, builds the
 
 For the Lightweight staff, set `tube_wall = 1.245`. The sleds and heat shoe resize themselves to the thinner tube. The number of battery sleds and ballast rings is set at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
-For the finned radiator, set `radiator = 1`, and for the thermal spine `spine = 1`. The computer, grip and emergency stop move to suit. Fit one or the other. For the crown that stands still, set `crown = 1`. All three are off in everything drawn below except groups g, i and j.
+For the finned radiator, set `radiator = 1`, and for the thermal spine `spine = 1`. The computer, grip and emergency stop move to suit. Fit one or the other. For the crown that stands still, set `crown = 1`. All three are off in the drawings below, except in groups g, i and j. The staff to build has the spine and the crown, and the pictures in section 2 show it so.
 
 The staff is drawn without legs, in its home dock. For the foot with folding legs, set `legless = 0` at the top of [`assembly.scad`](../cad/scad/assembly.scad).
 
@@ -39,15 +39,21 @@ The staff is drawn without legs, in its home dock. For the foot with folding leg
 
 The staff should read as one quiet instrument: a slim shaft, a collar, and on top a crown that light comes out of.
 
-![Whole staff with its open crown, the crown, and the crown with its fins off](../cad/renders/overview.png)
+![The staff to build: a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](../cad/renders/overview.png)
 
 [![The staff to build, standing in its dock, drawn in Blender](../cad/renders/staff_studio.png)](../cad/renders/staff_studio.png)
 
 The same staff in Blender, standing in its dock: `python3 cad/render_staff.py`. The light leaving the crown is traced by the model. The grip of #98 and the legs of #92 are studies and are not drawn.
 
+[![The staff to build taken apart, in two rows with names](../cad/renders/staff_exploded.png)](../cad/renders/staff_exploded.png)
+
+And taken apart: `python3 cad/render_exploded.py`. The parts only move along the staff or out of the tube, so each keeps its true size against the others.
+
+All three show what gets ordered: the thermal spine and the open crown together. Until 2 January 2027 these pictures had the crown on a plain aluminium tube, without the blades.
+
 - **The open crown on top,** 150 mm across: a ribbed neck, four fins, and a deck for cameras. Nothing in it turns but the mirror ([OPEN_CROWN.md](OPEN_CROWN.md)). It replaces the closed 140 mm head, which stays in the CAD as an older option.
-- **Below it, two diameters:** 76 mm collar, 51 mm shaft. Each step is square and has a fine edge break.
-- **Two colours:** light grey outside, matt black for whatever moves or touches the floor. The emergency stop is the only red.
+- **Below it, two diameters:** 76 mm collar, 51 mm shaft. Each step is square and has a fine edge break. The cooling blades stand out as far as the collar, in two rows of eight.
+- **Two colours:** a light grey collar, and black for the rest: carbon tube, anodised blades, painted neck and fins. Only the ferrule is bare metal. The emergency stop is the only red.
 - **Nothing decorative.** Every opening on the outside is a lens, a sensor, a light or a screw.
 - **Few visible fasteners.** The shroud's screws are underneath it. The screws that hold the shaft are flush and small.
 

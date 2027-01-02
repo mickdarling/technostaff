@@ -29,7 +29,9 @@ Four findings shape that choice:
 
 If a warm grip matters, put a wooden sleeve where the hand goes and keep the aluminium underneath.
 
-![The staff with its open crown, the crown, and the crown with its fins off](../cad/renders/overview.png)
+![The staff to build: a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](../cad/renders/overview.png)
+
+The picture shows the version to order, with the [thermal spine](THERMAL_SPINE.md) and the [open crown](OPEN_CROWN.md). It weighs 4.6 kg.
 
 ---
 

@@ -195,7 +195,7 @@ def puck_clash(job: tuple) -> tuple:
 
 def trigger_clash(other: str) -> tuple[str, float]:
     """The grip switch against what is inside the shaft at its height."""
-    return other, asm.overlap(place("aim_trigger"), asm.place(other))
+    return other, asm.overlap(place("aim_trigger"), asm.place(other, None, "built"))
 
 
 def swept(tilts: Iterable[float] = tuple(range(-55, 119, 3))) -> dict[str, float]:

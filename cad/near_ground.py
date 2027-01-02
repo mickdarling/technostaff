@@ -164,8 +164,8 @@ def below_the_crown() -> list[tuple[str, float, float]]:
 
     Every corner of every mesh that stands out past the bare shaft."""
     shaft = 0.5 * asm.dims()["tube_od"] + 0.1
-    return [(i, v[2], math.hypot(v[0], v[1])) for i in asm.legless("crown") if i not in crown.NEAR
-            and i not in asm.CROWN_TILT + asm.CROWN_PAN for f in asm.place(i).facets for v in f.verts
+    return [(i, v[2], math.hypot(v[0], v[1])) for i in asm.legless("built") if i not in crown.NEAR
+            and i not in asm.CROWN_TILT + asm.CROWN_PAN for f in asm.place(i, None, "built").facets for v in f.verts
             if math.hypot(v[0], v[1]) > shaft and v[2] < asm.dims()["ring_z"]]
 
 

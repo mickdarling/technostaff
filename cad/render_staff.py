@@ -3,9 +3,9 @@
 
     python3 cad/render_staff.py            # a few minutes; needs Blender 4.2 or later. Overnight only, see #93
 
-The shapes are the CAD model's own: the open crown, the shaft and the dock, as ``cad/assembly.py`` places them. The
-faint light leaving the crown is traced by ``sim.staff``, as in ``render_crown.py``: scanner, mirror and the raster's
-four corners. The grip of #98 and the legs of #92 are studies and are not drawn.
+The shapes are the CAD model's own, as ``cad/assembly.py`` places them: the open crown, the carbon tube with its cooling
+blades, and the dock. The faint light leaving the crown is traced by ``sim.staff``, as in ``render_crown.py``: scanner,
+mirror and the raster's four corners. The grip of #98 and the legs of #92 are studies and are not drawn.
 """
 
 from __future__ import annotations
@@ -27,18 +27,17 @@ TURN = 21.0  # degrees the crown is turned, so that no fin hides the mirror
 REACH = 0.55  # m of light drawn
 HIDDEN = {"cells", "battery_sleds", "safety_sled", "relay", "compute_sled", "processor", "accelerator", "contact_board",
           "dock_contacts", "camera_board", "crown_cradle", "crown_electronics", "video_board", "crown_drives",
-          "crown_board", "photodiodes", "filter_eye", "reed_switches", "camera_core", "heat_shoe", "ring_electronics",
+          "crown_board", "photodiodes", "filter_eye", "reed_switches", "camera_core", "spine_shoe", "ring_electronics",
           "ribbon_couplers", "supply_and_fan", "interlock_board", "protection_board", "main_fuse", "safety_loom",
           "work_loom", "battery_wires", "crown_shelf", "module_clamps", "top_bearing", "crown_fan", "projector",
-          "filter_glass", "beam_camera", "crown_vents"}
+          "filter_glass", "beam_camera", "crown_vents", "heat_pipes"}
 TURNS = ("crown_yoke", "crown_tray", "crown_mirror", "trunnion_pin", "trunnion_bearing", "tilt_motor")
 
 
 def jobs() -> dict[str, tuple]:
     from cad import assembly as asm
 
-    return {i: (i, None, "crown" if i in asm.CROWN_MOVED else "", None)
-            for i in asm.legless("crown") + asm.DOCK if i not in HIDDEN}
+    return {i: (i, None, "built", None) for i in asm.legless("built") + asm.DOCK if i not in HIDDEN}
 
 
 def light() -> dict[str, list]:
@@ -46,6 +45,21 @@ def light() -> dict[str, list]:
     from cad import render_crown
 
     return {k: [[p[0], p[1], p[2] + DOCK] for p in v] for k, v in render_crown.light(REACH).items()}
+
+
+def _fade(material, start: list[float], reach: float, strength: float) -> None:
+    """Let a glow thin out with distance, to nothing at ``reach``. Cut off square, it looked like a sheet of glass."""
+    tree = material.node_tree
+    new, link = tree.nodes.new, tree.links.new
+    way, far, fall = new("ShaderNodeTexCoord"), new("ShaderNodeVectorMath"), new("ShaderNodeMapRange")
+    far.operation = "DISTANCE"
+    far.inputs[1].default_value = start
+    link(way.outputs["Object"], far.inputs[0])
+    link(far.outputs["Value"], fall.inputs["Value"])
+    for name, value in (("From Min", 0.0), ("From Max", reach), ("To Min", strength), ("To Max", 0.0)):
+        fall.inputs[name].default_value = value
+    mix = next(n for n in tree.nodes if n.type == "MIX_SHADER")
+    link(fall.outputs["Result"], mix.inputs[0])
 
 
 def draw(meshes: Path, out: Path, share: float) -> None:
@@ -60,12 +74,13 @@ def draw(meshes: Path, out: Path, share: float) -> None:
              "aluminium": studio.paint("aluminium", (0.46, 0.48, 0.51), 0.32, 1.0),
              "steel": studio.paint("steel", (0.58, 0.59, 0.61), 0.22, 1.0),
              "anodised": studio.paint("anodised", (0.075, 0.080, 0.090), 0.36, 0.7),
+             "carbon": studio.carbon(),
              "rubber": studio.paint("rubber", (0.018, 0.018, 0.020), 0.85),
              "plate": studio.paint("plate", (0.055, 0.057, 0.062), 0.42, 0.4),
              "red": studio.paint("stop", (0.62, 0.03, 0.02), 0.35),
              "mirror": studio.paint("mirror", (0.93, 0.95, 0.96), 0.02, 1.0)}
-    look = {"camera_ring": "light", "shaft_tube": "aluminium", "ferrule": "aluminium", "switch_saddles": "aluminium",
-            "crown_neck": "black", "tilt_motor": "steel",
+    look = {"camera_ring": "light", "spine_tube": "carbon", "spine_collars": "anodised", "spine_blades": "anodised",
+            "ferrule": "aluminium", "switch_saddles": "anodised", "crown_neck": "black", "tilt_motor": "steel",
             "pan_motor": "steel", "trunnion_pin": "steel", "key_switch": "steel", "crown_deck": "anodised",
             "crown_mirror": "mirror", "stop_button": "red", "dock_mat": "rubber", "tip_ring": "rubber",
             "dock_base": "plate", "dock_socket": "anodised"}
@@ -73,7 +88,10 @@ def draw(meshes: Path, out: Path, share: float) -> None:
         thing = studio.load(meshes / f"{item}.stl", paint[look.get(item, "black")], (0.0, 0.0, DOCK))
         thing.rotation_euler.z = math.radians(TURN)
     for name, points in json.loads((meshes / "light.json").read_text()).items():
-        beam = _beam(name, points, _glow(name, (0.25, 0.62, 1.0), 0.16), (0.0, 0.0, 0.0))
+        glow = _glow(name, (0.25, 0.62, 1.0), 0.16)
+        if name == "leaving":
+            _fade(glow, [sum(p[k] for p in points[:4]) / 4 for k in range(3)], 0.98 * REACH, 0.30)
+        beam = _beam(name, points, glow, (0.0, 0.0, 0.0))
         beam.rotation_euler.z = math.radians(TURN)
 
     floor = studio.paint("floor", (0.78, 0.79, 0.81), 0.6)

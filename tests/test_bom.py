@@ -10,7 +10,7 @@ import pytest
 from cad import fasteners, weights
 from cad.assembly import dims, place
 from cad.parts import BY_NAME
-from sim import trades
+from sim import balance, trades
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "cad" / "manifest.json").read_text(encoding="utf-8"))
@@ -245,6 +245,20 @@ def test_quoted_numbers_about_the_legless_staff():
                 f"${staff - weights.cost('balanced') + base:.0f} more with the dock"),
     ):
         assert quote in text, quote
+
+
+def test_the_staff_to_order_falls_as_the_studied_one_does_and_stands_a_little_less_firmly():
+    """Falls, knocks and the dock were worked out with the closed head. The open crown added weight at the top."""
+    parts = weights.to_build().values()
+    studied, built = balance.Body(), balance.Body(tuple((kg, z, 0.0) for kg, z in parts))
+    assert built.rate == pytest.approx(studied.rate, rel=0.015)  # how fast a lean grows
+    assert built.topple / studied.topple == pytest.approx(1.19, abs=0.02)  # but it pulls harder on a hand
+    old, new = weights.docked(), balance.docked(built)
+    page = PAGES["LEGLESS_STAFF.md"].replace("**", "")
+    assert f"it weighs {built.mass:.1f} kg" in page
+    assert f"it tips at {new['tip_angle_deg']:.0f}° instead of {old['tip_angle_deg']:.0f}°" in page
+    assert f"takes the same push of {new['push_to_tip_N']:.0f} N" in page
+    assert round(old["push_to_tip_N"]) == round(new["push_to_tip_N"])
 
 
 def test_quoted_stability_in_the_architecture():

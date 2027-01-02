@@ -3,11 +3,12 @@
 
     python3 cad/render_exploded.py            # a few minutes; needs Blender 4.2 or later. Overnight only, see #93
 
-The staff lies on its side in two rows, foot to the left: above, the foot end and the tube, with what the tube hides,
-battery, safety board, computer and wiring, lifted out above it where it sits; below, the head end, from the camera
-collar to the deck, with the projector and its boards lifted out of the neck. Each group of parts is moved along the
-staff's axis. Shapes and places are the CAD model's own; only the moves are chosen, and the camera sees it without
-perspective, so every part keeps its true size against the others, in both rows.
+The staff lies on its side in two rows, foot to the left. Above, the foot end and the tube with its cooling blades, and
+what the tube hides, battery, safety board, computer, heat pipes and wiring, lifted out above it near its place. Below,
+the head end, from the camera collar to the deck, with the projector and its boards lifted out of the neck. An A at the
+tube's end and at the collar, and a line of words, show where the second row goes on. Each group of parts is moved
+along the staff's axis. Shapes and places are the CAD model's own; only the moves are chosen, and the camera sees it
+without perspective, so every part keeps its true size against the others, in both rows.
 """
 
 from __future__ import annotations
@@ -31,10 +32,12 @@ LEFT, RIGHT = -0.40, 1.38  # m: what both rows span
 GROUPS = {
     "dock": (("dock_base", "dock_socket", "dock_contacts", "dock_mat"), -0.34, 0.0, 0),
     "foot": (("ferrule", "tip_ring", "contact_board"), -0.15, 0.0, 0),
-    "tube": (("shaft_tube", "switch_saddles", "stop_button", "key_switch"), 0.0, 0.0, 0),
+    "tube": (("spine_tube", "spine_collars", "spine_blades", "switch_saddles", "stop_button", "key_switch"),
+             0.0, 0.0, 0),
     "battery": (("battery_sleds", "cells", "battery_wires", "safety_sled", "relay", "interlock_board",
                  "protection_board", "main_fuse"), 0.0, 0.15, 0),
-    "computer": (("compute_sled", "processor", "accelerator", "heat_shoe", "supply_and_fan"), 0.0, 0.15, 0),
+    "computer": (("compute_sled", "processor", "accelerator", "spine_shoe", "heat_pipes", "supply_and_fan"),
+                 0.06, 0.15, 0),  # in the tube it follows the safety board directly
     "wiring": (("safety_loom", "work_loom"), 0.0, 0.09, 0),
     "collar": (("camera_ring", "camera_core", "ring_cameras", "camera_board", "ring_electronics", "ribbon_couplers",
                 "tof_boards"), 0.0, 0.0, 1),
@@ -49,15 +52,17 @@ GROUPS = {
     "deck": (("crown_deck", "crown_posts", "deck_cameras"), 1.02, 0.0, 1),
 }
 MOVE = {item: (along + ROWS[row][0], up + ROWS[row][1]) for items, along, up, row in GROUPS.values() for item in items}
-NAMES = {"dock": "dock", "foot": "ferrule", "tube": "tube, switches, stop button", "battery": "battery, safety board",
-         "computer": "computer", "wiring": "wiring", "collar": "camera collar", "neck": "neck, vents, fan",
-         "engine": "projector and its boards", "fins": "four fins", "mirror": "mirror and yoke",
+NAMES = {"dock": "dock", "foot": "ferrule", "tube": "carbon tube 132 cm long, cooling blades, stop button",
+         "battery": "battery, safety board", "computer": "computer, heat pipes",
+         "wiring": "projector cables", "collar": "camera collar", "neck": "neck, vents, fan inside",
+         "engine": "projector and its boards", "fins": "three more fins", "mirror": "mirror and yoke",
          "hub": "hub and pan motor", "deck": "deck and its cameras"}
 LOOKS_DOWN = 23.6  # degrees: the camera's, so that the words face it
-LOOK = {"aluminium": "shaft_tube ferrule switch_saddles dock_socket",
+LOOK = {"aluminium": "ferrule dock_socket",
+        "carbon": "spine_tube",
         "light": "camera_ring",
         "steel": "tilt_motor pan_motor trunnion_pin trunnion_bearing top_bearing key_switch relay",
-        "anodised": "crown_deck crown_cradle heat_shoe",
+        "anodised": "crown_deck crown_cradle spine_shoe spine_collars spine_blades switch_saddles",
         "plate": "dock_base",
         "rubber": "dock_mat tip_ring",
         "red": "stop_button",
@@ -66,13 +71,18 @@ LOOK = {"aluminium": "shaft_tube ferrule switch_saddles dock_socket",
                  "crown_drives crown_board interlock_board protection_board processor accelerator contact_board "
                  "deck_cameras ring_cameras photodiodes dock_contacts reed_switches",
         "cells": "cells",
-        "copper": "battery_wires work_loom main_fuse",
-        "purple": "safety_loom",
+        "copper": "battery_wires main_fuse heat_pipes",
+        "purple": "safety_loom",  # the two cables: neither may look like a heat pipe
+        "blue": "work_loom",
         "case": "projector supply_and_fan"}
 WEARS = {item: name for name, items in LOOK.items() for item in items.split()}
 
 
 WORDS_AHEAD = 0.2  # m: the words stand this far in front of the parts, so that none cuts through them
+JOINT = {"tube": 1, "collar": -1}  # the collar goes on the tube's upper end: an A at both
+JOINED = "A goes into the collar at A"
+CABLE_FIN = "cable fin"  # the straight one, on top: it has a name of its own, or it looks like a mistake
+LETTER = 0.0128  # m: how wide a letter is on average
 OVER = {"battery", "computer", "engine", "deck"}  # named above: lifted out, or close to its neighbour
 
 
@@ -86,22 +96,32 @@ def labels() -> list[tuple[str, float, float]]:
     down = math.radians(LOOKS_DOWN)
     out = []
     for group, (items, along, up, row) in GROUPS.items():
-        if group == "wiring":
-            continue  # two lines next to the computer's name say enough
-        boxes = [asm.place(i, None, "crown" if i in asm.CROWN_MOVED else "") for i in items]
+        boxes = [asm.place(i, None, "built") for i in items]
         low, high = min(b.lo[2] for b in boxes) / 1000, max(b.hi[2] for b in boxes) / 1000
         reach = max(max(abs(b.lo[0]), abs(b.hi[0]), abs(b.lo[1]), abs(b.hi[1])) for b in boxes) / 1000
         x = 0.5 * (low + high) + along + ROWS[row][0]
         middle = (up + ROWS[row][1]) * math.cos(down)  # on the screen, in metres
+        beside = (middle - 0.013 + WORDS_AHEAD * math.sin(down)) / math.cos(down)  # at the height of the axis
+        if group == "wiring":  # over their upper ends, past the heat pipes
+            out.append((NAMES[group], RIGHT + 0.03 - 0.5 * LETTER * len(NAMES[group]), beside + 0.050))
+            continue
         edge = middle + reach + 0.03 if group in OVER else middle - reach - 0.03 - 0.026  # a letter is 26 mm high
         out.append((NAMES[group], x, (edge + WORDS_AHEAD * math.sin(down)) / math.cos(down)))
+        if group == "fins":
+            over = middle + reach + 0.042
+            out.append((CABLE_FIN, x, (over + WORDS_AHEAD * math.sin(down)) / math.cos(down)))
+        if group in JOINT:  # the two ends that go together, where one row stops and the other begins
+            end = (high + 0.03 if JOINT[group] > 0 else low - 0.03) + along + ROWS[row][0]
+            out.append(("A", end, beside))
+            if JOINT[group] > 0:  # level with the tube's own name, as far right as the picture goes
+                out.append((JOINED, RIGHT + 0.03 - 0.5 * LETTER * len(JOINED), out[-2][2]))
     return out
 
 
 def jobs() -> dict[str, tuple]:
     from cad import assembly as asm
 
-    return {i: (i, None, "crown" if i in asm.CROWN_MOVED else "", None) for i in asm.legless("crown") + asm.DOCK}
+    return {i: (i, None, "built", None) for i in asm.legless("built") + asm.DOCK}
 
 
 def draw(meshes: Path, out: Path, share: float) -> None:
@@ -114,6 +134,7 @@ def draw(meshes: Path, out: Path, share: float) -> None:
              "aluminium": studio.paint("aluminium", (0.46, 0.48, 0.51), 0.32, 1.0),
              "steel": studio.paint("steel", (0.58, 0.59, 0.61), 0.22, 1.0),
              "anodised": studio.paint("anodised", (0.075, 0.080, 0.090), 0.36, 0.7),
+             "carbon": studio.carbon(),
              "plate": studio.paint("plate", (0.055, 0.057, 0.062), 0.42, 0.4),
              "rubber": studio.paint("rubber", (0.018, 0.018, 0.020), 0.85),
              "red": studio.paint("stop", (0.62, 0.03, 0.02), 0.35),
@@ -122,6 +143,7 @@ def draw(meshes: Path, out: Path, share: float) -> None:
              "cells": studio.paint("cells", (0.10, 0.30, 0.62), 0.4),
              "copper": studio.paint("copper", (0.55, 0.30, 0.12), 0.35, 1.0),
              "purple": studio.paint("safety loom", (0.36, 0.20, 0.55), 0.5),
+             "blue": studio.paint("work loom", (0.03, 0.12, 0.42), 0.5),
              "case": studio.paint("case", (0.10, 0.12, 0.15), 0.35, 0.6)}
     for item in jobs():
         along, up = MOVE[item]
@@ -129,7 +151,7 @@ def draw(meshes: Path, out: Path, share: float) -> None:
         thing.rotation_mode = "ZYX"  # first round the staff's own axis, then laid on its side
         thing.rotation_euler = (0.0, math.radians(90.0), math.radians(TURN))
 
-    words = studio.paint("words", (0.95, 0.95, 0.95), 0.9, glow=1.0)
+    words = studio.paint("words", (1.0, 1.0, 1.0), 0.9, glow=2.5)
     for text, x, z in json.loads((meshes / "labels.json").read_text()):
         bpy.ops.object.text_add(location=(x, -WORDS_AHEAD, z), rotation=(math.radians(90.0 - LOOKS_DOWN), 0.0, 0.0))
         word = bpy.context.object

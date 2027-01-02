@@ -70,7 +70,7 @@ The window needs no staff. An ordinary projector, a webcam and a laptop are enou
 ## Where it stands
 Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).
 
-![The staff with its open crown, the crown, and the crown with its fins off](cad/renders/overview.png)
+![The staff to build: a carbon tube with two rows of cooling blades and an open crown. Then the crown, and the crown with its fins off](cad/renders/overview.png)
 
 | Read | For |
 |---|---|
@@ -252,7 +252,7 @@ python3 cad/render_spine.py        # about 20 s
 python3 cad/render_crown.py        # about 40 s
 python3 cad/render_crown_room.py   # about 5 minutes
 python3 cad/render_staff.py        # the whole staff in its dock, about 3 minutes
-python3 cad/render_exploded.py     # the staff taken apart; still a draft (#105)
+python3 cad/render_exploded.py     # the staff taken apart, about 4 minutes
 python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --share 0.4 for a small draft in half that
 ```
 
