@@ -1,6 +1,7 @@
 {
  "film": 4,
  "title": "Knock it over, and it is dark",
+ "design": "G1 v1.0 \u00b7 crown with four posts on a plain tube",
  "file": "demo_open_crown_safety.mp4",
  "stills": [
   "demo_open_crown_safety_nudged.jpg",
@@ -15,7 +16,7 @@
   1920,
   1080
  ],
- "program": "fcfae4d",
+ "program": "6e2d118",
  "found": {
   "lean_1": 0.912,
   "felt_1": 9.0,
@@ -23,9 +24,9 @@
   "lean_2": 2.735,
   "felt_2": 25.44,
   "stayed_2": 1.0,
-  "dark_lean": 12.321,
+  "dark_lean": 12.32,
   "dark_ms": 153.0,
-  "cut_lean": 12.964,
+  "cut_lean": 12.963,
   "cut_ms": 162.0,
   "mirror_ms": 11.6,
   "mirror_beyond": 0.704,

@@ -1,6 +1,7 @@
 {
  "film": 3,
  "title": "Dark where the eyes are",
+ "design": "Demo \u00b7 one projector on a stand, no staff",
  "file": "demo_eye_safety_masking.mp4",
  "stills": [
   "demo_eye_safety_masking_walks_through.jpg",
@@ -13,7 +14,7 @@
   1920,
   1080
  ],
- "program": "2626fdb",
+ "program": "6e2d118",
  "found": {
   "most_lux": 0.0,
   "bare_lux": 3882.087,
