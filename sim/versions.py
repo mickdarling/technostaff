@@ -1,11 +1,12 @@
 """Which design a drawing, a picture or a film shows. The words here are printed on the file itself.
 
 There are many designs by now, and a picture travels without the page it came from. So every drawing, plate and film
-under ``docs/figures`` and ``cad`` has one line here: the number of its design, and what is fitted. The numbers are
-explained in docs/THREE_FIN.md. A file that is missing here fails tests/test_versions.py.
+has one line here: the number of its design, and what is fitted. The numbers are explained in docs/THREE_FIN.md.
+A file that is missing here fails tests/test_versions.py.
 
-Who prints them: ``sim.figures.Svg.save`` under every figure, ``cad.drawings`` in the title block of every sheet,
-``cad.label`` under the plates, and ``demos.showcase.page`` on every frame of a film.
+Who prints them: ``sim.figures.signed`` under every figure and board, ``cad.drawings`` and ``hardware.electrical.draw``
+in the title of every sheet, ``cad.label`` under the plates, and ``demos.showcase.page`` on every frame of a film.
+The outlines for a laser cutter in ``cad/dxf`` carry no words, since a laser would cut them.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ DESIGNS = {
     "G1": "True for every G1: the same projector and the same filter",
     "G2": "Study of a larger head with three 4K projectors. It has no number yet",
     "Demo": "Projectors from a shop on a stand. No staff",
+    "Early concept": "A painted idea from before the numbers, not from the CAD",
 }
 
 CLOSED = "closed head"
@@ -102,6 +104,12 @@ PLATES = {
     "walkthrough_frame_03_two_viewers.png": ("G1 v0.9-D", f"{CLOSED} on the bladed tube of v1.0, light of a G2 study"),
 }
 
+CONCEPTS = {
+    "01-technostaff-studio-product.jpg": ("Early concept", "no number, not from the CAD"),
+    "02-technostaff-holodeck-room.jpg": ("Early concept", "no number, not from the CAD"),
+    "03-technostaff-hires-crown-cutaway.jpg": ("Early concept", "no number, not from the CAD"),
+}
+
 FILMS = {
     "demo_eye_safety_masking.mp4": ("Demo", "one projector on a stand, no staff"),
     "demo_foveated_steering.mp4": ("Demo", "two projectors and a mirror, no staff"),
@@ -111,9 +119,29 @@ FILMS = {
 }
 
 
+# The dimensioned sheets, by the name of the part. A part of v1.0 may be in v0.9 as well.
+_SHEETS = {
+    ("G1 v1.0", "open crown, four posts, carbon tube"):
+        "camera_ring camera_core battery_sled safety_sled compute_sled switch_saddle trunnion_pin module_clamp ferrule "
+        "dock_base dock_socket spine_tube thermal_spine_collar spine_blade spine_shoe crown_neck crown_lid "
+        "crown_cradle crown_shelf crown_vent crown_fin crown_cable_fin crown_hub crown_deck crown_post crown_yoke "
+        "crown_tray thermal_spine",
+    ("G1 v0.9", "closed head, aluminium tube"):
+        "crown_shell head_base spindle bearing_cap pan_housing projector_cradle filter_holder mirror_carrier "
+        "yoke_motor_arm yoke_bearing_arm camera_bracket heat_shoe shaft_tube",
+    ("G1 v0.9-F", "closed head, five folding legs"):
+        "foot_hub foot_lid foot_leg ballast_ring service_endcap assembly",
+    ("G1 v0.9-R", "closed head, finned radiator"): "radiator_collar lower_tube",
+}
+SHEETS = {name: shown for shown, names in _SHEETS.items() for name in names.split()}
+
+ELECTRICAL = ("G1 v1.0", "open crown, four posts")  # all boards and wires, as the order sheets have them
+BOARDS = {"crown.svg": ("G1 v1.0", "open crown, four posts, crown board")}
+
+
 def label(name: str) -> str | None:
     """What is printed on this file, or None if it is not one of ours or says it in letters of its own."""
-    for shelf in (FIGURES, PLATES, FILMS):
+    for shelf in (FIGURES, PLATES, CONCEPTS, FILMS, BOARDS):
         if name in shelf:
             return " · ".join(shelf[name])
     return None

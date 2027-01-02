@@ -53,7 +53,8 @@
 <text x="13.00" y="261.80" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Insulate the end links with fishpaper rings. Strap the cells in the two shallow grooves.</text>
 <text x="13.00" y="267.20" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
 <text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Battery sled, four cells</text>
-<text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
+<text x="407.00" y="253.50" font-size="3.6" fill="#191919" text-anchor="end" font-weight="bold">Technostaff G1 v1.0</text>
+<text x="407.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="end" font-weight="normal">open crown, four posts, carbon tube</text>
 <text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/battery_sled.scad</text>
 <text x="245.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Material</text>
 <text x="245.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">PA12-CF nylon</text>

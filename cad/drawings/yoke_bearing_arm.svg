@@ -51,7 +51,8 @@
 <text x="13.00" y="256.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Instead: 6061.</text>
 <text x="13.00" y="261.80" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
 <text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Yoke arm, bearing and encoder side</text>
-<text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
+<text x="407.00" y="253.50" font-size="3.6" fill="#191919" text-anchor="end" font-weight="bold">Technostaff G1 v0.9</text>
+<text x="407.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="end" font-weight="normal">closed head, aluminium tube</text>
 <text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/yoke_bearing_arm.scad</text>
 <text x="245.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Material</text>
 <text x="245.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">PA12-CF nylon</text>

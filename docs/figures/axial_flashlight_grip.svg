@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 666" width="1000" height="666" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>A hand and a fall look different to the motion sensor</title><desc>Felt weight and turning rate during three kinds of careful aiming and three accidents with a grip switch that is stuck closed.</desc>
 <rect width="1000" height="640" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">With its grip switch stuck, a staff lost while aiming still gives itself away in a third of a second</text>
@@ -107,4 +107,7 @@
 <text x="590.0" y="609.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">slips from the front hand, switch stuck</text>
 <line x1="566.0" y1="622.0" x2="584.0" y2="622.0" stroke="#00b894" stroke-width="2.5" stroke-opacity="1.0"/>
 <text x="590.0" y="626.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">goes down with its holder, switch held</text>
+<rect y="640" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="657" font-size="12" fill="#191919" font-weight="600">G1 v1.1 · motion sensor in the grip</text>
+<text x="976" y="657" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

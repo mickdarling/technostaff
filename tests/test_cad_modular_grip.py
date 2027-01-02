@@ -197,5 +197,5 @@ def test_pictures_are_there(name, pictures):
     for t in root.findall("{*}text"):
         x, size = float(t.get("x")), float(t.get("font-size"))
         words = 0.56 * size * len(t.text)
-        left = {"start": x, "middle": x - words / 2, "end": x - words}[t.get("text-anchor")]
+        left = {"start": x, "middle": x - words / 2, "end": x - words}[t.get("text-anchor", "start")]
         assert -4 < left and left + words < wide + 12 and size < float(t.get("y")) < tall, t.text

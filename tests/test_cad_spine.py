@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
-from cad import fasteners
+from cad import fasteners, label
 from cad.kernel import read_stl
 from sim import spine
 
@@ -151,5 +151,5 @@ def test_the_assembly_sheet_is_drawn_and_dimensioned():
 def test_the_render_is_a_full_size_picture():
     data = (CAD / "renders" / "thermal_spine.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
-    assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (1500, 1300)
+    assert label.size(data) == (1500, 1300)
     assert len(data) > 200_000  # not an empty frame

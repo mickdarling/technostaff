@@ -292,7 +292,7 @@ class Panel:
 # --- the sheets -------------------------------------------------------------------------------------------------------
 
 def _save(svg: Svg, name: str) -> None:
-    (OUT / f"grip_{name}.svg").write_text("\n".join([*svg.parts, "</svg>"]) + "\n", encoding="utf-8")
+    svg.save(OUT / f"grip_{name}.svg")
     print(f"wrote grip_{name}.svg", flush=True)
 
 

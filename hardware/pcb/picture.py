@@ -1,6 +1,8 @@
 """A picture of the finished board, drawn from its Gerber files: what the maker will see, not what was meant."""
 from __future__ import annotations
 
+from sim.versions import label
+
 from .bits import Point
 from .layout import Layout
 from .verify import Shape, read_drill, read_gerber
@@ -60,12 +62,14 @@ def svg(lay: Layout, files: dict[str, str]) -> str:
     front = [base, *_draw(layer("F_Cu"), COPPER, BOARD), *_draw(layer("F_Paste"), METAL, METAL),
              *_draw(layer("F_Silk"), INK, INK), *holes(HOLE)]
     back = [base, *_draw(layer("B_Cu"), COPPER, BOARD), *holes(HOLE)]
-    wide, m = 2 * w + GAP, 1.0
+    wide, m, line = 2 * w + GAP, 1.0, 2.6  # mm: two boards, the edge, and a line that says which design it is for
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SCALE * (wide + 2 * m):.0f}" '
-        f'height="{SCALE * (h + 2 * m):.0f}" '
-        f'viewBox="{-m} {-m} {wide + 2 * m} {h + 2 * m}">',
+        f'height="{SCALE * (h + 2 * m + line):.0f}" '
+        f'viewBox="{-m} {-m} {wide + 2 * m} {h + 2 * m + line}">',
         f"<title>{lay.board.title}: front, and back as seen after turning it over</title>",
-        f'<rect x="{-m}" y="{-m}" width="{wide + 2 * m}" height="{h + 2 * m}" fill="#ffffff"/>',
+        f'<rect x="{-m}" y="{-m}" width="{wide + 2 * m}" height="{h + 2 * m + line}" fill="#ffffff"/>',
+        f'<text x="0" y="{h + m + 1.2:.1f}" font-size="1.7" font-family="Helvetica,Arial,sans-serif" '
+        f'font-weight="bold">{label(f"{n}.svg") or ""} · not made yet</text>',
         f'<g transform="translate(0 {h}) scale(1 -1)">', *front, "</g>",
         f'<g transform="translate({wide} {h}) scale(-1 -1)">', *back, "</g>", "</svg>"]) + "\n"

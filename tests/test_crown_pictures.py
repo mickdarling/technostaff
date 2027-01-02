@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
-from cad import render_crown, render_crown_room, render_exploded, render_staff, render_tripod, tripod
+from cad import label, render_crown, render_crown_room, render_exploded, render_staff, render_tripod, tripod
 from sim import open_crown as oc
 from sim.staff import aim
 
@@ -22,7 +22,7 @@ RENDERS = ROOT / "cad/renders"
 def test_picture_is_whole_and_in_the_page(name, size):
     data = (RENDERS / f"{name}.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 200_000  # not an empty frame
-    assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == size
+    assert label.size(data) == size
     page = {"staff": "DRAWINGS", "g1-v1.3-H": "FREESTANDING_LEGS"}.get(name.split("_")[0], "OPEN_CROWN")
     assert f"renders/{name}.png" in (ROOT / f"docs/{page}.md").read_text()
 

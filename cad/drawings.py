@@ -11,6 +11,8 @@ import math
 from dataclasses import dataclass, field
 from html import escape
 
+from sim.versions import SHEETS
+
 from .kernel import Mesh, Solid, box
 from .parts import MATERIALS, Dim, Hole, Part, grams, solid, values
 from .views import VIEWS, DepthBuffer, View, bounds, section_loops, visible_lines
@@ -379,7 +381,9 @@ def _foot(paper: Paper, part: Part, mesh: Mesh, scale_name: str) -> None:
              ("Quantity", str(part.qty)), ("Weight each", f"{each:.0f} g" if each >= 10 else f"{each:.1f} g"),
              ("Overall", f"{size} mm"), ("Scale on A3", scale_name)]
     paper.text(split + 5, top + 10.5, part.title, size=6.0, anchor="start", weight="bold", halo=False)
-    paper.text(right - 5, top + 10.5, "Technostaff", size=3.6, fill=FAINT, anchor="end", halo=False)
+    design, fitted = SHEETS[part.name]
+    paper.text(right - 5, top + 10.5, f"Technostaff {design}", size=3.6, anchor="end", weight="bold", halo=False)
+    paper.text(right - 5, top + 16.5, fitted, size=2.8, fill=FAINT, anchor="end", halo=False)
     paper.text(split + 5, top + 16.5, f"cad/scad/{part.name}.scad", size=2.8, fill=FAINT, anchor="start",
                halo=False)
     for k, (name, value) in enumerate(cells):

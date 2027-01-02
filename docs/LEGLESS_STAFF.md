@@ -39,7 +39,7 @@ Contents: [1 Summary](#1-summary) · [2 Ferrule and dock](#2-the-ferrule-and-the
 
 ![The staff in its dock, the dock, and the ferrule from below](../cad/renders/legless.png)
 
-*G1 v0.9-D · Dock and ferrule render*
+*G1 v1.0 · In its dock. The dock and the ferrule are those of v0.9-D, the head and the tube are newer*
 
 **The ferrule** is one turned piece, flush with the shaft, held by three flush screws. A rubber ring takes the wear, like the tip of a walking stick. The charging contacts sit inside that ring, 6 mm clear of the floor. Undo the three screws and the battery slides out.
 

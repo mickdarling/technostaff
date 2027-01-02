@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
+from cad import label
 from cad import render_near_ground as picture
 from sim import near_ground as ng
 
@@ -17,7 +18,7 @@ REPORT = json.loads((ROOT / "docs/figures/near_ground.json").read_text())
 def test_picture_is_whole_and_in_the_page():
     data = (ROOT / "cad/renders/near_ground_projection.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 200_000  # not an empty frame
-    assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == picture.SIZE
+    assert label.size(data) == picture.SIZE
     assert "renders/near_ground_projection.png" in (ROOT / "docs/NEAR_GROUND.md").read_text()
 
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 556" width="1000" height="556" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Ribs round the neck of the open crown, and what they do for the projector</title><desc>Left, the crown from the side with ribs that sweep up into its posts. Right, the temperature round the projector in a 22 degree room for seven necks, against the projector&#x27;s limit of 35 degrees.</desc>
 <rect width="1000" height="530" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Plastic bakes the projector. Metal ribs bring it near its limit, and a quiet fan well below</text>
@@ -59,4 +59,7 @@
 <text x="678.0" y="419.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="600">16 ribs and the fan</text>
 <rect x="690.0" y="402.0" width="43.7" height="24.0" rx="2" fill="#257de0" stroke="none" stroke-width="1.0" opacity="1.0"/>
 <text x="739.7" y="419.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">28</text>
+<rect y="530" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="547" font-size="12" fill="#191919" font-weight="600">G1 v1.0 · four posts, necks compared</text>
+<text x="976" y="547" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

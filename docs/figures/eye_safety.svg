@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 456" width="860" height="456" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 482" width="860" height="482" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Exposure relative to the Class 2 limit</title><desc>The bare module exceeds the Class 2 limit close to the scanner; the filter clears it everywhere.</desc>
 <rect width="860" height="456" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">A fixed filter, not software, is what brings the beam inside Class 2</text>
@@ -36,4 +36,7 @@
 <text x="235.4" y="222.5" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">With OD 0.5 filter, 11 lm</text>
 <line x1="74.0" y1="184.3" x2="814.0" y2="184.3" stroke="#dc3c3d" stroke-width="1.5" stroke-opacity="1.0" stroke-dasharray="5 4"/>
 <text x="814.0" y="177.3" font-size="12" fill="#191919" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">Class 2 limit</text>
+<rect y="456" width="860" height="26" fill="#f1f1f1"/>
+<text x="24" y="473" font-size="12" fill="#191919" font-weight="600">G1 · every version, HD309 projector behind its OD 0.5 filter</text>
+<text x="836" y="473" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" width="1000" height="860" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 886" width="1000" height="886" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>A wall drawn as a window</title><desc>Three pictures of the same wall: from the left, from the right, and as a second person sees it. Below, a plan with sight lines, and the picture&#x27;s error while the viewer walks.</desc>
 <rect width="1000" height="860" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The wall becomes a window for the person being tracked, and only for them</text>
@@ -81,4 +81,7 @@
 <text x="590.0" y="723.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">2  Draw the hall from that point, through the wall&#x27;s four corners</text>
 <text x="590.0" y="742.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">3  Warp the drawing from the wall into each projector&#x27;s own pixels</text>
 <text x="590.0" y="761.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">4  Just before sending, shift it once more for the newest eye position</text>
+<rect y="860" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="877" font-size="12" fill="#191919" font-weight="600">G2 · three 4K projectors, one wall as a window</text>
+<text x="976" y="877" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

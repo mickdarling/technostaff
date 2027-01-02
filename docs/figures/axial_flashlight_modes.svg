@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 936" width="1000" height="936" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 962" width="1000" height="962" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>One crown, two ways out for the light</title><desc>Two sections through the crown to scale: with the mirror in the beam the light goes to the walls, with the mirror parked beside the beam it goes straight out of the top. Below: the deck from above, and the share of the light that gets out against the direction.</desc>
 <rect width="1000" height="936" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The mirror swings out of the beam, and the wall projector is a flashlight</text>
@@ -144,4 +144,7 @@
 <text x="509.8" y="817.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">this crown</text>
 <line x1="489.5" y1="839.6" x2="506.4" y2="839.6" stroke="#f47230" stroke-width="2.5" stroke-opacity="1.0"/>
 <text x="509.8" y="843.6" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">today&#x27;s open crown</text>
+<rect y="936" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="953" font-size="12" fill="#191919" font-weight="600">G1 v1.1 · four posts, open middle, mirror that swings aside</text>
+<text x="976" y="953" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

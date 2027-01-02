@@ -417,8 +417,8 @@ def test_optical_path_figure_is_the_committed_one(tmp_path):
     from sim.eyetap_figures import draw_optical_path
 
     committed = Path(__file__).resolve().parent.parent / "docs/figures/eyetap_optical_path.svg"
-    draw_optical_path(tmp_path / "again.svg")
-    assert drawing_difference((tmp_path / "again.svg").read_text(), committed.read_text()) is None
+    draw_optical_path(tmp_path / committed.name)
+    assert drawing_difference((tmp_path / committed.name).read_text(), committed.read_text()) is None
 
 
 def test_side_camera_model_agrees_with_a_ray_through_the_mirror():

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 743" width="1000" height="743" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 769" width="1000" height="769" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Light on the floor round the staff&#x27;s foot</title><desc>Two sections of the crown, today&#x27;s and one with a second mirror; the whole staff from the side with the light of both; and a chart of the floor that each mirror lights, by direction.</desc>
 <rect width="1000" height="743" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">A second mirror brings the picture from 1.24 m to 0.16 m from the staff</text>
@@ -117,4 +117,7 @@
 <line x1="634.0" y1="663.0" x2="634.0" y2="682.0" stroke="#191919" stroke-width="2.2" stroke-opacity="1.0"/>
 <line x1="168.0" y1="498.0" x2="168.0" y2="686.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
 <text x="568.0" y="722.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">distance from the middle of the staff, along the floor. The thin bars that the fins draw are left out</text>
+<rect y="743" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="760" font-size="12" fill="#191919" font-weight="600">G1 v1.0 · four posts, with and without a second mirror for the floor</text>
+<text x="976" y="760" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

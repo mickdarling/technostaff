@@ -141,6 +141,7 @@ jobs:
           tests/test_dynamixel.py tests/test_two_projectors.py
           tests/test_mapping.py tests/test_structured_light_live.py tests/test_demo_rig.py tests/test_living_room_demo.py
           tests/test_quickstart.py tests/test_graphics_card.py tests/test_picture.py tests/test_crown_grip.py
+          tests/test_versions.py
       - name: The four films, small and jerky
         run: pytest -q --durations=5 tests/test_video_showcase.py
 

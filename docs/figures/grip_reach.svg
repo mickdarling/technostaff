@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 686" width="1000" height="686" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Four hands on the grip, and what their thumbs reach</title><desc>Above: a small, two middle and a large right hand round the shaft, from above. The fingers&#x27; module, in orange, has to be turned by 18 to 74 degrees from straight ahead to lie under the fingertips. The thumb&#x27;s module, in blue, stays behind. Below: how far the thumb has to go to five controls and to the red stop button, as a share of its length. All four reach the stick and the keys. None reaches the stop button.</desc>
 <rect width="1000" height="660" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The larger the hand, the further round its fingertips lie</text>
@@ -155,4 +155,7 @@
 <text x="418.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">average man</text>
 <circle cx="554.0" cy="638.0" r="5.5" fill="#123e73" stroke="none" stroke-width="1.0" opacity="1.0"/>
 <text x="566.0" y="642.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">large</text>
+<rect y="660" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="677" font-size="12" fill="#191919" font-weight="600">G1 v1.3-L / H · grip B / C, reach of the fingers</text>
+<text x="976" y="677" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

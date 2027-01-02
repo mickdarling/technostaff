@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" width="1000" height="446" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>The anti-projection mask on a person</title><desc>Three rendered views from beside the staff: no mask, whole head dark, two eye keyholes dark.</desc>
 <rect width="1000" height="420" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The same person in the beam, three ways</text>
@@ -15,4 +15,7 @@
 <text x="666.0" y="364.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Anti-projection map: two keyholes</text>
 <text x="666.0" y="382.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">22 mm radius; the rest of the face stays lit</text>
 <text x="666.0" y="399.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">0.33% of the picture given up</text>
+<rect y="420" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="437" font-size="12" fill="#191919" font-weight="600">G1 v0.9 · closed head, mask for the eyes</text>
+<text x="976" y="437" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

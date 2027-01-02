@@ -8,10 +8,14 @@
 
 ## Which drawing am I looking at?
 
-Hardware numbers identify a drawing family independently of the software version. Put the number and variant on each new plate, render, video title and filename. A component study retains its own number when reused. The older render files remain intact.
+Hardware numbers identify a drawing family independently of the software version. Put the number and variant on each new plate, render, video title and filename. A component study retains its own number when reused.
+
+**It is printed on every one of them.** Figures and older plates have a line underneath, sheets have it in their title, and films have it on every frame. [`sim/versions.py`](../sim/versions.py) holds the list, and [a test](../tests/test_versions.py) fails if a picture is missing from it. Older plates keep their picture as it was. After drawing a plate, run `python3 -m cad.label`. Outlines for a laser cutter carry no words, since the laser would cut them.
 
 | ID | How to recognize it | Role |
 |---|---|---|
+| G1 v0.9 | Closed head that turns, with a window all round | The first head. Studies that hold for any of the three below |
+| [G1 v0.9-F](ARCHITECTURE.md) | Closed head, aluminium tube, five folding steel legs | The first staff |
 | [G1 v0.9-D](LEGLESS_STAFF.md) / [v0.9-R](THERMAL_RADIATOR.md) | Plain ferrule in a dock / single top radiator | Earlier alternatives |
 | [G1 v1.0](OPEN_CROWN.md) | Four posts on diagonals, solid deck | Reference for the [order sheets](BOM_AND_WEIGHTS.md), [overview](../cad/renders/overview.png) and [spine](THERMAL_SPINE.md) |
 | [G1 v1.1](AXIAL_FLASHLIGHT_MODE.md) | Four posts, open center, swinging mirror | Axial prototype study |
@@ -19,6 +23,10 @@ Hardware numbers identify a drawing family independently of the software version
 | **G1 v1.3-L** | Three posts, rear cable fin, touch pad, plain foot | Walking, tip planted between swings |
 | **G1 v1.3-H** | Same head, round screen, three spring-loaded legs | Supported, floor mock-up |
 | [G1 v1.4-H](TETHERED_HEAD.md) | Keyed release below grip and low USB-C payout | Detachable head on the tripod version |
+| G1 | No staff in the picture, only its light | True for every G1: the same projector and filter |
+| [G2](HOLODECK_HIRES.md) | Three 4K projectors | Study of a larger head, without a number yet |
+| [Demo](WEEKEND_DEMO_QUICKSTART.md) | Projectors from a shop on a stand or tripod | The program at work, no staff |
+| Early concept | Painted pictures, not from the CAD | Ideas from before the numbers |
 
 ## Steering and straight light
 

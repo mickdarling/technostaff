@@ -170,7 +170,7 @@ And from the studies of the turret, the legless staff and the window:
 - **Four sensors can share the projector's viewpoint, but not on a spinning mirror.** The view turns with the mirror. A strong pulsed laser could freeze it, but the camera would still see an eye only once a turn, five times a second and not 120. The mirror stays still, and a $15 photodiode in the light trap checks the beam.
 - **The staff cannot usefully balance itself.** A 5° lean and a small knock take about 10 kg of gyroscopes. A heavy rim on the mirror's spindle removes less than 0.002% of the sway; the same weight on a soft spring works far better.
 
-**G1 v0.9-D · Dock study**
+**G1 v1.0 · In its dock**
 
 ![The staff in its dock, the dock, and the ferrule from below](cad/renders/legless.png)
 
@@ -275,6 +275,7 @@ python3 cad/render_staff.py        # the whole staff in its dock, about 3 minute
 python3 cad/render_exploded.py     # the staff taken apart, about 4 minutes
 python3 cad/render_tripod.py       # the three legs of G1 v1.3-H, folded and open, about 3 minutes
 python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --share 0.4 for a small draft in half that
+python3 -m cad.label               # then print under each picture which design it shows, see docs/THREE_FIN.md
 ```
 
 | Module | What it does |
@@ -286,6 +287,7 @@ python3 cad/render_walkthrough.py  # about 12 minutes on an Apple M4 Max; --shar
 | `assembly.py`, `fasteners.py`, `checks.py` | Collisions, screwdriver access, and light traced through the finished head |
 | `crown_grip.py` | How much neck and hub give under the open crown's fins. Needs numpy; its results are kept |
 | `eyetap.py`, `turret.py` | Block shapes that test whether the EyeTap and turret parts fit the finished head |
+| `label.py` | The line under each picture that says which design it shows. Needs OpenCV 5 |
 | `weights.py` | Weight, balance, heat, runtime and cost for each build and material |
 | `render_walkthrough.py`, `render_spine.py`, `render_crown.py`, `render_crown_room.py`, `render_staff.py`, `render_exploded.py`, `render_tripod.py`, `studio.py` | The film and the pictures of spine, open crown and tripod, drawn in Blender from the same parts |
 

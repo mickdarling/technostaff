@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 496" width="980" height="496" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Thermal spine: what heat pipes and blades can do</title><desc>Left, watts one 8 mm heat pipe carries downward against the drop. Right, watts shed by a metre of blades with and without a fan, against the 355 watts of the second build.</desc>
 <rect width="980" height="470" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Heat pipes work upward only, and a metre of blades is a quarter of what Gen 2 needs</text>
@@ -67,4 +67,7 @@
 <rect x="640.0" y="326.0" width="156.6" height="12.0" rx="2" fill="#b6d5f8" stroke="none" stroke-width="1.0" opacity="1.0"/>
 <text x="801.6" y="336.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">216</text>
 <text x="76.0" y="446.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Room 22 °C. 48 °C is the limit for metal that is held, 60 °C for a touch of ten seconds.</text>
+<rect y="470" width="980" height="26" fill="#f1f1f1"/>
+<text x="24" y="487" font-size="12" fill="#191919" font-weight="600">G1 v1.0 and G2 · heat pipes and blades</text>
+<text x="956" y="487" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

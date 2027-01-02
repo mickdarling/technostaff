@@ -4,15 +4,20 @@ from __future__ import annotations
 
 import base64
 import math
+import re
 import struct
 import zlib
 from collections.abc import Sequence
 from html import escape
 from pathlib import Path
 
+from .versions import label
+
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e4e4e4", "#ffffff"
 BLUE, ORANGE, AQUA, CRITICAL = "#257de0", "#f47230", "#00b894", "#dc3c3d"
 FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+SIGN = 26  # pixels of the line under a figure that says which design it shows
+UNBUILT = "Drawn or calculated, not built"
 
 
 def png_bytes(width: int, height: int, pixels: Sequence[tuple[float, float, float]]) -> bytes:
@@ -32,6 +37,19 @@ def png_bytes(width: int, height: int, pixels: Sequence[tuple[float, float, floa
     header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
             + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
+
+
+def signed(svg: str, words: str) -> str:
+    """The same figure with one more line under it: which design is shown, and that nobody has built it."""
+    found = re.search(r'viewBox="0 0 (\d+) (\d+)" width="\1" height="\2"', svg)
+    assert found and svg.endswith("</svg>\n"), "not a figure of this writer"
+    w, h = int(found[1]), int(found[2])
+    svg = svg.replace(found[0], f'viewBox="0 0 {w} {h + SIGN}" width="{w}" height="{h + SIGN}"', 1)
+    return svg.removesuffix("</svg>\n") + "\n".join([
+        f'<rect y="{h}" width="{w}" height="{SIGN}" fill="#f1f1f1"/>',
+        f'<text x="24" y="{h + 17}" font-size="12" fill="{INK}" font-weight="600">{escape(words)}</text>',
+        f'<text x="{w - 24}" y="{h + 17}" font-size="12" fill="{MUTED}" text-anchor="end">{UNBUILT}</text>',
+        "</svg>"]) + "\n"
 
 
 class Svg:
@@ -87,7 +105,9 @@ class Svg:
         self.text(24, 52, subtitle, 12.5, MUTED)
 
     def save(self, path: Path) -> None:
-        path.write_text("\n".join([*self.parts, "</svg>"]) + "\n")
+        """Signed with its design, if ``sim.versions`` knows a file of this name."""
+        words, text = label(path.name), "\n".join([*self.parts, "</svg>"]) + "\n"
+        path.write_text(signed(text, words) if words else text, encoding="utf-8")
 
 
 class Axes:

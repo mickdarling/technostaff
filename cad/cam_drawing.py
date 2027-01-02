@@ -166,7 +166,7 @@ def _paint(path: Path, states: list[dict]) -> None:
     svg.text(484, 560, "room for the", 11.5, INK)
     svg.text(484, 574, "pan motor", 11.5, INK)
     svg.line(546, 572, 700 - 1.28 * 80, 655 - 1.28 * 31, INK, 0.8)
-    path.write_text("\n".join([*svg.parts, "</svg>"]) + "\n", encoding="utf-8")
+    svg.save(path)
 
 
 if __name__ == "__main__":

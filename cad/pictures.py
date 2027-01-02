@@ -6,6 +6,7 @@ from concurrent.futures import Executor
 from pathlib import Path
 
 from sim.figures import png_bytes
+from sim.versions import SHEETS
 
 from . import assembly as asm
 from .drawings import DIM, EDGE, FAINT, HEIGHT, INK, WIDTH, Paper, hatch, number
@@ -231,8 +232,8 @@ def arrangement(pool: Executor) -> str:
     paper.path([[(x_text - 6, y), (WIDTH - EDGE, y)]], width=0.3)
     paper.path([[(x_text - 6, y), (x_text - 6, HEIGHT - EDGE)]], width=0.3)
     paper.text(x_text, y + 9.5, "General arrangement", size=6, anchor="start", weight="bold", halo=False)
-    paper.text(x_text, y + 15.5, "Technostaff. cad/scad/assembly.scad", size=2.8, fill=FAINT, anchor="start",
-               halo=False)
+    paper.text(x_text, y + 15.5, f"Technostaff {' · '.join(SHEETS['assembly'])}", size=3.4, anchor="start",
+               weight="bold", halo=False)
     for k, (fill, name) in enumerate((("#dce5ef", "machined or cut"), ("#ececec", "3D printed"), ("#f6e6d2",
                                                                                                   "bought"))):
         paper.rect(x_text + 38 * k, y + 21, 5, 4, fill=fill, stroke=INK, width=0.15)
@@ -357,8 +358,8 @@ def spine_sheet(pool: Executor) -> str:
     paper.path([[(x_text - 6, top), (WIDTH - EDGE, top)]], width=0.3)
     paper.path([[(x_text - 6, top), (x_text - 6, HEIGHT - EDGE)]], width=0.3)
     paper.text(x_text, top + 9.5, "Thermal spine", size=6, anchor="start", weight="bold", halo=False)
-    paper.text(x_text, top + 15.5, "Technostaff. cad/scad/assembly.scad with spine = 1", size=2.8, fill=FAINT,
-               anchor="start", halo=False)
+    paper.text(x_text, top + 15.5, f"Technostaff {' · '.join(SHEETS['thermal_spine'])}", size=3.4, anchor="start",
+               weight="bold", halo=False)
     for n, (fill, name) in enumerate((("#4a4e55", "carbon"), ("#dce5ef", "aluminium"), ("#e2a878", "copper"))):
         paper.rect(x_text + 38 * n, top + 21, 5, 4, fill=fill, stroke=INK, width=0.15)
         paper.text(x_text + 38 * n + 7, top + 24.2, name, size=2.8, anchor="start", halo=False)

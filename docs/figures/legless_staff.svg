@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 546" width="1000" height="546" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>The staff without legs</title><desc>Three silhouettes with their centres of gravity, the weight of a balancing unit for three cases, and how the parked staff rings with 200 grams added as a flywheel or as a tuned damper.</desc>
 <rect width="1000" height="520" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Without legs the staff weighs 4.0 kg, not 6.9. It cannot balance itself at a weight anyone would carry</text>
@@ -94,4 +94,7 @@
 <text x="814.0" y="159.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">200 g flywheel, 3,600 rpm</text>
 <line x1="790.0" y1="174.0" x2="808.0" y2="174.0" stroke="#257de0" stroke-width="3" stroke-opacity="1.0"/>
 <text x="814.0" y="178.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke">200 g on a soft spring</text>
+<rect y="520" width="1000" height="26" fill="#f1f1f1"/>
+<text x="24" y="537" font-size="12" fill="#191919" font-weight="600">G1 v0.9-D · closed head, with and without legs</text>
+<text x="976" y="537" font-size="12" fill="#666666" text-anchor="end">Drawn or calculated, not built</text>
 </svg>

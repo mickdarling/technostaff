@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from cad import label
 from cad import render_walkthrough as film
 from sim import split_room
 from sim.parallax import Wall, off_axis, through
@@ -282,7 +283,7 @@ def test_the_film_is_small_enough_to_send(video):
 @pytest.mark.parametrize("name", film.STILLS)
 def test_the_stills(name):
     data = (RENDERS / f"{name}.png").read_bytes()
-    assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack_from(">II", data, 16) == film.SIZE
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and label.size(data) == film.SIZE
     assert len(data) > 300_000
 
 

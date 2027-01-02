@@ -111,7 +111,7 @@
 <path d="M286.00 249.00L412.00 249.00" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M286.00 249.00L286.00 289.00" fill="none" stroke="#191919" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="292.00" y="258.50" font-size="6" fill="#191919" text-anchor="start" font-weight="bold">Thermal spine</text>
-<text x="292.00" y="264.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">Technostaff. cad/scad/assembly.scad with spine = 1</text>
+<text x="292.00" y="264.50" font-size="3.4" fill="#191919" text-anchor="start" font-weight="bold">Technostaff G1 v1.0 · open crown, four posts, carbon tube</text>
 <rect x="292.00" y="270.00" width="5.00" height="4.00" fill="#4a4e55" stroke="#191919" stroke-width="0.15"/>
 <text x="299.00" y="273.20" font-size="2.8" fill="#191919" text-anchor="start" font-weight="normal">carbon</text>
 <rect x="330.00" y="270.00" width="5.00" height="4.00" fill="#dce5ef" stroke="#191919" stroke-width="0.15"/>

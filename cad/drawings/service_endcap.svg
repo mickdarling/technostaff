@@ -49,7 +49,8 @@
 <text x="13.00" y="251.00" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Fit that matters: Plug Ø46.6 +0/-0.2.</text>
 <text x="13.00" y="256.40" font-size="3.1" fill="#191919" text-anchor="start" font-weight="normal">Untoleranced sizes ±0.2. Break sharp edges.</text>
 <text x="245.00" y="253.50" font-size="6.0" fill="#191919" text-anchor="start" font-weight="bold">Service and charging cap</text>
-<text x="407.00" y="253.50" font-size="3.6" fill="#8a8f96" text-anchor="end" font-weight="normal">Technostaff</text>
+<text x="407.00" y="253.50" font-size="3.6" fill="#191919" text-anchor="end" font-weight="bold">Technostaff G1 v0.9-F</text>
+<text x="407.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="end" font-weight="normal">closed head, five folding legs</text>
 <text x="245.00" y="259.50" font-size="2.8" fill="#8a8f96" text-anchor="start" font-weight="normal">cad/scad/service_endcap.scad</text>
 <text x="245.00" y="268.00" font-size="2.5" fill="#8a8f96" text-anchor="start" font-weight="normal">Material</text>
 <text x="245.00" y="272.60" font-size="3.2" fill="#191919" text-anchor="start" font-weight="normal">ASA, matt black</text>
