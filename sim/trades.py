@@ -177,7 +177,8 @@ LOADS_W = {  # typical, playing content
     "beam-side camera (USB)": 0.5,
     "850 nm flood ring (pulsed)": 2.0,
     "pan + tilt gimbal drives": 2.0,
-    "time-of-flight ring (8, continuous)": 2.5,
+    "time-of-flight ring (8, continuous)": 2.5,  # at 3.3 V. Their boards' regulators are linear: from 5 V it is 4 W
+    "supply of the distance sensors": 0.3,  # what making that 3.3 V loses, on the ring board (#106)
     "safety MCU, relay coil, fan": 1.1,
 }
 

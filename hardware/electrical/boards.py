@@ -247,8 +247,17 @@ def _ring() -> Board:
     b.two("R1", "smd_passives", "4k7", "NODE_SDA", "3V3_NODE")
     b.two("R2", "smd_passives", "4k7", "NODE_SCL", "3V3_NODE")
     b.two("R3", "smd_passives", "10k", "TOF_RST", "3V3_NODE")
+    # The sensors' boards make their 3.3 V with a linear regulator. From 5 V that would burn a third of what they take,
+    # 1.5 W in the neck beside the projector (#106). So they get 3.3 V, and it has next to nothing left to burn.
+    b.add("U4", "buck_ring", "AP63203", "3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak",
+          FB="3V3_TOF", EN="5V_SYS", VIN="5V_SYS", GND="GND", SW="TOF_SW", BST="TOF_BST")
+    b.two("L2", "inductor_3u9", "3.9 uH", "TOF_SW", "3V3_TOF")
+    b.two("C4", "smd_passives", "10u 10V", "5V_SYS", "GND", "beside U4")
+    b.two("C5", "smd_passives", "22u 10V", "3V3_TOF", "GND")
+    b.two("C6", "smd_passives", "22u 10V", "3V3_TOF", "GND")
+    b.two("C7", "smd_passives", "100n", "TOF_BST", "TOF_SW")
     for k in range(8):
-        b.plug(f"J{8 + k}", "gh_hdr_4", f"DISTANCE {k}", f"5V_SYS GND TOF{k}_SDA TOF{k}_SCL")
+        b.plug(f"J{8 + k}", "gh_hdr_4", f"DISTANCE {k}", f"3V3_TOF GND TOF{k}_SDA TOF{k}_SCL")
     b.plug("J16", "gh_hdr_6", "MOTION", "3V3_NODE GND IMU_SCK IMU_MOSI IMU_MISO IMU_CS")
     b.plug("J17", "gh_hdr_4", "PAN DRIVER", "VMOT GND PAN_TX PAN_RX")
     b.add("U3", "ir_driver", "AL8860", "constant current; PWM pin is low, and the lamps dark, until the node drives it",
@@ -374,7 +383,7 @@ def _modules() -> list[Board]:
     unit("imu", "Motion sensor, ISM330DHCX", "imu", "camera core", "", VCC="3V3_NODE", GND="GND", SCK="IMU_SCK",
          MOSI="IMU_MOSI", MISO="IMU_MISO", CS="IMU_CS")
     for k in range(8):
-        unit(f"tof{k}", f"Distance sensor {k}", "tof", "pan housing", "", VIN="5V_SYS", GND="GND", SDA=f"TOF{k}_SDA",
+        unit(f"tof{k}", f"Distance sensor {k}", "tof", "pan housing", "", VIN="3V3_TOF", GND="GND", SDA=f"TOF{k}_SDA",
              SCL=f"TOF{k}_SCL")
     unit("lamps", "Four infrared lamps in series", "ir_flood", "camera ring", "", A="IR_P", K="IR_K")
     unit("photodiode_a", "Photodiode A, in the light trap", "photodiode", "filter holder", "", K="3V3_SAFE", A="PDK_A")

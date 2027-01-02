@@ -23,6 +23,7 @@ from sim import (
     turret_figures,
     volume_figures,
 )
+from sim.__main__ import main
 from sim.demo import rounded
 from tests.near import difference
 
@@ -199,6 +200,17 @@ def test_other_pages_quote_the_eyetap_study():
     assert "outshine the wall 20 times or more" in concept and clean > 20
     gaps = EYETAP["optics"]["geometry"]["disagreement_mm"]
     assert "agree to 0.1 mm from 0.5 to 5 m" in concept and max(gaps["0.5"], gaps["5"]) <= 0.1
+
+
+@pytest.mark.parametrize("study, name", [("spine", "spine"), ("thermal", "radiator"), ("volume", "volume")])
+def test_a_study_still_gives_the_numbers_that_are_stored(study, name, tmp_path, capsys):
+    """If this fails, run: python3 -m sim STUDY --out docs/figures
+
+    The pages are compared with the stored numbers. This compares those with the program, for the quick studies that no
+    other test rebuilds. Three slow ones, eyetap, foveated and holodeck, are only checked in parts."""
+    assert main([study, "--out", str(tmp_path)]) == 0 and capsys.readouterr().out
+    stored = json.loads((ROOT / f"docs/figures/{name}.json").read_text())
+    assert difference(json.loads((tmp_path / f"{name}.json").read_text()), stored) is None
 
 
 def test_committed_report_matches_the_code():

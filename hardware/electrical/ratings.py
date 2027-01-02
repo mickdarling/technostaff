@@ -72,7 +72,7 @@ LIMITS = {
     "nfet_40v": 40.0,
     "nfet_small": 30.0,
     "power_monitor": 26.0,  # INA3221, at any input
-    "buck_safe": 50.0, "buck_laser": 50.0, "regulator": 50.0,
+    "buck_safe": 50.0, "buck_laser": 50.0, "regulator": 50.0, "buck_ring": 35.0,
     "ir_driver": 42.0,
     "ir_flood": 42.0,  # four lamps in series, fed only through that driver
     "schottky_40": 40.0,
@@ -81,7 +81,7 @@ LIMITS = {
     "ldo_5v": 30.0,
 }
 # Resistors, wires, contacts and the clamps themselves: all far above these voltages, or made for them.
-TOUGH = {"mf_hdr_2", "mf_hdr_2x2", "mf_hdr_4", "gh_hdr_4", "gh_hdr_6", "ffc20_zif", "shunt_5m", "shunt_20m", "relay", "inductor_33u",
+TOUGH = {"mf_hdr_2", "mf_hdr_2x2", "mf_hdr_4", "gh_hdr_4", "gh_hdr_6", "ffc20_zif", "shunt_5m", "shunt_20m", "relay", "inductor_33u", "inductor_3u9",
          "zener_15", "led_smd", "board_itself", "smd_fuse_5a", "smd_fuse_3a", "smd_fuse_1a", "main_fuse", "key_switch",
          "dock_contacts", *CLAMPS}
 UNKNOWN = {"bms": "its maker gives no figure for spikes"}

@@ -161,6 +161,18 @@ def _through(start: str, blocked: set[str]) -> set[str]:
     return seen
 
 
+def test_the_distance_sensors_get_the_voltage_their_linear_regulator_does_not_have_to_burn():
+    """Pololu's board 3417 makes 3.3 V with a linear regulator. From 5 V it would burn a third of the power (#106)."""
+    feeds = {c.pins["VIN"] for b in boards.BOARDS.values() for c in b.components.values() if c.part == "tof"}
+    assert feeds == {"3V3_TOF"}
+    ring = boards.BOARDS["ring"].components
+    assert all(ring[f"J{8 + k}"].pins["1"] == "3V3_TOF" for k in range(8))
+    assert (ring["U4"].pins["VIN"], ring["U4"].pins["FB"]) == ("5V_SYS", "3V3_TOF")
+    amps = 0.1  # Pololu's typical figure for one board; 0.15 at its peak
+    assert 8 * amps * 3.3 == pytest.approx(power.LOADS_W[power.TOF], rel=0.1)
+    assert (8 + 7) * amps < 0.8 * 2.0  # with the seven at the foot (#104), what the AP63203 gives
+
+
 def test_the_laser_line_has_one_way_in_and_three_things_break_it():
     assert "LASER_V" in _through("VLAS_F", set())
     for part in ("U4", "K1", "K1b"):

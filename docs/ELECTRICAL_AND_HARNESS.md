@@ -1,6 +1,6 @@
 # Power, safety interlock and wiring
 
-**In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. If both have failed, the controller turns the whole staff off. The staff draws 27.6 W while it projects, so a charge lasts about 4.4 hours.
+**In short:** a 14.4 V, 144 Wh battery feeds everything through one 10 A fuse. The projector's supply passes two separate switches, on a board the computer cannot control. Any cut wire, a dead controller, the key or the stop button opens at least one of them. If both have failed, the controller turns the whole staff off. The staff draws 28.0 W while it projects, so a charge lasts about 4.4 hours.
 
 **Status: designed and checked by calculation. Nothing is built or measured.** Of the circuit boards only the small one of the [open crown](OPEN_CROWN.md) has been laid out, and the schematics have not been simulated or reviewed by an electrical engineer. Have someone who designs boards look at them before ordering.
 
@@ -12,7 +12,7 @@ This page covers Gen 1 with the [ferrule and dock](LEGLESS_STAFF.md) and the [th
 | [`laser_chain.svg`](../hardware/electrical/laser_chain.svg) | The way from the battery to the projector |
 | [`harness_map.svg`](../hardware/electrical/harness_map.svg) | Each cable against height |
 | Schematics: [interlock](../hardware/electrical/schematic_interlock.svg), [head](../hardware/electrical/schematic_head.svg), [ring](../hardware/electrical/schematic_ring.svg), [ferrule](../hardware/electrical/schematic_contact.svg), [dock](../hardware/electrical/schematic_dock_control.svg) | The five boards to order |
-| [`netlist.json`](../hardware/electrical/netlist.json) | 138 nets, every pin |
+| [`netlist.json`](../hardware/electrical/netlist.json) | 141 nets, every pin |
 | [`harness_cutlist.csv`](../hardware/electrical/harness_cutlist.csv) | Every wire: gauge, colour, length, plugs, strain relief |
 | [`laser_fault_matrix.csv`](../hardware/electrical/laser_fault_matrix.csv) | Each broken part against each way to stop |
 | [`pcb_spec.md`](../hardware/electrical/pcb_spec.md), [`pcb_bom.csv`](../hardware/electrical/pcb_bom.csv), [`pcb_pins.csv`](../hardware/electrical/pcb_pins.csv) | What a board maker and layout engineer need |
@@ -82,11 +82,11 @@ The Gen 1 staff has none. A [second, narrow projector](FOVEATED_PROJECTION.md) w
 |---|---|---|---|---|---|---|---|---|
 | Off, on the shelf | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0 | — |
 | Docked, key off, charging | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | −2 | −2 | — |
-| Idle, watching | 0.0 | 8.7 | 2.0 | 0.6 | 12.4 | 0.9 | 1.1 | 9.9 |
+| Idle, watching | 0.0 | 9.0 | 2.0 | 0.6 | 12.7 | 0.9 | 1.1 | 9.6 |
 | Bench rig | 5.5 | 5.7 | 2.0 | 1.1 | 15.8 | 1.1 | 1.4 | bench supply |
-| Gen 1, active sweep | 5.5 | 14.6 | 4.0 | 1.1 | 27.6 | 1.9 | 2.4 | 4.4 |
-| Worst minute | 6.5 | 21.3 | 8.0 | 1.1 | 40.2 | 2.8 | 3.5 | — |
-| Fault, latched off | 0.0 | 10.1 | 2.4 | 0.6 | 14.3 | 1.0 | 1.2 | 8.5 |
+| Gen 1, active sweep | 5.5 | 14.9 | 4.0 | 1.1 | 28.0 | 1.9 | 2.4 | 4.4 |
+| Worst minute | 6.5 | 23.3 | 8.0 | 1.1 | 42.4 | 2.9 | 3.6 | — |
+| Fault, latched off | 0.0 | 10.4 | 2.4 | 0.6 | 14.7 | 1.0 | 1.3 | 8.3 |
 
 Watts at each rail, from the project's [load list](ARCHITECTURE.md#56-power). The battery column adds conversion losses. Hours use 85% of the charge.
 
@@ -196,7 +196,7 @@ The head swings ±200°. Three flat ribbons wind up between the pan bearings, 80
 |---|---|
 | Interlock and distribution board | Fuses, master switch, safety controller, both laser switches |
 | Head interface board | Projector's 5 V, photodiode comparators, plugs for the head |
-| Ring interface board | Distance and motion sensors, infrared lamps, plugs for the camera ring |
+| Ring interface board | Distance and motion sensors and the 3.3 V of the first, infrared lamps, plugs for the camera ring |
 | Ferrule contact board | Three gold rings and the diode behind them |
 | Dock control board | Decides whether the dock's pins may be live |
 

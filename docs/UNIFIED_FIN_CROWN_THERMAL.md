@@ -31,13 +31,15 @@ Everything runs at once: projector, tracking, both motors.
 | Where | W | Share |
 |---|---|---|
 | Shaft: computer, accelerator, losses of the supplies | 12.0 | 43% |
-| **Neck: projector and distance sensors** | 8.6 | 31% |
-| Camera collar | 3.6 | 13% |
+| **Neck: projector and distance sensors** | 8.6 | 30% |
+| Camera collar | 3.9 | 14% |
 | Hub under the deck: two motors, one camera | 2.5 | 9% |
 | Foot: interlock, relay, fan | 1.1 | 4% |
-| All of it | 27.7 | 100% |
+| All of it | 28.1 | 100% |
 
 **A third of it is made in the neck,** in a space the size of a jam jar. In the closed head the projector stands in a wide shell with moving air. In the open crown its room is closed on all sides, because nothing but light through the dark glass may get out.
+
+**The distance sensors get 3.3 V, not 5** ([#106](https://github.com/mickdarling/technostaff/issues/106)). Their boards bring the voltage down with a linear regulator, which burns what is left over. From 5 V the eight would make 4.0 W here instead of 2.5, and stand 17 K hotter without the fan. A small switching supply on the ring board feeds them, and loses 0.3 W in the collar.
 
 ## 2. The neck
 
@@ -206,5 +208,5 @@ Nothing like that is drawn. On such a day the program can slow the computer, or 
 
 1. **Before the neck is ordered:** the projector on its cradle, in the open, for two hours. Tape one thermocouple to its metal. It shows what the metal does without any neck.
 2. Ask Ultimems which temperature the 35 °C is, and how warm the metal may get. [A letter is ready to send](../procurement/ORDERING_PLAYBOOK.md#a-letter-to-the-projectors-maker). The neck need not wait for the answer.
-3. With the neck: one thermocouple on the metal, one in the air beside it, one outside on the wall, one on a distance sensor's board. Lid on, white picture, two hours, in still air. Run projector and fan from a bench supply, because the staff's own program would dim the picture. **Calculated, with the fan: the air 7 K above the room, the metal 15 K. With the fan unplugged: 15 K and 18 K.** If the fan gains less than half of that, look for a short cut of the air, then try the faster fan. Note the current with a black, a grey and a white picture too: that closes the gap in the table of section 2.
+3. With the neck: one thermocouple on the metal, one in the air beside it, one outside on the wall, one on a distance sensor's board. Note the current into that sensor too: about 100 mA at 3.3 V. Lid on, white picture, two hours, in still air. Run projector and fan from a bench supply, because the staff's own program would dim the picture. **Calculated, with the fan: the air 7 K above the room, the metal 15 K. With the fan unplugged: 15 K and 18 K.** If the fan gains less than half of that, look for a short cut of the air, then try the faster fan. Note the current with a black, a grey and a white picture too: that closes the gap in the table of section 2.
 4. Then the same with everything running and the shaft warm.

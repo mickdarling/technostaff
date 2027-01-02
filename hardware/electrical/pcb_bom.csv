@@ -84,11 +84,15 @@ ring,1,J4,SAFETY,gh_hdr_10,JST,SM10B-GHS-TB(LF)(SN),
 ring,1,J5,COMPUTER,gh_hdr_10,JST,SM10B-GHS-TB(LF)(SN),
 ring,1,J6,BEAM CAMERA,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
 ring,1,J7,RING 5V,mf_hdr_2,Molex,43650-0200,
-ring,1,C1,22u 10V,smd_passives,any,see pcb_bom.csv,
+ring,3,C1 C5 C6,22u 10V,smd_passives,any,see pcb_bom.csv,
 ring,1,U1,XIAO RP2040,ring_node,Seeed Studio,XIAO RP2040 (102010428),1597-102010428-ND
 ring,1,U2,TCA9548A,i2c_mux,Texas Instruments,TCA9548APWR,C130026
 ring,2,R1 R2,4k7,smd_passives,any,see pcb_bom.csv,
 ring,2,R3 R5,10k,smd_passives,any,see pcb_bom.csv,
+ring,1,U4,AP63203,buck_ring,Diodes Inc,AP63203WU-7,C780769
+ring,1,L2,3.9 uH,inductor_3u9,Sunlord,SWPA4030S3R9MT,C96899
+ring,1,C4,10u 10V,smd_passives,any,see pcb_bom.csv,
+ring,2,C7 C3,100n,smd_passives,any,see pcb_bom.csv,
 ring,1,J8,DISTANCE 0,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
 ring,1,J9,DISTANCE 1,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
 ring,1,J10,DISTANCE 2,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
@@ -105,7 +109,6 @@ ring,1,L1,33 uH,inductor_33u,Bourns,SRN6045TA-330M,
 ring,1,D1,SS14,schottky_40,onsemi,SS14,
 ring,1,J18,LAMPS,gh_hdr_4,JST,SM04B-GHS-TB(LF)(SN),
 ring,1,C2,10u 35V,smd_passives,any,see pcb_bom.csv,
-ring,1,C3,100n,smd_passives,any,see pcb_bom.csv,
 ring,1,D2,USBLC6-2,esd_usb,STMicroelectronics,USBLC6-2SC6,C7519
 contact,1,D1,SMBJ18A,tvs_batt,Littelfuse,SMBJ18A,C151256
 contact,1,U1,LM74700,ideal_diode,Texas Instruments,LM74700QDBVRQ1,C2941042

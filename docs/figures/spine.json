@@ -94,7 +94,7 @@
   "gen1_loop": {
     "over_the_blades_K": 0.52,
     "pump_W": 3.2,
-    "runtime_lost": 0.1127
+    "runtime_lost": 0.1115
   },
   "pipes": {
     "Ordinary 8 mm pipe": {

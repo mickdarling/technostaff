@@ -13,8 +13,10 @@ from runtime.mock import MockStaff
 from runtime.thermal_power import LIMITS, PowerManager
 from sim import airflow, neck_air, thermal
 from sim import thermal_fin_crown as heat
+from sim.__main__ import main
 from sim.thermal_fin_crown_figures import TABLES
 from sim.trades import LOADS_W
+from tests.near import difference
 
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = json.loads((ROOT / "docs/figures/crown_heat.json").read_text(encoding="utf-8"))
@@ -22,6 +24,15 @@ PAGE = (ROOT / "docs/UNIFIED_FIN_CROWN_THERMAL.md").read_text(encoding="utf-8")
 NECK_G = json.loads((ROOT / "cad/manifest.json").read_text(encoding="utf-8"))["crown_neck"]["mass_g"]
 PLAIN = re.sub(r"[*`]", "", PAGE)
 LIGHT, VENT = SAVED["light"], json.loads((ROOT / "cad/neck_vent.json").read_text(encoding="utf-8"))["vent"]
+
+
+def test_command_rebuilds_the_committed_figure_and_numbers(tmp_path, capsys):
+    """If this fails, run: python3 -m sim crownheat --out docs/figures
+
+    The page is compared with the stored numbers, so those must be the program's own. For an hour they were not, when
+    the distance sensors got a supply (#106), and nothing noticed."""
+    assert main(["crownheat", "--out", str(tmp_path)]) == 0 and capsys.readouterr().out
+    assert difference(json.loads((tmp_path / "crown_heat.json").read_text(encoding="utf-8")), SAVED) is None
 
 
 # --- the model --------------------------------------------------------------------------------------------------

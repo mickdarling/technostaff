@@ -23,7 +23,7 @@ WIRE = {16: (0.0132, 3.0, 19.0), 20: (0.0333, 1.8, 7.5), 22: (0.0530, 1.6, 5.0),
 RIBBON_OHM_PER_M = 1.15  # one conductor of a 0.5 mm ribbon, 0.3 x 0.05 mm of copper
 RIBBON_STOCK_MM = 800  # sold in fixed lengths; it cannot be cut
 COLOURS = {"GND": "black", "PACK_F": "red", "VPACK_S": "red", "CELL_4": "red", "CELL_0": "black", "VSYS_F": "red", "VMOT": "yellow",
-           "LASER_V": "violet", "L5V": "violet", "5V_SYS": "orange", "3V3_SAFE": "orange", "5V_SAFE": "orange",
+           "LASER_V": "violet", "L5V": "violet", "5V_SYS": "orange", "3V3_SAFE": "orange", "5V_SAFE": "orange", "3V3_TOF": "orange",
            "ARM_5V": "brown", "LASER_ON_N": "violet"}
 SPARE_COLOURS = ("white", "blue", "green", "grey", "white/blue", "white/green", "white/brown", "white/red")
 
@@ -210,7 +210,7 @@ CABLES: list[Cable] = [
           _w("3V3_SAFE FILTER_LED FILTER_OK GND", 28), 60, group="head", strain="glue in the filter holder's groove"),
     # --- camera ring ---
     *[Cable(f"W{32 + k}", f"Distance sensor {k}", E(f"ring.J{8 + k}", "gh", "ring"), E(f"tof{k}.X1", "solder", "tof"),
-            _w(f"5V_SYS GND TOF{k}_SDA TOF{k}_SCL", 28), 60, group="ring", strain="through the pan housing floor")
+            _w(f"3V3_TOF GND TOF{k}_SDA TOF{k}_SCL", 28), 60, group="ring", strain="through the pan housing floor")
       for k in range(8)],
     Cable("W40", "Motion sensor", E("ring.J16", "gh", "ring"), E("imu.X1", "solder", "imu"),
           _w("3V3_NODE GND IMU_SCK IMU_MOSI IMU_MISO IMU_CS", 28), 40, group="ring", strain="tie to the camera core"),

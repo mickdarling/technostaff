@@ -6,9 +6,9 @@ Each line below is an issue on GitHub with the problem, the reason and what coun
 
 | Milestone | Issues | Opens when |
 |---|---:|---|
-| [1 Solved](#1-solved) | 37 | — |
+| [1 Solved](#1-solved) | 38 | — |
 | [2 Bench gates](#2-bench-gates) | 24 | Mick orders wave 1 |
-| [3 Design work left](#3-design-work-left) | 23 | Now |
+| [3 Design work left](#3-design-work-left) | 24 | Now |
 | [4 Buying and rules](#4-buying-and-rules) | 3 | Before the order it concerns |
 | [5 Gen 2](#5-gen-2) | 5 | Gen 1 has passed stage 4 |
 | [6 Living-room demo](#6-living-room-demo) | 11 | Now; the first four want the small cart |
@@ -78,6 +78,7 @@ These can be closed once the commits are on `main` at GitHub.
 | [#99](https://github.com/mickdarling/technostaff/issues/99) | Two CAD tests failed on GitHub | A drawing's mark and a parts list had not followed the new neck and the new head. GitHub is green again since `4c701a1` |
 | [#102](https://github.com/mickdarling/technostaff/issues/102) | In the film of the living room, the light went through whoever stood in it | They throw a shadow now, and see it themselves. At the worst it takes 38% of the picture. While they look into the lens, no light meets their eyes |
 | [#103](https://github.com/mickdarling/technostaff/issues/103) | A click on a film in the README offered a download | It now leads to [a page where the films play](https://mickdarling.github.io/technostaff/), which GitHub makes after every push. It waits for one switch in the repository's settings: Pages, with GitHub Actions as its source |
+| [#106](https://github.com/mickdarling/technostaff/issues/106) | The distance sensors would have drawn 4 W, not 2.5 | Their boards burn what is over 3.3 V, and they were fed 5. The ring board now makes 3.3 V for them. For the bench: the current into one of them |
 
 ## 2 Bench gates
 
@@ -151,6 +152,7 @@ Nobody has to buy anything for these.
 | [#100](https://github.com/mickdarling/technostaff/issues/100) | The hood of #89's camera is too high for the two crowns that shine straight up | Their mirror runs into it on the way to its parked place. 6 mm lower would do. It does not hold up the first build |
 | [#101](https://github.com/mickdarling/technostaff/issues/101) | No sensor looks at the floor beside the staff | The floor mirrors of #88 and #97 would put light there. [Seven more distance sensors on the tube, 70 cm up](NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot), tipped down, see every crawling child and cat within 60 cm, by calculation, and the ring node's program reads them. The band fits on the staff. Open: the other parts (#104), and a black cat in daylight on the bench (L9). It does not hold up the first build |
 | [#105](https://github.com/mickdarling/technostaff/issues/105) | Three Blender plates of the crown failed a blind reading | Their faults are fixed. Two are still misread by somebody who has not read the page, and stay out of the photo album: on the corner plate a fin's shadow falls on the corner, and on the floor plate the light runs behind a rib |
+| [#107](https://github.com/mickdarling/technostaff/issues/107) | The ring board's parts cover 87% of its front | Its back is kept clear for a motor driver that the open crown has elsewhere. Use the back, or fewer plugs, before anybody lays it out |
 | [#104](https://github.com/mickdarling/technostaff/issues/104) | The floor watch of #101 has no parts yet | The printed band for the seven sensors has a model that fits (`cad/foot_band.py`). Open: a second channel switch on the ring board, and seven cables down the tube. Only with a floor mirror |
 | [#36](https://github.com/mickdarling/technostaff/issues/36) | Five boards need a layout, Gerbers and an independent review | Schematics and parts lists only. The crown's small board has [its files](../hardware/electrical/pcb_spec.md#the-crown-boards-files), made with tools that can do the others too. It needs a review as well |
 | [#40](https://github.com/mickdarling/technostaff/issues/40) | Nobody has seen the page in a browser | Tested through HTTP and a stand-in for the page's own code only |

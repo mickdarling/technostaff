@@ -351,35 +351,41 @@ ring,U2,TCA9548A,SC4,TOF4_SCL,all eight sensors have the same address
 ring,U2,TCA9548A,SC5,TOF5_SCL,all eight sensors have the same address
 ring,U2,TCA9548A,SC6,TOF6_SCL,all eight sensors have the same address
 ring,U2,TCA9548A,SC7,TOF7_SCL,all eight sensors have the same address
-ring,J8,DISTANCE 0,1,5V_SYS,
+ring,U4,AP63203,FB,3V3_TOF,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,U4,AP63203,EN,5V_SYS,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,U4,AP63203,VIN,5V_SYS,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,U4,AP63203,GND,GND,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,U4,AP63203,SW,TOF_SW,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,U4,AP63203,BST,TOF_BST,"3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+ring,J8,DISTANCE 0,1,3V3_TOF,
 ring,J8,DISTANCE 0,2,GND,
 ring,J8,DISTANCE 0,3,TOF0_SDA,
 ring,J8,DISTANCE 0,4,TOF0_SCL,
-ring,J9,DISTANCE 1,1,5V_SYS,
+ring,J9,DISTANCE 1,1,3V3_TOF,
 ring,J9,DISTANCE 1,2,GND,
 ring,J9,DISTANCE 1,3,TOF1_SDA,
 ring,J9,DISTANCE 1,4,TOF1_SCL,
-ring,J10,DISTANCE 2,1,5V_SYS,
+ring,J10,DISTANCE 2,1,3V3_TOF,
 ring,J10,DISTANCE 2,2,GND,
 ring,J10,DISTANCE 2,3,TOF2_SDA,
 ring,J10,DISTANCE 2,4,TOF2_SCL,
-ring,J11,DISTANCE 3,1,5V_SYS,
+ring,J11,DISTANCE 3,1,3V3_TOF,
 ring,J11,DISTANCE 3,2,GND,
 ring,J11,DISTANCE 3,3,TOF3_SDA,
 ring,J11,DISTANCE 3,4,TOF3_SCL,
-ring,J12,DISTANCE 4,1,5V_SYS,
+ring,J12,DISTANCE 4,1,3V3_TOF,
 ring,J12,DISTANCE 4,2,GND,
 ring,J12,DISTANCE 4,3,TOF4_SDA,
 ring,J12,DISTANCE 4,4,TOF4_SCL,
-ring,J13,DISTANCE 5,1,5V_SYS,
+ring,J13,DISTANCE 5,1,3V3_TOF,
 ring,J13,DISTANCE 5,2,GND,
 ring,J13,DISTANCE 5,3,TOF5_SDA,
 ring,J13,DISTANCE 5,4,TOF5_SCL,
-ring,J14,DISTANCE 6,1,5V_SYS,
+ring,J14,DISTANCE 6,1,3V3_TOF,
 ring,J14,DISTANCE 6,2,GND,
 ring,J14,DISTANCE 6,3,TOF6_SDA,
 ring,J14,DISTANCE 6,4,TOF6_SCL,
-ring,J15,DISTANCE 7,1,5V_SYS,
+ring,J15,DISTANCE 7,1,3V3_TOF,
 ring,J15,DISTANCE 7,2,GND,
 ring,J15,DISTANCE 7,3,TOF7_SDA,
 ring,J15,DISTANCE 7,4,TOF7_SCL,

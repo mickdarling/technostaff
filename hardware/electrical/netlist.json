@@ -1419,11 +1419,65 @@
       "2": "3V3_NODE"
      }
     },
+    "U4": {
+     "part": "buck_ring",
+     "value": "AP63203",
+     "pins": {
+      "FB": "3V3_TOF",
+      "EN": "5V_SYS",
+      "VIN": "5V_SYS",
+      "GND": "GND",
+      "SW": "TOF_SW",
+      "BST": "TOF_BST"
+     },
+     "why": "3.3 V for the distance sensors. 2 A: eight take 0.8, and 1.2 at their peak"
+    },
+    "L2": {
+     "part": "inductor_3u9",
+     "value": "3.9 uH",
+     "pins": {
+      "1": "TOF_SW",
+      "2": "3V3_TOF"
+     }
+    },
+    "C4": {
+     "part": "smd_passives",
+     "value": "10u 10V",
+     "pins": {
+      "1": "5V_SYS",
+      "2": "GND"
+     },
+     "why": "beside U4"
+    },
+    "C5": {
+     "part": "smd_passives",
+     "value": "22u 10V",
+     "pins": {
+      "1": "3V3_TOF",
+      "2": "GND"
+     }
+    },
+    "C6": {
+     "part": "smd_passives",
+     "value": "22u 10V",
+     "pins": {
+      "1": "3V3_TOF",
+      "2": "GND"
+     }
+    },
+    "C7": {
+     "part": "smd_passives",
+     "value": "100n",
+     "pins": {
+      "1": "TOF_BST",
+      "2": "TOF_SW"
+     }
+    },
     "J8": {
      "part": "gh_hdr_4",
      "value": "DISTANCE 0",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF0_SDA",
       "4": "TOF0_SCL"
@@ -1433,7 +1487,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 1",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF1_SDA",
       "4": "TOF1_SCL"
@@ -1443,7 +1497,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 2",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF2_SDA",
       "4": "TOF2_SCL"
@@ -1453,7 +1507,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 3",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF3_SDA",
       "4": "TOF3_SCL"
@@ -1463,7 +1517,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 4",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF4_SDA",
       "4": "TOF4_SCL"
@@ -1473,7 +1527,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 5",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF5_SDA",
       "4": "TOF5_SCL"
@@ -1483,7 +1537,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 6",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF6_SDA",
       "4": "TOF6_SCL"
@@ -1493,7 +1547,7 @@
      "part": "gh_hdr_4",
      "value": "DISTANCE 7",
      "pins": {
-      "1": "5V_SYS",
+      "1": "3V3_TOF",
       "2": "GND",
       "3": "TOF7_SDA",
       "4": "TOF7_SCL"
@@ -2306,7 +2360,7 @@
      "part": "tof",
      "value": "Distance sensor 0",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF0_SDA",
       "SCL": "TOF0_SCL"
@@ -2328,7 +2382,7 @@
      "part": "tof",
      "value": "Distance sensor 1",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF1_SDA",
       "SCL": "TOF1_SCL"
@@ -2350,7 +2404,7 @@
      "part": "tof",
      "value": "Distance sensor 2",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF2_SDA",
       "SCL": "TOF2_SCL"
@@ -2372,7 +2426,7 @@
      "part": "tof",
      "value": "Distance sensor 3",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF3_SDA",
       "SCL": "TOF3_SCL"
@@ -2394,7 +2448,7 @@
      "part": "tof",
      "value": "Distance sensor 4",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF4_SDA",
       "SCL": "TOF4_SCL"
@@ -2416,7 +2470,7 @@
      "part": "tof",
      "value": "Distance sensor 5",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF5_SDA",
       "SCL": "TOF5_SCL"
@@ -2438,7 +2492,7 @@
      "part": "tof",
      "value": "Distance sensor 6",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF6_SDA",
       "SCL": "TOF6_SCL"
@@ -2460,7 +2514,7 @@
      "part": "tof",
      "value": "Distance sensor 7",
      "pins": {
-      "VIN": "5V_SYS",
+      "VIN": "3V3_TOF",
       "GND": "GND",
       "SDA": "TOF7_SDA",
       "SCL": "TOF7_SCL"
@@ -2703,6 +2757,28 @@
    "cover.X1.COM",
    "filter_eye.X1.C"
   ],
+  "3V3_TOF": [
+   "ring.U4.FB",
+   "ring.L2.2",
+   "ring.C5.1",
+   "ring.C6.1",
+   "ring.J8.1",
+   "ring.J9.1",
+   "ring.J10.1",
+   "ring.J11.1",
+   "ring.J12.1",
+   "ring.J13.1",
+   "ring.J14.1",
+   "ring.J15.1",
+   "tof0.X1.VIN",
+   "tof1.X1.VIN",
+   "tof2.X1.VIN",
+   "tof3.X1.VIN",
+   "tof4.X1.VIN",
+   "tof5.X1.VIN",
+   "tof6.X1.VIN",
+   "tof7.X1.VIN"
+  ],
   "5V_SAFE": [
    "interlock.U3.VOUT",
    "interlock.C4.1",
@@ -2718,28 +2794,15 @@
    "ring.J7.1",
    "ring.C1.1",
    "ring.U1.5V",
-   "ring.J8.1",
-   "ring.J9.1",
-   "ring.J10.1",
-   "ring.J11.1",
-   "ring.J12.1",
-   "ring.J13.1",
-   "ring.J14.1",
-   "ring.J15.1",
+   "ring.U4.EN",
+   "ring.U4.VIN",
+   "ring.C4.1",
    "ring.D2.VBUS",
    "sys_buck.X1.VOUT",
    "computer.X1.5V",
    "computer.X1.FAN_P",
    "fan.X1.P",
-   "beam_camera.X1.VBUS",
-   "tof0.X1.VIN",
-   "tof1.X1.VIN",
-   "tof2.X1.VIN",
-   "tof3.X1.VIN",
-   "tof4.X1.VIN",
-   "tof5.X1.VIN",
-   "tof6.X1.VIN",
-   "tof7.X1.VIN"
+   "beam_camera.X1.VBUS"
   ],
   "ARM_5V": [
    "interlock.R11.1",
@@ -3022,6 +3085,10 @@
    "ring.U2.A0",
    "ring.U2.A1",
    "ring.U2.A2",
+   "ring.U4.GND",
+   "ring.C4.2",
+   "ring.C5.2",
+   "ring.C6.2",
    "ring.J8.2",
    "ring.J9.2",
    "ring.J10.2",
@@ -3730,10 +3797,19 @@
    "ring.U2.SDA",
    "ring.R1.1"
   ],
+  "ring/TOF_BST": [
+   "ring.U4.BST",
+   "ring.C7.1"
+  ],
   "ring/TOF_RST": [
    "ring.U1.D1",
    "ring.U2.RESET",
    "ring.R3.1"
+  ],
+  "ring/TOF_SW": [
+   "ring.U4.SW",
+   "ring.L2.1",
+   "ring.C7.2"
   ]
  },
  "touch_when_docked": [
@@ -4159,7 +4235,7 @@
    "to": "tof0.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF0_SDA",
     "TOF0_SCL"
@@ -4171,7 +4247,7 @@
    "to": "tof1.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF1_SDA",
     "TOF1_SCL"
@@ -4183,7 +4259,7 @@
    "to": "tof2.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF2_SDA",
     "TOF2_SCL"
@@ -4195,7 +4271,7 @@
    "to": "tof3.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF3_SDA",
     "TOF3_SCL"
@@ -4207,7 +4283,7 @@
    "to": "tof4.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF4_SDA",
     "TOF4_SCL"
@@ -4219,7 +4295,7 @@
    "to": "tof5.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF5_SDA",
     "TOF5_SCL"
@@ -4231,7 +4307,7 @@
    "to": "tof6.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF6_SDA",
     "TOF6_SCL"
@@ -4243,7 +4319,7 @@
    "to": "tof7.X1",
    "length_mm": 150,
    "nets": [
-    "5V_SYS",
+    "3V3_TOF",
     "GND",
     "TOF7_SDA",
     "TOF7_SCL"
@@ -4372,14 +4448,14 @@
   },
   {
    "state": "Idle, watching",
-   "5V_SYS": 8.7,
+   "5V_SYS": 9.0,
    "L5V": 0.0,
    "5V_SAFE": 0.61,
    "VMOT": 2.0,
-   "battery_w": 12.4,
-   "a_nominal": 0.86,
-   "a_low_battery": 1.07,
-   "hours": 9.9,
+   "battery_w": 12.7,
+   "a_nominal": 0.88,
+   "a_low_battery": 1.1,
+   "hours": 9.6,
    "note": "key on run: no laser supply can exist"
   },
   {
@@ -4396,38 +4472,38 @@
   },
   {
    "state": "Gen 1, active sweep",
-   "5V_SYS": 14.6,
+   "5V_SYS": 14.9,
    "L5V": 5.5,
    "5V_SAFE": 1.1,
    "VMOT": 4.0,
-   "battery_w": 27.6,
-   "a_nominal": 1.92,
-   "a_low_battery": 2.38,
+   "battery_w": 28.0,
+   "a_nominal": 1.94,
+   "a_low_battery": 2.41,
    "hours": 4.4,
    "note": "everything on, laser drawing"
   },
   {
    "state": "Worst minute",
-   "5V_SYS": 21.3,
+   "5V_SYS": 23.28,
    "L5V": 6.5,
    "5V_SAFE": 1.1,
    "VMOT": 8.0,
-   "battery_w": 40.2,
-   "a_nominal": 2.79,
-   "a_low_battery": 3.46,
-   "hours": 3.0,
+   "battery_w": 42.4,
+   "a_nominal": 2.94,
+   "a_low_battery": 3.65,
+   "hours": 2.9,
    "note": "every load at its peak together; used to size wire and fuses"
   },
   {
    "state": "Fault, latched off",
-   "5V_SYS": 10.1,
+   "5V_SYS": 10.4,
    "L5V": 0.0,
    "5V_SAFE": 0.61,
    "VMOT": 2.4,
-   "battery_w": 14.3,
-   "a_nominal": 1.0,
-   "a_low_battery": 1.24,
-   "hours": 8.5,
+   "battery_w": 14.7,
+   "a_nominal": 1.02,
+   "a_low_battery": 1.26,
+   "hours": 8.3,
    "note": "laser supply open in two places; the computer keeps logging"
   }
  ]

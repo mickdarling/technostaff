@@ -35,6 +35,7 @@ Order five of each, which is the usual minimum, with the surface-mount parts fit
 - `CAM_DP` and `CAM_DM`: 90 Ω pair, matched within 2 mm. On a two-layer board the ground beside the tracks sets it, not the one on the back: 0.3 mm wide, 0.2 mm apart and 0.25 mm from the ground copper make about 97 Ω.
 - Leave the back of the head and ring boards clear for a motor driver, 41 × 30 mm, on 1 mm foam and two ties.
 - Photodiode loads (`PDK_A`, `PDK_B`): under 10 mm of track, away from the switching supply.
+- Ring board: `U4` with `C4`, `L2`, `C5`, `C6` and `C7` in one tight group, `TOF_SW` as short as it goes, and no sensor signal beneath it. It switches 1.1 million times a second.
 - Conformal coating on the interlock and ferrule boards, not on the rings or plugs.
 - Print the board name, version, and pin 1 of every plug. Print "RIBBON S" and "RIBBON W" beside their sockets, with a violet and a yellow block.
 

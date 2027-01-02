@@ -255,14 +255,14 @@
     },
     "mechanics": {
       "stability_3_feet_0.20m": {
-        "mass_kg": 6.933,
-        "cg_m": 0.5643,
+        "mass_kg": 6.934,
+        "cg_m": 0.5644,
         "tip_angle_deg": 10.05,
-        "push_to_tip_N": 4.534
+        "push_to_tip_N": 4.535
       },
       "stability_5_feet_0.28m": {
-        "mass_kg": 6.933,
-        "cg_m": 0.5643,
+        "mass_kg": 6.934,
+        "cg_m": 0.5644,
         "tip_angle_deg": 21.87,
         "push_to_tip_N": 10.27
       },
@@ -288,11 +288,12 @@
         "850 nm flood ring (pulsed)": 2.0,
         "pan + tilt gimbal drives": 2.0,
         "time-of-flight ring (8, continuous)": 2.5,
+        "supply of the distance sensors": 0.3,
         "safety MCU, relay coil, fan": 1.1
       },
-      "total_W": 25.2,
-      "runtime_h_8_cells": 4.371,
-      "runtime_h_12_cells": 6.557
+      "total_W": 25.5,
+      "runtime_h_8_cells": 4.32,
+      "runtime_h_12_cells": 6.48
     },
     "latency_ms": {
       "exposure (global shutter)": 4.0,

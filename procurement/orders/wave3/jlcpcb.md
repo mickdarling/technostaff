@@ -2,7 +2,7 @@
 
 **Nothing on this sheet has been ordered.** Electronics, battery, dock and harness. After the bench rig has passed stage 0.
 
-- To order: **$657.96** for 43 lines. Shipping, duty and tax are not in these sums.
+- To order: **$659.94** for 45 lines. Shipping, duty and tax are not in these sums.
 - Weight of the staff's own parts on this sheet: 305 g, without packing.
 - Slowest line: 2-3 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
@@ -45,15 +45,17 @@
 | 31 | `i2c_mux` | 8-channel I2C switch TSSOP-24 | Texas Instruments | [TCA9548APWR / C130026](https://www.lcsc.com/product-detail/C130026.html) | JLCPCB | 1 | 1 | 2 | 0.43 | 0.86 | 3 | 2-3 weeks | — | Same part at DigiKey | — |
 | 32 | `ir_driver` | Buck LED driver with PWM/CTRL pin, TSOT-25 | Diodes Inc | [AL8860WT-7 / C125330](https://www.lcsc.com/product-detail/C125330.html) | JLCPCB | 1 | 1 | 2 | 0.25 | 0.50 | 3 | 2-3 weeks | — | Diodes AL8861WT-7 (C581338) | — |
 | 33 | `inductor_33u` | Inductor, 33 uH, 1.5 A, 6 mm | Bourns | SRN6045TA-330M | JLCPCB | 1 | 1 | 2 | 0.45 ᵉ | 0.90 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 34 | `esd_4` | 4-channel ESD array for 3.3 V signals | Texas Instruments | [TPD4E05U06DQAR / C138714](https://www.lcsc.com/product-image/C138714.html) | JLCPCB | 2 | 2 | 4 | 0.07 | 0.28 | 3 | 2-3 weeks | — | TI TPD4E1U06DBVR (SOT-23-6, easier to rework), DigiKey | — |
-| 35 | `esd_usb` | USB 2.0 ESD array SOT-23-6 | STMicroelectronics | [USBLC6-2SC6 / C7519](https://www.lcsc.com/product-image/C7519.html) | JLCPCB | 2 | 2 | 4 | 0.13 | 0.52 | 3 | 2-3 weeks | — | Same part at DigiKey | — |
-| 36 | `ntc_smd` | Thermistor, 10 k, 0603 | Murata | NCP18XH103F03RB | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 37 | `led_smd` | LED, green, 0603 | any | 0603 green | JLCPCB | 2 | 2 | 4 | 0.02 ᵉ | 0.08 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 38 | `smd_passives` | Resistors and capacitors, 0603 to 1210, values in pcb_bom.csv | any | see pcb_bom.csv | JLCPCB | 81 | 81 | 162 | 0.03 ᵉ | 4.86 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 39 | `ffc20_zif` | Ribbon socket, 20 ways, 0.5 mm, bottom contacts | Hirose | FH12-20S-0.5SH(55) | JLCPCB | 4 | 4 | 8 | 0.60 ᵉ | 4.80 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
-| 40 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 24 | 24 | 48 | 0.30 ᵉ | 14.40 | 3 | 2-3 weeks | — | DigiKey | — |
-| 41 | `gh_hdr_6` | Socket, JST GH, 6 ways, side entry | JST | SM06B-GHS-TB(LF)(SN) | JLCPCB | 2 | 2 | 4 | 0.45 ᵉ | 1.80 | 3 | 2-3 weeks | — | LCSC (JST) | — |
-| 42 | `gh_hdr_10` | Socket, JST GH, 10 ways, side entry | JST | SM10B-GHS-TB(LF)(SN) | JLCPCB | 3 | 3 | 6 | 0.70 ᵉ | 4.20 | 3 | 2-3 weeks | — | DigiKey BM10B-GHS-TBT | — |
-| 43 | `pcb_crown` | Crown board, 38 x 26, 2 layers, five bare, two of them with all parts fitted | made to order | [pcb_spec.md](../../../hardware/electrical/pcb_spec.md) | JLCPCB | 1 | 1 | 1 × 2 | 70.00 ᵉ | 70.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | PCBWay, or solder the nine parts by hand | Parts: hardware/electrical/crown_pcb_bom.csv. In one order with the three boards of wave 3 |
+| 34 | `buck_ring` | Step-down regulator, 3.3 V, 2 A, TSOT-26, for the distance sensors | Diodes Inc | [AP63203WU-7 / C780769](https://www.lcsc.com/product-detail/C780769.html) | JLCPCB | 1 | 1 | 2 | 0.72 ᵉ | 1.44 | 3 | 2-3 weeks | — | Same part at DigiKey | Search results show $0.33 to $0.72 for one; the higher is taken |
+| 35 | `inductor_3u9` | Inductor, 3.9 uH, 3 A, 4 mm | Sunlord | SWPA4030S3R9MT / C96899 | JLCPCB | 1 | 1 | 2 | 0.15 ᵉ | 0.30 | 3 | 2-3 weeks | — | Any part with the same case and ratings | Before ordering: see in its data sheet that it saturates above 2.5 A |
+| 36 | `esd_4` | 4-channel ESD array for 3.3 V signals | Texas Instruments | [TPD4E05U06DQAR / C138714](https://www.lcsc.com/product-image/C138714.html) | JLCPCB | 2 | 2 | 4 | 0.07 | 0.28 | 3 | 2-3 weeks | — | TI TPD4E1U06DBVR (SOT-23-6, easier to rework), DigiKey | — |
+| 37 | `esd_usb` | USB 2.0 ESD array SOT-23-6 | STMicroelectronics | [USBLC6-2SC6 / C7519](https://www.lcsc.com/product-image/C7519.html) | JLCPCB | 2 | 2 | 4 | 0.13 | 0.52 | 3 | 2-3 weeks | — | Same part at DigiKey | — |
+| 38 | `ntc_smd` | Thermistor, 10 k, 0603 | Murata | NCP18XH103F03RB | JLCPCB | 1 | 1 | 2 | 0.10 ᵉ | 0.20 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 39 | `led_smd` | LED, green, 0603 | any | 0603 green | JLCPCB | 2 | 2 | 4 | 0.02 ᵉ | 0.08 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 40 | `smd_passives` | Resistors and capacitors, 0603 to 1210, values in pcb_bom.csv | any | see pcb_bom.csv | JLCPCB | 85 | 85 | 170 | 0.03 ᵉ | 5.10 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 41 | `ffc20_zif` | Ribbon socket, 20 ways, 0.5 mm, bottom contacts | Hirose | FH12-20S-0.5SH(55) | JLCPCB | 4 | 4 | 8 | 0.60 ᵉ | 4.80 | 3 | 2-3 weeks | — | Any part with the same case and ratings | — |
+| 42 | `gh_hdr_4` | Socket, JST GH, 4 ways, side entry | JST | SM04B-GHS-TB(LF)(SN) | JLCPCB | 24 | 24 | 48 | 0.30 ᵉ | 14.40 | 3 | 2-3 weeks | — | DigiKey | — |
+| 43 | `gh_hdr_6` | Socket, JST GH, 6 ways, side entry | JST | SM06B-GHS-TB(LF)(SN) | JLCPCB | 2 | 2 | 4 | 0.45 ᵉ | 1.80 | 3 | 2-3 weeks | — | LCSC (JST) | — |
+| 44 | `gh_hdr_10` | Socket, JST GH, 10 ways, side entry | JST | SM10B-GHS-TB(LF)(SN) | JLCPCB | 3 | 3 | 6 | 0.70 ᵉ | 4.20 | 3 | 2-3 weeks | — | DigiKey BM10B-GHS-TBT | — |
+| 45 | `pcb_crown` | Crown board, 38 x 26, 2 layers, five bare, two of them with all parts fitted | made to order | [pcb_spec.md](../../../hardware/electrical/pcb_spec.md) | JLCPCB | 1 | 1 | 1 × 2 | 70.00 ᵉ | 70.00 | 3 | 2-3 weeks | Ships from China: duty of 20 to 40% may be added, see the playbook | PCBWay, or solder the nine parts by hand | Parts: hardware/electrical/crown_pcb_bom.csv. In one order with the three boards of wave 3 |
 
 ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](jlcpcb.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

@@ -93,12 +93,12 @@ The base weighs 7.6 kg. It is round, so it tips at the same angle in every direc
 <!-- table: legless -->
 | Build | Staff, kg | CG, m | CG below the grip, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | With dock, kg | Tips past | Push at 1.5 m, N | Parts, $ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Lightweight Handheld**, on legs | 4.28 | 0.84 | 0.37 | 8 | 2.2 | — | 15° | 6.3 | 4,029 |
-| legless, with the dock | 3.46 | 1.04 | 0.17 | 3 | 1.1 | 11.6 | 23° | 10.4 | 4,148 + 315 |
-| **Balanced Everyday**, on legs | 6.93 | 0.56 | 0.64 | 22 | 5.5 | — | 22° | 10.3 | 4,095 |
-| legless, with the dock | 4.04 | 0.95 | 0.26 | 5 | 1.4 | 12.2 | 22° | 10.9 | 4,159 + 315 |
-| **Heavy-Duty Long-Runtime**, on legs | 8.40 | 0.52 | 0.69 | 28 | 6.8 | — | 24° | 12.4 | 4,332 |
-| legless, with the dock | 4.78 | 0.89 | 0.32 | 8 | 1.7 | 13.0 | 22° | 11.5 | 4,333 + 315 |
+| **Lightweight Handheld**, on legs | 4.28 | 0.84 | 0.37 | 8 | 2.2 | — | 15° | 6.3 | 4,030 |
+| legless, with the dock | 3.46 | 1.04 | 0.17 | 3 | 1.1 | 11.6 | 23° | 10.4 | 4,149 + 315 |
+| **Balanced Everyday**, on legs | 6.93 | 0.56 | 0.64 | 22 | 5.5 | — | 22° | 10.3 | 4,096 |
+| legless, with the dock | 4.04 | 0.95 | 0.26 | 5 | 1.4 | 12.2 | 22° | 10.9 | 4,160 + 315 |
+| **Heavy-Duty Long-Runtime**, on legs | 8.40 | 0.52 | 0.69 | 28 | 6.8 | — | 24° | 12.4 | 4,333 |
+| legless, with the dock | 4.78 | 0.89 | 0.32 | 8 | 1.7 | 13.0 | 22° | 11.5 | 4,334 + 315 |
 <!-- end -->
 
 The three builds still differ in shaft, battery and runtime. Without ballast, the Heavy build weighs 4.8 kg, less than the Balanced one did on its legs. It becomes a staff to carry.

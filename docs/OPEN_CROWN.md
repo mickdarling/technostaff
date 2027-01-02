@@ -232,8 +232,8 @@ Thirteen new parts, a fan and a small circuit board take the place of eleven. Pr
 <!-- table: crown -->
 | Head | Above the camera ring, g | Staff, kg | CG, m | Wrist torque at 30°, N·m | Swing inertia, kg·m² | Parts, $ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Open crown**, nothing on its deck | 1,532 | 4.60 | 0.99 | 5 | 1.55 | 5,777 |
-| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,536 |
+| **Open crown**, nothing on its deck | 1,532 | 4.60 | 0.99 | 5 | 1.55 | 5,778 |
+| Closed head that turns | 1,287 | 4.36 | 0.95 | 6 | 1.46 | 5,537 |
 <!-- end -->
 
 <!-- table: crown parts -->

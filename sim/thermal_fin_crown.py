@@ -52,7 +52,7 @@ AT_ITS_PEAK = 6.5  # W: the projector with a white picture, as in hardware/elect
 LOWER_W = RANGE + LOST * PROJECTOR  # below the ledge: the distance sensors, and the supply that feeds the projector
 PLACES = {  # where each load stands in the staff with the open crown
     "shaft": ("compute module (CM5)", "neural accelerator (Hailo-8)"),
-    "collar": ("camera ring (4x OV9281 + hub)", "850 nm flood ring (pulsed)"),
+    "collar": ("camera ring (4x OV9281 + hub)", "850 nm flood ring (pulsed)", "supply of the distance sensors"),
     "neck": ("projector (HD309 + HDMI board)", "time-of-flight ring (8, continuous)"),
     "hub": ("pan + tilt gimbal drives", "beam-side camera (USB)"),
     "foot": ("safety MCU, relay coil, fan",),

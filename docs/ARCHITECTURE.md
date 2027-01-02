@@ -28,7 +28,7 @@ The staff is buildable with parts on sale today, for roughly **$2,800** as a ben
 | Second camera | On the crown's deck | Above the mirror it sees the whole picture. Inside, beside a fixed projector, it would lose half of it |
 | Room camera | Ring of four wide global-shutter cameras, 230 mm below the mirror | Provides the baseline that depth needs, and an unblocked 360° view |
 | Face protection | Passive filter first, hardware cut-off second, camera blanking third | Cameras are not safety-rated parts |
-| Power | 8 × 21700 cells low in the shaft | 144 Wh, about 4.4 hours |
+| Power | 8 × 21700 cells low in the shaft | 144 Wh, about 4.3 hours |
 
 **Where the concept has to change**
 
@@ -394,10 +394,11 @@ So the printed shroud is the starting point if the 35 °C limit means air. If it
 | Infrared flood | 2.0 |
 | Pan and tilt drives | 2.0 |
 | Eight time-of-flight sensors, always on | 2.5 |
+| Their own 3.3 V supply, what it loses | 0.3 |
 | Safety board, relay coil, fan | 1.1 |
-| **Total** | **25.2** |
+| **Total** | **25.5** |
 
-Eight cells hold 144 Wh, for **4.4 hours** after 85% usable depth and 90% conversion. Twelve give 6.6 hours. [Molicel P50B](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery) cells are 5 Ah, 71 g and $10 each. Their 50 A rating is far beyond need; a cheaper 5 Ah cell works too.
+Eight cells hold 144 Wh, for **4.3 hours** after 85% usable depth and 90% conversion. Twelve give 6.5 hours. [Molicel P50B](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery) cells are 5 Ah, 71 g and $10 each. Their 50 A rating is far beyond need; a cheaper 5 Ah cell works too.
 
 LiFePO₄ is the calmer chemistry, but it holds roughly half the energy for the same volume. At under 2 A of total draw, a protected Li-ion pack with a fuse at the first cell, insulated ends and a rigid sleeve is a reasonable choice. Use a finished pack from a battery builder if spot-welding is unfamiliar. Never charge it inside the staff unattended.
 
@@ -632,7 +633,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [CDW](../procurement/orders/wave2/cdw.md) | 1 | 10 |
 | [US Plastic](../procurement/orders/wave2/us-plastic.md) | 1 | 6 |
 | [Waveshare](../procurement/orders/wave2/waveshare.md) | 1 | 6 |
-| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 43 | 658 |
+| [JLCPCB](../procurement/orders/wave3/jlcpcb.md) | 45 | 660 |
 | [RobotShop](../procurement/orders/wave3/robotshop.md) | 1 | 309 |
 | [Pololu](../procurement/orders/wave3/pololu.md) | 4 | 306 |
 | [Commonlands](../procurement/orders/wave3/commonlands.md) | 1 | 236 |
@@ -650,7 +651,7 @@ Builds the Balanced staff without legs, on the carbon shaft with heat pipes, and
 | [Data Alliance](../procurement/orders/wave3/data-alliance.md) | 1 | 10 |
 | [Adafruit](../procurement/orders/wave3/adafruit.md) | 1 | 6 |
 | [IMR Batteries](../procurement/orders/wave3/imr-batteries.md) | 1 | 1 |
-| **Total** |  | **5,760** |
+| **Total** |  | **5,762** |
 | **With 20% contingency** |  | **6,910** |
 <!-- end -->
 

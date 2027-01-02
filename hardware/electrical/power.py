@@ -31,23 +31,24 @@ SUPPLIES = {"5V_SYS": (0.90, 5.5, 5.0), "L5V": (0.90, 3.0, 5.0), "5V_SAFE": (0.8
 RAIL = {"projector (HD309 + HDMI board)": "L5V", "compute module (CM5)": "5V_SYS", "neural accelerator (Hailo-8)": "5V_SYS",
         "camera ring (4x OV9281 + hub)": "5V_SYS", "beam-side camera (USB)": "5V_SYS", "850 nm flood ring (pulsed)": "VMOT",
         "pan + tilt gimbal drives": "VMOT", "time-of-flight ring (8, continuous)": "5V_SYS",
+        "supply of the distance sensors": "5V_SYS",
         "safety MCU, relay coil, fan": "5V_SAFE"}
-CM5, HAILO, RING, BEAM, IR, DRIVES, TOF, SAFE, PROJ = (
+CM5, HAILO, RING, BEAM, IR, DRIVES, TOF, TOF_LOSS, SAFE, PROJ = (
     "compute module (CM5)", "neural accelerator (Hailo-8)", "camera ring (4x OV9281 + hub)", "beam-side camera (USB)",
     "850 nm flood ring (pulsed)", "pan + tilt gimbal drives", "time-of-flight ring (8, continuous)",
-    "safety MCU, relay coil, fan", "projector (HD309 + HDMI board)")
+    "supply of the distance sensors", "safety MCU, relay coil, fan", "projector (HD309 + HDMI board)")
 
 # State -> share of each load, 1 being the figure in sim.trades.
 STATES = {
     "Off, on the shelf": ({}, "key off; only the protection board's own trickle"),
     "Docked, key off, charging": ({}, "the charger feeds the pack; every rail is off"),
-    "Idle, watching": ({CM5: 0.5, HAILO: 0.2, RING: 1, BEAM: 1, IR: 0.5, DRIVES: 0.5, TOF: 1, SAFE: 0.55},
+    "Idle, watching": ({CM5: 0.5, HAILO: 0.2, RING: 1, BEAM: 1, IR: 0.5, DRIVES: 0.5, TOF: 1, TOF_LOSS: 1, SAFE: 0.55},
                        "key on run: no laser supply can exist"),
     "Bench rig": ({PROJ: 1, CM5: 0.7, BEAM: 1, DRIVES: 1, TOF: 0.125, SAFE: 1}, "from a bench supply, no ring cameras"),
     "Gen 1, active sweep": ({k: 1 for k in LOADS_W}, "everything on, laser drawing"),
-    "Worst minute": ({PROJ: 6.5 / 5.5, CM5: 1.7, HAILO: 1.6, RING: 1, BEAM: 1, IR: 1, DRIVES: 3, TOF: 1, SAFE: 1},
+    "Worst minute": ({PROJ: 6.5 / 5.5, CM5: 1.7, HAILO: 1.6, RING: 1, BEAM: 1, IR: 1, DRIVES: 3, TOF: 1.6, TOF_LOSS: 1.6, SAFE: 1},
                      "every load at its peak together; used to size wire and fuses"),
-    "Fault, latched off": ({CM5: 0.7, HAILO: 0.2, RING: 1, BEAM: 1, IR: 1, DRIVES: 0.2, TOF: 1, SAFE: 0.55},
+    "Fault, latched off": ({CM5: 0.7, HAILO: 0.2, RING: 1, BEAM: 1, IR: 1, DRIVES: 0.2, TOF: 1, TOF_LOSS: 1, SAFE: 0.55},
                            "laser supply open in two places; the computer keeps logging"),
 }
 
