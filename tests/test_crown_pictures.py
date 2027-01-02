@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cad import assembly as asm
-from cad import render_crown, render_crown_room, render_exploded, render_staff
+from cad import render_crown, render_crown_room, render_exploded, render_staff, render_tripod, tripod
 from sim import open_crown as oc
 from sim.staff import aim
 
@@ -17,12 +17,13 @@ RENDERS = ROOT / "cad/renders"
 
 @pytest.mark.parametrize("name, size", [("open_crown", render_crown.SIZE), ("staff_studio", render_staff.SIZE),
                                         ("staff_exploded", render_exploded.SIZE),
+                                        ("g1-v1.3-H_tripod", render_tripod.SIZE),
                                         *((n, render_crown_room.SIZE) for n in render_crown_room.VIEWS)])
 def test_picture_is_whole_and_in_the_page(name, size):
     data = (RENDERS / f"{name}.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 200_000  # not an empty frame
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == size
-    page = "DRAWINGS" if name.startswith("staff_") else "OPEN_CROWN"
+    page = {"staff": "DRAWINGS", "g1-v1.3-H": "FREESTANDING_LEGS"}.get(name.split("_")[0], "OPEN_CROWN")
     assert f"renders/{name}.png" in (ROOT / f"docs/{page}.md").read_text()
 
 
@@ -55,6 +56,14 @@ def test_the_blades_side_and_the_crown_s_side_do_not_touch():
     near = [(a, b) for a in low for b in high if all(a.lo[k] < b.hi[k] and b.lo[k] < a.hi[k] for k in range(3))]
     assert all(asm.overlap(a, b) < asm.TOUCH_MM3 for a, b in near)
     assert max(s.hi[2] for s in low) < asm.dims()["ring_z"]
+
+
+def test_the_tripod_s_picture_shows_all_its_parts_and_says_what_it_is():
+    assert set(tripod.ITEMS) - set(render_tripod.LEGS) == {"springs", "cords"}  # both are inside the legs
+    drawn = [(item, opened) for _, item, opened in render_tripod.jobs()]
+    assert len(set(drawn)) == len(drawn) == 2 * len(render_tripod.LEGS + render_tripod.STAFF)
+    said = [words for words, *_ in render_tripod.WORDS]
+    assert render_tripod.OUT.stem.startswith("g1-v1.3-H") and "G1 v1.3-H" in said and "Design study, not built" in said
 
 
 def test_the_exploded_view_moves_every_part_once():

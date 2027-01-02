@@ -11,6 +11,10 @@
 
 *G1 v1.3-H · Tripod · cut and drawn from the CAD*
 
+[![The lower metre of the staff twice: with its blue legs folded up against the shaft, and with three legs spread on the floor under an orange pedal](../cad/renders/g1-v1.3-H_tripod.png)](../cad/renders/g1-v1.3-H_tripod.png)
+
+*G1 v1.3-H · Tripod, folded and open · a computer picture of the CAD parts, not a photograph. Blue: legs, with the springs inside them. Orange: the sleeve with its pedal. Green: the toe plate that lets go. The third folded leg is behind the shaft. A hand holds the folded staff, or its dock.*
+
 [CAD](../cad/scad/tripod_parts.scad) · [Parts as files](../cad/tripod) · [Forces](../sim/tripod.py) · [Tests of the fit](../tests/test_cad_tripod.py) and [of the forces](../tests/test_tripod.py)
 
 ## What is calculated, and what only a real one can show
@@ -102,6 +106,5 @@ About $440 by estimate, and $295 of it for the collar and the three forks, which
 - **Play.** Because the staff rises 10 mm for each millimetre of the sleeve, half a millimetre of play in the catch lets it sink by 5 mm.
 - **The cord** bends over a 3 mm pin at every use. How long it lasts is not known. When it breaks, a folded leg falls open. Look at it before every walk.
 - **Locking when folded.** Only the springs hold the legs to the shaft. A hard knock can make them lift off for a moment.
-- **A photograph** with Blender waits for a quiet night (#93).
 
 > **Status:** the drawing and the parts come from `python3 -m cad.tripod`, the forces from `sim/tripod.py`, and the comparison of three, four and five legs from `python3 -m sim legs`.
