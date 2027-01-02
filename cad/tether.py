@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from sim import legs
+from sim import tripod as stand
 
 from . import assembly, three_fin, weights
 from .scad import Program
@@ -19,8 +20,8 @@ SPLIT = 1.071
 HALF = 0.022
 EXIT = 0.400
 GRAVITY = 9.81
-# Freeze the January 2 spring-tripod estimate while the leg tooling evolves.
-TRIPOD_KG, OPEN_CG = 0.655, 0.114
+# The tripod as it is drawn, with its legs open.
+TRIPOD_KG, OPEN_CG = stand.CHOSEN.all_kg, stand.CHOSEN.centre[1]
 
 
 def joint() -> dict:

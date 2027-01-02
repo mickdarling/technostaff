@@ -5,6 +5,7 @@ from xml.etree import ElementTree
 import pytest
 
 from cad import tether as t
+from cad import three_fin
 from cad.tether_drawing import FIG
 
 
@@ -22,7 +23,7 @@ def test_split_keeps_controls_and_optics_together():
     assert {"projector", "grip C", "stop_button", "imu", "ring_cameras", "crown_neck", "beam_camera"} <= upper.keys()
     assert not ({"cell", "cm5", "key_switch", "thermal_spine_collar", "spine_blade", "heat_pipes"} & upper.keys())
     assert all(z >= t.SPLIT for m, z in upper.values())
-    assert t.mass_case(0, 0, 0)["assembled_kg"] == pytest.approx(5.403)
+    assert t.mass_case(0, 0, 0)["assembled_kg"] == pytest.approx(three_fin.loads()["H"]["kg"], abs=0.001)
 
 
 def test_cable_weight_moves_between_hand_and_base():
@@ -72,3 +73,10 @@ def test_release_path_and_saved_results():
     assert len(drawing.findall(".//{http://www.w3.org/2000/svg}image")) == 3
     for key in ("hand_kg", "base_kg"):
         assert f'{data["nominal"][key]:.2f}' in text
+    page = (t.ROOT / "docs/TETHERED_HEAD.md").read_text()
+    row = "| {} | {:.2f} kg | {:.2f} kg | {:.2f} kg |"
+    for name, key in (("In hand", "hand_kg"), ("On tripod", "base_kg"), ("Assembled", "assembled_kg")):
+        assert row.format(name, *(data[case][key] + 1e-9 for case in ("low", "nominal", "high"))) in page
+    for value in (f'{data["nominal"]["reference_kg"]:.2f} kg', f'{data["tip_N"][str(t.SPLIT)]["0"]:.1f} N',
+                  f'{data["tip_N"][str(t.EXIT)]["0"]:.1f} N', f'{data["tip_N"][str(t.EXIT)]["45"]:.1f} N'):
+        assert f"**{value}**" in page, value

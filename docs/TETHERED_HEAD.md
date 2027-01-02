@@ -8,7 +8,7 @@
 
 ## A lighter lift, still top-heavy
 
-The original [v1.3-H](THREE_FIN.md) estimate of **5.17 kg** included 423 g for the tripod. The January 2 spring mechanism study puts the legs at 655 g. This revision uses that provisional mass and a deployed leg center 114 mm above the tip. That gives **5.40 kg** before the release hardware. The proposed coupling, adapters, cable and payout pack bring the assembled estimate to **5.98 kg**. Detached, roughly **2.55 kg** travels in the hand. That saves about half the weight of lifting the original heavy staff. Walking still favors a planted tip.
+[v1.3-H](THREE_FIN.md) weighs **5.47 kg** before the release hardware. That includes the [tripod as drawn in CAD](FREESTANDING_LEGS.md), 721 g with its center 110 mm above the tip when the legs are open. The proposed coupling, adapters, cable and payout pack bring the assembled estimate to **6.05 kg**. Detached, roughly **2.55 kg** travels in the hand. That saves about half the weight of lifting the original heavy staff. Walking still favors a planted tip.
 
 | Design allowance | Low | Working estimate | High |
 |---|---:|---:|---:|
@@ -16,12 +16,12 @@ The original [v1.3-H](THREE_FIN.md) estimate of **5.17 kg** included 423 g for t
 | Base hardware, including payout and release | 200 g | 300 g | 450 g |
 | Cable mass and share borne by hand | 80 g × 25% | 100 g × 50% | 160 g × 75% |
 | In hand | 2.44 kg | 2.55 kg | 2.74 kg |
-| On tripod | 3.34 kg | 3.43 kg | 3.57 kg |
-| Assembled | 5.78 kg | 5.98 kg | 6.31 kg |
+| On tripod | 3.41 kg | 3.50 kg | 3.64 kg |
+| Assembled | 5.85 kg | 6.05 kg | 6.38 kg |
 
 The hand carries about 25 N at rest. The balance point sits **278 mm toward the crown from the hook**. Tilting the axis 15° creates about 1.8 N·m of gravitational moment there. Horizontal, it reaches 7.0 N·m. Keep the grip upright and steer with the existing mirror where possible. Compare two-handed support with a forearm rest on a cold dummy before committing to the grip. Keep the fingers free, the stop accessible and the cable clear of both hands.
 
-The upper section accounts for 2.324 kg before additions. The model splits the carbon tube by length, assigns 35% of the harness, half the fasteners, half the switch saddles, half the camera link and two thirds of the circuit boards to the hand. It retains the old wiring allowance until the new harness is weighed. The [v1.3 results](figures/g1-v1.3.json) supply the neck, fin and mirror corrections, walking mass and grip C adjustment. The new upper parts are lumped at 1.15 m. Recompute with the final leg and board designs. The range shows how the estimates change with the assumed parts.
+The upper section accounts for 2.324 kg before additions. The model splits the carbon tube by length, assigns 35% of the harness, half the fasteners, half the switch saddles, half the camera link and two thirds of the circuit boards to the hand. It retains the old wiring allowance until the new harness is weighed. The [v1.3 results](figures/g1-v1.3.json) supply the neck, fin and mirror corrections, walking mass and grip C adjustment. The new upper parts are lumped at 1.15 m. Recompute with the final board designs. The range shows how the estimates change with the assumed parts.
 
 ## Unlock below the hand
 
@@ -40,7 +40,7 @@ Start with a removable low cassette. Wind the continuous cable in a figure eight
 
 - **Stowage.** At 98 mm post spacing and a 35 mm cable centerline radius, two loops take 937 mm. The path from the 400 mm outlet to the joint takes about 678 mm. Allowing 300 mm for both ends leaves just **85 mm** for crossings and guide routing. At 40 mm radius it is **13 mm short**. Get the actual dynamic bend specification before sizing the cassette. Keep the pack clear of folded legs, the key and the hot blade banks. Use a removable pack for the first stationary trial.
 - **Reach.** From 2 m of cable, reserve 300 mm at the ends and 200 mm of slack. On the upright handset, the cable attaches 128 mm below the hook. The modeled sideways reach from the base outlet is **1.34 m** at a 1.2 m hook height, **1.14 m** at 1.5 m and **0.79 m** at 1.8 m. Real drape and obstructions can reduce it.
-- **Tugs.** With three feet 500 mm out, the weak edge is 250 mm from the shaft. On the [3° slope used for the tripod study](FREESTANDING_LEGS.md), the estimated horizontal force to tip the detached base rises from **6.8 N** at the joint to **18.1 N** at the low outlet. With a 45° upward tug at the low outlet the estimate drops to **13.8 N**. The calculation omits cable ballast and includes a 150 g cassette offset 100 mm. Sliding, shock and individual foot motion can occur earlier. Use these estimates only for comparing outlet positions. Measure payout drag, snags, sliding and lift with dummy loads and independent restraint.
+- **Tugs.** With three feet 500 mm out, the weak edge is 250 mm from the shaft. On the [3° slope used for the tripod study](FREESTANDING_LEGS.md), the estimated horizontal force to tip the detached base rises from **7.0 N** at the joint to **18.5 N** at the low outlet. With a 45° upward tug at the low outlet the estimate drops to **14.0 N**. The calculation omits cable ballast and includes a 150 g cassette offset 100 mm. Sliding, shock and individual foot motion can occur earlier. Use these estimates only for comparing outlet positions. Measure payout drag, snags, sliding and lift with dummy loads and independent restraint.
 
 ## What one USB-C lead has to do
 
