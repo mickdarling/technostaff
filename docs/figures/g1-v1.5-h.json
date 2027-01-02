@@ -1,0 +1,118 @@
+{
+  "version": "G1 v1.5-H",
+  "cable": {
+    "across_mm": 4.0,
+    "bend_mm": 15.0,
+    "travel_mm": 273.0,
+    "payout_mm": 1637,
+    "whole_mm": 2596,
+    "wheels": 5
+  },
+  "pull": {
+    "springs_N": 11.9,
+    "out_N": 2.65,
+    "out_sideways_N": 3.62,
+    "back_N": 1.31,
+    "one_spring": {
+      "springs_N": 5.9,
+      "out_N": 1.66,
+      "out_sideways_N": 2.27,
+      "back_N": 0.32
+    },
+    "stiffest_Nmm": 4.44,
+    "stiff_Nmm": 2.0
+  },
+  "reach": {
+    "0.9": {
+      "free_m": 1.57,
+      "level_m": 1.32
+    },
+    "1.2": {
+      "free_m": 1.57,
+      "level_m": 1.37
+    },
+    "1.5": {
+      "free_m": 1.57,
+      "level_m": 1.35
+    }
+  },
+  "tips_N": {
+    "0.0": 7.4,
+    "3.0": 6.6
+  },
+  "lift_mm": 64.0,
+  "turn_deg": 60.0,
+  "masses": {
+    "together_kg": 6.03,
+    "together_balance_m": 0.895,
+    "hand_kg": 2.57,
+    "hand_N": 25.2,
+    "hand_above_hook_mm": 275,
+    "base_kg": 3.44,
+    "base_balance_m": 0.471,
+    "added_g": {
+      "base": 354,
+      "hand": 219
+    },
+    "parts_g": {
+      "base": {
+        "spool_tenon": 95.0,
+        "spool_bell": 38.4,
+        "spool_head": 15.0,
+        "spool_foot": 5.7,
+        "spool_rods": 40.7,
+        "spool_carriage": 9.3,
+        "spool_low_wheels": 11.1,
+        "spool_high_wheels": 7.4,
+        "spool_low_bearings": 5.4,
+        "spool_high_bearings": 3.6,
+        "springs": 6.5,
+        "cable": 90.5,
+        "board at the computer": 25.0
+      },
+      "hand": {
+        "spool_socket": 70.8,
+        "spool_lock": 39.7,
+        "spool_catch": 3.2,
+        "plug": 15.0,
+        "electronics": 60.0,
+        "screws and glue": 30.0
+      }
+    }
+  },
+  "joint": {
+    "moment_Nm": 40.0,
+    "tenon_MPa": 15.7,
+    "side_N": 1224,
+    "bearing_MPa": 1.16
+  },
+  "fit": {
+    "pairs": 648,
+    "near": 189,
+    "worst_mm3": 0.0,
+    "worst_pair": [
+      "spool_base_tube",
+      "spool_tenon"
+    ],
+    "cable_gap_mm": {
+      "spool_foot": 0.78,
+      "spool_head": 0.0,
+      "spool_rods": 2.51,
+      "spool_springs": 3.61,
+      "spool_carriage": 0.8,
+      "spool_low_wheels": -0.16,
+      "spool_low_bearings": 4.0,
+      "spool_high_wheels": -0.18,
+      "spool_high_bearings": 4.0,
+      "spool_bell": 0.5,
+      "spool_tenon": 0.55,
+      "spool_collars": 1.9,
+      "side_key": 4.0,
+      "heat_pipes": 4.0
+    },
+    "cable_to_itself_mm": 1.1,
+    "locked_1mm_mm3": 117.8,
+    "open_1mm_mm3": 0.0,
+    "turned_120_mm3": 91.2
+  }
+}
