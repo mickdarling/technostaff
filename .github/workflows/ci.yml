@@ -84,6 +84,7 @@ jobs:
           --ignore=tests/test_cad_near_ground.py
           --ignore=tests/test_cad_cam_crown.py
           --ignore=tests/test_cad_modular_grip.py
+          --ignore=tests/test_cad_tripod.py
           --ignore=tests/test_cad_wiring.py
           --ignore=tests/test_bom.py
           --ignore=tests/test_balance.py
@@ -168,6 +169,8 @@ jobs:
             files: tests/test_cad_cam_crown.py
           - part: Modular grip
             files: tests/test_cad_modular_grip.py
+          - part: Tripod
+            files: tests/test_cad_tripod.py
           - part: Legless layout and balance
             files: tests/test_cad_legless.py tests/test_balance.py
           - part: Exact files for machine shops

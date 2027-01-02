@@ -32,9 +32,9 @@
       "thermal_spine_collar fitted": 285.2,
       "crown_neck removed": -504.8,
       "crown_neck fitted": 531.6,
-      "grip B": 186,
-      "grip C vs B": 22,
-      "three legs": 423.1
+      "grip B": 186.0,
+      "grip C vs B": 22.0,
+      "three legs": 721.0
     },
     "L": {
       "kg": 4.726,
@@ -49,16 +49,17 @@
       "horizontal_Nm": 9.34
     },
     "H": {
-      "kg": 5.171,
-      "balance_m": 0.927,
-      "weight_N": 50.7,
+      "kg": 5.469,
+      "balance_m": 0.91,
+      "weight_N": 53.6,
       "planted_N": {
         "0": 0.0,
-        "5": 3.43,
-        "10": 6.92,
-        "15": 10.51
+        "5": 3.56,
+        "10": 7.18,
+        "15": 10.92
       },
-      "horizontal_Nm": 13.79
+      "horizontal_Nm": 15.48,
+      "balance_open_m": 0.881
     }
   },
   "overlap_mm3": {

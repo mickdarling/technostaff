@@ -8,9 +8,9 @@
 | Wave | What | Parts of the staff, $ | Test gear, $ | Shipping, duty, tax, $ | Reserve, $ | **Budget, $** | Tools if you have none, $ | Optional, $ | Slowest line |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [**1**](orders/README.md#wave-1-bench-rig-laser-safety-and-test-gear) | Bench rig, laser safety and test gear | 1,015 | 1,779 | 560 | 420 | **3,770** | 729 | 302 | 1-17 weeks |
-| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,924 | 147 | 610 | 610 | **4,290** | 250 | 0 | 3-6 weeks |
+| [**2**](orders/README.md#wave-2-mechanical-parts) | Mechanical parts | 2,924 | 147 | 610 | 610 | **4,290** | 250 | 441 | 3-6 weeks |
 | [**3**](orders/README.md#wave-3-electronics-battery-dock-and-harness) | Electronics, battery, dock and harness | 2,654 | 35 | 540 | 540 | **3,770** | 137 | 458 | 1-9 weeks |
-|  | **Together** | **6,593** | **1,961** | **1,710** | **1,570** | **11,830** | **1,116** | **760** |  |
+|  | **Together** | **6,593** | **1,961** | **1,710** | **1,570** | **11,830** | **1,116** | **1,201** |  |
 <!-- end -->
 
 Each number leads to the order sheets of that wave, one for each seller. *Shipping, duty, tax* is a guess of 20%: sales tax of about 8%, 20 to 40% duty on what comes from China, and about $10 a parcel. *Reserve* is 15% for wave 1 and 20% for the others, because most prices of made-to-order parts are estimates without a quote.
@@ -123,16 +123,16 @@ The neck need not wait for the answer, because [its fan](../docs/UNIFIED_FIN_CRO
 <!-- table: sheets 2 -->
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [Machine shop, by quote](orders/wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
+| [Machine shop, by quote](orders/wave2/machine-shop-by-quote.md) | 11 | 1,155.00 | 295.00 | 3-5 weeks |
 | [DragonPlate](orders/wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
 | [JLC3DP](orders/wave2/jlc3dp.md) | 12 | 369.86 | — | 2-3 weeks |
-| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 26 | 198.00 | — | 1 week |
-| [SendCutSend](orders/wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
+| [McMaster-Carr](orders/wave2/mcmaster-carr.md) | 28 | 198.00 | 38.00 | 1 week |
+| [SendCutSend](orders/wave2/sendcutsend.md) | 5 | 135.00 | 38.00 | 1-2 weeks |
 | [OSH Cut](orders/wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [Amazon](orders/wave2/amazon.md) | 14 | 85.00 | 250.00 | 1-2 weeks |
+| [Amazon](orders/wave2/amazon.md) | 15 | 85.00 | 259.00 | 1-2 weeks |
 | [Ellsworth Adhesives](orders/wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
 | [DigiKey](orders/wave2/digikey.md) | 4 | 55.10 | — | 1-3 weeks |
-| [Zoro](orders/wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
+| [Zoro](orders/wave2/zoro.md) | 5 | 52.92 | 31.79 | 1-2 weeks |
 | [First Surface Mirror](orders/wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](orders/wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
 | [TestEquity](orders/wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
@@ -144,8 +144,9 @@ The neck need not wait for the answer, because [its fan](../docs/UNIFIED_FIN_CRO
 | [CDW](orders/wave2/cdw.md) | 1 | 10.00 | — | 1 week |
 | [US Plastic](orders/wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Waveshare](orders/wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
-| [Printed at home](orders/wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **91** | **3,070.80** | **250.00** |  |
+| [MW Components](orders/wave2/mw-components.md) | 1 | 0.00 | 24.00 | 1-2 weeks |
+| [Printed at home](orders/wave2/printed-at-home.md) | 5 | 0.00 | 5.00 | 2 days |
+| **Sum** | **103** | **3,070.80** | **690.79** |  |
 <!-- end -->
 
 Get three quotes for the machined parts. The estimates are for a shop in China; one in the US asks two to three times as much. The [machining package](../manufacturing/cnc_rfq_package.md) has everything they need, with a STEP file for every part. Look at one yourself before you send any.

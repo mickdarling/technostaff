@@ -39,8 +39,13 @@ def test_grip_and_radiator():
 def test_two_load_cases_and_visible_version():
     r = study.loads()
     assert r["L"]["kg"] == pytest.approx(4.73, abs=0.005)
-    assert r["H"]["kg"] - r["L"]["kg"] == pytest.approx(0.445, abs=0.001)
+    assert r["H"]["kg"] - r["L"]["kg"] == pytest.approx(0.743, abs=0.001)
     assert r["H"]["horizontal_Nm"] > r["L"]["horizontal_Nm"]
+    assert r["H"]["balance_open_m"] < r["H"]["balance_m"] < r["L"]["balance_m"]
+    page = (study.ROOT.parent / "docs/THREE_FIN.md").read_text()
+    for quote in (f'{r["H"]["kg"]:.2f} kg |', f'{r["H"]["weight_N"]:.1f} N |', f'{r["H"]["horizontal_Nm"]:.2f} N·m',
+                  f'{1000 * r["H"]["balance_m"]:.0f} mm folded, {1000 * r["H"]["balance_open_m"]:.0f} mm open'):
+        assert quote in page, quote
     text = " ".join(ElementTree.parse(OUT).getroot().itertext())
     for mode in ("L", "H"):
         assert f"{study.VERSION}-{mode}" in text

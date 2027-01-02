@@ -1,0 +1,100 @@
+{
+ "version": "G1 v1.3-H",
+ "parts": {
+  "tripod_collar": {
+   "title": "Collar with the hinges",
+   "qty": 1,
+   "size_mm": [
+    69.9,
+    85.7,
+    47.9
+   ],
+   "mass_g": 86.9
+  },
+  "tripod_sleeve": {
+   "title": "Sleeve with the pedal",
+   "qty": 1,
+   "size_mm": [
+    93.0,
+    85.6,
+    78.3
+   ],
+   "mass_g": 45.2
+  },
+  "tripod_fork": {
+   "title": "Fork at the inner end of a leg",
+   "qty": 3,
+   "size_mm": [
+    22.8,
+    19.5,
+    46.0
+   ],
+   "mass_g": 13.4
+  },
+  "tripod_leg": {
+   "title": "Leg, tube 5/8 x 0.058 in",
+   "qty": 3,
+   "size_mm": [
+    15.9,
+    15.9,
+    466.4
+   ],
+   "mass_g": 83.5
+  },
+  "tripod_strut": {
+   "title": "Strut, sheet 3 mm",
+   "qty": 6,
+   "size_mm": [
+    12.0,
+    3.0,
+    122.0
+   ],
+   "mass_g": 11.3
+  },
+  "tripod_hook": {
+   "title": "Hook of the catch, sheet 3 mm",
+   "qty": 2,
+   "size_mm": [
+    30.5,
+    3.0,
+    46.6
+   ],
+   "mass_g": 10.7
+  },
+  "tripod_toe": {
+   "title": "Toe plate",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    22.0,
+    9.0
+   ],
+   "mass_g": 2.0
+  },
+  "tripod_foot": {
+   "title": "Rubber foot",
+   "qty": 3,
+   "size_mm": [
+    22.0,
+    22.0,
+    33.0
+   ],
+   "mass_g": 8.4
+  }
+ },
+ "pairs": 1033,
+ "collisions": 0,
+ "weights": {
+  "leg_g": 163.7,
+  "leg_at_mm": 222.3,
+  "sleeve_g": 96.64,
+  "collar_g": 129.7,
+  "total_g": 721.5,
+  "centre_folded_mm": 331.6,
+  "centre_open_mm": 110.3
+ },
+ "folded_top_mm": 659.4,
+ "low_mm": 121.0,
+ "legs_out_mm": 49.0,
+ "pedal_out_mm": 60.41
+}

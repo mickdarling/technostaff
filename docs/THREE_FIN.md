@@ -51,13 +51,13 @@ Test both hands with an inert, supported dummy. Check whether the user can relea
 | Estimate | v1.3-L | v1.3-H |
 |---|---:|---:|
 | Grip | B, 186 g | C, 208 g |
-| Tripod | omitted | 423 g, 500 mm foot radius |
-| Mass | 4.73 kg | 5.17 kg |
-| Weight when lifted | 46.4 N | 50.7 N |
-| Balance above tip | 997 mm | 927 mm |
-| Moment if held horizontally at the 1,199 mm hook | 9.34 N·m | 13.79 N·m |
+| Tripod | omitted | 721 g, 500 mm foot radius |
+| Mass | 4.73 kg | 5.47 kg |
+| Weight when lifted | 46.4 N | 53.6 N |
+| Balance above tip | 997 mm | 910 mm folded, 881 mm open |
+| Moment if held horizontally at the 1,199 mm hook | 9.34 N·m | 15.48 N·m, legs folded |
 
-**The tripod accounts for 423 of the 445 g difference.** The difference matters most when lifting and swinging the staff. Moving a hand toward the balance point reduces leverage, but both balance points fall in the cooling zone. Keep hands off the blades. Test a separate insulated support below the lower bank if horizontal use matters. The supported estimate uses the [leg model’s hinge approximation](FREESTANDING_LEGS.md). Recheck the center of mass with the legs folded and deployed.
+**The tripod accounts for 721 of the 743 g difference.** The difference matters most when lifting and swinging the staff. Moving a hand toward the balance point reduces leverage, but both balance points fall in the cooling zone. Keep hands off the blades. Test a separate insulated support below the lower bank if horizontal use matters. The supported estimate uses the [tripod as drawn in CAD](FREESTANDING_LEGS.md), with its weight folded and open. An earlier estimate of 423 g and 5.17 kg came from a simple model before the parts were drawn.
 
 The calculation starts with the 4.602 kg open build. The axial top saves 115 g and the cam adds 135.8 g. Removing one steel post saves 45.4 g. The new neck adds about 27 g and the two radiator banks together save about 64 g. The grip and tripod are added once. Small mounting changes, wiring, pipe length and tube slot differences retain the old allowances. No indexing puck, dock or auxiliary support is included. Weigh the assembled parts before selecting a carry arrangement.
 

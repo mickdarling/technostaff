@@ -77,7 +77,7 @@ The heavy version can leave its battery, computer and cooling spine on the tripo
 
 [![G1 v1.3 three-fin plan, parked mirror cross-section, grip clearance and two load cases](docs/figures/g1-v1.3.svg)](docs/THREE_FIN.md)
 
-**G1 v1.3-L** is the walking staff at an estimated 4.73 kg. With the tip planted, the ground carries the weight and the hand guides it. **G1 v1.3-H** adds three spring-loaded legs and a screen for supported use at 5.17 kg. Both have a 120° front opening and a clear central path through the annulus. The full axial image still clips at the edges. [See the tests, limits and version guide](docs/THREE_FIN.md).
+**G1 v1.3-L** is the walking staff at an estimated 4.73 kg. With the tip planted, the ground carries the weight and the hand guides it. **G1 v1.3-H** adds three spring-loaded legs and a screen for supported use at 5.47 kg. Both have a 120° front opening and a clear central path through the annulus. The full axial image still clips at the edges. [See the tests, limits and version guide](docs/THREE_FIN.md).
 
 ## Where it stands
 Gen 1 is designed, programmed, priced and simulated: parts, wiring, safety firmware, the staff's own program, an operator's screen, order sheets and a build manual. Gen 2 is a costed roadmap. **No hardware has been built, and no laser has been measured.** What is left, and in which order, is in the [roadmap](docs/ROADMAP_AND_ISSUES.md).

@@ -2,8 +2,8 @@
 
 **Nothing on this sheet has been ordered.** Mechanical parts. After the bench rig has passed stage 0.
 
-- To order: **$52.92** for 4 lines. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 72 g, without packing.
+- To order: **$52.92** for 4 lines; optional: $31.79. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 324 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
 
@@ -20,5 +20,11 @@
 | # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
 | 4 | `threadlocker` | Threadlocker, blue, 10 ml | Henkel Loctite | [1329837 / G0366222](https://www.zoro.com/loctite-primerless-threadlocker-loctite-243-blue-medium-strength-liquid-10-ml-bottle-1329837/i/G0366222) | Zoro | 1 | 0 | 1 | 21.89 | 21.89 | 2 | 1-2 weeks | Never on ASA or nylon: it cracks them | Loctite 242, McMaster 91458A112; Hisco 243 $16.40 | — |
+
+## Optional
+
+| # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
+| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| 5 | `tripod_tube` | Tripod: aluminium tube 5/8 x 0.058 in, 6061-T6, 6 ft, for three legs | any | 6061-T6 tube 5/8 x 0.058 in | Zoro | 1 | 0 | 1 | 31.79 ᵉ | 31.79 | 2 | 1 week | — | Speedy Metals 4560, or McMaster-Carr | G1 v1.3-H study. Do not order before a printed model has been tried by foot. Price as a search showed it on 2027-01-02. Cut and drill by cad/scad/tripod_parts.scad |
 
 ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](zoro.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

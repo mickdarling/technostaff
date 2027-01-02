@@ -7,6 +7,10 @@ does something have to be pushed, from what height, and what does that cost in f
 The staff is the one to build (``cad.weights.to_build``), without its dock. The legs hinge low on the tube, fold upward
 along it when walking, and open like an umbrella turned over when a sleeve above them is pushed down. Everything is
 arithmetic about a hard floor; how carpet, rubber feet and hands behave is for a model and the bench.
+
+This compares three, four and five legs, with the simplest umbrella. That one could not be opened: folded, its leg and
+its strut lie in one line with the hinge, and a push on the sleeve only presses on it. ``sim/tripod.py`` has the three
+legs of G1 v1.3-H as they are drawn, with their pivots apart, their springs and their catch.
 """
 
 from __future__ import annotations

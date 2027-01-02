@@ -120,7 +120,7 @@ def draw():
         s.text(x, 726, f'{r["kg"]:.2f} kg', 34, INK, weight="700")
         s.text(x+161, 710, equip, 18, INK, weight="600")
         detail = (f'{r["planted_N"]["5"]:.1f} N sideways at 5° lean with tip planted' if code == "L"
-                  else "500 mm stance radius when deployed")
+                  else "500 mm stance radius when open")
         s.text(x+161, 738, detail, 17, GREY)
     s.text(44, 813, "Estimated loads  /  Plan and grip schematic  /  Section from CAD  /  Bench validation pending",
            17, GREY)

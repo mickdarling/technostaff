@@ -17,7 +17,7 @@ from tests.near import difference
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = json.loads((ROOT / "docs/figures/legs.json").read_text())
-PAGE = (ROOT / "docs/FREESTANDING_LEGS.md").read_text()
+PAGE = (ROOT / "docs/FREESTANDING_LEGS.md").read_text().replace("**", "")
 
 
 def test_command_rebuilds_the_committed_figure_and_numbers(tmp_path, capsys):
@@ -213,20 +213,16 @@ def test_the_page_quotes_the_numbers():
     s3, s4, dock, thin = REPORT["stances"]["3"], REPORT["stances"]["4"], REPORT["dock"], REPORT["thin_legs"]
     wall = 100 * lg.WALL
     for quote in (
-        f"The feet land {100 * s3['reach_m']:.0f} cm from the staff, and each leg is {100 * s3['leg_m']:.0f} cm long",
-        f"Four legs could be {100 * s4['leg_m']:.0f} cm long",
+        f"with its feet {100 * s3['reach_m']:.0f} cm from the axis", f"instead of {100 * s4['reach_m']:.1f}",
         f"more than {s4['uneven_mm']:.1f} mm too high or too low",
         f"it rocks by {s4['rug_rocks_deg']:.1f}°",
         f"moves {wall * math.radians(s4['rug_rocks_deg']):.0f} cm up and down",
-        f"{s3['sloped']['push_N']:.1f} N at shoulder height tips it on its legs, "
-        f"{dock['sloped']['push_N']:.1f} N in the dock",
+        f"There a steady {dock['sloped']['push_N']:.1f} N tips it on the same slope",
         f"about {s3['sway']['Hz']:.0f} times a second",
         f"{wall * math.radians(s3['sway']['lean_deg']):.0f} cm on a wall 3 m away",
         f"would sway only {thin['sway']['Hz']:.1f} times a second",
-        f"push it down from {100 * s3['sleeve_m'][0]:.0f} to {100 * s3['sleeve_m'][1]:.0f} cm above the floor",
-        f"carries {s3['strut_N']:.0f} N", f"sees {s3['leg_MPa']:.0f} MPa",
-        "Corrected on 2 January 2027", "figures/legs.svg", "Selected for G1 v1.3-H",
-        f"three spring-loaded legs with feet {100 * s3['reach_m']:.0f} cm from the axis",
+        "figures/legs.svg", "Mick settled it on 2 January 2027: three", f"open build of {lg.STAFF[0]:.3f} kg",
+        f"The simple model said {1000 * s3['mass_kg']:.0f} g",
     ):
         assert quote in PAGE, quote
     assert "docs/FREESTANDING_LEGS.md" in (ROOT / "README.md").read_text()

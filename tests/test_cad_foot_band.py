@@ -9,7 +9,7 @@ import pytest
 from cad import assembly as asm
 from cad import foot_band as fb
 from sim import foot_watch as study
-from sim.legs import Umbrella
+from sim.tripod import CHOSEN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,7 +63,7 @@ def test_the_edges_of_the_view_leave_the_ring_freely():
 def test_it_stays_clear_of_the_blades_and_of_the_folded_legs():
     s = fb.sizes()
     assert s["below_blades"] > 5.0
-    assert s["low"] - 1000.0 * Umbrella.for_reach(0.50).folded_top > 60.0  # room for rubber feet and the catch
+    assert s["low"] - 1000.0 * CHOSEN.folded_top > 20.0  # with their rubber feet
 
 
 def test_the_page_quotes_the_band():

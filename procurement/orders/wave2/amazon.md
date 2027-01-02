@@ -2,8 +2,8 @@
 
 **Nothing on this sheet has been ordered.** Mechanical parts. After the bench rig has passed stage 0.
 
-- To order: **$85.00** for 9 lines; tools, only if you have none: $250.00. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 90 g, without packing.
+- To order: **$85.00** for 9 lines; tools, only if you have none: $250.00; optional: $9.00. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 91 g, without packing.
 - Slowest line: 1-2 weeks.
 - Ship to: ____________  Order number: ____________  Date: ____________
 
@@ -35,5 +35,11 @@
 | 12 | `dial_gauge` | Dial gauge with magnetic foot | any | 0.01 mm | Amazon | 1 | 0 | 1 | 35.00 ᵉ | 35.00 | 2 | 1 week | — | Borrow one | — |
 | 13 | `reamers` | Reamers 8 H7 and 16 mm | any | 8 H7, 16 H7 | Amazon | 1 | 0 | 1 | 45.00 ᵉ | 45.00 | 2 | 1 week | — | Have the printed seats turned by the machine shop | — |
 | 14 | `spring_scale` | Spring scale, 50 N, and a 5 kg balance | any | 50 N; 5 kg, 1 g | Amazon | 1 | 0 | 1 | 25.00 ᵉ | 25.00 | 2 | 1 week | — | A luggage scale | — |
+
+## Optional
+
+| # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
+| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| 15 | `tripod_cord` | Tripod: braided polyethylene cord 1.4 mm, 5 m | any | UHMWPE braid, 1.4 mm, 100 kg or more | Amazon | 1 | 0 | 1 | 9.00 ᵉ | 9.00 | 2 | 1 week | — | Kite or spearfishing line | G1 v1.3-H study. Do not order before a printed model has been tried by foot. It bends over a 3 mm pin at every use: look at it often |
 
 ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](amazon.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.

@@ -9,8 +9,9 @@ from pathlib import Path
 
 from sim import cam_crown as optics
 from sim import legs, open_crown
+from sim import tripod as stand
 
-from . import assembly, cam_crown
+from . import assembly, cam_crown, weights
 from . import open_crown as rays
 from .scad import Program
 
@@ -104,30 +105,50 @@ def planted(mass_kg: float, balance_m: float, lean_deg: float) -> float:
     return mass_kg * 9.81 * balance_m * math.tan(math.radians(lean_deg)) / (D["gr_z"] / 1000)
 
 
-def loads() -> dict:
-    """Signed changes from the open build. Retain allowances for unchanged fittings and pipes."""
+GRIPS = {"B": (186.0, 1180.0), "C": (208.0, 1180.0)}  # g, and height in mm
+
+
+@lru_cache(None)
+def changes() -> tuple[tuple[str, float, float], ...]:
+    """From the open build to the head, neck and blades of v1.3: what, g, and its height in mm."""
     manifest = json.loads((ROOT / "manifest.json").read_text())
     axial = json.loads((ROOT / "axial/report.json").read_text())["difference"]["crown_g"]
     cam = json.loads(cam_crown.RESULTS.read_text())["hanging"]["more_than_flashlight_g"]
-    mass, cg, _ = legs.STAFF
-    moment = mass * cg
-    changes = {}
-
-    def add(label, grams, height_mm):
-        nonlocal mass, moment
-        changes[label] = round(grams, 1)
-        mass += grams / 1000
-        moment += grams * height_mm / 1e6
-
-    add("v1.2 top vs open", axial + cam, D["tilt_z"] + D["oc_floor"])
-    add("one fewer steel fin", -manifest["crown_fin"]["mass_g"], manifest["crown_fin"]["height_mm"])
+    out = [("v1.2 top vs open", axial + cam, D["tilt_z"] + D["oc_floor"]),
+           ("one fewer steel fin", -manifest["crown_fin"]["mass_g"], manifest["crown_fin"]["height_mm"])]
     for part, group, density in [("spine_blade", "spine_blades", 2.7),
                                  ("thermal_spine_collar", "spine_collars", 2.7),
                                  ("crown_neck", "crown_neck", 2.7)]:
         ref = manifest[part]
         new = fixed(group)
-        add(part + " removed", -ref["quantity"] * ref["mass_g"], ref["height_mm"])
-        add(part + " fitted", new.volume() * density / 1000, (new.lo[2] + new.hi[2]) / 2)
+        out += [(part + " removed", -ref["quantity"] * ref["mass_g"], ref["height_mm"]),
+                (part + " fitted", new.volume() * density / 1000, (new.lo[2] + new.hi[2]) / 2)]
+    return tuple(out)
+
+
+def body(grip: str) -> tuple[float, float, float]:
+    """v1.3 with one of the grips and without legs: kg, balance point in m above the tip, kg m2 about it."""
+    parts = [*weights.to_build().values(), *((g / 1000, z / 1000) for _, g, z in changes())]
+    parts.append((GRIPS[grip][0] / 1000, GRIPS[grip][1] / 1000))
+    mass = sum(kg for kg, _ in parts)
+    at = sum(kg * z for kg, z in parts) / mass
+    return mass, at, sum(kg * (z - at) ** 2 for kg, z in parts)
+
+
+def loads() -> dict:
+    """Signed changes from the open build. Retain allowances for unchanged fittings and pipes."""
+    mass, cg, _ = legs.STAFF
+    moment = mass * cg
+    listed = {}
+
+    def add(label, grams, height_mm):
+        nonlocal mass, moment
+        listed[label] = round(grams, 1)
+        mass += grams / 1000
+        moment += grams * height_mm / 1e6
+
+    for change in changes():
+        add(*change)
 
     def mode():
         balance = moment / mass
@@ -135,12 +156,14 @@ def loads() -> dict:
                 "planted_N": {str(a): round(planted(mass, balance, a), 2) for a in (0, 5, 10, 15)},
                 "horizontal_Nm": round(abs(moment - mass * D["gr_z"] / 1000) * 9.81, 2)}
 
-    add("grip B", 186, 1180)
+    add("grip B", *GRIPS["B"])
     light = mode()
-    tripod = legs.Umbrella.for_reach(0.5)
-    add("grip C vs B", 208 - 186, 1180)
-    add("three legs", tripod.mass_kg(3) * 1000, tripod.centre * 1000)
-    return {"changes_g": changes, "L": light, "H": mode()}
+    add("grip C vs B", GRIPS["C"][0] - GRIPS["B"][0], GRIPS["C"][1])
+    grams, (folded, opened) = 1000 * stand.CHOSEN.all_kg, stand.CHOSEN.centre
+    add("three legs", grams, 1000 * folded)  # as it is carried
+    heavy = mode()
+    down = grams * (folded - opened) / 1000  # the same legs, open: their weight sinks
+    return {"changes_g": listed, "L": light, "H": heavy | {"balance_open_m": round((moment - down) / mass, 3)}}
 
 
 def report():

@@ -38,16 +38,16 @@ After the bench rig has passed stage 0.
 
 | Seller | Lines | To order, $ | Tools and options, $ | Slowest line |
 | --- | ---: | ---: | ---: | --- |
-| [Machine shop, by quote](wave2/machine-shop-by-quote.md) | 9 | 1,155.00 | — | 3-5 weeks |
+| [Machine shop, by quote](wave2/machine-shop-by-quote.md) | 11 | 1,155.00 | 295.00 | 3-5 weeks |
 | [DragonPlate](wave2/dragonplate.md) | 3 | 653.26 | — | 3-6 weeks |
 | [JLC3DP](wave2/jlc3dp.md) | 12 | 369.86 | — | 2-3 weeks |
-| [McMaster-Carr](wave2/mcmaster-carr.md) | 26 | 198.00 | — | 1 week |
-| [SendCutSend](wave2/sendcutsend.md) | 3 | 135.00 | — | 1-2 weeks |
+| [McMaster-Carr](wave2/mcmaster-carr.md) | 28 | 198.00 | 38.00 | 1 week |
+| [SendCutSend](wave2/sendcutsend.md) | 5 | 135.00 | 38.00 | 1-2 weeks |
 | [OSH Cut](wave2/osh-cut.md) | 1 | 95.00 | — | 1-2 weeks |
-| [Amazon](wave2/amazon.md) | 14 | 85.00 | 250.00 | 1-2 weeks |
+| [Amazon](wave2/amazon.md) | 15 | 85.00 | 259.00 | 1-2 weeks |
 | [Ellsworth Adhesives](wave2/ellsworth-adhesives.md) | 1 | 59.98 | — | 1 week |
 | [DigiKey](wave2/digikey.md) | 4 | 55.10 | — | 1-3 weeks |
-| [Zoro](wave2/zoro.md) | 4 | 52.92 | — | 1-2 weeks |
+| [Zoro](wave2/zoro.md) | 5 | 52.92 | 31.79 | 1-2 weeks |
 | [First Surface Mirror](wave2/first-surface-mirror.md) | 1 | 45.00 | — | 1-3 weeks |
 | [Thorlabs](wave2/thorlabs.md) | 1 | 37.40 | — | 1-2 weeks |
 | [TestEquity](wave2/testequity.md) | 1 | 32.95 | — | 1-4 weeks |
@@ -59,8 +59,9 @@ After the bench rig has passed stage 0.
 | [CDW](wave2/cdw.md) | 1 | 10.00 | — | 1 week |
 | [US Plastic](wave2/us-plastic.md) | 1 | 6.08 | — | 1-2 weeks |
 | [Waveshare](wave2/waveshare.md) | 1 | 5.78 | — | 1-2 weeks |
-| [Printed at home](wave2/printed-at-home.md) | 2 | 0.00 | — | 2 days |
-| **Sum** | **91** | **3,070.80** | **250.00** |  |
+| [MW Components](wave2/mw-components.md) | 1 | 0.00 | 24.00 | 1-2 weeks |
+| [Printed at home](wave2/printed-at-home.md) | 5 | 0.00 | 5.00 | 2 days |
+| **Sum** | **103** | **3,070.80** | **690.79** |  |
 
 ## Wave 3: electronics, battery, dock and harness
 

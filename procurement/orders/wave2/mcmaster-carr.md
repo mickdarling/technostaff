@@ -2,8 +2,8 @@
 
 **Nothing on this sheet has been ordered.** Mechanical parts. After the bench rig has passed stage 0.
 
-- To order: **$198.00** for 26 lines. Shipping, duty and tax are not in these sums.
-- Weight of the staff's own parts on this sheet: 122 g, without packing.
+- To order: **$198.00** for 26 lines; optional: $38.00. Shipping, duty and tax are not in these sums.
+- Weight of the staff's own parts on this sheet: 206 g, without packing.
 - Slowest line: 1 week.
 - Ship to: ____________  Order number: ____________  Date: ____________
 - Paste *Vendor SKU* and *Order units* into the order pad. The part numbers were not checked on the site, which hides its pages from programs: compare each size with the description.
@@ -38,5 +38,12 @@
 | 24 | `m2p5x8_selftap_csk` | M2.5 x 8 self-tapping countersunk screw for plastic, 18-8 stainless, pack of 100 | any | M2.5 x 8 thread-forming, countersunk | McMaster-Carr | 8 | 2 | 1 × 100 | 9.00 ᵉ | 9.00 | 2 | 1 week | — | Bolt Depot, or Accu | Lid and vents to the neck, from outside |
 | 25 | `m2p5x16_selftap` | M2.5 x 16 self-tapping screw for plastic, pan head, 18-8 stainless, pack of 25 | any | M2.5 x 16 thread-forming, pan head | McMaster-Carr | 3 | 2 | 1 × 25 | 8.00 ᵉ | 8.00 | 2 | 1 week | — | Bolt Depot, or Accu | Fan to the front vent |
 | 26 | `m2x6_more` | M2 x 6 self-tapping screw, pan head, 18-8 stainless, pack of 25 | any | 99461A915 | McMaster-Carr | 12 | 4 | 1 × 25 | 8.00 ᵉ | 8.00 | 2 | 1 week | — | Bolt Depot, or Accu | Two deck cameras and the one beside the projector. The collar takes 16 of the 25 in wave 2's pack |
+
+## Optional
+
+| # | Part ID | Description | Manufacturer | MPN / SKU | Vendor | Qty | Spares | Order | Unit $ | Extended $ | Wave | Lead time | Shipping notes | Substitute | Notes |
+| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| 27 | `tripod_pins` | Tripod: steel pins 5 mm and 3 mm with clips, set of 20 | any | pins 5 mm and 3 mm, lengths from the CAD | McMaster-Carr | 1 | 0 | 1 | 20.00 ᵉ | 20.00 | 2 | 1 week | — | Any fastener shop | G1 v1.3-H study. Do not order before a printed model has been tried by foot |
+| 28 | `tripod_small` | Tripod: M4 clamp screw and nut, spring for the hooks, slippery tape, rubber ring 50 x 5 mm | any | small parts | McMaster-Carr | 1 | 0 | 1 | 18.00 ᵉ | 18.00 | 2 | 1 week | — | Any fastener shop | G1 v1.3-H study. Do not order before a printed model has been tried by foot |
 
 ᵉ estimated, ᶜ converted from another currency, the rest seen on the seller's page on the date in the [CSV](mcmaster-carr.csv). **Check every price and stock before paying.** This page is generated from [`master_bom.csv`](../../master_bom.csv) and [`crown_bom.csv`](../../crown_bom.csv) by `python3 -m procurement --write`.
