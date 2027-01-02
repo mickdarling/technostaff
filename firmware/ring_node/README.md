@@ -31,7 +31,7 @@ The sensors can divide their view into 4 × 4 or 8 × 8 zones. The multiplexer b
 
 ## Seven more that look down, for a floor mirror
 
-A floor mirror ([#88, #97](../../docs/NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot)) lights the floor beside the staff's foot, where the eight sensors in the crown do not look. For it the program is built with `RING_FEET=7`: seven more sensors, in a band on the tube just below the cooling blades, 70 cm up and tipped 55° down, on a second switch at address 0x71 ([#101](https://github.com/mickdarling/technostaff/issues/101)). Built without, it is the program it was.
+A floor mirror ([#88, #97](../../docs/NEAR_GROUND.md#a-floor-watch-for-the-staffs-foot)) lights the floor beside the staff's foot, where the eight sensors in the crown do not look. For it the program is built with `RING_FEET=7`: seven more sensors, in a band on the tube just below the cooling blades, 70 cm up and tipped 56° down, on a second switch at address 0x71 ([#101](https://github.com/mickdarling/technostaff/issues/101)). Built without, it is the program it was.
 
 - **They look at the floor, so they always see something.** [`feet.h`](feet.h) holds what each zone sees of the empty floor and the dock, from `sim/foot_watch.py`. Whatever comes 100 mm nearer is somebody.
 - **Where that somebody is.** A zone does not say where in it the thing is, so the program takes the one of its middle and corners that is nearest the staff, and then 150 mm nearer still, for a head that reaches in ahead of the body that the zone sees. That distance goes to the interlock with the crown's, and its 60 cm rule decides.

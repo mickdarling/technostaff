@@ -11,6 +11,7 @@ import pytest
 
 from cad import assembly as asm
 from sim import foot_watch as fw
+from sim import legs
 from sim.__main__ import main
 from sim.foot_watch_figures import compare
 from tests.near import difference
@@ -149,6 +150,37 @@ def test_six_leave_a_gap_that_seven_close():
     assert REPORT["harder"]["0.25"] is None and 0.40 < REPORT["harder"]["0.5"] < fw.NEAR  # it fails slowly
 
 
+def test_a_band_fitted_a_little_wrong_still_sees_everybody():
+    askew = REPORT["askew"]
+    assert askew["-1"] is None and askew["+1"] is None
+    assert all(askew[k] is None or askew[k] > 0.55 for k in ("-2", "+2"))  # and then misses only at the edge
+
+
+def open_leg_fills():
+    """Of a zone, at most: an open leg of #92, at any angle to a sensor. On its legs the staff stands lower than in
+    the dock, so here the floor comes up to it, and the leg with it."""
+    u = legs.Umbrella.for_reach(0.50)
+    up, one = fw.LIFT - u.lift, fw.Way("one", "", CHOSEN.sensors[:1])
+    worst = 0.0
+    for a in range(0, 27, 2):  # half the angle between two sensors
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        top, foot = (legs.HINGE_R, up + u.hinge + u.lift), (u.reach, up + 0.01)
+        worst = max(worst, fw.filled_by_rod(one, *((r * c, r * s, z) for r, z in (top, foot)), legs.LEG[0] / 2))
+    return worst
+
+
+def test_the_staff_s_own_open_legs_are_not_somebody():
+    assert 0.10 < open_leg_fills() < 0.7 * fw.ENOUGH
+    # and the count is right where the answer is easy: a rod as wide as the view, straight ahead
+    s = CHOSEN.sensors[0]
+    ahead = tuple(s.at[k] + 0.5 * s.axis[k] for k in range(3))
+    ends = [tuple(ahead[k] + e * s.side[k] for k in range(3)) for e in (-1, 1)]
+    one = fw.Way("one", "", (s,))
+    assert fw.filled_by_rod(one, *ends, 0.3) == 1.0
+    thin = fw.filled_by_rod(one, *ends, 0.02)  # 2 cm either side of the line between two rows of zones
+    assert thin == pytest.approx(0.02 / (0.5 * math.tan(0.5 * fw.HALF)), abs=0.07)
+
+
 def test_among_the_blades_a_cat_by_the_dock_is_not_seen():
     """Where the first version of this study put the sensors. A quarter of their zones look at a blade."""
     way = fw.BY_NAME["band"]
@@ -201,7 +233,11 @@ def test_the_table_and_the_words_agree_with_the_numbers():
         f"{100 * rules['ahead_m']:.0f} cm are added for a head",
         f"catch only {100 * min(b['caught'] for b in REPORT['ways']['band']['bodies'].values()):.0f}%",
         f"{REPORT['ways']['band']['blocked_zones']} of their 80 zones",
-        "Seven more distance sensors of the same kind, in a band round the tube 70 cm up and tipped 55° down",
+        "Seven more distance sensors of the same kind, in a band round the tube 70 cm up and tipped "
+        f"{fw.DOWN:.0f}° down",
+        "A band put on a degree too steep or too flat still misses nobody",
+        f"at two degrees it misses somebody {100 * min(v for v in REPORT['askew'].values() if v):.0f} cm away",
+        f"An open leg fills at most {100 * open_leg_fills():.0f}% of a zone",
         f"stands up to {100 * REPORT['standing_dark_to_m']:.0f} cm from a staff with a floor mirror darkens it",
     ):
         assert quote in text, quote

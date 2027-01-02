@@ -22,6 +22,7 @@ EVERYBODY = (*fw.BODIES, *fw.RESTING)
 
 
 HARDER = (fw.ENOUGH, 0.35, 0.50)  # shares of a zone that a thing may have to fill
+ASKEW = (-2.0, -1.0, 1.0, 2.0)  # degrees: a band that was printed or fitted a little wrong
 
 
 def _out(w: fw.Way) -> float:
@@ -48,6 +49,10 @@ def _part(job: tuple[str, str, int]) -> Any:
                             EVERYBODY[k % len(EVERYBODY)])
         finally:
             fw.ENOUGH = kept
+    if what == "askew":
+        tilt = (w.tilt or 0.0) + ASKEW[k // len(EVERYBODY)]
+        return fw.seams(fw.ring("askew", "", len(w.sensors), w.height or 0.0, _out(w), tilt, _turned(w)),
+                        EVERYBODY[k % len(EVERYBODY)])
     if what == "scattered":
         return fw.scattered(w, EVERYBODY[k], SCATTERED, seed=101 + k)
     return fw.darkens_to(w)
@@ -58,6 +63,7 @@ def report() -> dict[str, Any]:
     jobs = [("judge", w.name, k) for w in fw.WAYS for k in range(len(fw.BODIES))]
     jobs += [("seams", w.name, k) for w in fw.WAYS if w.parts for k in range(len(EVERYBODY))]
     jobs += [("seams", chosen.name, k) for k in range(len(EVERYBODY), len(HARDER) * len(EVERYBODY))]
+    jobs += [("askew", chosen.name, k) for k in range(len(ASKEW) * len(EVERYBODY))]
     jobs += [("map", chosen.name, k) for k in range(len(MAPS))]
     jobs += [("scattered", chosen.name, k) for k in range(len(EVERYBODY))] + [("standing", chosen.name, 0)]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
@@ -77,6 +83,8 @@ def report() -> dict[str, Any]:
             "scattered": {b.name: done["scattered", chosen.name, k] for k, b in enumerate(EVERYBODY)},
             "harder": {f"{e:g}": min(done["seams", chosen.name, j * len(EVERYBODY) + k] for k in range(len(EVERYBODY)))
                        for j, e in enumerate(HARDER)},
+            "askew": {f"{a:+g}": min(done["askew", chosen.name, j * len(EVERYBODY) + k] for k in range(len(EVERYBODY)))
+                      for j, a in enumerate(ASKEW)},
             "standing_dark_to_m": done["standing", chosen.name, 0],
             "rules": {"near_m": fw.NEAR, "ahead_m": fw.AHEAD, "margin_m": fw.MARGIN, "enough": fw.ENOUGH,
                       "reach_m": fw.REACH, "band_m": chosen.height, "lit_m": list(fw.LIT), "lift_m": fw.LIFT},
@@ -125,7 +133,7 @@ def _side(svg: Svg, x0: float, y0: float, k: float) -> None:
     svg.text(*at(0.06, 0.90), "cooling blades", 11, MUTED)
     for (z, r, tilt, colour, far, words, where) in (
             (fw.CROWN[0], fw.CROWN[1], 0.0, MUTED, 0.42, "crown's sensors, level", (0.47, fw.CROWN[0])),
-            (fw.WATCH, 0.030, fw.CHOSEN.tilt or 0.0, BLUE, None, f"new band, {fw.CHOSEN.tilt:g}° down",
+            (fw.WATCH, fw.OUT, fw.CHOSEN.tilt or 0.0, BLUE, None, f"new band, {fw.CHOSEN.tilt:g}° down",
              (0.42, 0.80))):
         top, low = math.radians(tilt - 22.5), math.radians(tilt + 22.5)
         ends = []
@@ -179,10 +187,11 @@ def _map(svg: Svg, cx: float, cy: float, k: float, rows: list[list[float | None]
 def draw(path: Path, result: dict[str, Any]) -> None:
     chosen = fw.CHOSEN
     svg = Svg(1000, 600, "Who the floor watch sees beside the staff's foot",
-              "Seven distance sensors on the tube below the cooling blades, tipped 55 degrees down, and the places "
+              f"Seven distance sensors on the tube below the blades, tipped {fw.DOWN:.0f} degrees down, and the places "
               "where a crawling child's or a cat's head can be within 60 cm of the staff.")
     svg.heading("A floor watch at the staff's foot (#101)",
-                "Seven more distance sensors on the tube, tipped 55° down. A square: a head there, facing eight ways")
+                f"Seven more distance sensors on the tube, tipped {fw.DOWN:.0f}° down. A square: a head there, facing "
+                "eight ways")
     _side(svg, 66, 545, 262)
     cell = result["cell_m"]
     for (name, rows), cx in zip(result["maps"].items(), (566, 846)):

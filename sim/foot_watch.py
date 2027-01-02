@@ -204,15 +204,16 @@ def ring(name: str, words: str, count: int, height: float, r: float, tilt: float
 
 BAND = LIFT + 1.085  # just below the grip, round the tops of the spine's blades
 WATCH = LIFT + 0.697  # just below those blades
+OUT, DOWN = 0.035, 56.0  # m from the axis, where a board fits outside the tube (cad/foot_band.py); degrees below level
 WAYS = (
     ring("today", "The crown's eight, level, as drawn", 8, CROWN[0], CROWN[1], 0.0, 22.5, parts=0),
     ring("crown_down", "The crown's eight, tipped 22.5° down", 8, CROWN[0], CROWN[1], 22.5, 22.5, parts=0),
     ring("collar", "Six under the collar, 65° down", 6, COLLAR - 0.004, 0.034, 65.0),
     ring("band", "Five below the grip, 60° down", 5, BAND, 0.030, 60.0),
     ring("wide", "The same in a ring 94 mm wide, outside the blades", 5, BAND, 0.047, 60.0),
-    ring("low_5", "Five below the blades, 55° down", 5, WATCH, 0.030, 55.0),
-    ring("low_6", "Six below the blades, 55° down", 6, WATCH, 0.030, 55.0),
-    ring("low_7", "Seven below the blades, 55° down", 7, WATCH, 0.030, 55.0),
+    ring("low_5", f"Five below the blades, {DOWN:.0f}° down", 5, WATCH, OUT, DOWN),
+    ring("low_6", f"Six below the blades, {DOWN:.0f}° down", 6, WATCH, OUT, DOWN),
+    ring("low_7", f"Seven below the blades, {DOWN:.0f}° down", 7, WATCH, OUT, DOWN),
 )
 BY_NAME = {w.name: w for w in WAYS}
 CHOSEN = BY_NAME["low_7"]
@@ -510,6 +511,30 @@ def grid(way: Way, body: Body, step: float = 0.06, far: float = 0.9, headings: i
             row.append(hits / tries if tries else None)
         rows.append(row)
     return rows, missed
+
+
+def filled_by_rod(way: Way, a: Vec, b: Vec, r: float, fine: int = 16) -> float:
+    """The largest share of any zone that a thin straight rod from ``a`` to ``b`` fills: a leg of #92, say.
+
+    Below ``ENOUGH`` no zone reports it. Counted on a finer grid than the study's own, which is too coarse for a
+    rod 16 mm thick."""
+    along = tuple(b[k] - a[k] for k in range(3))
+    length2, worst, step = sum(x * x for x in along), 0.0, 2.0 * HALF / ZONES / fine
+
+    def meets(o: Vec, d: Vec) -> bool:
+        w = tuple(a[k] - o[k] for k in range(3))
+        ud, wu, wd = (sum(p[k] * q[k] for k in range(3)) for p, q in ((along, d), (w, along), (w, d)))
+        s = min(1.0, max(0.0, (wd * ud - wu) / max(1e-12, length2 - ud * ud)))  # the rod's nearest point
+        t = max(0.0, wd + s * ud)
+        return sum((w[k] + s * along[k] - t * d[k]) ** 2 for k in range(3)) < r * r
+
+    for s in way.sensors:
+        for i in range(ZONES):
+            for j in range(ZONES):
+                hits = sum(meets(s.at, s.way(-HALF + step * (i * fine + p + 0.5), -HALF + step * (j * fine + q + 0.5)))
+                           for p in range(fine) for q in range(fine))
+                worst = max(worst, hits / fine**2)
+    return worst
 
 
 # --- what the ring node keeps --------------------------------------------------------------------------------------

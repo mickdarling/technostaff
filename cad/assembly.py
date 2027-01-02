@@ -61,20 +61,30 @@ LEGS = ("foot_hub", "foot_lid", "foot_legs", "ballast", "service_endcap")
 FERRULE = ("ferrule", "tip_ring", "contact_board")
 DOCK = ("dock_base", "dock_socket", "dock_contacts", "dock_mat")
 LEGLESS = tuple(i for i in ITEMS if i not in LEGS) + FERRULE
+# It has two options at once: the carbon tube with its cooling blades, and the open crown. They move different items.
+# "built" goes wherever one option goes: ``legless("built")``, ``place(item, None, "built")``.
+BUILT = ("spine", "crown")
 
 
 def fixed(option: str = "") -> tuple[str, ...]:
     """Everything below the pan bearing. The open crown has most of its own items there as well."""
-    out, new, _ = OPTIONS.get(option, ((), (), ()))
+    out, new, _ = OPTIONS[option] if option else ((), (), ())
     if option == "crown":
         new = tuple(i for i in PAN if i not in out + CROWN_PAN) + CROWN_FIXED
     return tuple(i for i in FIXED if i not in out) + new
 
 
 def legless(option: str = "") -> tuple[str, ...]:
-    """The staff without its legs, and with an option fitted."""
-    out, new, _ = OPTIONS.get(option, ((), (), ()))
-    return tuple(i for i in LEGLESS if i not in out) + new
+    """The staff without its legs, and with an option fitted. ``built`` is the staff to build."""
+    fitted = BUILT if option == "built" else (option,) if option else ()
+    out = {i for o in fitted for i in OPTIONS[o][0]}
+    return tuple(i for i in LEGLESS if i not in out) + tuple(i for o in fitted for i in OPTIONS[o][1])
+
+
+def places(item: str, option: str) -> str:
+    """Which single option puts this item where it is. None does for most items: they are where they always were."""
+    fitted = BUILT if option == "built" else (option,) if option else ()
+    return next((o for o in fitted if item in OPTIONS[o][2]), "")
 
 
 # Overlaps below this are facets of nominally touching round faces, not collisions.
@@ -95,8 +105,8 @@ def dims(option: str = "") -> dict:
 @lru_cache(maxsize=256)
 def place(item: str, el: float | None = None, option: str = "") -> Solid:
     """One item where it sits in the staff, with the head at pan 0."""
-    if option and item not in OPTIONS[option][2]:
-        return place(item, el)
+    if option != (single := places(item, option)):
+        return place(item, el, single)
     if option:
         return program(option=option).solid(f"at_{item}")
     if item in TILT + CROWN_TILT and el:
