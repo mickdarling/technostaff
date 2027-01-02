@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<title>Legs that a foot pushes out</title><desc>How hard a push at shoulder height tips the staff on three, four or five legs, and four legs folded and open.</desc>
+<title>Legs that a foot pushes out</title><desc>How hard a push at shoulder height tips the staff on three, four or five legs, and three legs folded and open.</desc>
 <rect width="1000" height="520" fill="#ffffff"/>
 <text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Legs that a foot pushes out (#92)</text>
 <text x="24.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Steady push at shoulder height that tips the staff, on a floor that slopes 3°</text>
@@ -13,52 +13,51 @@
 <text x="62.0" y="186.5" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">12</text>
 <line x1="70.0" y1="100.0" x2="500.0" y2="100.0" stroke="#e4e4e4" stroke-width="1.0" stroke-opacity="1.0"/>
 <text x="62.0" y="104.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal">16</text>
-<text x="109.1" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.2</text>
-<text x="187.3" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.3</text>
-<text x="265.5" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.4</text>
-<text x="343.6" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.5</text>
-<text x="421.8" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.6</text>
-<text x="500.0" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.7</text>
+<text x="117.8" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.2</text>
+<text x="213.3" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.3</text>
+<text x="308.9" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.4</text>
+<text x="404.4" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.5</text>
+<text x="500.0" y="448.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">0.6</text>
 <line x1="70.0" y1="430.0" x2="500.0" y2="430.0" stroke="#9a9a9a" stroke-width="1.0" stroke-opacity="1.0"/>
 <text x="285.0" y="468.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Feet from the staff&#x27;s axis, m</text>
 <text x="30.0" y="90.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">N</text>
 <line x1="70.0" y1="326.9" x2="500.0" y2="326.9" stroke="#dc3c3d" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="5 4"/>
-<text x="492.2" y="342.9" font-size="11" fill="#dc3c3d" text-anchor="end" font-weight="normal">5 N: leaning on it by accident</text>
-<line x1="70.0" y1="205.6" x2="500.0" y2="205.6" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0" stroke-dasharray="4 3"/>
-<text x="77.8" y="199.6" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">the dock: 10.9 N</text>
-<path d="M70.0 414.3L109.1 399.9L148.2 385.3L187.3 370.7L226.4 355.9L265.5 341.1L304.5 326.2L343.6 311.2L382.7 296.1L421.8 280.9L460.9 265.6L500.0 250.2" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
-<text x="506.0" y="254.2" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">3 legs</text>
-<circle cx="324.1" cy="318.7" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
-<path d="M70.0 396.0L109.1 375.3L148.2 354.4L187.3 333.4L226.4 312.1L265.5 290.7L304.5 269.1L343.6 247.4L382.7 225.4L421.8 203.3L460.9 181.1L500.0 158.6" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
-<text x="506.0" y="162.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">4 legs</text>
-<circle cx="214.6" cy="318.5" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
-<path d="M70.0 386.5L109.1 362.5L148.2 338.3L187.3 313.8L226.4 289.1L265.5 264.1L304.5 238.9L343.6 213.4L382.7 187.7L421.8 161.7L460.9 135.5L500.0 108.9" fill="none" stroke="#00b894" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
-<text x="506.0" y="112.9" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">5 legs</text>
-<circle cx="183.4" cy="316.3" r="5.0" fill="#00b894" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="495.2" y="342.9" font-size="11" fill="#dc3c3d" text-anchor="end" font-weight="normal">5 N: leaning on it by accident</text>
+<line x1="70.0" y1="229.6" x2="500.0" y2="229.6" stroke="#666666" stroke-width="1.0" stroke-opacity="1.0" stroke-dasharray="4 3"/>
+<text x="79.6" y="223.6" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">the dock: 9.7 N</text>
+<path d="M70.0 413.6L117.8 397.0L165.6 380.2L213.3 363.3L261.1 346.1L308.9 328.8L356.7 311.3L404.4 293.6L452.2 275.7L500.0 257.7" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="506.0" y="261.7" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">3 legs</text>
+<circle cx="404.4" cy="293.6" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<path d="M70.0 392.5L117.8 368.6L165.6 344.4L213.3 319.9L261.1 295.0L308.9 269.8L356.7 244.2L404.4 218.4L452.2 192.0L500.0 165.6" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="506.0" y="169.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">4 legs</text>
+<circle cx="265.9" cy="292.5" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<path d="M70.0 381.6L117.8 353.8L165.6 325.6L213.3 296.8L261.1 267.7L308.9 238.0L356.7 207.9L404.4 177.1L452.2 146.0L500.0 114.4" fill="none" stroke="#00b894" stroke-width="2.0" stroke-linejoin="round" opacity="1.0"/>
+<text x="506.0" y="118.4" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">5 legs</text>
+<circle cx="218.1" cy="294.0" r="5.0" fill="#00b894" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
 <text x="70.0" y="488.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">Dots: the least reach that passes all three tests, 12° of lean, 5 N and a 1 N s knock, on a 3° floor.</text>
-<line x1="540.0" y1="440.0" x2="950.0" y2="440.0" stroke="#191919" stroke-width="1.2" stroke-opacity="1.0"/>
-<rect x="607.8" y="80.0" width="24.4" height="360.0" rx="0.0" fill="#f2f2f2" stroke="#191919" stroke-width="1.0" opacity="1.0"/>
-<rect x="603.7" y="267.2" width="32.6" height="11.5" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
-<rect x="603.7" y="375.7" width="32.6" height="5.8" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
-<line x1="603.7" y1="378.6" x2="603.7" y2="220.6" stroke="#257de0" stroke-width="4.0" stroke-opacity="1.0"/>
-<line x1="603.7" y1="330.6" x2="605.6" y2="273.0" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
-<circle cx="603.7" cy="220.6" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<line x1="636.3" y1="378.6" x2="636.3" y2="220.6" stroke="#257de0" stroke-width="4.0" stroke-opacity="1.0"/>
-<line x1="636.3" y1="330.6" x2="634.4" y2="273.0" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
-<circle cx="636.3" cy="220.6" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="620.0" y="460.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">folded, for walking</text>
-<rect x="797.8" y="77.6" width="24.4" height="360.0" rx="0.0" fill="#f2f2f2" stroke="#191919" stroke-width="1.0" opacity="1.0"/>
-<rect x="793.7" y="352.5" width="32.6" height="11.5" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
-<rect x="793.7" y="373.3" width="32.6" height="5.8" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
-<line x1="793.7" y1="376.2" x2="649.2" y2="440.0" stroke="#257de0" stroke-width="4.0" stroke-opacity="1.0"/>
-<line x1="749.8" y1="395.6" x2="795.6" y2="358.3" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
-<circle cx="649.2" cy="440.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<line x1="826.3" y1="376.2" x2="970.8" y2="440.0" stroke="#257de0" stroke-width="4.0" stroke-opacity="1.0"/>
-<line x1="870.2" y1="395.6" x2="824.4" y2="358.3" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
-<circle cx="970.8" cy="440.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
-<text x="810.0" y="460.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">open</text>
-<text x="829.2" y="305.5" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">the sleeve:</text>
-<text x="829.2" y="319.5" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">a foot pushes it down</text>
-<text x="660.0" y="224.6" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">legs 33 cm</text>
-<text x="24.0" y="510.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">Rigid parts on a hard floor: rubber feet, carpet and real hands are for a model and the bench.</text>
+<line x1="575.0" y1="440.0" x2="965.0" y2="440.0" stroke="#191919" stroke-width="1.2" stroke-opacity="1.0"/>
+<rect x="599.8" y="140.0" width="20.3" height="300.0" rx="0.0" fill="#f2f2f2" stroke="#191919" stroke-width="1.0" opacity="1.0"/>
+<rect x="596.4" y="296.0" width="27.2" height="9.6" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<rect x="596.4" y="386.4" width="27.2" height="4.8" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<line x1="596.4" y1="388.8" x2="596.4" y2="195.0" stroke="#f47230" stroke-width="5.0" stroke-opacity="1.0"/>
+<line x1="596.4" y1="348.8" x2="598.0" y2="300.8" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="596.4" cy="195.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<line x1="616.8" y1="388.8" x2="616.8" y2="195.0" stroke="#f47230" stroke-width="5.0" stroke-opacity="1.0"/>
+<line x1="616.8" y1="348.8" x2="616.0" y2="300.8" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="616.8" cy="195.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="610.0" y="460.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">folded</text>
+<rect x="839.8" y="138.0" width="20.3" height="300.0" rx="0.0" fill="#f2f2f2" stroke="#191919" stroke-width="1.0" opacity="1.0"/>
+<rect x="836.4" y="364.3" width="27.2" height="9.6" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<rect x="836.4" y="384.4" width="27.2" height="4.8" rx="0.0" fill="#e4e4e4" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<line x1="836.4" y1="386.8" x2="650.0" y2="440.0" stroke="#f47230" stroke-width="5.0" stroke-opacity="1.0"/>
+<line x1="797.9" y1="397.8" x2="838.0" y2="369.1" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="650.0" cy="440.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<line x1="856.8" y1="386.8" x2="950.0" y2="440.0" stroke="#f47230" stroke-width="5.0" stroke-opacity="1.0"/>
+<line x1="876.0" y1="397.8" x2="856.0" y2="369.1" stroke="#666666" stroke-width="2.0" stroke-opacity="1.0"/>
+<circle cx="950.0" cy="440.0" r="4.0" fill="#191919" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="850.0" y="460.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">open</text>
+<text x="870.0" y="317.1" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">the sleeve:</text>
+<text x="870.0" y="331.1" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">a foot pushes it down</text>
+<text x="632.0" y="199.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">legs 48 cm</text>
+<text x="24.0" y="510.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">A hard floor: rubber feet, carpet and real hands are for a model and the bench.</text>
 </svg>

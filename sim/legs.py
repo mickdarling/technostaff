@@ -1,11 +1,12 @@
 """Legs that a foot pushes out, so the staff stands anywhere (#92).
 
-Two questions. How far out do the feet have to be, and how many, for the staff to stand as steadily as asked? And can
-a foot open them: how far does something have to be pushed, from what height, and what does that cost in forces?
+Three questions. How far out do the feet have to be, and how many, for the staff to stand as steadily as asked? What
+do they do on a floor that is not flat, and how much does the staff sway on them? And can a foot open them: how far
+does something have to be pushed, from what height, and what does that cost in forces?
 
-The staff is the one of ``sim/balance.py``, without its dock. The legs hinge low on the tube, fold upward along it
-when walking, and open like an umbrella turned over when a sleeve above them is pushed down. Everything is arithmetic
-about rigid parts on a hard floor; how real floors, rubber feet and hands behave is for a model and the bench.
+The staff is the one to build (``cad.weights.to_build``), without its dock. The legs hinge low on the tube, fold upward
+along it when walking, and open like an umbrella turned over when a sleeve above them is pushed down. Everything is
+arithmetic about a hard floor; how carpet, rubber feet and hands behave is for a model and the bench.
 """
 
 from __future__ import annotations
@@ -15,13 +16,18 @@ from dataclasses import dataclass
 
 from .balance import DOCK, DOCK_FLOOR, DOCK_RIM, PUSH_AT, Body, G, docked
 
+STAFF = (4.602, 0.9935, 1.343)  # kg, balance point in m above the tip, kg m2 about it: the staff to build
 SLOPE = 3.0  # degrees: an uneven floor, or one that slopes, is allowed to take this much of the margin
 STEADY_N = 5.0  # a steady push at shoulder height that must not tip it: leaning on it by accident, a dog's shoulder
 BUMP_NS = 1.0  # N s at shoulder height: 10 N for a tenth of a second, as in sim/balance.py
-LEAN_CUT = 12.0  # degrees: the interlock cuts the light at this lean, so standing must allow it and more
+LEAN_CUT = 12.0  # degrees it must be able to lean further than it stands. The interlock cuts the light 12 from plumb
 SOCKET = 0.120  # m above the staff's tip that must stay bare: the dock takes 110 mm of the tube, and 10 spare
 HINGE_R = 0.034  # m from the axis: the hinges sit in a sleeve round the 2 in tube
-LEG = (0.012, 0.001)  # m: each leg an aluminium tube, across and wall
+LEG = (0.015875, 0.001473)  # m: each leg an aluminium tube, 5/8 in across with a wall of 0.058 in
+THIN = (0.012, 0.001)  # m: a thinner tube, to show what that costs
+LIFT = 0.005  # m: the open legs hold the staff's tip this far off the floor, so it stands on its feet alone
+WALL = 3.0  # m from the staff to the wall it lights, to say what a rocking staff does to the picture
+RUG = 0.008  # m: one foot on the edge of a rug this thick
 E_AL, YIELD_AL, RHO_AL = 69e9, 276e6, 2700.0  # 6061-T6
 STRUT_D = 0.004  # m: steel rod, one to each leg
 E_STEEL = 200e9
@@ -39,22 +45,35 @@ class Stance:
         return self.reach * math.cos(math.pi / self.feet)
 
 
+def staff() -> Body:
+    """The staff to build, as two weights that have its weight, its balance point and its inertia."""
+    m, cg, inertia = STAFF
+    apart = math.sqrt(inertia / m)
+    return Body(((m / 2, cg - apart, 0.0), (m / 2, cg + apart, 0.0)))
+
+
 def with_legs(stance: Stance, legs: Umbrella | None = None) -> Body:
     """The staff with its legs, as a rod on the floor."""
     legs = legs or Umbrella.for_reach(stance.reach)
-    return Body().plus(legs.mass_kg(stance.feet), legs.centre)
+    return staff().plus(legs.mass_kg(stance.feet), legs.centre)
+
+
+def tipping(m: float, high: float, edge: float, inertia_cg: float, slope: float) -> dict[str, float]:
+    """How much further it can lean before it tips downhill, the steady push at shoulder height that tips it, and the
+    weakest knock there that does. ``high`` is the weight's height above the floor, ``edge`` how far it tips from it."""
+    tilt = math.radians(slope)
+    lever = edge * math.cos(tilt) - high * math.sin(tilt)  # level, from under the weight to the edge downhill
+    above = high * math.cos(tilt) + edge * math.sin(tilt)  # the weight above that edge
+    rise = math.hypot(high, edge) - above if lever > 0 else 0.0
+    about_edge = inertia_cg + m * (high * high + edge * edge)
+    return {"tip_deg": math.degrees(math.atan2(lever, above)), "push_N": m * G * lever / PUSH_AT,
+            "knock_Ns": math.sqrt(2.0 * about_edge * m * G * rise) / PUSH_AT}
 
 
 def steadiness(stance: Stance, body: Body | None = None, slope: float = 0.0) -> dict[str, float]:
-    """Tip angle, the steady push at shoulder height that tips it, and the shortest knock there that does."""
+    """The staff on its legs, pushed the weakest way: straight between two feet."""
     body = body or with_legs(stance)
-    m, cg = body.mass, body.cg
-    tilt = math.radians(slope)
-    edge = stance.edge * math.cos(tilt) - cg * math.sin(tilt)  # downhill, the edge comes nearer to under the weight
-    rise = math.hypot(cg, edge) - cg if edge > 0 else 0.0
-    about_edge = body.inertia_cg + m * (cg * cg + edge * edge)
-    return {"tip_deg": math.degrees(math.atan2(edge, cg)) - 0.0, "push_N": m * G * edge / PUSH_AT,
-            "knock_Ns": math.sqrt(2.0 * about_edge * m * G * rise) / PUSH_AT}
+    return tipping(body.mass, body.cg + LIFT, stance.edge, body.inertia_cg, slope)
 
 
 def passes(stance: Stance) -> dict[str, bool]:
@@ -73,7 +92,48 @@ def reach_needed(feet: int, test: str, step: float = 0.005) -> float:
     return reach
 
 
+# --- legs that bend ---------------------------------------------------------------------------------------------
+
+def sway(stance: Stance, legs: Umbrella, body: Body | None = None) -> dict[str, float]:
+    """The staff on legs that bend: how often a second it swings, and how far a steady push leans it.
+
+    The feet are free to slide. While they grip, the legs are stiffer than this and it swings faster and less."""
+    body = body or with_legs(stance, legs)
+    high = body.cg + LIFT
+    firm = 0.5 * stance.feet * legs.foot_stiffness * stance.reach**2 - body.mass * G * high  # N m per radian
+    if firm <= 0.0:
+        return {"Hz": 0.0, "lean_deg": math.inf}
+    return {"Hz": math.sqrt(firm / (body.inertia_cg + body.mass * high * high)) / (2.0 * math.pi),
+            "lean_deg": math.degrees(STEADY_N * PUSH_AT / firm)}
+
+
+def uneven(stance: Stance, legs: Umbrella, body: Body | None = None) -> float:
+    """How far one foot's spot on the floor may be off the plane of the others before a foot hangs in the air.
+
+    Three feet touch any floor. With more, the legs have to bend for it, and the staff's weight does the bending."""
+    if stance.feet <= 3:
+        return math.inf
+    body = body or with_legs(stance, legs)
+    return body.mass * G / (legs.foot_stiffness * (stance.feet - 3))
+
+
+def rocks(stance: Stance, legs: Umbrella, off: float, body: Body | None = None) -> float:
+    """Degrees that a staff on four legs rocks to and fro, for nothing, when one foot's spot is ``off`` too low or high.
+
+    Its weight is over the line through two opposite feet, so nothing holds it on either side. Three feet cannot do
+    this. With five the weight is well inside the other four, and only a push makes it rock."""
+    if stance.feet != 4:
+        return 0.0
+    return math.degrees(max(0.0, off - uneven(stance, legs, body)) / stance.reach)
+
+
 # --- the umbrella ------------------------------------------------------------------------------------------------
+
+def second_moment(tube: tuple[float, float]) -> float:
+    """Of a leg's tube, m4."""
+    d, t = tube
+    return math.pi / 64.0 * (d**4 - (d - 2 * t) ** 4)
+
 
 @dataclass(frozen=True)
 class Umbrella:
@@ -84,7 +144,8 @@ class Umbrella:
     hinge: float = SOCKET + 0.008  # m above the staff's tip, with the staff standing on its feet
     arm: float = 0.10  # m from the hinge to where the strut meets the leg
     strut: float = 0.12  # m
-    lift: float = 0.005  # m: the feet hold the tip this far off the floor, so three points always touch
+    lift: float = LIFT
+    tube: tuple[float, float] = LEG
 
     @staticmethod
     def for_reach(reach: float) -> Umbrella:
@@ -138,16 +199,22 @@ class Umbrella:
         """Bending stress in the leg at the strut, Pa."""
         a = math.radians(self.open_angle)
         moment = foot_N * (self.length - self.arm) * math.sin(a)
-        d, t = LEG
-        second = math.pi / 64.0 * (d**4 - (d - 2 * t) ** 4)
-        return moment * (d / 2) / second
+        return moment * (self.tube[0] / 2) / second_moment(self.tube)
+
+    @property
+    def foot_stiffness(self) -> float:
+        """N per m, straight up at a foot that is free to slide. The leg is held at the hinge and the strut, and bends
+        in between and beyond; strut, pins and sleeves are taken as rigid."""
+        beyond = self.length - self.arm
+        across = 3.0 * E_AL * second_moment(self.tube) / (beyond**2 * self.length)
+        return across / math.sin(math.radians(self.open_angle)) ** 2
 
     def strut_buckles_at(self) -> float:
         """N, pinned at both ends."""
         return math.pi**2 * E_STEEL * math.pi * STRUT_D**4 / 64.0 / self.strut**2
 
     def mass_kg(self, feet: int) -> float:
-        d, t = LEG
+        d, t = self.tube
         tube = math.pi * (d * d - (d - 2 * t) ** 2) / 4.0 * self.length * RHO_AL
         strut = math.pi * STRUT_D**2 / 4.0 * self.strut * 7850.0
         return feet * (tube + strut + 0.012) + 0.090  # rubber feet and pins; two sleeves and the catch
@@ -158,13 +225,10 @@ class Umbrella:
         return self.hinge
 
 
-def dock() -> dict[str, float]:
-    """The dock, for comparison: round, so the same every way."""
-    d = docked()
-    body = Body()
-    m = body.mass + DOCK[0]
-    cg = d["cg_m"]
-    rise = math.hypot(cg, DOCK_RIM) - cg
-    about = body.inertia_cg + body.mass * (body.cg + DOCK_FLOOR - cg) ** 2 + m * (cg * cg + DOCK_RIM**2)
-    return {"tip_deg": d["tip_angle_deg"], "push_N": d["push_to_tip_N"],
-            "knock_Ns": math.sqrt(2.0 * about * m * G * rise) / PUSH_AT}
+def dock(slope: float = 0.0) -> dict[str, float]:
+    """The same staff in its dock, for comparison: round, so the same every way."""
+    body = staff()
+    plate, low = DOCK
+    cg = docked(body)["cg_m"]
+    inertia = body.inertia_cg + body.mass * (body.cg + DOCK_FLOOR - cg) ** 2 + plate * (low + DOCK_FLOOR - cg) ** 2
+    return tipping(body.mass + plate, cg, DOCK_RIM, inertia, slope)

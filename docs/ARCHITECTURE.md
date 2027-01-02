@@ -689,7 +689,7 @@ On the plain aluminium shaft it would cost about $1,400 less. On its legs, the f
 | Speckle spoils fine glyphs | Looks cheap up close | Judge in Phase 0; dither, bolder artwork |
 | Module goes out of production | Whole head is built around it | Buy the spare early |
 | Video delay inside the module is longer than one frame | Widens every blanking zone by 2.5 mm per ms | Measure with a photodiode |
-| Staff is knocked over or dropped | 4.0 kg with glass at the top, down in 1.3 s once it leans 5° | [Dock](LEGLESS_STAFF.md#how-steady-is-the-dock), tether, [lean cut-off at 12°](../firmware/interlock_mcu/README.md#leaning-and-falling) |
+| Staff is knocked over or dropped | 4.6 kg with glass at the top, down in 1.3 s once it leans 5° | [Dock](LEGLESS_STAFF.md#how-steady-is-the-dock), tether, [lean cut-off at 12°](../firmware/interlock_mcu/README.md#leaning-and-falling) |
 | Charging contacts are touched or get wet | They are bare metal at the tip of a walking stick | A switch that stays off until the dock is recognised; test 4 of [the dock](LEGLESS_STAFF.md#6-build-and-test) |
 
 **Questions for Ultimems before buying:** the beam diameter and divergence at the scanner; how fast the lasers go dark on a scan fault; whether there is a frame-sync output; how much video delay the module adds; whether the 35 °C limit is for the air or the case; and whether they have any objection to an external mirror behind a filter.
